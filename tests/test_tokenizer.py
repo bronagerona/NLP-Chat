@@ -37,6 +37,12 @@ class TokenizerTests(unittest.TestCase):
             ["anak", "-", "anak"],
         )
 
+    def test_singkatan_diperlakukan_sebagai_kata_dan_tanda_baca(self):
+        self.assertEqual(
+            tokenisasi("Dr. Budi datang."),
+            ["Dr", ".", "Budi", "datang", "."],
+        )
+
     def test_kapitalisasi_dipertahankan(self):
         self.assertEqual(
             tokenisasi("SAYA suka NLP"),
