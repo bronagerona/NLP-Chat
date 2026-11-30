@@ -1,0 +1,46 @@
+# Audit Kualitas Kamus NLP-Chat
+
+Dokumen ini mencatat pemeriksaan dan keputusan normalisasi leksikon. Prinsip proyek tetap: **satu token memiliki tepat satu POS kanonis**.
+
+## Pemeriksaan yang sudah dilakukan
+
+- Jumlah entri setelah koreksi: 500.
+- Semua key berupa satu token tanpa whitespace.
+- Semua key menggunakan huruf kecil.
+- Semua entri memiliki satu nilai POS berupa string.
+- Semua nilai POS termasuk dalam 12 kategori yang disepakati.
+- Tidak ada key JSON duplikat (juga diperiksa oleh validator).
+
+## Koreksi yang diterapkan
+
+| Entri sebelumnya | Tindakan | Alasan |
+|---|---|---|
+| `dimana` | Dihapus | Bentuk baku ditulis terpisah: `di mana`; token `mana` sudah ada sebagai kata tanya. |
+| `kemana` | Dihapus | Bentuk baku ditulis terpisah: `ke mana`; token `mana` sudah ada. |
+| `darimana` | Dihapus | Bentuk baku ditulis terpisah: `dari mana`; token `mana` sudah ada. |
+| `terima` (interjeksi) | Diubah menjadi `verba` | Kata ini berfungsi sebagai verba secara mandiri; ungkapan `terima kasih` akan dikenali sebagai rangkaian token pada tahap intent/frasa. |
+| `kasih` (interjeksi) | Diubah menjadi `nomina` | Dipilih sebagai POS kanonis untuk pemakaian mandiri bermakna rasa sayang/kasih. |
+| `siang` (verba) | Diubah menjadi `nomina` | Menamai bagian waktu dalam penggunaan umum. |
+| `malam` (verba) | Diubah menjadi `nomina` | Menamai bagian waktu dalam penggunaan umum. |
+
+## Entri inti yang ditambahkan
+
+- `kamar` — nomina
+- `pintu` — nomina
+- `meja` — nomina
+
+Tiga entri ini menggantikan tiga bentuk gabungan tidak baku yang dihapus, sehingga jumlah kamus tetap 500.
+
+## Catatan linguistik dan batas audit
+
+- POS dalam proyek ini adalah label operasional yang sengaja dibuat tunggal, bukan klaim bahwa kata tersebut tidak pernah memiliki fungsi lain dalam bahasa alami.
+- Beberapa kata Bahasa Indonesia memang dapat berfungsi sebagai lebih dari satu kelas kata bergantung konteks. Untuk menyederhanakan mesin aturan, proyek memilih satu POS kanonis per entri.
+- Audit ini merupakan putaran koreksi awal. Pemeriksaan seluruh ejaan, kelaziman kosakata, dan ketepatan semua klasifikasi POS masih perlu dilakukan bertahap dengan contoh kalimat.
+- Bentuk frasa seperti `terima kasih`, `di mana`, `ke mana`, dan `dari mana` tidak dimasukkan sebagai key satu token. Pengenalan frasa dilakukan oleh modul intent atau phrase matcher di tahap berikutnya.
+
+## Langkah audit berikutnya
+
+- [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
+- [ ] Tinjau kembali kata yang POS kanonisnya masih meragukan.
+- [ ] Tambahkan contoh uji untuk setiap kategori POS.
+- [ ] Jalankan validator dan unit test setelah setiap perubahan kamus.
