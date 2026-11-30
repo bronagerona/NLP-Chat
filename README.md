@@ -24,4 +24,4 @@ Gunakan Python 3.10 atau lebih baru:
 python main.py
 ```
 
-Kamus awal berada di `data/kamus.json`. Isinya masih contoh awal dan akan dikembangkan hingga 500 kata.
+Kamus berada di `data/kamus.json` dan saat ini berisi 500 entri kata dengan 12 kategori POS. Setiap entri memiliki tepat satu label POS. Validasi ejaan dan cakupan kosakata masih menjadi pekerjaan lanjutan.
