@@ -20,10 +20,10 @@ Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan sampai rilis. 
 
 ## Tahap 1 — Persiapan proyek
 
-- [ ] Periksa struktur dan berkas yang sudah ada di repository.
+- [x] Periksa struktur dan berkas yang sudah ada di repository.
 - [ ] Tetapkan struktur direktori untuk kode sumber, data, pengujian, dan dokumentasi.
-- [ ] Tetapkan versi Python dan cara menjalankan aplikasi.
-- [ ] Buat README berisi tujuan proyek dan petunjuk instalasi/penggunaan.
+- [x] Tetapkan versi Python dan cara menjalankan aplikasi.
+- [x] Buat README berisi tujuan proyek dan petunjuk instalasi/penggunaan.
 - [ ] Pastikan setiap modul dapat dijalankan dan diuji secara terpisah.
 
 **Kriteria selesai:** struktur proyek jelas, instruksi menjalankan proyek tersedia, dan perubahan dapat dilacak melalui Git.
@@ -47,12 +47,12 @@ POS yang digunakan:
 
 Checklist:
 
-- [ ] Tetapkan format data kamus yang konsisten.
-- [ ] Pastikan setiap entri memiliki satu label POS saja.
+- [x] Tetapkan format data kamus yang konsisten.
+- [x] Pastikan setiap entri memiliki satu label POS saja.
 - [ ] Periksa ejaan dan duplikasi kata.
-- [ ] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
+- [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
 - [ ] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
-- [ ] Pastikan 12 kategori POS terwakili.
+- [x] Pastikan 12 kategori POS terwakili.
 - [ ] Targetkan minimal 500 entri kata yang berguna dalam percakapan sehari-hari.
 - [ ] Tambahkan contoh uji untuk kata-kata penting di setiap kategori.
 - [ ] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
