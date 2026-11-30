@@ -42,3 +42,16 @@ Untuk menjalankan unit test:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+## Tokenizer
+
+Modul tokenizer berada di `src/tokenizer.py`. Tokenizer memisahkan kata, angka, dan tanda baca tanpa mengubah kapitalisasi asli.
+
+Kebijakan saat ini:
+- Spasi dan baris baru menjadi pemisah dan tidak ikut menjadi token.
+- Tanda baca menjadi token tersendiri.
+- Angka desimal sederhana seperti `12,5` dipertahankan sebagai satu token.
+- Kata berhubung seperti `anak-anak` dipisah menjadi tiga token.
+- Singkatan seperti `Dr.` dipisah menjadi token kata dan tanda titik.
+- Normalisasi huruf kecil dilakukan pada tahap analisis leksikal/normalizer, bukan oleh tokenizer.
