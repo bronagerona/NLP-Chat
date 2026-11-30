@@ -44,6 +44,16 @@ class DataKamusTests(unittest.TestCase):
         self.assertEqual(self.kamus["terima"], "verba")
         self.assertEqual(self.kamus["kasih"], "nomina")
 
+    def test_pronomina_dan_kata_penunjuk_memiliki_pos_kanonis(self):
+        kelompok = {
+            "pronomina": ("saya", "aku", "kamu", "engkau", "anda", "dia", "ia", "beliau", "kami", "kita", "mereka", "kalian", "ku", "kau", "mu"),
+            "penunjuk": ("ini", "itu", "tersebut", "sini", "situ", "sana", "begini", "begitu"),
+        }
+        for pos, daftar_kata in kelompok.items():
+            for kata in daftar_kata:
+                with self.subTest(kata=kata, pos=pos):
+                    self.assertEqual(self.kamus[kata], pos)
+
 
 if __name__ == "__main__":
     unittest.main()
