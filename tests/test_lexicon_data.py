@@ -86,5 +86,12 @@ class DataKamusTests(unittest.TestCase):
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "adjektiva")
 
+    def test_verba_batch_7_memiliki_pos_kanonis(self):
+        kata_verba = ["terima","tolong","mohon","kembali","makan","minum","pergi","datang","pulang","tidur","bangun","duduk","berdiri","jalan","lari","melihat","lihat","dengar","bicara","katakan","jawab","baca","tulis","belajar","mengajar","bekerja","main","bermain","tahu","kenal","ingin","mau","suka","cinta","benci","tertawa","menangis","beli","jual","bayar","beri","ambil","taruh","bawa","buka","tutup","masuk","keluar","naik","turun","mulai","selesai","berhenti","tunggu","cari","temukan","pikir","ingat","lupa","coba","buat","masak","cuci","mandi","pakai","ganti","tinggal","hidup","mati","tumbuh","kirim","minta","tolak","setuju","bantu","percaya","bilang","mengerti","paham","ajak","undang","panggil","pindah","pilih","kumpul","bertemu","menang","kalah","gagal","berhasil","bertanya","bermimpi","menolong","mengikuti","menjadi","ada","punya","memiliki","bisa","harus","perlu","boleh","dapat","hendak","kelihatan","berkata","menyebut","mencatat","menyimpan","menghubungi","menelepon","menonton","menyanyi","menari","berenang","menyapu","mengepel","mencuci","memasak","memotong","membeli","menjual","membayar","memesan","meminjam","mengembalikan","membuka","menutup","menyalakan","mematikan","memperbaiki","merusak","membawa","mengantar","menjemput","mengirim","menerima","mencari","menemukan","memakai","melepas","mencoba","menunggu","membantu","istirahat","sarapan","memasuki","meninggalkan","mengunjungi","merawat","menjaga","mengingatkan","menjelaskan","berbicara","menjawab","membaca","menulis","menggambar","menghitung","memilih","memutuskan","berharap","merasa","tertarik","tersenyum"]
+        for kata in kata_verba:
+            with self.subTest(kata=kata):
+                self.assertEqual(self.kamus[kata], "verba")
+        self.assertEqual(self.kamus["khawatir"], "adjektiva")
+
 if __name__ == "__main__":
     unittest.main()
