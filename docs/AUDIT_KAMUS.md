@@ -97,6 +97,25 @@ Batch ini meninjau 36 entri yang berkaitan dengan ungkapan, permintaan, penyangk
 
 **Status batch 4:** 36 entri diperiksa, 11 label POS disesuaikan, dan unit test ditambahkan untuk mengunci seluruh kelompok. Jumlah kamus tetap 500.
 
+
+## Audit batch 5 — adverbia dan kata terkait
+
+Batch ini meninjau 49 entri yang semula berlabel `adverbia`. Tiga entri dipindahkan ke POS yang lebih sesuai sebagai label kanonis; 46 entri tetap `adverbia`. Jumlah kamus tetap 500.
+
+| Kelompok | Entri | POS kanonis | Contoh penggunaan dan alasan |
+|---|---|---|---|
+| Negasi/aspek | `tidak`, `bukan`, `jangan`, `belum`, `tak`, `nggak`, `gak`, `enggak`, `ga`, `sudah`, `masih`, `pernah` | adverbia | Menandai negasi, larangan, atau aspek/waktu: `Saya belum makan`, `Dia sudah pulang`. |
+| Derajat/jumlah/fokus | `sangat`, `sekali`, `agak`, `cukup`, `terlalu`, `lebih`, `paling`, `juga`, `hanya`, `cuma` | adverbia | Menjelaskan tingkat atau fokus: `sangat cepat`, `lebih dekat`, `hanya satu`. |
+| Frekuensi/keberlangsungan | `selalu`, `sering`, `jarang`, `kadang`, `lagi`, `pula`, `terus`, `sungguh` | adverbia | Menjelaskan frekuensi, pengulangan, atau penegasan: `Saya sering membaca`, `Dia datang lagi`. |
+| Waktu | `segera`, `hampir`, `sekarang`, `nanti`, `tadi`, `kemarin`, `besok`, `lusa`, `dulu`, `kini` | adverbia | Menandai waktu atau kedekatan waktu: `Saya berangkat besok`, `Kerjakan sekarang`. |
+| Kepastian/cara | `mungkin`, `pasti`, `tentu`, `memang`, `langsung`, `perlahan` | adverbia | Menjelaskan kepastian atau cara: `Mungkin dia datang`, `Jalan perlahan`. |
+| Dialihkan ke adjektiva | `benar`, `baru` | adjektiva | Dipilih berdasarkan penggunaan sifat yang sangat umum: `jawaban benar`, `baju baru`. |
+| Dialihkan ke verba | `kembali` | verba | Dipilih berdasarkan penggunaan tindakan/pergerakan: `Dia kembali ke rumah`. |
+
+**Keputusan POS:** `benar` dan `baru` dipindahkan dari `adverbia` ke `adjektiva`; `kembali` dipindahkan dari `adverbia` ke `verba`. Kata-kata lain dipertahankan sebagai `adverbia`. Ini adalah pilihan POS kanonis untuk kebutuhan mesin aturan, bukan pernyataan bahwa kata-kata tersebut tidak dapat memiliki fungsi lain dalam konteks berbeda.
+
+**Status batch 5:** 49 entri diperiksa, 3 label POS disesuaikan, 46 label dipertahankan, dan unit test ditambahkan untuk seluruh keputusan. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
