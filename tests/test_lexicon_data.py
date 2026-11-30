@@ -80,5 +80,11 @@ class DataKamusTests(unittest.TestCase):
                     self.assertEqual(self.kamus[kata], pos)
 
 
+    def test_adjektiva_batch_6_memiliki_pos_kanonis(self):
+        kata_adjektiva = ["baru","benar","besar","kecil","baik","buruk","bagus","jelek","tinggi","rendah","panjang","pendek","lebar","sempit","tebal","tipis","berat","ringan","cepat","lambat","mudah","sulit","lama","tua","muda","panas","dingin","hangat","basah","kering","bersih","kotor","cantik","indah","jelas","enak","lezat","pahit","manis","asin","pedas","senang","sedih","gembira","marah","takut","lapar","haus","kenyang","capek","sakit","sehat","pintar","bodoh","rajin","malas","kaya","miskin","mahal","murah","penuh","kosong","sama","beda","jauh","bahagia","kesal","bosan","ramai","sepi","aman","berbahaya","kuat","lemah","gelap","terang"]
+        for kata in kata_adjektiva:
+            with self.subTest(kata=kata):
+                self.assertEqual(self.kamus[kata], "adjektiva")
+
 if __name__ == "__main__":
     unittest.main()
