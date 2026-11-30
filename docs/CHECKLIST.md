@@ -51,7 +51,7 @@ Checklist:
 - [x] Pastikan setiap entri memiliki satu label POS saja.
 - [ ] Periksa ejaan dan duplikasi kata.
 - [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
-- [ ] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
+- [x] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
 - [x] Pastikan 12 kategori POS terwakili.
 - [x] Targetkan minimal 500 entri kata yang berguna dalam percakapan sehari-hari.
 - [ ] Tambahkan contoh uji untuk kata-kata penting di setiap kategori.
