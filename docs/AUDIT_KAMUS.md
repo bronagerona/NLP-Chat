@@ -116,6 +116,26 @@ Batch ini meninjau 49 entri yang semula berlabel `adverbia`. Tiga entri dipindah
 
 **Status batch 5:** 49 entri diperiksa, 3 label POS disesuaikan, 46 label dipertahankan, dan unit test ditambahkan untuk seluruh keputusan. Jumlah kamus tetap 500.
 
+
+## Audit batch 6 — adjektiva
+
+Batch ini meninjau seluruh 76 entri yang berlabel `adjektiva`. Semua entri dipertahankan sebagai adjektiva kanonis; tidak ditemukan salah klasifikasi yang cukup jelas untuk mengubah label dalam skema satu-POS proyek. Jumlah entri kamus tetap 500.
+
+| Kelompok makna | Entri | Contoh penggunaan |
+|---|---|---|
+| Ukuran/dimensi | `besar`, `kecil`, `tinggi`, `rendah`, `panjang`, `pendek`, `lebar`, `sempit`, `tebal`, `tipis` | `Rumah itu besar.`, `Jalannya sempit.` |
+| Bobot/kecepatan/kemudahan | `berat`, `ringan`, `cepat`, `lambat`, `mudah`, `sulit` | `Tas ini berat.`, `Soalnya mudah.` |
+| Usia/waktu dan suhu | `baru`, `lama`, `tua`, `muda`, `panas`, `dingin`, `hangat` | `Bajunya baru.`, `Airnya dingin.` |
+| Kondisi/kebersihan/penampilan | `basah`, `kering`, `bersih`, `kotor`, `cantik`, `indah`, `bagus`, `jelek` | `Lantainya bersih.`, `Pemandangannya indah.` |
+| Kejelasan/rasa | `jelas`, `enak`, `lezat`, `pahit`, `manis`, `asin`, `pedas` | `Penjelasannya jelas.`, `Makanannya pedas.` |
+| Perasaan/kebutuhan fisik | `senang`, `sedih`, `gembira`, `marah`, `takut`, `lapar`, `haus`, `kenyang`, `capek`, `sakit`, `sehat`, `bahagia`, `kesal`, `bosan` | `Saya senang.`, `Dia sedang lapar.` |
+| Sifat/kemampuan/status | `benar`, `baik`, `buruk`, `pintar`, `bodoh`, `rajin`, `malas`, `kaya`, `miskin`, `mahal`, `murah` | `Jawaban itu benar.`, `Anak itu rajin.` |
+| Jumlah/relasi/jarak/suasana | `penuh`, `kosong`, `sama`, `beda`, `jauh`, `ramai`, `sepi`, `aman`, `berbahaya`, `kuat`, `lemah`, `gelap`, `terang` | `Gelasnya penuh.`, `Tempat itu aman.` |
+
+**Keputusan POS:** seluruh entri tetap `adjektiva`. Beberapa kata seperti `cepat`, `lama`, `jelas`, `sama`, dan `terang` dapat muncul dengan fungsi lain menurut konteks; untuk kamus ini dipilih fungsi sifat yang paling berguna sebagai POS kanonis. `dekat` tidak termasuk batch ini karena sudah ditetapkan sebagai `preposisi` pada kamus proyek.
+
+**Status batch 6:** 76 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci semua label. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
