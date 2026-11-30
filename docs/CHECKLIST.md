@@ -53,9 +53,9 @@ Checklist:
 - [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
 - [ ] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
 - [x] Pastikan 12 kategori POS terwakili.
-- [ ] Targetkan minimal 500 entri kata yang berguna dalam percakapan sehari-hari.
+- [x] Targetkan minimal 500 entri kata yang berguna dalam percakapan sehari-hari.
 - [ ] Tambahkan contoh uji untuk kata-kata penting di setiap kategori.
-- [ ] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
+- [x] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
 
 **Kriteria selesai:** kamus valid, konsisten, mudah diperluas, dan setiap kata memiliki tepat satu POS.
 
