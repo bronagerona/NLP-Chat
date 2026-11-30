@@ -70,7 +70,7 @@ def validasi_data(data: Any, minimal_kata: int = 500) -> list[str]:
         elif pos not in POS_VALID:
             masalah.append(f"POS {pos!r} untuk {kata!r} tidak dikenal.")
 
-    pos_ditemukan = set(data.values()) & POS_VALID
+    pos_ditemukan = {pos for pos in data.values() if isinstance(pos, str)} & POS_VALID
     pos_tidak_ada = POS_VALID - pos_ditemukan
     if pos_tidak_ada:
         masalah.append(
