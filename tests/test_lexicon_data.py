@@ -30,6 +30,10 @@ class DataKamusTests(unittest.TestCase):
         for kata in ("kamar", "pintu", "meja"):
             self.assertEqual(self.kamus[kata], "nomina")
 
+    def test_seperti_dan_daripada_diklasifikasikan_sebagai_preposisi(self):
+        self.assertEqual(self.kamus["seperti"], "preposisi")
+        self.assertEqual(self.kamus["daripada"], "preposisi")
+
     def test_terima_dan_kasih_memiliki_pos_kanonis(self):
         self.assertEqual(self.kamus["terima"], "verba")
         self.assertEqual(self.kamus["kasih"], "nomina")
