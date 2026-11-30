@@ -64,6 +64,23 @@ Batch ini meninjau kata bilangan tentu, bilangan bertingkat, komponen bilangan, 
 
 **Status batch 2:** 13 entri diperiksa dan dipertahankan; unit test ditambahkan untuk memastikan semuanya tetap berlabel `numeralia`. Tidak ada perubahan jumlah atau isi entri kamus.
 
+
+## Audit batch 3 — pronomina dan kata penunjuk
+
+Batch ini meninjau 15 pronomina dan 8 kata penunjuk. Seluruh entri dipertahankan karena label POS-nya konsisten dengan skema kanonis proyek; tidak ada perubahan pada kamus.
+
+| Kelompok | Entri yang ditinjau | POS kanonis | Contoh penggunaan |
+|---|---|---|---|
+| Pronomina persona | `saya`, `aku`, `kamu`, `engkau`, `anda`, `dia`, `ia`, `beliau`, `kami`, `kita`, `mereka`, `kalian` | pronomina | `Saya melihat mereka.` |
+| Pronomina terikat | `ku`, `kau`, `mu` | pronomina | `Bukuku` mengandung bentuk `-ku`; `kaubawa` dan `rumahmu` menunjukkan bentuk terikat yang perlu ditangani pada tahap morfologi. |
+| Penunjuk | `ini`, `itu`, `tersebut` | penunjuk | `Buku itu milik saya.` |
+| Penunjuk tempat/deiksis | `sini`, `situ`, `sana` | penunjuk | `Letakkan tas di sini.` |
+| Penunjuk cara/keadaan | `begini`, `begitu` | penunjuk | `Jangan lakukan begitu.` |
+
+**Catatan implementasi:** `ku`, `kau`, dan `mu` dapat melekat pada kata lain sebagai klitik/unsur terikat. Tokenizer saat ini belum memisahkan klitik dari bentuk yang dilekatinya. Pemisahan dan analisis bentuk terikat ditunda ke tahap morphological analyzer; hal ini tidak mengubah keputusan satu POS kanonis per entri.
+
+**Status batch 3:** 23 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci label POS pronomina dan penunjuk. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
