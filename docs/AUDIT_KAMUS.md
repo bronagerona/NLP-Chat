@@ -136,6 +136,26 @@ Batch ini meninjau seluruh 76 entri yang berlabel `adjektiva`. Semua entri diper
 
 **Status batch 6:** 76 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci semua label. Jumlah kamus tetap 500.
 
+
+## Audit batch 7 — verba
+
+Batch ini meninjau 166 entri yang semula berlabel `verba`. Sebanyak 165 entri dipertahankan sebagai verba kanonis dan satu entri dipindahkan ke `adjektiva`. Jumlah entri kamus tetap 500.
+
+| Kelompok | Entri | Contoh penggunaan |
+|---|---|---|
+| Aktivitas dasar dan gerak | `makan`, `minum`, `pergi`, `datang`, `pulang`, `tidur`, `bangun`, `duduk`, `berdiri`, `jalan`, `lari`, `masuk`, `keluar`, `naik`, `turun`, `pindah` | `Saya makan.`, `Mereka pulang.` |
+| Komunikasi dan pengetahuan | `melihat`, `lihat`, `dengar`, `bicara`, `katakan`, `jawab`, `baca`, `tulis`, `tahu`, `kenal`, `pikir`, `ingat`, `lupa`, `mengerti`, `paham`, `bertanya`, `berkata`, `menjelaskan` | `Dia membaca buku.`, `Saya paham.` |
+| Keinginan/perasaan/interaksi | `ingin`, `mau`, `suka`, `cinta`, `benci`, `percaya`, `setuju`, `minta`, `tolak`, `ajak`, `undang`, `panggil`, `berharap`, `merasa` | `Saya ingin belajar.`, `Mereka setuju.` |
+| Transaksi dan benda | `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `bawa`, `buka`, `tutup`, `kirim`, `simpan`, `catat`, `pakai`, `ganti`, `pinjam`, `pesan` | `Tolong buka pintu.`, `Saya membeli buku.` |
+| Kegiatan rumah dan keseharian | `buat`, `masak`, `cuci`, `mandi`, `istirahat`, `sarapan`, `menyapu`, `mengepel`, `memotong`, `memasak`, `mencuci` | `Ibu memasak nasi.`, `Kami sarapan.` |
+| Perubahan, hasil, dan keadaan | `mulai`, `selesai`, `berhenti`, `tumbuh`, `hidup`, `mati`, `menjadi`, `menang`, `kalah`, `gagal`, `berhasil`, `kembali`, `ada`, `punya`, `memiliki` | `Acara mulai.`, `Dia berhasil.` |
+| Bentuk berimbuhan | `melihat`, `bekerja`, `bermain`, `menolong`, `mengikuti`, `menerima`, `mengembalikan`, `memperbaiki`, `mengunjungi`, `mengingatkan`, `menghitung`, `memutuskan`, `tersenyum` | `Mereka bekerja.`, `Dia tersenyum.` |
+| Modalitas/kemampuan | `bisa`, `harus`, `perlu`, `boleh`, `dapat`, `hendak`, `mau`, `ingin` | `Kamu boleh pergi.`, `Saya harus belajar.` |
+
+**Keputusan POS:** `khawatir` dipindahkan dari `verba` ke `adjektiva` karena dalam penggunaan umum kata ini menyatakan keadaan/perasaan sebagai sifat, misalnya `Saya khawatir.` Entri lain dipertahankan sebagai verba kanonis sesuai skema satu-POS proyek. Kata seperti `selesai`, `hidup`, `mati`, `suka`, dan `cinta` dapat memiliki fungsi lain dalam konteks berbeda; label di kamus tetap dipilih satu untuk kebutuhan aturan.
+
+**Status batch 7:** 166 entri diperiksa, 1 label POS disesuaikan, 165 label dipertahankan, dan unit test ditambahkan untuk mengunci seluruh keputusan. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
