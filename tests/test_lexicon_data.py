@@ -68,5 +68,17 @@ class DataKamusTests(unittest.TestCase):
                     self.assertEqual(self.kamus[kata], pos)
 
 
+    def test_adverbia_dan_kata_yang_dialihkan_memiliki_pos_kanonis(self):
+        kelompok = {
+            "adverbia": ("tidak", "bukan", "jangan", "belum", "tak", "nggak", "gak", "enggak", "ga", "sudah", "masih", "sangat", "sekali", "agak", "cukup", "terlalu", "lebih", "paling", "juga", "hanya", "cuma", "selalu", "sering", "jarang", "kadang", "pernah", "segera", "hampir", "sekarang", "nanti", "tadi", "kemarin", "besok", "lusa", "dulu", "kini", "mungkin", "pasti", "tentu", "memang", "langsung", "perlahan", "lagi", "pula", "terus", "sungguh"),
+            "adjektiva": ("benar", "baru"),
+            "verba": ("kembali",),
+        }
+        for pos, daftar_kata in kelompok.items():
+            for kata in daftar_kata:
+                with self.subTest(kata=kata, pos=pos):
+                    self.assertEqual(self.kamus[kata], pos)
+
+
 if __name__ == "__main__":
     unittest.main()
