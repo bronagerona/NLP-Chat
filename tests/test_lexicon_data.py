@@ -55,5 +55,18 @@ class DataKamusTests(unittest.TestCase):
                     self.assertEqual(self.kamus[kata], pos)
 
 
+    def test_interjeksi_verba_permintaan_kata_ingkar_dan_partikel(self):
+        kelompok = {
+            "interjeksi": ("halo", "hai", "hei", "selamat", "makasih", "maaf", "oke", "wah", "aduh", "hore", "permisi", "silakan", "astaga", "ayo", "yuk"),
+            "verba": ("tolong", "mohon"),
+            "adverbia": ("tidak", "bukan", "jangan", "belum", "tak", "nggak", "gak", "enggak", "ga"),
+            "partikel": ("saja", "aja", "sih", "dong", "kok", "deh", "lah", "kan", "ya", "pun"),
+        }
+        for pos, daftar_kata in kelompok.items():
+            for kata in daftar_kata:
+                with self.subTest(kata=kata, pos=pos):
+                    self.assertEqual(self.kamus[kata], pos)
+
+
 if __name__ == "__main__":
     unittest.main()
