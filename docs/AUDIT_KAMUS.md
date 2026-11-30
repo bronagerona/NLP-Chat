@@ -49,6 +49,21 @@ Batch ini memeriksa dua kata yang sebelumnya ditempatkan pada kategori konjungsi
 
 **Status batch 1:** dua keputusan POS diperbarui dan diberi unit test. Ini belum berarti seluruh kategori konjungsi/preposisi atau seluruh 500 entri selesai diaudit.
 
+## Audit batch 2 — numeralia dan kuantitas
+
+Batch ini meninjau kata bilangan tentu, bilangan bertingkat, komponen bilangan, dan penanda kuantitas. Tidak ada perubahan kamus pada batch ini karena klasifikasi yang ada sudah sesuai dengan keputusan POS kanonis proyek.
+
+| Entri | POS kanonis | Contoh penggunaan | Catatan |
+|---|---|---|---|
+| `satu`, `dua` | numeralia | `Saya punya dua buku.` | Bilangan tentu. |
+| `sebelas`, `belas` | numeralia | `Ada dua belas orang.` | `belas` dipertahankan sebagai komponen bilangan yang muncul sebagai token terpisah. |
+| `puluh` | numeralia | `Ada tiga puluh kursi.` | Komponen pembentuk bilangan puluhan. |
+| `pertama`, `kedua` | numeralia | `Ini kesempatan pertama.` | Bilangan tingkat/urutan. |
+| `banyak`, `sedikit` | numeralia | `Banyak orang datang.` | Kuantitas tak tentu. |
+| `semua`, `beberapa`, `setiap`, `seluruh` | numeralia | `Semua siswa hadir.` | Penanda jumlah/cakupan; dipilih sebagai numeralia dalam skema POS proyek. |
+
+**Status batch 2:** 13 entri diperiksa dan dipertahankan; unit test ditambahkan untuk memastikan semuanya tetap berlabel `numeralia`. Tidak ada perubahan jumlah atau isi entri kamus.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
