@@ -1,0 +1,247 @@
+# Checklist Pengembangan NLP-Chat
+## Rule-Based Natural Language Processing Bahasa Indonesia
+
+Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan sampai rilis. Sistem dibangun menggunakan **aturan linguistik dan kamus**, bukan model machine learning atau neural network.
+
+## Prinsip desain
+
+- [ ] Satu kata memiliki **tepat satu POS** (part of speech) di dalam kamus proyek.
+- [ ] Bentuk kata diarahkan ke lemma/bentuk dasar melalui aturan morfologi.
+- [ ] Setiap modul memiliki tugas yang jelas dan dapat diuji secara terpisah.
+- [ ] Aturan dibuat bertahap; mulai dari pola sederhana yang sering dipakai.
+- [ ] Jika suatu bentuk ambigu, tetapkan satu klasifikasi kanonis untuk proyek agar implementasi konsisten.
+- [ ] Jangan menganggap frasa yang terdiri dari beberapa kata sebagai satu token, kecuali tokenizer memang mendukung pencocokan frasa.
+
+## Alur pemrosesan
+
+`Input pengguna → Tokenizer → Normalizer → Lexical Analyzer → Morphological Analyzer → Grammar Rules → Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → Response Generator → Output`
+
+---
+
+## Tahap 1 — Persiapan proyek
+
+- [ ] Periksa struktur dan berkas yang sudah ada di repository.
+- [ ] Tetapkan struktur direktori untuk kode sumber, data, pengujian, dan dokumentasi.
+- [ ] Tetapkan versi Python dan cara menjalankan aplikasi.
+- [ ] Buat README berisi tujuan proyek dan petunjuk instalasi/penggunaan.
+- [ ] Pastikan setiap modul dapat dijalankan dan diuji secara terpisah.
+
+**Kriteria selesai:** struktur proyek jelas, instruksi menjalankan proyek tersedia, dan perubahan dapat dilacak melalui Git.
+
+## Tahap 2 — Kamus / lexicon
+
+POS yang digunakan:
+
+1. `nomina` — kata benda
+2. `verba` — kata kerja
+3. `adjektiva` — kata sifat
+4. `adverbia` — kata keterangan
+5. `pronomina` — kata ganti
+6. `penunjuk` — kata penunjuk
+7. `konjungsi` — kata hubung
+8. `preposisi` — kata depan
+9. `numeralia` — kata bilangan
+10. `interjeksi` — kata seru
+11. `partikel` — partikel
+12. `tanya` — kata tanya
+
+Checklist:
+
+- [ ] Tetapkan format data kamus yang konsisten.
+- [ ] Pastikan setiap entri memiliki satu label POS saja.
+- [ ] Periksa ejaan dan duplikasi kata.
+- [ ] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
+- [ ] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
+- [ ] Pastikan 12 kategori POS terwakili.
+- [ ] Targetkan minimal 500 entri kata yang berguna dalam percakapan sehari-hari.
+- [ ] Tambahkan contoh uji untuk kata-kata penting di setiap kategori.
+- [ ] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
+
+**Kriteria selesai:** kamus valid, konsisten, mudah diperluas, dan setiap kata memiliki tepat satu POS.
+
+## Tahap 3 — Tokenizer
+
+- [ ] Pisahkan kalimat menjadi token.
+- [ ] Tangani spasi berulang dan karakter baris baru.
+- [ ] Tangani tanda baca seperti titik, koma, tanda tanya, dan tanda seru.
+- [ ] Pertahankan bentuk token yang diperlukan untuk analisis berikutnya.
+- [ ] Tentukan perilaku untuk angka, singkatan, dan kata berhubung.
+- [ ] Tentukan apakah tanda baca menjadi token tersendiri.
+- [ ] Uji kalimat sederhana, kalimat dengan tanda baca, dan input kosong.
+
+**Kriteria selesai:** kalimat dapat dipecah menjadi urutan token secara konsisten.
+
+## Tahap 4 — Normalizer
+
+- [ ] Normalisasi huruf besar/kecil.
+- [ ] Tangani spasi berlebih.
+- [ ] Tetapkan aturan normalisasi tanda baca.
+- [ ] Buat pemetaan variasi informal yang memang ingin didukung, misalnya `nggak`, `gak`, dan `enggak`.
+- [ ] Jangan mengubah kata jika perubahan dapat menghilangkan makna.
+- [ ] Simpan bentuk asli token jika dibutuhkan untuk keluaran.
+- [ ] Uji setiap aturan normalisasi dengan contoh sebelum dan sesudah.
+
+**Kriteria selesai:** variasi penulisan yang ditargetkan dinormalisasi tanpa merusak informasi penting.
+
+## Tahap 5 — Lexical Analyzer
+
+- [ ] Cari setiap token di kamus.
+- [ ] Kembalikan kata, lemma, dan satu POS yang ditetapkan.
+- [ ] Tandai token yang tidak ditemukan sebagai `unknown` atau status setara.
+- [ ] Bedakan tanda baca dari kata biasa.
+- [ ] Tentukan cara menangani kata asing dan nama diri.
+- [ ] Buat hasil analisis yang mudah dibaca modul selanjutnya.
+- [ ] Uji token yang ditemukan dan tidak ditemukan.
+
+**Kriteria selesai:** setiap token memperoleh hasil pencarian leksikal yang konsisten.
+
+## Tahap 6 — Morphological Analyzer
+
+Bangun aturan morfologi secara bertahap.
+
+- [ ] Tentukan daftar prefiks yang didukung, misalnya `me-`, `ber-`, `ter-`, `di-`, `ke-`, dan `pe-`.
+- [ ] Tentukan daftar sufiks yang didukung, misalnya `-kan`, `-i`, dan `-an`.
+- [ ] Tentukan aturan konfiks yang akan didukung.
+- [ ] Tangani reduplikasi, misalnya `buku-buku`.
+- [ ] Tangani perubahan bentuk akibat peluluhan atau penyesuaian bunyi jika cakupannya sudah ditetapkan.
+- [ ] Kembalikan bentuk dasar/lemma dan informasi imbuhan.
+- [ ] Tetapkan prioritas aturan agar satu kata tidak diproses secara bertentangan.
+- [ ] Jangan menghapus imbuhan secara membabi buta; gunakan aturan dan pengecekan kamus.
+- [ ] Buat pengujian untuk setiap jenis imbuhan dan kasus pengecualian.
+
+**Kriteria selesai:** bentuk berimbuhan yang didukung dapat dipetakan ke bentuk dasar secara teruji.
+
+## Tahap 7 — Grammar Rules
+
+- [ ] Tetapkan simbol atau label untuk fungsi sintaksis: S (Subjek), P (Predikat), O (Objek), Pel (Pelengkap), dan K (Keterangan).
+- [ ] Definisikan pola kalimat dasar yang akan didukung.
+- [ ] Mulai dari pola sederhana seperti S-P, S-P-O, dan S-P-K.
+- [ ] Tetapkan aturan urutan kata dan kecocokan kategori.
+- [ ] Tentukan aturan untuk negasi, pertanyaan, perintah, dan penghubung antarklausa.
+- [ ] Catat batasan aturan dan contoh yang tidak didukung.
+- [ ] Buat contoh kalimat benar dan salah untuk setiap pola.
+
+**Kriteria selesai:** kumpulan aturan tata bahasa terdokumentasi dan memiliki contoh uji.
+
+## Tahap 8 — Parser
+
+- [ ] Gunakan keluaran lexical analyzer dan morphological analyzer.
+- [ ] Cocokkan urutan token dengan grammar rules.
+- [ ] Bentuk struktur kalimat atau representasi sintaksis.
+- [ ] Identifikasi subjek, predikat, objek, pelengkap, dan keterangan jika tersedia.
+- [ ] Berikan status jika kalimat tidak cocok dengan aturan.
+- [ ] Tentukan cara menangani kalimat yang hanya cocok sebagian.
+- [ ] Uji setiap pola kalimat yang telah didefinisikan.
+
+**Kriteria selesai:** parser menghasilkan struktur untuk pola kalimat yang didukung dan melaporkan kegagalan dengan jelas.
+
+## Tahap 9 — Semantic Interpreter
+
+- [ ] Terima struktur hasil parser.
+- [ ] Ambil makna/fungsi kata berdasarkan aturan dan data yang tersedia.
+- [ ] Identifikasi pelaku, tindakan, objek, waktu, tempat, dan informasi relevan lainnya.
+- [ ] Tangani negasi secara eksplisit.
+- [ ] Tangani kata rujukan sederhana seperti `ini`, `itu`, `dia`, dan `mereka` sesuai konteks yang tersedia.
+- [ ] Tentukan representasi makna internal yang konsisten.
+- [ ] Uji kalimat dengan makna berbeda, termasuk kalimat negatif dan pertanyaan.
+
+**Kriteria selesai:** informasi utama kalimat dapat diubah menjadi representasi terstruktur.
+
+## Tahap 10 — Intent Recognition
+
+- [ ] Tentukan daftar intent awal yang benar-benar diperlukan.
+- [ ] Buat aturan/pola untuk sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan.
+- [ ] Hubungkan pola intent dengan hasil analisis sintaksis dan semantik.
+- [ ] Tentukan prioritas jika beberapa aturan cocok.
+- [ ] Sediakan intent `unknown` atau fallback.
+- [ ] Buat contoh positif dan negatif untuk setiap intent.
+
+**Kriteria selesai:** input yang didukung dapat dipetakan ke intent secara konsisten.
+
+## Tahap 11 — Dialog Manager
+
+- [ ] Simpan konteks percakapan yang memang diperlukan.
+- [ ] Tentukan data apa yang perlu diingat selama satu sesi.
+- [ ] Kelola giliran percakapan.
+- [ ] Tentukan respons saat informasi pengguna belum lengkap.
+- [ ] Hubungkan pertanyaan lanjutan dengan konteks sebelumnya.
+- [ ] Tentukan kapan konteks harus direset.
+- [ ] Uji percakapan multi-giliran.
+
+**Kriteria selesai:** sistem dapat mengelola alur percakapan sederhana tanpa kehilangan konteks yang diperlukan.
+
+## Tahap 12 — Response Generator
+
+- [ ] Buat template respons untuk setiap intent.
+- [ ] Isi template menggunakan data hasil semantic interpreter dan dialog manager.
+- [ ] Variasikan respons secara terkontrol jika diperlukan.
+- [ ] Buat fallback untuk input yang tidak dikenali.
+- [ ] Pastikan respons tidak mengarang informasi yang tidak tersedia.
+- [ ] Uji kecocokan respons dengan intent dan konteks.
+
+**Kriteria selesai:** sistem menghasilkan respons yang sesuai dengan hasil analisis dan keadaan dialog.
+
+## Tahap 13 — Antarmuka chatbot
+
+- [ ] Buat antarmuka input dan output sederhana.
+- [ ] Hubungkan antarmuka dengan pipeline NLP.
+- [ ] Tampilkan respons dan pesan kesalahan dengan jelas.
+- [ ] Pastikan aplikasi dapat menerima beberapa pesan dalam satu sesi.
+- [ ] Pisahkan kode antarmuka dari logika NLP.
+- [ ] Sediakan cara menjalankan chatbot secara lokal.
+
+**Kriteria selesai:** pengguna dapat bercakap-cakap dengan sistem melalui antarmuka sederhana.
+
+## Tahap 14 — Pengujian dan evaluasi
+
+- [ ] Buat unit test untuk setiap modul.
+- [ ] Buat integration test untuk seluruh pipeline.
+- [ ] Siapkan kumpulan kalimat uji sehari-hari.
+- [ ] Uji variasi bahasa formal dan informal yang ditargetkan.
+- [ ] Uji salah ketik dan kata yang tidak ada di kamus.
+- [ ] Uji kalimat ambigu dan kalimat di luar cakupan.
+- [ ] Catat hasil yang benar, salah, dan belum didukung.
+- [ ] Perbaiki aturan berdasarkan hasil pengujian, bukan tebakan.
+- [ ] Jalankan seluruh test setiap kali ada perubahan penting.
+
+**Kriteria selesai:** pengujian dapat dijalankan ulang dan hasilnya terdokumentasi.
+
+## Tahap 15 — Optimasi dan rilis
+
+- [ ] Rapikan kode dan hilangkan duplikasi aturan.
+- [ ] Periksa pesan kesalahan dan logging.
+- [ ] Pastikan struktur data mudah dipelihara.
+- [ ] Perbarui README dan dokumentasi aturan.
+- [ ] Catat keterbatasan sistem secara jujur.
+- [ ] Buat versi/tag rilis setelah kriteria penerimaan terpenuhi.
+
+**Kriteria selesai:** proyek dapat dijalankan orang lain mengikuti dokumentasi dan memiliki batas kemampuan yang jelas.
+
+---
+
+## Kriteria penerimaan akhir
+
+- [ ] Kamus memiliki minimal 500 entri yang telah diperiksa.
+- [ ] Setiap entri memiliki tepat satu POS dari 12 kategori yang ditetapkan.
+- [ ] Tokenizer dan normalizer memiliki pengujian.
+- [ ] Analisis leksikal dan morfologi berjalan untuk aturan yang didukung.
+- [ ] Grammar rules dan parser menangani pola kalimat dasar.
+- [ ] Semantic interpreter menghasilkan representasi informasi.
+- [ ] Intent recognition, dialog manager, dan response generator terhubung.
+- [ ] Chatbot dapat menjalankan percakapan sederhana.
+- [ ] Unit test dan integration test lulus.
+- [ ] README dan dokumentasi penggunaan tersedia.
+
+## Urutan pengerjaan yang disarankan
+
+Jangan langsung membuat chatbot lengkap. Kerjakan fondasinya lebih dulu:
+
+1. Audit dan rapikan kamus.
+2. Pastikan entri kamus berupa token yang sesuai dengan kemampuan tokenizer; tangani frasa multi-kata secara eksplisit.
+3. Implementasikan tokenizer dan unit test.
+4. Implementasikan normalizer dan unit test.
+5. Lanjutkan ke lexical analyzer, lalu morphological analyzer.
+6. Setelah fondasi stabil, bangun grammar rules dan parser.
+7. Terakhir, bangun semantic interpreter sampai antarmuka chatbot.
+
+> **Catatan:** Checklist ini adalah target pengembangan. Centang setiap pekerjaan hanya setelah implementasi dan pengujiannya benar-benar selesai.
