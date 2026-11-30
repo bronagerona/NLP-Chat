@@ -61,13 +61,13 @@ Checklist:
 
 ## Tahap 3 — Tokenizer
 
-- [ ] Pisahkan kalimat menjadi token.
-- [ ] Tangani spasi berulang dan karakter baris baru.
-- [ ] Tangani tanda baca seperti titik, koma, tanda tanya, dan tanda seru.
-- [ ] Pertahankan bentuk token yang diperlukan untuk analisis berikutnya.
-- [ ] Tentukan perilaku untuk angka, singkatan, dan kata berhubung.
-- [ ] Tentukan apakah tanda baca menjadi token tersendiri.
-- [ ] Uji kalimat sederhana, kalimat dengan tanda baca, dan input kosong.
+- [x] Pisahkan kalimat menjadi token.
+- [x] Tangani spasi berulang dan karakter baris baru.
+- [x] Tangani tanda baca seperti titik, koma, tanda tanya, dan tanda seru.
+- [x] Pertahankan bentuk token yang diperlukan untuk analisis berikutnya.
+- [x] Tentukan perilaku untuk angka, singkatan, dan kata berhubung.
+- [x] Tentukan apakah tanda baca menjadi token tersendiri.
+- [x] Uji kalimat sederhana, kalimat dengan tanda baca, dan input kosong.
 
 **Kriteria selesai:** kalimat dapat dipecah menjadi urutan token secara konsisten.
 
