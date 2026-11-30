@@ -55,3 +55,9 @@ Kebijakan saat ini:
 - Kata berhubung seperti `anak-anak` dipisah menjadi tiga token.
 - Singkatan seperti `Dr.` dipisah menjadi token kata dan tanda titik.
 - Normalisasi huruf kecil dilakukan pada tahap analisis leksikal/normalizer, bukan oleh tokenizer.
+
+
+## Dokumentasi kamus
+
+- [Audit kualitas kamus](docs/AUDIT_KAMUS.md) — catatan koreksi ejaan dan POS yang sudah dilakukan.
+- [Checklist pengembangan](docs/CHECKLIST.md) — status seluruh pekerjaan proyek.
