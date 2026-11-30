@@ -38,6 +38,17 @@ Tiga entri ini menggantikan tiga bentuk gabungan tidak baku yang dihapus, sehing
 - Audit ini merupakan putaran koreksi awal. Pemeriksaan seluruh ejaan, kelaziman kosakata, dan ketepatan semua klasifikasi POS masih perlu dilakukan bertahap dengan contoh kalimat.
 - Bentuk frasa seperti `terima kasih`, `di mana`, `ke mana`, dan `dari mana` tidak dimasukkan sebagai key satu token. Pengenalan frasa dilakukan oleh modul intent atau phrase matcher di tahap berikutnya.
 
+## Audit batch 1 — kata hubung dan kata depan
+
+Batch ini memeriksa dua kata yang sebelumnya ditempatkan pada kategori konjungsi, tetapi dipilih sebagai preposisi kanonis agar fungsi yang paling relevan untuk pola frasa nominal lebih konsisten.
+
+| Entri | POS sebelumnya | POS kanonis | Contoh penggunaan | Alasan |
+|---|---|---|---|---|
+| `seperti` | konjungsi | preposisi | `Wajahnya seperti ibunya.` | Menghubungkan unsur pembanding dengan frasa nominal; dipilih sebagai preposisi untuk skema satu-POS. |
+| `daripada` | konjungsi | preposisi | `Rumah ini lebih besar daripada rumah itu.` | Menandai pembanding dalam konstruksi perbandingan; dipilih sebagai preposisi kanonis. |
+
+**Status batch 1:** dua keputusan POS diperbarui dan diberi unit test. Ini belum berarti seluruh kategori konjungsi/preposisi atau seluruh 500 entri selesai diaudit.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
