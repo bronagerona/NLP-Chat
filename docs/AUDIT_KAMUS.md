@@ -81,6 +81,22 @@ Batch ini meninjau 15 pronomina dan 8 kata penunjuk. Seluruh entri dipertahankan
 
 **Status batch 3:** 23 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci label POS pronomina dan penunjuk. Jumlah kamus tetap 500.
 
+
+## Audit batch 4 — interjeksi, kata ingkar, dan partikel
+
+Batch ini meninjau 36 entri yang berkaitan dengan ungkapan, permintaan, penyangkalan, larangan, dan partikel percakapan. Sebelas entri mendapat penyesuaian POS kanonis; jumlah entri kamus tetap 500.
+
+| Kelompok | Entri | POS kanonis | Contoh penggunaan dan alasan |
+|---|---|---|---|
+| Interjeksi | `halo`, `hai`, `hei`, `selamat`, `makasih`, `maaf`, `oke`, `wah`, `aduh`, `hore`, `permisi`, `silakan`, `astaga`, `ayo`, `yuk` | interjeksi | Ungkapan sapaan, reaksi, permintaan perhatian, atau ajakan seperti `Halo, apa kabar?` dan `Wah, bagus!`. |
+| Verba permintaan/bantuan | `tolong`, `mohon` | verba | Dipilih sebagai verba karena menyatakan tindakan meminta bantuan atau memohon, misalnya `Tolong buka pintu.` dan `Saya mohon bantuan.`. |
+| Kata ingkar/larangan | `tidak`, `bukan`, `jangan`, `belum`, `tak`, `nggak`, `gak`, `enggak`, `ga` | adverbia | Menandai penyangkalan, negasi, atau larangan, misalnya `Saya tidak tahu`, `Itu bukan milik saya`, dan `Jangan pergi`. Bentuk percakapan dipetakan ke kelas kanonis yang sama. |
+| Partikel | `saja`, `aja`, `sih`, `dong`, `kok`, `deh`, `lah`, `kan`, `ya`, `pun` | partikel | Memberi penegasan, nuansa, pembatasan, atau penekanan dalam ujaran, misalnya `Diam saja`, `Ayo dong`, dan `Saya pun setuju`. |
+
+**Keputusan POS:** sembilan bentuk negasi/larangan dipindahkan dari `partikel` ke `adverbia`. `tolong` dan `mohon` dipindahkan dari `interjeksi` ke `verba`. Keputusan ini merupakan penyederhanaan operasional untuk skema satu-POS proyek; fungsi pragmatis dalam kalimat tetap dapat dikenali oleh aturan tingkat frasa/intent.
+
+**Status batch 4:** 36 entri diperiksa, 11 label POS disesuaikan, dan unit test ditambahkan untuk mengunci seluruh kelompok. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
