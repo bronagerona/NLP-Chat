@@ -1,0 +1,39 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KAMUS_PATH = ROOT / "data" / "kamus.json"
+
+
+class DataKamusTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with KAMUS_PATH.open("r", encoding="utf-8") as file:
+            cls.kamus = json.load(file)
+
+    def test_jumlah_entri_tepat_500(self):
+        self.assertEqual(len(self.kamus), 500)
+
+    def test_setiap_entri_memiliki_satu_label_pos_string(self):
+        self.assertTrue(all(isinstance(pos, str) for pos in self.kamus.values()))
+
+    def test_bentuk_tanya_gabungan_tidak_dimasukkan(self):
+        for kata in ("dimana", "kemana", "darimana"):
+            self.assertNotIn(kata, self.kamus)
+
+    def test_kata_waktu_diklasifikasikan_sebagai_nomina(self):
+        self.assertEqual(self.kamus["siang"], "nomina")
+        self.assertEqual(self.kamus["malam"], "nomina")
+
+    def test_kata_inti_tambahan_tersedia(self):
+        for kata in ("kamar", "pintu", "meja"):
+            self.assertEqual(self.kamus[kata], "nomina")
+
+    def test_terima_dan_kasih_memiliki_pos_kanonis(self):
+        self.assertEqual(self.kamus["terima"], "verba")
+        self.assertEqual(self.kamus["kasih"], "nomina")
+
+
+if __name__ == "__main__":
+    unittest.main()
