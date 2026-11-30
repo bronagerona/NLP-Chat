@@ -1,6 +1,7 @@
 import json
-import re
 from pathlib import Path
+
+from src.tokenizer import tokenisasi
 
 KAMUS_PATH = Path(__file__).parent / "data" / "kamus.json"
 
@@ -11,23 +12,18 @@ def muat_kamus():
         return json.load(file)
 
 
-def tokenisasi(teks):
-    """Pisahkan teks menjadi token kata dan tanda baca."""
-    return re.findall(r"[\w]+|[^\w\s]", teks.lower(), flags=re.UNICODE)
-
-
 def analisis_leksikal(token, kamus):
     """Ambil satu POS tetap untuk setiap kata yang terdaftar."""
     return {
         "kata": token,
-        "pos": kamus.get(token, "tidak_dikenal")
+        "pos": kamus.get(token.lower(), "tidak_dikenal")
     }
 
 
 def analisis(teks, kamus):
     hasil = []
     for token in tokenisasi(teks):
-        if token.isalnum() or "_" in token:
+        if token and token[0].isalnum():
             hasil.append(analisis_leksikal(token, kamus))
         else:
             hasil.append({"kata": token, "pos": "tanda_baca"})
