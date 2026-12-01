@@ -16,7 +16,7 @@ class Chatbot:
         self.kamus = kamus if kamus is not None else muat_kamus()
         self.konteks = konteks_baru()
 
-    def kirim(self, teks):
+    def kirim(self, teks, variasi_realisasi=0):
         if not isinstance(teks, str):
             raise TypeError("Pesan harus berupa string.")
         if not teks.strip():
@@ -32,7 +32,8 @@ class Chatbot:
         )
         self.konteks = hasil_dialog["konteks"]
         hasil_respons = buat_respons(
-            hasil_intent, hasil_semantik, hasil_dialog
+            hasil_intent, hasil_semantik, hasil_dialog,
+            variasi_realisasi=variasi_realisasi,
         )
         return {
             "respons": hasil_respons["respons"],
