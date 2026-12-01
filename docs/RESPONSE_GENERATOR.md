@@ -1,25 +1,27 @@
-# Response Generator — Tahap 12 dan integrasi Knowledge Base
+# Response Generator — Tahap 12 dan penguatan Tahap 16
 
 ## Tujuan
 
-Response Generator mengubah intent dan status konteks menjadi balasan deterministik. Integrasi Tahap 15 menambahkan hasil Knowledge Retrieval sebagai sumber jawaban faktual yang eksplisit.
+Response Generator membentuk balasan dari hasil Intent Recognition, Semantic Interpreter, dan Dialog Manager. Modul ini tidak melakukan pencarian pengetahuan dan tidak mengakses Knowledge Base.
 
 ## Antarmuka
 
-`buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None, hasil_pengetahuan=None)`
+`buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None)`
 
-Jika intent adalah `pertanyaan` dan hasil pengetahuan berstatus `ditemukan`, generator menyampaikan jawaban record dan path sumbernya. Jika hasil berstatus `ambigu`, generator meminta pengguna memperjelas topik. Jika tidak ditemukan, generator tidak membuat fakta dan tetap menggunakan respons aman sebelumnya.
+## Perilaku saat ini
 
-## Prioritas
+- Klarifikasi didahulukan jika hasil semantik parsial atau Dialog Manager meminta klarifikasi.
+- Tujuh intent awal masih memiliki template dasar sebagai perilaku sementara.
+- Intent yang tidak dikenali menggunakan fallback.
+- Pertanyaan tidak dijawab dengan mengambil record Knowledge Base.
+- Respons faktual tidak boleh dikarang jika frame semantik dan pengetahuan yang diizinkan tidak menyediakan dasar jawaban.
 
-1. Pertanyaan dengan satu hasil Knowledge Base yang ditemukan dijawab dari record bersumber.
-2. Pertanyaan dengan beberapa hasil tertinggi yang imbang meminta klarifikasi.
-3. Jika tidak ada pengetahuan yang cocok, aturan klarifikasi parser/dialog dan template pertanyaan tetap berlaku.
-4. Intent percakapan lain tetap memakai template Tahap 12.
+## Arah pengembangan Tahap 16
+
+Template intent bukan target akhir. Generator akan dikembangkan agar menggunakan unsur frame semantik (pelaku, predikat, objek, pelengkap, keterangan, polaritas, jenis ujaran) dan konteks dialog untuk membentuk respons yang sesuai isi percakapan. Perubahan dilakukan bertahap dan disertai integration test.
 
 ## Batas dukungan
 
-- Generator tidak melakukan pencarian sendiri; retrieval dilakukan oleh modul terpisah.
-- Generator tidak menganggap konteks dialog sebagai fakta.
-- Jawaban faktual hanya berasal dari record yang memiliki metadata sumber.
-- Pencarian awal berbasis kata kunci, bukan semantic search.
+- Respons komposisional belum diimplementasikan sepenuhnya.
+- Konteks dialog yang belum jelas tidak boleh dipaksakan menjadi rujukan.
+- Generator tidak mengarang fakta atau menyimpulkan informasi yang tidak didukung sistem.
