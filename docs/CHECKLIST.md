@@ -119,6 +119,8 @@ Bangun aturan morfologi secara bertahap.
 - [x] Kenali proklitik `ku-` dan `kau-` jika sisa bentuk dapat diverifikasi ke kamus.
 - [x] Kenali enklitik `-ku`, `-mu`, dan `-nya` pada kata dasar maupun bentuk berimbuhan yang didukung.
 - [x] Uji bentuk klitik palsu agar tidak dipaksakan menjadi lemma.
+- [ ] Dukung dan uji kombinasi imbuhan bertingkat melalui pencarian lemma bertahap dengan batas kedalaman.
+- [ ] Pastikan klitik terluar diproses sebelum imbuhan pada sisa bentuk.
 
 **Kriteria selesai:** cakupan imbuhan awal dapat memetakan bentuk yang didukung ke lemma kamus secara teruji. **Status: reduplikasi penuh identik dan pola morfofonemik nasal yang diuji telah diimplementasikan. Bentuk ulang berbeda, perubahan bunyi di luar cakupan aturan, serta pola yang memerlukan konteks leksikal tetap dinyatakan belum didukung; tidak ditebak.**
 
