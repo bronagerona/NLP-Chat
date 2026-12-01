@@ -1,144 +1,97 @@
-# Kebijakan Identitas Lema, Sense, dan Verifikasi Gloss — v2
+# Kebijakan Makna Utama Leksikal — v2
 
-**Status:** keputusan desain untuk butir 1.3; menjadi dasar rancangan skema pada butir 1.6. Belum ada data sense runtime atau implementasi.
-**Cakupan:** identitas lema, granularitas sense, ambiguitas, status verifikasi, dan asal gloss.
-**Batas:** tidak mengubah `data/kamus.json`, Parser, Semantic Interpreter, Knowledge Base/Retrieval, korpus, atau anotasi gold.
+**Status:** keputusan koreksi atas implementasi butir 3.5.
+**Prinsip wajib:** tepat satu lemma → tepat satu POS → tepat satu makna utama.
+**Cakupan:** dataset makna leksikal terpisah untuk 550 lemma kanonis NLP-Chat.
 
-## 1. Prinsip sumber kebenaran
+## 1. Sumber kebenaran
 
-1. `data/kamus.json` tetap menjadi sumber kebenaran untuk **keberadaan lema dan satu POS proyek**. Lapisan semantik leksikal hanya merujuk lema yang sudah ada; tidak menambah lema atau mengubah POS.
-2. Lapisan semantik leksikal adalah data linguistik, bukan Knowledge Base, bukan basis fakta dunia, dan bukan penyedia jawaban percakapan.
-3. Satu lema dapat memiliki beberapa sense. Sense adalah unit makna leksikal yang cukup stabil untuk membedakan penggunaan, bukan setiap variasi konteks.
-4. Tidak ada sense, gloss, kelas semantik, atau kerangka argumen yang boleh dikarang hanya untuk mengisi skema. Nilai yang belum didukung harus kosong/berstatus belum diverifikasi.
-5. Data hanya boleh memengaruhi penetapan peran semantik di runtime bila sense berstatus `verified`; status lain hanya untuk kurasi dan evaluasi.
+1. `data/kamus.json` adalah satu-satunya sumber kebenaran untuk daftar lemma dan satu POS proyek.
+2. Lapisan semantik leksikal hanya boleh memuat lemma yang sudah ada di kamus. Tidak boleh menambah lemma atau POS kedua.
+3. Setiap lemma memiliki tepat satu makna utama. Tidak ada multi-sense, homonim paralel, daftar kandidat makna, atau pemilihan antar-sense dalam model data proyek.
+4. Makna utama dipilih sebagai makna yang paling lazim dan berguna dalam percakapan bahasa Indonesia sehari-hari.
+5. Jika sebuah kata mempunyai makna lain, makna lain tersebut tidak dimasukkan sebagai sense tambahan. Sistem menggunakan satu makna utama yang stabil.
+6. Makna/gloss disusun sebagai rumusan editorial internal berdasarkan pengetahuan linguistik umum. Pengisian tidak mensyaratkan pencarian atau verifikasi KBBI, korpus, atau sumber eksternal.
+7. Lapisan ini adalah data linguistik, bukan Knowledge Base, bukan basis fakta dunia, dan bukan penyedia jawaban percakapan.
 
-## 2. Identitas lema dan lexeme
+## 2. Identitas lemma dan POS
 
-- `lemma` harus sama persis dengan bentuk lema kanonis pada `data/kamus.json` (huruf kecil, bentuk dasar sesuai kamus proyek).
-- `pos` harus sama persis dengan satu POS yang tercatat untuk lema tersebut. Lapisan ini tidak boleh mengoreksi atau memberi POS kedua.
-- `lexeme_id` adalah ID stabil untuk satu unit leksikal. Format rekomendasi: `<lemma>#<pos>#<nomor>`, misalnya `makan#verba#1`. ID tidak berubah ketika gloss atau urutan data diperbarui dan tidak boleh dipakai ulang.
-- Jika satu bentuk lema/POS memiliki dua homonim yang secara leksikal tidak berhubungan, keduanya dapat menjadi dua record lexeme dengan lemma dan POS sama tetapi `lexeme_id` berbeda. Pemisahan homonim memerlukan bukti leksikografis/linguistik, bukan tebakan otomatis.
-- Nama diri, singkatan, bentuk turunan, frasa multi-kata, dan token unknown tidak otomatis dimasukkan sebagai lema. Statusnya mengikuti kebijakan kamus dan Lexicon Admission yang terpisah.
+- Setiap record harus cocok tepat dengan satu key pada `data/kamus.json`.
+- Field `pos` harus sama persis dengan POS kanonis dari kamus.
+- Satu lemma hanya boleh muncul satu kali dalam dataset.
+- ID lemma stabil dan mengikuti format `<lemma>#<pos>#1`.
+- Tidak boleh membuat record kedua untuk lemma/POS yang sama, termasuk untuk homonim atau makna figuratif.
 
-## 3. Granularitas dan identitas sense
+## 3. Kontrak satu makna utama
 
-- Setiap lexeme memiliki satu atau lebih sense. `sense_id` stabil dan unik dalam repository; format rekomendasi: `<lexeme_id>:s<nomor>`, misalnya `makan#verba#1:s1`.
-- Nomor sense hanya bertambah. Menambahkan sense baru tidak boleh mengubah ID sense lama atau menomori ulang sense yang sudah dipakai.
-- Buat sense terpisah jika ada perbedaan makna leksikal yang konsisten dan relevan bagi interpretasi, misalnya perbedaan kelas semantik, kerangka argumen/peran, batas seleksi peserta, atau parafrasa inti yang tidak dapat disatukan tanpa kehilangan informasi.
-- Pertahankan dalam satu sense jika perbedaannya hanya variasi konteks, register, intensitas, atau nuansa yang tidak mengubah perilaku semantik yang dibutuhkan sistem.
-- Makna figuratif/konvensional dapat menjadi sense terpisah jika didukung pemakaian berulang dan memiliki makna yang cukup stabil. Pemakaian kreatif satu kali tidak otomatis menjadi sense.
-- Ungkapan idiomatik atau kolokasi tidak otomatis menjadi sense lema tunggal; perlu kebijakan frasa tersendiri bila kelak didukung parser.
-- Jika bukti belum dapat memutuskan apakah dua pemakaian merupakan satu sense atau dua sense, simpan sebagai kandidat belum diputuskan; jangan pilih secara paksa.
+Setiap record lemma memiliki satu objek `sense` tunggal, bukan array `senses`.
 
-## 4. Aturan pemilihan sense dan ambiguitas
+Field makna:
+- `sense_id`: ID stabil, format `<lexeme_id>:s1`.
+- `gloss`: definisi ringkas dalam Bahasa Indonesia tentang makna yang paling lazim.
+- `semantic_class`: daftar label kelas semantik bila berguna; boleh kosong.
+- `argument_frames`: pola peran argumen bila sudah dapat dirumuskan; boleh kosong.
+- `usage_constraints`: batas pemakaian yang relevan; boleh kosong.
+- `lexical_relations`: relasi leksikal terpilih bila berguna; boleh kosong.
+- `examples`: contoh buatan yang sederhana; boleh kosong.
 
-Setiap predikat/mention leksikal yang membutuhkan sense menyimpan:
-- `sense_id`: ID sense yang dipilih, atau null;
-- `sense_status`: `selected`, `undetermined`, atau `ambiguous`;
-- `sense_candidates`: daftar ID kandidat hanya untuk status ambiguous, jika kandidat memiliki dukungan;
-- `evidence_refs`: rujukan bukti yang mendukung pilihan.
+Gloss harus:
+- menyatakan makna inti, bukan sekadar mengulang lemma;
+- ringkas, operasional, dan mudah dipahami;
+- mengutamakan pemakaian umum dalam percakapan;
+- tidak memasukkan fakta ensiklopedis, instruksi dialog, atau jawaban template;
+- tidak mengklaim mencakup semua makna kata.
 
-Aturan:
-1. Pilih sense hanya jika konteks sintaksis, kerangka argumen, konstruksi, dan konteks wacana cukup membedakan satu kandidat.
-2. Jika beberapa sense masih mungkin dan masing-masing didukung, gunakan `ambiguous`; jangan pilih sense paling sering tanpa bukti distribusi yang relevan.
-3. Jika tidak ada sense terverifikasi atau bukti tidak cukup, gunakan `undetermined`.
-4. Sense draft/reviewed tidak boleh diperlakukan sebagai sense terpilih yang pasti oleh runtime.
-5. Sense yang dipilih tidak boleh menciptakan argumen yang tidak hadir, memperbaiki parse yang gagal, atau menambah fakta dunia.
+Contoh adalah contoh buatan proyek kecuali secara eksplisit dinyatakan lain. Jangan menyebut contoh buatan sebagai kutipan korpus.
 
-## 5. Kebijakan gloss
+## 4. Pemakaian oleh sistem
 
-- Gloss ditulis ringkas dalam Bahasa Indonesia dan menjelaskan makna inti sense secara operasional.
-- Gloss merupakan **rumusan editorial proyek sendiri**, bukan salinan definisi kamus. Jika merujuk definisi sumber, catat sumbernya dan parafrasekan; jangan menyalin definisi panjang atau contoh berhak cipta.
-- Satu gloss harus cukup membedakan sense berdekatan. Hindari gloss melingkar yang hanya mengulang lema.
-- Gloss bukan respons chatbot dan tidak boleh berisi instruksi dialog, fakta ensiklopedis, atau jawaban template.
-- Jika makna belum dapat dirumuskan tanpa spekulasi, gloss tetap null dan sense tidak dapat berstatus verified.
+1. Untuk lemma yang dikenali, sistem mengambil satu makna utama secara langsung melalui lemma dan POS kanonis.
+2. Tidak ada status `ambiguous` yang timbul karena beberapa sense dalam lemma yang sama.
+3. Tidak ada `sense_candidates`, `evidence_refs`, atau `bukti_membedakan` dalam kontrak pemilihan makna.
+4. Status unknown/undetermined hanya relevan bila token tidak dapat dipetakan ke lemma kanonis atau data maknanya belum tersedia; bukan karena kompetisi antar-sense.
+5. Makna utama tidak boleh mengarang argumen yang tidak ada dalam parse, mengubah fungsi sintaksis, atau menambahkan fakta dunia.
+6. Integrasi runtime tetap mengikuti antrean checklist tersendiri; koreksi data ini tidak otomatis mengaktifkan KB/Retrieval.
 
-## 6. Hierarki sumber dan bukti
+## 5. Pengisian 550 lemma
 
-Gunakan beberapa jenis bukti dengan fungsi yang berbeda:
+- Dataset diisi bertahap dalam batch kecil agar perubahan dapat diaudit dan tidak bergantung pada satu sesi percakapan panjang.
+- Setiap batch hanya boleh menambahkan satu gloss utama untuk lemma yang belum terisi.
+- Validator memeriksa cakupan, keunikan lemma, kecocokan POS, dan tepat satu objek sense per lemma.
+- Target akhir butir pengisian adalah 550 dari 550 lemma, tanpa mengubah `data/kamus.json`.
+- Kualitas gloss adalah rumusan linguistik internal yang dapat diperbaiki melalui Git history; tidak diberi klaim verifikasi KBBI.
 
-1. **KBBI Daring resmi** — rujukan utama untuk lema, kelas kata, dan definisi leksikografis Bahasa Indonesia. Catat entri/URL dan tanggal akses. KBBI Daring dikelola Badan Pengembangan dan Pembinaan Bahasa; isi KBBI dilindungi hak cipta, sehingga definisi tidak disalin mentah ke repository.
-2. **Korpus Indonesia (Koin) dan korpus terkurasi** — bukti pemakaian nyata, pola kolokasi, variasi konteks, dan contoh autentik. Korpus membantu menguji penggunaan, tetapi frekuensi kemunculan saja tidak menetapkan definisi atau sense.
-3. **Karya linguistik/kamus khusus yang kredibel** — bukti tambahan untuk terminologi, kelas semantik, valensi, dan pembedaan sense. Catat bibliografi/URL/edisi/halaman.
-4. **Korpus proyek dan contoh buatan yang ditinjau** — bukti kecocokan dengan konstruksi yang benar-benar didukung NLP-Chat. Contoh buatan harus diberi label `constructed`, bukan diklaim sebagai kutipan korpus.
-5. **Usulan internal** — hanya kandidat awal; tidak cukup untuk status verified tanpa pemeriksaan terhadap sumber lain atau peninjauan linguistik yang terdokumentasi.
-
-KBBI dan Koin memiliki fungsi berbeda: KBBI menjadi rujukan leksikografis, sedangkan Koin menjadi bukti penggunaan berbasis korpus. Jangan menganggap salah satunya menggantikan yang lain.
-
-## 7. Status verifikasi dan jejak audit
-
-Status yang diperbolehkan:
-- `draft`: kandidat baru; belum diperiksa.
-- `reviewed`: gloss/sense telah diperiksa terhadap bukti, tetapi belum memenuhi semua syarat verifikasi atau masih perlu validasi.
-- `verified`: definisi, identitas, POS, dan bukti memadai; boleh dipakai oleh runtime sesuai kerangka argumennya.
-- `rejected`: kandidat ditolak; disimpan dalam riwayat kurasi bila diperlukan agar tidak diajukan ulang tanpa alasan baru.
-- `deprecated`: pernah dipakai tetapi dinonaktifkan; ID lama tidak dihapus atau digunakan ulang.
-
-Untuk setiap sense, simpan sekurang-kurangnya:
-- jenis sumber, judul/penerbit atau identitas korpus;
-- URL atau identitas bibliografi/record;
-- tanggal akses atau versi/edisi sumber;
-- bagian/entri/halaman atau ID contoh yang menjadi bukti;
-- catatan alasan pembedaan sense;
-- status verifikasi dan catatan tinjauan.
-
-Identitas pribadi peninjau tidak diwajibkan dalam data semantik; bila perlu audit kontribusi, gunakan metadata commit Git. Perubahan status harus tercatat di Git history.
-
-## 8. Bentuk data konseptual
-
-Bentuk ini rekomendasi untuk spesifikasi skema berikutnya, bukan file runtime yang dibuat pada butir ini:
+## 6. Bentuk data normatif
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "lexemes": [
     {
       "lexeme_id": "makan#verba#1",
       "lemma": "makan",
       "pos": "verba",
-      "senses": [
-        {
-          "sense_id": "makan#verba#1:s1",
-          "gloss": null,
-          "semantic_class": [],
-          "argument_frames": [],
-          "usage_constraints": [],
-          "lexical_relations": [],
-          "examples": [],
-          "verification": {
-            "status": "draft",
-            "evidence_refs": [],
-            "review_note": null
-          }
-        }
-      ]
+      "sense": {
+        "sense_id": "makan#verba#1:s1",
+        "gloss": "Memasukkan makanan ke dalam tubuh untuk memperoleh energi dan zat gizi.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
     }
-  ],
-  "sources": []
+  ]
 }
 ```
 
-- `lexemes` berupa daftar agar homonim dengan ejaan dan POS sama dapat dipisahkan tanpa menduplikasi/mengubah kamus utama.
-- `sources` menjadi katalog rujukan; setiap bukti memakai ID sumber yang stabil.
-- `semantic_class`, `argument_frames`, `usage_constraints`, dan `lexical_relations` boleh kosong. Pengisian bertahap harus mengikuti bukti dan taksonomi peran semantik yang disepakati pada butir 1.2.
-- Contoh tidak boleh menjadi dialog atau jawaban template.
+Tidak ada katalog sumber eksternal atau metadata verifikasi wajib. `semantic_class`, `argument_frames`, `usage_constraints`, `lexical_relations`, dan `examples` boleh kosong ketika belum diperlukan.
 
-## 9. Keputusan desain butir 1.3
+## 7. Batas dan larangan
 
-Arahan pengguna untuk melanjutkan setelah urutan kerja dan rekomendasi dijelaskan ditafsirkan sebagai persetujuan atas kebijakan konservatif berikut:
-1. Identitas lema mengikuti tepat satu entri lemma/POS di `data/kamus.json`; identitas lexeme dan sense memiliki ID stabil terpisah.
-2. Satu lema dapat memiliki banyak sense; homonim yang terbukti dapat dipisah menjadi lexeme terpisah dengan lemma/POS sama.
-3. Sense dipisah berdasarkan perbedaan makna yang stabil dan relevan bagi interpretasi, bukan setiap variasi konteks.
-4. Pemilihan sense memiliki status eksplisit dan boleh tetap ambiguous/undetermined.
-5. Gloss ditulis sebagai parafrasa editorial proyek, tidak menyalin definisi sumber.
-6. KBBI Daring resmi menjadi rujukan leksikografis utama; Koin/korpus terkurasi menjadi bukti penggunaan; sumber linguistik kredibel dan korpus proyek menjadi bukti pendukung.
-7. Hanya status verified boleh digunakan runtime; status dan evidence refs wajib diaudit.
-
-## 10. Sumber rujukan kebijakan
-
-- KBBI VI Daring, Tentang Kami: https://kbbi.kemendikdasmen.go.id/Beranda/TentangKami
-- KBBI VI Daring, Beranda (status pemutakhiran dan pengelola): https://kbbi.kemendikdasmen.go.id/Beranda/Index
-- Badan Pengembangan dan Pembinaan Bahasa, layanan Korpus Indonesia (Koin): https://badanbahasa.kemendikdasmen.go.id/layanan
-- Badan Pengembangan dan Pembinaan Bahasa, Laporan Kinerja 2023 (deskripsi Koin sebagai korpus dari berbagai sumber tulis/lisan): https://pusbanglin.kemendikdasmen.go.id/sakip/65_Laporan_Kinerja_Tahun_2023.pdf
-
-**Batas pekerjaan:** butir 1.3 menetapkan kebijakan desain. Tidak menambah entri/sense, tidak membuat file data runtime, tidak mengubah kamus 550 lema/12 POS, tidak mengubah KB/Retrieval, kode, parser, anotasi gold, atau korpus. Butir 1.3 dapat dicentang sebagai keputusan desain; butir 1.4–1.6 tetap harus diselesaikan sebelum spesifikasi implementasi disahkan.
+- Jangan mengubah jumlah 550 lemma atau 12 kategori POS.
+- Jangan membuat lebih dari satu POS atau satu makna utama untuk sebuah lemma.
+- Jangan mengisi makna sekunder, homonim, atau perluasan figuratif sebagai sense tambahan.
+- Jangan mewajibkan KBBI, korpus, bukti eksternal, atau proses verifikasi per lemma.
+- Jangan mengintegrasikan Knowledge Base/Retrieval ke runtime.
+- Jangan menyatakan gloss sebagai definisi resmi KBBI atau hasil verifikasi eksternal.
