@@ -9,8 +9,8 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `f23e25de2246c3914ead61d7cae72807b98a81a1` |
-| Workflow run | `46564685204` |
+| Commit yang diuji | `11562e806181e123cc604f1c098bf8fe23a12f87` |
+| Workflow run | `46566220788` |
 | Job | `validate` |
 | Validasi kamus | Lulus |
 | Unit test | **157 lulus** |
@@ -69,7 +69,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_parser.py` | 8 | 55 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
-| **Total** | | **153** |
+| **Total** | | **157** |
 
 ## Cara memperbarui rekap
 
@@ -91,3 +91,15 @@ grep -Rho '^[[:space:]]*def test_' tests --include='test_*.py' | wc -l
 ```
 
 Catatan: perintah di atas menghitung definisi test method, bukan jumlah seluruh subtest yang dieksekusi. Hasil CI tetap menjadi acuan kelulusan.
+
+## Pekerjaan Tahap 8 yang masih tertunda
+
+Snapshot CI 157 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
+
+- Audit valensi `nyanyi` ditunda karena lema objek alami `lagu` belum tersedia di kamus.
+- Audit valensi `main` ditunda karena lema objek alami `bola` belum tersedia; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar.
+- Audit valensi `parkir` masih direncanakan dan belum boleh dicatat sebagai selesai sebelum contoh yang sesuai diuji.
+
+Kamus tetap 500 entri. Kata yang belum ada tidak boleh disisipkan ke korpus atau contoh uji seolah-olah sudah tersedia di kamus. Penambahan lema harus melalui prosedur Lexicon Admission dan persetujuan terlebih dahulu.
+
+**Status Tahap 8: masih berlangsung.** Snapshot CI di atas menunjukkan kondisi teknis pada commit yang diuji, bukan pernyataan bahwa seluruh pekerjaan Tahap 8 telah tuntas.
