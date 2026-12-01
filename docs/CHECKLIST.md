@@ -1,7 +1,7 @@
 # Checklist Pengembangan NLP-Chat
 ## Rule-Based Natural Language Processing Bahasa Indonesia
 
-Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan sampai rilis. Sistem dibangun menggunakan **aturan linguistik dan kamus**, bukan model machine learning atau neural network. Untuk pencatatan rutin progres dan hasil pengujian, cukup perbarui dokumen checklist ini dan `docs/REKAP_PENGUJIAN.md`; README tidak perlu diubah setiap kali ada perubahan jumlah atau status test.
+Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan hingga peningkatan kemampuan percakapan. Sistem dibangun menggunakan **aturan linguistik dan kamus**, bukan model machine learning atau neural network. Untuk pencatatan rutin progres dan hasil pengujian, cukup perbarui dokumen checklist ini dan `docs/REKAP_PENGUJIAN.md`; README tidak perlu diubah setiap kali ada perubahan jumlah atau status test.
 
 ## Prinsip desain
 
@@ -347,16 +347,22 @@ Pengujian ini mengukur kemampuan sistem memahami dan menanggapi percakapan baru,
 
 **Kriteria selesai:** kemampuan percakapan bebas dalam cakupan rule-based yang disepakati telah diuji lintas giliran; batas dukungan dan hasilnya terdokumentasi, serta seluruh regresi lulus CI. **Status: Tahap 17 selesai untuk lima sesi dan jenis interaksi yang diuji; ini bukan klaim percakapan bebas tanpa batas.**
 
-## Tahap 18 — Optimasi dan rilis
+## Tahap 18 — Pengembangan Lanjutan Kemampuan Percakapan
 
-- [ ] Rapikan kode dan hilangkan duplikasi aturan.
-- [ ] Periksa pesan kesalahan dan logging.
-- [ ] Pastikan struktur data mudah dipelihara.
-- [ ] Perbarui README dan dokumentasi aturan.
-- [ ] Catat keterbatasan sistem secara jujur.
-- [ ] Buat versi/tag rilis setelah kriteria penerimaan terpenuhi.
+Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi percakapan Bahasa Indonesia berdasarkan pipeline NLP yang sudah ada. **Tahap ini bukan tahap rilis.** Tidak ada pembuatan versi/tag rilis. Kamus utama tetap 550 lema dan tidak boleh diubah tanpa persetujuan eksplisit.
 
-**Kriteria selesai:** proyek dapat dijalankan orang lain mengikuti dokumentasi dan memiliki batas kemampuan yang jelas.
+- [ ] **Audit cakupan pipeline terhadap kamus 550 lema.** Petakan lema/POS yang sudah dan belum dapat digunakan secara tepat oleh morfologi, parser, dan semantik. Catat temuan berdasarkan hasil uji; jangan mengubah data/kamus.json.
+  - Kriteria: tersedia laporan cakupan yang menunjukkan kategori/lema dan pola yang berhasil, parsial, atau belum didukung; audit tidak mengubah isi maupun jumlah kamus.
+- [ ] **Identifikasi dan lengkapi pola bahasa yang belum didukung.** Prioritaskan pola morfologi dan sintaksis yang dapat dibangun dari lema yang sudah ada; setiap pola baru harus memiliki contoh positif, negatif, dan batas dukungan.
+  - Kriteria: aturan yang dipilih terdokumentasi dan memiliki unit test pipeline; sistem menolak atau menandai pola di luar cakupan tanpa menebak.
+- [ ] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
+  - Kriteria: perilaku baru dibuktikan dengan pengujian multi-giliran; referen atau makna yang ambigu tidak dipaksakan.
+- [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
+  - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
+- [ ] **Verifikasi generator respons tetap komposisional.** Uji variasi makna dan struktur baru agar respons dibangun dari frame semantik serta konteks, bukan template intent atau retrieval Knowledge Base.
+  - Kriteria: pengujian membuktikan isi respons mengikuti frame/konteks, tidak memilih balasan dari label intent, dan tidak mengarang fakta yang tidak tersedia.
+
+**Kriteria selesai:** kemampuan tambahan yang dipilih berdasarkan audit telah diimplementasikan dan diuji melalui pipeline serta percakapan multi-giliran; seluruh regresi lulus CI; keterbatasan yang tersisa dicatat. Tahap ini tidak menetapkan target rilis dan tidak mengizinkan perubahan kamus tanpa persetujuan.
 
 ---
 
@@ -387,6 +393,6 @@ Jangan langsung membuat chatbot lengkap. Kerjakan fondasinya lebih dulu:
 6. Setelah fondasi stabil, bangun grammar rules dan parser.
 7. Bangun semantic interpreter, intent recognition sebagai pendukung pemahaman, dialog manager, lalu response generator komposisional tanpa dialog template; hubungkan ke antarmuka chatbot.
 8. Pertahankan Knowledge Base dan Knowledge Retrieval sebagai modul terpisah; jangan jadikan retrieval mesin jawaban percakapan.
-9. Uji percakapan bebas lintas giliran, perbaiki temuan, lalu lakukan optimasi dan persiapan rilis.
+9. Uji percakapan bebas lintas giliran, audit keterbatasan, lalu tingkatkan kemampuan NLP berdasarkan temuan uji. Rilis bukan sasaran Tahap 18.
 
 > **Catatan:** Checklist ini adalah target pengembangan. Centang setiap pekerjaan hanya setelah implementasi dan pengujiannya benar-benar selesai.
