@@ -186,3 +186,14 @@ Pengujian mencakup unit test generator atas frame yang telah diperkaya Dialog Ma
 Ditambahkan integration test pipeline untuk dua pasangan masukan bermakna setara dengan bentuk predikat berbeda: `Aku nyanyi lagu.` / `Aku menyanyikan lagu.` dan `Aku main bola.` / `Aku bermain bola.`. Kedua bentuk pada setiap pasangan harus lolos Parser dan Semantic Interpreter, lalu menghasilkan respons yang sama. GitHub Actions **completed / success** pada commit `c5879c27c3be513ff4490345cda44b49f43ad9fa`, workflow run `46599541421`; validasi kamus berhasil dan **262 test lulus**.
 
 Pengujian ini membuktikan kesetaraan pada variasi morfologis yang diuji, bukan variasi pola sintaksis yang berbeda. Karena pola sintaksis alternatif untuk makna setara belum tersedia/teruji pada parser, butir terakhir checklist Tahap 12 tetap terbuka. Tahap 12 belum selesai.
+
+
+## Pembaruan Tahap 12 — Kesetaraan struktur aktif-pasif (1 Desember 2026)
+
+Parser kini mendukung konstruksi pasif beragen eksplisit dengan pola `S-P-A`, misalnya `Surat ditulis oleh aku.`. Morphological Analyzer harus memetakan verba berprefiks `di-` ke lemma verba transitif di kamus. Semantic Interpreter memetakan frasa agen `oleh` menjadi pelaku dan subjek pasif menjadi pasien/objek, sehingga pasangan `Aku tulis surat.` dan `Surat ditulis oleh aku.` menghasilkan frame peran serta respons yang setara. Kapitalisasi awal pelaku dan objek dinormalkan pada tahap realisasi agar perbedaan posisi sintaksis tidak mengubah teks respons.
+
+Batas yang diuji secara eksplisit: pasif tanpa agen, misalnya `Surat ditulis.`, tetap berstatus `sebagian`; sistem tidak menebak pelaku. Kamus 550 lema dan POS tidak diubah. Percobaan CI pertama menemukan perbedaan kapitalisasi pada respons aktif/pasif; perbaikan generator dicatat sebagai butir checklist tersendiri, lalu diuji ulang.
+
+GitHub Actions **completed / success** pada commit dokumentasi `880d2ec1e5ca4d8ab78a3de9acfe2fc207e980e0`, workflow run `46600469017`; validasi kamus berhasil dan **266 test lulus**. Pengujian baru meliputi parser pasif beragen, penolakan kecocokan penuh untuk pasif tanpa agen, normalisasi peran semantik, dan kesetaraan respons aktif-pasif.
+
+**Status pekerjaan aktif-pasif Tahap 12:** implementasi dan pengujian cakupan awal selesai. Pengujian variasi sintaksis lain dan penggabungan variasi sintaksis dengan konteks multi-giliran masih terbuka; Tahap 12 belum dinyatakan selesai.
