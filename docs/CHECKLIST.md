@@ -357,6 +357,7 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - Kriteria: aturan yang dipilih terdokumentasi dan memiliki unit test pipeline; sistem menolak atau menandai pola di luar cakupan tanpa menebak.
   - [x] Audit prioritas pola tanya yang dapat dibangun dari lema kamus yang sudah ada; ruang lingkup dan kasus negatif dicatat di `docs/AUDIT_POLA_BAHASA_TAHAP_18_2.md`. Audit ini belum mengubah implementasi.
   - [ ] Implementasikan dan uji pertanyaan waktu `bila`, alasan `mengapa/kenapa`, cara `bagaimana`, serta lokasi/tujuan/asal `di/ke/dari mana` melalui pipeline parser dan semantik. Pertanyaan jumlah `berapa` tetap ditunda.
+  - [ ] Uji alur Chatbot untuk pertanyaan baru: respons harus menyebut target yang dipahami dan menyatakan informasi belum tersedia tanpa mengarang jawaban atau mengambilnya dari Knowledge Base.
 - [ ] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
   - Kriteria: perilaku baru dibuktikan dengan pengujian multi-giliran; referen atau makna yang ambigu tidak dipaksakan.
 - [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
