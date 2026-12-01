@@ -877,3 +877,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Semua entri mempertahankan lemma dan POS yang sudah ada; hanya field `makna` yang diisi.
 - Setelah batch: **380/550 makna terisi, 170 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46694707977](https://github.com/bronagerona/NLP-Chat/actions/runs/46694707977) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 8 — 3.5.8.8 (entri 381–430)
+
+- Diisi 50 makna untuk nomina `minggu` sampai `meja`, penunjuk `demikian`, preposisi `lewat`, numeralia `lusin` sampai `triliun`, adjektiva `rawan`, nomina `alat` sampai `masalah`, dan verba `ajar` sampai `pinjam`.
+- Definisi dibuat satu per lemma sesuai POS tetap; hanya field `makna` yang diisi.
+- Setelah batch: **430/550 makna terisi, 120 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46695036879](https://github.com/bronagerona/NLP-Chat/actions/runs/46695036879) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
