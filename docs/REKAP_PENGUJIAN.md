@@ -35,7 +35,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
 | 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan pronominal, dan hubungan antarklausa | `tests/test_semantic_interpreter.py` | **16** |
-| 10 — Intent Recognition | Tujuh intent awal, fallback, prioritas pola, integrasi bukti parser/semantik, dan validasi input | `tests/test_intent_recognition.py` | **18** |\n| 11–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
+| 10 — Intent Recognition | Tujuh intent awal, fallback, prioritas pola, integrasi bukti parser/semantik, dan validasi input | `tests/test_intent_recognition.py` | **18** |
+| 11–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
 | | **TOTAL** | **13 file pengujian** | **210** |
 
 ### Ringkasan per tahap
@@ -50,7 +51,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 8: 67 (58 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
 - Tahap 9: 16
-- Tahap 10: 18\n- Tahap 11–15: 0
+- Tahap 10: 18
+- Tahap 11–15: 0
 
 **Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 18 = 210 test method.**
 
@@ -76,7 +78,8 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_lexicon_admission.py` | Persiapan | 10 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
 | `tests/test_semantic_interpreter.py` | 9 | 16 |
-| **Total** | | **192** |
+| `tests/test_intent_recognition.py` | 10 | 18 |
+| **Total** | | **210** |
 
 ## Cara memperbarui rekap
 
@@ -109,4 +112,6 @@ Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali
 
 **Status Tahap 8: selesai.** Seluruh pola yang disepakati, audit valensi, korpus uji pipeline, dan regresi telah diimplementasikan serta lulus CI. Sebanyak 22 verba yang belum memiliki bukti valensi tetap ditandai belum diklasifikasikan dan tidak diberi objek secara otomatis.
 
-**Status Tahap 9: selesai untuk cakupan awal.** Semantic Interpreter mengubah struktur parser menjadi frame makna, mencatat negasi dan jenis kalimat, mempertahankan hubungan antarklausa, serta menandai rujukan pronominal yang belum dapat diselesaikan tanpa konteks dialog. Sebanyak 16 test khusus Tahap 9 termasuk dalam total pengujian.\n\n**Status Tahap 10: selesai untuk tujuh intent awal.** Intent Recognition mengenali sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan, serta menyediakan fallback `unknown`. Sebanyak 18 test khusus Tahap 10 termasuk dalam total 210 test yang lulus.
+**Status Tahap 9: selesai untuk cakupan awal.** Semantic Interpreter mengubah struktur parser menjadi frame makna, mencatat negasi dan jenis kalimat, mempertahankan hubungan antarklausa, serta menandai rujukan pronominal yang belum dapat diselesaikan tanpa konteks dialog. Sebanyak 16 test khusus Tahap 9 termasuk dalam total pengujian.
+
+**Status Tahap 10: selesai untuk tujuh intent awal.** Intent Recognition mengenali sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan, serta menyediakan fallback `unknown`. Sebanyak 18 test khusus Tahap 10 termasuk dalam total 210 test yang lulus.
