@@ -13,7 +13,9 @@ Intent Recognition memetakan ujaran ke tujuan komunikasi berdasarkan pola ekspli
 - `bukti`: token atau jenis kalimat yang menjadi dasar keputusan.
 - `alasan`: keterangan aturan yang cocok.
 
-## Daftar intent awal
+## Daftar intent awal (implementasi lama, menunggu refaktor Tahap 16)
+
+Audit arsitektur 1 Desember 2026 memutuskan bahwa `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak perlu menjadi kategori intent tersendiri karena saat ini terutama digunakan untuk memilih template balasan. `sapaan` dibatasi untuk pembuka awal. `pertanyaan` dan `permintaan` dipertahankan sementara sebagai sinyal fungsi ujaran; `unknown` menandai pola yang belum dikenali. Label sosial lama masih muncul pada implementasi saat ini dan akan dihapus saat refaktor Tahap 16; jangan menganggap dokumentasi keputusan ini sebagai bukti bahwa kode sudah berubah.
 
 | Intent | Pola yang didukung |
 |---|---|
