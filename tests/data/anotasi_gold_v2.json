@@ -183,14 +183,14 @@
           ],
           "parser_function_set_verified_by_existing_test": true,
           "token_spans_available": false
-        },
-        "context_target": {
-          "topic_predicate_lemma": [
-            "makan"
-          ],
-          "reference_expectation": "not_required",
-          "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
         }
+      },
+      "context_target_v2": {
+        "topic_predicate_lemma": [
+          "makan"
+        ],
+        "reference_expectation": "not_required",
+        "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
       }
     },
     {
@@ -406,14 +406,14 @@
           ],
           "parser_function_set_verified_by_existing_test": true,
           "token_spans_available": false
-        },
-        "context_target": {
-          "topic_predicate_lemma": [
-            "baca"
-          ],
-          "reference_expectation": "not_required",
-          "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
         }
+      },
+      "context_target_v2": {
+        "topic_predicate_lemma": [
+          "baca"
+        ],
+        "reference_expectation": "not_required",
+        "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
       }
     },
     {
@@ -648,14 +648,14 @@
           ],
           "parser_function_set_verified_by_existing_test": true,
           "token_spans_available": false
-        },
-        "context_target": {
-          "topic_predicate_lemma": [
-            "minum"
-          ],
-          "reference_expectation": "not_required",
-          "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
         }
+      },
+      "context_target_v2": {
+        "topic_predicate_lemma": [
+          "minum"
+        ],
+        "reference_expectation": "not_required",
+        "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
       }
     },
     {
@@ -736,11 +736,11 @@
           "parser_functions": [],
           "parser_function_set_verified_by_existing_test": true,
           "token_spans_available": false
-        },
-        "context_target": {
-          "reference_expectation": "not_required",
-          "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
         }
+      },
+      "context_target_v2": {
+        "reference_expectation": "not_required",
+        "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
       }
     },
     {
@@ -916,21 +916,21 @@
           ],
           "parser_function_set_verified_by_existing_test": true,
           "token_spans_available": false
-        },
-        "context_target": {
-          "topic_predicate_lemma": [
-            "tidur"
-          ],
-          "reference_expectation": "resolved",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak",
-              "source_history_turn": 1
-            }
-          ],
-          "runtime_context_note": "Resolusi merupakan target gold bila riwayat diputar berurutan; belum diuji sebagai eksekusi runtime pada tes integritas dataset."
         }
+      },
+      "context_target_v2": {
+        "topic_predicate_lemma": [
+          "tidur"
+        ],
+        "reference_expectation": "resolved",
+        "entities": [
+          {
+            "entity_id": "e1",
+            "surface": "Anak",
+            "source_history_turn": 1
+          }
+        ],
+        "runtime_context_note": "Resolusi merupakan target gold bila riwayat diputar berurutan; belum diuji sebagai eksekusi runtime pada tes integritas dataset."
       }
     },
     {
@@ -1121,24 +1121,24 @@
           ],
           "parser_function_set_verified_by_existing_test": true,
           "token_spans_available": false
-        },
-        "context_target": {
-          "topic_predicate_lemma": [
-            "tidur"
-          ],
-          "reference_expectation": "ambiguous",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak"
-            },
-            {
-              "entity_id": "e2",
-              "surface": "ibu"
-            }
-          ],
-          "runtime_context_note": "Target gold ambigu; Dialog Manager v1 saat ini tidak mempertahankan kandidat setelah giliran dengan S dan O eksplisit, sehingga state runtime diperkirakan unresolved, bukan ambiguous. Ini hasil inspeksi kode, bukan eksekusi tes konteks record ini."
         }
+      },
+      "context_target_v2": {
+        "topic_predicate_lemma": [
+          "tidur"
+        ],
+        "reference_expectation": "ambiguous",
+        "entities": [
+          {
+            "entity_id": "e1",
+            "surface": "Anak"
+          },
+          {
+            "entity_id": "e2",
+            "surface": "ibu"
+          }
+        ],
+        "runtime_context_note": "Target gold ambigu; Dialog Manager v1 saat ini tidak mempertahankan kandidat setelah giliran dengan S dan O eksplisit, sehingga state runtime diperkirakan unresolved, bukan ambiguous. Ini hasil inspeksi kode, bukan eksekusi tes konteks record ini."
       }
     }
   ],
