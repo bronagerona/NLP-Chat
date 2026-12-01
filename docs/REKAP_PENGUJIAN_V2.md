@@ -827,3 +827,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Audit diff pada commit `23d7f28fbeaaae10e5d9345bcd70747d2323cda1` memastikan perubahan hanya pada field `makna` untuk indeks 31–80; field lemma, POS, urutan, dan jumlah entri tidak berubah.
 - Setelah batch: **80/550 makna terisi, 470 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46692034182](https://github.com/bronagerona/NLP-Chat/actions/runs/46692034182) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 2 — 3.5.8.2 (entri 81–130)
+
+- Diisi 50 makna untuk lemma numeralia `dua` sampai `seluruh`, interjeksi `halo` sampai `yuk`, serta adverbia penyangkalan `tidak` sampai `ga`.
+- Setiap entri hanya mengubah field `makna`; lemma dan POS dipertahankan. Tidak ada makna kedua atau field tambahan.
+- Setelah batch: **130/550 makna terisi, 420 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46692486159](https://github.com/bronagerona/NLP-Chat/actions/runs/46692486159) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
