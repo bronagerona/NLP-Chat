@@ -117,7 +117,7 @@ Gunakan satu entri per perubahan yang diuji:
 - Baseline awal v2 (saat peta dibuat): **326 test method**, 19 file test; CI menjalankan 326 test dan seluruhnya lulus.
 - Setelah tes guard isolasi KB/Retrieval, baseline menjadi 327 test method. Setelah enam tes integritas anotasi gold ditambahkan, baseline terkini menjadi **333 test method pada 20 file**; CI akhir menjalankan 333 test, 333 lulus, 0 gagal ([workflow 46628892411](https://github.com/bronagerona/NLP-Chat/actions/runs/46628892411)).
 - Kamus tervalidasi: 550 lema dan 12 POS.
-- Perubahan kode v2 sejauh ini terbatas pada satu tes guard statis untuk menjaga isolasi penuh Knowledge Base/Retrieval; tidak ada perubahan perilaku runtime. Pekerjaan rancangan dan anotasi semantik tetap dokumentasi/data evaluasi, belum implementasi.
+- Perubahan kode v2 sejauh ini hanya menambah satu tes guard statis untuk isolasi penuh Knowledge Base/Retrieval dan enam tes integritas anotasi gold; tidak ada perubahan perilaku runtime. Pekerjaan rancangan semantik tetap dokumentasi, belum implementasi.
 - Semua area pengembangan pada matriks tetap terbuka sampai pekerjaan dirinci, diimplementasikan, diuji, dan dicatat dengan bukti CI.
 - Tidak ada rilis/tag yang dibuat atau direncanakan otomatis.
 
