@@ -155,3 +155,24 @@ Jangan mencatat rahasia akun, token, password, atau data pribadi yang tidak dipe
 - Performa dan stabilitas Termux dapat berbeda menurut perangkat, versi Android, versi Python, dan kondisi aplikasi. Catat lingkungan aktual; jangan menganggap hasil satu perangkat mewakili semua perangkat.
 - Jika Android menghentikan proses atau terminal terputus, tandai sesi sebagai terganggu dan ulangi dari sesi baru. Jangan menggabungkan konteks dari dua proses.
 - Hasil manual pada Termux melengkapi, bukan menggantikan, unit test dan CI. Satu sesi berhasil tidak membuktikan percakapan bebas panjang atau kesiapan game.
+
+## Verifikasi runbook terhadap kode dan tes — 8.2.5
+
+| Langkah/perilaku di runbook | Implementasi aktual | Bukti tes atau batas |
+|---|---|---|
+| Runner percakapan | `src/chat_interface.py` menjalankan `jalankan()`; modul membuat `Chatbot` bila tidak disuntikkan | `python -m src.chat_interface` sesuai blok `__main__` |
+| Pemrosesan ujaran | `jalankan()` memanggil `bot.kirim(teks)` | Tes integrasi Chatbot dan tes antarmuka di `tests/test_chatbot.py` |
+| Reset | Perintah `reset` memanggil `bot.reset()` | `test_perintah_reset_dan_eof`, `test_reset_setelah_konteks_terisi_menghapus_semua_konteks`, `test_reset_mengawali_sesi_baru` |
+| Keluar normal | Perintah `keluar` mengakhiri loop | `test_antarmuka_menerima_beberapa_pesan_dan_keluar` |
+| EOF/interrupt | `EOFError` dan `KeyboardInterrupt` ditangani sebagai akhir sesi | EOF diuji di `test_perintah_reset_dan_eof`; cabang KeyboardInterrupt diverifikasi melalui kode, belum ada bukti uji perangkat |
+| Input kosong | Chatbot mengembalikan envelope `input_kosong` dengan pesan yang ditampilkan antarmuka | Tes envelope input kosong di `tests/test_chatbot.py`; input kosong tidak menambah giliran |
+| Fragmen sosial tanpa respons | Antarmuka menampilkan metadata fungsi ujaran bila `respons` null | Tes multi-pesan mengonfirmasi `Terima kasih` dikenali tetapi respons null; ini bukan dialog berhasil |
+| Diagnostik morfologi | `main.py` berhenti setelah Morphological Analyzer | Audit alur `main.py`; bukan runner percakapan |
+
+### Hasil verifikasi
+
+- Perintah dan perilaku yang ditulis pada runbook sesuai struktur kode saat ini.
+- Tes otomatis tersedia untuk beberapa pesan, reset, keluar, EOF, input kosong, error input, dan fragmen sosial.
+- Tes otomatis tidak membuktikan aplikasi berjalan pada versi Android/Termux tertentu. Cabang KeyboardInterrupt juga belum diuji secara interaktif pada perangkat.
+- CI kode yang menjadi bukti untuk suite pipeline/antarmuka: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — sukses, 449 tes lulus dan validasi kamus 550 lemma/12 POS lulus.
+- Kesimpulan 8.2.5 adalah verifikasi statis terhadap implementasi dan tes repository, bukan sertifikasi kompatibilitas semua perangkat Termux.
