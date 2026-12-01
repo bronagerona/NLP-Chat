@@ -58,7 +58,7 @@ Checklist:
 - [x] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
 - [x] Pastikan 12 kategori POS terwakili.
 - [x] Tetapkan target tepat 500 entri kata dasar/lema leksikal yang berguna dalam percakapan sehari-hari.
-- [ ] Siapkan korpus kalimat uji terpisah untuk menguji pipeline; jangan jadikan kalimat uji sebagai kamus atau sumber kosakata.
+- [x] Siapkan korpus kalimat uji terpisah untuk menguji pipeline; jangan jadikan kalimat uji sebagai kamus atau sumber kosakata.
 - [x] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
 
 **Kriteria selesai:** kamus valid, konsisten, berisi tepat 500 lemma/kata dasar yang relevan, dan setiap kata memiliki tepat satu POS. **Status: 94 bentuk turunan telah dihapus, delapan lema leksikal telah ditinjau dan diputuskan, serta validator mewajibkan tepat 500 entri.**
@@ -159,8 +159,9 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Implementasikan serta uji kalimat majemuk dua klausa dengan `dan`, `atau`, `tetapi`, `karena`, `jika`, dan `kalau` pada pola yang didukung.
 - [x] Implementasikan serta uji variasi negasi yang ditetapkan: `tidak`, `tak`, `belum`, `bukan`, dan `jangan`, termasuk penolakan negasi ganda dan posisi yang salah.
 - [x] Tetapkan daftar verba transitif, intransitif, dan verba berpelengkap secara eksplisit; uji objek baru hanya dengan nomina yang tersedia di kamus.
+- [x] Siapkan korpus uji pipeline terpisah dan jalankan seluruh kasusnya melalui `parse_teks` tanpa menjadikan korpus sebagai sumber entri kamus.
 
-**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, dan aturan valensi verba eksplisit telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
+**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, dan korpus uji pipeline terpisah telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
 
 ## Tahap 9 — Semantic Interpreter
 
