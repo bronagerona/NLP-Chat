@@ -34,7 +34,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
-| 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan pronominal, dan hubungan antarklausa | `tests/test_semantic_interpreter.py` | **16** |\n| 10–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
+| 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan pronominal, dan hubungan antarklausa | `tests/test_semantic_interpreter.py` | **16** |
+| 10–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
 | | **TOTAL** | **12 file pengujian** | **192** |
 
 ### Ringkasan per tahap
@@ -48,7 +49,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 7: 0 test method khusus
 - Tahap 8: 67 (58 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
-- Tahap 9: 16\n- Tahap 10–15: 0
+- Tahap 9: 16
+- Tahap 10–15: 0
 
 **Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 = 192 test method.**
 
@@ -73,7 +75,8 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_pipeline_integration.py` | 8 | 6 |
 | `tests/test_lexicon_admission.py` | Persiapan | 10 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
-| **Total** | | **176** |
+| `tests/test_semantic_interpreter.py` | 9 | 16 |
+| **Total** | | **192** |
 
 ## Cara memperbarui rekap
 
@@ -104,4 +107,6 @@ Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi.
 
 Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali oleh Lexical Analyzer dan Morphological Analyzer; 48 pola Parser lulus, sedangkan dua konjungsi dikenali tetapi pola sintaksisnya belum didukung. Pengujian awal menggunakan salinan kamus di memori. Setelah persetujuan, 50 lema telah ditambahkan ke kamus utama sehingga totalnya 550 entri. Semua 50 lema kandidat kini tersedia di kamus utama dengan satu POS per lema. Penambahan berikutnya tetap harus melalui prosedur Lexicon Admission dan persetujuan terlebih dahulu.
 
-**Status Tahap 8: selesai.** Seluruh pola yang disepakati, audit valensi, korpus uji pipeline, dan regresi telah diimplementasikan serta lulus CI. Sebanyak 22 verba yang belum memiliki bukti valensi tetap ditandai belum diklasifikasikan dan tidak diberi objek secara otomatis.\n\n**Status Tahap 9: selesai untuk cakupan awal.** Semantic Interpreter mengubah struktur parser menjadi frame makna, mencatat negasi dan jenis kalimat, mempertahankan hubungan antarklausa, serta menandai rujukan pronominal yang belum dapat diselesaikan tanpa konteks dialog. Sebanyak 16 test khusus Tahap 9 termasuk dalam total 192 test yang lulus.
+**Status Tahap 8: selesai.** Seluruh pola yang disepakati, audit valensi, korpus uji pipeline, dan regresi telah diimplementasikan serta lulus CI. Sebanyak 22 verba yang belum memiliki bukti valensi tetap ditandai belum diklasifikasikan dan tidak diberi objek secara otomatis.
+
+**Status Tahap 9: selesai untuk cakupan awal.** Semantic Interpreter mengubah struktur parser menjadi frame makna, mencatat negasi dan jenis kalimat, mempertahankan hubungan antarklausa, serta menandai rujukan pronominal yang belum dapat diselesaikan tanpa konteks dialog. Sebanyak 16 test khusus Tahap 9 termasuk dalam total 192 test yang lulus.
