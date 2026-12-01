@@ -460,6 +460,29 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["unsur"][-1]["fungsi"], "O")
         self.assertEqual(hasil["unsur"][-1]["lemma"], ["apa"])
 
+    def test_pertanyaan_jumlah_berapa_dengan_frasa_objek(self):
+        for teks, nomina in (
+            ("Kamu punya berapa buku?", "buku"),
+            ("Dia membeli berapa roti?", "roti"),
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_jumlah")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][-1]["fungsi"], "O")
+                self.assertEqual(hasil["unsur"][-1]["lemma"], ["berapa", nomina])
+
+    def test_pertanyaan_jumlah_berapa_menolak_frasa_tidak_lengkap(self):
+        for teks in (
+            "Kamu punya berapa?",
+            "Berapa buku?",
+            "Kamu tidur berapa buku?",
+            "Kamu punya berapa bagus?",
+        ):
+            with self.subTest(teks=teks):
+                self.assertNotEqual(self.analisis(teks)["status"], "cocok")
+
     def test_pertanyaan_waktu_kapan(self):
         hasil = self.analisis("Kapan dia pergi?")
         self.assertEqual(hasil["status"], "cocok")
