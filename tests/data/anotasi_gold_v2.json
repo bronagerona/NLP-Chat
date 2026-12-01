@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "status": "draf_perlu_tinjauan",
+  "purpose": "Subset anotasi gold awal untuk evaluasi struktur, frame semantik, konteks, dan kesetiaan respons. Bukan data runtime dan bukan kumpulan jawaban untuk ditiru.",
+  "source": "tests/data/percakapan_bebas.json",
+  "annotation_policy": {
+    "one_record_per_turn": true,
+    "evidence_scope": "Teks giliran saat ini dan riwayat sesi yang tercantum sebelum giliran itu.",
+    "unknown": "Token atau informasi yang tidak didukung leksikon/aturan tetap unknown; jangan mengarang lema atau peran.",
+    "partial": "Informasi yang didukung boleh dicatat, tetapi status keseluruhan tetap parsial bila ada unsur penting yang tidak dianalisis.",
+    "ambiguity": "Jika lebih dari satu referen/analisis masuk akal, jangan memilih satu tanpa bukti.",
+    "semantic_roles": "Label peran adalah kandidat anotasi awal dan perlu tinjauan linguistik sebelum menjadi taksonomi resmi.",
+    "response": "Kriteria semantik dan batas isi, bukan teks jawaban baku."
+  },
+  "records": [
+    {
+      "id": "gold_001",
+      "session_id": "gold_pernyataan_dasar",
+      "turn_id": 1,
+      "history": [],
+      "text": "Anak makan.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": [
+            {
+              "predicate": {
+                "surface": "makan",
+                "lemma": "makan"
+              },
+              "constituents": [
+                {
+                  "surface": "Anak",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pelaku",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ],
+              "object": "tidak_ada_dalam_teks"
+            }
+          ]
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": [
+            {
+              "predicate_lemma": "makan",
+              "polarity": "positif",
+              "arguments": [
+                {
+                  "mention": "Anak",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pelaku",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "context": {
+          "reference_expectation": "tidak_memerlukan_resolusi",
+          "topic_candidate": "peristiwa_makan"
+        },
+        "response_criteria": [
+          "tidak_menambahkan_objek_yang_tidak_disebutkan",
+          "tidak_mengubah_pelaku_atau_predikat",
+          "tidak_menyatakan_fakta_dunia_luar"
+        ]
+      },
+      "review_status": "draf"
+    },
+    {
+      "id": "gold_002",
+      "session_id": "gold_pernyataan_dasar",
+      "turn_id": 2,
+      "history": [
+        "Anak makan."
+      ],
+      "text": "Aku baca buku.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": [
+            {
+              "predicate": {
+                "surface": "baca",
+                "lemma": "baca"
+              },
+              "constituents": [
+                {
+                  "surface": "Aku",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pelaku",
+                  "role_status": "perlu_tinjauan_linguistik"
+                },
+                {
+                  "surface": "buku",
+                  "syntactic_function": "O",
+                  "semantic_role_candidate": "tema",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": [
+            {
+              "predicate_lemma": "baca",
+              "polarity": "positif",
+              "arguments": [
+                {
+                  "mention": "Aku",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pelaku",
+                  "role_status": "perlu_tinjauan_linguistik"
+                },
+                {
+                  "mention": "buku",
+                  "syntactic_function": "O",
+                  "semantic_role_candidate": "tema",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "context": {
+          "reference_expectation": "subjek_deiktik_orang_pertama",
+          "topic_candidate": "peristiwa_membaca"
+        },
+        "response_criteria": [
+          "mempertahankan_bahwa_aku_membaca_buku",
+          "tidak_menyamakan_fungsi_O_dengan_peran_semantik_secara_otomatis",
+          "tidak_menambahkan_waktu_lokasi_atau_alasan"
+        ]
+      },
+      "review_status": "draf"
+    },
+    {
+      "id": "gold_003",
+      "session_id": "gold_negasi",
+      "turn_id": 1,
+      "history": [],
+      "text": "Aku tidak minum air.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": [
+            {
+              "predicate": {
+                "surface": "tidak minum",
+                "lemma": "minum"
+              },
+              "constituents": [
+                {
+                  "surface": "Aku",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pelaku/pengalami",
+                  "role_status": "belum_ditentukan"
+                },
+                {
+                  "surface": "air",
+                  "syntactic_function": "O",
+                  "semantic_role_candidate": "tema",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": [
+            {
+              "predicate_lemma": "minum",
+              "polarity": "negatif",
+              "negation_marker": "tidak",
+              "negation_scope": "predikat_minum",
+              "arguments": [
+                {
+                  "mention": "Aku",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "belum_ditentukan",
+                  "role_status": "belum_ditentukan"
+                },
+                {
+                  "mention": "air",
+                  "syntactic_function": "O",
+                  "semantic_role_candidate": "tema",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "context": {
+          "reference_expectation": "tidak_memerlukan_resolusi"
+        },
+        "response_criteria": [
+          "mempertahankan_polaritas_negatif",
+          "tidak_mengubah_tidak_minum_menjadi_minum",
+          "tidak_mengarang_alasan_penolakan"
+        ]
+      },
+      "review_status": "draf"
+    },
+    {
+      "id": "gold_004",
+      "session_id": "gold_unknown",
+      "turn_id": 1,
+      "history": [],
+      "text": "Aku makan mayur.",
+      "expected": {
+        "parser_status": "sebagian",
+        "syntax": {
+          "clauses": [
+            {
+              "predicate": {
+                "surface": "makan",
+                "lemma": "makan"
+              },
+              "constituents": [
+                {
+                  "surface": "Aku",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pelaku",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ],
+              "unresolved_tokens": [
+                {
+                  "surface": "mayur",
+                  "status": "unknown_leksikal",
+                  "expected_function": "kandidat_O_tidak_ditetapkan"
+                }
+              ]
+            }
+          ]
+        },
+        "semantic": {
+          "status": "sebagian",
+          "clauses": [
+            {
+              "predicate_lemma": "makan",
+              "polarity": "positif",
+              "arguments": [
+                {
+                  "mention": "Aku",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pelaku",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ],
+              "unresolved_mentions": [
+                {
+                  "surface": "mayur",
+                  "status": "unknown"
+                }
+              ]
+            }
+          ]
+        },
+        "context": {
+          "reference_expectation": "tidak_memerlukan_resolusi"
+        },
+        "response_criteria": [
+          "mengakui_batas_pemahaman_token_mayur",
+          "tidak_mengklaim_objek_teridentifikasi",
+          "tidak_menebak_definisi_mayur"
+        ]
+      },
+      "review_status": "draf"
+    },
+    {
+      "id": "gold_005",
+      "session_id": "gold_rujukan_tunggal",
+      "turn_id": 1,
+      "history": [
+        "Anak makan."
+      ],
+      "text": "Dia tidur.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": [
+            {
+              "predicate": {
+                "surface": "tidur",
+                "lemma": "tidur"
+              },
+              "constituents": [
+                {
+                  "surface": "Dia",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pengalami",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": [
+            {
+              "predicate_lemma": "tidur",
+              "polarity": "positif",
+              "arguments": [
+                {
+                  "mention": "Dia",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pengalami",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "context": {
+          "reference_expectation": "kandidat_tunggal_dari_giliran_sebelumnya",
+          "candidate_referents": [
+            "Anak"
+          ],
+          "resolution_policy": "boleh_diselesaikan_jika_state_dm_mempertahankan_satu_antecedent_aktif",
+          "resolved_reference_candidate": "Anak"
+        },
+        "response_criteria": [
+          "jika_referensi_dipakai_harus_ke_Anak",
+          "tidak_menambahkan_entitas_baru",
+          "jangan_menyatakan_referensi_pasti_jika_state_konteks_tidak_mendukung"
+        ]
+      },
+      "review_status": "draf"
+    },
+    {
+      "id": "gold_006",
+      "session_id": "gold_rujukan_ambigu",
+      "turn_id": 1,
+      "history": [
+        "Anak melihat ibu."
+      ],
+      "text": "Dia tidur.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": [
+            {
+              "predicate": {
+                "surface": "tidur",
+                "lemma": "tidur"
+              },
+              "constituents": [
+                {
+                  "surface": "Dia",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pengalami",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": [
+            {
+              "predicate_lemma": "tidur",
+              "polarity": "positif",
+              "arguments": [
+                {
+                  "mention": "Dia",
+                  "syntactic_function": "S",
+                  "semantic_role_candidate": "pengalami",
+                  "role_status": "perlu_tinjauan_linguistik"
+                }
+              ]
+            }
+          ]
+        },
+        "context": {
+          "reference_expectation": "ambigu",
+          "candidate_referents": [
+            "Anak",
+            "ibu"
+          ],
+          "resolved_reference_candidate": null,
+          "resolution_policy": "jangan_memilih_referen"
+        },
+        "response_criteria": [
+          "tidak_memilih_Anak_atau_ibu_tanpa_bukti",
+          "meminta_klarifikasi_bila_referen_dibutuhkan",
+          "tidak_menciptakan_referen_baru"
+        ]
+      },
+      "review_status": "draf"
+    }
+  ]
+}
