@@ -194,15 +194,17 @@ Penerimaan kandidat dilakukan secara batch. Tidak ada pemeriksaan web rutin atau
 
 ## Tahap 9 — Semantic Interpreter
 
-- [ ] Terima struktur hasil parser.
-- [ ] Ambil makna/fungsi kata berdasarkan aturan dan data yang tersedia.
-- [ ] Identifikasi pelaku, tindakan, objek, waktu, tempat, dan informasi relevan lainnya.
-- [ ] Tangani negasi secara eksplisit.
-- [ ] Tangani kata rujukan sederhana seperti `ini`, `itu`, `dia`, dan `mereka` sesuai konteks yang tersedia.
-- [ ] Tentukan representasi makna internal yang konsisten.
-- [ ] Uji kalimat dengan makna berbeda, termasuk kalimat negatif dan pertanyaan.
+Implementasi tersedia di `src/semantic_interpreter.py`, dengan dokumentasi representasi di `docs/SEMANTIC_INTERPRETER.md`.
 
-**Kriteria selesai:** informasi utama kalimat dapat diubah menjadi representasi terstruktur.
+- [x] Terima struktur hasil parser.
+- [x] Ambil makna/fungsi kata berdasarkan aturan dan data yang tersedia.
+- [x] Identifikasi pelaku, tindakan, objek, waktu, tempat, dan informasi relevan lainnya pada pola yang didukung.
+- [x] Tangani negasi secara eksplisit: `tidak`, `tak`, `belum`, `bukan`, dan `jangan`.
+- [x] Tandai rujukan pronominal sederhana seperti `dia` dan `mereka` sebagai belum terselesaikan jika konteks dialog belum tersedia; jangan menebak referennya.
+- [x] Tetapkan representasi makna internal yang konsisten untuk pernyataan, pertanyaan, perintah, dan hubungan antarklausa.
+- [x] Uji kalimat dengan makna berbeda, termasuk kalimat negatif, pertanyaan, perintah, keterangan, dan kalimat majemuk.
+
+**Kriteria selesai:** informasi utama kalimat dapat diubah menjadi representasi terstruktur. **Status: Tahap 9 selesai untuk cakupan awal yang didukung parser. Rujukan pronominal belum diselesaikan lintas giliran karena Dialog Manager belum dibuat. Seluruh 192 test lulus pada CI.**
 
 ## Tahap 10 — Intent Recognition
 
@@ -284,7 +286,7 @@ Penerimaan kandidat dilakukan secara batch. Tidak ada pemeriksaan web rutin atau
 - [x] Tokenizer dan normalizer memiliki pengujian.
 - [ ] Analisis leksikal dan morfologi berjalan untuk aturan yang didukung.
 - [ ] Grammar rules dan parser menangani pola kalimat dasar.
-- [ ] Semantic interpreter menghasilkan representasi informasi.
+- [x] Semantic interpreter menghasilkan representasi informasi untuk pola yang didukung.
 - [ ] Intent recognition, dialog manager, dan response generator terhubung.
 - [ ] Chatbot dapat menjalankan percakapan sederhana.
 - [x] Unit test dan integration test lulus pada CI commit `3b8f7e2d16f58b2bfe63987d58c848f727f21dcc`.
