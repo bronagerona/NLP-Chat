@@ -111,6 +111,8 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
             with self.subTest(record=record["id"]):
                 frame = record["target_frame_v2"]
                 self.assertEqual(frame["schema_version"], 2)
+                self.assertNotIn("context_target_v2", frame)
+                self.assertIn("context_target_v2", record)
                 self.assertEqual(frame["parse_status"], (
                     "complete" if record["parser_observation"]["status"] == "cocok" else "partial"
                 ))
