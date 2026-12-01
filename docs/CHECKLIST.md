@@ -181,9 +181,14 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 Bagian ini menjadi prosedur tetap sebelum kamus menerima entri baru, baik satu kata maupun satu batch (misalnya 50 entri). Tujuannya menjaga kamus tetap berisi lema yang layak dan mencegah bentuk turunan, duplikasi, atau klasifikasi POS yang keliru masuk ke data utama.
 
 - [ ] Tetapkan daftar calon entri dan alasan kebutuhan setiap kata.
+- [x] Buat pemeriksa awal Lexicon Admission di scripts/lexicon_admission.py; pemeriksaan otomatis tidak pernah menulis ke kamus utama.
+- [x] Buat unit test Lexicon Admission untuk struktur, POS, duplikasi, dan perlindungan data masukan (8 test method).
+- [x] Tambahkan workflow CI khusus Lexicon Admission dan dokumentasi penggunaan di docs/LEXICON_ADMISSION.md.
+- [x] Jalankan 50 calon awal: 0 ditolak secara struktural/duplikasi dan 50 berstatus PERLU_TINJAUAN; belum ada yang otomatis diterima.
 - [ ] Periksa bahwa setiap calon merupakan lema/kata dasar atau lema leksikal mandiri, bukan bentuk berimbuhan, infleksi, atau bentuk turunan yang seharusnya ditangani Morphological Analyzer.
 - [ ] Periksa ejaan, makna, relevansi untuk percakapan sehari-hari, dan bukti pemakaian; tandai calon yang meragukan untuk ditinjau, bukan langsung diterima.
-- [ ] Pastikan calon belum ada di kamus dan bukan duplikasi atau variasi ejaan yang tidak perlu.
+- [x] Pastikan calon belum ada di kamus dan bukan duplikasi atau variasi ejaan yang tidak perlu (pemeriksaan otomatis awal; 50 calon lolos pemeriksaan konflik).
+- [x] Tetapkan tepat satu POS berupa string valid untuk setiap calon pada format data; kelayakan klasifikasi linguistik tetap memerlukan tinjauan manusia.
 - [ ] Tetapkan tepat satu POS dari 12 kategori proyek untuk setiap calon; jangan memberi satu kata lebih dari satu POS.
 - [ ] Tinjau dampak terhadap aturan morfologi, grammar, parser, dan modul yang sudah ada tanpa menambahkan bentuk turunan ke kamus.
 - [ ] Jalankan validator kamus dan seluruh regression test yang relevan setelah perubahan yang disetujui.
