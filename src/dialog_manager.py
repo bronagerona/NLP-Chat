@@ -82,27 +82,34 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     baru["riwayat"] = list(konteks.get("riwayat", []))[-_BATAS_RIWAYAT:]
     rujukan_sebelumnya = konteks.get("rujukan_aktif")
     baru["rujukan_aktif"] = None
-    baru["topik_aktif"] = konteks.get("topik_aktif")
+    topik_sebelumnya = konteks.get("topik_aktif")
+    baru["topik_aktif"] = None
     baru["intent_terakhir"] = konteks.get("intent_terakhir")
 
     nomor = baru["giliran"] + 1
+    makna = _salin_makna(hasil_semantik.get("makna") if hasil_semantik else None)
+    status_semantik = hasil_semantik.get("status") if hasil_semantik else None
+    rujukan_diselesaikan = []
+    predikat_sekarang = makna.get("predikat") if isinstance(makna, Mapping) else None
+    ada_predikat_sekarang = (
+        isinstance(predikat_sekarang, Mapping)
+        and bool(predikat_sekarang.get("lemma"))
+    )
+    pertanyaan_eliptis = intent == "pertanyaan" and not ada_predikat_sekarang
     konteks_terkait = None
-    if intent == "pertanyaan" and (baru.get("topik_aktif") or rujukan_sebelumnya):
+    if pertanyaan_eliptis and (topik_sebelumnya or rujukan_sebelumnya):
         konteks_terkait = {
-            "topik": list(baru["topik_aktif"]) if baru.get("topik_aktif") else None,
+            "topik": list(topik_sebelumnya) if topik_sebelumnya else None,
             "pelaku": dict(rujukan_sebelumnya["entitas"]) if rujukan_sebelumnya else None,
             "dari_giliran": (
                 rujukan_sebelumnya["giliran"] if rujukan_sebelumnya else nomor - 1
             ),
         }
-    makna = _salin_makna(hasil_semantik.get("makna") if hasil_semantik else None)
-    status_semantik = hasil_semantik.get("status") if hasil_semantik else None
-    rujukan_diselesaikan = []
 
     if makna is None and intent == "pertanyaan":
-        # Pertanyaan eliptis seperti "Kenapa?" boleh memakai konteks tepat
-        # sebelumnya; giliran tanpa makna lainnya memutus rujukan pronominal.
+        # Pertanyaan eliptis hanya mewarisi konteks dari giliran tepat sebelumnya.
         baru["rujukan_aktif"] = rujukan_sebelumnya
+        baru["topik_aktif"] = list(topik_sebelumnya) if topik_sebelumnya else None
 
     if isinstance(makna, dict):
         pelaku = makna.get("pelaku")
