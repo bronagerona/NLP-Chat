@@ -9,14 +9,14 @@ Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandid
 ## Hasil hitung ulang
 
 - Jumlah lema POS verba dalam kamus: **177**
-- Transitif/ambitransitif yang tercantum setelah Batch A: **132**
-- Intransitif yang sudah tercantum: **24**
-- Verba dengan pelengkap nominal yang ditangani khusus: **1** (`jadi`)
-- Belum terklasifikasi setelah Batch A: **20**
+- Transitif/ambitransitif yang tercantum setelah Batch C1: **134**
+- Intransitif yang sudah tercantum setelah Batch C1: **29**
+- Konstruksi khusus yang ditangani terpisah: **2** (`jadi`, `ada` eksistensial)
+- Belum terklasifikasi setelah Batch C1: **12**
 
 Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua set valensi Parser serta aturan `jadi`. Tidak ada perubahan pada 550 lema atau POS.
 
-## Daftar 36 lema dan status audit
+## Daftar 36 lema dan status audit awal
 
 | Lema | Status audit | Catatan dan contoh diagnostik |
 |---|---|---|
@@ -40,13 +40,13 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 | `bilang` | Perlu uji pelengkap isi | Dapat diikuti isi ujaran atau klausa; jangan otomatis menyamakan semua pelengkap dengan objek nomina. |
 | `jumpa` | Terverifikasi: dasar transitif, bentuk `ber-` intransitif | `Aku jumpa teman.` menghasilkan S-P-O; `Aku berjumpa dengan teman.` menghasilkan S-P-K dan `Aku berjumpa teman.` tidak membentuk O. |
 | `terbang` | Terverifikasi: dasar intransitif, turunan `-kan` transitif | `Dia terbang.` menghasilkan S-P; `Aku menerbangkan orang.` menghasilkan S-P-O; `Orang diterbangkan oleh aku.` menghasilkan pasif S-P-A. |
-| `ada` | Pola eksistensial khusus | Konstruksi seperti `Ada buku di meja.` tidak sama dengan S-P-O biasa; perlu pola tersendiri. |
-| `naik` | Ambiguitas valensi/keterangan | `Aku naik.` dan `Aku naik tangga.`; perlu putuskan apakah nomina merupakan objek atau unsur jalur/ukuran. |
-| `turun` | Ambiguitas valensi/keterangan | `Air turun.` dan `Aku turun tangga.`; perlu pisahkan gerak intransitif dari konstruksi yang tampak berobjek. |
-| `tinggal` | Polisemis | Makna menetap (`Aku tinggal di rumah.`) berbeda dari meninggalkan sesuatu (`Aku tinggal barang.`). |
+| `ada` | Terverifikasi sebagai konstruksi eksistensial khusus | `Ada buku.` → P-S; `Ada buku di meja.` → P-S-K. Tidak diperlakukan sebagai S-P-O. |
+| `naik` | Bentuk dasar intransitif pada cakupan teruji | `Aku naik.` → S-P; `Aku naik ke rumah.` → S-P-K. `Aku naik tangga.` masih sebagian; NP jalur tidak dipaksakan menjadi O. |
+| `turun` | Bentuk dasar intransitif pada cakupan teruji | `Aku turun.` → S-P; `Aku turun ke rumah.` → S-P-K. `Aku turun tangga.` masih sebagian; NP jalur tidak dipaksakan menjadi O. |
+| `tinggal` | Bentuk dasar intransitif; turunan `-kan` transitif | `Aku tinggal di rumah.` → S-P-K; `Aku meninggalkan rumah.` → S-P-O; pasif `Rumah ditinggalkan oleh aku.` → S-P-A. |
 | `pikir` | Perlu uji komplemen | Dapat diikuti isi pikiran/frasa atau klausa; uji `Aku pikir masalah itu.` dan bentuk turunan `memikirkan`. |
-| `selesai` | Valensi dasar vs turunan | `Pekerjaan selesai.` berperilaku intransitif; `menyelesaikan tugas` berpotensi memakai objek melalui sufiks `-kan`. |
-| `dapat` | Polisemis/modal | Makna memperoleh (`Aku dapat buku.`) berbeda dari modal kemampuan (`Aku dapat tidur.`). |
+| `selesai` | Bentuk dasar intransitif; turunan `-kan` transitif | `Kerja selesai.` → S-P; `Aku menyelesaikan kerja.` → S-P-O; pasif `Kerja diselesaikan oleh aku.` → S-P-A. |
+| `dapat` | Transitif pada makna memperoleh; modal masih terbatas | `Aku dapat uang.` dan `Aku mendapat uang.` → S-P-O. `Aku dapat tidur.` belum didukung sebagai konstruksi modal dan tidak membentuk O. |
 | `mohon` | Verba permohonan/penanda kesantunan | `Aku mohon bantuan.` perlu dibedakan dari penanda perintah `Mohon tunggu!`. |
 | `harap` | Perlu uji komplemen | Dapat mengambil nomina atau isi klausa: `Aku harap bantuan.` / `Aku harap kamu datang.`. |
 | `ingin` | Verba modal/komplemen | Memerlukan pola pelengkap nominal atau klausa verbal: `Aku ingin tidur.`; bukan objek transitif biasa secara otomatis. |
@@ -112,3 +112,15 @@ Parser kini membedakan valensi bentuk morfologis, bukan hanya lemma:
 - `jumpa` dasar diklasifikasikan dapat menerima O (`Aku jumpa teman.`). Bentuk dengan prefiks `ber-` seperti `berjumpa` tidak menerima O langsung dan menggunakan keterangan preposisional (`Aku berjumpa dengan teman.`).
 
 Aturan dibatasi pada dua kontras yang diuji; tidak digeneralisasi ke semua lema atau semua sufiks. Setelah perubahan: 133 verba transitif/ambitransitif yang dapat menerima O, 25 intransitif, satu konstruksi khusus `jadi`, dan 18 belum terklasifikasi. Kamus tetap 550 lema. CI run [46615718845](https://github.com/bronagerona/NLP-Chat/actions/runs/46615718845) sukses: 312 test, 0 gagal.
+
+
+## Hasil verifikasi Batch C1
+
+Batch C1 memverifikasi enam lema tanpa memaksakan pola yang belum terbukti:
+
+- `ada`: dibuat pola eksistensial terbatas `ada + frasa nominal (+ keterangan)`, menghasilkan P-S atau P-S-K. Ini konstruksi khusus, bukan valensi objek biasa.
+- `naik` dan `turun`: bentuk dasar diuji sebagai S-P dan S-P-K dengan frasa preposisional. Frasa nomina jalur `tangga` masih berstatus sebagian; belum dinyatakan sebagai objek langsung.
+- `tinggal` dan `selesai`: bentuk dasar dimasukkan ke daftar intransitif. Bentuk turunan bersufiks `-kan` (`meninggalkan`, `menyelesaikan`) dapat menerima O; bentuk pasif `ditinggalkan` dan `diselesaikan` dengan agen eksplisit juga dikenali.
+- `dapat`: dimasukkan ke daftar yang dapat menerima O pada makna memperoleh (`dapat uang`, `mendapat uang`). Penggunaan modal `dapat + verba` tetap belum didukung dan tidak diperlakukan sebagai objek.
+
+Kontrol negatif menggunakan objek unknown, bukan predikat tanpa objek, karena parser memang menerima pola S-P secara umum. CI run [46617550385](https://github.com/bronagerona/NLP-Chat/actions/runs/46617550385) lulus: 316 test, 0 gagal. Hitungan terbaru: 134 verba yang dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 12 belum terklasifikasi. Kamus tetap 550 lema tanpa perubahan.
