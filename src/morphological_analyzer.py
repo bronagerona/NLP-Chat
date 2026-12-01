@@ -87,6 +87,26 @@ def _kandidat_lemma(kata: str):
                 yield kandidat, label_prefiks + " + " + label_sufiks
 
 
+def _kandidat_klitik(kata: str, kamus: Mapping[str, str]):
+    """Hasilkan kandidat lemma setelah melepas klitik secara konservatif."""
+    # Proklitik persona yang melekat pada verba: kubaca, kaubaca.
+    for klitik, label in (("kau", "proklitik kau-"), ("ku", "proklitik ku-")):
+        if kata.startswith(klitik) and len(kata) > len(klitik) + 1:
+            sisa = kata[len(klitik):]
+            if sisa in kamus:
+                yield sisa, label
+            for kandidat, aturan in _kandidat_lemma(sisa):
+                yield kandidat, label + " + " + aturan
+
+    # Enklitik kepemilikan/objek: bukuku, rumahmu, membacanya.
+    for klitik, label in (("nya", "enklitik -nya"), ("ku", "enklitik -ku"), ("mu", "enklitik -mu")):
+        if kata.endswith(klitik) and len(kata) > len(klitik) + 1:
+            sisa = kata[:-len(klitik)]
+            if sisa in kamus:
+                yield sisa, label
+            for kandidat, aturan in _kandidat_lemma(sisa):
+                yield kandidat, label + " + " + aturan
+
 def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
     """Cari lemma token melalui aturan imbuhan dan pencocokan kamus."""
     if not isinstance(token, str):
@@ -127,6 +147,19 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
                 "pos": kamus[kandidat],
                 "status": "ditemukan",
                 "jenis": "kata_berimbuhan",
+                "imbuhan": [aturan],
+            }
+
+    # Klitik diuji setelah pola imbuhan biasa; hasilnya tetap harus cocok
+    # dengan lemma yang benar-benar tercatat di kamus.
+    for kandidat, aturan in _kandidat_klitik(token, kamus):
+        if kandidat in kamus:
+            return {
+                "kata": token,
+                "lemma": kandidat,
+                "pos": kamus[kandidat],
+                "status": "ditemukan",
+                "jenis": "kata_berklitik",
                 "imbuhan": [aturan],
             }
 
