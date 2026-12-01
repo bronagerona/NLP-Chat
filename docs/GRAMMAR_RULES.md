@@ -146,7 +146,8 @@ Konjungsi menghubungkan unsur atau klausa. Konjungsi bukan S atau P. Untuk tahap
 
 Batas awal:
 - Analisis klausa majemuk dilakukan setelah batas klausa dan konjungsi dikenali.
-- Koma dapat memisahkan klausa sesuai pola, tetapi tanda baca tidak menggantikan analisis konjungsi.
+- Pada cakupan awal, koma opsional pada kalimat majemuk setara atau klausa sebab hanya boleh tepat sebelum konjungsi; pada pola syarat, koma wajib setelah klausa syarat dan sebelum klausa utama. Koma di posisi lain tidak boleh dihapus begitu saja untuk memaksakan kecocokan.
+- Tanda baca tidak menggantikan analisis konjungsi.
 - Hubungan rujukan antarklausa, elipsis, dan struktur bertingkat lebih dari satu tingkat belum ditargetkan.
 - Jangan menganggap setiap token setelah konjungsi sebagai klausa baru; harus ada pola klausa yang dapat dikenali.
 
