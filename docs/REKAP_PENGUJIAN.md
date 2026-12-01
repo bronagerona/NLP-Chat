@@ -33,8 +33,9 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **55** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
+| Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` | **8** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **9 file pengujian** | **157** |
+| | **TOTAL** | **10 file pengujian** | **157** |
 
 ### Ringkasan per tahap
 
@@ -46,9 +47,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
 - Tahap 8: 64 (55 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
+- Persiapan Lexicon Admission: 8
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 = 157 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 8 = 165 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -69,6 +71,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_parser.py` | 8 | 55 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
+| `tests/test_lexicon_admission.py` | Persiapan | 8 |
 | **Total** | | **157** |
 
 ## Cara memperbarui rekap
