@@ -1,0 +1,101 @@
+import unittest
+
+from src.dialog_manager import konteks_baru, kelola_dialog, reset_konteks
+
+
+def semantik(pelaku=None, predikat=None, objek=None, status="lengkap"):
+    return {
+        "status": status,
+        "makna": {
+            "jenis": "pernyataan",
+            "pelaku": pelaku,
+            "predikat": predikat or {"lemma": ["makan"], "kategori": "tindakan", "polaritas": "positif", "negasi": []},
+            "objek": objek,
+            "pelengkap": None,
+            "keterangan": [],
+        },
+    }
+
+
+class TestDialogManager(unittest.TestCase):
+    def test_konteks_baru(self):
+        self.assertEqual(konteks_baru(), {
+            "giliran": 0, "riwayat": [], "rujukan_aktif": None,
+            "topik_aktif": None, "intent_terakhir": None,
+        })
+
+    def test_giliran_bertambah_dan_riwayat_disimpan(self):
+        hasil = kelola_dialog(konteks_baru(), "Aku makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["aku"], "kata": ["Aku"]}
+        ), "unknown")
+        self.assertEqual(hasil["giliran"], 1)
+        self.assertEqual(hasil["konteks"]["riwayat"][0]["teks"], "Aku makan.")
+        self.assertEqual(hasil["konteks"]["intent_terakhir"], "unknown")
+
+    def test_menyimpan_subjek_nominal_eksplisit(self):
+        hasil = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        self.assertEqual(hasil["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["Budi"])
+
+    def test_menyelesaikan_dia_dari_subjek_sebelumnya(self):
+        pertama = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        kedua = kelola_dialog(pertama["konteks"], "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        pelaku = kedua["makna"]["pelaku"]
+        self.assertEqual(pelaku["status_rujukan"], "terselesaikan_dari_konteks")
+        self.assertEqual(pelaku["rujukan"]["kata"], ["Budi"])
+        self.assertEqual(kedua["rujukan_diselesaikan"], ["pelaku"])
+
+    def test_pronomina_tidak_ditebak_jika_konteks_kosong(self):
+        hasil = kelola_dialog(konteks_baru(), "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        self.assertEqual(hasil["makna"]["pelaku"]["status_rujukan"], "belum_ditentukan")
+        self.assertNotIn("rujukan", hasil["makna"]["pelaku"])
+
+    def test_objek_pronominal_tidak_ditebak(self):
+        awal = kelola_dialog(konteks_baru(), "Budi melihat Ani.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
+            objek={"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["dia"]}
+        ))
+        self.assertEqual(awal["makna"]["objek"]["status_rujukan"], "belum_ditentukan")
+
+    def test_status_semantik_sebagian_perlu_klarifikasi(self):
+        hasil = kelola_dialog(konteks_baru(), "Aku ...", semantik(status="sebagian"))
+        self.assertEqual(hasil["status"], "perlu_klarifikasi")
+
+    def test_tidak_tersedia_tidak_mengarang_makna(self):
+        hasil = kelola_dialog(konteks_baru(), "Kalimat asing.", {
+            "status": "tidak_tersedia", "makna": None
+        })
+        self.assertIsNone(hasil["makna"])
+        self.assertEqual(hasil["status"], "konteks_diperbarui_tanpa_makna")
+
+    def test_reset_konteks(self):
+        isi = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))["konteks"]
+        self.assertEqual(reset_konteks(isi), konteks_baru())
+
+    def test_riwayat_dibatasi(self):
+        konteks = konteks_baru()
+        for nomor in range(12):
+            konteks = kelola_dialog(konteks, f"pesan {nomor}")["konteks"]
+        self.assertEqual(len(konteks["riwayat"]), 10)
+        self.assertEqual(konteks["riwayat"][0]["giliran"], 3)
+
+    def test_input_tidak_valid(self):
+        with self.assertRaises(TypeError):
+            kelola_dialog({}, 123)
+        with self.assertRaises(TypeError):
+            kelola_dialog(konteks_baru(), "Halo", hasil_semantik=[])
+        with self.assertRaises(ValueError):
+            kelola_dialog({"giliran": -1}, "Halo")
+
+
+if __name__ == "__main__":
+    unittest.main()
