@@ -414,3 +414,15 @@ Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat
 - CI run [46617550385](https://github.com/bronagerona/NLP-Chat/actions/runs/46617550385) sukses: 316 test, 0 gagal.
 - Hitungan setelah C1: 134 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 12 belum terklasifikasi. Kamus tetap 550 lema.
 - Tahap 19 belum selesai; Batch C2, C3, dan C4 masih menunggu.
+
+
+## Tahap 19 — Batch C2 selesai
+
+- `pikir`: `Aku pikir masalah.` dan `Aku memikirkan masalah.` lulus S-P-O.
+- `harap`: `Aku harap uang.` dan `Aku mengharapkan uang.` lulus S-P-O.
+- `mohon`: `Aku mohon uang.` lulus S-P-O; `Mohon tunggu!` tetap dikenali sebagai perintah jenis permohonan.
+- `bilang`: `Aku bilang nama.` lulus S-P-O.
+- Klausa isi setelah `bahwa` pada `pikir`, `harap`, dan `bilang` tetap sebagian, tidak dipaksakan menjadi objek nominal. Kontrol unknown `xyz` juga tidak membentuk O.
+- Contoh awal dengan `bantuan` tidak valid untuk uji kamus karena lema itu tidak tersedia; diganti `uang` tanpa mengubah kamus.
+- CI run [46617997843](https://github.com/bronagerona/NLP-Chat/actions/runs/46617997843) sukses: 318 test, 0 gagal.
+- Hitungan setelah C2: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 8 belum terklasifikasi. Kamus tetap 550 lema.
