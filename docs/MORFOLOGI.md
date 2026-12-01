@@ -45,3 +45,14 @@ Cakupan ini bukan parser morfologi lengkap Bahasa Indonesia. Analyzer belum meng
 ## Pengujian
 
 Kasus uji berada di `tests/test_morphological_analyzer.py`, terpisah dari kamus. Kalimat atau bentuk uji tidak pernah dimasukkan sebagai entri kamus.
+
+## Klitik
+
+Didukung secara konservatif:
+- Proklitik `ku-` dan `kau-` pada bentuk yang melekat, misalnya `kubaca` dan `kaubaca`.
+- Enklitik `-ku`, `-mu`, dan `-nya`, misalnya `bukuku`, `rumahmu`, dan `bukunya`.
+- Klitik pada bentuk berimbuhan yang sudah didukung, misalnya `membacanya`, diproses setelah klitik dilepas.
+- Sisa bentuk setelah pelepasan klitik harus cocok dengan lemma kamus secara langsung atau melalui kandidat morfologi yang juga diverifikasi ke kamus.
+- Kecocokan kata utuh di kamus tetap diprioritaskan; entri `ku`, `kau`, dan `mu` tidak dipotong.
+
+Bentuk klitik yang tidak menghasilkan lemma terverifikasi tetap `unknown`. Implementasi ini belum mengklaim menyelesaikan seluruh variasi klitik, pemisahan morfem ambigu, atau semua kombinasi imbuhan bertingkat.
