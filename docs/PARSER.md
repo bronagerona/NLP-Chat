@@ -64,3 +64,8 @@ Daftar verba transitif adalah aturan valensi sintaksis pada parser, bukan entri 
 ## Korpus pengujian pipeline
 
 Kumpulan kalimat lintas modul disimpan terpisah dari kamus di `tests/data/kalimat_uji_pipeline.json` dan dijalankan oleh `tests/test_pipeline_corpus.py`. Cakupan serta cara menjalankannya dijelaskan di `docs/KORPUS_UJI.md`. Korpus menguji keluaran pipeline, termasuk bentuk berimbuhan yang dipetakan ke lemma kamus dan token tidak dikenal yang tidak boleh ditebak.
+
+
+## Pertanyaan tambahan — Tahap 18.2
+
+Parser mendukung kata tanya awal `bila` (waktu), `mengapa`/`kenapa` (alasan), `bagaimana` (cara), serta frasa `di mana` (lokasi), `ke mana` (tujuan), dan `dari mana` (asal), jika diikuti klausa sederhana S-P yang lengkap. Kata/frasa tanya menjadi unsur K dan jenis pertanyaan disimpan secara eksplisit. Klausa inti yang tidak lengkap tetap berstatus `sebagian`. Pertanyaan jumlah dengan `berapa`, kata tanya di akhir, inversi, dan elipsis belum didukung.
