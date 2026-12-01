@@ -356,3 +356,22 @@ Kegagalan antara dicatat dan diperbaiki sebelum penutupan butir:
 - Pembaruan checklist dan rekap diverifikasi ulang pada [46644796476](https://github.com/bronagerona/NLP-Chat/actions/runs/46644796476): validasi leksikon dan 338 tes lulus.
 
 Kegagalan tersebut tidak mengubah runtime atau korpus sumber dan tidak disamarkan sebagai keberhasilan.
+
+
+## Penyelesaian butir 2.3 — pedoman anotasi dan konsistensi antar-record
+
+**Tanggal:** 2026-12-01  
+**Dataset:** `tests/data/anotasi_gold_v2.json`  
+**Pedoman:** `docs/PEDOMAN_ANOTASI_GOLD_V2.md`  
+**Audit:** `docs/AUDIT_KONSISTENSI_ANOTASI_GOLD_V2.md`
+
+- Dibuat pedoman operasional versi 2.3 yang menetapkan aturan sumber/session/turn/history, pemisahan bukti Parser dari target frame, fungsi sintaksis vs semantic role, sense, reference, unknown/null/empty, parse partial/unavailable, dan kriteria respons tanpa template.
+- Audit lintas 22 record menemukan tiga inkonsistensi: `gold_019`, `gold_020`, dan `gold_022` memakai `reference_expectation=explicit` untuk mention eksplisit yang tidak memerlukan resolusi anafora pada giliran saat ini.
+- Ketiganya dinormalisasi menjadi `not_required`. Entitas eksplisit tetap dicatat untuk konteks giliran berikutnya; reference pada mention tetap `explicit` dengan `entity_id=null`.
+- Kebijakan referensi dikunci: `explicit` adalah status mention, sedangkan `reference_expectation` tingkat giliran bernilai `not_required/resolved/ambiguous/unresolved`. Reference `resolved` wajib menunjuk entity ID yang tersedia; `ambiguous` mempertahankan kandidat tanpa memilih; `unresolved` tidak memiliki entity ID.
+- Tes integritas ditambah untuk memeriksa konsistensi ekspektasi resolusi, status anafora, entity ID, kandidat ambigu, sense/role undetermined, dan versi kebijakan anotasi.
+- CI kode akhir: commit `2e94c2664bc2e2856f18bae055b7fbeef23a9c5f`, workflow [46649087994](https://github.com/bronagerona/NLP-Chat/actions/runs/46649087994) — **340 tes lulus, 0 gagal, 0 skip**; validasi leksikon lulus.
+- Ada kegagalan CI antara pada commit sebelum tes status dataset diselaraskan: [46648841972](https://github.com/bronagerona/NLP-Chat/actions/runs/46648841972), [46649006795](https://github.com/bronagerona/NLP-Chat/actions/runs/46649006795), dan [46649056788](https://github.com/bronagerona/NLP-Chat/actions/runs/46649056788). Penyebabnya assertion tes masih mengharapkan status 2.2 setelah dataset dinaikkan ke status tinjauan 2.3. Assertion diperbarui; verifikasi akhir pada 46649087994 lulus.
+- Checklist 2.3.1–2.3.3 dan induk 2.3 ditandai selesai setelah CI akhir berhasil.
+
+**Batas dan dampak:** dataset tetap draf, belum gold final. Belum ada anotasi independen dua anotator atau skor inter-annotator agreement. Enam belas record perluasan belum diverifikasi struktur Parser secara rinci. Tidak ada skor akurasi Parser, frame semantik, konteks, atau respons. Tidak ada perubahan runtime, kamus 550 lema/12 POS, data sense runtime, Knowledge Base/Retrieval, atau korpus sumber. Tidak ada rilis/tag.
