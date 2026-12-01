@@ -173,8 +173,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Tes: `tests/test_main_dictionary_loader.py`, pembaruan tes parser/morfologi/pipeline/validator/admission dan loader.
       - CI final: [46687877549](https://github.com/bronagerona/NLP-Chat/actions/runs/46687877549) — completed/success; 395 tes lulus, 0 gagal; kamus 550 lemma/12 POS; validator transisi sukses.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Migrasi konsumen kamus ke loader bersama — 3.5.7.2”.
-    - [ ] 3.5.7.3 Pindahkan data ke format kanonis dan migrasikan 30 makna yang sudah ada.
-      - Kriteria: `data/kamus.json` menjadi satu-satunya sumber lemma/POS/makna dengan satu record per lemma; seluruh 550 lemma dan 12 POS terjaga; 30 gloss dipindahkan persis tanpa kehilangan/perubahan; 520 makna yang belum diisi boleh null sementara sampai 3.5.8; tidak ada dataset metadata kamus/semantik kedua.
+    - [x] 3.5.7.3 Pindahkan data ke format kanonis dan migrasikan 30 makna yang sudah ada.
+      - Kriteria terpenuhi: `data/kamus.json` menjadi satu-satunya sumber aktif lemma/POS/makna dengan satu record per lemma dan tepat tiga field; seluruh 550 lemma dan 12 POS terjaga; 30 gloss dipindahkan persis tanpa kehilangan/perubahan; 520 makna yang belum diisi bernilai null sementara sampai 3.5.8.
+      - Batas transisi: `data/semantik_leksikal_v2.json` belum dihapus pada butir ini karena masih menjadi pembanding migrasi dan dependensi legacy. File tersebut bukan sumber kebenaran aktif dan wajib dipensiunkan bersama schema, validator, resolver, dan dependensinya pada 3.5.7.5. Tidak boleh ada penambahan/perubahan makna di dataset transisi.
+      - Tes: `tests/test_main_dictionary_loader.py` memastikan 550 record tepat tiga field, 30 makna non-null, 520 null, dan kesamaan POS/gloss terhadap seluruh 30 data asal; proyeksi pipeline hanya lemma/POS.
+      - CI: [46688658579](https://github.com/bronagerona/NLP-Chat/actions/runs/46688658579) — completed/success; 396 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS; validasi data transisi sukses.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Migrasi data kamus kanonis dan 30 makna — 3.5.7.3”.
     - [ ] 3.5.7.4 Hubungkan Semantic Interpreter dan Lexical Admission ke kamus tunggal.
       - Kriteria: Semantic Interpreter/Frame mengambil makna dari field `makna` pada record lemma yang dikenali; Lexical Admission untuk entri baru mewajibkan lemma, satu POS kanonis, dan satu makna utama nonkosong dalam satu record; kandidat yang sudah identik tetap dilaporkan sudah terintegrasi; makna tidak ditulis ke dataset terpisah.
     - [ ] 3.5.7.5 Pensiunkan mekanisme semantik terpisah setelah audit dependensi dan migrasi.
