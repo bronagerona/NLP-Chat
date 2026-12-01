@@ -722,3 +722,10 @@ Kriteria eksplisit mempertahankan 550 lemma/12 POS, melarang pemakaian teks `mak
 - GitHub Actions [46683310884](https://github.com/bronagerona/NLP-Chat/actions/runs/46683310884) — **389 tes lulus, 0 gagal, 0 skip**; validasi leksikon dan validasi dataset semantik yang masih aktif pada tahap transisi sama-sama sukses.
 - Commit implementasi loader: `6ae9ba9c19148b2f15faae7a83aac001d442e40e`; commit tes: `d8916db80115dc866c57acbf49ff90778ba1b844`.
 - Batas: format `data/kamus.json` belum diubah dan loader belum dihubungkan ke `main.muat_kamus()` atau konsumen lain. Itu pekerjaan 3.5.7.2 dan 3.5.7.3; mekanisme makna terpisah belum dipensiunkan. Karena format file utama masih lama, pemanggilan `muat_kamus_kanonis()` terhadap file produksi saat ini memang belum kompatibel sampai migrasi data dilakukan.
+
+
+## Koreksi penyederhanaan kontrak leksikal — 2026-12-01
+
+Checklist dan dokumen normatif diarahkan ulang agar tidak lagi memperlakukan makna sebagai entitas sense terpisah. Kontrak aktif: satu lemma = satu POS = satu makna utama, disimpan langsung sebagai tiga field `lemma`, `pos`, `makna` di `data/kamus.json`. Tidak ada sense ID, kandidat/ranking sense, sense disambiguation, atau status ambiguous untuk makna leksikal. Semantic Interpreter mengambil satu makna dari kamus dan menggabungkannya dengan struktur kalimat.
+
+Pekerjaan ini hanya koreksi dokumen dan urutan kerja. Tidak ada kode, runtime, atau data kamus yang diubah. Butir pertama berikutnya adalah 3.5.6.1 untuk verifikasi konsistensi dokumen; setelah lulus, antrean kembali ke migrasi konsumen pada 3.5.7.2. Belum ada hasil tes runtime baru yang diklaim.
