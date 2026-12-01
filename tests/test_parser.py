@@ -65,6 +65,18 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
                 self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
 
+    def test_verba_ambitransitif_percaya(self):
+        tanpa_objek = self.analisis("Aku percaya.")
+        self.assertEqual(tanpa_objek["status"], "cocok")
+        self.assertEqual(tanpa_objek["pola"], "S-P")
+        self.assertEqual(tanpa_objek["unsur"][1]["lemma"], ["percaya"])
+
+        dengan_objek = self.analisis("Aku percaya dia.")
+        self.assertEqual(dengan_objek["status"], "cocok")
+        self.assertEqual(dengan_objek["pola"], "S-P-O")
+        self.assertEqual(dengan_objek["unsur"][1]["lemma"], ["percaya"])
+        self.assertEqual(dengan_objek["unsur"][2]["fungsi"], "O")
+
     def test_verba_ambitransitif_makan_dan_minum_dengan_objek(self):
         contoh = {
             "Aku makan nasi.": "makan",
