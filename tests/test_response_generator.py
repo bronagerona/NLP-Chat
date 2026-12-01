@@ -58,7 +58,7 @@ class TestResponseGenerator(unittest.TestCase):
 
     def test_frame_tidak_tersedia_meminta_perumusan_ulang(self):
         hasil = buat_respons(self.hasil(), {"status": "tidak_tersedia", "makna": None})
-        self.assertIn("susun ulang", hasil["respons"])
+        self.assertIn("jelaskan", hasil["respons"])
 
     def test_konteks_membantu_menentukan_topik_pertanyaan(self):
         makna = {
