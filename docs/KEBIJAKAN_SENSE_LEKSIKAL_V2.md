@@ -1,4 +1,7 @@
-# Kebijakan Makna Utama Leksikal — v2
+# Arsip Kebijakan Rancangan Sense Leksikal Lama — v2 (Nonaktif)
+
+> **STATUS: ARSIP DESAIN LAMA — BUKAN KONTRAK IMPLEMENTASI.** Rancangan sense/lexeme terpisah di bagian historis dokumen ini sudah digantikan. Kontrak aktif hanya satu entri per lemma dengan tepat tiga field `lemma`, `pos`, `makna` langsung di `data/kamus.json`; satu lemma memiliki satu POS dan satu makna utama. Tidak ada sense ID, dataset semantik terpisah, pemilihan sense, atau verifikasi eksternal. Gunakan addendum sumber kebenaran tunggal di bawah ini sebagai aturan normatif.
+
 
 ## Addendum batas field lemma, POS, dan makna — 2026-12-01
 
