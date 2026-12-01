@@ -407,7 +407,9 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil.get("suara"), "pasif")
 
         self.assertEqual(self.analisis("Aku tinggal rumah.")["status"], "sebagian")
-        self.assertEqual(self.analisis("Kerja menyelesaikan.")["status"], "sebagian")
+        objek_unknown = self.analisis("Aku menyelesaikan xyz.")
+        self.assertEqual(objek_unknown["status"], "sebagian")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in objek_unknown["unsur"]])
 
     def test_batch_c1_dapat_makna_memperoleh_vs_modal(self):
         contoh = {
