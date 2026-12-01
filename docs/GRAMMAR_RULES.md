@@ -60,7 +60,7 @@ Frasa preposisional seperti `ke rumah` diperlakukan sebagai satu unsur K pada po
 
 Objek hanya dikenali setelah verba yang secara eksplisit ditetapkan transitif oleh parser. POS `verba` saja tidak cukup untuk menyimpulkan bahwa nomina sesudahnya adalah objek.
 
-Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `buka`, `tutup`, `cari`, `buat`, `masak`, `makan`, `minum`, `cuci`, `pakai`, `kirim`, `bantu`, `pilih`, dan `tonton`. `Makan` dan `minum` dapat digunakan tanpa objek maupun dengan objek, misalnya `Aku makan nasi.` dan `Aku minum air.`. Daftar operasional lengkap berada di `src/parser.py` dan hanya berisi lema yang tersedia dalam kamus.
+Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `buka`, `tutup`, `cari`, `buat`, `masak`, `makan`, `minum`, `terima`, `jawab`, `tunggu`, `kenal`, `ingat`, `lupa`, `coba`, `ganti`, `minta`, `tolak`, `punya`, `suka`, `cinta`, `benci`, `ajak`, `undang`, `panggil`, `tanya`, `ikut`, `sebut`, `catat`, `simpan`, `gosok`, `cicip`, `kunyah`, `telan`, `korek`, dan `bangun`. Beberapa verba bersifat ambitransitif: dapat muncul tanpa objek dan juga menerima objek, misalnya `makan`, `minum`, dan `bangun` (`Aku bangun.` / `Aku bangun rumah.`). Daftar operasional lengkap berada di `src/parser.py` dan hanya berisi lema yang tersedia dalam kamus.
 
 Contoh pola yang didukung:
 - `Aku baca buku.` — S-P-O.
@@ -70,11 +70,11 @@ Contoh pola yang didukung:
 - `Aku ambil buku.` — S-P-O.
 - `Aku buat kopi.` — S-P-O.
 
-Verba intransitif yang secara eksplisit dikenali pada tahap ini antara lain `pergi`, `datang`, `pulang`, `tidur`, `bangun`, `duduk`, `lari`, `masuk`, `keluar`, `istirahat`, `tumbuh`, `menang`, `kalah`, dan `gagal`. Contohnya `Aku tidur.` (S-P) dan `Dia pergi sekarang.` (S-P-K). Nomina setelah verba tersebut tidak otomatis menjadi O.
+Verba intransitif yang secara eksplisit dikenali pada tahap ini antara lain `pergi`, `datang`, `pulang`, `tidur`, `duduk`, `lari`, `masuk`, `keluar`, `istirahat`, `tumbuh`, `menang`, `kalah`, dan `gagal`. Contohnya `Aku tidur.` (S-P) dan `Dia pergi sekarang.` (S-P-K). Nomina setelah verba tersebut tidak otomatis menjadi O.
 
 Verba yang belum diklasifikasikan valensinya tidak diberi objek berdasarkan tebakan. Jika ada nomina tersisa setelah verba semacam itu, parser melaporkan kecocokan sebagian. Pelengkap juga terpisah dari objek: pola `jadi + nomina` tetap dianalisis sebagai S-P-Pel, bukan S-P-O.
 
-Daftar valensi merupakan aturan sintaksis, bukan penambahan entri kamus atau daftar bentuk turunan. Penambahan verba ke daftar harus disertai contoh dan pengujian; kamus tetap menjadi sumber lema dan POS.
+Daftar valensi merupakan aturan sintaksis, bukan penambahan entri kamus atau daftar bentuk turunan. Penambahan verba ke daftar harus disertai contoh dan pengujian; kamus tetap menjadi sumber lema dan POS. Verba yang belum diklasifikasikan tetap tidak boleh menerima O otomatis. Pengujian otomatis memeriksa seluruh anggota daftar, memastikan semua lemma ada dalam kamus dengan POS verba, dan memastikan daftar transitif/intransitif tidak tumpang tindih.
 
 ## 5. Aturan negasi
 
