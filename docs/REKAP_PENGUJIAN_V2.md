@@ -17,17 +17,17 @@ Dokumen ini mendampingi `docs/CHECKLIST_V2.md`. Berbeda dari rekap historis `doc
 
 | Informasi | Nilai yang tercatat |
 |---|---|
-| Sumber angka | `docs/REKAP_PENGUJIAN.md` pada awal penyusunan v2 |
+| Sumber angka | Verifikasi ulang melalui GitHub Actions pada commit v2 terbaru |
 | Jumlah test method | **326** |
 | Jumlah file test | **19** |
-| Run CI kode terbaru yang tercatat untuk 326 test | [46622075571](https://github.com/bronagerona/NLP-Chat/actions/runs/46622075571) |
-| Hasil CI kode | **326 test lulus, 0 gagal** |
+| Run CI terbaru untuk baseline v2 | [46624300191](https://github.com/bronagerona/NLP-Chat/actions/runs/46624300191) |
+| Hasil CI kode | **326 test lulus, 0 gagal** (`Ran 326 tests`, `OK`) |
 | Run CI dokumentasi setelahnya | [46622346320](https://github.com/bronagerona/NLP-Chat/actions/runs/46622346320) |
 | Status CI dokumentasi | **success** |
 | Kamus | **550 lema, 12 POS** |
 | Perubahan kamus pada pekerjaan Tahap 19 | Tidak ada |
 
-**Penting:** angka 326 adalah baseline historis yang tercatat, bukan klaim bahwa jumlah dan status CI telah diverifikasi ulang pada commit terbaru saat dokumen v2 dibuat. Butir baseline ulang pada `CHECKLIST_V2.md` masih terbuka. Setelah diverifikasi, ganti tabel ini dengan commit dan run terkini serta catat selisihnya.
+**Verifikasi baseline v2:** GitHub Actions pada commit `170a2121f744820291ce4ab1f2caed97a8c77701` menyelesaikan validasi kamus dan menjalankan 326 test; hasil `OK`, 0 gagal. Jumlah test method aktual yang tercatat tetap 326 pada 19 file test. Dengan demikian baseline sudah diverifikasi ulang pada commit dokumen v2.
 
 ## Matriks hasil pengujian per subsistem v2
 
@@ -51,7 +51,7 @@ Belum ada perubahan kode atau test yang dilakukan sebagai bagian dari peta v2 sa
 
 | Tanggal | Area / pekerjaan | Commit diuji | Workflow run | Test method | Dieksekusi | Lulus | Gagal | Skip | Status / catatan |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| — | Pembuatan dokumen v2 saja | Menunggu CI commit dokumentasi | Menunggu | Tidak berubah menurut ruang lingkup dokumen | — | — | — | — | Belum diverifikasi |
+| 2026-12-01 | Pembuatan dokumen v2 dan verifikasi baseline | `170a2121f744820291ce4ab1f2caed97a8c77701` | [46624300191](https://github.com/bronagerona/NLP-Chat/actions/runs/46624300191) | 326 | 326 | 326 | 0 | 0 | `completed / success`; validasi kamus lulus; `Ran 326 tests`, `OK`. Perubahan dokumentasi saja; kode dan kamus tidak diubah. |
 
 ## Format pencatatan untuk pekerjaan berikutnya
 
@@ -73,8 +73,9 @@ Gunakan satu entri per perubahan yang diuji:
 
 ## Ringkasan status
 
-- Baseline historis yang tercatat: **326 test method**, 19 file test, 550 lema, 12 POS.
-- Baseline tersebut **belum diverifikasi ulang** pada commit terbaru saat peta v2 dibuat.
+- Baseline v2 terverifikasi: **326 test method**, 19 file test; CI menjalankan **326 test**, 326 lulus, 0 gagal.
+- Commit baseline: `170a2121f744820291ce4ab1f2caed97a8c77701`; workflow [46624300191](https://github.com/bronagerona/NLP-Chat/actions/runs/46624300191) berstatus `completed / success`.
+- Kamus tervalidasi: 550 lema dan 12 POS.
 - Belum ada implementasi atau test baru untuk v2.
 - Semua area pengembangan pada matriks tetap terbuka sampai pekerjaan dirinci, diimplementasikan, diuji, dan dicatat dengan bukti CI.
 - Tidak ada rilis/tag yang dibuat atau direncanakan otomatis.
