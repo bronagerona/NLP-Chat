@@ -175,3 +175,11 @@ Gunakan satu entri per perubahan yang diuji:
 - Run antara yang gagal: [46628754213](https://github.com/bronagerona/NLP-Chat/actions/runs/46628754213) (gold_004 tidak sesuai keluaran Parser) dan [46628871071](https://github.com/bronagerona/NLP-Chat/actions/runs/46628871071) (test masih mengakses struktur klausa lama setelah data diperbaiki). Kedua kegagalan ditangani; tidak disembunyikan atau diubah menjadi kelulusan.
 - Hasil akhir: commit `421cabea070ee4fc93534a42595dcf2be1971491`, workflow [46628892411](https://github.com/bronagerona/NLP-Chat/actions/runs/46628892411), `Ran 333 tests`, `OK`; 333 lulus, 0 gagal. Jumlah test method naik dari 327 menjadi 333; jumlah file test naik dari 19 menjadi 20.
 - Kamus tetap 550 lema/12 POS. Tidak ada perubahan pada kode runtime, KB/Retrieval, atau korpus percakapan sumber. Dataset tetap draf dan tidak menghasilkan skor kualitas.
+
+## Perapian urutan Checklist V2
+
+- Checklist disusun ulang agar urutan kerja berbasis ketergantungan tampil di bagian awal. Prinsip tetap tidak lagi ditulis sebagai checkbox pekerjaan; riwayat pekerjaan yang selesai dipisahkan dari backlog subsistem.
+- Urutan prioritas kini: (0) tata kelola/baseline/isolasi KB; (1) evaluasi dan anotasi gold; (2) finalisasi kontrak frame dan rancangan semantik leksikal; (3) Semantic Interpreter; (4) Dialog Manager; (5) Response Generator; (6) Parser dan Morphological Analyzer berbasis bukti korpus; (7) integrasi; (8) dokumentasi; (9) evaluasi ekspansi kamus.
+- Peta subsistem A–J tetap dipertahankan lengkap sebagai rincian ruang lingkup dan kriteria penerimaan. Tidak ada butir teknis yang sengaja dihapus; tidak ada Tahap 20.
+- Commit perapian: `7e270c81a28ce62d9eace7f813187e21582652f1` (workflow [46629774295](https://github.com/bronagerona/NLP-Chat/actions/runs/46629774295), success) dan `aad7fba93a8aab965625ee97d739f79d740985a6` (workflow [46629804981](https://github.com/bronagerona/NLP-Chat/actions/runs/46629804981), hasil dicatat setelah workflow selesai).
+- Perubahan dokumentasi saja; tidak ada perubahan kode runtime, kamus, korpus, atau Knowledge Base.
