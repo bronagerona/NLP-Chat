@@ -164,6 +164,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Uji verba ambitransitif umum `makan` dan `minum`: dapat membentuk S-P tanpa objek dan S-P-O dengan objek yang tersedia di kamus.
 - [x] Audit daftar valensi: uji seluruh anggota transitif/intransitif, pastikan semua lema ber-POS verba tersedia di kamus, dan tahan verba yang belum diklasifikasikan agar tidak otomatis diberi objek.
 - [x] Audit batch pertama lima lema intransitif (`jalan`, `mandi`, `hidup`, `mati`, `belok`) pada parser; pastikan kamus dan POS tidak berubah.
+- [x] Audit batch kedua dua lema intransitif (`pindah`, `setuju`) pada parser; uji pola S-P dan pastikan nomina setelahnya tidak otomatis menjadi objek, tanpa mengubah kamus atau POS.
 
 **Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
 
