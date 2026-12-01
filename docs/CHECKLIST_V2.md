@@ -406,7 +406,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI laporan audit: [46761553462](https://github.com/bronagerona/NLP-Chat/actions/runs/46761553462) — sukses.
   - CI rekap audit: [46761579215](https://github.com/bronagerona/NLP-Chat/actions/runs/46761579215) — sukses.
   - CI checklist audit: [46761625414](https://github.com/bronagerona/NLP-Chat/actions/runs/46761625414) — sukses.
-- [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
+- [x] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
   - [x] 6.3.1 Lengkapi verifikasi struktur Parser pada 16 record korpus yang belum diverifikasi sebagai gold struktur.
     - Tes `tests/test_parser_frame_alignment.py` membandingkan 16 frame sintaksis perluasan dengan keluaran Parser aktual: jumlah klausa, fungsi, rentang permukaan, dan lemma predikat.
     - Penanda negasi/permintaan dalam rentang P ditangani sesuai kontrak Parser; pada baseline audit 6.1, fragmen `Terima kasih.` belum dikenali dan tidak diberi klausa rekaan. Penanganan fragmen tersebut kemudian dikerjakan terpisah pada 6.3.2.
@@ -414,6 +414,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.1. CI: [46762202424](https://github.com/bronagerona/NLP-Chat/actions/runs/46762202424) — sukses.
     - Tidak ada perubahan grammar/runtime, kamus, atau KB/Retrieval.
   - Kriteria induk: setiap kelompok perbaikan berikutnya memiliki contoh positif, kontrol negatif/false positive, unknown, dan regresi; hasil parsial dipertahankan bila bukti tidak cukup.
+  - Cakupan 6.3 selesai dalam subbutir berurutan: verifikasi 16 frame korpus (6.3.1); fragmen terima kasih (6.3.2); interjeksi Maaf/Permisi (6.3.3); ungkapan perpisahan (6.3.4); dan satu pewatas adjektiva pada objek nominal (6.3.5). Setiap kelompok memiliki kontrol negatif/unknown dan regresi; tidak ada perubahan kamus atau KB/Retrieval.
+  - Bukti per subbutir dan batas dukungan tercatat pada rekap 6.3.1–6.3.5 serta adendum audit Parser. CI kode terakhir: [46764421382](https://github.com/bronagerona/NLP-Chat/actions/runs/46764421382) — sukses, 438 tes lulus; CI checklist: [46764533894](https://github.com/bronagerona/NLP-Chat/actions/runs/46764533894) — sukses.
+  - Tahap berikutnya adalah 6.4: evaluasi ulang seluruh korpus setelah rangkaian perubahan ini.
 - [x] 6.3.2 Kenali fragmen sosial `Terima kasih.` tanpa memaksanya menjadi klausa S-P atau menghasilkan dialog tetap.
   - Kriteria penerimaan:
     1. Parser mengenali konstruksi `Terima kasih.` sebagai fragmen sosial tersendiri, bukan kalimat lengkap; tidak membuat unsur S/P/O/K atau klausa rekaan.
