@@ -110,6 +110,52 @@ def muat_kamus_kanonis(path: str | Path = DEFAULT_KAMUS) -> dict[str, dict[str, 
     return validasi_data_kamus(data)
 
 
+def validasi_data_kamus_kompatibel(data: Any) -> dict[str, dict[str, str | None]]:
+    """Baca format lama lemma->POS atau format kanonis tanpa meratakan field.
+
+    Format lama dinormalisasi menjadi record dengan makna null untuk masa
+    migrasi. Format kanonis tetap melewati validator ketat tiga field.
+    """
+    if isinstance(data, dict) and set(data) == {"entries"}:
+        return validasi_data_kamus(data)
+    if not isinstance(data, dict):
+        raise KesalahanKamusKanonis("Kamus lama harus berupa object lemma ke POS.")
+    records: dict[str, dict[str, str | None]] = {}
+    for lemma, pos in data.items():
+        if not isinstance(lemma, str) or not lemma or lemma != lemma.lower():
+            raise KesalahanKamusKanonis(f"Lemma lama tidak valid: {lemma!r}.")
+        if lemma != lemma.strip() or any(char.isspace() for char in lemma):
+            raise KesalahanKamusKanonis(f"Lemma lama harus satu token: {lemma!r}.")
+        if not isinstance(pos, str) or pos not in POS_VALID:
+            raise KesalahanKamusKanonis(f"POS lama untuk {lemma!r} tidak valid.")
+        records[lemma] = {"lemma": lemma, "pos": pos, "makna": None}
+    return records
+
+
+def muat_record_kamus(path: str | Path = DEFAULT_KAMUS) -> dict[str, dict[str, str | None]]:
+    """Muat record kamus melalui kontrak tunggal, termasuk format transisi lama."""
+    file_path = Path(path)
+    try:
+        with file_path.open("r", encoding="utf-8") as file:
+            data = json.load(file, object_pairs_hook=_object_tanpa_duplikat)
+    except json.JSONDecodeError as error:
+        raise KesalahanKamusKanonis(f"JSON kamus tidak valid: {error}") from error
+    except OSError as error:
+        raise KesalahanKamusKanonis(f"Tidak dapat membaca kamus: {error}") from error
+    except KesalahanKamusKanonis:
+        raise
+    return validasi_data_kamus_kompatibel(data)
+
+
+def _object_tanpa_duplikat(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise KesalahanKamusKanonis(f"Key JSON kamus duplikat: {key!r}.")
+        result[key] = value
+    return result
+
+
 def proyeksi_lemma_pos(
     records: Mapping[str, Mapping[str, Any]],
 ) -> dict[str, str]:
