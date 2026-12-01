@@ -18,10 +18,10 @@ Konteks menyimpan nomor giliran, maksimal 10 pesan terakhir, rujukan nominal akt
 2. Subjek nominal eksplisit menjadi kandidat rujukan aktif untuk giliran berikutnya. Kandidat diperbarui pada setiap giliran, bukan disimpan tanpa batas.
 3. Subjek pronominal seperti `dia` hanya dihubungkan ke subjek nominal eksplisit dari giliran sebelumnya jika tidak ada entitas nominal lain yang juga disebut sebagai objek. Jika subjek dan objek sama-sama eksplisit, kandidat rujukan dianggap ambigu dan tidak diselesaikan. Tanpa acuan tunggal yang jelas, status tetap belum ditentukan.
 4. Objek pronominal tidak dipetakan otomatis ke subjek sebelumnya karena hubungan itu belum cukup aman.
-5. Pertanyaan lanjutan dengan intent `pertanyaan` menerima `konteks_terkait` berisi topik predikat dan pelaku nominal yang tersedia dari giliran sebelumnya; ini hanya konteks rujukan, bukan jawaban otomatis.
+5. Hanya pertanyaan eliptis tanpa predikat yang menerima `konteks_terkait` dari giliran tepat sebelumnya. Pertanyaan lengkap memakai predikatnya sendiri dan tidak ditimpa topik lama. Ini hanya konteks rujukan, bukan jawaban otomatis.
 6. Status semantik `sebagian` ditandai `perlu_klarifikasi`; modul tidak membuat pertanyaan klarifikasi dalam bentuk teks.
 7. Hasil semantik yang tidak tersedia tidak diubah menjadi makna tebakan.
-8. Referen pronominal tidak melompati giliran tanpa subjek pendukung. Jika subjek pronominal berhasil diselesaikan, referennya diperbarui sebagai konteks giliran saat ini sehingga rantai pronomina yang jelas dapat berlanjut. Pertanyaan eliptis seperti `Kenapa?` boleh memakai konteks tepat sebelumnya; pesan tanpa makna lain memutus rujukan aktif.
+8. Referen pronominal tidak melompati giliran tanpa subjek pendukung. Jika subjek pronominal berhasil diselesaikan, referennya diperbarui sebagai konteks giliran saat ini sehingga rantai pronomina yang jelas dapat berlanjut. Pertanyaan eliptis seperti `Kenapa?` boleh memakai topik dan referen dari giliran tepat sebelumnya. Pesan perantara memutus topik dan rujukan; pertanyaan lengkap tidak mewarisi topik lama.
 9. Riwayat dibatasi 10 giliran untuk mencegah konteks tumbuh tanpa batas. Reset memulai sesi baru.
 
 ## Batas dukungan
