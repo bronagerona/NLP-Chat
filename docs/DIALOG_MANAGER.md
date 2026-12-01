@@ -18,16 +18,17 @@ Konteks menyimpan nomor giliran, maksimal 10 pesan terakhir, rujukan nominal akt
 2. Subjek nominal eksplisit menjadi kandidat rujukan aktif untuk giliran berikutnya.
 3. Subjek pronominal seperti `dia` hanya dihubungkan ke subjek nominal eksplisit dari giliran sebelumnya. Tanpa acuan, status tetap belum ditentukan.
 4. Objek pronominal tidak dipetakan otomatis ke subjek sebelumnya karena hubungan itu belum cukup aman.
-5. Status semantik `sebagian` ditandai `perlu_klarifikasi`; modul tidak membuat pertanyaan klarifikasi dalam bentuk teks.
-6. Hasil semantik yang tidak tersedia tidak diubah menjadi makna tebakan.
-7. Riwayat dibatasi 10 giliran untuk mencegah konteks tumbuh tanpa batas. Reset memulai sesi baru.
+5. Pertanyaan lanjutan dengan intent `pertanyaan` menerima `konteks_terkait` berisi topik predikat dan pelaku nominal yang tersedia dari giliran sebelumnya; ini hanya konteks rujukan, bukan jawaban otomatis.
+6. Status semantik `sebagian` ditandai `perlu_klarifikasi`; modul tidak membuat pertanyaan klarifikasi dalam bentuk teks.
+7. Hasil semantik yang tidak tersedia tidak diubah menjadi makna tebakan.
+8. Riwayat dibatasi 10 giliran untuk mencegah konteks tumbuh tanpa batas. Reset memulai sesi baru.
 
 ## Batas dukungan
 
 - Konteks bersifat lokal pada sesi dan hanya bertahan selama pemanggil mempertahankan objek konteks.
 - Belum ada penyimpanan permanen, multi-pengguna, resolusi pronomina jamak, atau penalaran referen kompleks.
 - Jika dua kandidat acuan atau hubungan semantiknya ambigu, modul tidak menebak.
-- Pertanyaan lanjutan belum diubah menjadi jawaban; modul hanya menyediakan topik dan konteks yang tersedia.
+- Pertanyaan lanjutan belum diubah menjadi jawaban; modul hanya melampirkan topik dan pelaku sebelumnya sebagai konteks terkait.
 - Response Generator belum diimplementasikan.
 
 ## Pengujian
