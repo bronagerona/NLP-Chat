@@ -625,7 +625,7 @@ GitHub Actions [46666665163](https://github.com/bronagerona/NLP-Chat/actions/run
 - Dataset `data/semantik_leksikal_v2.json` kini menggunakan `schema_version: 2` dan record dengan satu objek `sense`, bukan array `senses`.
 - Schema `schemas/semantik_leksikal_v2.schema.json` mengunci objek sense tunggal dan tidak mensyaratkan katalog sumber atau status verifikasi.
 - `scripts/validate_lexical_semantics.py` menolak array multi-sense, lemma duplikat, lemma yang tidak ada di kamus, POS yang tidak cocok, ID yang tidak konsisten, dan gloss kosong. Mode `--require-complete` akan memeriksa cakupan 550/550 ketika pengisian selesai.
-- Dataset saat ini masih kosong (0/550). Ini berarti kontrak dan validator sudah diperbaiki, tetapi pengisian semua makna utama belum selesai.
+- Batch pertama berisi 30/550 makna utama untuk 30 lemma pertama sesuai urutan kamus, dari `saya` sampai `apabila`. Setiap record memiliki satu POS kanonis dan satu objek sense dengan gloss internal. Cakupan saat ini 30/550; pengisian belum selesai.
 
 ### Resolver dan frame
 
@@ -645,3 +645,12 @@ GitHub Actions [46666665163](https://github.com/bronagerona/NLP-Chat/actions/run
 - Subbutir 3.5.1–3.5.5 telah ditangani sesuai keputusan koreksi dan CI.
 - Subbutir 3.5.6 belum selesai: seluruh 550 makna utama belum diisi. Pengisian akan dilakukan bertahap dalam batch kecil, dengan satu gloss per lemma dan validasi cakupan otomatis.
 - Tidak ada perubahan jumlah lemma/POS, Knowledge Base/Retrieval, korpus gold, atau rilis/tag.
+
+
+### Batch pengisian pertama
+
+- Ditambahkan 30 gloss utama untuk lemma pertama sesuai urutan `data/kamus.json`: 15 pronomina, 7 penunjuk, dan 8 konjungsi.
+- Setiap lemma memiliki tepat satu objek `sense`; tidak ada makna kedua, status verifikasi, evidence KBBI, atau kandidat ambigu.
+- Tes memeriksa urutan 30 lemma pertama, POS kanonis, struktur satu-sense, dan validasi dataset.
+- CI [46674867001](https://github.com/bronagerona/NLP-Chat/actions/runs/46674867001) — sukses; **379 tes lulus, 0 gagal, 0 skip**; kamus 550 lemma/12 POS dan validator makna utama lulus.
+- Percobaan CI sebelumnya [46674758327](https://github.com/bronagerona/NLP-Chat/actions/runs/46674758327) dan [46674792151](https://github.com/bronagerona/NLP-Chat/actions/runs/46674792151) gagal karena tes lama masih mengharapkan dataset kosong setelah batch pertama ditambahkan. Ekspektasi tes diperbarui untuk 30 entri; CI final di atas lulus.
