@@ -919,5 +919,57 @@ class ParserTests(unittest.TestCase):
         self.assertNotIn("O", [bagian["fungsi"] for bagian in batas["unsur"]])
 
 
+    def test_verba_modal_dengan_pelengkap_verbal(self):
+        contoh = (
+            "Aku ingin tidur.",
+            "Aku mau makan.",
+            "Aku bisa membaca.",
+            "Aku harus pergi.",
+            "Kamu boleh pergi.",
+            "Aku hendak pergi.",
+            "Aku perlu tidur.",
+        )
+        for teks in contoh:
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-Pel")
+                self.assertEqual(hasil["unsur"][1]["fungsi"], "P")
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "Pel")
+                self.assertEqual(hasil["unsur"][2]["pos"], ["verba"])
+
+    def test_verba_modal_dengan_pelengkap_nominal_yang_didukung(self):
+        for teks, modal in (
+            ("Aku ingin buku.", "ingin"),
+            ("Aku mau buku.", "mau"),
+            ("Aku perlu buku.", "perlu"),
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-Pel")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [modal])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "Pel")
+                self.assertEqual(hasil["unsur"][2]["pos"], ["nomina"])
+
+    def test_verba_modal_tidak_dipaksakan_menjadi_objek(self):
+        for teks in (
+            "Aku ingin.", "Aku mau.", "Aku bisa.", "Aku harus.",
+            "Aku perlu.", "Aku boleh.", "Aku hendak.",
+            "Aku bisa buku.", "Aku harus xyz.",
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertNotEqual(hasil["status"], "cocok")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
+    def test_negasi_modal_tetap_menjadi_bagian_predikat(self):
+        hasil = self.analisis("Aku tidak bisa membaca.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P-Pel")
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["tidak", "bisa"])
+        self.assertEqual(hasil["unsur"][2]["lemma"], ["baca"])
+
+
 if __name__ == "__main__":
     unittest.main()
