@@ -79,3 +79,22 @@ Jalankan pengujian normalizer bersama seluruh unit test:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+## Lexical Analyzer
+
+Modul lexical analyzer berada di `src/lexical_analyzer.py` dan dijalankan setelah tokenizer serta normalizer.
+
+Kebijakan saat ini:
+- Mencocokkan token normal dengan entri yang sudah ada di `data/kamus.json`.
+- Mengembalikan bentuk asli, token normal, lemma untuk kecocokan langsung, dan satu POS.
+- Token yang tidak ada di kamus diberi status `tidak_ditemukan` dan POS `unknown`.
+- Tanda baca dibedakan dari kata biasa dengan status `bukan_kata`.
+- Tidak menebak atau menghapus imbuhan. Pemetaan bentuk turunan ke lemma dasar adalah tugas Morphological Analyzer.
+- Tidak menambah atau mengubah entri kamus.
+
+Jalankan seluruh unit test:
+
+```bash
+python -m unittest discover -s tests -v
+```
