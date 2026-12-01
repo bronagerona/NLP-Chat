@@ -167,4 +167,4 @@ Contoh yang belum ditargetkan:
 
 ## Status
 
-Spesifikasi fungsi S/P/O/Pel/K, pola deklaratif dasar, negasi, pertanyaan, perintah, konjungsi, dan contoh batas dukungan telah ditetapkan. Grammar Rules dan Parser belum diimplementasikan.
+Spesifikasi Grammar Rules telah ditetapkan. Fondasi parser awal kini mendukung pola deklaratif S-P, S-P-O, S-P-K, S-P-Pel, dan S-P-O-K dengan cakupan terbatas; lihat `docs/PARSER.md`. Pertanyaan, perintah, klausa majemuk, dan perluasan negasi masih menunggu implementasi.
