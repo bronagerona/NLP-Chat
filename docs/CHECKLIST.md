@@ -1,7 +1,7 @@
 # Checklist Pengembangan NLP-Chat
 ## Rule-Based Natural Language Processing Bahasa Indonesia
 
-Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan sampai rilis. Sistem dibangun menggunakan **aturan linguistik dan kamus**, bukan model machine learning atau neural network.
+Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan sampai rilis. Sistem dibangun menggunakan **aturan linguistik dan kamus**, bukan model machine learning atau neural network. Untuk pencatatan rutin progres dan hasil pengujian, cukup perbarui dokumen checklist ini dan `docs/REKAP_PENGUJIAN.md`; README tidak perlu diubah setiap kali ada perubahan jumlah atau status test.
 
 ## Prinsip desain
 
@@ -229,6 +229,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [ ] Uji salah ketik dan kata yang tidak ada di kamus.
 - [ ] Uji kalimat ambigu dan kalimat di luar cakupan.
 - [ ] Catat hasil yang benar, salah, dan belum didukung.
+- [x] Buat rekap jumlah test method berdasarkan tahap pemilik, termasuk file test, total, dan snapshot hasil CI di `docs/REKAP_PENGUJIAN.md`.
 - [ ] Perbaiki aturan berdasarkan hasil pengujian, bukan tebakan.
 - [ ] Jalankan seluruh test setiap kali ada perubahan penting.
 
