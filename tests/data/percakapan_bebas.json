@@ -108,7 +108,7 @@
       "fokus": "Memastikan rantai pronomina yang memiliki satu referen jelas tetap berlanjut.",
       "giliran": [
         {
-          "teks": "Budi makan.",
+          "teks": "Anak makan.",
           "parser": "cocok",
           "semantik": "lengkap"
         },
@@ -129,7 +129,7 @@
       "fokus": "Memastikan referen lama tidak melompati pesan tanpa subjek yang mendukung kesinambungan.",
       "giliran": [
         {
-          "teks": "Budi makan.",
+          "teks": "Anak makan.",
           "parser": "cocok",
           "semantik": "lengkap"
         },
@@ -150,7 +150,7 @@
       "fokus": "Memastikan pertanyaan lengkap memakai predikatnya sendiri dan tidak diwarisi topik lama.",
       "giliran": [
         {
-          "teks": "Budi makan.",
+          "teks": "Anak makan.",
           "parser": "cocok",
           "semantik": "lengkap"
         },
