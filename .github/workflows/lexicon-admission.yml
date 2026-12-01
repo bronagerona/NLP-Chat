@@ -19,6 +19,9 @@ on:
       - ".github/workflows/lexicon-admission.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   admission:
     runs-on: ubuntu-latest
@@ -29,7 +32,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run Lexicon Admission
-        run: python scripts/lexicon_admission.py
+      - name: Run batch Lexicon Admission
+        run: |
+          python scripts/lexicon_admission.py \
+            --output artifacts/laporan_admisi.json \
+            --markdown-output artifacts/laporan_admisi.md
       - name: Test Lexicon Admission
         run: python -m unittest tests.test_lexicon_admission -v
+      - name: Upload batch report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laporan-lexicon-admission
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
