@@ -25,104 +25,6 @@ def _muat_json(path: Path) -> tuple[Any | None, str | None]:
 
 
 
-def kandidat_dasar_dari_pola(lema: str) -> list[tuple[str, str]]:
-    """Buat kandidat dasar dari pola imbuhan produktif; tidak menetapkan vonis."""
-    hasil = []
-    prefiks = (
-        ("menge", ""), ("meny", "s"), ("meng", "k"), ("mem", "p"),
-        ("men", "t"), ("penge", ""), ("peny", "s"), ("peng", "k"),
-        ("pem", "p"), ("pen", "t"), ("ber", ""), ("ter", ""),
-        ("per", ""), ("di", ""), ("ke", ""), ("se", ""),
-        ("me", ""), ("pe", ""),
-    )
-    for awalan, pemulihan in prefiks:
-        if lema.startswith(awalan) and len(lema) > len(awalan) + 1:
-            sisa = lema[len(awalan):]
-            hasil.append((sisa, f"prefiks {awalan}-"))
-            if pemulihan:
-                hasil.append((pemulihan + sisa, f"prefiks {awalan}- dengan dugaan peluluhan"))
-    for akhiran in ("kan", "i", "an"):
-        if lema.endswith(akhiran) and len(lema) > len(akhiran) + 1:
-            hasil.append((lema[:-len(akhiran)], f"sufiks -{akhiran}"))
-    for awalan, akhiran in (("ke", "an"), ("pe", "an"), ("per", "an"), ("ber", "an")):
-        if lema.startswith(awalan) and lema.endswith(akhiran) and len(lema) > len(awalan) + len(akhiran) + 1:
-            hasil.append((lema[len(awalan):-len(akhiran)], f"konfiks {awalan}-...-{akhiran}"))
-    return hasil
-
-
-_DUGAAN_TURUNAN_TERKONFIRMASI = {
-    "melainkan": {
-        "dasar": "lain",
-        "pola": "konfiks me-...-kan",
-        "alasan": "Kajian morfologi bahasa Indonesia menguraikan melainkan dari dasar lain dengan konfiks me-/-kan.",
-    }
-}
-
-
-_LEKSIKALISASI_DIKECUALIKAN_DARI_HEURISTIK = {
-    "sekalipun": {
-        "alasan": "Dalam fungsi konjungsi konsesif, sekalipun merupakan bentuk padu dari sekali + pun; EYD V menetapkan bentuk konjungsi ini ditulis serangkai. Ini gabungan leksikal/partikel, bukan bukti kata dasar tunggal; perlu keputusan proyek apakah bentuk leksikal padu boleh menjadi satu lema.",
-    }
-}
-
-
-def deteksi_bentuk_turunan_dicurigai(lema: str, kamus: dict[str, str]) -> list[dict[str, str]]:
-    """Saring pola turunan yang diketahui dan kandidat dasar yang cocok ke kamus."""
-    if lema in _DUGAAN_TURUNAN_TERKONFIRMASI:
-        data = _DUGAAN_TURUNAN_TERKONFIRMASI[lema]
-        return [{
-            "pola": data["pola"],
-            "dugaan_dasar": data["dasar"],
-            "dasar_ada_di_kamus": "ya" if data["dasar"] in kamus else "tidak",
-            "tingkat_bukti": "terkonfirmasi_dari_rujukan_linguistik",
-            "alasan": data["alasan"],
-            "rekomendasi": "keluarkan_dari_daftar_calon_kamus",
-        }]
-    if lema in _LEKSIKALISASI_DIKECUALIKAN_DARI_HEURISTIK:
-        return [{
-            "pola": "bentuk_leksikal_serangkai",
-            "dugaan_dasar": None,
-            "dasar_ada_di_kamus": "tidak_berlaku",
-            "tingkat_bukti": "pengecualian_leksikal",
-            "alasan": _LEKSIKALISASI_DIKECUALIKAN_DARI_HEURISTIK[lema]["alasan"],
-            "rekomendasi": "tetap_perlu_tinjauan_POS_dan_kebutuhan",
-        }]
-    cocok = []
-    for dasar, pola in kandidat_dasar_dari_pola(lema):
-        if dasar in kamus:
-            cocok.append({
-                "pola": pola,
-                "dugaan_dasar": dasar,
-                "dasar_ada_di_kamus": "ya",
-                "tingkat_bukti": "indikasi_otomatis_perlu_verifikasi",
-                "alasan": f"Bentuk {lema!r} dapat dianalisis secara permukaan sebagai {pola} dari lema kamus {dasar!r}; perlu verifikasi agar tidak salah menandai kata mandiri.",
-                "rekomendasi": "tinjau_manual_sebelum_admisi",
-            })
-    # Deduplicasi pasangan pola-dasar agar laporan stabil.
-    unik = {}
-    for item in cocok:
-        unik[(item["pola"], item["dugaan_dasar"])] = item
-    return list(unik.values())
-
-
-def tinjau_status_lema(lema: str, kamus: dict[str, str]) -> dict[str, Any]:
-    """Klasifikasikan sinyal screening; hasil negatif bukan bukti final lema dasar."""
-    peringatan = deteksi_bentuk_turunan_dicurigai(lema, kamus)
-    if lema in _DUGAAN_TURUNAN_TERKONFIRMASI:
-        status = "INDIKASI_TURUNAN_TERKONFIRMASI"
-    elif lema in _LEKSIKALISASI_DIKECUALIKAN_DARI_HEURISTIK:
-        status = "LEKSIKALISASI_SERANGKAI_PERLU_TINJAUAN"
-    elif peringatan:
-        status = "INDIKASI_IMBUHAN_PERLU_VERIFIKASI"
-    else:
-        status = "TIDAK_ADA_INDIKASI_OTOMATIS"
-    return {
-        "status_screening": status,
-        "peringatan": peringatan,
-        "catatan": "Tidak ada indikasi otomatis bukan bukti final bahwa lema merupakan kata dasar; tetap perlu tinjauan ejaan, makna, POS, dan pemakaian.",
-    }
-
-
 def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
     """Periksa seluruh batch. Status linguistik yang lolos tetap perlu tinjauan manusia."""
     if not isinstance(kamus, dict):
@@ -157,18 +59,10 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
         if not isinstance(pos, str) or pos not in POS_VALID:
             alasan.append("POS harus tepat satu string dari 12 kategori proyek.")
 
-        tinjauan_lema = (
-            tinjau_status_lema(lema, kamus)
-            if isinstance(lema, str) and LEMA_VALID.fullmatch(lema)
-            else {"status_screening": "TIDAK_DAPAT_DIPERIKSA", "peringatan": [], "catatan": "Format lema tidak valid."}
-        )
-        peringatan_turunan = tinjauan_lema["peringatan"]
         status = "DITOLAK" if alasan else "PERLU_TINJAUAN"
         if not alasan:
             alasan.append("Lolos pemeriksaan format dan konflik otomatis; status lema dasar, makna, POS kanonis, frekuensi, kebutuhan uji, dan dampak modul perlu penilaian linguistik.")
-        for peringatan in peringatan_turunan:
-            alasan.append("PERINGATAN: " + peringatan["alasan"])
-        hasil.append({"nomor":nomor,"lema":lema,"pos":pos,"status":status,"alasan":alasan,"tinjauan_lema_dasar":tinjauan_lema})
+        hasil.append({"nomor":nomor,"lema":lema,"pos":pos,"status":status,"alasan":alasan})
 
     if masalah_umum:
         for item in hasil:
@@ -187,10 +81,6 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
         "distribusi_pos":distribusi,
         "ringkasan":masalah_umum or ["Tidak ada konflik struktural/duplikasi yang ditemukan."],
         "hasil":hasil,
-        "jumlah_dengan_catatan_screening_lema":sum(bool(x.get("tinjauan_lema_dasar", {}).get("peringatan")) for x in hasil),
-        "jumlah_indikasi_turunan_terkonfirmasi":sum(x.get("tinjauan_lema_dasar", {}).get("status_screening") == "INDIKASI_TURUNAN_TERKONFIRMASI" for x in hasil),
-        "jumlah_leksikalisasi_serangkai_perlu_tinjauan":sum(x.get("tinjauan_lema_dasar", {}).get("status_screening") == "LEKSIKALISASI_SERANGKAI_PERLU_TINJAUAN" for x in hasil),
-        "ringkasan_screening_lema":dict(sorted(Counter(x.get("tinjauan_lema_dasar", {}).get("status_screening", "TIDAK_DAPAT_DIPERIKSA") for x in hasil).items())),
         "catatan":"Laporan batch tidak menetapkan kelayakan linguistik final dan tidak menulis ke data/kamus.json. Peringatan pola imbuhan adalah sinyal tinjauan, bukan vonis otomatis."
     }
 
@@ -201,24 +91,13 @@ def buat_laporan_markdown(laporan: dict[str, Any]) -> str:
         f"- **Status batch:** {laporan.get('status','-')}",
         f"- **Diperiksa:** {laporan.get('jumlah_diperiksa',0)}",
         f"- **Ditolak otomatis:** {laporan.get('jumlah_ditolak',0)}",
-        f"- **Perlu tinjauan linguistik:** {laporan.get('jumlah_perlu_tinjauan',0)}",
-        f"- **Indikasi bentuk turunan terkonfirmasi:** {laporan.get('jumlah_indikasi_turunan_terkonfirmasi',0)}",
-        f"- **Bentuk leksikal serangkai yang perlu keputusan:** {laporan.get('jumlah_leksikalisasi_serangkai_perlu_tinjauan',0)}",
+        f"- **Perlu tinjauan manusia:** {laporan.get('jumlah_perlu_tinjauan',0)}",
         "", "## Distribusi POS", "",
         "| POS | Jumlah |", "|---|---:|"
     ]
     for pos, jumlah in laporan.get("distribusi_pos", {}).items():
         baris.append(f"| {pos} | {jumlah} |")
-    baris += ["", "## Screening status lema dasar", "", "| No. | Lema | POS | Hasil screening | Catatan |", "|---:|---|---|---|---|"]
-    for item in laporan.get("hasil", []):
-        tinjauan = item.get("tinjauan_lema_dasar", {})
-        catatan = tinjauan.get("catatan", "")
-        peringatan = tinjauan.get("peringatan", [])
-        if peringatan:
-            catatan = "; ".join(x.get("alasan", "") for x in peringatan)
-        catatan = catatan.replace("|", "\\\\|")
-        baris.append(f"| {item.get('nomor')} | {item.get('lema')} | {item.get('pos')} | {tinjauan.get('status_screening', '-')} | {catatan} |")
-    baris += ["", "## Hasil pemeriksaan struktural", "", "| No. | Lema | POS | Status | Alasan |", "|---:|---|---|---|---|"]
+    baris += ["", "## Daftar calon", "", "| No. | Lema | POS | Status | Alasan |", "|---:|---|---|---|---|"]
     for item in laporan.get("hasil", []):
         alasan = "; ".join(item.get("alasan", [])).replace("|", "\\|")
         baris.append(f"| {item.get('nomor')} | {item.get('lema')} | {item.get('pos')} | {item.get('status')} | {alasan} |")
