@@ -9,10 +9,10 @@ Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandid
 ## Hasil hitung ulang
 
 - Jumlah lema POS verba dalam kamus: **177**
-- Transitif/ambitransitif yang sudah tercantum sebelum Batch A1: **116**
+- Transitif/ambitransitif yang tercantum setelah Batch A: **132**
 - Intransitif yang sudah tercantum: **24**
 - Verba dengan pelengkap nominal yang ditangani khusus: **1** (`jadi`)
-- Belum terklasifikasi sebelum Batch A1: **36**
+- Belum terklasifikasi setelah Batch A: **20**
 
 Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua set valensi Parser serta aturan `jadi`. Tidak ada perubahan pada 550 lema atau POS.
 
@@ -26,17 +26,17 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 | `hapus` | Terverifikasi transitif pada cakupan parser | `Aku menghapus nama.` dipetakan ke lemma `hapus` dan menghasilkan S-P-O pada pipeline. |
 | `hirup` | Ditunda — objek uji belum tersedia | Objek yang paling wajar seperti `udara` atau `asap` belum tersedia sebagai nomina di kamus; tidak dipaksakan memakai objek yang tidak sesuai makna. |
 | `hubung` | Terverifikasi transitif pada cakupan parser | `Aku menghubungi teman.` dipetakan melalui prefiks dan sufiks ke lemma `hubung`, lalu menghasilkan S-P-O. |
-| `ketik` | Kandidat transitif kuat | Mengambil teks yang diketik: `Aku ketik nama.` |
-| `kejar` | Kandidat transitif kuat | Mengambil sasaran: `Anak kejar bola.` |
-| `lipat` | Kandidat transitif kuat | Mengambil benda yang dilipat: `Aku lipat baju.` |
-| `panjat` | Kandidat transitif kuat | Mengambil sasaran yang dipanjat: `Aku panjat pohon.` |
-| `periksa` | Kandidat transitif kuat | Mengambil objek pemeriksaan: `Guru periksa buku.` |
-| `rancang` | Kandidat transitif kuat | Mengambil hasil rancangan: `Aku rancang rumah.` |
-| `susul` | Kandidat transitif kuat | Mengambil pihak yang disusul: `Aku susul teman.` |
-| `tukar` | Kandidat transitif kuat | Mengambil benda yang ditukar: `Aku tukar buku.` |
-| `ucap` | Kandidat transitif kuat | Mengambil ujaran: `Aku ucap salam.` |
-| `unduh` | Kandidat transitif kuat | Mengambil berkas yang diunduh: `Aku unduh berkas.` |
-| `unggah` | Kandidat transitif kuat | Mengambil berkas yang diunggah: `Aku unggah foto.` |
+| `ketik` | Terverifikasi menerima objek | `Aku ketik nama.` menghasilkan S-P-O melalui `parse_teks`. |
+| `kejar` | Terverifikasi menerima objek | `Anak kejar bola.` menghasilkan S-P-O melalui `parse_teks`. |
+| `lipat` | Terverifikasi menerima objek | `Aku melipat baju.` dipetakan ke lemma `lipat` dan menghasilkan S-P-O. |
+| `panjat` | Terverifikasi menerima objek | `Aku memanjat pohon.` dipetakan ke lemma `panjat` dan menghasilkan S-P-O. |
+| `periksa` | Terverifikasi menerima objek | `Guru memeriksa buku.` dipetakan ke lemma `periksa` dan menghasilkan S-P-O. |
+| `rancang` | Terverifikasi menerima objek | `Aku merancang rumah.` dipetakan ke lemma `rancang` dan menghasilkan S-P-O. |
+| `susul` | Terverifikasi menerima objek | `Aku menyusul teman.` dipetakan ke lemma `susul` dan menghasilkan S-P-O. |
+| `tukar` | Terverifikasi menerima objek | `Aku menukar buku.` dipetakan ke lemma `tukar` dan menghasilkan S-P-O. |
+| `ucap` | Terverifikasi menerima objek | `Aku mengucap nama.` dipetakan ke lemma `ucap` dan menghasilkan S-P-O. |
+| `unduh` | Terverifikasi menerima objek | `Aku mengunduh buku.` dipetakan ke lemma `unduh` dan menghasilkan S-P-O. |
+| `unggah` | Terverifikasi menerima objek | `Aku mengunggah surat.` dipetakan ke lemma `unggah` dan menghasilkan S-P-O. |
 | `bilang` | Perlu uji pelengkap isi | Dapat diikuti isi ujaran atau klausa; jangan otomatis menyamakan semua pelengkap dengan objek nomina. |
 | `jumpa` | Kandidat intransitif | Lazimnya bertemu dengan pihak lain; uji frasa preposisional seperti `Aku jumpa dengan teman.` |
 | `terbang` | Kandidat intransitif kuat | Peristiwa gerak tanpa objek langsung: `Burung terbang.` |
@@ -83,3 +83,12 @@ Lima lema berhasil dibuktikan menerima objek melalui `parse_teks` dan bentuk ber
 Setiap contoh juga diuji tanpa objek (diterima sebagai pola S-P umum) dan dengan objek `xyz` yang tidak dikenal (hasil sebagian, tanpa O). Karena parser secara umum mengizinkan predikat tanpa objek, hasil S-P tersebut **tidak cukup untuk menyebut verba ambitransitif**. Klasifikasi yang dicatat hanya bahwa kelima lema dapat menerima objek pada contoh yang diuji.
 
 CI run [46614765296](https://github.com/bronagerona/NLP-Chat/actions/runs/46614765296) lulus dengan 309 test. Jumlah daftar parser setelah Batch A1: 121 transitif/ambitransitif yang dapat menerima O, 24 intransitif, satu konstruksi khusus `jadi`, dan 31 lema belum terklasifikasi. `hirup` tetap ditunda sampai tersedia nomina objek yang cocok di kamus. Kamus tidak diubah.
+
+
+## Hasil verifikasi Batch A2 dan A3
+
+Batch A2 membuktikan bahwa `ketik`, `kejar`, `lipat`, `panjat`, `periksa`, dan `rancang` menerima objek pada contoh yang diuji. Bentuk berimbuhan `melipat`, `memanjat`, `memeriksa`, dan `merancang` dipetakan ke lemma dengan benar; `ketik` dan `kejar` diuji menggunakan bentuk lema langsung.
+
+Batch A3 membuktikan bahwa `susul`, `tukar`, `ucap`, `unduh`, dan `unggah` menerima objek melalui bentuk berimbuhan `menyusul`, `menukar`, `mengucap`, `mengunduh`, dan `mengunggah`.
+
+Setiap kandidat diuji dengan objek kamus, tanpa objek (S-P umum), dan objek unknown. Objek unknown tidak membentuk O. S-P tidak dipakai sebagai bukti ambitransitif. Total Batch A: 16 kandidat ditambahkan ke daftar verba yang menerima objek; `hirup` tetap ditunda karena tidak ada objek yang cocok di kamus. Setelah Batch A, daftar Parser memuat 132 transitif/ambitransitif yang menerima O, 24 intransitif, satu konstruksi khusus `jadi`, dan 20 belum terklasifikasi. CI run [46615034517](https://github.com/bronagerona/NLP-Chat/actions/runs/46615034517) sukses: 311 test, 0 gagal. Kamus tidak berubah.
