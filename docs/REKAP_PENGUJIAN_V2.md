@@ -980,3 +980,28 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Relasi dua klausa terbukti untuk konjungsi `dan`, `atau`, `tetapi`, `karena`, `jika`, dan `kalau`; cakupan relasi lainnya belum didukung.
 - Laporan: `docs/AUDIT_REALISASI_FRAME_RESPONSE_GENERATOR_V2.md`.
 - Tidak ada perubahan runtime, Parser, kamus (550 lemma/12 POS), KB/Retrieval, atau arsitektur konteks. Butir audit selesai; gap yang ditemukan menjadi input pengembangan 5.2 dan evaluasi 5.5.
+
+
+## Pengembangan tanggapan dialog komposisional — 5.2
+
+### Implementasi
+- Response Generator menyusun isi perintah dari unsur frame yang tersedia, tanpa pembuka respons generik yang dipilih berdasarkan intent.
+- Fungsi ujaran perintah dibaca dari `jenis_perintah` pada frame semantik: `perintah_langsung`, `larangan`, `permintaan`, `permohonan`, dan `ajakan`. Nilai ini dikembalikan sebagai metadata `fungsi_ujaran`.
+- Chatbot meneruskan `fungsi_ujaran` pada hasil runtime agar komponen pemanggil dapat membedakan fungsi ujaran tanpa menebak dari label intent.
+- Sapaan disusun dari token bukti yang dikenali, bukan kalimat pembuka tetap.
+- Realisasi frame tetap menggunakan unsur pelaku/referen yang diselesaikan Dialog Manager, predikat, objek/pelengkap, negasi, keterangan, dan relasi klausa yang telah tersedia. Konteks pertanyaan eliptis hanya memakai topik yang masih aktif dan didukung.
+- Tidak ada bank dialog, skrip percakapan, atau kalimat fallback baru yang ditambahkan. Klarifikasi yang ada tetap merupakan keluaran teknis saat frame tidak lengkap; belum diperlakukan sebagai ucapan karakter dalam integrasi game.
+
+### Pengujian
+- Tes unit membuktikan perintah langsung dan larangan dibentuk dari frame, fungsi ujaran tetap dibedakan, dan perubahan label intent tidak mengubah realisasi frame yang sama.
+- Tes integrasi Chatbot membuktikan pola Parser yang didukung untuk perintah langsung, permintaan, dan ajakan menghasilkan isi dari frame serta metadata fungsi ujaran yang tepat.
+- Tes sapaan membuktikan token bukti yang berbeda menghasilkan isi sapaan yang berbeda.
+- Regresi yang sudah ada tetap menguji resolusi referen, topik pertanyaan eliptis, pertanyaan tanpa fakta, negasi, dan relasi klausa.
+- GitHub Actions: [409 tes lulus, 0 gagal](https://github.com/bronagerona/NLP-Chat/actions/runs/46717613772).
+- Contoh `Jangan merokok!` saat ini belum menghasilkan status Parser `cocok`; karena itu realisasi larangan dibuktikan pada tingkat frame semantik, bukan diklaim lulus end-to-end. Kekurangan Parser dicatat untuk audit tahap 6.
+- Kamus tetap 550 lemma dan 12 POS. Tidak ada perubahan KB/Retrieval.
+
+### Batas kemampuan
+- Pengembangan ini memperkuat realisasi komposisional dan metadata fungsi ujaran; belum membuat sistem menjawab fakta yang tidak tersedia.
+- Modalitas eksplisit dan cakupan relasi klausa tetap merupakan gap dari audit 5.1.
+- Variasi gaya bahasa belum dikembangkan; itu merupakan ruang lingkup 5.3.
