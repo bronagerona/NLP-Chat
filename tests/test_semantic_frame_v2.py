@@ -27,7 +27,7 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(klausa["arguments"][0]["semantic_role_status"], "undetermined")
         self.assertEqual(klausa["arguments"][1]["syntax_function"], "O")
         self.assertIsNone(klausa["arguments"][1]["semantic_role"])
-        self.assertIsNone(klausa["predicate"]["makna"])
+        self.assertEqual(klausa["predicate"]["makna"], "Melihat dan memahami tulisan atau teks.")
 
     def test_rujukan_eksplisit_dan_pronominal_dipisahkan_dari_role(self):
         eksplisit = self.frame("Buku itu bagus.")
@@ -274,7 +274,10 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertNotIn("sense_status", frame["clauses"][0]["predicate"])
 
     def test_frame_tanpa_makna_tetap_null_bukan_ambiguous(self):
-        frame = self.frame("Aku makan.")
+        parser = parse_teks("Aku makan.", self.kamus)
+        records_tanpa_makna = dict(self.record_kamus)
+        records_tanpa_makna["makan"] = {"lemma": "makan", "pos": "verba", "makna": None}
+        frame = interpretasi_frame_v2(parser, records_tanpa_makna)
         predicate = frame["clauses"][0]["predicate"]
         self.assertIsNone(predicate["makna"])
         self.assertNotIn("sense_candidates", predicate)
