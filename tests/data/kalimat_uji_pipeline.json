@@ -1,0 +1,154 @@
+[
+  {
+    "id": "deklaratif_sp",
+    "kategori": "deklaratif",
+    "teks": "Aku tidur.",
+    "status": "cocok",
+    "pola": "S-P",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "deklaratif_sp_adjektiva",
+    "kategori": "deklaratif",
+    "teks": "Buku itu bagus.",
+    "status": "cocok",
+    "pola": "S-P",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "deklaratif_spo",
+    "kategori": "deklaratif",
+    "teks": "Aku baca buku.",
+    "status": "cocok",
+    "pola": "S-P-O",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "deklaratif_spk",
+    "kategori": "deklaratif",
+    "teks": "Dia pergi sekarang.",
+    "status": "cocok",
+    "pola": "S-P-K",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "deklaratif_sppel",
+    "kategori": "deklaratif",
+    "teks": "Dia jadi guru.",
+    "status": "cocok",
+    "pola": "S-P-Pel",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "deklaratif_spok",
+    "kategori": "deklaratif",
+    "teks": "Aku bawa buku ke rumah.",
+    "status": "cocok",
+    "pola": "S-P-O-K",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "morfologi_prefiks",
+    "kategori": "pipeline_morfologi",
+    "teks": "Aku membaca buku.",
+    "status": "cocok",
+    "pola": "S-P-O",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "negasi_tidak",
+    "kategori": "negasi",
+    "teks": "Aku tidak makan.",
+    "status": "cocok",
+    "pola": "S-P",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "negasi_informal",
+    "kategori": "normalisasi",
+    "teks": "Aku nggak makan.",
+    "status": "cocok",
+    "pola": "S-P",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "negasi_nominal",
+    "kategori": "negasi",
+    "teks": "Dia bukan guru.",
+    "status": "cocok",
+    "pola": "S-P",
+    "jenis": "deklaratif"
+  },
+  {
+    "id": "pertanyaan_subjek",
+    "kategori": "pertanyaan",
+    "teks": "Siapa datang?",
+    "status": "cocok",
+    "pola": "S-P",
+    "jenis": "pertanyaan_subjek"
+  },
+  {
+    "id": "pertanyaan_objek",
+    "kategori": "pertanyaan",
+    "teks": "Kamu baca apa?",
+    "status": "cocok",
+    "pola": "S-P-O",
+    "jenis": "pertanyaan_objek"
+  },
+  {
+    "id": "pertanyaan_waktu",
+    "kategori": "pertanyaan",
+    "teks": "Kapan dia pergi?",
+    "status": "cocok",
+    "pola": "K-S-P",
+    "jenis": "pertanyaan_waktu"
+  },
+  {
+    "id": "pertanyaan_ya_tidak",
+    "kategori": "pertanyaan",
+    "teks": "Kamu makan?",
+    "status": "cocok",
+    "pola": "S-P",
+    "jenis": "pertanyaan_ya_tidak"
+  },
+  {
+    "id": "perintah_langsung",
+    "kategori": "perintah",
+    "teks": "Baca buku!",
+    "status": "cocok",
+    "pola": "P-O",
+    "jenis": "perintah"
+  },
+  {
+    "id": "perintah_larangan",
+    "kategori": "perintah",
+    "teks": "Jangan makan!",
+    "status": "cocok",
+    "pola": "P",
+    "jenis": "perintah"
+  },
+  {
+    "id": "majemuk_setara",
+    "kategori": "kalimat_majemuk",
+    "teks": "Aku makan dan dia tidur.",
+    "status": "cocok",
+    "pola": "MAJEMUK",
+    "jenis": "majemuk_setara"
+  },
+  {
+    "id": "majemuk_sebab",
+    "kategori": "kalimat_majemuk",
+    "teks": "Aku tidur karena aku sakit.",
+    "status": "cocok",
+    "pola": "MAJEMUK",
+    "jenis": "majemuk_bertingkat"
+  },
+  {
+    "id": "unknown_tidak_ditebak",
+    "kategori": "batas_cakupan",
+    "teks": "Aku makan mayur.",
+    "status": "sebagian",
+    "pola": null,
+    "jenis": "deklaratif"
+  }
+]
