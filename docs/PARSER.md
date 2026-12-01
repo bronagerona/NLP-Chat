@@ -19,7 +19,7 @@ Hasil memiliki:
 ## Cakupan implementasi awal
 
 - S berupa satu pronomina/nomina, dengan penunjuk setelah nomina.
-- P berupa verba/adjektiva; `tidak` dan `belum` dapat menjadi bagian P.
+- P berupa verba/adjektiva; `tidak`, `tak`, dan `belum` dapat menjadi bagian P.
 - S-P.
 - S-P-O hanya untuk verba transitif yang secara eksplisit dibatasi pada `baca` dan `bawa`.
 - S-P-K dengan adverbia atau frasa preposisional.
@@ -40,6 +40,6 @@ Hasil memiliki:
 
 ## Belum didukung
 
-Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; variasi negator selain `tidak` dan `belum`, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar terbatas belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
+Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; negasi ganda, negator di posisi yang salah, dan konstruksi di luar pola yang ditetapkan, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar terbatas belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
 
-Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`; konstruksi nominal lain belum didukung.\n\nDaftar verba transitif adalah aturan valensi sintaksis pada parser, bukan entri atau daftar kata turunan di kamus. Cakupannya akan diperluas hanya melalui aturan yang terdokumentasi dan pengujian.
+Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`. `tidak` dan `tak` didukung sebelum predikat verbal/adjektival; `belum` juga didukung sebelum predikat. `jangan` hanya didukung sebagai penanda larangan dalam pola perintah bertanda seru. Negasi ganda dan posisi negator yang tidak sesuai ditolak sebagai kecocokan penuh.\n\nDaftar verba transitif adalah aturan valensi sintaksis pada parser, bukan entri atau daftar kata turunan di kamus. Cakupannya akan diperluas hanya melalui aturan yang terdokumentasi dan pengujian.
