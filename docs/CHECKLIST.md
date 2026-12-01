@@ -289,7 +289,7 @@ Implementasi awal tersedia di `data/knowledge_base.json`, `src/knowledge_base.py
 - [x] Uji pencarian yang berhasil, tidak ditemukan, ambigu, dan jawaban yang bersumber; uji integrasi melalui chatbot.
 - [x] Dokumentasikan format penambahan, pembaruan, dan pemeliharaan pengetahuan.
 
-**Kriteria selesai:** chatbot dapat mengambil dan menyampaikan pengetahuan yang tersedia beserta sumbernya, serta menolak mengarang jawaban ketika tidak ada hasil yang memadai. **Status: Tahap 15 selesai untuk implementasi awal. Knowledge Base saat ini memuat tiga record tentang proyek NLP-Chat; retrieval berbasis kata kunci dengan ambang kecocokan 0,5. Sinonim, parafrasa, semantic search, dan pengetahuan umum belum didukung. Sebanyak 14 test terkait Tahap 15 lulus pada CI.**
+**Kriteria selesai:** chatbot dapat mengambil dan menyampaikan pengetahuan yang tersedia beserta sumbernya, serta menolak mengarang jawaban ketika tidak ada hasil yang memadai. **Status: Tahap 15 selesai untuk implementasi awal. Knowledge Base saat ini memuat tiga record tentang proyek NLP-Chat; retrieval berbasis kata kunci dengan ambang kecocokan 0,5. Sinonim, parafrasa, semantic search, dan pengetahuan umum belum didukung. Sebanyak 15 test terkait Tahap 15 lulus pada CI.**
 ## Tahap 16 — Optimasi dan rilis
 
 - [ ] Rapikan kode dan hilangkan duplikasi aturan.
