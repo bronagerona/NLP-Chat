@@ -169,17 +169,20 @@ def _parse_majemuk(items, tanda_akhir):
     ]
 
     if kata_hubung in {"dan", "atau", "tetapi"}:
+        # Koma, bila digunakan, hanya boleh menjadi pemisah tepat
+        # sebelum konjungsi; jangan menghapus koma dari posisi sembarang.
+        if len(koma) > 1 or (koma and koma[0] != posisi - 1):
+            return _hasil("sebagian", alasan="Koma pada kalimat majemuk setara harus berada tepat sebelum konjungsi.")
         kiri = items[:posisi]
         kanan = items[posisi + 1:]
-        kanan = [item for item in kanan if not (_bukan_kata(item) and _token(item) == ",")]
-        kiri = [item for item in kiri if not (_bukan_kata(item) and _token(item) == ",")]
         hubungan = {"dan": "penambahan", "atau": "pilihan", "tetapi": "pertentangan"}[kata_hubung]
         jenis = "majemuk_setara"
     elif kata_hubung == "karena" and posisi > 0:
+        # Pada cakupan awal, koma opsional hanya diizinkan sebelum karena.
+        if len(koma) > 1 or (koma and koma[0] != posisi - 1):
+            return _hasil("sebagian", alasan="Koma pada klausa sebab harus berada tepat sebelum konjungsi.")
         kiri = items[:posisi]
         kanan = items[posisi + 1:]
-        kiri = [item for item in kiri if not (_bukan_kata(item) and _token(item) == ",")]
-        kanan = [item for item in kanan if not (_bukan_kata(item) and _token(item) == ",")]
         hubungan = "sebab"
         jenis = "majemuk_bertingkat"
     elif kata_hubung in {"jika", "kalau"} and posisi == 0:
