@@ -2,19 +2,19 @@ import json
 import unittest
 from pathlib import Path
 
+from main import muat_kamus
+from main import muat_kamus
 from src.parser import parse_teks
 
 
 ROOT = Path(__file__).resolve().parents[1]
-KAMUS_PATH = ROOT / "data" / "kamus.json"
 KORPUS_PATH = ROOT / "tests" / "data" / "kalimat_uji_pipeline.json"
 
 
 class PipelineCorpusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with KAMUS_PATH.open("r", encoding="utf-8") as file:
-            cls.kamus = json.load(file)
+        cls.kamus = muat_kamus()
         with KORPUS_PATH.open("r", encoding="utf-8") as file:
             cls.korpus = json.load(file)
 
