@@ -114,14 +114,16 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI kode final: [46664072686](https://github.com/bronagerona/NLP-Chat/actions/runs/46664072686) — 352 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
   - CI rekap: [46663908086](https://github.com/bronagerona/NLP-Chat/actions/runs/46663908086) — completed/success.
   - Kriteria induk terpenuhi: frame v2 dapat dibentuk tanpa mengubah kontrak v1; tidak ada role atau entity ID yang ditebak; kamus dan KB/Retrieval tidak berubah.
-- [ ] 3.3 Perluas representasi negasi, modalitas, aspek/waktu, dan kuantifikasi berdasarkan pola yang didukung.
-  - [ ] 3.3.1 Audit bukti fitur pada keluaran Parser dan tetapkan batas ekstraksi konservatif.
-    - Kriteria: negator, modal operator, target pertanyaan waktu/jumlah, dan ekspresi yang belum dapat ditafsirkan dipetakan ke field v2; scope/aspek/tense tidak disimpulkan tanpa bukti.
-  - [ ] 3.3.2 Implementasikan representasi fitur pada adapter frame v2 tanpa mengubah kontrak Parser v1.
-    - Kriteria: operator yang benar-benar teramati disimpan bersama provenance; modalitas tidak dipaksakan ke scope yang tidak tersedia; kuantifikasi melekat pada mention yang memuat penanda; field aspek/waktu tetap unknown/kosong bila Parser tidak menyediakan bukti.
-  - [ ] 3.3.3 Tambahkan tes positif, kontrol negatif, parsial, dan kasus ambigu untuk fitur.
-    - Kriteria: negasi, larangan, modalitas, pertanyaan waktu/jumlah, scope unknown, dan kompatibilitas legacy diuji; tidak ada perubahan kamus atau runtime utama.
-  - Kriteria induk: cakupan/ruang lingkup tidak ditebak; kontrol negatif dan kasus ambigu tersedia.
+- [x] 3.3 Perluas representasi negasi, modalitas, aspek/waktu, dan kuantifikasi berdasarkan pola yang didukung.
+  - [x] 3.3.1 Audit bukti fitur pada keluaran Parser dan tetapkan batas ekstraksi konservatif.
+    - Kriteria terpenuhi: operator negasi/modal, target pertanyaan waktu/jumlah, dan batas aspek/temporal dipetakan ke keluaran Parser aktual; tidak ada scope/aspek/tense yang diasumsikan tanpa bukti.
+  - [x] 3.3.2 Implementasikan representasi fitur pada adapter frame v2 tanpa mengubah kontrak Parser v1.
+    - Kriteria terpenuhi: negator dan modal operator teramati disimpan bersama sumber; scope tetap unknown; kuantifikasi `berapa` melekat pada mention objek; aspek/temporal tetap kosong ketika Parser tidak menyediakan bukti.
+  - [x] 3.3.3 Tambahkan tes positif, kontrol negatif, parsial, dan kasus ambigu untuk fitur.
+    - Kriteria terpenuhi: tujuh tes baru mencakup negasi, larangan, modalitas, kontrol negatif, pertanyaan waktu/jumlah, kuantifikasi mention, dan scope unknown; tes legacy tetap lulus.
+  - Bukti: `src/semantic_frame_v2.py`, `tests/test_semantic_frame_v2.py`, `docs/REKAP_PENGUJIAN_V2.md`.
+  - CI kode: [46665683735](https://github.com/bronagerona/NLP-Chat/actions/runs/46665683735) — 359 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
+  - Kriteria induk terpenuhi: hanya fitur dengan bukti Parser yang direpresentasikan; scope negasi/modal tidak ditebak; aspek/tense/ekspresi waktu aktual tidak diklaim tersedia; kamus dan runtime utama tidak berubah.
 - [ ] 3.4 Pertahankan struktur klausa dan relasi antarklausa dalam frame.
   - Kriteria: setiap klausa dan relasi dapat ditelusuri; tidak diratakan menjadi satu predikat.
 - [ ] 3.5 Implementasikan penanganan multi-sense dan data semantik leksikal setelah skema disetujui.
