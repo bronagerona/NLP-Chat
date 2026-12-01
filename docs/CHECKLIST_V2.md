@@ -325,12 +325,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Bukti: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian "Pengembangan tanggapan dialog komposisional — 5.2".
   - CI kode: [46717613772](https://github.com/bronagerona/NLP-Chat/actions/runs/46717613772) — sukses, 409 tes lulus.
   - Batas: larangan `Jangan merokok!` belum didukung end-to-end karena Parser hanya memberi status sebagian; realisasi larangan diuji pada tingkat frame. Modalitas eksplisit dan cakupan relasi klausa tetap menjadi gap 5.1; variasi gaya bahasa masuk 5.3.
-- [ ] 5.3 Kembangkan variasi realisasi yang mempertahankan makna.
+- [x] 5.3 Kembangkan variasi realisasi yang mempertahankan makna.
   - Kriteria: variasi tidak mengubah pelaku, predikat, argumen, polaritas, modalitas, atau relasi.
   - Variasi hanya memakai susunan alternatif yang sah dan didukung struktur frame; tidak menambah/mengganti lema, sinonim, fakta, atau unsur ujaran yang tidak ada pada frame.
   - Setiap strategi variasi harus eksplisit dan dapat diuji; variasi tidak dipilih dari bank kalimat, skrip dialog, atau template ujaran.
   - Tes membandingkan sedikitnya dua realisasi dari frame yang sama dan memastikan pelaku/referen, predikat, argumen, negasi, polaritas, modalitas, keterangan, serta relasi klausa tetap terjaga.
   - Data uji leksikal memakai lemma yang benar-benar tersedia pada `data/kamus.json`; contoh `merokok` pada tes unit larangan diganti dengan konstruksi berbasis lemma tersedia (misalnya `jangan makan`). Bentuk berimbuhan hanya digunakan jika Morphology Analyzer terbukti mengenalinya.
+  - Kriteria terpenuhi pada cakupan yang diuji: variasi eksplisit 0/1 memindahkan keterangan ke depan klausa tanpa mengubah unsur frame; Chatbot meneruskan pilihan variasi; tes unit dan integrasi membuktikan dua realisasi dari frame yang sama.
+  - Koreksi leksikal tes: `merokok` diganti `makan`; `memimpin` pada tes Response Generator juga diganti dengan lemma `makan`. Lemma uji yang digunakan diverifikasi tersedia dalam kamus.
+  - CI kode final: [46719049263](https://github.com/bronagerona/NLP-Chat/actions/runs/46719049263) — sukses, 412 tes lulus, 0 gagal; validasi leksikon sukses.
+  - CI rekap: [46719218797](https://github.com/bronagerona/NLP-Chat/actions/runs/46719218797) — completed/success.
+  - Batas: variasi masih terbatas pada pemindahan keterangan; tidak diklaim berlaku untuk semua pola atau semua frame. Kamus tetap 550 lemma/12 POS; KB/Retrieval tidak berubah.
 - [ ] 5.4 Kembangkan klarifikasi spesifik dan penanganan informasi yang tidak tersedia.
   - Kriteria: tidak mengarang fakta/referen; pertanyaan yang tidak dapat dijawab menyatakan batas informasi atau meminta klarifikasi yang relevan.
 - [ ] 5.5 Uji kesetiaan respons terhadap frame dan konteks pada dataset evaluasi.
