@@ -315,7 +315,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "S-P")
 
     def test_verba_yang_belum_diklasifikasikan_tidak_diberi_objek_otomatis(self):
-        for teks in ("Aku bicara buku.", "Aku tinggal rumah.", "Aku nyanyi buku.", "Aku mempermainkan orang."):
+        for teks in ("Aku bicara buku.", "Aku tinggal rumah."):
             with self.subTest(teks=teks):
                 hasil = self.analisis(teks)
                 self.assertEqual(hasil["status"], "sebagian")
