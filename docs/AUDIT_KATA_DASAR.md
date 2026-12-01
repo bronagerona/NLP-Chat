@@ -7,15 +7,19 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 ## Hasil
 
 - Jumlah entri yang diperiksa: **500**.
-- Entri yang teridentifikasi jelas sebagai bentuk berimbuhan/turunan: **86**.
-- Entri yang memerlukan keputusan leksikal/etimologis sebelum diubah: **14**.
+- Entri yang teridentifikasi jelas sebagai bentuk berimbuhan/turunan: **90**.
+- Entri yang memerlukan keputusan leksikal/etimologis sebelum diubah: **12**.
 - Entri lain tidak teridentifikasi sebagai bentuk turunan produktif dalam pemeriksaan ini; kemiripan huruf dengan prefiks/sufiks saja tidak dianggap bukti.
-- **86 bentuk turunan yang jelas telah dihapus** dari `data/kamus.json` dan diganti satu per satu dengan 86 lema baru yang relevan. Jumlah kamus tetap tepat 500; seluruh 12 POS tetap terwakili dan distribusi POS tidak berubah.
+- **90 bentuk turunan yang jelas telah dihapus** dari `data/kamus.json` dan diganti satu per satu dengan 90 lema baru yang relevan. Jumlah kamus tetap tepat 500; seluruh 12 POS tetap terwakili dan distribusi POS tidak berubah.
 - Validator sekarang mewajibkan tepat 500 entri. Unit test juga memastikan beberapa bentuk turunan umum tidak kembali menjadi entri kamus.
-- Audit belum ditutup: 14 entri yang berpotensi leksikal/berimbuhan masih perlu keputusan sebelum prinsip kata dasar dapat dinyatakan tuntas.
+- Audit belum ditutup: 12 entri yang berpotensi leksikal/berimbuhan masih perlu keputusan sebelum prinsip kata dasar dapat dinyatakan tuntas.
 
 ## Entri yang jelas merupakan bentuk turunan
 
+- `belajar` — POS saat ini: `verba`.
+- `bekerja` — POS saat ini: `verba`.
+- `apakah` — POS saat ini: `tanya`; bentuk dengan partikel `-kah`.
+- `siapakah` — POS saat ini: `tanya`; bentuk dengan partikel `-kah`.
 - `berbahaya` — POS saat ini: `adjektiva`.
 - `berbicara` — POS saat ini: `verba`.
 - `berdiri` — POS saat ini: `verba`.
@@ -117,8 +121,6 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 - `kembali` — POS saat ini: `verba`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
 - `permisi` — POS saat ini: `interjeksi`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
 - `sekali` — POS saat ini: `adverbia`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `apakah` — POS saat ini: `tanya`; mengandung partikel tanya `-kah`.
-- `siapakah` — POS saat ini: `tanya`; mengandung partikel tanya `-kah`.
 
 ## Aturan tindak lanjut
 
@@ -129,6 +131,6 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 5. Uji ulang validator, unit test, dan Morphological Analyzer setelah kamus dibersihkan.
 6. Jangan menandai audit/pembersihan selesai sebelum seluruh keputusan untuk daftar tinjauan ditetapkan dan tes lulus.
 
-## Penggantian 86 entri
+## Penggantian 90 entri
 
-Kata-kata berikut ditambahkan sebagai lema pengganti. POS: penunjuk `demikian`; preposisi `lewat`; numeralia `lusin`, `ratus`, `miliar`, `triliun`; adjektiva `rawan`; nomina `alat`, `benda`, `masalah`; verba `ajar`, `jumpa`, `tanya`, `ikut`, `jadi`, `sebut`, `catat`, `simpan`, `hubung`, `tonton`, `nyanyi`, `tari`, `potong`, `pinjam`, `antar`, `jemput`, `kunjung`, `rawat`, `jaga`, `hitung`, `harap`, `gosok`, `lipat`, `iris`, `rebus`, `panggang`, `jahit`, `cicip`, `hirup`, `kunyah`, `telan`, `aduk`, `tuang`, `angkat`, `dorong`, `lempar`, `tangkap`, `pukul`, `tendang`, `peluk`, `cium`, `sentuh`, `pegang`, `tekan`, `geser`, `putar`, `belok`, `parkir`, `sewa`, `sebar`, `susun`, `tata`, `atur`, `ukur`, `timbang`, `simak`, `ucap`, `siram`, `tanam`, `tuai`, `gali`, `bakar`, `goreng`, `cetak`, `cukur`, `sikat`, `rakit`, `bongkar`, `pasang`, `cabut`, `ikat`, `korek`, `pahat`, `tusuk`, `ketuk`, `olah`.
+Kata-kata berikut ditambahkan sebagai lema pengganti. POS: penunjuk `demikian`; preposisi `lewat`; numeralia `lusin`, `ratus`, `miliar`, `triliun`; adjektiva `rawan`; nomina `alat`, `benda`, `masalah`, `kerja`, `kala`; tanya `bila`; verba `ajar`, `jumpa`, `tanya`, `ikut`, `jadi`, `sebut`, `catat`, `simpan`, `hubung`, `tonton`, `nyanyi`, `tari`, `potong`, `pinjam`, `antar`, `jemput`, `kunjung`, `rawat`, `jaga`, `hitung`, `harap`, `gosok`, `lipat`, `iris`, `rebus`, `panggang`, `jahit`, `cicip`, `hirup`, `kunyah`, `telan`, `aduk`, `tuang`, `angkat`, `dorong`, `lempar`, `tangkap`, `pukul`, `tendang`, `peluk`, `cium`, `sentuh`, `pegang`, `tekan`, `geser`, `putar`, `belok`, `parkir`, `sewa`, `sebar`, `susun`, `tata`, `atur`, `ukur`, `timbang`, `simak`, `ucap`, `siram`, `tanam`, `tuai`, `gali`, `bakar`, `goreng`, `cetak`, `cukur`, `sikat`, `rakit`, `bongkar`, `pasang`, `cabut`, `ikat`, `korek`, `pahat`, `tusuk`, `ketuk`, `olah`, `jilat`.
