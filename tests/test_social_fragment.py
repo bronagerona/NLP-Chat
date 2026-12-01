@@ -20,6 +20,8 @@ class SocialFragmentTests(unittest.TestCase):
             ("Terima kasih!", ["terima", "kasih"]),
             ("Maaf.", ["maaf"]),
             ("Permisi.", ["permisi"]),
+            ("Sampai jumpa.", ["sampai", "jumpa"]),
+            ("Selamat tinggal.", ["selamat", "tinggal"]),
         )
         for teks, lemmas in cases:
             with self.subTest(teks=teks):
@@ -32,7 +34,11 @@ class SocialFragmentTests(unittest.TestCase):
                 self.assertEqual([item["lemma"] for item in hasil["bukti_leksikal"]], lemmas)
 
     def test_parser_menolak_susunan_yang_tidak_cocok(self):
-        for teks in ("Terima kasih buku.", "Terima kasih?", "Terima x kasih.", "Maaf buku.", "Permisi rumah."):
+        for teks in (
+            "Terima kasih buku.", "Terima kasih?", "Terima x kasih.",
+            "Maaf buku.", "Permisi rumah.", "Jumpa sampai.",
+            "Sampai jumpa rumah.", "Sampai jumpa?", "Selamat tinggal rumah.",
+        ):
             with self.subTest(teks=teks):
                 hasil = parse_teks(teks, KAMUS)
                 self.assertNotEqual(hasil.get("jenis_kalimat"), "fragmen_sosial")
@@ -42,6 +48,8 @@ class SocialFragmentTests(unittest.TestCase):
             ("Terima kasih.", "ungkapan_terima_kasih", ["terima", "kasih"]),
             ("Maaf.", "ungkapan_permintaan_maaf", ["maaf"]),
             ("Permisi.", "ungkapan_permisi", ["permisi"]),
+            ("Sampai jumpa.", "ungkapan_perpisahan", ["sampai", "jumpa"]),
+            ("Selamat tinggal.", "ungkapan_perpisahan", ["selamat", "tinggal"]),
         )
         for teks, fungsi, lemmas in cases:
             with self.subTest(teks=teks):
@@ -56,7 +64,7 @@ class SocialFragmentTests(unittest.TestCase):
                 self.assertIsNone(hasil["makna"]["objek"])
 
     def test_intent_menggunakan_kelas_fragmen_sosial_generik(self):
-        for teks in ("Terima kasih.", "Maaf.", "Permisi."):
+        for teks in ("Terima kasih.", "Maaf.", "Permisi.", "Sampai jumpa.", "Selamat tinggal."):
             with self.subTest(teks=teks):
                 parser = parse_teks(teks, KAMUS)
                 semantik = interpretasi_semantik(parser)
@@ -68,6 +76,8 @@ class SocialFragmentTests(unittest.TestCase):
             ("Terima kasih.", "ungkapan_terima_kasih"),
             ("Maaf.", "ungkapan_permintaan_maaf"),
             ("Permisi.", "ungkapan_permisi"),
+            ("Sampai jumpa.", "ungkapan_perpisahan"),
+            ("Selamat tinggal.", "ungkapan_perpisahan"),
         )
         for teks, fungsi in cases:
             with self.subTest(teks=teks):
