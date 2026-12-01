@@ -60,7 +60,7 @@ def _frasa_keterangan(keterangan):
 
 def _klarifikasi(makna):
     if not isinstance(makna, Mapping):
-        return "Saya belum dapat membentuk makna pesan itu. Bisa susun ulang dengan kalimat yang lebih lengkap?"
+        return "Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?"
     kurang = []
     if not makna.get("pelaku"):
         kurang.append(_NAMA_PERAN["pelaku"])
