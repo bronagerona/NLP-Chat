@@ -21,9 +21,12 @@ Hasil memiliki:
 - S berupa satu pronomina/nomina, dengan penunjuk setelah nomina.
 - P berupa verba/adjektiva; `tidak`, `tak`, dan `belum` dapat menjadi bagian P.
 - S-P.
-- S-P-O hanya untuk verba transitif yang secara eksplisit dibatasi pada `baca` dan `bawa`.
+- S-P-O hanya untuk verba dalam daftar transitif eksplisit di `src/parser.py`, antara lain `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `ambil`, `buka`, `cari`, `buat`, `masak`, `cuci`, `kirim`, `pilih`, dan `tonton`.
 - S-P-K dengan adverbia atau frasa preposisional.
 - S-P-Pel untuk pola verba `jadi` + nomina.
+- Valensi verba ditetapkan secara eksplisit: daftar transitif dapat menerima O; daftar intransitif seperti `pergi`, `datang`, `pulang`, `tidur`, `bangun`, `duduk`, `lari`, `masuk`, `keluar`, dan `istirahat` tidak menerima O langsung pada cakupan ini.
+- Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian.
+- `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
 - Tanda baca di akhir kalimat diabaikan dari unsur sintaksis; tanda seru mengaktifkan pengenalan pola perintah.
 - Perintah langsung di awal: `Baca buku!` (P-O); subjek orang kedua dianggap tersirat.
@@ -40,7 +43,7 @@ Hasil memiliki:
 
 ## Belum didukung
 
-Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; negasi ganda, negator di posisi yang salah, dan konstruksi di luar pola yang ditetapkan, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar terbatas belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
+Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; negasi ganda, negator di posisi yang salah, dan konstruksi di luar pola yang ditetapkan, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar transitif eksplisit belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
 
 Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`. `tidak` dan `tak` didukung sebelum predikat verbal/adjektival; `belum` juga didukung sebelum predikat. `jangan` hanya didukung sebagai penanda larangan dalam pola perintah bertanda seru. Negasi ganda dan posisi negator yang tidak sesuai ditolak sebagai kecocokan penuh. 
 
