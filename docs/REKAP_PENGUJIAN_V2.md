@@ -323,3 +323,24 @@ Keputusan desain dicatat di [STRATEGI_MIGRASI_FRAME_V1_V2.md](STRATEGI_MIGRASI_F
 Perubahan dari snapshot sebelumnya (333 metode) adalah **dua tes integritas tambahan** untuk memeriksa struktur dasar `target_frame_v2`, status Parser, serta pemisahan unknown, negasi, dan status rujukan. Tidak ada perubahan implementasi runtime. Hasil ini tidak boleh ditafsirkan sebagai akurasi semantik atau keberhasilan resolusi konteks.
 
 Antrean checklist: **2.1 selesai; 2.2 adalah checkbox kosong pertama dan belum dimulai.**
+
+
+## Penyelesaian butir 2.2 — perluasan subset gold multi-giliran
+
+**Tanggal:** 2026-12-01  
+**Dataset:** `tests/data/anotasi_gold_v2.json`  
+**Tinjauan:** `docs/TINJAUAN_ANOTASI_GOLD_V2.md`
+
+- Dataset diperluas dari 6 menjadi **22 record**, satu untuk setiap giliran pada **9 sesi/22 giliran** di `tests/data/percakapan_bebas.json`.
+- Keenam record awal diselaraskan dengan session ID, turn ID, dan riwayat yang benar. Enam belas record tambahan dipilih untuk melengkapi variasi skenario dan konteks multi-giliran.
+- Cakupan meliputi pernyataan, negasi, hubungan pertentangan antarklausa, permintaan, pertanyaan objek dan alasan, tanggapan singkat, unknown/parsial, rujukan tunggal, rantai pronomina, rujukan ambigu, pesan perantara yang memutus rujukan, dan perubahan topik.
+- Korpus tidak memiliki contoh koreksi eksplisit. Hal ini dicatat sebagai gap; tidak dibuat contoh yang diklaim berasal dari korpus.
+- Respons hanya dianotasi sebagai kriteria kesetiaan makna dan batas informasi, bukan teks jawaban baku. Tidak ada jawaban template yang dimasukkan.
+- Target frame v2, konteks, dan pengamatan Parser dipisahkan. Semua sense dan peran semantik yang belum didukung bukti tetap `undetermined`.
+- Enam record dari 2.1 mempertahankan verifikasi Parser v1 yang sudah ada. Untuk 16 record tambahan, hanya label status dari korpus yang dicatat; fungsi/pola Parser dibiarkan null dan ditandai belum diverifikasi. Tidak ada klaim bahwa struktur Parser rinci telah diuji pada semua record.
+- Tes integritas diperluas untuk memeriksa cakupan 22 giliran, ID unik, kecocokan teks/riwayat, urutan sesi, struktur dasar frame, relasi klausa, serta keterbatasan bukti Parser.
+- CI kode: commit `2695eca4aafa3bd7702d30f05ae670d8ecabc73e`, workflow [46644439444](https://github.com/bronagerona/NLP-Chat/actions/runs/46644439444) — **338 tes lulus, 0 gagal, 0 skip**; validasi leksikon lulus.
+- CI tinjauan dokumentasi: workflow [46644610717](https://github.com/bronagerona/NLP-Chat/actions/runs/46644610717) — completed/success.
+- Checklist 2.2.1–2.2.4 dan induk 2.2 ditandai selesai setelah verifikasi. Butir kosong berikutnya adalah **2.3 — pedoman anotasi dan pemeriksaan konsistensi antar-record**.
+
+**Batas dan dampak:** dataset tetap draf, belum gold final. Tidak ada skor akurasi Parser, frame semantik, konteks, atau respons. Tidak ada perubahan pada runtime `src/`, kamus (tetap 550 lema/12 POS), data sense runtime, Knowledge Base/Retrieval, atau korpus sumber. Tidak ada rilis/tag.
