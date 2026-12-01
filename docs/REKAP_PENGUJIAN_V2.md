@@ -1117,7 +1117,7 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 
 - Parser kini mengenali konstruksi terbatas "Terima kasih." sebagai jenis_kalimat=fragmen_sosial dan pola FRAGMEN-SOSIAL. Hasilnya tidak memiliki unsur S/P/O/K dan tidak membuat klausa rekaan. Bentuk tanpa tanda titik dan dengan tanda seru juga diterima; tanda tanya tidak diklasifikasikan sebagai ungkapan terima kasih.
 - Pengenalan dibatasi pada dua token dengan pasangan lemma/POS persis terima/verba dan kasih/nomina. Keduanya sudah ada di kamus; tidak ada perubahan data kamus (tetap 550 lemma/12 POS).
-- Semantic Interpreter meneruskan makna sebagai tindakan sosial dengan fungsi ungkapan_terima_kasih, tanpa mengisi pelaku atau objek. Intent Recognition menandainya sebagai tanggapan_sosial.
+- Semantic Interpreter meneruskan makna sebagai tindakan sosial dengan fungsi ungkapan_terima_kasih, tanpa mengisi pelaku atau objek. Intent Recognition menandainya sebagai fragmen_sosial (label generik ini distandardisasi pada 6.3.3).
 - Pipeline Chatbot mengembalikan status=dikenali_tanpa_respons, fungsi_ujaran=ungkapan_terima_kasih, dan respons=None. Ini sengaja bukan balasan karakter; tidak ada bank dialog, template balasan, atau fallback ujaran. Antarmuka terminal menampilkan metadata fungsi sebagai diagnostik.
 - Dialog Manager tetap memutus kesinambungan referen/topik pada pesan perantara ini; pengujian regresi memastikan referen lama tidak melompati giliran sosial tersebut.
 - Kontrol negatif mencakup susunan dengan token tambahan, tanda tanya, dan token unknown. Regresi memeriksa kalimat biasa, pertanyaan, perintah, serta permintaan.
@@ -1126,3 +1126,15 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - CI akhir: [46763205083](https://github.com/bronagerona/NLP-Chat/actions/runs/46763205083) — completed/success; 431 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
 - Batas: hanya satu konstruksi sosial yang dikenali. Ungkapan lain seperti "Maaf", "Sampai jumpa", atau variasi bebas belum didukung. Tidak ada respons karakter yang dihasilkan dan pekerjaan ini bukan bukti percakapan bebas sudah tercapai.
 - Tidak ada integrasi KB/Retrieval atau perubahan kamus.
+
+## Perluasan fragmen sosial interjeksi tunggal — 6.3.3 (2026-12-02)
+
+- Parser memperluas pengenalan fragmen sosial secara terbatas ke dua interjeksi tunggal: "Maaf." (lemma maaf/POS interjeksi) dan "Permisi." (lemma permisi/POS interjeksi). Keduanya memakai pola FRAGMEN-SOSIAL tanpa unsur S/P/O/K dan tanpa klausa.
+- Parser meneruskan bukti leksikal lemma/POS sebagai metadata fragmen. Semantic Interpreter memetakan bukti tersebut ke fungsi berbeda: ungkapan_permintaan_maaf dan ungkapan_permisi. Pemetaan sebelumnya untuk terima/verba + kasih/nomina tetap utuh sebagai ungkapan_terima_kasih.
+- Intent Recognition kini menggunakan label generik fragmen_sosial untuk seluruh konstruksi sosial yang dikenali; fungsi spesifik tetap berada pada metadata semantik/fungsi_ujaran.
+- Chatbot tetap mengembalikan status=dikenali_tanpa_respons dan respons=None. Tidak ada balasan karakter, bank dialog, template, atau fallback ujaran.
+- Kontrol negatif: bentuk dengan token tambahan, token unknown, dan tanda tanya tidak diterima sebagai fragmen sosial. Regresi memeriksa terima kasih serta klausa, pertanyaan, perintah, dan permintaan yang sudah didukung.
+- Tidak ada penambahan lemma, POS, atau makna. Kamus tetap 550 lemma/12 POS; KB/Retrieval tidak disentuh.
+- Tes diperluas pada tests/test_social_fragment.py dan tes intent/Chatbot yang terkait.
+- CI akhir: [46763696318](https://github.com/bronagerona/NLP-Chat/actions/runs/46763696318) — completed/success; 431 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Batas: hanya tiga bentuk yang dikenali secara eksplisit: "Terima kasih", "Maaf", dan "Permisi". Tidak ada generalisasi ke semua fragmen sosial dan tidak ada realisasi dialog balasan.
