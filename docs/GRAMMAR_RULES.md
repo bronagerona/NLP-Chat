@@ -56,6 +56,26 @@ Frasa preposisional seperti `ke rumah` diperlakukan sebagai satu unsur K pada po
 6. Inversi, elipsis, objek tersirat, klausa bertingkat kompleks, dan susunan ambigu belum dipaksakan cocok.
 7. Contoh yang tidak didukung dalam dokumen ini berarti di luar cakupan sistem saat ini, bukan selalu tidak gramatikal dalam bahasa Indonesia.
 
+## 4A. Valensi verba dan pengenalan objek
+
+Objek hanya dikenali setelah verba yang secara eksplisit ditetapkan transitif oleh parser. POS `verba` saja tidak cukup untuk menyimpulkan bahwa nomina sesudahnya adalah objek.
+
+Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `buka`, `tutup`, `cari`, `buat`, `masak`, `cuci`, `pakai`, `kirim`, `bantu`, `pilih`, dan `tonton`. Daftar operasional lengkap berada di `src/parser.py` dan hanya berisi lema yang tersedia dalam kamus.
+
+Contoh pola yang didukung:
+- `Aku baca buku.` — S-P-O.
+- `Aku lihat buku.` — S-P-O.
+- `Aku tulis surat.` — S-P-O.
+- `Aku beli buku.` — S-P-O.
+- `Aku ambil buku.` — S-P-O.
+- `Aku buat kue.` — S-P-O.
+
+Verba intransitif yang secara eksplisit dikenali pada tahap ini antara lain `pergi`, `datang`, `pulang`, `tidur`, `bangun`, `duduk`, `lari`, `masuk`, `keluar`, `istirahat`, `tumbuh`, `menang`, `kalah`, dan `gagal`. Contohnya `Aku tidur.` (S-P) dan `Dia pergi sekarang.` (S-P-K). Nomina setelah verba tersebut tidak otomatis menjadi O.
+
+Verba yang belum diklasifikasikan valensinya tidak diberi objek berdasarkan tebakan. Jika ada nomina tersisa setelah verba semacam itu, parser melaporkan kecocokan sebagian. Pelengkap juga terpisah dari objek: pola `jadi + nomina` tetap dianalisis sebagai S-P-Pel, bukan S-P-O.
+
+Daftar valensi merupakan aturan sintaksis, bukan penambahan entri kamus atau daftar bentuk turunan. Penambahan verba ke daftar harus disertai contoh dan pengujian; kamus tetap menjadi sumber lema dan POS.
+
 ## 5. Aturan negasi
 
 Negasi diperlakukan sebagai unsur yang memodifikasi predikat atau bagian predikat. Negator tidak menggantikan S, P, O, Pel, atau K.
