@@ -18,6 +18,18 @@ class TestKnowledgeBase(unittest.TestCase):
             self.assertIn("path", record["source"])
             self.assertTrue(record["source"]["path"])
 
+    def test_kategori_wajib_diisi(self):
+        data = {
+            "version": 1,
+            "records": [
+                {"id": "tanpa-kategori", "title": "A", "keywords": ["a"],
+                 "answer": "A",
+                 "source": {"type": "repository", "path": "a", "description": "A"}},
+            ],
+        }
+        with self.assertRaises(ValueError):
+            validasi_knowledge_base(data)
+
     def test_id_duplikat_ditolak(self):
         data = {
             "version": 1,
