@@ -18,7 +18,7 @@ _VERBA_TRANSITIF_DASAR = {
     "cetak", "cukur", "sikat", "rakit", "bongkar", "pasang",
     "cabut", "ikat", "pahat", "tusuk", "ketuk", "olah",
     "jilat", "santap", "makan", "minum",
-    "terima", "tolong", "jawab", "tunggu", "tahu", "kenal", "suka", "cinta", "benci", "percaya", "mulai", "ingat", "lupa", "coba", "ganti", "minta", "tolak", "punya", "paham", "ajak", "undang", "panggil", "tanya", "ikut", "sebut", "catat", "simpan", "ajar", "gosok", "cicip", "kunyah", "telan", "korek", "bangun",
+    "terima", "tolong", "jawab", "tunggu", "tahu", "kenal", "suka", "cinta", "benci", "percaya", "nyanyi", "mulai", "ingat", "lupa", "coba", "ganti", "minta", "tolak", "punya", "paham", "ajak", "undang", "panggil", "tanya", "ikut", "sebut", "catat", "simpan", "ajar", "gosok", "cicip", "kunyah", "telan", "korek", "bangun",
 }
 _VERBA_INTRANSITIF_DASAR = {
     "pergi", "datang", "pulang", "tidur", "duduk",
