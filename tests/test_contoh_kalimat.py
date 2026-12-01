@@ -13,7 +13,7 @@ class ValidasiContohTests(unittest.TestCase):
         with (root / "data" / "contoh_kalimat.json").open(encoding="utf-8") as file:
             contoh = json.load(file)
         self.assertEqual(validasi_contoh(kamus, contoh), [])
-        self.assertEqual(len(contoh), 270)
+        self.assertEqual(len(contoh), 300)
 
     def test_contoh_valid_diterima(self):
         masalah = validasi_contoh(
