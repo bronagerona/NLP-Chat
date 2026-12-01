@@ -9,13 +9,26 @@ class LexiconAdmissionTests(unittest.TestCase):
     def setUp(self):
         self.kamus = {"rumah":"nomina","makan":"verba"}
         self.calon = {"status":"calon","jumlah":2,"calon_lema":[
-            {"lema":"bola","pos":"nomina"},{"lema":"terbang","pos":"verba"}]}
+            {"lema":"bola","pos":"nomina","makna":"Benda bulat yang digunakan dalam permainan."},{"lema":"terbang","pos":"verba","makna":"Bergerak di udara dengan sayap atau alat tertentu."}]}
 
     def test_daftar_valid_perlu_tinjauan_manusia(self):
         hasil=evaluasi_calon(self.calon,self.kamus)
         self.assertEqual(hasil["status"],"PERLU_TINJAUAN")
         self.assertEqual(hasil["jumlah_perlu_tinjauan"],2)
         self.assertEqual(hasil["jumlah_ditolak"],0)
+
+    def test_lemma_baru_wajib_memiliki_makna_non_kosong(self):
+        data = {"status":"calon","jumlah":1,"calon_lema":[{"lema":"bola","pos":"nomina"}]}
+        hasil = evaluasi_calon(data, self.kamus)
+        self.assertEqual(hasil["status"], "DITOLAK")
+        self.assertTrue(any("Makna utama wajib" in alasan for alasan in hasil["hasil"][0]["alasan"]))
+
+    def test_kamus_record_menjadi_sumber_makna_saat_memeriksa_kandidat(self):
+        kamus = {"rumah":{"lemma":"rumah","pos":"nomina","makna":"Bangunan untuk tempat tinggal."}}
+        sama = {"status":"calon","jumlah":1,"calon_lema":[{"lema":"rumah","pos":"nomina","makna":"Bangunan untuk tempat tinggal."}]}
+        beda = {"status":"calon","jumlah":1,"calon_lema":[{"lema":"rumah","pos":"nomina","makna":"Bangunan untuk usaha."}]}
+        self.assertEqual(evaluasi_calon(sama, kamus)["status"], "TERINTEGRASI")
+        self.assertEqual(evaluasi_calon(beda, kamus)["status"], "DITOLAK")
 
     def test_menolak_duplikasi_dengan_kamus(self):
         data={"status":"calon","jumlah":1,"calon_lema":[{"lema":"rumah","pos":"nomina"}]}
