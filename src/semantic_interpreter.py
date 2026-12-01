@@ -1,0 +1,202 @@
+"""Semantic Interpreter untuk representasi makna kalimat hasil parser."""
+
+from collections.abc import Mapping
+
+
+_NEGASI = {"tidak", "tak", "belum", "bukan", "jangan"}
+_NEGASI_NON_LARANGAN = {"tidak", "tak", "belum", "bukan"}
+_KATA_WAKTU = {
+    "sekarang", "kemarin", "besok", "nanti", "tadi", "dulu",
+    "kemudian", "segera", "selalu", "sering", "jarang",
+}
+
+
+def _validasi_parser(hasil):
+    if not isinstance(hasil, Mapping):
+        raise TypeError("Hasil parser harus berupa mapping.")
+    if hasil.get("status") not in {"cocok", "sebagian", "tidak_cocok"}:
+        raise ValueError("Status hasil parser tidak dikenal.")
+    if not isinstance(hasil.get("unsur", []), list):
+        raise TypeError("Unsur parser harus berupa list.")
+    if "klausa" in hasil and not isinstance(hasil["klausa"], list):
+        raise TypeError("Klausa parser harus berupa list.")
+
+
+def _unsur(hasil, fungsi):
+    return next(
+        (item for item in hasil.get("unsur", []) if item.get("fungsi") == fungsi),
+        None,
+    )
+
+
+def _lemmas(item):
+    if not item:
+        return []
+    return [lemma for lemma in item.get("lemma", []) if lemma is not None]
+
+
+def _pos(item):
+    if not item:
+        return []
+    return item.get("pos", [])
+
+
+def _peran(item):
+    if item is None:
+        return None
+    lemmas = _lemmas(item)
+    pos = _pos(item)
+    pronominal = "pronomina" in pos
+    return {
+        "lemma": lemmas,
+        "kata": list(item.get("kata", [])),
+        "jenis": "rujukan_pronominal" if pronominal else "entitas_nominal",
+        "status_rujukan": "belum_ditentukan" if pronominal else "disebutkan_dalam_teks",
+    }
+
+
+def _analisis_predikat(item):
+    lemmas = _lemmas(item)
+    pos = _pos(item)
+    negasi = [lemma for lemma in lemmas if lemma in _NEGASI]
+    inti = [lemma for lemma in lemmas if lemma not in _NEGASI]
+    pos_inti = [
+        kategori for lemma, kategori in zip(lemmas, pos)
+        if lemma not in _NEGASI
+    ]
+    if "jangan" in negasi:
+        polaritas = "larangan"
+    elif negasi:
+        polaritas = "negatif"
+    else:
+        polaritas = "positif"
+
+    if "verba" in pos_inti:
+        kategori = "tindakan"
+    elif "adjektiva" in pos_inti:
+        kategori = "keadaan"
+    elif "nomina" in pos_inti and "bukan" in negasi:
+        kategori = "identitas"
+    else:
+        kategori = "belum_diklasifikasikan"
+
+    return {
+        "lemma": inti,
+        "kategori": kategori,
+        "polaritas": polaritas,
+        "negasi": negasi,
+    }
+
+
+def _keterangan(item):
+    if item is None:
+        return []
+    lemmas = _lemmas(item)
+    pos = _pos(item)
+    if not lemmas:
+        return []
+    if any(lemma in _KATA_WAKTU for lemma in lemmas):
+        jenis = "waktu"
+    elif "preposisi" in pos:
+        preposisi = lemmas[0]
+        jenis = {
+            "di": "tempat",
+            "ke": "tujuan",
+            "dari": "asal",
+            "pada": "waktu_atau_lokasi",
+        }.get(preposisi, "frasa_preposisional")
+    else:
+        jenis = "keterangan_lain"
+    return [{
+        "lemma": lemmas,
+        "jenis": jenis,
+        "kata": list(item.get("kata", [])),
+    }]
+
+
+def interpretasi_semantik(hasil_parser):
+    """Ubah struktur parser menjadi frame semantik tanpa menebak konteks."""
+    _validasi_parser(hasil_parser)
+    status_parser = hasil_parser["status"]
+
+    if status_parser == "tidak_cocok":
+        return {
+            "status": "tidak_tersedia",
+            "jenis_kalimat": hasil_parser.get("jenis_kalimat"),
+            "makna": None,
+            "alasan": hasil_parser.get("alasan"),
+        }
+
+    if "klausa" in hasil_parser:
+        klausa_semantik = []
+        for klausa in hasil_parser["klausa"]:
+            hasil_klausa = interpretasi_semantik({
+                "status": "cocok",
+                "pola": klausa.get("pola"),
+                "jenis_kalimat": "deklaratif",
+                "unsur": klausa.get("unsur", []),
+            })
+            klausa_semantik.append({
+                "konjungsi": klausa.get("konjungsi"),
+                "hubungan": klausa.get("hubungan"),
+                "makna": hasil_klausa["makna"],
+            })
+        return {
+            "status": "lengkap" if status_parser == "cocok" else "sebagian",
+            "jenis_kalimat": hasil_parser.get("jenis_kalimat"),
+            "makna": {
+                "jenis": "hubungan_antarklausa",
+                "hubungan": klausa_semantik,
+            },
+            "alasan": hasil_parser.get("alasan"),
+        }
+
+    subjek = _unsur(hasil_parser, "S")
+    predikat = _unsur(hasil_parser, "P")
+    objek = _unsur(hasil_parser, "O")
+    pelengkap = _unsur(hasil_parser, "Pel")
+    keterangan = _unsur(hasil_parser, "K")
+    analisis_p = _analisis_predikat(predikat) if predikat else None
+    jenis_kalimat = hasil_parser.get("jenis_kalimat")
+    pertanyaan = jenis_kalimat in {
+        "pertanyaan_subjek", "pertanyaan_objek",
+        "pertanyaan_waktu", "pertanyaan_ya_tidak",
+    }
+    target = {
+        "pertanyaan_subjek": "pelaku",
+        "pertanyaan_objek": "objek",
+        "pertanyaan_waktu": "waktu",
+        "pertanyaan_ya_tidak": "konfirmasi",
+    }.get(jenis_kalimat)
+
+    makna = {
+        "jenis": "pertanyaan" if pertanyaan else (
+            "perintah" if jenis_kalimat in {
+                "perintah_langsung", "larangan", "permintaan",
+                "permohonan", "ajakan",
+            } else "pernyataan"
+        ),
+        "pelaku": _peran(subjek),
+        "predikat": analisis_p,
+        "objek": _peran(objek),
+        "pelengkap": _peran(pelengkap),
+        "keterangan": _keterangan(keterangan),
+    }
+    if target:
+        makna["target_pertanyaan"] = target
+    if jenis_kalimat in {
+        "perintah_langsung", "larangan", "permintaan",
+        "permohonan", "ajakan",
+    }:
+        makna["pelaku"] = makna["pelaku"] or {
+            "jenis": "subjek_tersirat",
+            "status_rujukan": "orang_kedua_tidak_disebutkan",
+        }
+        makna["jenis_perintah"] = jenis_kalimat
+
+    return {
+        "status": "lengkap" if status_parser == "cocok" else "sebagian",
+        "jenis_kalimat": jenis_kalimat,
+        "makna": makna,
+        "alasan": hasil_parser.get("alasan"),
+    }
