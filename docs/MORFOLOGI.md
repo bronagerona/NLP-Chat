@@ -12,14 +12,15 @@
 Didukung:
 - Reduplikasi penuh identik dengan tanda hubung, misalnya `buku-buku`.
 - Reduplikasi penuh dengan imbuhan/klitik pada salah satu atau kedua unsur, misalnya `berjalan-jalan`, `membaca-baca`, dan `buku-bukunya`.
-- Setiap unsur dianalisis secara morfologis secara terpisah; penggabungan hanya dilakukan jika keduanya menghasilkan lemma kamus yang sama.
-- POS hasil gabungan diambil dari satu entri lemma kamus.
+- Reduplikasi sebagian dengan pola terbatas `C-e-C...` jika sisa bentuk cocok persis dengan lemma kamus, misalnya `dedaun` → `daun`.
+- Reduplikasi sebagian berpola sama yang diikuti sufiks `-an`, misalnya `pepohonan` → `pohon`.
+- Setiap kandidat lemma wajib diverifikasi langsung ke kamus; POS selalu diambil dari satu entri lemma kamus.
 
 Belum didukung:
-- Reduplikasi berubah bunyi seperti `sayur-mayur`.
-- Reduplikasi sebagian dan bentuk tanpa tanda hubung atau pola yang tidak sesuai tokenisasi.
+- Reduplikasi berubah bunyi seperti `sayur-mayur`. Unsur `mayur` tidak tersedia sebagai lemma kamus, dan analyzer tidak memakai daftar pasangan tersembunyi atau tebakan fonologis untuk memaksakan pemetaan ke `sayur`.
+- Reduplikasi sebagian di luar pola terbatas tersebut dan bentuk tanpa pola yang dapat diverifikasi.
 
-Bentuk yang belum didukung tidak boleh dipaksakan menjadi lemma.
+Bentuk yang belum didukung tidak boleh dipaksakan menjadi lemma. Pada `sayur-mayur`, `sayur` dapat dikenali sebagai lemma, sedangkan `mayur` tetap `unknown`; kedua unsur tidak digabung.
 
 ## Pencegahan false positive
 
