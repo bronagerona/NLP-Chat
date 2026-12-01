@@ -272,6 +272,22 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["jenis_kalimat"], "majemuk_setara")
         self.assertEqual(hasil["klausa"][0]["hubungan"], "pertentangan")
 
+    def test_koma_majemuk_hanya_diizinkan_sebelum_konjungsi(self):
+        diterima = self.analisis("Aku makan, dan dia tidur.")
+        self.assertEqual(diterima["status"], "cocok")
+        self.assertEqual(diterima["pola"], "MAJEMUK")
+
+        for teks in (
+            "Aku, makan dan dia tidur.",
+            "Aku makan dan, dia tidur.",
+            "Aku makan dan dia, tidur.",
+            "Aku tidur, karena aku sakit,.",
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertNotEqual(hasil["status"], "cocok")
+                self.assertIsNone(hasil["pola"])
+
     def test_majemuk_bertingkat_sebab(self):
         hasil = self.analisis("Aku tidur karena aku sakit.")
         self.assertEqual(hasil["status"], "cocok")
