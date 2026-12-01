@@ -439,3 +439,29 @@ Dataset tetap draf, belum ada adjudikasi dua anotator. Tes lokal tidak dijalanka
 
 
 **CI rekap paling akhir:** commit `d0fe819cdf516a53a3e328f5d1de17c810af9bc3`, workflow [46656467186](https://github.com/bronagerona/NLP-Chat/actions/runs/46656467186) — completed/success; validasi leksikon dan 343 tes lulus, 0 gagal, 0 skip. Posisi antrean aktif diverifikasi ulang dari `docs/CHECKLIST_V2.md`: checkbox kosong pertama adalah **3.1**.
+
+
+## Audit pemetaan Parser ke Semantic Interpreter — butir 3.1
+
+**Tanggal:** 2026-12-01  
+**Laporan:** [docs/AUDIT_PEMETAAN_PARSER_KE_FRAME_V2.md](AUDIT_PEMETAAN_PARSER_KE_FRAME_V2.md)  
+**Cakupan:** audit baca-saja `src/parser.py` → `src/semantic_interpreter.py`, diverifikasi terhadap `tests/test_parser.py` dan `tests/test_semantic_interpreter.py`.
+
+### Hasil audit
+
+- Pemetaan yang didokumentasikan meliputi pola deklaratif S-P, S-P-O, S-P-K, S-P-O-K, K-S-P, P-S/P-S-K eksistensial, S-P-A pasif, S-P-Pel modal/nominal, pertanyaan subjek/objek/jumlah/waktu/alasan/cara/lokasi/tujuan/asal/ya-tidak, perintah/larangan/permintaan/permohonan/ajakan, negasi, serta dua klausa majemuk.
+- Interpreter legacy v1 memakai S sebagai `pelaku`, O sebagai `objek`, Pel sebagai `pelengkap`, dan K sebagai `keterangan`. Ini adalah transformasi slot legacy, bukan penetapan semantic role v2.
+- Temuan kritis: fungsi sintaksis asal tidak dipertahankan pada frame; konstruksi eksistensial salah dibaca sebagai pelaku; pasif menukar S/A dan kehilangan provenance fungsi; modalitas/scope negasi/aspek-waktu/sense tidak terstruktur; kuantitas berpotensi diduplikasi; majemuk belum punya ID klausa/edge dan subtype klausa anak dipaksa deklaratif.
+- Status Parser `cocok` langsung menjadi status semantik `lengkap`, meski sense, semantic role, dan reference belum dianalisis. Karena itu “lengkap” tidak boleh disebut akurasi/kelengkapan semantik normatif.
+- Parser parsial/unknown mempertahankan status dan alasan global, tetapi unknown token serta komponen yang hilang tidak ditautkan secara terstruktur pada frame. Parser `tidak_cocok` menghasilkan `makna=null`.
+- Audit tidak mengubah runtime, tes kode, kamus (tetap 550 lema/12 POS), data sense, KB/Retrieval, atau korpus. Tidak ada skor kualitas/akurasi yang dihitung.
+
+### Bukti CI
+
+- Checklist subbutir 3.1.1–3.1.4 ditambahkan sebelum audit, dengan kriteria penerimaan eksplisit.
+- CI audit laporan: commit `40924d1f8153b3a31cb7ae73573b1724ef71465e`, workflow [46658953677](https://github.com/bronagerona/NLP-Chat/actions/runs/46658953677) — completed/success.
+- Validasi leksikon: sukses, 550 lema / 12 kategori POS.
+- Suite kode existing: **343 tes lulus, 0 gagal, 0 skip**. Tidak ada test method baru; ini verifikasi regresi repository, bukan pengujian kualitas semantic role/sense/reference.
+- Tes lokal pada lingkungan kerja ini tidak dijalankan; hasil lokal tidak diklaim.
+
+**Penutupan 3.1:** subbutir 3.1.1–3.1.4 dan induk 3.1 dicentang setelah laporan audit tersedia dan CI berhasil. Runtime dan kamus tidak berubah. Checkbox kosong pertama berikutnya tetap harus diverifikasi dari checklist GitHub sebelum pekerjaan selanjutnya.
