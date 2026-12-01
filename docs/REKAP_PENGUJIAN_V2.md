@@ -1054,3 +1054,16 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Klarifikasi yang dibentuk adalah keluaran teknis pipeline. Ini bukan bukti bahwa karakter game sudah mampu mengajukan dialog klarifikasi alami.
 - Kamus tidak berubah: tetap 550 lemma/12 POS. KB/Retrieval tidak diubah.
 
+
+
+## Evaluasi kesetiaan respons terhadap frame dan konteks — 5.5
+
+- Checklist 5.5 dipecah menjadi protokol pemetaan kriteria, replay, penilaian empat dimensi, dan pelaporan per record sebelum evaluasi dijalankan.
+- Seluruh 22 record pada 9 sesi direplay berurutan; setiap sesi memakai instance Chatbot baru. Status Parser dan semantik aktual cocok dengan label status korpus pada 22/22 giliran. Kecocokan status ini bukan klaim akurasi struktur Parser.
+- Dataset `tests/data/anotasi_gold_v2.json` kini memetakan seluruh 68 kriteria respons ke dimensi `isi`, `relevansi`, `kesinambungan`, dan `ketidakpastian`. Tes integritas memastikan tidak ada kriteria yang hilang atau terduplikasi dalam pemetaan.
+- Artefak respons aktual per giliran disimpan di `tests/data/hasil_evaluasi_respons_v2.json`; laporan penilaian dan batasnya ada di `docs/EVALUASI_KESETIAAN_RESPONS_V2.md`.
+- Hasil inspeksi replay: kesetiaan isi 36/36 (100%); relevansi 5/5 (100%); kesinambungan konteks/rujukan 14/17 (82,4%); penanganan ketidakpastian 8/10 (80%). Tidak dibuat skor gabungan.
+- Kegagalan yang tercatat: `gold_004` tidak menyebut token OOV `mayur` secara spesifik; `gold_006` tidak meminta klarifikasi pada referen ambigu; `gold_014` tidak mempertahankan dua kandidat referen untuk giliran lanjutan; `gold_016` tidak mengenali fungsi tanggapan sosial “Terima kasih”; `gold_021` tidak meminta klarifikasi setelah referen terputus. Rincian dan keluaran aktual tersedia di laporan serta artefak replay.
+- Penilaian kriteria dilakukan melalui inspeksi satu reviewer atas keluaran aktual; belum ada inter-annotator agreement. Dataset tetap draf, dan 16 record belum memiliki verifikasi struktur Parser rinci. Skor tidak boleh ditafsirkan sebagai akurasi keseluruhan pipeline, naturalness, atau kesiapan percakapan bebas.
+- CI kode dan replay: [46721798432](https://github.com/bronagerona/NLP-Chat/actions/runs/46721798432) — completed/success; 420 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
+- Tidak ada perubahan runtime, kamus, atau KB/Retrieval. Tidak ada dialog template, bank kalimat, atau jawaban baku yang ditambahkan.
