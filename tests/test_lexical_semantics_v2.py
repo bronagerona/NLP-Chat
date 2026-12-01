@@ -84,10 +84,5 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
         self.assertEqual(len(kamus), 550)
         self.assertEqual(len(set(kamus.values())), 12)
 
-
-if __str__ in globals() else False:
-    pass
-
-
 if __name__ == "__main__":
     unittest.main()
