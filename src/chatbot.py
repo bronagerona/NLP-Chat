@@ -19,8 +19,18 @@ class Chatbot:
     def kirim(self, teks, variasi_realisasi=0):
         if not isinstance(teks, str):
             raise TypeError("Pesan harus berupa string.")
+        if type(variasi_realisasi) is not int or variasi_realisasi not in (0, 1):
+            raise ValueError("Variasi realisasi harus berupa integer 0 atau 1.")
         if not teks.strip():
-            return {"respons": "Pesanmu masih kosong. Silakan ketik sesuatu.", "status": "input_kosong"}
+            return {
+                "respons": "Pesanmu masih kosong. Silakan ketik sesuatu.",
+                "status": "input_kosong",
+                "intent": None,
+                "fungsi_ujaran": None,
+                "parser": None,
+                "semantik": None,
+                "giliran": self.konteks["giliran"],
+            }
 
         hasil_parser = parse_teks(teks, self.kamus)
         hasil_semantik = interpretasi_semantik(hasil_parser, self.record_kamus)
