@@ -1,6 +1,8 @@
 import json
 import unittest
-from scripts.lexicon_admission import evaluasi_calon
+from pathlib import Path
+from scripts.lexicon_admission import ROOT, buat_laporan_markdown, evaluasi_calon
+
 
 class LexiconAdmissionTests(unittest.TestCase):
     def setUp(self):
@@ -48,6 +50,23 @@ class LexiconAdmissionTests(unittest.TestCase):
         evaluasi_calon(self.calon,self.kamus)
         self.assertEqual(self.kamus,kamus_awal)
         self.assertEqual(self.calon,calon_awal)
+
+    def test_batch_50_calon_diproses_sekaligus(self):
+        calon=json.loads((ROOT/"kamus"/"kandidat_lema.json").read_text(encoding="utf-8"))
+        kamus=json.loads((ROOT/"data"/"kamus.json").read_text(encoding="utf-8"))
+        hasil=evaluasi_calon(calon,kamus)
+        self.assertEqual(hasil["jumlah_diperiksa"],50)
+        self.assertEqual(hasil["jumlah_ditolak"],0)
+        self.assertEqual(hasil["jumlah_perlu_tinjauan"],50)
+        self.assertEqual(sum(hasil["distribusi_pos"].values()),50)
+
+    def test_laporan_markdown_memuat_semua_lema(self):
+        hasil=evaluasi_calon(self.calon,self.kamus)
+        laporan=buat_laporan_markdown(hasil)
+        self.assertIn("Laporan Batch Lexicon Admission",laporan)
+        self.assertIn("| bola | nomina |",laporan)
+        self.assertIn("| terbang | verba |",laporan)
+
 
 if __name__ == "__main__":
     unittest.main()
