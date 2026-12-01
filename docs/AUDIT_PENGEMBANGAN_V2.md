@@ -110,7 +110,7 @@ Alur ini sudah berbasis pipeline NLP. Namun, pipeline yang terhubung belum sama 
 **Kondisi terverifikasi**
 - Generator membentuk respons dari frame semantik dan konteks.
 - Test menunjukkan label intent yang berbeda tidak mengubah realisasi frame yang sama; frame berbeda menghasilkan isi berbeda.
-- Sapaan tetap untuk pembuka awal adalah pengecualian yang disengaja.
+- Sapaan pembuka tetap dihasilkan langsung oleh Response Generator; ini bukan penggunaan Knowledge Base dan bukan retrieval.
 - Generator tidak mengakses Knowledge Base atau retrieval.
 - Pertanyaan yang tidak memiliki informasi jawaban direspons dengan menyatakan informasi belum tersedia, bukan membuat fakta.
 
@@ -149,7 +149,10 @@ Alur ini sudah berbasis pipeline NLP. Namun, pipeline yang terhubung belum sama 
 - Tes Chatbot memeriksa pertanyaan umum/proyek tidak dijawab dari KB; tes retrieval menguji modul retrieval secara terpisah.
 
 **Kesimpulan**
-- Pada call path chatbot yang diaudit, tidak ditemukan pemanggilan Knowledge Base/Retrieval sebagai mesin jawaban percakapan lanjutan.
+- Audit diperluas ke modul runtime inti: `main.py`, `src/chatbot.py`, Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, dan Response Generator. Tidak ditemukan import langsung `knowledge_base` atau `knowledge_retrieval`.
+- Sapaan awal juga tidak menggunakan KB: respons pembuka berasal dari konstanta lokal Response Generator.
+- Ditambahkan tes AST `test_pipeline_runtime_terisolasi_dari_knowledge_base_dan_retrieval` untuk mencegah modul runtime inti mengimpor KB/Retrieval. Tes sapaan dan tes pertanyaan umum/proyek tanpa retrieval tetap dipertahankan.
+- Keputusan arsitektur terbaru: **isolasi penuh KB/Retrieval dari semua runtime percakapan, termasuk sapaan awal**. Modul dan data lama tetap disimpan sebagai legacy nonaktif; tidak dihapus.
 - Modul dan data KB tetap ada secara terpisah. Audit ini bukan alasan untuk menghapusnya atau mengubah batas penggunaannya.
 
 ### I. Evaluasi percakapan
@@ -207,7 +210,7 @@ Cakupan awal yang disarankan:
 5. Tentukan kontrak integrasi untuk Semantic Interpreter terlebih dahulu; jangan mengubah parser, generator, kamus, atau KB sebelum spesifikasi disetujui.
 6. Siapkan kasus positif, negatif, dan ambigu untuk membuktikan bahwa lapisan baru tidak menebak.
 
-**Belum dilakukan:** implementasi, penambahan data semantik, perubahan kamus, perubahan Knowledge Base, atau perubahan perilaku chatbot. Semua itu memerlukan butir checklist yang rinci dan kriteria uji sebelum dikerjakan.
+**Belum dilakukan pada audit awal:** implementasi frame semantik, penambahan data semantik, dan perubahan kamus. Audit isolasi KB yang diperbarui dilakukan terpisah dan hasilnya dicatat pada checklist/reka p v2. Semua itu memerlukan butir checklist yang rinci dan kriteria uji sebelum dikerjakan.
 
 ## 5. Batas audit
 
