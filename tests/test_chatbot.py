@@ -75,6 +75,16 @@ class ChatbotPipelineTests(unittest.TestCase):
                 self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
                 self.assertNotIn("Sumber:", hasil["respons"])
 
+    def test_pertanyaan_jumlah_direspons_tanpa_mengarang_angka(self):
+        hasil = Chatbot().kirim("Kamu punya berapa buku?")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["intent"], "pertanyaan")
+        self.assertIn("tentang jumlah", hasil["respons"])
+        self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
+        self.assertNotIn("Sumber:", hasil["respons"])
+        self.assertNotIn("pengetahuan", hasil)
+
     def test_pesan_kosong_tidak_menambah_giliran(self):
         bot = Chatbot()
         hasil = bot.kirim("   ")
