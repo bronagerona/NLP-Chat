@@ -423,7 +423,7 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
     - [x] Pastikan klausa isi setelah `bahwa` tidak salah dibaca sebagai objek nomina atau S-P-O; pertahankan status sebagian jika klausa belum didukung.
     - [x] Pertahankan fungsi `mohon` sebagai penanda permohonan pada konstruksi perintah `Mohon tunggu!`.
     - [x] Sinkronkan Grammar Rules, dokumentasi Parser, audit valensi, dan rekap dengan hasil C2 setelah seluruh tes lulus. CI run `46617997843` lulus.
-    - [ ] Koreksi contoh C2 yang memakai `bantuan` karena lema tersebut tidak tersedia di kamus; gunakan nomina yang benar-benar ada seperti `uang` dan jangan mengubah kamus.
+    - [x] Koreksi contoh C2 yang memakai `bantuan` karena lema tersebut tidak tersedia di kamus; gunakan nomina yang benar-benar ada seperti `uang` dan jangan mengubah kamus.
 
   - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
   - [ ] Batch C4: tinjau ulang `hirup` hanya jika tersedia nomina objek kamus yang sesuai; jika tidak, pertahankan status ditunda tanpa mengubah kamus.
