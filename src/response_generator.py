@@ -63,6 +63,13 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None, hasil_pen
                 "respons": teks,
                 "alasan": "Jawaban diambil dari record Knowledge Base yang memiliki sumber.",
             }
+        if status_pengetahuan == "tidak_ditemukan":
+            return {
+                "status": "pengetahuan_tidak_ditemukan",
+                "intent": intent,
+                "respons": _TEMPLATE["pertanyaan"],
+                "alasan": "Tidak ada record Knowledge Base yang memenuhi ambang kecocokan.",
+            }
         if status_pengetahuan == "ambigu":
             return {
                 "status": "perlu_klarifikasi",
