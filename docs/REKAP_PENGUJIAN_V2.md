@@ -44,6 +44,10 @@ Audit baca-saja dicatat di [`docs/AUDIT_PENGEMBANGAN_V2.md`](AUDIT_PENGEMBANGAN_
 
 **Prioritas teknis yang direkomendasikan:** spesifikasi kontrak frame semantik dan rancangan lapisan semantik leksikal terpisah; setelah itu siapkan baseline evaluasi kualitas frame/respons sebelum implementasi yang mengubah perilaku.
 
+## Dokumen desain semantik v2
+
+Draf [`docs/RANCANGAN_FRAME_SEMANTIK_V2.md`](RANCANGAN_FRAME_SEMANTIK_V2.md) dibuat pada commit `f9b466d13559eff987eddc2eb9cd6dc7ae165e72`. Dokumen memetakan kontrak frame saat ini, mengusulkan pemisahan fungsi sintaksis dan peran semantik, serta skema lapisan semantik leksikal yang terpisah. Ini masih **draf untuk ditinjau**, bukan spesifikasi final atau implementasi. Tidak ada kode, data kamus, maupun Knowledge Base yang diubah; karena itu tidak ada test kode baru yang diklaim lulus.
+
 ## Matriks hasil pengujian per subsistem v2
 
 | Subsistem / area | Baseline bukti yang tersedia | Pekerjaan v2 | Status |
@@ -91,6 +95,6 @@ Gunakan satu entri per perubahan yang diuji:
 - Baseline v2 terverifikasi: **326 test method**, 19 file test; CI menjalankan **326 test**, 326 lulus, 0 gagal.
 - Commit baseline: `170a2121f744820291ce4ab1f2caed97a8c77701`; workflow [46624300191](https://github.com/bronagerona/NLP-Chat/actions/runs/46624300191) berstatus `completed / success`.
 - Kamus tervalidasi: 550 lema dan 12 POS.
-- Belum ada implementasi atau test baru untuk v2.
+- Belum ada implementasi atau test kode baru untuk v2; audit dan rancangan semantik yang dibuat sejauh ini bersifat dokumentasi saja.
 - Semua area pengembangan pada matriks tetap terbuka sampai pekerjaan dirinci, diimplementasikan, diuji, dan dicatat dengan bukti CI.
 - Tidak ada rilis/tag yang dibuat atau direncanakan otomatis.
