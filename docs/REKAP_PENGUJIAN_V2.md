@@ -1112,3 +1112,17 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Satu percobaan awal tes menemukan tiga ketidaksesuaian pada cara assertion membandingkan penanda/lemma predikat dan representasi klausa kosong; assertion diperbaiki agar mengikuti kontrak Parser tanpa mengubah runtime atau anotasi target.
 - CI final: [46762202424](https://github.com/bronagerona/NLP-Chat/actions/runs/46762202424) — completed/success. Validasi kamus tetap 550 lemma/12 POS.
 - Batas: tes ini memverifikasi keselarasan sintaksis target frame dengan Parser pada 16 record tersebut; bukan pengukuran akurasi sintaksis independen atau gold final. Status dataset tetap draf. Tidak ada perubahan Parser, Morphological Analyzer, kamus, KB, atau Retrieval.
+
+## Pengenalan fragmen sosial tanpa dialog tetap — 6.3.2 (2026-12-02)
+
+- Parser kini mengenali konstruksi terbatas "Terima kasih." sebagai jenis_kalimat=fragmen_sosial dan pola FRAGMEN-SOSIAL. Hasilnya tidak memiliki unsur S/P/O/K dan tidak membuat klausa rekaan. Bentuk tanpa tanda titik dan dengan tanda seru juga diterima; tanda tanya tidak diklasifikasikan sebagai ungkapan terima kasih.
+- Pengenalan dibatasi pada dua token dengan pasangan lemma/POS persis terima/verba dan kasih/nomina. Keduanya sudah ada di kamus; tidak ada perubahan data kamus (tetap 550 lemma/12 POS).
+- Semantic Interpreter meneruskan makna sebagai tindakan sosial dengan fungsi ungkapan_terima_kasih, tanpa mengisi pelaku atau objek. Intent Recognition menandainya sebagai tanggapan_sosial.
+- Pipeline Chatbot mengembalikan status=dikenali_tanpa_respons, fungsi_ujaran=ungkapan_terima_kasih, dan respons=None. Ini sengaja bukan balasan karakter; tidak ada bank dialog, template balasan, atau fallback ujaran. Antarmuka terminal menampilkan metadata fungsi sebagai diagnostik.
+- Dialog Manager tetap memutus kesinambungan referen/topik pada pesan perantara ini; pengujian regresi memastikan referen lama tidak melompati giliran sosial tersebut.
+- Kontrol negatif mencakup susunan dengan token tambahan, tanda tanya, dan token unknown. Regresi memeriksa kalimat biasa, pertanyaan, perintah, serta permintaan.
+- Korpus tests/data/percakapan_bebas.json diperbarui untuk status Parser cocok dan semantik lengkap pada giliran ini. Catatan parser_observation lama di anotasi gold tetap menjadi bukti historis kondisi sebelum perbaikan; tes keselarasan 6.3.1 memberi pengecualian eksplisit untuk perubahan terarah ini.
+- Tes baru: tests/test_social_fragment.py; tes intent, pipeline Chatbot, replay korpus, dan verifikasi frame diperbarui.
+- CI akhir: [46763205083](https://github.com/bronagerona/NLP-Chat/actions/runs/46763205083) — completed/success; 431 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Batas: hanya satu konstruksi sosial yang dikenali. Ungkapan lain seperti "Maaf", "Sampai jumpa", atau variasi bebas belum didukung. Tidak ada respons karakter yang dihasilkan dan pekerjaan ini bukan bukti percakapan bebas sudah tercapai.
+- Tidak ada integrasi KB/Retrieval atau perubahan kamus.
