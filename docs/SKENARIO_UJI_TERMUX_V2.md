@@ -70,3 +70,34 @@ Kondisi di bawah adalah setup manual bagi tester, bukan state game yang sudah da
 - Status `sebagian`, `unknown`, `perlu_klarifikasi`, dan `dikenali_tanpa_respons` bukan keberhasilan penuh. Nilai sesuai tujuan skenario, jangan otomatis dihitung gagal bila memang merupakan penanganan aman yang diharapkan.
 - Simpan input aktual, respons aktual/null, status tiap lapisan, state konteks sebelum/sesudah, sesi, giliran, dan catatan tester. Jangan mengubah ujaran aktual menjadi contoh ideal.
 - Kegagalan harus diklasifikasikan dari bukti keluaran pipeline; jangan menebak penyebab dari respons permukaan saja.
+
+## Pemetaan skenario ke lapisan pipeline — 8.1.3
+
+Pemetaan ini menunjukkan lapisan yang perlu diamati, bukan dugaan awal bahwa kesalahan pasti berasal dari lapisan tersebut. Penetapan penyebab harus mengikuti bukti aktual dari log/hasil setiap modul.
+
+| ID | Tokenizer / Normalizer | Lexical / Morphology | Parser | Semantic Interpreter | Intent Recognition | Dialog Manager | Response Generator |
+|---|---|---|---|---|---|---|---|
+| TERMUX-01 | batas token dan tanda baca sapaan | lemma bukti sapaan | pengenalan fragmen/sapaan | fungsi sosial | label sapaan | awal sesi tanpa referen lama | realisasi dari bukti leksikal |
+| TERMUX-02 | token aktivitas dan urutan | lemma/POS, imbuhan, OOV | S-P-(O/K) yang didukung | pelaku, predikat, argumen | pernyataan | penyimpanan konteks aktivitas yang benar-benar disebut | kesetiaan isi terhadap frame |
+| TERMUX-03 | kata tanya dan token topik | lemma kata tanya/topik | jenis dan target pertanyaan | target, topik, ketersediaan fakta | intent pertanyaan | topik eksplisit vs topik warisan | tidak mengarang fakta; klarifikasi bila perlu |
+| TERMUX-04 | token penanda perintah/permintaan | lemma verba dan objek | pola perintah/permintaan | fungsi ujaran, pelaku, aksi, objek, negasi | permintaan/perintah/ajakan | konteks pelaku dan aksi | realisasi fungsi tanpa mengubah frame |
+| TERMUX-05 | batas ujaran dan kata topik baru | pengenalan lemma topik | struktur klausa/topik | predikat dan topik baru | perubahan fungsi/intent bila terjadi | reset/peralihan topik | tidak membawa isi topik lama tanpa dukungan |
+| TERMUX-06 | pronomina dan penyebutan referen | lemma pronomina/nomina | fungsi subjek/objek | kandidat referen | intent ujaran lanjutan | resolusi tunggal atau ambigu | mempertahankan referen atau meminta klarifikasi |
+| TERMUX-07 | token unsur yang tersedia | pengenalan lemma unsur diketahui | status parsial dan unsur hilang | frame parsial | intent yang dapat dikenali | konteks hanya mengisi bagian yang diizinkan | klarifikasi spesifik, bukan kalimat fallback |
+| TERMUX-08 | token fragmen dan penanda sosial | lemma pembentuk bukti sosial | fragmen sosial tanpa klausa rekaan | fungsi sosial | fragmen_sosial | aturan pemutusan/pemeliharaan referen | respons null atau realisasi yang benar-benar tersedia; jangan klaim sukses dari metadata |
+| TERMUX-09 | tokenisasi tiap giliran | stabilitas analisis per giliran | struktur tiap input | makna tiap giliran | intent tiap giliran | kesinambungan, pergantian topik, isolasi sesi | relevansi dan konsistensi lintas giliran |
+| TERMUX-10 | deteksi token unknown | status OOV dan analisis morfologi konservatif | parsial/tidak cocok sesuai bukti | makna tidak tersedia | unknown atau intent terbatas | tidak menyimpan fakta yang tidak diketahui | tidak menebak lemma atau jawaban |
+
+### Kategori klasifikasi kegagalan
+
+1. **Tokenizer/Normalizer:** token hilang/tergabung, urutan token keliru, atau normalisasi mengubah bentuk secara tidak semestinya.
+2. **Lexical Analyzer:** lemma/POS salah atau kata yang ada di kamus tidak ditemukan.
+3. **Morphological Analyzer:** pemenggalan afiks/klitik salah, lemma dasar salah, atau false positive terhadap token unknown.
+4. **Parser:** fungsi sintaksis, rentang, pola, jumlah klausa, atau status cocok/sebagian/tidak cocok tidak sesuai struktur input.
+5. **Semantic Interpreter:** frame/argumen/fungsi semantik salah, makna tidak tersedia dianggap ada, atau informasi dari kamus dipakai di luar kontrak.
+6. **Intent Recognition:** fungsi/intent ujaran tidak sesuai bukti teks dan frame.
+7. **Dialog Manager:** referen/topik diwariskan, dihapus, atau dipilih tanpa dasar konteks yang cukup.
+8. **Response Generator:** respons menyimpang dari frame/konteks, mengarang fakta, menggunakan fallback siap pakai, atau respons null keliru dianggap dialog berhasil.
+9. **Kontrak/integrasi:** field hilang, tipe/status tidak konsisten, atau hasil antarmodul tidak dapat dikonsumsi lapisan berikutnya.
+
+Satu kegagalan dapat melibatkan lebih dari satu lapisan. Catat lapisan pertama yang menunjukkan penyimpangan dan lapisan hilir yang terdampak; jangan memaksa satu label penyebab bila bukti belum cukup.
