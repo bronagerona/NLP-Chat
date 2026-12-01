@@ -202,9 +202,32 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Uji isolasi field, invariansi makna, dan regresi penuh — 3.5.7.6”.
     - Batas pemisahan field: hanya field `lemma` yang menjadi inventaris kata dan boleh dipakai tokenizer, pencocokan kosakata, morphological analyzer, serta parser; `pos` hanya label gramatikal untuk lemma yang sama; `makna` adalah teks metadata untuk Semantic Interpreter saja. Kata di dalam `makna` tidak boleh didaftarkan, diindeks, ditokenisasi sebagai entri kamus, dipakai sebagai kandidat lemma/POS, atau menambah hitungan kosakata. Semua loader dan konsumen wajib membaca field secara eksplisit.
     - Batas integrasi: Knowledge Base/Retrieval tetap tidak terlibat; runtime tidak boleh mengarang makna untuk entri yang maknanya null; 3.5.8 tidak boleh dimulai sebelum seluruh subbutir 3.5.7 selesai.
-  - [ ] 3.5.8 Isi satu makna utama untuk seluruh 550 lemma secara bertahap di dalam `data/kamus.json`.
-    - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru atau makna kedua; cakupan divalidasi langsung terhadap 550 entri kamus; pengisian dibagi menjadi batch kecil yang tercatat.
-    - Progres sementara dari rancangan lama: 30/550 makna telah dirumuskan di dataset terpisah dan harus dimigrasikan pada 3.5.7 sebelum pengisian berikutnya.
+  - [ ] 3.5.8 Lengkapi satu makna utama untuk seluruh 550 lemma langsung di `data/kamus.json`.
+    - Kriteria induk: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru atau makna kedua; cakupan divalidasi langsung terhadap 550 entri kamus.
+    - Kondisi awal setelah 3.5.7: 30/550 makna sudah berada di kamus; 520 sisanya null. Pengisian dilakukan berurutan dalam batch maksimal 50 lemma, tanpa mengubah lemma/POS atau urutan entri.
+    - Setiap batch harus lulus CI, memperbarui jumlah makna non-null/null, dan dicatat dalam rekap sebelum checkbox batch dicentang.
+    - [ ] 3.5.8.1 Isi makna untuk entri 31–80 (50 lemma pertama yang masih null).
+      - Kriteria: hanya field `makna` pada entri indeks 31–80 yang diisi; satu makna utama nonkosong per lemma; lemma/POS/order dan tiga-field contract tetap; total 80 makna terisi dan 470 null.
+    - [ ] 3.5.8.2 Isi makna untuk entri 81–130.
+      - Kriteria: 50 makna baru; total 130 terisi dan 420 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.3 Isi makna untuk entri 131–180.
+      - Kriteria: 50 makna baru; total 180 terisi dan 370 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.4 Isi makna untuk entri 181–230.
+      - Kriteria: 50 makna baru; total 230 terisi dan 320 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.5 Isi makna untuk entri 231–280.
+      - Kriteria: 50 makna baru; total 280 terisi dan 270 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.6 Isi makna untuk entri 281–330.
+      - Kriteria: 50 makna baru; total 330 terisi dan 220 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.7 Isi makna untuk entri 331–380.
+      - Kriteria: 50 makna baru; total 380 terisi dan 170 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.8 Isi makna untuk entri 381–430.
+      - Kriteria: 50 makna baru; total 430 terisi dan 120 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.9 Isi makna untuk entri 431–480.
+      - Kriteria: 50 makna baru; total 480 terisi dan 70 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.10 Isi makna untuk entri 481–530.
+      - Kriteria: 50 makna baru; total 530 terisi dan 20 null; tidak ada perubahan lemma/POS/order.
+    - [ ] 3.5.8.11 Isi makna untuk entri 531–550.
+      - Kriteria: 20 makna terakhir; total 550 terisi dan 0 null; seluruh 550 lemma tetap unik dan 12 POS terjaga.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
   - [x] 3.5.6.1 Sederhanakan istilah dan kontrak leksikal: gunakan makna langsung, bukan mekanisme sense.
     - Kriteria: kebijakan, spesifikasi frame, keputusan kontrak, dan checklist secara konsisten menetapkan satu lemma = satu POS = satu makna utama; istilah sense hanya boleh disebut sebagai riwayat desain yang sudah tidak berlaku.
