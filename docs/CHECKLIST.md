@@ -425,14 +425,14 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
     - [x] Sinkronkan Grammar Rules, dokumentasi Parser, audit valensi, dan rekap dengan hasil C2 setelah seluruh tes lulus. CI run `46617997843` lulus.
     - [x] Koreksi contoh C2 yang memakai `bantuan` karena lema tersebut tidak tersedia di kamus; gunakan nomina yang benar-benar ada seperti `uang` dan jangan mengubah kamus.
 
-  - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
-    - [ ] Audit pemetaan morfologi dan POS ketujuh lema langsung dari kamus; jangan mengubah kamus atau menganggap POS verba otomatis menentukan fungsi objek.
-    - [ ] Uji pelengkap verbal pada pola seperti `Aku ingin tidur.`, `Aku mau makan.`, `Aku bisa membaca.`, `Aku harus pergi.`, `Kamu boleh pergi.`, dan `Aku hendak pergi.`.
-    - [ ] Uji `perlu` dan `mau` dengan pelengkap nominal serta verbal; bedakan komplemen nomina dari objek transitif biasa jika bukti sintaksis belum cukup.
-    - [ ] Tambahkan kontrol negatif: predikat modal tanpa pelengkap, token unknown setelah modal, urutan kata yang salah, dan frasa yang tidak boleh dipaksakan menjadi O.
-    - [ ] Tentukan representasi sintaksis yang tepat untuk konstruksi modal (misalnya P kompleks dengan unsur pelengkap atau Pel) berdasarkan bukti parser; jangan menambahkan klasifikasi transitif/intransitif sederhana tanpa dasar.
-    - [ ] Sinkronkan Grammar Rules, dokumentasi Parser, audit valensi, test, dan rekap hanya setelah perilaku dipastikan lewat pipeline dan seluruh CI lulus.
-    - [ ] Koreksi regresi test umum verba belum terklasifikasi agar tujuh verba modal yang kini ditangani melalui aturan pelengkap khusus tidak lagi dianggap kandidat tanpa klasifikasi; pertahankan pemeriksaan bahwa verba lain tetap tidak otomatis menerima O.
+  - [x] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
+    - [x] Audit pemetaan morfologi dan POS ketujuh lema langsung dari kamus; jangan mengubah kamus atau menganggap POS verba otomatis menentukan fungsi objek.
+    - [x] Uji pelengkap verbal pada pola seperti `Aku ingin tidur.`, `Aku mau makan.`, `Aku bisa membaca.`, `Aku harus pergi.`, `Kamu boleh pergi.`, dan `Aku hendak pergi.`.
+    - [x] Uji `perlu` dan `mau` dengan pelengkap nominal serta verbal; bedakan komplemen nomina dari objek transitif biasa jika bukti sintaksis belum cukup.
+    - [x] Tambahkan kontrol negatif: predikat modal tanpa pelengkap, token unknown setelah modal, urutan kata yang salah, dan frasa yang tidak boleh dipaksakan menjadi O.
+    - [x] Tentukan representasi sintaksis yang tepat untuk konstruksi modal (misalnya P kompleks dengan unsur pelengkap atau Pel) berdasarkan bukti parser; jangan menambahkan klasifikasi transitif/intransitif sederhana tanpa dasar.
+    - [x] Sinkronkan Grammar Rules, dokumentasi Parser, audit valensi, test, dan rekap hanya setelah perilaku dipastikan lewat pipeline dan seluruh CI lulus.
+    - [x] Koreksi regresi test umum verba belum terklasifikasi agar tujuh verba modal yang kini ditangani melalui aturan pelengkap khusus tidak lagi dianggap kandidat tanpa klasifikasi; pertahankan pemeriksaan bahwa verba lain tetap tidak otomatis menerima O.
     - Kriteria penerimaan: ketujuh lema diuji; dukungan parsial dinyatakan jujur; unknown tidak dilewati; tidak ada O palsu; kamus tetap 550 lema dan POS tidak berubah.
   - [ ] Batch C4: tinjau ulang `hirup` hanya jika tersedia nomina objek kamus yang sesuai; jika tidak, pertahankan status ditunda tanpa mengubah kamus.
   - Kriteria: setiap keputusan dibuktikan lewat pipeline dan kontrol negatif; pola eksistensial/modal/pelengkap tidak dipaksa menjadi S-P-O; kandidat tanpa bukti tetap ditunda; kamus tidak berubah.
@@ -475,11 +475,15 @@ Jangan langsung membuat chatbot lengkap. Kerjakan fondasinya lebih dulu:
 > **Catatan:** Checklist ini adalah target pengembangan. Centang setiap pekerjaan hanya setelah implementasi dan pengujiannya benar-benar selesai.
 
 
-## Koreksi rekap pengujian setelah Tahap 19 Batch C2
+## Koreksi rekap pengujian setelah Tahap 19 Batch C3
 
 - [x] Perbarui snapshot CI, tabel jumlah test per tahap, daftar jumlah test per file, dan total pada `docs/REKAP_PENGUJIAN.md` berdasarkan seluruh definisi `test_*` aktual di repository.
 - [x] Pisahkan penambahan test Tahap 18 dan Tahap 19 dari jumlah historis tahap pemilik agar tidak terjadi hitung ganda; pertahankan catatan historis CI sebagai riwayat, bukan snapshot terkini.
-- [x] Verifikasi jumlah test method hasil hitung ulang sama dengan jumlah test yang benar-benar lulus pada GitHub Actions; 318 test lulus pada workflow run `46619464944`.
+- [x] Verifikasi jumlah test method hasil hitung ulang sama dengan jumlah test yang benar-benar lulus pada GitHub Actions; 323 test lulus pada workflow run `46621270862`.
 - [x] Pastikan perubahan hanya menyentuh dokumentasi; kamus, kode NLP, dan test tidak berubah.
 
-**Kriteria selesai:** snapshot, tabel per tahap, tabel per file, penjumlahan total, dan catatan CI konsisten dengan repository serta workflow terbaru. CI dokumentasi/regresi run `46619464944` berstatus `completed / success`; validasi kamus lulus, 318 test lulus, 0 gagal. Perubahan koreksi hanya menyentuh `docs/CHECKLIST.md` dan `docs/REKAP_PENGUJIAN.md`.
+**Kriteria selesai:** snapshot, tabel per tahap, tabel per file, penjumlahan total, dan catatan CI konsisten dengan repository serta workflow terbaru. CI kode run `46621270862` berstatus `completed / success`; validasi kamus lulus, 318 test lulus, 0 gagal. Perubahan koreksi hanya menyentuh `docs/CHECKLIST.md` dan `docs/REKAP_PENGUJIAN.md`.
+
+
+- [x] Perbarui snapshot dan alokasi test method setelah Batch C3: 323 test lulus, 0 gagal pada workflow run `46621270862`.
+- [x] Catat lima test baru pada rekap per tahap dan per file; jumlah file pengujian tetap 19.
