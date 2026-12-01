@@ -170,6 +170,12 @@ def _build_clause(unsur, pola, suara, jenis, clause_id):
             "reason": "parser_did_not_supply_predicate",
             "candidates": [],
         })
+    else:
+        uncertain.append({
+            "scope": "predicate",
+            "reason": "no_verified_lexical_sense_available",
+            "candidates": [],
+        })
 
     clause = {
         "clause_id": clause_id,
