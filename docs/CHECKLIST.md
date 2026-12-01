@@ -359,7 +359,7 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - [x] Implementasikan dan uji pertanyaan waktu `bila`, alasan `mengapa/kenapa`, cara `bagaimana`, serta lokasi/tujuan/asal `di/ke/dari mana` melalui pipeline parser dan semantik. Pertanyaan jumlah `berapa` tetap ditunda.
   - [x] Uji alur Chatbot untuk pertanyaan baru: respons harus menyebut target yang dipahami dan menyatakan informasi belum tersedia tanpa mengarang jawaban atau mengambilnya dari Knowledge Base.
   - [x] Implementasikan pertanyaan jumlah dengan `berapa` pada pola S-P-O `verba transitif + berapa + nomina`; uji kasus positif/negatif, target semantik `jumlah`, dan respons Chatbot tanpa angka rekaan atau retrieval Knowledge Base.
-- [ ] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
+- [x] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
   - Kriteria: perilaku baru dibuktikan dengan pengujian multi-giliran; referen atau makna yang ambigu tidak dipaksakan.
   - [x] Cegah resolusi pronomina pelaku jika giliran sebelumnya memuat lebih dari satu entitas nominal eksplisit (misalnya subjek dan objek); pertahankan resolusi bila hanya ada satu kandidat yang jelas.
     - Kriteria: uji multi-giliran positif untuk satu referen, uji negatif untuk dua entitas, dan pastikan respons tidak mengganti pronomina dengan referen yang ambigu.
@@ -367,9 +367,9 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
     - Kriteria: uji bahwa referen tidak melompati giliran tanpa makna/subjek, serta uji bahwa rantai pronomina yang jelas tetap dapat berlanjut.
   - [x] Batasi pewarisan topik pada pertanyaan eliptis yang benar-benar membutuhkan konteks langsung; jangan bawa topik lama melewati pesan perantara atau menimpa topik pertanyaan lengkap.
     - Kriteria: uji pertanyaan eliptis setelah giliran perantara tanpa topik, serta pastikan pertanyaan lengkap menggunakan predikatnya sendiri meski sesi memiliki topik sebelumnya.
-- [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
+- [x] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
   - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
-  - [ ] Tambahkan sesi multi-giliran untuk rujukan ambigu, rantai pronomina, putusnya kesinambungan setelah pesan perantara, dan pertanyaan lengkap/eliptis; perluas validasi status korpus bila dibutuhkan.
+  - [x] Tambahkan sesi multi-giliran untuk rujukan ambigu, rantai pronomina, putusnya kesinambungan setelah pesan perantara, dan pertanyaan lengkap/eliptis; perluas validasi status korpus bila dibutuhkan.
     - Kriteria: semua giliran dijalankan melalui Chatbot; ekspektasi parser/semantik akurat; test memeriksa perilaku konteks dan isi respons tanpa menyimpan teks respons baku atau mengambil jawaban dari Knowledge Base.
 - [ ] **Verifikasi generator respons tetap komposisional.** Uji variasi makna dan struktur baru agar respons dibangun dari frame semantik serta konteks, bukan template intent atau retrieval Knowledge Base.
   - Kriteria: pengujian membuktikan isi respons mengikuti frame/konteks, tidak memilih balasan dari label intent, dan tidak mengarang fakta yang tidak tersedia.
