@@ -53,6 +53,14 @@ def _kata_peran(peran):
     return [str(item) for item in lemma] if isinstance(lemma, list) else []
 
 
+def _kapitalisasi_peran(kata, kapital):
+    """Samakan kapitalisasi peran terlepas dari posisinya pada kalimat asal."""
+    hasil = list(kata)
+    if hasil and isinstance(hasil[0], str):
+        hasil[0] = hasil[0][:1].upper() + hasil[0][1:] if kapital else hasil[0][:1].lower() + hasil[0][1:]
+    return hasil
+
+
 def _frasa_predikat(predikat):
     if not isinstance(predikat, Mapping):
         return []
@@ -87,8 +95,8 @@ def _bentuk_isi(makna, konteks_terkait=None):
         return None
     jenis = makna.get("jenis")
     predikat = _frasa_predikat(makna.get("predikat"))
-    pelaku = _kata_peran(makna.get("pelaku"))
-    objek = _kata_peran(makna.get("objek"))
+    pelaku = _kapitalisasi_peran(_kata_peran(makna.get("pelaku")), True)
+    objek = _kapitalisasi_peran(_kata_peran(makna.get("objek")), False)
     pelengkap = _kata_peran(makna.get("pelengkap"))
     keterangan = _frasa_keterangan(makna.get("keterangan"))
 
