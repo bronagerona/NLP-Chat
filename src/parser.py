@@ -23,7 +23,7 @@ _VERBA_TRANSITIF_DASAR = {
 _VERBA_INTRANSITIF_DASAR = {
     "pergi", "datang", "pulang", "tidur", "duduk",
     "lari", "masuk", "keluar", "istirahat", "tumbuh", "menang",
-    "kalah", "gagal", "jalan", "mandi", "hidup", "mati", "belok",
+    "kalah", "gagal", "jalan", "mandi", "hidup", "mati", "belok", "pindah", "setuju",
 }
 
 
