@@ -18,8 +18,8 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 ## Antrean kerja aktif — WAJIB DIIKUTI DARI ATAS KE BAWAH
 
 ### 1. Finalisasi desain kontrak semantik
-- [ ] 1.1 Audit ulang keluaran Parser dan Semantic Interpreter aktual, lalu cocokkan setiap field frame dengan sumber informasinya.
-  - Kriteria: inventaris field, transformasi, dan informasi yang hilang tercatat dengan contoh aktual.
+- [x] 1.1 Audit ulang keluaran Parser dan Semantic Interpreter aktual, lalu cocokkan setiap field frame dengan sumber informasinya.
+  - Kriteria terpenuhi: inventaris field, transformasi, dan informasi yang hilang tercatat dengan contoh aktual di [AUDIT_KONTRAK_FRAME_V2.md](AUDIT_KONTRAK_FRAME_V2.md). Audit baca-saja; tidak mengubah runtime atau kamus.
 - [ ] 1.2 Putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
   - Kriteria: S/P/O/Pel/K tetap fungsi sintaksis; peran seperti pelaku, pengalami, tema/pasien, penerima, lokasi, dan waktu hanya diberikan jika ada bukti; kasus tak pasti tetap belum ditentukan.
 - [ ] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
