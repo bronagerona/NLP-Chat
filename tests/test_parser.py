@@ -432,9 +432,9 @@ class ParserTests(unittest.TestCase):
         contoh = {
             "Aku pikir masalah.": "pikir",
             "Aku memikirkan masalah.": "pikir",
-            "Aku harap bantuan.": "harap",
-            "Aku mengharapkan bantuan.": "harap",
-            "Aku mohon bantuan.": "mohon",
+            "Aku harap uang.": "harap",
+            "Aku mengharapkan uang.": "harap",
+            "Aku mohon uang.": "mohon",
             "Aku bilang nama.": "bilang",
         }
         for teks, lemma in contoh.items():
