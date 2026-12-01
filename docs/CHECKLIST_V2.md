@@ -21,7 +21,8 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [x] 1.1 Audit ulang keluaran Parser dan Semantic Interpreter aktual, lalu cocokkan setiap field frame dengan sumber informasinya.
   - Kriteria terpenuhi: inventaris field, transformasi, dan informasi yang hilang tercatat dengan contoh aktual di [AUDIT_KONTRAK_FRAME_V2.md](AUDIT_KONTRAK_FRAME_V2.md). Audit baca-saja; tidak mengubah runtime atau kamus.
 - [ ] 1.2 Putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
-  - Kriteria: S/P/O/Pel/K tetap fungsi sintaksis; peran seperti pelaku, pengalami, tema/pasien, penerima, lokasi, dan waktu hanya diberikan jika ada bukti; kasus tak pasti tetap belum ditentukan.
+  - Draf untuk ditinjau: [TAKSONOMI_PERAN_SEMANTIK_V2.md](TAKSONOMI_PERAN_SEMANTIK_V2.md).
+  - Kriteria: taksonomi dan batas antarperan disepakati; S/P/O/Pel/K/A tetap fungsi sintaksis; pemetaan hanya dilakukan dengan bukti sense/konstruksi/frasa; kasus tanpa bukti atau dengan beberapa analisis tetap belum ditentukan/ambigu. Belum boleh dicentang sebelum keputusan disepakati.
 - [ ] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
   - Kriteria: satu lema dapat memiliki beberapa sense; sense yang belum didukung tidak dipaksakan; sumber dan status verifikasi dapat diaudit.
 - [ ] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
