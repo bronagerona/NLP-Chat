@@ -5,6 +5,7 @@ from src.dictionary_loader_v2 import (
     ambil_record_lemma,
     proyeksi_lemma_pos,
     validasi_data_kamus,
+    validasi_data_kamus_kompatibel,
 )
 
 
@@ -20,6 +21,15 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
                 {"lemma": "saya", "pos": "pronomina", "makna": None},
             ]
         }
+
+    def test_compatibilitas_membaca_format_lama_tanpa_mencampur_field(self):
+        records = validasi_data_kamus_kompatibel({"makan": "verba", "saya": "pronomina"})
+        self.assertEqual(records["makan"], {"lemma": "makan", "pos": "verba", "makna": None})
+        self.assertEqual(proyeksi_lemma_pos(records), {"makan": "verba", "saya": "pronomina"})
+
+    def test_compatibilitas_menolak_pos_lama_tidak_valid(self):
+        with self.assertRaises(KesalahanKamusKanonis):
+            validasi_data_kamus_kompatibel({"makan": {"pos": "verba", "makna": "teks"}})
 
     def test_validasi_menghasilkan_record_kanonis(self):
         records = validasi_data_kamus(self.data)
