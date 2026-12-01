@@ -286,7 +286,10 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI kode: [46697078088](https://github.com/bronagerona/NLP-Chat/actions/runs/46697078088) — completed/success; 389 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
   - CI dokumentasi: [46697162514](https://github.com/bronagerona/NLP-Chat/actions/runs/46697162514) — completed/success.
 - [ ] 4.2 Rancang serta implementasikan resolusi pronomina objek dan rujukan selain subjek.
-  - Kriteria: hanya memilih referen jika kandidat tunggal dan jelas; selain itu tetap ambigu atau meminta klarifikasi.
+  - Kriteria: gunakan satu `rujukan_aktif` saja; kandidat dapat berasal dari subjek atau objek nominal eksplisit pada giliran sebelumnya jika hanya ada satu entitas eksplisit.
+  - Pronomina subjek atau objek pada giliran berikutnya hanya diselesaikan jika tepat satu pronomina membutuhkan referen dan kandidat sebelumnya tunggal serta jelas.
+  - Jika giliran sebelumnya memiliki dua entitas eksplisit, giliran saat ini memiliki lebih dari satu pronomina yang belum terikat, atau konteks tidak mendukung, rujukan tetap `belum_ditentukan`; jangan melakukan ranking/tebakan.
+  - Tidak menambah daftar kandidat, skor, atau mekanisme sense; pertahankan satu kandidat aktif dan status unresolved saat bukti tidak cukup.
 - [ ] 4.3 Evaluasi rujukan jamak, banyak entitas, pergantian topik, koreksi, dan elipsis.
   - Kriteria: konteks lama tidak menimpa pertanyaan lengkap atau topik baru; tidak ada referen yang dikarang.
 - [ ] 4.4 Uji kesinambungan dan isolasi konteks antar-giliran/antar-sesi.
