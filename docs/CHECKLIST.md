@@ -97,7 +97,7 @@ Checklist:
 - [x] Buat hasil analisis yang mudah dibaca modul selanjutnya.
 - [x] Uji token yang ditemukan dan tidak ditemukan.
 
-**Kriteria selesai:** setiap token memperoleh hasil pencarian leksikal yang konsisten. **Status: implementasi dan unit test selesai; menunggu verifikasi CI.**
+**Kriteria selesai:** setiap token memperoleh hasil pencarian leksikal yang konsisten. **Status: implementasi dan unit test selesai; validasi kamus dan seluruh unit test terverifikasi lulus pada CI commit `11562e8` (1 Desember 2026).**
 
 ## Tahap 6 — Morphological Analyzer
 
@@ -170,8 +170,11 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Audit verba `percaya` sebagai transitif/ambitransitif; uji pola S-P dan S-P-O melalui pipeline, tanpa mengubah kamus atau POS.
 - [ ] Tunda audit valensi `nyanyi` sampai contoh objek alami dapat diuji dengan lema yang tersedia; kata `lagu` belum ada dalam kamus dan kamus tidak boleh diperluas tanpa persetujuan.
 - [ ] Tunda audit valensi `main`: contoh objek alami seperti `bola` belum tersedia dalam kamus; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar. Jangan menambah entri kamus untuk keperluan audit ini.
+- [ ] Lakukan audit valensi `parkir` melalui contoh kalimat yang seluruh lemmanya tersedia di kamus; tetapkan status berdasarkan bukti uji, bukan asumsi.
 
-**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
+**Titik akhir Tahap 8:** Tahap ini baru dapat dinyatakan selesai setelah seluruh pola Grammar Rules yang disepakati memiliki pengujian, daftar valensi yang sudah diklasifikasikan telah diuji melalui pipeline, verba yang belum memiliki bukti tetap ditandai belum terklasifikasi atau ditunda secara eksplisit, seluruh pengujian regresi lulus, dan `docs/REKAP_PENGUJIAN.md` mencatat snapshot CI terbaru yang sama dengan status checklist.
+
+**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; audit `nyanyi` dan `main` masih tertunda karena lema objek alami belum tersedia, sedangkan audit `parkir` masih direncanakan. Tahap 8 masih berlangsung.**
 
 ## Persiapan sebelum Tahap 9 — Prosedur Penerimaan Entri Kamus (Lexicon Admission)
 
