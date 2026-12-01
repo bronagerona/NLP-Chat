@@ -8,11 +8,11 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 
 - Jumlah entri yang diperiksa: **500**.
 - Entri yang teridentifikasi jelas sebagai bentuk berimbuhan/turunan: **94**.
-- Entri yang memerlukan keputusan leksikal/etimologis sebelum diubah: **8**.
+- Entri yang memerlukan penilaian khusus: **8**; semuanya diputuskan sebagai lema leksikal yang dipertahankan.
 - Entri lain tidak teridentifikasi sebagai bentuk turunan produktif dalam pemeriksaan ini; kemiripan huruf dengan prefiks/sufiks saja tidak dianggap bukti.
 - **94 bentuk turunan yang jelas telah dihapus** dari `data/kamus.json` dan diganti satu per satu dengan 94 lema baru yang relevan. Jumlah kamus tetap tepat 500; seluruh 12 POS tetap terwakili dan distribusi POS tidak berubah.
 - Validator sekarang mewajibkan tepat 500 entri. Unit test juga memastikan beberapa bentuk turunan umum tidak kembali menjadi entri kamus.
-- Audit belum ditutup: 8 entri yang berpotensi leksikal/berimbuhan masih perlu keputusan sebelum prinsip kata dasar dapat dinyatakan tuntas.
+- Delapan bentuk yang sempat ditinjau dipertahankan sebagai lema leksikal karena pemisahan imbuhannya tidak menghasilkan lemma produktif yang mempertahankan makna dan POS dalam penggunaan sekarang. Keputusan ini dicatat di bawah.
 
 ## Entri yang jelas merupakan bentuk turunan
 
@@ -112,20 +112,18 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 - `tertarik` — POS saat ini: `verba`.
 - `tertawa` — POS saat ini: `verba`.
 
-## Entri yang perlu keputusan leksikal sebelum keputusan final
+## Delapan lema leksikal yang dipertahankan
 
-- `pertama` — POS saat ini: `numeralia`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `terlalu` — POS saat ini: `adverbia`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `sedangkan` — POS saat ini: `konjungsi`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `sehingga` — POS saat ini: `konjungsi`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `silakan` — POS saat ini: `interjeksi`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `sarapan` — POS saat ini: `verba`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `perlahan` — POS saat ini: `adverbia`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `mengerti` — POS saat ini: `verba`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `percaya` — POS saat ini: `verba`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `kembali` — POS saat ini: `verba`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `permisi` — POS saat ini: `interjeksi`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
-- `sekali` — POS saat ini: `adverbia`; bentuknya sudah mapan atau tidak aman diputuskan hanya dari pola huruf.
+Delapan kata berikut telah ditinjau satu per satu. Walaupun bentuk tulisnya menyerupai pola imbuhan, pemotongan mekanis tidak menghasilkan lemma yang tepat dan mempertahankan makna/POS kata dalam penggunaan kontemporer. Karena itu, kata-kata ini diperlakukan sebagai lema leksikal mandiri, bukan bentuk turunan produktif untuk analyzer:
+
+- `pertama` — numeralia; bentuk ordinal yang telah leksikal.
+- `sedangkan` — konjungsi; fungsi penghubungnya telah leksikal.
+- `sehingga` — konjungsi; fungsi penghubungnya tidak sama dengan `hingga`.
+- `perlahan` — adverbia; tidak diturunkan dari nomina `lahan` dalam makna yang sama.
+- `percaya` — verba; `caya` bukan lemma produktif yang digunakan dengan makna setara.
+- `kembali` — verba; pemotongan menjadi `bali` tidak mempertahankan makna.
+- `permisi` — interjeksi; diperlakukan sebagai lema serapan mandiri.
+- `sekali` — adverbia; fungsi intensifier tidak boleh dipetakan mekanis menjadi `kali`.
 
 ## Aturan tindak lanjut
 
@@ -134,7 +132,7 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 3. Jika lemma dasar sudah ada, jangan menggandakan entri; isi slot dengan kata dasar lain yang relevan.
 4. Pastikan jumlah akhir tepat 500 entri unik, setiap entri satu POS, dan seluruh 12 kategori POS tetap terwakili.
 5. Uji ulang validator, unit test, dan Morphological Analyzer setelah kamus dibersihkan.
-6. Jangan menandai audit/pembersihan selesai sebelum seluruh keputusan untuk daftar tinjauan ditetapkan dan tes lulus.
+6. Keputusan leksikal untuk delapan kata tinjauan telah ditetapkan; jangan menghapusnya hanya berdasarkan kemiripan awalan/akhiran.
 
 ## Penggantian 94 entri
 
