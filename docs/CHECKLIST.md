@@ -353,7 +353,7 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
 
 - [x] **Audit cakupan pipeline terhadap kamus 550 lema.** Petakan lema/POS yang sudah dan belum dapat digunakan secara tepat oleh morfologi, parser, dan semantik. Catat temuan berdasarkan hasil uji; jangan mengubah data/kamus.json.
   - Hasil: laporan docs/AUDIT_CAKUPAN_PIPELINE.md mencatat distribusi 12 POS, cakupan tiap lapisan, aturan morfologi, pola parser, batas semantik/konteks, serta ketidaksesuaian dokumentasi. Kamus tidak diubah.
-- [ ] **Identifikasi dan lengkapi pola bahasa yang belum didukung.** Prioritaskan pola morfologi dan sintaksis yang dapat dibangun dari lema yang sudah ada; setiap pola baru harus memiliki contoh positif, negatif, dan batas dukungan.
+- [x] **Identifikasi dan lengkapi pola bahasa yang belum didukung.** Prioritaskan pola morfologi dan sintaksis yang dapat dibangun dari lema yang sudah ada; setiap pola baru harus memiliki contoh positif, negatif, dan batas dukungan.
   - Kriteria: aturan yang dipilih terdokumentasi dan memiliki unit test pipeline; sistem menolak atau menandai pola di luar cakupan tanpa menebak.
   - [x] Audit prioritas pola tanya yang dapat dibangun dari lema kamus yang sudah ada; ruang lingkup dan kasus negatif dicatat di `docs/AUDIT_POLA_BAHASA_TAHAP_18_2.md`. Audit ini belum mengubah implementasi.
   - [x] Implementasikan dan uji pertanyaan waktu `bila`, alasan `mengapa/kenapa`, cara `bagaimana`, serta lokasi/tujuan/asal `di/ke/dari mana` melalui pipeline parser dan semantik. Pertanyaan jumlah `berapa` tetap ditunda.
