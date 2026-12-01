@@ -1283,3 +1283,12 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Tidak menetapkan minimum RAM/storage/Android atau durasi sesi tanpa pengukuran. Internet dibutuhkan untuk clone/pull dan akses GitHub; runtime yang diaudit tidak menggunakan jaringan untuk memproses input.
 - Proses yang terputus harus ditandai terganggu dan diulang sebagai sesi baru; jangan menggabungkan konteks dua proses.
 - Dokumen: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.4. Belum ada hasil uji perangkat nyata.
+
+## Verifikasi runbook Termux terhadap kode dan tes — 8.2.5 (2026-12-02)
+
+- Jalur runner, reset, keluar, EOF, input kosong, dan fragmen sosial dibandingkan langsung dengan `src/chat_interface.py`, `src/chatbot.py`, dan tes antarmuka.
+- Perintah `python -m src.chat_interface` sesuai blok entry point; `python main.py` tetap hanya diagnostik morfologi.
+- Tes otomatis mencakup beberapa pesan, reset, keluar, EOF, input kosong, error input, dan fragmen sosial. KeyboardInterrupt diverifikasi dari handler kode, belum dari uji perangkat.
+- CI kode terkait pipeline/antarmuka: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — sukses, 449 tes lulus, validasi kamus 550 lemma/12 POS.
+- Kesimpulan: runbook konsisten dengan kode dan tes repository; kompatibilitas perangkat Termux nyata belum diklaim.
+- Panduan lengkap: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.5.
