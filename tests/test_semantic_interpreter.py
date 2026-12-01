@@ -67,6 +67,39 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hasil["makna"]["target_pertanyaan"], "objek")
         self.assertEqual(hasil["makna"]["objek"]["lemma"], ["apa"])
 
+    def test_pertanyaan_bila_menandai_target_waktu(self):
+        hasil = self.makna("Bila kamu datang?")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["target_pertanyaan"], "waktu")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "waktu")
+
+    def test_pertanyaan_alasan_menandai_target_dan_jenis_keterangan(self):
+        for teks in ("Mengapa kamu tidur?", "Kenapa kamu tidur?"):
+            with self.subTest(teks=teks):
+                hasil = self.makna(teks)
+                self.assertEqual(hasil["status"], "lengkap")
+                self.assertEqual(hasil["makna"]["target_pertanyaan"], "alasan")
+                self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "alasan")
+
+    def test_pertanyaan_cara_menandai_target(self):
+        hasil = self.makna("Bagaimana kamu pergi?")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["target_pertanyaan"], "cara")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "cara")
+
+    def test_pertanyaan_mana_menandai_lokasi_tujuan_dan_asal(self):
+        contoh = (
+            ("Di mana kamu tidur?", "lokasi", "tempat"),
+            ("Ke mana kamu pergi?", "tujuan", "tujuan"),
+            ("Dari mana kamu datang?", "asal", "asal"),
+        )
+        for teks, target, jenis in contoh:
+            with self.subTest(teks=teks):
+                hasil = self.makna(teks)
+                self.assertEqual(hasil["status"], "lengkap")
+                self.assertEqual(hasil["makna"]["target_pertanyaan"], target)
+                self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], jenis)
+
     def test_pertanyaan_waktu_menandai_target(self):
         hasil = self.makna("Kapan dia pergi?")
         self.assertEqual(hasil["makna"]["target_pertanyaan"], "waktu")
