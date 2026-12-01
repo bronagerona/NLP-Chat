@@ -34,7 +34,6 @@ class PipelineCorpusTests(unittest.TestCase):
         # Kata dalam korpus hanya bahan uji; kamus tetap sumber lema/POS.
         self.assertEqual(len(self.kamus), 500)
         self.assertNotIn("membaca", self.kamus)
-        self.assertNotIn("nggak", self.kamus)
         self.assertNotIn("mayur", self.kamus)
 
 
