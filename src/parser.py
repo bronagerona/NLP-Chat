@@ -71,6 +71,22 @@ def _frasa_nominal(items, indeks):
     return akhir, items[indeks:akhir]
 
 
+def _frasa_objek(items, indeks):
+    """Ambil objek nominal dengan paling banyak satu adjektiva pewatas."""
+    nominal = _frasa_nominal(items, indeks)
+    if nominal is None:
+        return None
+    akhir, bagian = nominal
+    if (
+        akhir == indeks + 1
+        and akhir < len(items)
+        and _pos(items[akhir]) == "adjektiva"
+        and _lemma(items[akhir]) is not None
+    ):
+        return akhir + 1, items[indeks:akhir + 1]
+    return akhir, bagian
+
+
 def _frasa_kuantitas(items, indeks):
     """Ambil frasa objek kuantitatif sederhana: berapa + nomina."""
     if indeks + 1 >= len(items):
@@ -205,7 +221,7 @@ def _parse_perintah(items, tanda_akhir):
         return _hasil("cocok", "P", unsur, jenis=jenis)
 
     if _verba_transitif(predikat):
-        objek = _frasa_nominal(items, indeks)
+        objek = _frasa_objek(items, indeks)
         if objek is not None:
             akhir, bagian = objek
             unsur.append(_unsur("O", bagian))
@@ -612,7 +628,7 @@ def parse(hasil_morfologi):
     # O hanya dikenali pada verba transitif yang secara eksplisit
     # ditetapkan dalam cakupan parser tahap awal.
     if _pos(predikat) == "verba" and _verba_transitif(predikat):
-        objek = _frasa_nominal(items, indeks)
+        objek = _frasa_objek(items, indeks)
         if objek is not None:
             akhir, bagian = objek
             unsur.append(_unsur("O", bagian))
