@@ -261,6 +261,24 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
                 self.assertEqual(hasil["lemma"], lemma)
                 self.assertEqual(hasil["status"], "ditemukan")
 
+    def test_reduplikasi_sebagian_pola_c_e_c(self):
+        kasus = {
+            "dedaun": "daun",
+            "pepohonan": "pohon",
+        }
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["pos"], self.kamus[lemma])
+                self.assertEqual(hasil["status"], "ditemukan")
+                self.assertIn("reduplikasi sebagian", hasil["imbuhan"][-1])
+
+    def test_reduplikasi_sebagian_tidak_menebak_lemma(self):
+        hasil = analisis_token_morfologi("xexyz", self.kamus)
+        self.assertIsNone(hasil["lemma"])
+        self.assertEqual(hasil["pos"], "unknown")
+
     def test_reduplikasi_tidak_dipaksakan_jika_lemma_tidak_ada(self):
         item = [
             {"kata": "xyz", "token_normal": "xyz"},
@@ -277,6 +295,8 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         leksikal = analisis_leksikal(asli, normal, self.kamus)
         hasil = analisis_morfologi(leksikal, self.kamus)
         self.assertEqual(len(hasil), 3)
+        self.assertEqual(hasil[0]["lemma"], "sayur")
+        self.assertIsNone(hasil[2]["lemma"])
         self.assertNotEqual(hasil[0]["jenis_morfologi"], "reduplikasi_penuh")
 
     def test_kata_tidak_dikenali_tetap_unknown(self):
