@@ -88,15 +88,18 @@ def parse(hasil_morfologi):
     """Parse satu kalimat dari keluaran Morphological Analyzer.
 
     Menghasilkan status 'cocok', 'sebagian', atau 'tidak_cocok'.
-    Parser tidak menebak lemma/POS dan hanya menerapkan pola deklaratif
-    dasar yang secara eksplisit didukung.
+    Parser tidak menebak lemma/POS dan hanya menerapkan pola yang
+    secara eksplisit didukung.
     """
     _validasi_hasil(hasil_morfologi)
     items = list(hasil_morfologi)
 
-    # Tanda baca akhir merupakan metadata kalimat, bukan unsur sintaksis.
+    # Simpan jenis tanda baca akhir sebelum dikeluarkan dari unsur sintaksis.
+    tanda_akhir = None
     while items and _bukan_kata(items[-1]):
+        tanda_akhir = _token(items[-1])
         items.pop()
+    pertanyaan = tanda_akhir == "?"
 
     if not items:
         return _hasil("tidak_cocok", alasan="Kalimat tidak memiliki token kata.")
@@ -108,6 +111,33 @@ def parse(hasil_morfologi):
             return _hasil("sebagian", alasan="Tanda baca di tengah kalimat belum didukung.")
         if _lemma(item) is None or _pos(item) == "unknown":
             return _hasil("sebagian", alasan=f"Token tidak dikenal: {_token(item)}.")
+
+    # Pertanyaan subjek: kata tanya siapa mengisi posisi S.
+    if (
+        pertanyaan and len(items) >= 2
+        and _lemma(items[0]) == "siapa" and _pos(items[0]) == "tanya"
+        and _pos(items[1]) in {"verba", "adjektiva"}
+    ):
+        unsur = [_unsur("S", items[:1]), _unsur("P", items[1:])]
+        return _hasil("cocok", "S-P", unsur, jenis="pertanyaan_subjek")
+
+    # Pertanyaan waktu dengan kapan di awal: K + S + P.
+    if (
+        pertanyaan and len(items) >= 3
+        and _lemma(items[0]) == "kapan" and _pos(items[0]) == "tanya"
+    ):
+        subjek = _frasa_nominal(items, 1)
+        if subjek is not None:
+            akhir_s, bagian_s = subjek
+            if akhir_s < len(items) and akhir_s + 1 == len(items):
+                predikat = items[akhir_s]
+                if _pos(predikat) in {"verba", "adjektiva"}:
+                    unsur = [
+                        _unsur("K", items[:1]),
+                        _unsur("S", bagian_s),
+                        _unsur("P", items[akhir_s:]),
+                    ]
+                    return _hasil("cocok", "K-S-P", unsur, jenis="pertanyaan_waktu")
 
     subjek = _frasa_nominal(items, 0)
     if subjek is None:
@@ -138,14 +168,29 @@ def parse(hasil_morfologi):
             and indeks + 2 == len(items)
         ):
             unsur.append(_unsur("P", items[indeks:]))
-            return _hasil("cocok", "S-P", unsur)
+            return _hasil("cocok", "S-P", unsur, jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif")
         return _hasil("sebagian", unsur=unsur, alasan="Predikat tidak sesuai pola dasar.")
 
     indeks += 1
     unsur.append(_unsur("P", items[awal_p:indeks]))
 
     if indeks == len(items):
-        return _hasil("cocok", "S-P", unsur)
+        return _hasil(
+            "cocok", "S-P", unsur,
+            jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif",
+        )
+
+    # Pertanyaan objek: kata tanya apa mengisi posisi O setelah verba
+    # transitif yang secara eksplisit didukung.
+    if (
+        pertanyaan and indeks + 1 == len(items)
+        and _pos(predikat) == "verba"
+        and _lemma(predikat) in _VERBA_TRANSITIF_DASAR
+        and _lemma(items[indeks]) == "apa"
+        and _pos(items[indeks]) == "tanya"
+    ):
+        unsur.append(_unsur("O", items[indeks:]))
+        return _hasil("cocok", "S-P-O", unsur, jenis="pertanyaan_objek")
 
     # Pola S-P-Pel dibatasi pada verba jadi sesuai spesifikasi.
     if _lemma(predikat) == "jadi":
@@ -183,7 +228,6 @@ def parse(hasil_morfologi):
             return _hasil("cocok", "S-P-K", unsur)
 
     return _hasil("sebagian", unsur=unsur, alasan="Ada token tersisa yang tidak cocok dengan pola deklaratif dasar.")
-
 
 def parse_teks(teks, kamus):
     """Jalankan pipeline tokenisasi sampai parser untuk satu teks."""
