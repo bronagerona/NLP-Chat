@@ -18,6 +18,11 @@ class DataKamusTests(unittest.TestCase):
     def test_setiap_entri_memiliki_satu_label_pos_string(self):
         self.assertTrue(all(isinstance(pos, str) for pos in self.kamus.values()))
 
+    def test_bentuk_turunan_tidak_disimpan_di_kamus(self):
+        for kata in ("membaca", "menulis", "bermain", "belajar", "bekerja", "makanan", "minuman", "pakaian", "apakah", "siapakah"):
+            with self.subTest(kata=kata):
+                self.assertNotIn(kata, self.kamus)
+
     def test_bentuk_tanya_gabungan_tidak_dimasukkan(self):
         for kata in ("dimana", "kemana", "darimana"):
             self.assertNotIn(kata, self.kamus)
@@ -35,7 +40,7 @@ class DataKamusTests(unittest.TestCase):
         self.assertEqual(self.kamus["daripada"], "preposisi")
 
     def test_kata_bilangan_dan_kuantitas_diklasifikasikan_sebagai_numeralia(self):
-        kata_numeralia = ("satu", "dua", "sebelas", "belas", "puluh", "pertama", "kedua", "banyak", "sedikit", "semua", "beberapa", "setiap", "seluruh")
+        kata_numeralia = ("satu", "dua", "sebelas", "belas", "puluh", "pertama", "banyak", "sedikit", "semua", "beberapa", "setiap", "seluruh")
         for kata in kata_numeralia:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "numeralia")
@@ -87,7 +92,7 @@ class DataKamusTests(unittest.TestCase):
                 self.assertEqual(self.kamus[kata], "adjektiva")
 
     def test_verba_batch_7_memiliki_pos_kanonis(self):
-        kata_verba = ["terima","tolong","mohon","kembali","makan","minum","pergi","datang","pulang","tidur","bangun","duduk","jalan","lari","lihat","dengar","bicara","jawab","baca","tulis","belajar","bekerja","main","tahu","kenal","ingin","mau","suka","cinta","benci","beli","jual","bayar","beri","ambil","taruh","bawa","buka","tutup","masuk","keluar","naik","turun","mulai","selesai","tunggu","cari","pikir","ingat","lupa","coba","buat","masak","cuci","mandi","pakai","ganti","tinggal","hidup","mati","tumbuh","kirim","minta","tolak","setuju","bantu","percaya","bilang","mengerti","paham","ajak","undang","panggil","pindah","pilih","kumpul","menang","kalah","gagal","ada","punya","bisa","harus","perlu","boleh","dapat","hendak","istirahat","sarapan","ajar","jumpa","ikut","jadi","sebut","catat","simpan","hubung","tonton","nyanyi","tari","potong","pinjam","antar","jemput","kunjung","rawat","jaga","hitung","harap","gosok","lipat","iris","rebus","panggang","jahit","cicip","hirup","kunyah","telan","aduk","tuang","angkat","dorong","lempar","tangkap","pukul","tendang","peluk","cium","sentuh","pegang","tekan","geser","putar","belok","parkir","sewa","sebar","susun","tata","atur","ukur","timbang","simak","ucap","siram","tanam","tuai","gali","bakar","goreng","cetak","cukur","sikat","rakit","bongkar","pasang","cabut","ikat","korek","pahat","tusuk","ketuk","olah"]
+        kata_verba = ["terima","tolong","mohon","kembali","makan","minum","pergi","datang","pulang","tidur","bangun","duduk","jalan","lari","lihat","dengar","bicara","jawab","baca","tulis","main","tahu","kenal","ingin","mau","suka","cinta","benci","beli","jual","bayar","beri","ambil","taruh","bawa","buka","tutup","masuk","keluar","naik","turun","mulai","selesai","tunggu","cari","pikir","ingat","lupa","coba","buat","masak","cuci","mandi","pakai","ganti","tinggal","hidup","mati","tumbuh","kirim","minta","tolak","setuju","bantu","percaya","bilang","mengerti","paham","ajak","undang","panggil","pindah","pilih","kumpul","menang","kalah","gagal","ada","punya","bisa","harus","perlu","boleh","dapat","hendak","istirahat","sarapan","ajar","jumpa","ikut","jadi","sebut","catat","simpan","hubung","tonton","nyanyi","tari","potong","pinjam","antar","jemput","kunjung","rawat","jaga","hitung","harap","gosok","lipat","iris","rebus","panggang","jahit","cicip","hirup","kunyah","telan","aduk","tuang","angkat","dorong","lempar","tangkap","pukul","tendang","peluk","cium","sentuh","pegang","tekan","geser","putar","belok","parkir","sewa","sebar","susun","tata","atur","ukur","timbang","simak","ucap","siram","tanam","tuai","gali","bakar","goreng","cetak","cukur","sikat","rakit","bongkar","pasang","cabut","ikat","korek","pahat","tusuk","ketuk","olah","jilat"]
         for kata in kata_verba:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "verba")
@@ -100,7 +105,7 @@ class DataKamusTests(unittest.TestCase):
                 self.assertEqual(self.kamus[kata], "nomina")
 
     def test_kata_tanya_batch_9_memiliki_pos_kanonis(self):
-        kata_tanya = ["apa","siapa","kapan","mana","mengapa","kenapa","bagaimana","berapa","apakah","siapakah"]
+        kata_tanya = ["apa","siapa","bila","kapan","mana","mengapa","kenapa","bagaimana","berapa"]
         for kata in kata_tanya:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "tanya")
