@@ -85,6 +85,7 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     baru["intent_terakhir"] = konteks.get("intent_terakhir")
 
     nomor = baru["giliran"] + 1
+    konteks_terkait = None
     if intent == "pertanyaan" and (baru.get("topik_aktif") or baru.get("rujukan_aktif")):
         konteks_terkait = {
             "topik": list(baru["topik_aktif"]) if baru.get("topik_aktif") else None,
@@ -96,7 +97,6 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     makna = _salin_makna(hasil_semantik.get("makna") if hasil_semantik else None)
     status_semantik = hasil_semantik.get("status") if hasil_semantik else None
     rujukan_diselesaikan = []
-    konteks_terkait = None
 
     if isinstance(makna, dict):
         pelaku = makna.get("pelaku")
