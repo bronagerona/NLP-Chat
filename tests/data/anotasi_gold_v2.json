@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "draf_perlu_tinjauan",
   "purpose": "Subset anotasi gold awal untuk evaluasi struktur, frame semantik, konteks, dan kesetiaan respons. Bukan data runtime dan bukan kumpulan jawaban untuk ditiru.",
   "source": "tests/data/percakapan_bebas.json",
@@ -9,8 +9,9 @@
     "unknown": "Token atau informasi yang tidak didukung leksikon/aturan tetap unknown; jangan mengarang lema atau peran.",
     "partial": "Informasi yang didukung boleh dicatat, tetapi status keseluruhan tetap parsial bila ada unsur penting yang tidak dianalisis.",
     "ambiguity": "Jika lebih dari satu referen/analisis masuk akal, jangan memilih satu tanpa bukti.",
-    "semantic_roles": "Label peran adalah kandidat anotasi awal dan perlu tinjauan linguistik sebelum menjadi taksonomi resmi.",
-    "response": "Kriteria semantik dan batas isi, bukan teks jawaban baku."
+    "semantic_roles": "Peran semantik belum diberi label gold. Gunakan null dan status belum_ditentukan sampai taksonomi serta bukti linguistik untuk tiap predikat/sense disepakati.",
+    "response": "Kriteria semantik dan batas isi, bukan teks jawaban baku.",
+    "syntax_semantics": "Fungsi sintaksis dicatat terpisah; predikat harus ditandai sebagai P. Penanda negasi bukan bagian dari lema/predikat leksikal."
   },
   "records": [
     {
@@ -26,14 +27,15 @@
             {
               "predicate": {
                 "surface": "makan",
-                "lemma": "makan"
+                "lemma": "makan",
+                "syntactic_function": "P"
               },
               "constituents": [
                 {
                   "surface": "Anak",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pelaku",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ],
               "object": "tidak_ada_dalam_teks"
@@ -50,8 +52,8 @@
                 {
                   "mention": "Anak",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pelaku",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -84,20 +86,21 @@
             {
               "predicate": {
                 "surface": "baca",
-                "lemma": "baca"
+                "lemma": "baca",
+                "syntactic_function": "P"
               },
               "constituents": [
                 {
                   "surface": "Aku",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pelaku",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 },
                 {
                   "surface": "buku",
                   "syntactic_function": "O",
-                  "semantic_role_candidate": "tema",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -113,14 +116,14 @@
                 {
                   "mention": "Aku",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pelaku",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 },
                 {
                   "mention": "buku",
                   "syntactic_function": "O",
-                  "semantic_role_candidate": "tema",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -150,22 +153,26 @@
           "clauses": [
             {
               "predicate": {
-                "surface": "tidak minum",
-                "lemma": "minum"
+                "surface": "minum",
+                "lemma": "minum",
+                "syntactic_function": "P"
               },
               "constituents": [
                 {
                   "surface": "Aku",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pelaku/pengalami",
+                  "semantic_role_candidate": null,
                   "role_status": "belum_ditentukan"
                 },
                 {
                   "surface": "air",
                   "syntactic_function": "O",
-                  "semantic_role_candidate": "tema",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
+              ],
+              "negation_markers": [
+                "tidak"
               ]
             }
           ]
@@ -182,14 +189,14 @@
                 {
                   "mention": "Aku",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "belum_ditentukan",
+                  "semantic_role_candidate": null,
                   "role_status": "belum_ditentukan"
                 },
                 {
                   "mention": "air",
                   "syntactic_function": "O",
-                  "semantic_role_candidate": "tema",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -219,14 +226,15 @@
             {
               "predicate": {
                 "surface": "makan",
-                "lemma": "makan"
+                "lemma": "makan",
+                "syntactic_function": "P"
               },
               "constituents": [
                 {
                   "surface": "Aku",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pelaku",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ],
               "unresolved_tokens": [
@@ -249,8 +257,8 @@
                 {
                   "mention": "Aku",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pelaku",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ],
               "unresolved_mentions": [
@@ -288,14 +296,15 @@
             {
               "predicate": {
                 "surface": "tidur",
-                "lemma": "tidur"
+                "lemma": "tidur",
+                "syntactic_function": "P"
               },
               "constituents": [
                 {
                   "surface": "Dia",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pengalami",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -311,8 +320,8 @@
                 {
                   "mention": "Dia",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pengalami",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -349,14 +358,15 @@
             {
               "predicate": {
                 "surface": "tidur",
-                "lemma": "tidur"
+                "lemma": "tidur",
+                "syntactic_function": "P"
               },
               "constituents": [
                 {
                   "surface": "Dia",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pengalami",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -372,8 +382,8 @@
                 {
                   "mention": "Dia",
                   "syntactic_function": "S",
-                  "semantic_role_candidate": "pengalami",
-                  "role_status": "perlu_tinjauan_linguistik"
+                  "semantic_role_candidate": null,
+                  "role_status": "belum_ditentukan"
                 }
               ]
             }
@@ -396,5 +406,12 @@
       },
       "review_status": "draf"
     }
+  ],
+  "review_notes": [
+    "Semua label pelaku, pengalami, dan tema pada versi awal diturunkan menjadi belum_ditentukan; label tersebut belum memiliki taksonomi dan bukti sense yang disepakati.",
+    "Fungsi sintaksis P dicatat eksplisit pada setiap predikat.",
+    "Pada gold_003, permukaan predikat leksikal dipisahkan dari penanda negasi tidak.",
+    "Status rujukan gold_005 bersyarat pada state Dialog Manager yang memang mempertahankan satu antecedent aktif; gold_006 tetap ambigu.",
+    "Dataset tetap draf dan tidak digunakan untuk menghitung skor kualitas."
   ]
 }
