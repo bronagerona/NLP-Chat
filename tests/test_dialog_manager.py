@@ -64,6 +64,15 @@ class TestDialogManager(unittest.TestCase):
         ))
         self.assertEqual(awal["makna"]["objek"]["status_rujukan"], "belum_ditentukan")
 
+    def test_pertanyaan_lanjutan_mengambil_konteks_sebelumnya(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
+            {"lemma": ["makan"], "kategori": "tindakan", "polaritas": "positif", "negasi": []}
+        ))
+        lanjut = kelola_dialog(awal["konteks"], "Kenapa?", intent="pertanyaan")
+        self.assertEqual(lanjut["konteks_terkait"]["topik"], ["makan"])
+        self.assertEqual(lanjut["konteks_terkait"]["pelaku"]["kata"], ["Budi"])
+
     def test_status_semantik_sebagian_perlu_klarifikasi(self):
         hasil = kelola_dialog(konteks_baru(), "Aku ...", semantik(status="sebagian"))
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
