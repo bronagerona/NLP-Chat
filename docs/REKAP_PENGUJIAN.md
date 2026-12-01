@@ -9,8 +9,8 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `11562e806181e123cc604f1c098bf8fe23a12f87` |
-| Workflow run | `46566220788` |
+| Commit yang diuji | `4c42d608b14d688e73d561fe7b23b4c9e940a2bb` |
+| Workflow run | `46569861937` |
 | Job | `validate` |
 | Validasi kamus | Lulus |
 | Unit test | **157 lulus** |
@@ -35,7 +35,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` | **8** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **10 file pengujian** | **157** |
+| | **TOTAL** | **10 file pengujian** | **165** |
 
 ### Ringkasan per tahap
 
