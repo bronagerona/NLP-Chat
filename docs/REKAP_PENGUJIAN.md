@@ -309,3 +309,12 @@ Dialog Manager sebelumnya menyimpan subjek nominal terakhir sebagai rujukan akti
 Test Dialog Manager dan Chatbot mencakup pasangan multi-giliran: satu entitas yang jelas tetap dapat dirujuk dengan "dia", sedangkan setelah "Anak melihat ibu", "Dia tidur" tidak diubah menjadi "Anak tidur" maupun "Ibu tidur". Dokumentasi aturan diperbarui pada `docs/DIALOG_MANAGER.md`.
 
 GitHub Actions untuk commit kode `9ed2f1bd9309030805056e7a791eaefcc77f220f`, workflow run [46610903072](https://github.com/bronagerona/NLP-Chat/actions/runs/46610903072), **completed / success**: validasi kamus lulus dan **295 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan resolusi pronomina ambigu dicentang; item induk peningkatan pemahaman semantik dan konteks antargiliran tetap terbuka.
+
+
+## Tahap 18.3 — Kesinambungan dan kebaruan rujukan pronominal (1 Desember 2026)
+
+Dialog Manager kini membatasi referen pronominal pada subjek yang masih berkesinambungan. Referen dari kalimat eksplisit hanya berlaku untuk giliran berikutnya; jika pesan perantara tidak memiliki makna/subjek dan bukan pertanyaan eliptis, rujukan aktif diputus. Sebaliknya, rantai pronomina yang telah diselesaikan secara jelas memperbarui referen pada giliran berjalan sehingga rangkaian seperti "Budi makan" → "Dia tidur" → "Dia datang" tetap terhubung. Pertanyaan eliptis seperti "Kenapa?" tetap dapat menerima konteks tepat sebelumnya.
+
+Pengujian Dialog Manager dan Chatbot mencakup referen yang tidak boleh melompati "Terima kasih", kesinambungan rantai pronomina, dan pemeliharaan konteks pertanyaan eliptis. Aturan dicatat pada `docs/DIALOG_MANAGER.md`.
+
+GitHub Actions untuk commit kode `1dcdd50f41342eb6dda1deab09046f3f33a47e05`, workflow run [46611434384](https://github.com/bronagerona/NLP-Chat/actions/runs/46611434384), **completed / success**: validasi kamus lulus dan **299 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan kesinambungan rujukan dicentang; item induk Tahap 18.3 tetap terbuka untuk audit dan perbaikan konteks lainnya.
