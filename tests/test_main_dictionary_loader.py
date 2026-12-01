@@ -18,8 +18,8 @@ class MainDictionaryLoaderTests(unittest.TestCase):
 
     def test_migrasi_mempertahankan_30_gloss_dan_menyisakan_520_null(self):
         records = muat_record_kamus()
-        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 380)
-        self.assertEqual(sum(record["makna"] is None for record in records.values()), 170)
+        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 430)
+        self.assertEqual(sum(record["makna"] is None for record in records.values()), 120)
         self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
         self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
         self.assertEqual(records["apabila"]["makna"], "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.")
@@ -33,6 +33,16 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertEqual(records["makan"]["makna"], "Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga.")
         self.assertEqual(records["ambil"]["makna"], "Mengambil sesuatu dari tempatnya atau dari pihak lain untuk dikuasai atau digunakan.")
         self.assertEqual(records["rumah"]["makna"], "Bangunan yang digunakan sebagai tempat tinggal.")
+        self.assertEqual(records["minggu"]["makna"], "Jangka waktu tujuh hari berturut-turut.")
+        self.assertEqual(records["pinjam"]["makna"], "Menggunakan sesuatu milik pihak lain untuk sementara dengan izin dan akan mengembalikannya.")
+        self.assertTrue(all(records[lemma]["makna"] for lemma in (
+            "minggu", "tahun", "waktu", "jam", "menit", "detik", "pagi", "sore", "kopi",
+            "teh", "roti", "ikan", "ayam", "daging", "sayur", "buah", "telur", "susu",
+            "gula", "garam", "uang", "harga", "barang", "kamar", "pintu", "meja", "demikian",
+            "lewat", "lusin", "ratus", "miliar", "triliun", "rawan", "alat", "benda",
+            "masalah", "ajar", "jumpa", "tanya", "ikut", "jadi", "sebut", "catat",
+            "simpan", "hubung", "tonton", "nyanyi", "tari", "potong", "pinjam",
+        )))
         self.assertEqual(records["hari"]["makna"], "Jangka waktu sekitar dua puluh empat jam.")
         self.assertTrue(all(records[lemma]["makna"] for lemma in (
             "dapat", "hendak", "istirahat", "siang", "malam", "khawatir", "rumah", "buku",
