@@ -1005,3 +1005,27 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Pengembangan ini memperkuat realisasi komposisional dan metadata fungsi ujaran; belum membuat sistem menjawab fakta yang tidak tersedia.
 - Modalitas eksplisit dan cakupan relasi klausa tetap merupakan gap dari audit 5.1.
 - Variasi gaya bahasa belum dikembangkan; itu merupakan ruang lingkup 5.3.
+
+## Pengembangan variasi realisasi yang mempertahankan makna — 5.3
+
+### Implementasi
+- Response Generator menerima parameter eksplisit `variasi_realisasi` dengan nilai `0` atau `1`; nilai lain ditolak.
+- Strategi 0 mempertahankan susunan keterangan setelah klausa inti. Strategi 1 memindahkan keterangan ke depan klausa dan menambahkan koma.
+- Strategi yang sama diteruskan ke realisasi klausa dalam hubungan antarklausa. Tidak ada pemilihan kalimat dari bank, skrip, atau template ujaran.
+- `Chatbot.kirim()` meneruskan pilihan variasi ke Response Generator agar pemanggil pipeline/game dapat memilih strategi secara eksplisit.
+- Variasi hanya mengubah posisi keterangan yang sudah ada pada frame. Pelaku/referen, predikat, argumen, negasi, polaritas, modalitas, dan relasi tidak dibuat atau diganti. Jika frame tidak memiliki keterangan, kedua strategi tidak menghasilkan variasi leksikal.
+
+### Pengujian
+- Tes unit membandingkan dua realisasi dari frame yang sama: `Aku tidak makan nasi di rumah.` dan `Di rumah, Aku tidak makan nasi.`; keduanya mempertahankan unsur semantik dan negasi.
+- Tes menolak indeks variasi yang tidak didukung, termasuk boolean.
+- Tes integrasi melalui `Chatbot.kirim()` memakai input `Aku tidur di rumah.`; Parser dan Semantic Interpreter sama-sama menghasilkan status lengkap, dan kedua strategi menghasilkan susunan berbeda.
+- Tes larangan unit memakai `jangan makan`, bukan `jangan merokok`; kata `makan`, `jangan`, `tidak`, `nasi`, `di`, `rumah`, dan `aku` telah diverifikasi sebagai lemma kamus yang relevan.
+- Contoh `memimpin` pada tes pertanyaan Response Generator juga diganti dengan lemma kamus `makan`; ini menjaga tes Response Generator tetap berada dalam cakupan kosakata kamus.
+- GitHub Actions final: [46719049263](https://github.com/bronagerona/NLP-Chat/actions/runs/46719049263) — completed/success; 412 tes dieksekusi, 412 lulus, 0 gagal; validasi leksikon sukses.
+- Kamus tetap 550 lemma/12 POS. KB/Retrieval tidak diubah.
+
+### Batas kemampuan
+- Variasi yang tersedia saat ini terbatas pada pemindahan keterangan ke posisi awal klausa. Belum ada variasi aman untuk semua jenis frame atau semua konstruksi bahasa Indonesia.
+- Variasi tidak dipilih secara acak; pemanggil harus memilih `variasi_realisasi=0` atau `1`. Ini menjaga hasil deterministik dan dapat diuji.
+- Keberhasilan tes integrasi hanya membuktikan pola keterangan tempat yang diuji, bukan keluwesan variasi percakapan secara umum.
+
