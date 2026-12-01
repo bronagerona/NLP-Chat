@@ -1,5 +1,19 @@
 # Spesifikasi Normatif Frame Semantik dan Data Semantik Leksikal v2
 
+## Addendum arsitektur kamus tunggal — 2026-12-01
+
+Addendum ini mengesampingkan seluruh bagian spesifikasi yang mensyaratkan dataset semantik leksikal terpisah, termasuk rujukan ke schema dan validator terpisah. Struktur frame v2 tetap berlaku kecuali sumber makna predikat.
+
+- `data/kamus.json` menjadi satu-satunya sumber kebenaran leksikal; setiap entri memuat lemma, satu POS kanonis, dan satu string `makna` utama.
+- Tidak ada dataset, schema, katalog, cache sumber, atau metadata kamus/semantik terpisah yang harus dipelihara atau disinkronkan.
+- Satu lemma memiliki satu POS dan satu makna utama. Tidak ada multi-sense, homonim paralel, kandidat sense, atau ambiguitas antar-sense.
+- Gloss adalah rumusan internal yang ringkas dan lazim; KBBI, korpus, sumber eksternal, status verifikasi, dan evidence refs tidak diwajibkan.
+- Semantic Interpreter mengambil `makna` langsung dari entri kamus yang telah dikenali Parser. Kegagalan pemetaan tetap undetermined; makna tidak boleh menambah argumen, mengubah fungsi sintaksis, atau memasok fakta dunia.
+- Lexical Admission menambahkan lemma/POS/makna sebagai satu entri atomik dan menolak entri tanpa makna. Dengan demikian kata baru tidak memicu pekerjaan pengisian metadata terpisah.
+- `data/kamus.json` tetap 550 lemma/12 POS selama migrasi. Knowledge Base/Retrieval tetap terisolasi dari runtime.
+- Bentuk serialisasi JSON final harus mengikuti audit seluruh konsumen kamus pada butir 3.5.7; tidak boleh ada dua sumber kebenaran sementara setelah migrasi dinyatakan selesai.
+
+
 **Status: DISETUJUI sebagai spesifikasi desain untuk implementasi bertahap.**  
 **Dasar:** keputusan checklist 1.1–1.5 dan dokumen audit/keputusan yang dirujuk di bawah.  
 **Batas:** persetujuan spesifikasi ini bukan izin untuk mengubah runtime, kamus, atau data sense sekarang. Implementasi hanya dilakukan sesuai antrean berikutnya setelah bagian evaluasi gold (bagian 2 checklist) diselesaikan.
