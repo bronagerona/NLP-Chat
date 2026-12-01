@@ -64,6 +64,18 @@ def kenali_intent(teks, hasil_parser=None, hasil_semantik=None, giliran=0):
     # Prioritas 6: permintaan. Hindari salah menganggap predikat 'tolong'
     # pada kalimat deklaratif seperti 'Aku tolong dia' sebagai intent request.
     jenis_parser = hasil_parser.get("jenis_kalimat") if hasil_parser else None
+    makna_semantik = hasil_semantik.get("makna") if hasil_semantik else None
+    if (
+        jenis_parser == "fragmen_sosial"
+        and isinstance(makna_semantik, Mapping)
+        and makna_semantik.get("jenis") == "tindakan_sosial"
+        and makna_semantik.get("fungsi_sosial") == "ungkapan_terima_kasih"
+    ):
+        return _hasil(
+            "tanggapan_sosial", ["terima", "kasih"],
+            "Konstruksi fragmen sosial terima kasih dikenali.",
+        )
+
     predikat_semantik = []
     if hasil_semantik:
         makna = hasil_semantik.get("makna")
