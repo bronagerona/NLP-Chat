@@ -30,7 +30,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 5 — Lexical Analyzer | Pencarian lemma/POS, kata tidak dikenal, dan tanda baca | `tests/test_lexical_analyzer.py` | **9** |
 | 6 — Morphological Analyzer | Imbuhan, morfofonemik, klitik, reduplikasi yang didukung, dan perlindungan lema kamus | `tests/test_morphological_analyzer.py` | **38** |
 | 7 — Grammar Rules | Belum memiliki file unit test mandiri; aturan grammar diuji saat parser diimplementasikan pada Tahap 8 | Dicakup oleh `tests/test_parser.py` (tidak dihitung dua kali) | **0 khusus** |
-| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **51** |
+| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **55** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
