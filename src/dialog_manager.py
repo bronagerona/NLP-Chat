@@ -118,11 +118,18 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
             objek["status_rujukan"] = "belum_ditentukan"
 
         pelaku_eksplisit = _entitas_eksplisit(makna.get("pelaku"))
+        objek_eksplisit = _entitas_eksplícito(makna.get("objek"))
         if pelaku_eksplisit:
-            baru["rujukan_aktif"] = {
-                "entitas": pelaku_eksplisit,
-                "giliran": nomor,
-            }
+            # Jika klausa menyebut subjek dan objek nominal, keduanya dapat
+            # menjadi kandidat wacana. Tanpa informasi tambahan, "dia" tidak
+            # boleh dipaksakan ke salah satunya.
+            if objek_eksplisit:
+                baru["rujukan_aktif"] = None
+            else:
+                baru["rujukan_aktif"] = {
+                    "entitas": pelaku_eksplisit,
+                    "giliran": nomor,
+                }
         predikat = makna.get("predikat")
         if isinstance(predikat, Mapping) and predikat.get("lemma"):
             baru["topik_aktif"] = list(predikat["lemma"])
