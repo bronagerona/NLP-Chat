@@ -184,6 +184,8 @@ Bagian ini menjadi prosedur tetap sebelum kamus menerima entri baru, baik satu k
 - [x] Buat pemeriksa awal Lexicon Admission di scripts/lexicon_admission.py; pemeriksaan otomatis tidak pernah menulis ke kamus utama.
 - [x] Buat unit test Lexicon Admission untuk struktur, POS, duplikasi, dan perlindungan data masukan (8 test method).
 - [x] Tambahkan workflow CI khusus Lexicon Admission dan dokumentasi penggunaan di docs/LEXICON_ADMISSION.md.
+- [x] Jalankan seluruh calon sebagai satu batch dan hasilkan laporan JSON serta Markdown yang diunggah sebagai artifact GitHub Actions.
+- [x] Tambahkan uji otomatis untuk memastikan batch 50 calon diproses sekaligus dan jumlah/distribusi POS tercatat.
 - [x] Jalankan 50 calon awal: 0 ditolak secara struktural/duplikasi dan 50 berstatus PERLU_TINJAUAN; belum ada yang otomatis diterima.
 - [ ] Periksa bahwa setiap calon merupakan lema/kata dasar atau lema leksikal mandiri, bukan bentuk berimbuhan, infleksi, atau bentuk turunan yang seharusnya ditangani Morphological Analyzer.
 - [ ] Periksa ejaan, makna, relevansi untuk percakapan sehari-hari, dan bukti pemakaian; tandai calon yang meragukan untuk ditinjau, bukan langsung diterima.
