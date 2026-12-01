@@ -135,8 +135,8 @@
         },
         {
           "teks": "Terima kasih.",
-          "parser": "tidak_cocok",
-          "semantik": "tidak_tersedia"
+          "parser": "cocok",
+          "semantik": "lengkap"
         },
         {
           "teks": "Dia tidur.",
