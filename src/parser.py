@@ -70,6 +70,21 @@ def _frasa_nominal(items, indeks):
     return akhir, items[indeks:akhir]
 
 
+def _frasa_kuantitas(items, indeks):
+    """Ambil frasa objek kuantitatif sederhana: berapa + nomina."""
+    if indeks + 1 >= len(items):
+        return None
+    penanda, nomina = items[indeks], items[indeks + 1]
+    if (
+        _lemma(penanda) != "berapa"
+        or _pos(penanda) != "tanya"
+        or _lemma(nomina) is None
+        or _pos(nomina) != "nomina"
+    ):
+        return None
+    return indeks + 2, items[indeks:indeks + 2]
+
+
 def _verba_pasif(item):
     """Kenali verba berprefiks di- dari hasil morfologi, bukan ejaan saja."""
     imbuhan = item.get("imbuhan", [])
@@ -444,6 +459,24 @@ def parse(hasil_morfologi):
     ):
         unsur.append(_unsur("O", items[indeks:]))
         return _hasil("cocok", "S-P-O", unsur, jenis="pertanyaan_objek")
+
+    # Pertanyaan jumlah: verba transitif diikuti frasa "berapa + nomina".
+    if (
+        pertanyaan
+        and _pos(predikat) == "verba"
+        and _lemma(predikat) in _VERBA_TRANSITIF_DASAR
+    ):
+        kuantitas = _frasa_kuantitas(items, indeks)
+        if kuantitas is not None:
+            akhir, bagian = kuantitas
+            unsur.append(_unsur("O", bagian))
+            if akhir == len(items):
+                return _hasil("cocok", "S-P-O", unsur, jenis="pertanyaan_jumlah")
+            return _hasil(
+                "sebagian", unsur=unsur,
+                alasan="Token setelah frasa kuantitatif belum didukung.",
+                jenis="pertanyaan_jumlah",
+            )
 
     # Pola S-P-Pel dibatasi pada verba jadi sesuai spesifikasi.
     if _lemma(predikat) == "jadi":
