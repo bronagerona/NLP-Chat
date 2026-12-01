@@ -310,3 +310,17 @@ Tidak termasuk tujuan: mengubah kamus 550 lema/12 POS, mengintegrasikan KB/Retri
 - Tidak ada perubahan runtime, kamus, data sense, KB, atau tes kode dalam persetujuan spesifikasi.
 
 **Kesimpulan:** spesifikasi desain siap menjadi acuan implementasi terurut setelah fondasi evaluasi gold pada bagian 2 checklist selesai. Ini tidak mengaktifkan frame v2 di runtime dan tidak mencentang pekerjaan implementasi 3.x.
+
+
+## Addendum final: Semantic Interpreter memakai makna kamus langsung — 2026-12-01
+
+Ketentuan ini menggantikan seluruh ketentuan lama pada dokumen yang memodelkan sense sebagai entitas terpisah.
+
+1. Entri kamus hanya memiliki `lemma`, `pos`, dan `makna`.
+2. Satu lemma memiliki tepat satu POS dan tepat satu makna utama. Makna tidak pernah membuat POS atau lemma baru.
+3. Predicate/frame merujuk pada `lemma`, `pos`, dan satu `makna` yang diambil langsung dari kamus. Tidak ada `sense_id`, `sense_candidates`, sense status, atau pemilihan antar-sense.
+4. Semantic Interpreter menggabungkan satu makna kata dengan struktur Parser. Perbedaan pemahaman kalimat ditangani dari struktur kalimat, bukan dengan menggandakan makna kamus.
+5. Status unknown/parsial boleh dipakai bila lemma tidak dikenal atau struktur kalimat tidak cukup didukung. Status ambiguous tidak digunakan untuk persaingan makna leksikal.
+6. Field tambahan dan dataset semantik terpisah dilarang. KB/Retrieval tetap di luar runtime.
+
+Bagian lama yang menyebut sense, sense ID, sense candidates, verified sense, atau schema dataset sense merupakan riwayat rancangan dan tidak berlaku untuk implementasi setelah addendum ini.
