@@ -32,10 +32,14 @@ Hasil memiliki:
 - Permohonan: `Mohon tunggu!` (P).
 - Ajakan: `Ayo pergi!` (P).
 - Pada pola perintah, penanda `jangan`, `tolong`, `mohon`, dan `ayo` dikelompokkan bersama predikat untuk menjaga label fungsi yang tersedia; POS kamus tidak diubah.
+- Kalimat majemuk setara dua klausa: `dan`, `atau`, dan `tetapi`; masing-masing klausa harus cocok dengan pola sederhana yang sudah didukung.
+- Kalimat majemuk bertingkat sebab: klausa utama diikuti `karena` dan klausa sebab.
+- Kalimat majemuk bertingkat syarat: `jika` atau `kalau` di awal, diikuti klausa syarat, koma, lalu klausa utama.
+- Hasil majemuk memakai pola `MAJEMUK` dan menyimpan analisis tiap klausa pada properti `klausa`; konjungsi dan hubungan antarklausa dicatat terpisah dari fungsi S/P/O/Pel/K.
 - Token `unknown` tidak dilewati atau ditebak.
 
 ## Belum didukung
 
-Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk/konjungsi; variasi negator selain `tidak` dan `belum`, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar terbatas belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
+Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; variasi negator selain `tidak` dan `belum`, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar terbatas belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
 
 Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`; konstruksi nominal lain belum didukung.\n\nDaftar verba transitif adalah aturan valensi sintaksis pada parser, bukan entri atau daftar kata turunan di kamus. Cakupannya akan diperluas hanya melalui aturan yang terdokumentasi dan pengujian.
