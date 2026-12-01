@@ -293,3 +293,10 @@ Ruang lingkup, contoh positif-negatif, dan kriteria implementasi dicatat pada `d
 Parser dan Semantic Interpreter kini menangani pertanyaan waktu `bila`, alasan `mengapa/kenapa`, cara `bagaimana`, serta lokasi/tujuan/asal melalui `di/ke/dari mana`, selama diikuti klausa sederhana S-P yang lengkap. Kasus klausa tidak lengkap dan kata tanya di akhir diuji agar tidak memperoleh kecocokan penuh. Response Generator diuji melalui Chatbot: target pertanyaan disampaikan, informasi yang tidak tersedia dinyatakan belum tersedia, dan tidak ada retrieval Knowledge Base atau fakta rekaan.
 
 GitHub Actions commit `3cf3f58b82ff5eee9fa4b9540ea9352b590f4c1a`, workflow run [46609538768](https://github.com/bronagerona/NLP-Chat/actions/runs/46609538768), **completed / success**: validasi kamus lulus, **289 test lulus, 0 gagal**. Kamus tetap 550 lema. Pertanyaan jumlah `berapa` belum diimplementasikan dan dicatat sebagai subpekerjaan checklist tersendiri; karena itu item induk Tahap 18.2 tetap terbuka.
+
+
+## Tahap 18.2 — Implementasi pertanyaan jumlah dengan "berapa" (1 Desember 2026)
+
+Parser kini menerima pertanyaan jumlah pada pola S-P-O dengan verba transitif diikuti frasa objek `berapa + nomina`, misalnya `Kamu punya berapa buku?`. Semantic Interpreter menandai target `jumlah` dan memisahkan penanda `berapa` dari lemma nomina dalam struktur kuantitas. Response Generator menyampaikan target pertanyaan, tetapi tidak membuat nilai angka dan tidak menggunakan Knowledge Base. Bentuk tanpa nomina, tanpa klausa, nomina bukan POS nomina, serta penggunaan setelah verba intransitif diuji agar tidak dinyatakan cocok penuh.
+
+Pengujian positif, negatif, semantik, dan end-to-end Chatbot ditambahkan. GitHub Actions commit `62e706163aa267104798715446345fb14040f1b3`, workflow run [46610133481](https://github.com/bronagerona/NLP-Chat/actions/runs/46610133481), **completed / success**: validasi kamus lulus dan **293 test lulus, 0 gagal**. Kamus tetap 550 lema. Item subpekerjaan pertanyaan jumlah pada checklist Tahap 18.2 dicentang; item induk Tahap 18.2 tetap terbuka karena subpekerjaan lainnya belum selesai.
