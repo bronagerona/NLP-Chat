@@ -13,7 +13,7 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Workflow run | `46564685204` |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **157 lulus** |
+| Unit test | **158 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -34,7 +34,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **9 file pengujian** | **157** |
+| | **TOTAL** | **9 file pengujian** | **158** |
 
 ### Ringkasan per tahap
 
@@ -45,10 +45,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 5: 9
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
-- Tahap 8: 64 (55 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
+- Tahap 8: 65 (56 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 = 157 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 65 = 158 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -66,7 +66,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_normalizer.py` | 4 | 10 |
 | `tests/test_lexical_analyzer.py` | 5 | 9 |
 | `tests/test_morphological_analyzer.py` | 6 | 38 |
-| `tests/test_parser.py` | 8 | 55 |
+| `tests/test_parser.py` | 8 | 56 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
 | **Total** | | **153** |
