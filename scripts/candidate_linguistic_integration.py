@@ -34,8 +34,10 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
         if not isinstance(lema, str) or not isinstance(pos, str):
             raise ValueError("Setiap calon harus memiliki lema dan POS berupa string.")
         if lema in kamus_uji:
-            raise ValueError(f"Lema {lema!r} sudah ada di kamus; batch integrasi dihentikan.")
-        kamus_uji[lema] = pos
+            if kamus_uji[lema] != pos:
+                raise ValueError(f"Lema {lema!r} sudah ada dengan POS berbeda.")
+        else:
+            kamus_uji[lema] = pos
 
     hasil = []
     for nomor, item in enumerate(daftar, start=1):
@@ -130,7 +132,7 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
         "gagal": gagal,
         "hasil": hasil,
         "catatan": (
-            "Kandidat hanya digabungkan ke salinan kamus di memori untuk pengujian. "
+            "Lema yang sudah terintegrasi diuji langsung; kandidat yang belum ada digabungkan ke salinan kamus di memori. "
             "data/kamus.json tidak ditulis. Uji morfologi pada batch ini memastikan "
             "pengenalan lema persis; bentuk turunan hanya diuji jika memiliki kasus "
             "uji linguistik eksplisit. Parser tidak mengklaim mendukung konjungsi "
