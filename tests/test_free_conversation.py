@@ -31,8 +31,8 @@ class FreeConversationCorpusTests(unittest.TestCase):
             for pesan in giliran:
                 self.assertIsInstance(pesan["teks"], str)
                 self.assertTrue(pesan["teks"].strip())
-                self.assertIn(pesan["parser"], {"cocok", "sebagian"})
-                self.assertIn(pesan["semantik"], {"lengkap", "sebagian"})
+                self.assertIn(pesan["parser"], {"cocok", "sebagian", "tidak_cocok"})
+                self.assertIn(pesan["semantik"], {"lengkap", "sebagian", "tidak_tersedia"})
                 self.assertNotIn("respons", pesan)
                 semua_teks.append(pesan["teks"])
 
@@ -48,6 +48,56 @@ class FreeConversationCorpusTests(unittest.TestCase):
                     self.assertEqual(hasil["semantik"], pesan["semantik"])
                     self.assertTrue(hasil["respons"].strip())
 
+
+    def test_korpus_menguji_batas_rujukan_pronominal(self):
+        sesi_ambigu = next(
+            sesi for sesi in self.korpus["sesi"]
+            if sesi["id"] == "rujukan_ambigu_subjek_objek"
+        )
+        bot_ambigu = Chatbot()
+        bot_ambigu.kirim(sesi_ambigu["giliran"][0]["teks"])
+        ambigu = bot_ambigu.kirim(sesi_ambigu["giliran"][1]["teks"])
+        self.assertIn("Dia tidur", ambigu["respons"])
+        self.assertNotIn("Anak tidur", ambigu["respons"])
+        self.assertNotIn("Ibu tidur", ambigu["respons"])
+
+        sesi_rantai = next(
+            sesi for sesi in self.korpus["sesi"]
+            if sesi["id"] == "rantai_rujukan_pronominal"
+        )
+        bot_rantai = Chatbot()
+        bot_rantai.kirim(sesi_rantai["giliran"][0]["teks"])
+        kedua = bot_rantai.kirim(sesi_rantai["giliran"][1]["teks"])
+        ketiga = bot_rantai.kirim(sesi_rantai["giliran"][2]["teks"])
+        self.assertIn("Budi tidur", kedua["respons"])
+        self.assertIn("Budi datang", ketiga["respons"])
+
+        sesi_putus = next(
+            sesi for sesi in self.korpus["sesi"]
+            if sesi["id"] == "rujukan_terputus_pesan_perantara"
+        )
+        bot_putus = Chatbot()
+        bot_putus.kirim(sesi_putus["giliran"][0]["teks"])
+        sela = bot_putus.kirim(sesi_putus["giliran"][1]["teks"])
+        self.assertEqual(sela["parser"], "tidak_cocok")
+        self.assertEqual(sela["semantik"], "tidak_tersedia")
+        akhir = bot_putus.kirim(sesi_putus["giliran"][2]["teks"])
+        self.assertIn("Dia tidur", akhir["respons"])
+        self.assertNotIn("Budi tidur", akhir["respons"])
+
+    def test_korpus_pertanyaan_lengkap_memakai_topik_sendiri(self):
+        sesi = next(
+            sesi for sesi in self.korpus["sesi"]
+            if sesi["id"] == "pertanyaan_lengkap_topik_baru"
+        )
+        bot = Chatbot()
+        bot.kirim(sesi["giliran"][0]["teks"])
+        pertama = bot.kirim(sesi["giliran"][1]["teks"])
+        kedua = bot.kirim(sesi["giliran"][2]["teks"])
+        self.assertIn("terkait tidur", pertama["respons"])
+        self.assertNotIn("terkait makan", pertama["respons"])
+        self.assertIn("terkait datang", kedua["respons"])
+        self.assertNotIn("terkait tidur", kedua["respons"])
 
     def test_pernyataan_tanggapan_pertanyaan_negasi_permintaan_dan_klarifikasi(self):
         pernyataan = Chatbot().kirim("Aku baca buku.")
