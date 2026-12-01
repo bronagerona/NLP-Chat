@@ -1,0 +1,72 @@
+import unittest
+from unittest.mock import patch
+
+from src.chatbot import Chatbot
+from src.chat_interface import jalankan
+
+
+class ChatbotPipelineTests(unittest.TestCase):
+    def test_sapaan_menghasilkan_respons(self):
+        bot = Chatbot()
+        hasil = bot.kirim("Halo")
+        self.assertEqual(hasil["intent"], "sapaan")
+        self.assertEqual(hasil["respons"], "Halo! Ada yang bisa saya bantu?")
+        self.assertEqual(hasil["giliran"], 1)
+
+    def test_beberapa_pesan_menggunakan_satu_sesi(self):
+        bot = Chatbot()
+        pertama = bot.kirim("Halo")
+        kedua = bot.kirim("Terima kasih")
+        self.assertEqual(pertama["giliran"], 1)
+        self.assertEqual(kedua["giliran"], 2)
+        self.assertEqual(bot.konteks["giliran"], 2)
+
+    def test_pertanyaan_tidak_mengarang_jawaban_fakta(self):
+        hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
+        self.assertEqual(hasil["intent"], "pertanyaan")
+        self.assertIn("belum memiliki informasi", hasil["respons"])
+
+    def test_pesan_kosong_tidak_menambah_giliran(self):
+        bot = Chatbot()
+        hasil = bot.kirim("   ")
+        self.assertEqual(hasil["status"], "input_kosong")
+        self.assertEqual(bot.konteks["giliran"], 0)
+
+    def test_reset_mengawali_sesi_baru(self):
+        bot = Chatbot()
+        bot.kirim("Halo")
+        bot.reset()
+        self.assertEqual(bot.konteks["giliran"], 0)
+        self.assertEqual(bot.konteks["riwayat"], [])
+
+    def test_input_bukan_string_ditolak(self):
+        with self.assertRaises(TypeError):
+            Chatbot().kirim(None)
+
+
+class ChatInterfaceTests(unittest.TestCase):
+    def test_antarmuka_menerima_beberapa_pesan_dan_keluar(self):
+        masukan = iter(["Halo", "Terima kasih", "keluar"])
+        keluaran = []
+        jalankan(input_fn=lambda _: next(masukan), output_fn=keluaran.append)
+        teks = "\n".join(keluaran)
+        self.assertIn("Halo! Ada yang bisa saya bantu?", teks)
+        self.assertIn("Sama-sama!", teks)
+        self.assertIn("Sampai jumpa!", teks)
+
+    def test_perintah_reset_dan_eof(self):
+        masukan = iter(["Halo", "reset"])
+        keluaran = []
+        def ambil(_):
+            try:
+                return next(masukan)
+            except StopIteration:
+                raise EOFError
+        jalankan(input_fn=ambil, output_fn=keluaran.append)
+        teks = "\n".join(keluaran)
+        self.assertIn("Konteks percakapan sudah direset", teks)
+        self.assertIn("Sampai jumpa!", teks)
+
+
+if __name__ == "__main__":
+    unittest.main()
