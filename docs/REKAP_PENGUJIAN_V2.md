@@ -1079,3 +1079,14 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Laporan: `docs/AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md`; replay per giliran: `tests/data/hasil_audit_parser_korpus_v2.json`; tes diagnostik baca-saja: `tests/test_parser_corpus_audit.py`.
 - CI replay: [46754878212](https://github.com/bronagerona/NLP-Chat/actions/runs/46754878212) — completed/success; 421 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
 - Tidak ada perubahan runtime Parser/Morphology, kamus, atau KB/Retrieval. Prioritas rekomendasi tidak dikerjakan pada butir audit ini; perbaikan tetap menunggu antrean 6.2/6.3 dan bukti tambahan.
+
+
+## Audit dan perbaikan kasus morfologi terpilih — 6.2.1–6.2.3
+
+- Diagnosis awal dikoreksi: `akan` tidak terdapat di kamus saat ini, sehingga klaim `memakan → akan` tidak terbukti untuk repository. Keluaran lemma `memakan` sebelumnya adalah `makan`, tetapi jalurnya salah dilabeli `reduplikasi sebagian (pola C-e-C)`.
+- Tes regresi sebelum perbaikan membuktikan dua kegagalan: label `memakan` salah dan `meninggal` dipotong menjadi `tinggal`. CI reproduksi [46758649218](https://github.com/bronagerona/NLP-Chat/actions/runs/46758649218) — 423 tes, dua kegagalan yang memang ditargetkan.
+- Perbaikan kasus `mem-`: kandidat prefiks didahulukan dari pola reduplikasi sebagian; alomorf `mem-` juga mencoba memulihkan dasar berawalan `m-` (misalnya `memakan → makan`, `memasak → masak`). Label hasil adalah prefiks `mem-`, bukan reduplikasi. Kontrol `dedaun → daun`, `pepohonan → pohon`, dan kasus nasal/peluluhan lain tetap dijalankan.
+- Perbaikan kasus `meninggal`: bentuk ini diberi guard konservatif agar tidak dipaksa menjadi `tinggal` hanya karena cocok dengan pola peluluhan `men-`. Karena `meninggal` belum menjadi lemma kamus, hasilnya tetap `unknown`; tidak ada lemma baru atau makna yang ditambahkan. Guard ini merupakan pengecualian bentuk permukaan yang eksplisit, bukan aturan umum untuk semua kata berawalan `men-`.
+- Cakupan kamus diverifikasi: `tarik`, `urus`, dan `akan` tidak ada; `makan`, `masak`, dan `tinggal` ada. Kasus `menarik` dan `mengurus` tidak dipakai untuk mengubah aturan analyzer atau kamus. Usulan penambahan lema tetap menunggu antrean evaluasi kamus dan persetujuan eksplisit.
+- CI akhir [46758978259](https://github.com/bronagerona/NLP-Chat/actions/runs/46758978259) — completed/success; 423 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
+- Perubahan hanya menyentuh `src/morphological_analyzer.py` dan tes `tests/test_morphological_analyzer.py`; kamus tidak berubah. Audit ini baru mencakup kasus terpilih dan belum menutup seluruh inventaris afiksasi, alomorf, peluluhan, klitik, dan reduplikasi pada butir induk 6.2.
