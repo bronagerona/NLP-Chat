@@ -175,5 +175,15 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(awal["makna"]["keterangan"][0]["jenis"], depan["makna"]["keterangan"][0]["jenis"])
 
 
+    def test_pelengkap_verbal_modal_dibedakan_dari_entitas_nominal(self):
+        hasil = self.makna("Aku ingin tidur.")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["predikat"]["lemma"], ["ingin"])
+        self.assertEqual(makna["pelengkap"]["lemma"], ["tidur"])
+        self.assertEqual(makna["pelengkap"]["jenis"], "pelengkap_verbal")
+        self.assertEqual(makna["pelengkap"]["status_rujukan"], "bukan_rujukan")
+
+
 if __name__ == "__main__":
     unittest.main()
