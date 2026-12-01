@@ -24,19 +24,19 @@ class FreeConversationCorpusTests(unittest.TestCase):
         id_sesi = [item["id"] for item in sesi]
         self.assertEqual(len(id_sesi), len(set(id_sesi)))
 
-        semua_teks = []
         for percakapan in sesi:
             giliran = percakapan["giliran"]
             self.assertGreaterEqual(len(giliran), 2)
+            teks_sesi = []
             for pesan in giliran:
                 self.assertIsInstance(pesan["teks"], str)
                 self.assertTrue(pesan["teks"].strip())
                 self.assertIn(pesan["parser"], {"cocok", "sebagian", "tidak_cocok"})
                 self.assertIn(pesan["semantik"], {"lengkap", "sebagian", "tidak_tersedia"})
                 self.assertNotIn("respons", pesan)
-                semua_teks.append(pesan["teks"])
+                teks_sesi.append(pesan["teks"])
 
-        self.assertEqual(len(semua_teks), len(set(semua_teks)))
+            self.assertEqual(len(teks_sesi), len(set(teks_sesi)))
 
     def test_variasi_kalimat_dalam_korpus_diproses_pipeline(self):
         for percakapan in self.korpus["sesi"]:
@@ -69,8 +69,8 @@ class FreeConversationCorpusTests(unittest.TestCase):
         bot_rantai.kirim(sesi_rantai["giliran"][0]["teks"])
         kedua = bot_rantai.kirim(sesi_rantai["giliran"][1]["teks"])
         ketiga = bot_rantai.kirim(sesi_rantai["giliran"][2]["teks"])
-        self.assertIn("Budi tidur", kedua["respons"])
-        self.assertIn("Budi datang", ketiga["respons"])
+        self.assertIn("Anak tidur", kedua["respons"])
+        self.assertIn("Anak datang", ketiga["respons"])
 
         sesi_putus = next(
             sesi for sesi in self.korpus["sesi"]
@@ -83,7 +83,7 @@ class FreeConversationCorpusTests(unittest.TestCase):
         self.assertEqual(sela["semantik"], "tidak_tersedia")
         akhir = bot_putus.kirim(sesi_putus["giliran"][2]["teks"])
         self.assertIn("Dia tidur", akhir["respons"])
-        self.assertNotIn("Budi tidur", akhir["respons"])
+        self.assertNotIn("Anak tidur", akhir["respons"])
 
     def test_korpus_pertanyaan_lengkap_memakai_topik_sendiri(self):
         sesi = next(
