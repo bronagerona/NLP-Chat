@@ -141,6 +141,40 @@ class TestDialogManager(unittest.TestCase):
         self.assertNotIn("rujukan", lanjut["makna"]["objek"])
         self.assertEqual(lanjut["rujukan_diselesaikan"], [])
 
+    def test_koreksi_dengan_entitas_eksplisit_mengganti_referensi_aktif(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        koreksi = kelola_dialog(awal["konteks"], "Maksudku, Ani datang.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["ani"], "kata": ["Ani"]},
+            {"lemma": ["datang"], "kategori": "tindakan", "polaritas": "positif", "negasi": []},
+        ), intent="koreksi")
+        self.assertEqual(koreksi["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["Ani"])
+        self.assertEqual(koreksi["topik_aktif"], ["datang"])
+
+    def test_topik_baru_menggantikan_topik_lama_pada_pernyataan_lengkap(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        baru = kelola_dialog(awal["konteks"], "Anak tidur.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["anak"], "kata": ["Anak"]},
+            {"lemma": ["tidur"], "kategori": "tindakan", "polaritas": "positif", "negasi": []},
+        ))
+        self.assertEqual(baru["topik_aktif"], ["tidur"])
+        self.assertEqual(baru["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["Anak"])
+
+    def test_elipsis_dapat_dilanjutkan_pronomina_dari_konteks_yang_diwarisi(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        elipsis = kelola_dialog(awal["konteks"], "Kenapa?", intent="pertanyaan")
+        self.assertEqual(elipsis["konteks_terkait"]["topik"], ["makan"])
+        lanjut = kelola_dialog(elipsis["konteks"], "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        self.assertEqual(lanjut["makna"]["pelaku"]["status_rujukan"], "terselesaikan_dari_konteks")
+        self.assertEqual(lanjut["makna"]["pelaku"]["rujukan"]["kata"], ["Budi"])
+
     def test_pertanyaan_lanjutan_mengambil_konteks_sebelumnya(self):
         awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
             {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
