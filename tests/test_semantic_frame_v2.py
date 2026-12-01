@@ -102,6 +102,79 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(frame["clause_relations"][0]["relation"], "pertentangan")
         self.assertEqual(frame["clause_relations"][0]["conjunction"], "tetapi")
 
+    def test_klausa_majemuk_mempertahankan_metadata_lokal_pasif_dan_aktif(self):
+        parser_result = parse_teks(
+            "Surat ditulis oleh aku dan dia membaca buku.",
+            self.kamus,
+        )
+        self.assertEqual(parser_result["status"], "cocok")
+        self.assertEqual(
+            [item["suara"] for item in parser_result["klausa"]],
+            ["pasif", "aktif"],
+        )
+        frame = interpretasi_frame_v2(parser_result)
+        self.assertEqual(
+            [item["clause_id"] for item in frame["clauses"]],
+            ["c1", "c2"],
+        )
+        self.assertEqual(
+            [item["voice"] for item in frame["clauses"]],
+            ["passive", "active"],
+        )
+        self.assertEqual(
+            [item["source"]["parser_clause_index"] for item in frame["clauses"]],
+            [0, 1],
+        )
+        self.assertEqual(
+            [item["clause_kind"] for item in frame["clauses"]],
+            ["declarative", "declarative"],
+        )
+
+    def test_relasi_bertingkat_mempertahankan_arah_klausa(self):
+        frame = self.frame("Jika kamu datang, aku pergi.")
+        self.assertEqual(
+            frame["clause_relations"],
+            [{
+                "from_clause_id": "c1",
+                "to_clause_id": "c2",
+                "relation": "syarat",
+                "conjunction": "jika",
+                "status": "observed",
+                "evidence": "parser_clause_relation",
+                "source_clause_index": 0,
+            }],
+        )
+        self.assertEqual(frame["utterance"]["kind"], "declarative")
+
+    def test_relasi_tanpa_label_dan_metadata_klausa_tetap_unknown(self):
+        frame = interpretasi_frame_v2({
+            "status": "cocok",
+            "pola": "MAJEMUK",
+            "jenis_kalimat": "majemuk_setara",
+            "unsur": [],
+            "klausa": [
+                {"pola": "S-P", "unsur": []},
+                {"pola": "S-P", "unsur": []},
+            ],
+        })
+        self.assertEqual(
+            [(item["from_clause_id"], item["to_clause_id"], item["relation"], item["status"])
+             for item in frame["clause_relations"]],
+            [("c1", "c2", None, "unknown")],
+        )
+        self.assertEqual(
+            [item["clause_kind"] for item in frame["clauses"]],
+            ["unknown", "unknown"],
+        )
+        self.assertEqual(
+            [item["voice"] for item in frame["clauses"]],
+            ["unknown", "unknown"],
+        )
+        self.assertTrue(any(
+            item.get("reason") == "parser_did_not_expose_relation_label"
+            for item in frame["uncertainty"]
+        ))
+
     def test_parse_tidak_cocok_menjadi_frame_unavailable(self):
         frame = interpretasi_frame_v2({
             "status": "tidak_cocok",
