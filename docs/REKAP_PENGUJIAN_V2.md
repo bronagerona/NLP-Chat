@@ -432,7 +432,10 @@ Dataset tetap draf, belum ada adjudikasi dua anotator. Tes lokal tidak dijalanka
 
 - Baru: `tests/test_gold_evaluation.py` — tiga tes untuk subset Parser terverifikasi, replay 22 record, dan inventaris cakupan.
 - Baru: `docs/HASIL_AWAL_EVALUASI_GOLD_V2.md` — hasil per dimensi dan batas evaluasi.
-- Checklist 2.5 dipecah menjadi subbutir 2.5.1–2.5.5; belum dicentang sebelum CI dokumentasi dan pembaruan rekap diverifikasi.
+- Checklist 2.5 dipecah menjadi subbutir 2.5.1–2.5.5; seluruh subbutir dan induk telah dicentang setelah bukti tes dan CI berhasil diverifikasi.
 
 
 **Penutupan butir 2.5:** seluruh subbutir 2.5.1–2.5.5 dan induk 2.5 dicentang setelah tes kode, laporan hasil awal, rekap, dan CI dokumentasi berhasil diverifikasi. Checklist commit `aaf36db4e8ecfb6bbea3f09ad646202c7724b492`; workflow [46656372303](https://github.com/bronagerona/NLP-Chat/actions/runs/46656372303) completed/success. Pembaruan rekap final commit `3d264ef7fd3620c323f2692b060b44476cbd6f41`; workflow [46656395799](https://github.com/bronagerona/NLP-Chat/actions/runs/46656395799) completed/success. Kedua workflow menjalankan validasi leksikon dan 343 tes, 0 gagal, 0 skip. Checkbox kosong pertama setelah 2.5 adalah **3.1 — Audit dan dokumentasikan pemetaan Parser ke frame untuk pola yang telah didukung**.
+
+
+**CI rekap paling akhir:** commit `d0fe819cdf516a53a3e328f5d1de17c810af9bc3`, workflow [46656467186](https://github.com/bronagerona/NLP-Chat/actions/runs/46656467186) — completed/success; validasi leksikon dan 343 tes lulus, 0 gagal, 0 skip. Posisi antrean aktif diverifikasi ulang dari `docs/CHECKLIST_V2.md`: checkbox kosong pertama adalah **3.1**.
