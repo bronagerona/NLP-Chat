@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `27ff2717db099bb290dc7451765e0b55747e83b6` |
-| Workflow run | [46572248130](https://github.com/bronagerona/NLP-Chat/actions/runs/46571542687) |
+| Commit yang diuji | `e1f1927daf654173411dc0dd032dcdda79d90919` |
+| Workflow run | [46574098391](https://github.com/bronagerona/NLP-Chat/actions/runs/46574098391) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **174 lulus** |
+| Unit test | **172 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -47,7 +47,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
 - Tahap 8: 64 (55 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
-- Persiapan Lexicon Admission: 20
+- Persiapan Lexicon Admission: 15
 - Tahap 9–15: 0
 
 **Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 15 = 172 test method.**
