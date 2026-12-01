@@ -125,7 +125,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI kode: [46665683735](https://github.com/bronagerona/NLP-Chat/actions/runs/46665683735) — 359 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
   - Kriteria induk terpenuhi: hanya fitur dengan bukti Parser yang direpresentasikan; scope negasi/modal tidak ditebak; aspek/tense/ekspresi waktu aktual tidak diklaim tersedia; kamus dan runtime utama tidak berubah.
 - [ ] 3.4 Pertahankan struktur klausa dan relasi antarklausa dalam frame.
-  - Kriteria: setiap klausa dan relasi dapat ditelusuri; tidak diratakan menjadi satu predikat.
+  - [ ] 3.4.1 Audit struktur klausa majemuk pada kontrak Parser dan adapter frame v2.
+    - Kriteria: jumlah/urutan klausa, pola, unsur, jenis klausa, suara, konjungsi, hubungan, serta batas metadata yang hilang dipetakan dari kode dan tes aktual.
+  - [ ] 3.4.2 Pertahankan metadata lokal klausa dan edge relasi secara loss-aware.
+    - Kriteria: ID klausa stabil dalam satu frame; setiap klausa mempertahankan pola, fungsi unsur, jenis/suara bila tersedia; setiap relasi menyimpan arah, label, konjungsi, dan provenance; data yang tidak tersedia tetap unknown/null, bukan ditebak.
+  - [ ] 3.4.3 Tambahkan tes struktur, arah relasi, metadata lokal, dan kontrol negatif.
+    - Kriteria: relasi setara dan bertingkat, urutan klausa, field metadata yang hilang, dan struktur Parser v1 tetap kompatibel diuji; tidak ada perataan klausa.
+  - Kriteria induk: setiap klausa dan relasi dapat ditelusuri; tidak diratakan menjadi satu predikat.
 - [ ] 3.5 Implementasikan penanganan multi-sense dan data semantik leksikal setelah skema disetujui.
   - Kriteria: sense dipilih hanya dengan bukti; lebih dari satu kandidat atau data kosong tetap ambigu/tidak diketahui.
 - [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
