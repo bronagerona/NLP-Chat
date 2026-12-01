@@ -1182,3 +1182,13 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Temuan tambahan: validasi nested belum seragam; zip lemma/POS dapat memotong pasangan malformed tanpa error; Dialog Manager menyalin frame secara dangkal; Intent Recognition mengulang tokenisasi/normalisasi; Chat Interface hanya menangkap TypeError, ValueError, dan KeyError.
 - Laporan lengkap: docs/AUDIT_KONTRAK_INPUT_OUTPUT_V2.md. Prioritas perbaikan dicatat sebagai rekomendasi audit, belum mengubah runtime.
 - Tidak ada perubahan kode runtime, kamus, KB/Retrieval, atau alur dialog. Kamus tetap 550 lemma/12 POS.
+
+## Audit isolasi runtime dari KB/Retrieval dan dialog tetap — 7.2.1–7.2.4 (2026-12-02)
+
+- Jalur aktif Chatbot ditelusuri dari Chatbot → Parser pipeline → Semantic Interpreter → Intent Recognition → Dialog Manager → Response Generator. Tidak ditemukan import/pemanggilan KB/Retrieval pada modul runtime aktif.
+- File data/knowledge_base.json, src/knowledge_base.py, dan src/knowledge_retrieval.py tetap ada sebagai komponen legacy terpisah; tesnya berdiri sendiri dan tidak menjadi dependency Chatbot.
+- Bukti tes: AST import guard pada tests/test_chatbot.py; pertanyaan umum/proyek tidak mengambil jawaban dari KB; sapaan dan perintah dibentuk dari bukti/frame; fragmen sosial menghasilkan metadata dan respons null, bukan kalimat fallback seperti "Sama-sama!".
+- Tidak ditemukan bank dialog atau pemilihan template balasan karakter. Namun Response Generator masih memiliki awalan teknis tetap untuk pernyataan/negasi/larangan dan kalimat klarifikasi. Pesan input kosong, pesan error, reset, dan penutup terminal juga tetap. Semua itu diklasifikasikan sebagai pesan/scaffolding sistem, bukan dialog karakter; tidak boleh dipakai sebagai ujaran karakter dalam game.
+- Laporan: docs/AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md.
+- Batas bukti: tes AST yang ada memeriksa modul runtime utama; audit melengkapi dengan inspeksi modul lain dan dependensi aktif, tetapi belum menambahkan tes otomatis untuk seluruh transitive import graph.
+- Tidak ada perubahan runtime, kamus, KB/Retrieval, atau dialog tetap. Kamus tetap 550 lemma/12 POS.
