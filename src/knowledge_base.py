@@ -34,7 +34,7 @@ def validasi_knowledge_base(data):
         if record_id in ids:
             raise ValueError(f"ID record duplikat: {record_id}")
         ids.add(record_id)
-        for field in ("title", "answer"):
+        for field in ("title", "category", "answer"):
             if not isinstance(record.get(field), str) or not record[field].strip():
                 raise ValueError(f"Field {field} wajib berupa string tidak kosong.")
         keywords = record.get("keywords")
