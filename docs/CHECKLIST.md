@@ -403,11 +403,12 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
 - [x] **Audit Batch B kandidat `terbang` dan `jumpa`.** Uji bentuk dasar dan bentuk turunan/berimbuhan untuk membedakan valensi lema dasar dari perubahan valensi akibat derivasi.
   - Hasil: `terbang` membentuk S-P pada bentuk dasar, tetapi `menerbangkan` dipetakan ke lemma `terbang` dan belum dapat membentuk O karena parser belum menangani perubahan valensi oleh `-kan`. `berjumpa dengan teman` membentuk S-P-K, sedangkan `jumpa teman` belum didukung sebagai O. Keduanya ditunda dari daftar valensi sederhana; perlu audit khusus valensi turunan dan variasi leksikal.
   - Kriteria: uji S-P, frasa preposisional, objek langsung, dan bentuk turunan seperti `menerbangkan`/`berjumpa`; jangan masukkan ke daftar intransitif jika pola turunan mengubah valensi atau bukti masih ambigu. Catat batas dukungan dan pertahankan kamus.
-- [ ] **Audit perubahan valensi akibat derivasi imbuhan.** Telaah pola yang mengubah valensi lema dasar, termasuk `terbang` → `menerbangkan` dan `jumpa`/`berjumpa`; tentukan representasi valensi berbasis bentuk turunan agar satu lema tidak dipaksa memiliki satu valensi untuk semua bentuk.
+- [x] **Audit perubahan valensi akibat derivasi imbuhan.** Telaah pola yang mengubah valensi lema dasar, termasuk `terbang` → `menerbangkan` dan `jumpa`/`berjumpa`; tentukan representasi valensi berbasis bentuk turunan agar satu lema tidak dipaksa memiliki satu valensi untuk semua bentuk.
   - Kriteria: uji positif/negatif pada Morphological Analyzer dan Parser, bedakan valensi lema dasar dari valensi hasil derivasi, dan jangan mengubah kamus.
-  - [ ] Implementasikan kontras `terbang`/`menerbangkan`: bentuk dasar intransitif, bentuk turunan `-kan` transitif; uji aktif, pasif, dan kontrol negatif.
-  - [ ] Implementasikan kontras `jumpa`/`berjumpa`: bentuk dasar dapat menerima objek, bentuk `ber-` memakai konstruksi intransitif/preposisional; uji bentuk positif dan negatif.
-  - [ ] Pastikan daftar valensi dasar dan aturan valensi turunan tidak tumpang tindih secara keliru; jalankan seluruh regresi dan dokumentasikan hitungan baru.
+  - [x] Implementasikan kontras `terbang`/`menerbangkan`: bentuk dasar intransitif, bentuk turunan `-kan` transitif; uji aktif, pasif, dan kontrol negatif.
+  - [x] Implementasikan kontras `jumpa`/`berjumpa`: bentuk dasar dapat menerima objek, bentuk `ber-` memakai konstruksi intransitif/preposisional; uji bentuk positif dan negatif.
+  - [x] Pastikan daftar valensi dasar dan aturan valensi turunan tidak tumpang tindih secara keliru; jalankan seluruh regresi dan dokumentasikan hitungan baru.
+  - Hasil: `terbang` dasar masuk daftar intransitif, bentuk berimbuhan `-kan` dapat menerima O dan dikenali pasif `di-...-kan`; `jumpa` dasar menerima O, sedangkan `berjumpa` tidak menerima O langsung dan memakai K preposisional. CI run `46615718845`: 312 test lulus.
 
   
 **Kriteria selesai tahap audit:** laporan audit memuat daftar verba, alasan klasifikasi sementara, kekurangan bukti, serta usulan urutan implementasi. Audit tidak mengubah kamus, parser, atau aturan NLP.
