@@ -1252,3 +1252,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Batas: belum ada dua karakter otonom, integrasi world state, identitas karakter/sesi game, atau penilaian naturalness otomatis. Skenario Termux belum membuktikan kesiapan percakapan bebas panjang.
 - Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md), bagian “Batas pelaksanaan pengujian interaktif Termux”.
 - Belum ada pengujian interaktif aktual atau perubahan runtime/kamus/KB/Retrieval.
+
+## Audit entry point percakapan Termux — 8.2.1 (2026-12-02)
+
+- Jalur percakapan yang benar adalah `python -m src.chat_interface`, yang memanggil `jalankan()` dan membuat satu sesi `Chatbot`.
+- `python main.py` bukan runner percakapan: ia hanya menjalankan Tokenizer, Normalizer, Lexical Analyzer, dan Morphological Analyzer untuk diagnostik.
+- Antarmuka percakapan mendukung input bebas, `reset`, `keluar`, EOF, dan Ctrl+C. Tes terkait ada di `tests/test_chatbot.py`.
+- Audit berdasarkan kode/tes repository; belum merupakan bukti aplikasi sudah dijalankan di perangkat Termux.
+- Laporan/runbook: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md). Tidak ada perubahan runtime/kamus/KB/Retrieval.
