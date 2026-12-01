@@ -369,6 +369,8 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
     - Kriteria: uji pertanyaan eliptis setelah giliran perantara tanpa topik, serta pastikan pertanyaan lengkap menggunakan predikatnya sendiri meski sesi memiliki topik sebelumnya.
 - [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
   - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
+  - [ ] Tambahkan sesi multi-giliran untuk rujukan ambigu, rantai pronomina, putusnya kesinambungan setelah pesan perantara, dan pertanyaan lengkap/eliptis; perluas validasi status korpus bila dibutuhkan.
+    - Kriteria: semua giliran dijalankan melalui Chatbot; ekspektasi parser/semantik akurat; test memeriksa perilaku konteks dan isi respons tanpa menyimpan teks respons baku atau mengambil jawaban dari Knowledge Base.
 - [ ] **Verifikasi generator respons tetap komposisional.** Uji variasi makna dan struktur baru agar respons dibangun dari frame semantik serta konteks, bukan template intent atau retrieval Knowledge Base.
   - Kriteria: pengujian membuktikan isi respons mengikuti frame/konteks, tidak memilih balasan dari label intent, dan tidak mengarang fakta yang tidak tersedia.
 - [x] **Sinkronkan dokumentasi cakupan yang kedaluwarsa.** Koreksi jumlah lema pada docs/MORFOLOGI.md dan jumlah verba belum terklasifikasi pada docs/PARSER.md serta docs/REKAP_PENGUJIAN.md berdasarkan audit.
