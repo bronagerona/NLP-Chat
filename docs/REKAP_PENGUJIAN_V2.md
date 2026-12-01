@@ -244,3 +244,12 @@ Perubahan:
 - Gloss ditulis sebagai parafrasa editorial proyek. KBBI Daring resmi ditetapkan sebagai rujukan leksikografis utama, sedangkan Koin/korpus terkurasi menjadi bukti pemakaian; sumber dan tanggal/identitas bukti wajib dapat ditelusuri. Hanya status `verified` boleh digunakan runtime.
 - Butir 1.3 dicentang setelah kebijakan tertulis. Checkbox kosong pertama berikutnya adalah **1.4 — putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu**.
 - **Perubahan runtime/kamus/data sense:** tidak ada. **Test method baru:** 0. **Skor kualitas:** tidak dihitung. Ini pekerjaan desain dokumentasi; validasi CI dicatat setelah workflow terkait selesai.
+
+
+## Antrean kerja v2 — penyelesaian butir 1.4
+
+- Kontrak frame semantik v2 ditetapkan dalam `docs/KEPUTUSAN_KONTRAK_FRAME_V2.md` (commit `8b7d83c788465c93bf62cc26efcf64c5a6316a53`).
+- Struktur memisahkan top-level utterance, daftar klausa, predikat, argumen, adjunct, fitur, relasi klausa terarah, unknown token, uncertainty, dan provenance. Fungsi sintaksis, peran semantik, serta rujukan wacana adalah sumbu independen.
+- Polaritas, operator/cakupan negasi, modalitas, aspek, waktu, kuantifikasi, sense, referensi, parse status, dan semantic status memiliki representasi terpisah. Null, daftar kosong, unknown, undetermined, ambiguous, partial, dan unavailable tidak disamakan.
+- Butir 1.4 dicentang setelah kontrak tertulis. Checkbox kosong pertama berikutnya adalah **1.5 — putuskan strategi kompatibilitas dan migrasi frame v1 ke v2**.
+- **Perubahan runtime/kamus/data sense:** tidak ada. **Test method baru:** 0. **Skor kualitas:** tidak dihitung. Keputusan desain tidak mengklaim bahwa Parser/Interpreter saat ini sudah menghasilkan schema v2.
