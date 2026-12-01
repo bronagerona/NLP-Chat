@@ -4,7 +4,26 @@ from collections.abc import Mapping, Sequence
 
 
 _NEGATOR_VERBAL = {"tidak", "tak", "belum"}
-_VERBA_TRANSITIF_DASAR = {"baca", "bawa"}
+_VERBA_TRANSITIF_DASAR = {
+    "baca", "bawa", "lihat", "dengar", "tulis", "beli", "jual",
+    "bayar", "beri", "ambil", "taruh", "buka", "tutup", "cari",
+    "buat", "masak", "cuci", "pakai", "kirim", "bantu", "pilih",
+    "tonton", "potong", "pinjam", "antar", "jemput", "kunjung",
+    "rawat", "jaga", "hitung", "iris", "rebus", "panggang",
+    "jahit", "aduk", "tuang", "angkat", "dorong", "lempar",
+    "tangkap", "pukul", "tendang", "peluk", "cium", "sentuh",
+    "pegang", "tekan", "geser", "putar", "sewa", "sebar",
+    "susun", "tata", "atur", "ukur", "timbang", "simak",
+    "siram", "tanam", "tuai", "gali", "bakar", "goreng",
+    "cetak", "cukur", "sikat", "rakit", "bongkar", "pasang",
+    "cabut", "ikat", "pahat", "tusuk", "ketuk", "olah",
+    "jilat", "santap",
+}
+_VERBA_INTRANSITIF_DASAR = {
+    "pergi", "datang", "pulang", "tidur", "bangun", "duduk",
+    "lari", "masuk", "keluar", "istirahat", "tumbuh", "menang",
+    "kalah", "gagal",
+}
 
 
 def _validasi_hasil(hasil):
