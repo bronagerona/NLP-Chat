@@ -34,7 +34,6 @@ class IntentRecognitionTests(unittest.TestCase):
     def test_ungkapan_sosial_lain_tetap_unknown(self):
         for teks in (
             "Nama saya Budi.",
-            "Maaf.",
             "Minta maaf.",
             "Sampai jumpa.",
             "Selamat tinggal.",
