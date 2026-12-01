@@ -64,7 +64,7 @@ class EvaluationCorpusTests(unittest.TestCase):
         sapaan = bot.kirim("Halo")
         pertanyaan = bot.kirim("Apa ibu kota Indonesia?")
         self.assertEqual(sapaan["intent"], "sapaan")
-        self.assertIn("Halo!", sapaan["respons"])
+        self.assertEqual(sapaan["respons"], "Halo.")
         self.assertEqual(pertanyaan["intent"], "pertanyaan")
         self.assertTrue(
             "informasi" in pertanyaan["respons"].lower()
