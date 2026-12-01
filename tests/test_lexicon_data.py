@@ -114,5 +114,11 @@ class DataKamusTests(unittest.TestCase):
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "preposisi")
 
+    def test_numeralia_batch_11_memiliki_pos_kanonis(self):
+        kata_numeralia = ["tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","seratus","seribu","sejuta","nol","ketiga","keempat","kelima"]
+        for kata in kata_numeralia:
+            with self.subTest(kata=kata):
+                self.assertEqual(self.kamus[kata], "numeralia")
+
 if __name__ == "__main__":
     unittest.main()
