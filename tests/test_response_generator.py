@@ -36,6 +36,41 @@ class TestResponseGenerator(unittest.TestCase):
         b = buat_respons(self.hasil("permintaan"), semantik)
         self.assertEqual(a["respons"], b["respons"])
 
+    def test_frame_berbeda_menghasilkan_isi_berbeda_pada_intent_sama(self):
+        semantik_a = {"status": "lengkap", "makna": {
+            "jenis": "pernyataan", "pelaku": {"kata": ["Ani"]},
+            "predikat": {"lemma": ["tidur"], "polaritas": "positif"},
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }}
+        semantik_b = {"status": "lengkap", "makna": {
+            "jenis": "pernyataan", "pelaku": {"kata": ["Ani"]},
+            "predikat": {"lemma": ["makan"], "polaritas": "positif"},
+            "objek": {"kata": ["nasi"]}, "pelengkap": None, "keterangan": [],
+        }}
+        a = buat_respons(self.hasil("unknown"), semantik_a)
+        b = buat_respons(self.hasil("unknown"), semantik_b)
+        self.assertIn("Ani tidur", a["respons"])
+        self.assertIn("Ani makan nasi", b["respons"])
+        self.assertNotEqual(a["respons"], b["respons"])
+
+    def test_pertanyaan_eliptis_dapat_memakai_topik_konteks_yang_disediakan(self):
+        makna = {
+            "jenis": "pertanyaan", "target_pertanyaan": "alasan",
+            "pelaku": None, "predikat": None, "objek": None,
+        }
+        dialog = {
+            "status": "konteks_diperbarui",
+            "makna": makna,
+            "konteks_terkait": {"topik": ["makan"], "pelaku": None},
+        }
+        hasil = buat_respons(
+            self.hasil("pertanyaan"),
+            {"status": "sebagian", "makna": makna},
+            dialog,
+        )
+        self.assertIn("tentang alasan terkait makan", hasil["respons"])
+        self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
+
     def test_pertanyaan_tidak_mengarang_fakta(self):
         makna = {
             "jenis": "pertanyaan", "target_pertanyaan": "pelaku",
