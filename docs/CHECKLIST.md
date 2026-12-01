@@ -228,10 +228,11 @@ Implementasi tersedia di `src/dialog_manager.py`, dengan aturan konteks dan bata
 - [x] Kelola giliran percakapan secara berurutan.
 - [x] Tandai hasil semantik parsial sebagai `perlu_klarifikasi` tanpa mengarang pertanyaan atau jawaban.
 - [x] Hubungkan subjek pronominal dengan subjek nominal eksplisit dari giliran sebelumnya hanya jika acuannya tersedia.
+- [x] Lampirkan topik dan pelaku dari konteks sebelumnya pada pertanyaan lanjutan tanpa mengarang jawaban.
 - [x] Sediakan reset konteks untuk memulai sesi baru.
-- [x] Uji percakapan multi-giliran, riwayat terbatas, rujukan yang jelas/tidak jelas, reset, dan input tidak valid.
+- [x] Uji percakapan multi-giliran, riwayat terbatas, rujukan yang jelas/tidak jelas, pertanyaan lanjutan, reset, dan input tidak valid.
 
-**Kriteria selesai:** sistem dapat mengelola konteks sesi sederhana, mempertahankan informasi relevan, dan tidak menebak rujukan yang tidak jelas. **Status: implementasi dan 11 test khusus Tahap 11 selesai; seluruh 221 test lulus pada CI commit `4f00c8a`.**
+**Kriteria selesai:** sistem dapat mengelola konteks sesi sederhana, mempertahankan informasi relevan, dan tidak menebak rujukan yang tidak jelas. **Status: implementasi dan 12 test khusus Tahap 11 selesai; seluruh 222 test lulus pada CI commit commit CI terbaru setelah pengujian selesai.**
 
 ## Tahap 12 — Response Generator
 
