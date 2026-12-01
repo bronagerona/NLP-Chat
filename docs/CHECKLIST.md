@@ -223,7 +223,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 ## Tahap 14 — Pengujian dan evaluasi
 
 - [ ] Buat unit test untuk setiap modul.
-- [ ] Buat integration test untuk seluruh pipeline.
+- [x] Buat integration test untuk seluruh pipeline.
 - [ ] Siapkan kumpulan kalimat uji sehari-hari.
 - [ ] Uji variasi bahasa formal dan informal yang ditargetkan.
 - [ ] Uji salah ketik dan kata yang tidak ada di kamus.
