@@ -170,3 +170,12 @@ Template respons untuk tujuh intent, pemetaan intent-ke-kalimat, dan fallback di
 Test baru mencakup realisasi pernyataan dari frame, ketidakbergantungan pada label intent, pertanyaan tanpa fakta rekaan, klarifikasi spesifik, serta penggunaan topik konteks. GitHub Actions **completed / success** pada commit `def6e85`, workflow run `46598593439`; sebanyak **259 test lulus** dan validasi kamus berhasil.
 
 **Status Tahap 12: masih berlangsung.** Variasi realisasi yang lebih luas, integrasi konteks lintas giliran yang lebih lengkap, dukungan hubungan antarklausa, serta pengujian percakapan multi-topik belum selesai. Kelulusan CI ini membuktikan regresi saat ini lulus, bukan bahwa seluruh kriteria Tahap 12 telah terpenuhi. Kamus tidak diubah.
+
+
+## Pembaruan Tahap 12 — Integrasi konteks dan resolusi rujukan (1 Desember 2026)
+
+Response Generator kini menggunakan frame makna hasil Dialog Manager jika tersedia, bukan hanya frame awal dari Semantic Interpreter. Untuk subjek pronominal yang telah diselesaikan secara eksplisit dari satu subjek nominal pada giliran sebelumnya, generator merealisasikan referen tersebut dalam respons (contoh uji: `Anak makan.` diikuti `Dia tidur.`, respons lanjutan menggunakan `Anak`). Konteks topik pada pertanyaan lanjutan tetap digunakan. Objek pronominal belum diselesaikan dan tidak ditebak.
+
+Pengujian mencakup unit test generator atas frame yang telah diperkaya Dialog Manager serta integration test dua giliran melalui `Chatbot`. GitHub Actions **completed / success** pada commit `cab11a6c92b337228911d5d73e60b856e00bf8f6`, workflow run `46599348115`; validasi kamus berhasil dan **261 test lulus**.
+
+**Status Tahap 12:** integrasi konteks Dialog Manager untuk topik lanjutan dan resolusi rujukan pelaku yang eksplisit telah diimplementasikan dan diuji. Satu kriteria Tahap 12 masih terbuka: pengujian lebih luas atas variasi masukan bermakna setara, struktur berbeda, dan konteks multi-giliran. Tahap 12 belum selesai. Kamus tidak diubah.
