@@ -190,6 +190,19 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["status"], "sebagian")
                 self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
 
+    def test_valensi_parkir_ambitransitif_dengan_contoh_kamus(self):
+        contoh = {
+            "Dia parkir mobil.": ("parkir", "S-P-O"),
+            "Dia parkir di rumah.": ("parkir", "S-P-K"),
+            "Dia memarkir mobil.": ("parkir", "S-P-O"),
+        }
+        for teks, (verba, pola) in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], pola)
+                self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
+
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
             return {"kata": kata, "lemma": kata, "pos": pos}
