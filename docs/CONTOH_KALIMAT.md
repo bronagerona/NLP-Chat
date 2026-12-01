@@ -176,3 +176,14 @@ Contoh memakai hubungan antarklausa yang umum dalam percakapan dan tulisan sehar
 Contoh dibuat sebagai kalimat sehari-hari, bukan template dialog.
 
 **Status batch 9:** 30 contoh ditambahkan. Total cakupan saat ini: 451 kata unik dari 500.
+
+
+## Batch 10 — nomina (kata benda), bagian 2
+
+**Cakupan:** 30 nomina berikutnya yang belum memiliki contoh.
+
+`laut`, `sungai`, `gunung`, `hutan`, `pohon`, `bunga`, `daun`, `air`, `api`, `tanah`, `batu`, `hujan`, `angin`, `matahari`, `bulan`, `bintang`, `hari`, `minggu`, `tahun`, `waktu`, `jam`, `menit`, `detik`, `pagi`, `sore`, `makanan`, `minuman`, `kopi`, `teh`, dan `roti`.
+
+Contoh berupa kalimat sehari-hari untuk menguji pengenalan kata dan POS, bukan template dialog.
+
+**Status batch 10:** 30 contoh ditambahkan. Total cakupan saat ini: 481 kata unik dari 500.
