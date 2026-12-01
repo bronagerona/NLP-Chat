@@ -10,7 +10,7 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 - Entri yang teridentifikasi jelas sebagai bentuk berimbuhan/turunan: **94**.
 - Entri yang memerlukan penilaian khusus: **8**; semuanya diputuskan sebagai lema leksikal yang dipertahankan.
 - Entri lain tidak teridentifikasi sebagai bentuk turunan produktif dalam pemeriksaan ini; kemiripan huruf dengan prefiks/sufiks saja tidak dianggap bukti.
-- **94 bentuk turunan yang jelas telah dihapus** dari `data/kamus.json` dan diganti satu per satu dengan 94 lema baru yang relevan. Jumlah kamus tetap tepat 500; seluruh 12 POS tetap terwakili dan distribusi POS tidak berubah.
+- **94 bentuk turunan yang jelas telah dihapus** dari `data/kamus.json` dan diganti satu per satu dengan 94 lema baru yang relevan. Jumlah kamus tetap tepat 500; seluruh 12 POS tetap terwakili; distribusi per kategori mengikuti POS kata pengganti.
 - Validator sekarang mewajibkan tepat 500 entri. Unit test juga memastikan beberapa bentuk turunan umum tidak kembali menjadi entri kamus.
 - Delapan bentuk yang sempat ditinjau dipertahankan sebagai lema leksikal karena pemisahan imbuhannya tidak menghasilkan lemma produktif yang mempertahankan makna dan POS dalam penggunaan sekarang. Keputusan ini dicatat di bawah.
 
