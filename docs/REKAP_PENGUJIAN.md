@@ -384,3 +384,12 @@ Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat
 - Setelah Batch A: 132 verba transitif/ambitransitif yang dapat menerima O, 24 intransitif, satu pola khusus `jadi`, dan 20 belum terklasifikasi. Kamus tetap 550 lema tanpa perubahan.
 - GitHub Actions run [46615034517](https://github.com/bronagerona/NLP-Chat/actions/runs/46615034517) sukses: 311 test, 0 gagal.
 - Tahap 19 belum selesai; kandidat intransitif dan kelompok valensi/komplemen ambigu masih menunggu audit lanjutan. Tidak ada rilis/tag.
+
+
+## Tahap 19 — Audit Batch B dan batas valensi turunan
+
+- `terbang`: bentuk dasar `Dia terbang.` lulus S-P; `menerbangkan` dipetakan ke lemma `terbang` dengan `-kan`, tetapi objek belum didukung. Ditunda dari daftar intransitif sederhana.
+- `jumpa`: `berjumpa dengan teman` lulus S-P-K; `jumpa teman` belum didukung sebagai S-P-O. Ditunda karena variasi valensi belum dipisahkan.
+- Tidak ada perubahan pada daftar valensi Parser atau kamus dalam Batch B.
+- Test diagnostik lulus: CI run [46615365929](https://github.com/bronagerona/NLP-Chat/actions/runs/46615365929), 312 test. Run awal [46615292706](https://github.com/bronagerona/NLP-Chat/actions/runs/46615292706) gagal karena ekspektasi test terlalu ketat terhadap label imbuhan gabungan; diperbaiki tanpa mengubah analyzer.
+- Pekerjaan berikutnya dicatat terpisah: audit perubahan valensi akibat derivasi imbuhan.
