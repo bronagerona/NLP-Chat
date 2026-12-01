@@ -50,6 +50,11 @@ _PELULUHAN = {
     "peny": "s",
 }
 
+# Bentuk leksikal yang tidak boleh dipaksa menjadi lemma lain ketika
+# lema mandirinya belum tersedia di kamus. Jika kelak masuk kamus,
+# pemeriksaan kecocokan persis di bawah tetap mengutamakannya.
+_BENTUK_JANGAN_DITURUNKAN = frozenset({"meninggal"})
+
 
 def _kandidat_prefiks(kata: str):
     for prefiks, label in _PREFIKS:
@@ -197,6 +202,18 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
             "pos": kamus[token],
             "status": "ditemukan",
             "jenis": "kata_dasar",
+            "imbuhan": [],
+        }
+
+    # Jangan mengembalikan bentuk leksikal yang belum ada di kamus ke
+    # lemma lain hanya karena kebetulan cocok dengan pola peluluhan.
+    if token in _BENTUK_JANGAN_DITURUNKAN:
+        return {
+            "kata": token,
+            "lemma": None,
+            "pos": "unknown",
+            "status": "tidak_ditemukan",
+            "jenis": "belum_dikenali",
             "imbuhan": [],
         }
 
