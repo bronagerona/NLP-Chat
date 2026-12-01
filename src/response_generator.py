@@ -262,6 +262,8 @@ def _fungsi_ujaran(makna):
         }:
             return jenis_perintah
         return "perintah"
+    if jenis == "tindakan_sosial":
+        return makna.get("fungsi_sosial")
     if jenis == "hubungan_antarklausa":
         return "pernyataan_majemuk"
     if jenis == "pernyataan":
@@ -283,7 +285,12 @@ def buat_respons(
         raise ValueError("Variasi realisasi harus berupa integer 0 atau 1.")
     intent = hasil_intent["intent"]
 
-    if intent == "sapaan":
+    if intent == "tanggapan_sosial":
+        # Fragmen sosial dikenali sebagai metadata; tidak membuat ujaran balasan.
+        teks = None
+        status = "dikenali_tanpa_respons"
+        alasan = "Fungsi sosial dikenali; realisasi dialog balasan tidak dibuat."
+    elif intent == "sapaan":
         # Ulangi bukti sapaan yang benar-benar ditemukan; jangan memilih
         # kalimat pembuka siap pakai dari intent.
         bukti = hasil_intent.get("bukti", [])
