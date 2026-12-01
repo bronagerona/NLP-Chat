@@ -341,14 +341,42 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
   - Kriteria: skenario multi-giliran lulus dan hasilnya tercatat di rekap.
 
-### 8. Sinkronisasi dokumentasi
+### 8. Pengujian interaktif percakapan melalui Termux
+- [ ] 8.1 Tetapkan skenario uji percakapan sehari-hari untuk karakter simulasi suami-istri.
+  - Kriteria: skenario mencakup pembukaan percakapan, pertanyaan/tanggapan, permintaan, perubahan topik, konteks lintas giliran, salah paham/klarifikasi, dan percakapan multi-giliran; skenario hanya menetapkan situasi serta tujuan evaluasi, bukan kalimat jawaban yang harus diucapkan.
+- [ ] 8.2 Audit dan siapkan cara menjalankan NLP-Chat secara interaktif di Termux setelah CI kode terkait lulus.
+  - Kriteria: instruksi menjalankan, prasyarat, cara memulai/mengakhiri sesi, dan batasan perangkat terdokumentasi; Termux hanya dipakai untuk menjalankan dan menguji, bukan mengedit atau memperbaiki repository.
+- [ ] 8.3 Jalankan pengujian percakapan multi-giliran secara interaktif.
+  - Kriteria: uji mencakup beberapa sesi dan pergantian konteks; dialog muncul dari pipeline NLP-Chat secara dinamis; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
+- [ ] 8.4 Rekam dan klasifikasikan kegagalan percakapan dari hasil uji Termux.
+  - Kriteria: contoh input, respons aktual, konteks, hasil analisis yang tersedia, dan jenis kegagalan dicatat; pisahkan kegagalan tokenizer/morfologi, Parser, semantik, konteks, dan realisasi respons tanpa mengarang penyebab.
+- [ ] 8.5 Ubah temuan uji menjadi regresi dan perbaikan terurut di GitHub.
+  - Kriteria: setiap perbaikan memiliki butir checklist dan kriteria penerimaan sebelum implementasi; perubahan dilakukan di GitHub, diverifikasi GitHub Actions, lalu diuji ulang secara interaktif di Termux.
+- [ ] 8.6 Evaluasi kesiapan percakapan untuk simulasi karakter.
+  - Kriteria: laporan memuat skenario yang berhasil/gagal/parsial, kesinambungan dialog, kesesuaian respons terhadap konteks, batas kemampuan, serta bukti CI dan uji interaktif; tidak ada klaim siap hanya berdasarkan percakapan singkat.
+
+### 9. Integrasi game simulasi kehidupan suami-istri berbasis HTML
+- [ ] 9.1 Tetapkan batas integrasi dan kontrak data antara game dan NLP-Chat.
+  - Kriteria: tanggung jawab game (waktu, kondisi, aktivitas, identitas karakter, dan peristiwa dunia) dipisahkan dari tanggung jawab NLP-Chat (pemahaman dan pembentukan dialog); format pertukaran data, identitas sesi/karakter, dan penanganan kegagalan terdokumentasi.
+- [ ] 9.2 Bangun prototipe dunia HTML minimal dengan dua karakter dan aktivitas mandiri.
+  - Kriteria: waktu/dunia simulasi berjalan; suami dan istri dapat memiliki kondisi serta aktivitas masing-masing; aturan aktivitas tidak menentukan kalimat dialog.
+- [ ] 9.3 Hubungkan kedua karakter ke NLP-Chat sebagai mesin percakapan.
+  - Kriteria: setiap karakter memiliki identitas dan konteks percakapan yang terpisah; percakapan dipicu oleh situasi/tujuan yang relevan; seluruh dialog dihasilkan secara dinamis oleh NLP-Chat, bukan oleh template atau skrip game.
+- [ ] 9.4 Simpan log dialog dan peristiwa simulasi untuk evaluasi.
+  - Kriteria: log mencatat waktu simulasi, sesi, pembicara, lawan bicara, input/keluaran dialog, konteks/peristiwa pemicu, serta hasil analisis NLP yang tersedia; log dapat ditinjau dan diekspor tanpa mengubah sumber percakapan.
+- [ ] 9.5 Uji integrasi, otonomi karakter, dan larangan dialog template.
+  - Kriteria: karakter dapat beraktivitas tanpa perintah langsung pemain; percakapan muncul dari kondisi dan interaksi; audit kode memastikan tidak ada bank kalimat, skrip dialog, atau fallback template yang memasok ucapan karakter.
+- [ ] 9.6 Evaluasi hasil simulasi dan gunakan log sebagai bahan regresi NLP-Chat.
+  - Kriteria: laporan menilai kesinambungan dialog, relevansi terhadap situasi, konsistensi konteks tiap karakter, aktivitas dan interaksi; contoh kegagalan dapat ditelusuri ke log dan dijadikan skenario regresi.
+
+### 10. Sinkronisasi dokumentasi
 - [ ] 8.1 Perbarui README dari 500 menjadi fakta kamus aktual 550 lema/12 POS.
 - [ ] 8.2 Perbarui dokumen evaluasi percakapan yang masih memakai judul/rujukan Tahap 17 tanpa menciptakan tahap baru.
 - [ ] 8.3 Audit dokumentasi Parser, Grammar, Morfologi, Semantic Interpreter, Dialog Manager, dan Response Generator terhadap kode aktual.
 - [ ] 8.4 Tandai dengan jelas kemampuan teruji, parsial, belum didukung, serta batas evaluasi.
 - [ ] 8.5 Sinkronkan checklist, audit, dan rekap setelah setiap pekerjaan yang relevan.
 
-### 9. Evaluasi kebutuhan ekspansi kamus — TERAKHIR
+### 11. Evaluasi kebutuhan ekspansi kamus — TERAKHIR
 - [ ] 9.1 Kumpulkan token unknown dari korpus nyata dan kelompokkan menurut frekuensi serta fungsi linguistik.
 - [ ] 9.2 Tentukan apakah setiap unknown membutuhkan lema baru, aturan morfologi, normalisasi, nama diri, atau data semantik.
 - [ ] 9.3 Ajukan kandidat lema melalui prosedur Lexicon Admission dan minta persetujuan eksplisit sebelum perubahan.
@@ -374,8 +402,8 @@ Bagian ini adalah arsip, bukan antrean. Status selesai berikut didukung oleh dok
 ## Aturan proyek yang tidak berubah
 
 - Semua perubahan kode dan dokumen dilakukan langsung di GitHub pada branch `main`; GitHub Actions menjadi verifikasi.
-- Termux hanya untuk uji interaktif chatbot setelah CI lulus, bukan untuk mengedit atau memperbaiki repository.
-- Percakapan harus dibangun dari pipeline NLP dan konteks secara komposisional, bukan pemilihan dialog template berdasarkan intent.
+- Termux digunakan untuk uji interaktif NLP-Chat setelah CI kode terkait lulus, bukan untuk mengedit atau memperbaiki repository.
+- Percakapan harus dibangun dari pipeline NLP dan konteks secara komposisional; dialog template, skrip percakapan, bank kalimat, dan fallback ucapan siap pakai dilarang pada runtime karakter.
 - Knowledge Base/Retrieval tidak digunakan pada runtime percakapan, termasuk sapaan awal. Komponen legacy tidak dihapus tanpa audit dan persetujuan.
 - Kamus `data/kamus.json` dipertahankan pada 550 lema dan 12 POS sampai ada bukti serta persetujuan eksplisit untuk perubahan.
 - Lemma, POS, dan satu makna utama wajib berada dalam entri yang sama di `data/kamus.json`; tidak boleh ada dataset metadata kamus/semantik terpisah. Knowledge Base tetap komponen terpisah dan tidak digunakan di runtime.
