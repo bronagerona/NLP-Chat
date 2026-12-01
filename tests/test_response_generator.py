@@ -9,7 +9,7 @@ class TestResponseGenerator(unittest.TestCase):
 
     def test_sapaan_pembuka(self):
         hasil = buat_respons(self.hasil("sapaan"))
-        self.assertEqual(hasil["respons"], "Halo! Ada yang bisa saya bantu?")
+        self.assertEqual(hasil["respons"], "Halo.")
 
     def test_pernyataan_disusun_dari_frame(self):
         makna = {
@@ -23,6 +23,19 @@ class TestResponseGenerator(unittest.TestCase):
         hasil = buat_respons(self.hasil(), {"status": "lengkap", "makna": makna})
         self.assertEqual(hasil["respons"], "Saya menangkap informasi berikut: Budi makan nasi.")
         self.assertEqual(hasil["status"], "dihasilkan")
+
+    def test_sapaan_dibentuk_dari_bukti_bukan_template_intent(self):
+        halo = buat_respons({
+            "status": "dikenali", "intent": "sapaan",
+            "bukti": ["halo"], "alasan": "test",
+        })
+        pagi = buat_respons({
+            "status": "dikenali", "intent": "sapaan",
+            "bukti": ["selamat", "pagi"], "alasan": "test",
+        })
+        self.assertEqual(halo["respons"], "Halo.")
+        self.assertEqual(pagi["respons"], "Selamat pagi.")
+        self.assertNotEqual(halo["respons"], pagi["respons"])
 
     def test_label_intent_tidak_mengubah_realisasi_frame(self):
         makna = {
