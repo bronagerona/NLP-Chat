@@ -70,7 +70,7 @@ Contoh pola yang didukung:
 - `Aku ambil buku.` — S-P-O.
 - `Aku buat kopi.` — S-P-O.
 
-Verba intransitif yang secara eksplisit dikenali pada tahap ini antara lain `pergi`, `datang`, `pulang`, `tidur`, `duduk`, `lari`, `masuk`, `keluar`, `istirahat`, `tumbuh`, `menang`, `kalah`, dan `gagal`. Contohnya `Aku tidur.` (S-P) dan `Dia pergi sekarang.` (S-P-K). Nomina setelah verba tersebut tidak otomatis menjadi O.
+Verba intransitif yang secara eksplisit dikenali pada tahap ini antara lain `pergi`, `datang`, `pulang`, `tidur`, `duduk`, `lari`, `masuk`, `keluar`, `istirahat`, `tumbuh`, `menang`, `kalah`, `gagal`, `jalan`, `mandi`, `hidup`, `mati`, `belok`, `pindah`, dan `setuju`. Contohnya `Aku tidur.` (S-P) dan `Dia pergi sekarang.` (S-P-K). Nomina setelah verba tersebut tidak otomatis menjadi O.
 
 Verba yang belum diklasifikasikan valensinya tidak diberi objek berdasarkan tebakan. Jika ada nomina tersisa setelah verba semacam itu, parser melaporkan kecocokan sebagian. Pelengkap juga terpisah dari objek: pola `jadi + nomina` tetap dianalisis sebagai S-P-Pel, bukan S-P-O.
 
