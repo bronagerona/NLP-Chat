@@ -153,252 +153,252 @@
     {
       "lemma": "sehingga",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan akibat atau hasil dari keadaan atau peristiwa sebelumnya."
     },
     {
       "lemma": "lalu",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menunjukkan urutan kejadian atau tindakan sesudah yang lain."
     },
     {
       "lemma": "kemudian",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menandai peristiwa atau tindakan yang terjadi setelah sebelumnya."
     },
     {
       "lemma": "serta",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menambahkan unsur lain yang setara."
     },
     {
       "lemma": "meskipun",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi walau ada keadaan yang berlawanan."
     },
     {
       "lemma": "walaupun",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan pertentangan antara suatu keadaan dan hasil yang tetap terjadi."
     },
     {
       "lemma": "supaya",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan tujuan atau maksud suatu tindakan."
     },
     {
       "lemma": "agar",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan tujuan atau hasil yang diharapkan."
     },
     {
       "lemma": "bahwa",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang memperkenalkan isi pernyataan, pikiran, atau informasi."
     },
     {
       "lemma": "ketika",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menandai waktu berlangsungnya suatu peristiwa."
     },
     {
       "lemma": "saat",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menghubungkan peristiwa dengan waktu terjadinya."
     },
     {
       "lemma": "setelah",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi sesudah peristiwa lain."
     },
     {
       "lemma": "sebelum",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi lebih awal daripada peristiwa lain."
     },
     {
       "lemma": "namun",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan pertentangan dengan hal yang disebut sebelumnya."
     },
     {
       "lemma": "sedangkan",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang membandingkan atau mempertentangkan dua keadaan atau peristiwa."
     },
     {
       "lemma": "padahal",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan pertentangan antara kenyataan dan hal yang diduga atau diharapkan."
     },
     {
       "lemma": "maka",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menandai akibat atau kesimpulan dari keadaan sebelumnya."
     },
     {
       "lemma": "sementara",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menghubungkan dua keadaan yang berlangsung bersamaan atau dibandingkan."
     },
     {
       "lemma": "seperti",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menyatakan kemiripan atau perbandingan dengan sesuatu."
     },
     {
       "lemma": "daripada",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang digunakan untuk membandingkan dua hal."
     },
     {
       "lemma": "apa",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya untuk menanyakan benda, hal, atau sesuatu yang belum diketahui."
     },
     {
       "lemma": "siapa",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya untuk menanyakan orang atau pihak."
     },
     {
       "lemma": "kapan",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya untuk menanyakan waktu terjadinya suatu peristiwa."
     },
     {
       "lemma": "mana",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya untuk menanyakan pilihan atau tempat di antara beberapa kemungkinan."
     },
     {
       "lemma": "mengapa",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya untuk menanyakan alasan atau sebab suatu keadaan atau peristiwa."
     },
     {
       "lemma": "kenapa",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya percakapan untuk menanyakan alasan atau sebab."
     },
     {
       "lemma": "bagaimana",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya untuk menanyakan cara atau keadaan sesuatu."
     },
     {
       "lemma": "berapa",
       "pos": "tanya",
-      "makna": null
+      "makna": "Kata tanya untuk menanyakan jumlah, ukuran, atau nilai."
     },
     {
       "lemma": "di",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai lokasi atau tempat sesuatu berada atau berlangsung."
     },
     {
       "lemma": "ke",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai arah atau tujuan perpindahan."
     },
     {
       "lemma": "dari",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai asal, sumber, atau titik awal."
     },
     {
       "lemma": "pada",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menghubungkan keterangan dengan waktu, tempat, atau sasaran tertentu."
     },
     {
       "lemma": "dengan",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai penyertaan atau alat yang digunakan."
     },
     {
       "lemma": "oleh",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai pelaku dalam kalimat pasif."
     },
     {
       "lemma": "tentang",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menunjukkan pokok bahasan atau hal yang dibicarakan."
     },
     {
       "lemma": "untuk",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai tujuan atau peruntukan sesuatu."
     },
     {
       "lemma": "bagi",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai pihak yang menerima manfaat atau menjadi sasaran."
     },
     {
       "lemma": "dalam",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menunjukkan posisi di bagian dalam atau lingkup tertentu."
     },
     {
       "lemma": "atas",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menunjukkan posisi lebih tinggi daripada sesuatu."
     },
     {
       "lemma": "bawah",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menunjukkan posisi lebih rendah daripada sesuatu."
     },
     {
       "lemma": "antara",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai posisi atau hubungan di tengah dua pihak atau lebih."
     },
     {
       "lemma": "terhadap",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menunjukkan arah sikap, tindakan, atau hubungan kepada sesuatu."
     },
     {
       "lemma": "sampai",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai batas akhir tempat atau waktu."
     },
     {
       "lemma": "hingga",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai batas akhir waktu, tempat, atau jumlah."
     },
     {
       "lemma": "tanpa",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menyatakan ketiadaan sesuatu yang biasanya menyertai."
     },
     {
       "lemma": "sejak",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menandai titik awal waktu dan keberlanjutan sesudahnya."
     },
     {
       "lemma": "selama",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menunjukkan rentang waktu berlangsungnya suatu keadaan atau peristiwa."
     },
     {
       "lemma": "sekitar",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menyatakan perkiraan jumlah atau letak di sekeliling sesuatu."
     },
     {
       "lemma": "dekat",
       "pos": "preposisi",
-      "makna": null
+      "makna": "Kata depan yang menunjukkan jarak yang tidak jauh dari sesuatu."
     },
     {
       "lemma": "satu",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah tepat satu."
     },
     {
       "lemma": "dua",
