@@ -18,12 +18,12 @@ _VERBA_TRANSITIF_DASAR = {
     "cetak", "cukur", "sikat", "rakit", "bongkar", "pasang",
     "cabut", "ikat", "pahat", "tusuk", "ketuk", "olah",
     "jilat", "santap", "makan", "minum",
-    "terima", "tolong", "parkir", "nyanyi", "main", "jawab", "tunggu", "tahu", "kenal", "suka", "cinta", "benci", "percaya", "mulai", "ingat", "lupa", "coba", "ganti", "minta", "tolak", "punya", "paham", "ajak", "undang", "panggil", "tanya", "ikut", "sebut", "catat", "simpan", "ajar", "gosok", "cicip", "kunyah", "telan", "korek", "bangun", "buru", "buang", "gulung", "hapus", "hubung", "ketik", "kejar", "lipat", "panjat", "periksa", "rancang", "susul", "tukar", "ucap", "unduh", "unggah",
+    "terima", "tolong", "parkir", "nyanyi", "main", "jawab", "tunggu", "tahu", "kenal", "suka", "cinta", "benci", "percaya", "mulai", "ingat", "lupa", "coba", "ganti", "minta", "tolak", "punya", "paham", "ajak", "undang", "panggil", "tanya", "ikut", "sebut", "catat", "simpan", "ajar", "gosok", "cicip", "kunyah", "telan", "korek", "bangun", "buru", "buang", "gulung", "hapus", "hubung", "ketik", "kejar", "lipat", "panjat", "periksa", "rancang", "susul", "tukar", "ucap", "unduh", "unggah", "jumpa",
 }
 _VERBA_INTRANSITIF_DASAR = {
     "pergi", "datang", "pulang", "tidur", "duduk",
     "lari", "masuk", "keluar", "istirahat", "tumbuh", "menang",
-    "kalah", "gagal", "jalan", "mandi", "hidup", "mati", "belok", "pindah", "setuju", "kembali", "kumpul", "bicara", "tari",
+    "kalah", "gagal", "jalan", "mandi", "hidup", "mati", "belok", "pindah", "setuju", "kembali", "kumpul", "bicara", "tari", "terbang",
 }
 
 
@@ -85,14 +85,35 @@ def _frasa_kuantitas(items, indeks):
     return indeks + 2, items[indeks:indeks + 2]
 
 
+def _verba_transitif(item):
+    """Tentukan kemampuan mengambil O dari lemma dan imbuhan yang teruji."""
+    lemma = _lemma(item)
+    imbuhan = item.get("imbuhan", [])
+    if not isinstance(imbuhan, list):
+        imbuhan = []
+
+    # Terbang dasar intransitif; sufiks -kan membentuk verba kausatif transitif.
+    if lemma == "terbang":
+        return any(isinstance(aturan, str) and "sufiks -kan" in aturan for aturan in imbuhan)
+
+    # Jumpa dasar dapat mengambil objek; bentuk ber- memakai konstruksi
+    # intransitif/preposisional (berjumpa dengan ...).
+    if lemma == "jumpa" and any(
+        isinstance(aturan, str) and "prefiks ber-" in aturan
+        for aturan in imbuhan
+    ):
+        return False
+
+    return lemma in _VERBA_TRANSITIF_DASAR
+
+
 def _verba_pasif(item):
-    """Kenali verba berprefiks di- dari hasil morfologi, bukan ejaan saja."""
+    """Kenali pasif di- dari hasil morfologi dan valensi bentuknya."""
     imbuhan = item.get("imbuhan", [])
     return (
         isinstance(imbuhan, list)
-        and "prefiks di-" in imbuhan
-        and isinstance(_lemma(item), str)
-        and _lemma(item) in _VERBA_TRANSITIF_DASAR
+        and any(isinstance(aturan, str) and "prefiks di-" in aturan for aturan in imbuhan)
+        and _verba_transitif(item)
     )
 
 
@@ -168,7 +189,7 @@ def _parse_perintah(items, tanda_akhir):
     if indeks == len(items):
         return _hasil("cocok", "P", unsur, jenis=jenis)
 
-    if _lemma(predikat) in _VERBA_TRANSITIF_DASAR:
+    if _verba_transitif(predikat):
         objek = _frasa_nominal(items, indeks)
         if objek is not None:
             akhir, bagian = objek
@@ -453,7 +474,7 @@ def parse(hasil_morfologi):
     if (
         pertanyaan and indeks + 1 == len(items)
         and _pos(predikat) == "verba"
-        and _lemma(predikat) in _VERBA_TRANSITIF_DASAR
+        and _verba_transitif(predikat)
         and _lemma(items[indeks]) == "apa"
         and _pos(items[indeks]) == "tanya"
     ):
@@ -489,7 +510,7 @@ def parse(hasil_morfologi):
 
     # O hanya dikenali pada verba transitif yang secara eksplisit
     # ditetapkan dalam cakupan parser tahap awal.
-    if _pos(predikat) == "verba" and _lemma(predikat) in _VERBA_TRANSITIF_DASAR:
+    if _pos(predikat) == "verba" and _verba_transitif(predikat):
         objek = _frasa_nominal(items, indeks)
         if objek is not None:
             akhir, bagian = objek
