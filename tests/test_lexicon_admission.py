@@ -19,8 +19,12 @@ class LexiconAdmissionTests(unittest.TestCase):
     def test_menolak_duplikasi_dengan_kamus(self):
         data={"status":"calon","jumlah":1,"calon_lema":[{"lema":"rumah","pos":"nomina"}]}
         hasil=evaluasi_calon(data,self.kamus)
-        self.assertEqual(hasil["status"],"DITOLAK")
-        self.assertIn("sudah ada",hasil["hasil"][0]["alasan"][0])
+        self.assertEqual(hasil["status"],"TERINTEGRASI")
+        self.assertEqual(hasil["jumlah_sudah_terintegrasi"],1)
+        data["calon_lema"][0]["pos"]="verba"
+        hasil_pos_berbeda=evaluasi_calon(data,self.kamus)
+        self.assertEqual(hasil_pos_berbeda["status"],"DITOLAK")
+        self.assertIn("POS berbeda",hasil_pos_berbeda["hasil"][0]["alasan"][0])
 
     def test_menolak_duplikasi_di_daftar(self):
         data={"status":"calon","jumlah":2,"calon_lema":[{"lema":"bola","pos":"nomina"},{"lema":"bola","pos":"nomina"}]}
