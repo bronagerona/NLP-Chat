@@ -467,6 +467,53 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "K-S-P")
         self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["K", "S", "P"])
 
+    def test_pertanyaan_waktu_bila(self):
+        hasil = self.analisis("Bila kamu datang?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_waktu")
+        self.assertEqual(hasil["pola"], "K-S-P")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["bila"])
+
+    def test_pertanyaan_alasan_mengapa_dan_kenapa(self):
+        for teks, kata in (("Mengapa kamu tidur?", "mengapa"), ("Kenapa kamu tidur?", "kenapa")):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_alasan")
+                self.assertEqual(hasil["pola"], "K-S-P")
+                self.assertEqual(hasil["unsur"][0]["lemma"], [kata])
+
+    def test_pertanyaan_cara_bagaimana(self):
+        hasil = self.analisis("Bagaimana kamu pergi?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_cara")
+        self.assertEqual(hasil["pola"], "K-S-P")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["bagaimana"])
+
+    def test_pertanyaan_lokasi_tujuan_dan_asal_dengan_mana(self):
+        contoh = (
+            ("Di mana kamu tidur?", "pertanyaan_lokasi", ["di", "mana"]),
+            ("Ke mana kamu pergi?", "pertanyaan_tujuan", ["ke", "mana"]),
+            ("Dari mana kamu datang?", "pertanyaan_asal", ["dari", "mana"]),
+        )
+        for teks, jenis, lemma in contoh:
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["jenis_kalimat"], jenis)
+                self.assertEqual(hasil["pola"], "K-S-P")
+                self.assertEqual(hasil["unsur"][0]["lemma"], lemma)
+
+    def test_pertanyaan_kata_tanya_depan_tidak_menerima_klausa_tidak_lengkap(self):
+        for teks in ("Mengapa kamu?", "Bila kamu?", "Di mana tidur?"):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertNotEqual(hasil["status"], "cocok")
+
+    def test_pertanyaan_alasan_di_akhir_belum_didukung(self):
+        hasil = self.analisis("Kamu tidur mengapa?")
+        self.assertNotEqual(hasil["status"], "cocok")
+
     def test_pertanyaan_ya_tidak_dengan_tanda_tanya(self):
         hasil = self.analisis("Kamu makan?")
         self.assertEqual(hasil["status"], "cocok")
