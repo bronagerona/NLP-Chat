@@ -17,7 +17,7 @@ _VERBA_TRANSITIF_DASAR = {
     "siram", "tanam", "tuai", "gali", "bakar", "goreng",
     "cetak", "cukur", "sikat", "rakit", "bongkar", "pasang",
     "cabut", "ikat", "pahat", "tusuk", "ketuk", "olah",
-    "jilat", "santap",
+    "jilat", "santap", "makan", "minum",
 }
 _VERBA_INTRANSITIF_DASAR = {
     "pergi", "datang", "pulang", "tidur", "bangun", "duduk",
