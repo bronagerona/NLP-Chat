@@ -19,7 +19,7 @@ with (ROOT / "tests" / "data" / "percakapan_bebas.json").open("r", encoding="utf
 class GoldAnnotationIntegrityTests(unittest.TestCase):
     def test_dataset_memiliki_versi_status_dan_id_unik(self):
         self.assertEqual(GOLD["schema_version"], 2)
-        self.assertEqual(GOLD["status"], "draf_perlu_tinjauan")
+        self.assertEqual(GOLD["status"], "ditinjau_2_1_belum_gold_final")
         self.assertEqual(len(GOLD["records"]), 6)
         ids = [record["id"] for record in GOLD["records"]]
         self.assertEqual(len(ids), len(set(ids)))
