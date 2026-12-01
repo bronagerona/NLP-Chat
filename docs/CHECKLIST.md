@@ -426,6 +426,13 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
     - [x] Koreksi contoh C2 yang memakai `bantuan` karena lema tersebut tidak tersedia di kamus; gunakan nomina yang benar-benar ada seperti `uang` dan jangan mengubah kamus.
 
   - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
+    - [ ] Audit pemetaan morfologi dan POS ketujuh lema langsung dari kamus; jangan mengubah kamus atau menganggap POS verba otomatis menentukan fungsi objek.
+    - [ ] Uji pelengkap verbal pada pola seperti `Aku ingin tidur.`, `Aku mau makan.`, `Aku bisa membaca.`, `Aku harus pergi.`, `Kamu boleh pergi.`, dan `Aku hendak pergi.`.
+    - [ ] Uji `perlu` dan `mau` dengan pelengkap nominal serta verbal; bedakan komplemen nomina dari objek transitif biasa jika bukti sintaksis belum cukup.
+    - [ ] Tambahkan kontrol negatif: predikat modal tanpa pelengkap, token unknown setelah modal, urutan kata yang salah, dan frasa yang tidak boleh dipaksakan menjadi O.
+    - [ ] Tentukan representasi sintaksis yang tepat untuk konstruksi modal (misalnya P kompleks dengan unsur pelengkap atau Pel) berdasarkan bukti parser; jangan menambahkan klasifikasi transitif/intransitif sederhana tanpa dasar.
+    - [ ] Sinkronkan Grammar Rules, dokumentasi Parser, audit valensi, test, dan rekap hanya setelah perilaku dipastikan lewat pipeline dan seluruh CI lulus.
+    - Kriteria penerimaan: ketujuh lema diuji; dukungan parsial dinyatakan jujur; unknown tidak dilewati; tidak ada O palsu; kamus tetap 550 lema dan POS tidak berubah.
   - [ ] Batch C4: tinjau ulang `hirup` hanya jika tersedia nomina objek kamus yang sesuai; jika tidak, pertahankan status ditunda tanpa mengubah kamus.
   - Kriteria: setiap keputusan dibuktikan lewat pipeline dan kontrol negatif; pola eksistensial/modal/pelengkap tidak dipaksa menjadi S-P-O; kandidat tanpa bukti tetap ditunda; kamus tidak berubah.
 
