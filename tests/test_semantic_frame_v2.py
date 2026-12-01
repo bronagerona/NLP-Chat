@@ -1,0 +1,116 @@
+import unittest
+
+from src.parser import parse_teks
+from src.semantic_frame_v2 import interpretasi_frame_v2
+from src.semantic_interpreter import interpretasi_semantik
+
+
+class SemanticFrameV2Tests(unittest.TestCase):
+    def setUp(self):
+        self.kamus = None
+        from main import muat_kamus
+        self.kamus = muat_kamus()
+
+    def frame(self, teks):
+        return interpretasi_frame_v2(parse_teks(teks, self.kamus))
+
+    def test_fungsi_sintaksis_tetap_terpisah_dari_peran_semantik(self):
+        frame = self.frame("Aku baca buku.")
+        self.assertEqual(frame["schema_version"], 2)
+        self.assertEqual(frame["parse_status"], "complete")
+        self.assertEqual(frame["semantic_status"], "partial")
+        klausa = frame["clauses"][0]
+        self.assertEqual(klausa["arguments"][0]["syntax_function"], "S")
+        self.assertIsNone(klausa["arguments"][0]["semantic_role"])
+        self.assertEqual(klausa["arguments"][0]["semantic_role_status"], "undetermined")
+        self.assertEqual(klausa["arguments"][1]["syntax_function"], "O")
+        self.assertIsNone(klausa["arguments"][1]["semantic_role"])
+        self.assertEqual(klausa["predicate"]["sense_status"], "undetermined")
+
+    def test_rujukan_eksplisit_dan_pronominal_dipisahkan_dari_role(self):
+        eksplisit = self.frame("Rina tidur.")
+        mention = eksplisit["clauses"][0]["arguments"][0]
+        self.assertEqual(mention["reference"], {"status": "explicit", "entity_id": None})
+        self.assertIsNone(mention["semantic_role"])
+
+        pronominal = self.frame("Dia tidur.")
+        mention_pronomina = pronominal["clauses"][0]["arguments"][0]
+        self.assertEqual(
+            mention_pronomina["reference"],
+            {"status": "unresolved", "entity_id": None},
+        )
+        self.assertEqual(mention_pronomina["semantic_role_status"], "undetermined")
+
+    def test_konstruksi_eksistensial_memberi_role_existent_berdasarkan_bukti_parser(self):
+        frame = self.frame("Ada buku.")
+        mention = frame["clauses"][0]["arguments"][0]
+        self.assertEqual(frame["clauses"][0]["source"]["parser_pattern"], "P-S")
+        self.assertEqual(mention["syntax_function"], "S")
+        self.assertEqual(mention["semantic_role"], "existent")
+        self.assertEqual(mention["semantic_role_status"], "assigned")
+
+    def test_pasif_mempertahankan_fungsi_syntax_s_dan_a(self):
+        frame = self.frame("Surat ditulis oleh Rina.")
+        klausa = frame["clauses"][0]
+        self.assertEqual(klausa["voice"], "passive")
+        self.assertEqual(
+            [item["syntax_function"] for item in klausa["arguments"]],
+            ["S", "A"],
+        )
+        self.assertTrue(all(item["semantic_role"] is None for item in klausa["arguments"]))
+
+    def test_parse_partial_dengan_struktur_mempertahankan_ketidakpastian(self):
+        frame = self.frame("Aku makan mayur.")
+        self.assertEqual(frame["parse_status"], "partial")
+        self.assertEqual(frame["semantic_status"], "partial")
+        self.assertEqual(len(frame["clauses"]), 1)
+        self.assertTrue(any(item["scope"] == "utterance" for item in frame["uncertainty"]))
+
+    def test_parse_partial_tanpa_struktur_tidak_mengarang_klausa_atau_unknown_token(self):
+        frame = interpretasi_frame_v2({
+            "status": "sebagian",
+            "pola": None,
+            "jenis_kalimat": "deklaratif",
+            "unsur": [],
+            "alasan": "Token tidak dikenal: xyz.",
+        })
+        self.assertEqual(frame["parse_status"], "partial")
+        self.assertEqual(frame["semantic_status"], "unavailable")
+        self.assertEqual(frame["clauses"], [])
+        self.assertEqual(frame["unknown_tokens"], [])
+        self.assertTrue(frame["uncertainty"])
+
+    def test_klausa_majemuk_mempertahankan_id_dan_relasi_teramati(self):
+        frame = self.frame("Aku makan, tetapi dia tidur.")
+        self.assertEqual(
+            [item["clause_id"] for item in frame["clauses"]],
+            ["c1", "c2"],
+        )
+        self.assertEqual(frame["clause_relations"][0]["from_clause_id"], "c1")
+        self.assertEqual(frame["clause_relations"][0]["to_clause_id"], "c2")
+        self.assertEqual(frame["clause_relations"][0]["relation"], "pertentangan")
+        self.assertEqual(frame["clause_relations"][0]["conjunction"], "tetapi")
+
+    def test_parse_tidak_cocok_menjadi_frame_unavailable(self):
+        frame = interpretasi_frame_v2({
+            "status": "tidak_cocok",
+            "pola": None,
+            "jenis_kalimat": "deklaratif",
+            "unsur": [],
+            "alasan": "Tidak ada struktur.",
+        })
+        self.assertEqual(frame["parse_status"], "unavailable")
+        self.assertEqual(frame["semantic_status"], "unavailable")
+        self.assertEqual(frame["clauses"], [])
+
+    def test_adapter_v2_tidak_mengubah_kontrak_semantik_legacy(self):
+        parser = parse_teks("Aku baca buku.", self.kamus)
+        legacy = interpretasi_semantik(parser)
+        frame = interpretasi_frame_v2(parser)
+        self.assertIn("pelaku", legacy["makna"])
+        self.assertEqual(frame["schema_version"], 2)
+        self.assertNotIn("pelaku", frame["clauses"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()
