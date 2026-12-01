@@ -221,15 +221,17 @@ Implementasi awal tersedia di `src/intent_recognition.py`, dengan dokumentasi po
 
 ## Tahap 11 — Dialog Manager
 
-- [ ] Simpan konteks percakapan yang memang diperlukan.
-- [ ] Tentukan data apa yang perlu diingat selama satu sesi.
-- [ ] Kelola giliran percakapan.
-- [ ] Tentukan respons saat informasi pengguna belum lengkap.
-- [ ] Hubungkan pertanyaan lanjutan dengan konteks sebelumnya.
-- [ ] Tentukan kapan konteks harus direset.
-- [ ] Uji percakapan multi-giliran.
+Implementasi tersedia di `src/dialog_manager.py`, dengan aturan konteks dan batas dukungan di `docs/DIALOG_MANAGER.md`.
 
-**Kriteria selesai:** sistem dapat mengelola alur percakapan sederhana tanpa kehilangan konteks yang diperlukan.
+- [x] Simpan konteks percakapan yang memang diperlukan selama satu sesi.
+- [x] Tetapkan data sesi: nomor giliran, riwayat maksimal 10 pesan, rujukan nominal aktif, topik predikat terakhir, dan intent terakhir.
+- [x] Kelola giliran percakapan secara berurutan.
+- [x] Tandai hasil semantik parsial sebagai `perlu_klarifikasi` tanpa mengarang pertanyaan atau jawaban.
+- [x] Hubungkan subjek pronominal dengan subjek nominal eksplisit dari giliran sebelumnya hanya jika acuannya tersedia.
+- [x] Sediakan reset konteks untuk memulai sesi baru.
+- [x] Uji percakapan multi-giliran, riwayat terbatas, rujukan yang jelas/tidak jelas, reset, dan input tidak valid.
+
+**Kriteria selesai:** sistem dapat mengelola konteks sesi sederhana, mempertahankan informasi relevan, dan tidak menebak rujukan yang tidak jelas. **Status: implementasi dan 11 test khusus Tahap 11 selesai; seluruh 221 test lulus pada CI commit `4f00c8a`.**
 
 ## Tahap 12 — Response Generator
 
