@@ -78,6 +78,14 @@ Verba `percaya` dapat digunakan tanpa objek (`Aku percaya.`) maupun dengan objek
 
 Daftar valensi merupakan aturan sintaksis, bukan penambahan entri kamus atau daftar bentuk turunan. Penambahan verba ke daftar harus disertai contoh dan pengujian; kamus tetap menjadi sumber lema dan POS. Verba yang belum diklasifikasikan tetap tidak boleh menerima O otomatis. Pengujian otomatis memeriksa seluruh anggota daftar, memastikan semua lemma ada dalam kamus dengan POS verba, dan memastikan daftar transitif/intransitif tidak tumpang tindih.
 
+## 4B. Konstruksi pasif beragen eksplisit
+
+Cakupan awal mendukung pola pasif **S-P-A**: pasien/subjek + verba berprefiks di- + frasa agen yang diperkenalkan oleh preposisi `oleh`. Contoh: `Surat ditulis oleh aku.`. Verba pasif hanya dikenali jika Morphological Analyzer memetakan bentuk di- tersebut ke lemma verba transitif yang ada di kamus.
+
+Pada interpretasi semantik, S pada konstruksi ini dipetakan sebagai pasien/objek, sedangkan frasa setelah `oleh` dipetakan sebagai pelaku/agen. Dengan demikian, `Aku tulis surat.` dan `Surat ditulis oleh aku.` dapat menghasilkan frame peran yang setara. Pasif tanpa agen eksplisit, misalnya `Surat ditulis.`, belum didukung penuh dan harus dilaporkan sebagai kecocokan sebagian; parser tidak boleh menganggap pasien sebagai pelaku.
+
+Cakupan ini tidak mengubah kamus atau POS dan tidak mencakup semua variasi pasif bahasa Indonesia.
+
 ## 5. Aturan negasi
 
 Negasi diperlakukan sebagai unsur yang memodifikasi predikat atau bagian predikat. Negator tidak menggantikan S, P, O, Pel, atau K.
