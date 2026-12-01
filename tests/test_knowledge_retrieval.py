@@ -60,6 +60,21 @@ class TestKnowledgeRetrieval(unittest.TestCase):
         self.assertEqual(hasil["status"], "tidak_ditemukan")
         self.assertIsNone(hasil["hasil"])
 
+    def test_hasil_imbang_dinyatakan_ambigu(self):
+        kb = {
+            "records": [
+                {"id": "a", "keywords": ["nlp"], "answer": "A", "source": {}},
+                {"id": "b", "keywords": ["nlp"], "answer": "B", "source": {}},
+            ]
+        }
+        hasil = cari_pengetahuan("NLP?", kb)
+        self.assertEqual(hasil["status"], "ambigu")
+        self.assertEqual(hasil["kandidat"], ["a", "b"])
+
+    def test_skor_di_bawah_ambang_tidak_ditemukan(self):
+        hasil = cari_pengetahuan("NLP proyek", self.kb, ambang=0.9)
+        self.assertEqual(hasil["status"], "tidak_ditemukan")
+
     def test_input_tidak_valid_ditolak(self):
         with self.assertRaises(TypeError):
             cari_pengetahuan(None, self.kb)
