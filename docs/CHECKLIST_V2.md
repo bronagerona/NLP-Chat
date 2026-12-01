@@ -111,7 +111,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 3.2.3 Tambahkan tes positif, kontrol negatif, parsial, unknown, pasif, eksistensial, dan regresi kontrak.
     - Kriteria terpenuhi: tes memeriksa struktur frame v2, ketidakpastian, sumber/provenance, dan kompatibilitas fungsi legacy; tidak mengklaim resolusi lintas giliran sebelum Dialog Manager dimigrasikan.
   - Bukti: `src/semantic_frame_v2.py`, `tests/test_semantic_frame_v2.py`, rekap `docs/REKAP_PENGUJIAN_V2.md`.
-  - CI kode: [46663800442](https://github.com/bronagerona/NLP-Chat/actions/runs/46663800442) — 352 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
+  - CI kode final: [46664072686](https://github.com/bronagerona/NLP-Chat/actions/runs/46664072686) — 352 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
   - CI rekap: [46663908086](https://github.com/bronagerona/NLP-Chat/actions/runs/46663908086) — completed/success.
   - Kriteria induk terpenuhi: frame v2 dapat dibentuk tanpa mengubah kontrak v1; tidak ada role atau entity ID yang ditebak; kamus dan KB/Retrieval tidak berubah.
 - [ ] 3.3 Perluas representasi negasi, modalitas, aspek/waktu, dan kuantifikasi berdasarkan pola yang didukung.
