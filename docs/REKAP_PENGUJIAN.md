@@ -327,3 +327,12 @@ Dialog Manager kini hanya memasok konteks topik/referen untuk pertanyaan eliptis
 Pengujian Dialog Manager dan Chatbot mencakup: topik tidak melompati pesan "Terima kasih"; pertanyaan eliptis setelah pesan perantara tidak menerima topik lama; pertanyaan lengkap memakai topik "tidur" dan bukan topik sebelumnya "makan". Dokumentasi aturan diperbarui pada `docs/DIALOG_MANAGER.md`.
 
 GitHub Actions untuk commit pengujian Chatbot `ffd0ad7d4efdea775a53d37deaa91bedaeec2af5`, workflow run [46611680048](https://github.com/bronagerona/NLP-Chat/actions/runs/46611680048), **completed / success**: validasi kamus lulus dan **303 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan batas pewarisan topik dicentang; item induk peningkatan pemahaman semantik dan konteks antargiliran tetap terbuka untuk audit lanjutan.
+
+
+## Tahap 18.4 — Perluasan korpus percakapan bebas (1 Desember 2026)
+
+Korpus `tests/data/percakapan_bebas.json` diperluas dari lima sesi/11 giliran menjadi **sembilan sesi/22 giliran**. Empat skenario baru menguji rujukan pronominal yang ambigu antara subjek dan objek, rantai pronomina dengan satu referen yang jelas, pemutusan referen setelah pesan perantara `Terima kasih.`, serta pertanyaan lengkap yang harus menggunakan predikatnya sendiri. Korpus tidak menyimpan respons baku; semua giliran tetap dijalankan melalui Chatbot.
+
+Validasi korpus kini menerima status `tidak_cocok` dan `tidak_tersedia` untuk merepresentasikan pesan yang memang tidak dapat dianalisis, dan keunikan teks diperiksa per sesi agar ujaran yang sama dapat muncul wajar di sesi berbeda. Assertion perilaku memeriksa hasil rujukan, kesinambungan rantai pronomina, pemutusan referen, dan topik pertanyaan. Dokumentasi evaluasi diperbarui.
+
+GitHub Actions untuk commit `401908d500ea0ad16ad8049b09c9197fd0eb4a5d`, workflow run [46611965220](https://github.com/bronagerona/NLP-Chat/actions/runs/46611965220), **completed / success**: validasi kamus lulus dan **305 test lulus, 0 gagal**. Kamus tetap 550 lema. Kriteria perluasan korpus Tahap 18.4 terpenuhi; tahap ini bukan rilis.
