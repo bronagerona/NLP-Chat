@@ -10,7 +10,7 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 - [x] Pengembangan lanjutan dicatat dalam v2 tanpa membuat Tahap 20 atau nomor tahap pengganti.
 - [x] Repository tetap menggunakan `main` sebagai sumber kebenaran; tidak membuat branch khusus untuk peta kerja ini.
 - [ ] Percakapan lanjutan harus dibangun dari hasil pipeline NLP dan konteks, bukan pemilihan dialog template berdasarkan intent.
-- [ ] Knowledge Base dan Retrieval diisolasi sepenuhnya dari runtime percakapan, termasuk sapaan/pembuka awal. Tidak ada pemanggilan, fallback, pencarian, atau pemilihan dialog dari KB.
+- [x] Knowledge Base dan Retrieval diisolasi sepenuhnya dari runtime percakapan, termasuk sapaan/pembuka awal. Tidak ada pemanggilan, fallback, pencarian, atau pemilihan dialog dari KB. (Audit call path dan tes otomatis lulus.)
 - [ ] Modul dan data Knowledge Base/Retrieval dipertahankan sebagai komponen legacy nonaktif; jangan dihapus tanpa audit dan persetujuan eksplisit.
 - [ ] Kamus `data/kamus.json` dipertahankan tepat 550 lema dan 12 POS; perubahan hanya melalui persetujuan eksplisit dan prosedur penerimaan lema.
 - [ ] Data semantik per lema, jika dikembangkan, harus menjadi lapisan leksikal-semantik terpisah; bukan menjejalkan definisi ke kamus POS atau menjadikan Knowledge Base mesin percakapan.
@@ -138,7 +138,7 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 
 - [ ] Audit kontrak data antar-modul dari Tokenizer hingga Response Generator; catat ketergantungan tersembunyi dan informasi yang hilang.
 - [ ] Pastikan pipeline utama menggunakan NLP dan konteks sebagai dasar percakapan lanjutan.
-- [ ] Audit semua call path Knowledge Base/Retrieval dan buktikan tidak ada jalur jawaban lanjutan yang menggunakannya.
+- [x] Audit semua call path Knowledge Base/Retrieval dan buktikan tidak ada jalur jawaban lanjutan yang menggunakannya. (Audit diperluas: tidak digunakan pada giliran pertama maupun lanjutan.)
 - [ ] Pertahankan modul KB/Retrieval secara terpisah sampai ada audit dan persetujuan khusus untuk perubahan.
 - [ ] Pastikan fallback, exception, input kosong, unknown, dan hasil parsial tidak merusak sesi.
 - [ ] Tambahkan uji integrasi end-to-end untuk kombinasi morfologi, sintaksis, semantik, konteks, dan realisasi respons.
@@ -199,7 +199,7 @@ Peta v2 adalah inventaris dan urutan kerja yang dapat berkembang, bukan janji ba
 
 ## Keputusan arsitektur: isolasi penuh Knowledge Base
 
-- [ ] Audit seluruh entry point/runtime call path dan tes regresi untuk memastikan Knowledge Base/Retrieval tidak digunakan pada giliran pertama maupun percakapan lanjutan.
+- [x] Audit seluruh entry point/runtime call path dan tes regresi untuk memastikan Knowledge Base/Retrieval tidak digunakan pada giliran pertama maupun percakapan lanjutan. (Tes AST pada modul runtime inti dan regresi perilaku lulus.)
   - Kriteria: tidak ada import/pemanggilan KB atau Retrieval pada runtime chatbot/response generator; sapaan awal juga dibentuk tanpa KB; tidak ada fallback ke dialog/answer record; tes otomatis menjaga batas isolasi.
   - Batas: jangan menghapus file, data, atau tes KB lama pada pekerjaan ini. Pertahankan sebagai komponen legacy nonaktif; perubahan/penghapusan terpisah memerlukan audit dan persetujuan.
   - Prinsip: percakapan dibangun oleh pipeline NLP dan kamus, bukan sistem dialog template.
