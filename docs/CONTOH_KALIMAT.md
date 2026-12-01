@@ -154,3 +154,14 @@ Contoh menggambarkan kegiatan rumah, sekolah, pekerjaan, dan interaksi sehari-ha
 Contoh memakai situasi sehari-hari di rumah, sekolah, dan lingkungan sekitar.
 
 **Status batch 7F:** 15 contoh ditambahkan. Total cakupan saat ini: 405 kata unik dari 500.
+
+
+## Batch 8 — konjungsi lanjutan
+
+**Cakupan:** 16 konjungsi yang belum memiliki contoh.
+
+`kemudian`, `serta`, `meskipun`, `walaupun`, `supaya`, `agar`, `bahwa`, `ketika`, `saat`, `setelah`, `sebelum`, `namun`, `sedangkan`, `padahal`, `maka`, dan `sementara`.
+
+Contoh memakai hubungan antarklausa yang umum dalam percakapan dan tulisan sehari-hari.
+
+**Status batch 8:** 16 contoh ditambahkan. Total cakupan saat ini: 421 kata unik dari 500.
