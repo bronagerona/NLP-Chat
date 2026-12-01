@@ -48,3 +48,8 @@ Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu 
 Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`. `tidak` dan `tak` didukung sebelum predikat verbal/adjektival; `belum` juga didukung sebelum predikat. `jangan` hanya didukung sebagai penanda larangan dalam pola perintah bertanda seru. Negasi ganda dan posisi negator yang tidak sesuai ditolak sebagai kecocokan penuh. 
 
 Daftar verba transitif adalah aturan valensi sintaksis pada parser, bukan entri atau daftar kata turunan di kamus. Cakupannya akan diperluas hanya melalui aturan yang terdokumentasi dan pengujian.
+
+
+## Korpus pengujian pipeline
+
+Kumpulan kalimat lintas modul disimpan terpisah dari kamus di `tests/data/kalimat_uji_pipeline.json` dan dijalankan oleh `tests/test_pipeline_corpus.py`. Cakupan serta cara menjalankannya dijelaskan di `docs/KORPUS_UJI.md`. Korpus menguji keluaran pipeline, termasuk bentuk berimbuhan yang dipetakan ke lemma kamus dan token tidak dikenal yang tidak boleh ditebak.
