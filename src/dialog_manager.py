@@ -106,7 +106,7 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
             ),
         }
 
-    if makna is None and intent == "pertanyaan":
+    if pertanyaan_eliptis:
         # Pertanyaan eliptis hanya mewarisi konteks dari giliran tepat sebelumnya.
         baru["rujukan_aktif"] = rujukan_sebelumnya
         baru["topik_aktif"] = list(topik_sebelumnya) if topik_sebelumnya else None
