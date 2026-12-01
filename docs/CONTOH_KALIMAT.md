@@ -66,3 +66,14 @@ Setiap kata memiliki minimal satu contoh kalimat. Kata `belas` dan `puluh` dicon
 Setiap kata memiliki minimal satu contoh dalam kalimat sehari-hari. Contoh disusun mengikuti satu POS kanonis per entri di kamus.
 
 **Status batch 4:** 25 contoh ditambahkan. Total cakupan saat ini: 117 kata unik dari 500.
+
+
+## Batch 5 — adverbia (kata keterangan)
+
+**Cakupan:** 46 kata baru.
+
+`tidak`, `bukan`, `jangan`, `belum`, `tak`, `nggak`, `gak`, `enggak`, `ga`, `sudah`, `masih`, `sangat`, `sekali`, `agak`, `cukup`, `terlalu`, `lebih`, `paling`, `juga`, `hanya`, `cuma`, `selalu`, `sering`, `jarang`, `kadang`, `pernah`, `segera`, `hampir`, `sekarang`, `nanti`, `tadi`, `kemarin`, `besok`, `lusa`, `dulu`, `kini`, `mungkin`, `pasti`, `tentu`, `memang`, `langsung`, `perlahan`, `lagi`, `pula`, `terus`, `sungguh`.
+
+Contoh menggunakan pemakaian sehari-hari dan mengikuti satu POS kanonis setiap kata di kamus. Variasi lisan seperti `nggak`, `gak`, dan `ga` tetap dicontohkan sebagai bentuk yang terdaftar secara terpisah.
+
+**Status batch 5:** 46 contoh ditambahkan. Total cakupan saat ini: 163 kata unik dari 500.
