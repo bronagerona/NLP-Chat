@@ -55,6 +55,26 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertNotIn("rule-based", hasil["respons"])
         self.assertNotIn("Sumber: README.md", hasil["respons"])
 
+    def test_pertanyaan_baru_direspons_tanpa_mengarang_fakta(self):
+        contoh = (
+            ("Bila kamu datang?", "waktu"),
+            ("Mengapa kamu tidur?", "alasan"),
+            ("Kenapa kamu tidur?", "alasan"),
+            ("Bagaimana kamu pergi?", "cara"),
+            ("Di mana kamu tidur?", "lokasi"),
+            ("Ke mana kamu pergi?", "tujuan"),
+            ("Dari mana kamu datang?", "asal"),
+        )
+        for teks, target in contoh:
+            with self.subTest(teks=teks):
+                hasil = Chatbot().kirim(teks)
+                self.assertEqual(hasil["parser"], "cocok")
+                self.assertEqual(hasil["semantik"], "lengkap")
+                self.assertEqual(hasil["intent"], "pertanyaan")
+                self.assertIn("tentang " + target, hasil["respons"])
+                self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
+                self.assertNotIn("Sumber:", hasil["respons"])
+
     def test_pesan_kosong_tidak_menambah_giliran(self):
         bot = Chatbot()
         hasil = bot.kirim("   ")
