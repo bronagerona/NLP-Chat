@@ -483,19 +483,19 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.4.1–6.4.4; laporan: [EVALUASI_KESETIAAN_RESPONS_V2.md](EVALUASI_KESETIAAN_RESPONS_V2.md). CI: [46764805732](https://github.com/bronagerona/NLP-Chat/actions/runs/46764805732) — sukses, 439 tes lulus, validasi kamus 550 lemma/12 POS.
 
 ### 7. Integrasi pipeline dan ketahanan sistem
-- [ ] 7.1 Audit kontrak input/output antar-modul dari Tokenizer sampai Response Generator.
-  - Kriteria: ketergantungan tersembunyi, field yang hilang, dan status error/parsial tercatat.
-- [ ] 7.1 Audit kontrak input/output antar-modul dari Tokenizer sampai Response Generator.
-  - [ ] 7.1.1 Inventarisasi antarmuka aktual seluruh modul runtime.
+- [x] 7.1 Audit kontrak input/output antar-modul dari Tokenizer sampai Response Generator.
+  - [x] 7.1.1 Inventarisasi antarmuka aktual seluruh modul runtime.
     - Kriteria: input, output, tipe data, field wajib/opsional, dan pemilik transformasi dicatat berdasarkan kode aktual.
-  - [ ] 7.1.2 Petakan aliran field dan dependensi antar-modul.
+  - [x] 7.1.2 Petakan aliran field dan dependensi antar-modul.
     - Kriteria: setiap field penting dapat ditelusuri dari sumber ke konsumen; tidak ada ketergantungan tersembunyi atau asumsi struktur yang tidak terdokumentasi.
-  - [ ] 7.1.3 Audit status sukses, parsial, unknown, tidak tersedia, klarifikasi, dan fragmen sosial.
+  - [x] 7.1.3 Audit status sukses, parsial, unknown, tidak tersedia, klarifikasi, dan fragmen sosial.
     - Kriteria: arti status antar-modul konsisten atau perbedaannya dinyatakan; alur null/empty/missing dibedakan.
-  - [ ] 7.1.4 Audit validasi input dan penanganan error antar-modul.
+  - [x] 7.1.4 Audit validasi input dan penanganan error antar-modul.
     - Kriteria: input invalid, field hilang, tipe salah, dan exception memiliki batas penanganan yang jelas; tidak ada kegagalan yang diam-diam diubah menjadi klaim pemahaman.
-  - [ ] 7.1.5 Susun laporan audit dan urutan perbaikan kontrak.
+  - [x] 7.1.5 Susun laporan audit dan urutan perbaikan kontrak.
     - Kriteria: temuan diklasifikasikan menurut dampak dan bukti; audit tidak mengubah runtime, kamus, atau KB/Retrieval.
+    - Laporan: [AUDIT_KONTRAK_INPUT_OUTPUT_V2.md](AUDIT_KONTRAK_INPUT_OUTPUT_V2.md); ringkasan: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.1. Temuan prioritas: envelope input kosong tidak konsisten; frame semantik tidak diekspos untuk game; dua pembacaan kamus dapat berbeda; validasi nested/zip lemma-POS/copy frame perlu diperkuat; tokenisasi Intent diulang; penanganan exception antarmuka terbatas.
+    - Audit bersifat baca-saja: tidak ada perubahan runtime, kamus, atau KB/Retrieval; kamus tetap 550 lemma/12 POS.
 - [ ] 7.2 Pastikan alur percakapan lanjutan menggunakan pipeline NLP dan konteks, bukan KB/Retrieval atau template dialog.
   - Kriteria: KB/Retrieval tetap terisolasi penuh dari runtime, termasuk sapaan; tidak ada fallback tersembunyi.
 - [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
