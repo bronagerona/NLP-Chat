@@ -34,9 +34,9 @@ class TestKnowledgeBase(unittest.TestCase):
         data = {
             "version": 1,
             "records": [
-                {"id": "sama", "title": "A", "keywords": ["a"], "answer": "A",
+                {"id": "sama", "title": "A", "category": "uji", "keywords": ["a"], "answer": "A",
                  "source": {"type": "repository", "path": "a", "description": "A"}},
-                {"id": "sama", "title": "B", "keywords": ["b"], "answer": "B",
+                {"id": "sama", "title": "B", "category": "uji", "keywords": ["b"], "answer": "B",
                  "source": {"type": "repository", "path": "b", "description": "B"}},
             ],
         }
