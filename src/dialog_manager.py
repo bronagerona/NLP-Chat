@@ -87,12 +87,12 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
 
     nomor = baru["giliran"] + 1
     konteks_terkait = None
-    if intent == "pertanyaan" and (baru.get("topik_aktif") or baru.get("rujukan_aktif")):
+    if intent == "pertanyaan" and (baru.get("topik_aktif") or rujukan_sebelumnya):
         konteks_terkait = {
             "topik": list(baru["topik_aktif"]) if baru.get("topik_aktif") else None,
-            "pelaku": dict(baru["rujukan_aktif"]["entitas"]) if baru.get("rujukan_aktif") else None,
+            "pelaku": dict(rujukan_sebelumnya["entitas"]) if rujukan_sebelumnya else None,
             "dari_giliran": (
-                baru["rujukan_aktif"]["giliran"] if baru.get("rujukan_aktif") else nomor - 1
+                rujukan_sebelumnya["giliran"] if rujukan_sebelumnya else nomor - 1
             ),
         }
     makna = _salin_makna(hasil_semantik.get("makna") if hasil_semantik else None)
