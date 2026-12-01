@@ -36,7 +36,8 @@ Hasil memiliki:
 - Ajakan: `Ayo pergi!` (P).
 - Pada pola perintah, penanda `jangan`, `tolong`, `mohon`, dan `ayo` dikelompokkan bersama predikat untuk menjaga label fungsi yang tersedia; POS kamus tidak diubah.
 - Kalimat majemuk setara dua klausa: `dan`, `atau`, dan `tetapi`; masing-masing klausa harus cocok dengan pola sederhana yang sudah didukung.
-- Kalimat majemuk bertingkat sebab: klausa utama diikuti `karena` dan klausa sebab.
+- Kalimat majemuk bertingkat sebab: klausa utama diikuti `karena` dan klausa sebab; koma opsional hanya boleh tepat sebelum `karena` pada cakupan awal.
+- Pada kalimat majemuk setara, koma opsional hanya boleh tepat sebelum konjungsi; koma di dalam klausa atau setelah konjungsi membuat hasil tidak cocok penuh.
 - Kalimat majemuk bertingkat syarat: `jika` atau `kalau` di awal, diikuti klausa syarat, koma, lalu klausa utama.
 - Hasil majemuk memakai pola `MAJEMUK` dan menyimpan analisis tiap klausa pada properti `klausa`; konjungsi dan hubungan antarklausa dicatat terpisah dari fungsi S/P/O/Pel/K.
 - Token `unknown` tidak dilewati atau ditebak.
