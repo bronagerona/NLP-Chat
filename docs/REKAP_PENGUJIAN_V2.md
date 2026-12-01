@@ -253,3 +253,5 @@ Perubahan:
 - Polaritas, operator/cakupan negasi, modalitas, aspek, waktu, kuantifikasi, sense, referensi, parse status, dan semantic status memiliki representasi terpisah. Null, daftar kosong, unknown, undetermined, ambiguous, partial, dan unavailable tidak disamakan.
 - Butir 1.4 dicentang setelah kontrak tertulis. Checkbox kosong pertama berikutnya adalah **1.5 — putuskan strategi kompatibilitas dan migrasi frame v1 ke v2**.
 - **Perubahan runtime/kamus/data sense:** tidak ada. **Test method baru:** 0. **Skor kualitas:** tidak dihitung. Keputusan desain tidak mengklaim bahwa Parser/Interpreter saat ini sudah menghasilkan schema v2.
+
+**Verifikasi CI butir 1.4:** commit checklist/rekap `be6fe49e0e375ec87e98e8280e4557bf7d0154a1` diuji pada workflow [46633570951](https://github.com/bronagerona/NLP-Chat/actions/runs/46633570951) — `completed / success`. Validasi leksikon dan seluruh unit test workflow lulus; tidak ada test method baru pada pekerjaan desain ini.
