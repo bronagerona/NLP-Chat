@@ -538,7 +538,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.4. CI: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — sukses, 449 tes lulus, validasi kamus 550 lemma/12 POS.
 
 ### 8. Pengujian interaktif percakapan melalui Termux
-- [ ] 8.1 Tetapkan skenario uji percakapan sehari-hari untuk karakter simulasi suami-istri.
+- [x] 8.1 Tetapkan skenario uji percakapan sehari-hari untuk karakter simulasi suami-istri.
   - [x] 8.1.1 Susun matriks skenario kehidupan sehari-hari.
     - Kriteria: ada skenario pembukaan, rutinitas/aktivitas, pertanyaan dan tanggapan, permintaan, perubahan topik, kesinambungan referen, salah paham/klarifikasi, fragmen sosial, dan multi-giliran.
     - Bukti: 10 situasi dan fokus evaluasi disusun tanpa kalimat target atau dialog skrip. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); ringkasan: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.1. Ini rancangan skenario, bukan hasil uji interaktif.
@@ -549,6 +549,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: tiap skenario dapat membedakan masalah tokenisasi/morfologi, Parser, semantik, konteks, dan realisasi; OOV/unknown diberi label eksplisit.
     - Bukti: 10 skenario dipetakan ke seluruh lapisan pipeline dan 9 kategori kegagalan (termasuk kontrak/integrasi); penyebab hanya ditetapkan dari bukti aktual. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.3.
   - [x] 8.1.4 Dokumentasikan matriks dan batas pengujian Termux.
+  - Kriteria induk terpenuhi: matriks 10 skenario, kondisi/tujuan/indikator lulus-gagal, pemetaan lapisan, dan batas pelaksanaan terdokumentasi. Bukti: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap bagian 8.1.1–8.1.4. CI dokumentasi: [46766799573](https://github.com/bronagerona/NLP-Chat/actions/runs/46766799573) — sukses.
     - Kriteria: skenario dapat dijalankan interaktif dengan input bebas; tidak ada dialog bank, skrip percakapan, template, atau fallback kalimat siap pakai.
     - Bukti: dokumen mencakup aturan input bebas, prasyarat CI sukses, larangan mengedit di Termux, pencatatan hasil aktual, alur bug kembali ke GitHub, dan batas belum adanya integrasi karakter/world state. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.4. Ini protokol, bukan hasil uji interaktif.
 - [ ] 8.2 Audit dan siapkan cara menjalankan NLP-Chat secara interaktif di Termux setelah CI kode terkait lulus.
