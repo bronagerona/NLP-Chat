@@ -87,25 +87,52 @@ def _kandidat_lemma(kata: str):
                 yield kandidat, label_prefiks + " + " + label_sufiks
 
 
-def _kandidat_klitik(kata: str, kamus: Mapping[str, str]):
-    """Hasilkan kandidat lemma setelah melepas klitik secara konservatif."""
+def _kandidat_klitik(kata: str):
+    """Hasilkan satu lapis kandidat setelah melepas klitik."""
     # Proklitik persona yang melekat pada verba: kubaca, kaubaca.
     for klitik, label in (("kau", "proklitik kau-"), ("ku", "proklitik ku-")):
         if kata.startswith(klitik) and len(kata) > len(klitik) + 1:
-            sisa = kata[len(klitik):]
-            if sisa in kamus:
-                yield sisa, label
-            for kandidat, aturan in _kandidat_lemma(sisa):
-                yield kandidat, label + " + " + aturan
+            yield kata[len(klitik):], label
 
     # Enklitik kepemilikan/objek: bukuku, rumahmu, membacanya.
     for klitik, label in (("nya", "enklitik -nya"), ("ku", "enklitik -ku"), ("mu", "enklitik -mu")):
         if kata.endswith(klitik) and len(kata) > len(klitik) + 1:
-            sisa = kata[:-len(klitik)]
-            if sisa in kamus:
-                yield sisa, label
-            for kandidat, aturan in _kandidat_lemma(sisa):
-                yield kandidat, label + " + " + aturan
+            yield kata[:-len(klitik)], label
+
+
+def _cari_lemma_berantai(kata: str, kamus: Mapping[str, str], maks_lapis: int = 3):
+    """Telusuri kombinasi imbuhan/klitik terbatas sampai lemma kamus ditemukan."""
+    antrean = [(kata, [], False, 0)]
+    sudah_dikunjungi = {kata}
+
+    while antrean:
+        bentuk, aturan_terpakai, memakai_klitik, lapis = antrean.pop(0)
+        if lapis >= maks_lapis:
+            continue
+
+        # Imbuhan diperiksa sebelum klitik pada setiap tingkat.
+        kandidat_berikutnya = [
+            (kandidat, aturan, False)
+            for kandidat, aturan in _kandidat_lemma(bentuk)
+        ]
+        kandidat_berikutnya.extend(
+            (kandidat, aturan, True)
+            for kandidat, aturan in _kandidat_klitik(bentuk)
+        )
+
+        for kandidat, aturan, klitik in kandidat_berikutnya:
+            if kandidat in kamus:
+                return kandidat, aturan_terpakai + [aturan], memakai_klitik or klitik
+            if kandidat not in sudah_dikunjungi and len(kandidat) < len(bentuk):
+                sudah_dikunjungi.add(kandidat)
+                antrean.append((
+                    kandidat,
+                    aturan_terpakai + [aturan],
+                    memakai_klitik or klitik,
+                    lapis + 1,
+                ))
+
+    return None
 
 def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
     """Cari lemma token melalui aturan imbuhan dan pencocokan kamus."""
@@ -137,31 +164,19 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
             "imbuhan": [],
         }
 
-    # Hanya token yang tidak cocok persis dengan kamus yang diuji sebagai
-    # bentuk berimbuhan. Kandidat tetap wajib cocok persis dengan lemma kamus.
-    for kandidat, aturan in _kandidat_lemma(token):
-        if kandidat in kamus:
-            return {
-                "kata": token,
-                "lemma": kandidat,
-                "pos": kamus[kandidat],
-                "status": "ditemukan",
-                "jenis": "kata_berimbuhan",
-                "imbuhan": [aturan],
-            }
-
-    # Klitik diuji setelah pola imbuhan biasa; hasilnya tetap harus cocok
-    # dengan lemma yang benar-benar tercatat di kamus.
-    for kandidat, aturan in _kandidat_klitik(token, kamus):
-        if kandidat in kamus:
-            return {
-                "kata": token,
-                "lemma": kandidat,
-                "pos": kamus[kandidat],
-                "status": "ditemukan",
-                "jenis": "kata_berklitik",
-                "imbuhan": [aturan],
-            }
+    # Telusuri beberapa lapis imbuhan/klitik. Setiap langkah harus
+    # mengurangi bentuk dan hasil akhir wajib cocok persis dengan kamus.
+    hasil_berantai = _cari_lemma_berantai(token, kamus)
+    if hasil_berantai is not None:
+        kandidat, aturan, memakai_klitik = hasil_berantai
+        return {
+            "kata": token,
+            "lemma": kandidat,
+            "pos": kamus[kandidat],
+            "status": "ditemukan",
+            "jenis": "kata_berklitik" if memakai_klitik else "kata_berimbuhan",
+            "imbuhan": aturan,
+        }
 
     return {
         "kata": token,
