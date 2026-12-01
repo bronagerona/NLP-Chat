@@ -2,7 +2,7 @@
 
 ## Prinsip
 
-- Kamus tetap berisi tepat 500 lema/kata dasar; bentuk berimbuhan atau bentuk ulang tidak ditambahkan ke kamus.
+- Kamus tetap berisi tepat 550 lema/kata dasar; bentuk berimbuhan atau bentuk ulang tidak ditambahkan ke kamus.
 - Setiap kandidat hasil analisis harus cocok persis dengan entri kamus sebelum diterima.
 - POS hasil analisis selalu diambil dari satu label POS lemma di kamus.
 - Jika tidak ada kandidat yang cocok, token tetap `unknown`; analyzer tidak menebak.
@@ -25,7 +25,7 @@ Bentuk yang belum didukung tidak boleh dipaksakan menjadi lemma. Pada `sayur-may
 ## Pencegahan false positive
 
 - Kecocokan utuh dengan entri kamus selalu diprioritaskan sebelum aturan imbuhan.
-- Seluruh 500 entri kamus diuji dan harus tetap menghasilkan dirinya sendiri sebagai lemma dengan status `kata_dasar`.
+- Seluruh 550 entri kamus diuji dan harus tetap menghasilkan dirinya sendiri sebagai lemma dengan status `kata_dasar`.
 - Kata mandiri yang kebetulan diawali rangkaian mirip prefiks atau diakhiri rangkaian mirip sufiks tidak boleh dipotong jika cocok persis dengan kamus.
 - Jika token tidak cocok dengan kamus dan tidak memiliki kandidat lemma yang terverifikasi, hasilnya tetap `unknown`.
 
