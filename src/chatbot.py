@@ -1,6 +1,6 @@
 """Pipeline percakapan NLP-Chat yang menghubungkan seluruh modul inti."""
 
-from main import muat_kamus
+from main import muat_kamus, muat_record_kamus
 from src.dialog_manager import konteks_baru, kelola_dialog, reset_konteks
 from src.intent_recognition import kenali_intent
 from src.parser import parse_teks
@@ -12,6 +12,7 @@ class Chatbot:
     """Satu sesi chatbot; antarmuka terminal berada di modul terpisah."""
 
     def __init__(self, kamus=None):
+        self.record_kamus = muat_record_kamus()
         self.kamus = kamus if kamus is not None else muat_kamus()
         self.konteks = konteks_baru()
 
@@ -22,7 +23,7 @@ class Chatbot:
             return {"respons": "Pesanmu masih kosong. Silakan ketik sesuatu.", "status": "input_kosong"}
 
         hasil_parser = parse_teks(teks, self.kamus)
-        hasil_semantik = interpretasi_semantik(hasil_parser)
+        hasil_semantik = interpretasi_semantik(hasil_parser, self.record_kamus)
         hasil_intent = kenali_intent(
             teks, hasil_parser, hasil_semantik, giliran=self.konteks["giliran"]
         )
