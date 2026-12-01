@@ -165,3 +165,14 @@ Contoh memakai situasi sehari-hari di rumah, sekolah, dan lingkungan sekitar.
 Contoh memakai hubungan antarklausa yang umum dalam percakapan dan tulisan sehari-hari.
 
 **Status batch 8:** 16 contoh ditambahkan. Total cakupan saat ini: 421 kata unik dari 500.
+
+
+## Batch 9 — nomina (kata benda), bagian 1
+
+**Cakupan:** 30 nomina pertama dari daftar yang belum memiliki contoh.
+
+`kasih`, `siang`, `malam`, `rumah`, `buku`, `nasi`, `nama`, `orang`, `anak`, `ibu`, `bapak`, `ayah`, `mama`, `papa`, `adik`, `kakak`, `teman`, `guru`, `murid`, `sekolah`, `kampus`, `kantor`, `pasar`, `toko`, `kota`, `desa`, `negara`, `dunia`, `bumi`, dan `langit`.
+
+Contoh dibuat sebagai kalimat sehari-hari, bukan template dialog.
+
+**Status batch 9:** 30 contoh ditambahkan. Total cakupan saat ini: 451 kata unik dari 500.
