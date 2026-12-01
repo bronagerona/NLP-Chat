@@ -71,7 +71,8 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_parser.py` | 8 | 55 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
-| `tests/test_lexicon_admission.py` | Persiapan | 10 |\n| `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
+| `tests/test_lexicon_admission.py` | Persiapan | 10 |
+| `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
 | **Total** | | **172** |
 
 ## Cara memperbarui rekap
