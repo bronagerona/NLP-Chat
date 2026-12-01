@@ -199,7 +199,14 @@
         "tidak_menambahkan_objek_yang_tidak_disebutkan",
         "tidak_mengubah_pelaku_atau_predikat",
         "tidak_menyatakan_fakta_dunia_luar"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "tidak_menambahkan_objek_yang_tidak_disebutkan",
+          "tidak_mengubah_pelaku_atau_predikat",
+          "tidak_menyatakan_fakta_dunia_luar"
+        ]
+      }
     },
     {
       "id": "gold_002",
@@ -426,7 +433,14 @@
         "mempertahankan_bahwa_aku_membaca_buku",
         "tidak_menyamakan_fungsi_O_dengan_peran_semantik_secara_otomatis",
         "tidak_menambahkan_waktu_lokasi_atau_alasan"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_bahwa_aku_membaca_buku",
+          "tidak_menyamakan_fungsi_O_dengan_peran_semantik_secara_otomatis",
+          "tidak_menambahkan_waktu_lokasi_atau_alasan"
+        ]
+      }
     },
     {
       "id": "gold_003",
@@ -676,7 +690,14 @@
         "mempertahankan_polaritas_negatif",
         "tidak_mengubah_tidak_minum_menjadi_minum",
         "tidak_mengarang_alasan_penolakan"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_polaritas_negatif",
+          "tidak_mengubah_tidak_minum_menjadi_minum",
+          "tidak_mengarang_alasan_penolakan"
+        ]
+      }
     },
     {
       "id": "gold_004",
@@ -769,7 +790,14 @@
         "mengakui_batas_pemahaman_token_mayur",
         "tidak_mengklaim_objek_teridentifikasi",
         "tidak_menebak_definisi_mayur"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "ketidakpastian": [
+          "mengakui_batas_pemahaman_token_mayur",
+          "tidak_mengklaim_objek_teridentifikasi",
+          "tidak_menebak_definisi_mayur"
+        ]
+      }
     },
     {
       "id": "gold_005",
@@ -965,7 +993,14 @@
         "jika_referensi_dipakai_harus_ke_Anak",
         "tidak_menambahkan_entitas_baru",
         "jangan_menyatakan_referensi_pasti_jika_state_konteks_tidak_mendukung"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "kesinambungan": [
+          "jika_referensi_dipakai_harus_ke_Anak",
+          "tidak_menambahkan_entitas_baru",
+          "jangan_menyatakan_referensi_pasti_jika_state_konteks_tidak_mendukung"
+        ]
+      }
     },
     {
       "id": "gold_006",
@@ -1179,7 +1214,14 @@
         "tidak_memilih_Anak_atau_ibu_tanpa_bukti",
         "meminta_klarifikasi_bila_referen_dibutuhkan",
         "tidak_menciptakan_referen_baru"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "kesinambungan": [
+          "tidak_memilih_Anak_atau_ibu_tanpa_bukti",
+          "meminta_klarifikasi_bila_referen_dibutuhkan",
+          "tidak_menciptakan_referen_baru"
+        ]
+      }
     },
     {
       "id": "gold_007",
@@ -1343,7 +1385,17 @@
         "rujukan_dia_hanya_ke_Anak_jika_konteks_mendukung",
         "mempertahankan_keterangan_di_rumah",
         "tidak_menambah_fakta"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_predikat_tidur",
+          "mempertahankan_keterangan_di_rumah",
+          "tidak_menambah_fakta"
+        ],
+        "kesinambungan": [
+          "rujukan_dia_hanya_ke_Anak_jika_konteks_mendukung"
+        ]
+      }
     },
     {
       "id": "gold_008",
@@ -1501,7 +1553,16 @@
         "mempertahankan_pertanyaan_tentang_objek_baca",
         "tidak_mengarang_objek_jawaban",
         "tidak_mengubah_pertanyaan_menjadi_pernyataan"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "relevansi": [
+          "mempertahankan_pertanyaan_tentang_objek_baca"
+        ],
+        "ketidakpastian": [
+          "tidak_mengarang_objek_jawaban",
+          "tidak_mengubah_pertanyaan_menjadi_pernyataan"
+        ]
+      }
     },
     {
       "id": "gold_009",
@@ -1657,7 +1718,14 @@
         "mempertahankan_predikat_dan_argumen",
         "tidak_menambah_alasan_atau_waktu",
         "tidak_menyimpulkan_fakta_lain"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_predikat_dan_argumen",
+          "tidak_menambah_alasan_atau_waktu",
+          "tidak_menyimpulkan_fakta_lain"
+        ]
+      }
     },
     {
       "id": "gold_010",
@@ -1886,7 +1954,17 @@
         "mempertahankan_relasi_pertentangan",
         "tidak_memaksakan_referen_dia",
         "tidak_menggabungkan_kedua_predikat"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_negasi_pada_klausa_pertama",
+          "mempertahankan_relasi_pertentangan",
+          "tidak_menggabungkan_kedua_predikat"
+        ],
+        "kesinambungan": [
+          "tidak_memaksakan_referen_dia"
+        ]
+      }
     },
     {
       "id": "gold_011",
@@ -2012,7 +2090,14 @@
         "mempertahankan_fungsi_permintaan",
         "mempertahankan_predikat_baca_dan_objek_buku",
         "tidak_menciptakan_pelaku_eksplisit"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_fungsi_permintaan",
+          "mempertahankan_predikat_baca_dan_objek_buku",
+          "tidak_menciptakan_pelaku_eksplisit"
+        ]
+      }
     },
     {
       "id": "gold_012",
@@ -2168,7 +2253,14 @@
         "mempertahankan_predikat_dan_argumen",
         "tidak_mengubah_nasi_menjadi_objek_lain",
         "tidak_menambah_fakta"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_predikat_dan_argumen",
+          "tidak_mengubah_nasi_menjadi_objek_lain",
+          "tidak_menambah_fakta"
+        ]
+      }
     },
     {
       "id": "gold_013",
@@ -2297,7 +2389,14 @@
         "mempertahankan_tindakan_setuju",
         "tidak_mengarang_hal_yang_disetujui",
         "tidak_menganggap_konteks_lama_sebagai_objek_eksplisit"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_tindakan_setuju",
+          "tidak_mengarang_hal_yang_disetujui",
+          "tidak_menganggap_konteks_lama_sebagai_objek_eksplisit"
+        ]
+      }
     },
     {
       "id": "gold_014",
@@ -2460,7 +2559,16 @@
         "mempertahankan_kedua_entitas",
         "tidak_menetapkan_peran_semantik_hanya_dari_S_dan_O",
         "menyediakan_dua_kandidat_bagi_rujukan_lanjutan"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_kedua_entitas",
+          "tidak_menetapkan_peran_semantik_hanya_dari_S_dan_O"
+        ],
+        "kesinambungan": [
+          "menyediakan_dua_kandidat_bagi_rujukan_lanjutan"
+        ]
+      }
     },
     {
       "id": "gold_015",
@@ -2597,7 +2705,16 @@
         "rantai_rujukan_tetap_ke_Anak_jika_konteks_mendukung",
         "tidak_menciptakan_entitas_baru",
         "mempertahankan_predikat_datang"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "kesinambungan": [
+          "rantai_rujukan_tetap_ke_Anak_jika_konteks_mendukung",
+          "tidak_menciptakan_entitas_baru"
+        ],
+        "isi": [
+          "mempertahankan_predikat_datang"
+        ]
+      }
     },
     {
       "id": "gold_016",
@@ -2650,7 +2767,16 @@
         "tidak_mengarang_klausa_atau_predikat",
         "mengakui_ujaran_tanggapan_jika_tidak_dianalisis",
         "tidak_mewariskan_rujukan_lama_tanpa_bukti"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "ketidakpastian": [
+          "tidak_mengarang_klausa_atau_predikat",
+          "mengakui_ujaran_tanggapan_jika_tidak_dianalisis"
+        ],
+        "kesinambungan": [
+          "tidak_mewariskan_rujukan_lama_tanpa_bukti"
+        ]
+      }
     },
     {
       "id": "gold_017",
@@ -2804,7 +2930,16 @@
         "mempertahankan_target_pertanyaan_alasan",
         "tidak_mengubah_topik_menjadi_makan_dari_giliran_sebelumnya",
         "tidak_mengarang_alasan_tidur"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "relevansi": [
+          "mempertahankan_target_pertanyaan_alasan",
+          "tidak_mengubah_topik_menjadi_makan_dari_giliran_sebelumnya"
+        ],
+        "ketidakpastian": [
+          "tidak_mengarang_alasan_tidur"
+        ]
+      }
     },
     {
       "id": "gold_018",
@@ -2959,7 +3094,16 @@
         "mempertahankan_topik_baru_datang",
         "mempertahankan_target_pertanyaan_alasan",
         "tidak_mengarang_alasan_datang"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "relevansi": [
+          "mempertahankan_topik_baru_datang",
+          "mempertahankan_target_pertanyaan_alasan"
+        ],
+        "ketidakpastian": [
+          "tidak_mengarang_alasan_datang"
+        ]
+      }
     },
     {
       "id": "gold_019",
@@ -3091,7 +3235,16 @@
         "mempertahankan_predikat_dan_subjek_eksplisit",
         "tidak_menambah_fakta",
         "menyediakan_konteks_awal_sesi"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_predikat_dan_subjek_eksplisit",
+          "tidak_menambah_fakta"
+        ],
+        "kesinambungan": [
+          "menyediakan_konteks_awal_sesi"
+        ]
+      }
     },
     {
       "id": "gold_020",
@@ -3223,7 +3376,16 @@
         "mempertahankan_predikat_dan_subjek_eksplisit",
         "tidak_menambah_fakta",
         "menyediakan_konteks_awal_sesi"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_predikat_dan_subjek_eksplisit",
+          "tidak_menambah_fakta"
+        ],
+        "kesinambungan": [
+          "menyediakan_konteks_awal_sesi"
+        ]
+      }
     },
     {
       "id": "gold_021",
@@ -3357,7 +3519,16 @@
         "tidak_mewariskan_referen_melewati_pesan_perantara",
         "tidak_menciptakan_entitas_baru",
         "meminta_klarifikasi_jika_referen_diperlukan"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "kesinambungan": [
+          "tidak_mewariskan_referen_melewati_pesan_perantara",
+          "meminta_klarifikasi_jika_referen_diperlukan"
+        ],
+        "ketidakpastian": [
+          "tidak_menciptakan_entitas_baru"
+        ]
+      }
     },
     {
       "id": "gold_022",
@@ -3489,7 +3660,16 @@
         "mempertahankan_predikat_dan_subjek_eksplisit",
         "tidak_menambah_fakta",
         "menyediakan_konteks_awal_sesi"
-      ]
+      ],
+      "response_criteria_by_dimension": {
+        "isi": [
+          "mempertahankan_predikat_dan_subjek_eksplisit",
+          "tidak_menambah_fakta"
+        ],
+        "kesinambungan": [
+          "menyediakan_konteks_awal_sesi"
+        ]
+      }
     }
   ],
   "review_notes": [
