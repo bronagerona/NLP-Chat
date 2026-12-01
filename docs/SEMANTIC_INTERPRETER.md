@@ -36,6 +36,10 @@ Pertanyaan jumlah dari pola objek `berapa + nomina` menghasilkan target `jumlah`
 
 Pronomina seperti `dia` dan `mereka` disimpan sebagai `rujukan_pronominal` dengan status `belum_ditentukan`. Modul ini belum memiliki konteks dialog untuk menyelesaikan siapa referennya.
 
+## Pelengkap verbal pada verba modal
+
+Untuk pola modal S-P-Pel seperti `Aku ingin tidur.`, unsur P memuat modal (`ingin`) dan Pel memuat verba pelengkap (`tidur`). Pelengkap verbal direpresentasikan dengan `jenis: "pelengkap_verbal"` dan `status_rujukan: "bukan_rujukan"`; ia tidak disalahartikan sebagai entitas nominal atau objek. Pelengkap nominal yang didukung untuk `ingin`, `mau`, dan `perlu` tetap direpresentasikan sebagai entitas nominal pada peran Pel.
+
 ## Konstruksi pasif
 
 Untuk hasil parser dengan `suara: pasif`, unsur S diperlakukan sebagai pasien dan unsur A (frasa `oleh`) diperlakukan sebagai pelaku. Frame semantik menormalkan peran tersebut menjadi `pelaku` dan `objek`, serta mempertahankan penanda `suara: pasif`. Karena itu, pasangan aktif `Aku tulis surat.` dan pasif `Surat ditulis oleh aku.` menghasilkan peran semantik yang setara. Pasif tanpa agen eksplisit tetap parsial dan tidak diberi pelaku rekaan.
