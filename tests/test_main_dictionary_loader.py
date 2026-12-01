@@ -18,8 +18,8 @@ class MainDictionaryLoaderTests(unittest.TestCase):
 
     def test_migrasi_mempertahankan_30_gloss_dan_menyisakan_520_null(self):
         records = muat_record_kamus()
-        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 530)
-        self.assertEqual(sum(record["makna"] is None for record in records.values()), 20)
+        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 550)
+        self.assertEqual(sum(record["makna"] is None for record in records.values()), 0)
         self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
         self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
         self.assertEqual(records["apabila"]["makna"], "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.")
@@ -36,6 +36,13 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertEqual(records["minggu"]["makna"], "Jangka waktu tujuh hari berturut-turut.")
         self.assertEqual(records["antar"]["makna"], "Membawa atau mengirim seseorang atau sesuatu ke tempat tujuan.")
         self.assertEqual(records["bola"]["makna"], "Benda berbentuk bulat yang digunakan dalam berbagai permainan.")
+        self.assertEqual(records["unduh"]["makna"], "Mengambil atau memindahkan berkas atau data dari sistem lain ke perangkat sendiri.")
+        self.assertEqual(records["sekalipun"]["makna"], "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi meskipun ada keadaan yang berlawanan.")
+        self.assertTrue(all(records[lemma]["makna"] for lemma in (
+            "unduh", "unggah", "periksa", "rancang", "susul", "tukar", "buru", "panjat",
+            "gulung", "selam", "licin", "tajam", "tumpul", "sibuk", "ramah", "kelak",
+            "barangkali", "justru", "melainkan", "sekalipun",
+        )))
         self.assertEqual(records["hapus"]["makna"], "Menghilangkan tulisan, tanda, atau data dari suatu permukaan atau media.")
         self.assertTrue(all(records[lemma]["makna"] for lemma in (
             "cukur", "sikat", "rakit", "bongkar", "pasang", "cabut", "ikat", "korek",
