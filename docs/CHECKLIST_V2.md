@@ -1,256 +1,144 @@
 # Checklist Pengembangan NLP-Chat v2
-## Peta Pengembangan Sistem NLP dan Percakapan
-
-Dokumen ini adalah peta kerja lanjutan setelah pekerjaan awal yang tercatat pada `docs/CHECKLIST.md`. **V2 tidak menggunakan nomor tahap baru**. Pengembangan dikelompokkan berdasarkan subsistem dan masalah yang perlu dituntaskan; urutan kerja ditentukan dari audit, ketergantungan teknis, dan bukti kegagalan pengujian.
-
-Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat di sini. Setiap pekerjaan baru atau perbaikan tambahan wajib ditambahkan sebagai butir checklist **sebelum implementasi**. Butir hanya boleh dicentang setelah implementasi selesai dan kriteria penerimaan serta CI terkait lulus.
-
-## Urutan kerja yang disepakati
-
-Checklist ini memiliki dua lapisan yang berbeda:
-- **Urutan prioritas** di bawah menentukan pekerjaan yang dikerjakan berikutnya berdasarkan ketergantungan.
-- **Peta subsistem** A–J di bawah menyimpan seluruh ruang lingkup, kriteria penerimaan, dan backlog teknis. Huruf bagian adalah pengelompokan, bukan urutan tahap atau rilis.
-
-| Urutan | Fokus kerja | Mengacu ke | Ketergantungan / alasan |
-|---:|---|---|---|
-| 0 | Tata kelola, baseline, dan isolasi KB | Prinsip; H; Riwayat selesai | Batas arsitektur dan baseline harus jelas sebelum perubahan |
-| 1 | Evaluasi dan anotasi gold | G | Siapkan cara mengukur perubahan sebelum mengubah perilaku sistem |
-| 2 | Finalisasi kontrak frame dan rancangan data semantik leksikal | A dan B | Sepakati struktur data sebelum implementasi |
-| 3 | Pengembangan Semantic Interpreter | B | Bergantung pada kontrak frame dan data semantik yang disetujui |
-| 4 | Pengembangan Dialog Manager | E | Menggunakan frame dan status rujukan yang konsisten |
-| 5 | Pengembangan Response Generator | F | Merealisasikan frame/konteks yang telah stabil |
-| 6 | Perluasan Parser dan Morphological Analyzer berbasis kegagalan korpus | C dan D | Perubahan harus terukur dengan anotasi/evaluasi; boleh dilakukan per kasus yang terisolasi |
-| 7 | Integrasi pipeline dan penguatan end-to-end | H | Setelah kontrak antar-modul dan perilaku inti stabil |
-| 8 | Sinkronisasi dokumentasi | I | Mengikuti hasil implementasi dan CI, bukan mendahului |
-| 9 | Evaluasi kebutuhan ekspansi kamus | J | Paling akhir; hanya jika bukti menunjukkan lema memang hilang |
-
-**Pekerjaan aktif terdekat:** menyelesaikan peninjauan linguistik dan keputusan desain frame/data semantik, sambil mematangkan anotasi gold. Dataset gold saat ini masih draf; tes integritas yang lulus belum berarti anotasi sudah menjadi gold final.
-
-## Prinsip tetap proyek
-
-- Pengembangan lanjutan dicatat dalam v2 tanpa membuat Tahap 20 atau nomor tahap pengganti.
-- Repository tetap menggunakan `main` sebagai sumber kebenaran; tidak membuat branch khusus untuk peta kerja ini.
-- Percakapan lanjutan harus dibangun dari hasil pipeline NLP dan konteks, bukan pemilihan dialog template berdasarkan intent.
-- Knowledge Base dan Retrieval diisolasi sepenuhnya dari runtime percakapan, termasuk sapaan/pembuka awal. Tidak ada pemanggilan, fallback, pencarian, atau pemilihan dialog dari KB. (Audit call path dan tes otomatis lulus.)
-- Modul dan data Knowledge Base/Retrieval dipertahankan sebagai komponen legacy nonaktif; jangan dihapus tanpa audit dan persetujuan eksplisit.
-- Kamus `data/kamus.json` dipertahankan tepat 550 lema dan 12 POS; perubahan hanya melalui persetujuan eksplisit dan prosedur penerimaan lema.
-- Data semantik per lema, jika dikembangkan, harus menjadi lapisan leksikal-semantik terpisah; bukan menjejalkan definisi ke kamus POS atau menjadikan Knowledge Base mesin percakapan.
-- Token, makna, relasi, dan fakta yang tidak didukung data/aturan tidak boleh ditebak. Sistem harus mempertahankan status parsial/tidak diketahui atau meminta klarifikasi.
-- Setiap perubahan kode disertai uji unit/integrasi/regresi yang relevan dan diverifikasi melalui GitHub Actions sebelum dinyatakan selesai.
-- Setiap hasil pengujian dicatat di `docs/REKAP_PENGUJIAN_V2.md`; jumlah test method, jumlah test yang dieksekusi, dan hasil CI tidak boleh dicampuradukkan.
-
-## Status awal peta v2
-
-- [x] Buat peta pengembangan v2 yang tidak bergantung pada nomor tahap.
-- [x] Pisahkan daftar pekerjaan sistem dari rekap hasil pengujian.
-- [x] Lakukan baseline ulang atas branch `main`: commit, jumlah test method aktual, jumlah test yang dieksekusi, dan status CI terbaru.
-- [x] Cocokkan seluruh butir v2 dengan implementasi aktual melalui audit baca-saja; temuan dan batas audit dicatat dalam `docs/AUDIT_PENGEMBANGAN_V2.md`.
-- [x] Buat laporan audit pengembangan v2 beserta rekomendasi prioritas di `docs/AUDIT_PENGEMBANGAN_V2.md`.
-
-## Riwayat pekerjaan dan keputusan yang sudah diselesaikan
-
-### Baseline dan audit awal
-- [x] Membuat checklist v2 dan rekap pengujian terpisah; tidak membuat Tahap 20.
-- [x] Audit baca-saja arsitektur, pipeline, cakupan kamus, dan area pengembangan; hasil ada di `docs/AUDIT_PENGEMBANGAN_V2.md`.
-- [x] Menyusun protokol evaluasi kualitas; belum ada klaim skor kualitas.
-- [x] Menyusun draf rancangan frame semantik v2 dan skema data semantik leksikal; belum disetujui sebagai spesifikasi implementasi.
-
-### Isolasi Knowledge Base
-- [x] Mengisolasi Knowledge Base/Retrieval dari runtime percakapan, termasuk sapaan awal; menambahkan tes guard. File/data/tes KB dipertahankan sebagai legacy nonaktif.
-- [x] Memperbarui dokumentasi arsitektur dan rekap untuk keputusan isolasi penuh.
-
-### Anotasi gold dan integritas data evaluasi
-- [x] Membuat enam record anotasi gold awal dari korpus; dataset tetap draf.
-- [x] Mengaudit dan merevisi label yang belum didukung; fungsi sintaksis dipisahkan dari peran semantik dan negasi dipisahkan dari predikat leksikal.
-- [x] Menambahkan enam metode tes integritas dataset dan kesesuaian status/fungsi sintaksis terhadap Parser aktual.
-- [x] Memperbaiki gold_004 agar sesuai keluaran Parser parsial; tidak mengubah Parser/runtime.
-
-Laporan audit anotasi: `docs/TINJAUAN_ANOTASI_GOLD_V2.md`.
-- [x] Merapikan struktur checklist v2: urutan prioritas diletakkan di awal; prinsip tetap dipisahkan dari item kerja; pekerjaan selesai dipindahkan ke riwayat; backlog tetap dikelompokkan per subsistem.
-
-## A. Fondasi semantik leksikal
-
-**Tujuan:** membuat sistem memiliki representasi makna kata yang dapat dipakai secara komposisional oleh pipeline, tanpa mengubah kamus lema+POS yang sekarang.
-
-- [ ] Audit kebutuhan makna leksikal pada 550 lema berdasarkan contoh percakapan dan kegagalan nyata; jangan mengisi makna secara massal tanpa spesifikasi.
-- [x] Buat dokumen rancangan skema data semantik leksikal terpisah dari `data/kamus.json` dan Knowledge Base; tetapkan struktur sense, identitas, kelas semantik, dan status verifikasi. (Draf ditinjau; persetujuan implementasi masih terpisah.)
-- [ ] Tetapkan jenis informasi yang boleh disimpan: sense/makna, kelas semantik, pola valensi atau kerangka argumen, pembatasan pemakaian, dan relasi leksikal bila memang diperlukan.
-- [ ] Tetapkan aturan identitas lema, kemungkinan banyak sense, ambiguitas, dan status data yang belum diverifikasi.
-- [ ] Tetapkan kontrak akses data semantik untuk Morphological Analyzer, Parser, Semantic Interpreter, dan Response Generator; setiap modul hanya menerima informasi yang dibutuhkannya.
-- [ ] Buat prototipe terbatas pada sampel lema yang dipilih dari kasus uji; jangan mengubah 550 entri kamus.
-- [ ] Uji bahwa data semantik membantu interpretasi kalimat dan tidak otomatis menghasilkan fakta dunia nyata yang tidak tersedia.
-- [ ] Dokumentasikan skema, validasi, batas cakupan, dan contoh di dokumen khusus.
-
-**Kriteria penerimaan:** skema terpisah, tervalidasi, memiliki sampel terkurasi, dipakai melalui kontrak yang jelas, tidak mengubah kamus/KB, dan terbukti meningkatkan hasil uji semantik tanpa menebak.
-
-## B. Semantic Interpreter
-
-## Pekerjaan tinjauan desain semantik (sebelum spesifikasi final)
-
-- [x] Tinjau rancangan frame semantik dan skema semantik leksikal v2 untuk konsistensi lintas modul; tetapkan keputusan desain yang aman untuk dijadikan spesifikasi, serta catat keputusan yang masih membutuhkan bukti linguistik.
-  - Kriteria: fungsi sintaksis, peran semantik, dan rujukan wacana dipisahkan; struktur klausa dan relasi antarklausa tidak hilang; status unknown/ambigu/parsial eksplisit; data semantik leksikal tidak menjadi KB atau mesin jawaban; kompatibilitas frame v1 dan migrasi dijelaskan.
-  - Batas: pekerjaan ini hanya mematangkan dokumen desain. Tidak mengubah kode, kamus 550 lema, atau Knowledge Base.
-
-**Tujuan:** meningkatkan ketepatan pemetaan struktur sintaksis menjadi representasi makna.
-
-- [ ] Audit frame semantik saat ini: aktor, predikat, objek, pelengkap, keterangan, polaritas, modalitas, jenis ujaran, dan relasi antarklausa.
-- [ ] Identifikasi informasi sintaksis yang hilang atau berubah ketika parser mengirim hasil ke Semantic Interpreter.
-- [x] Buat dokumen spesifikasi kontrak frame semantik: inventaris field saat ini, asal informasi, pemisahan fungsi sintaksis dari peran semantik, dan aturan kompatibilitas. (Draf ditinjau; persetujuan implementasi masih terpisah.)
-- [ ] Definisikan representasi peran semantik yang konsisten dan bedakan fungsi sintaksis dari peran semantik.
-- [ ] Perluas penanganan negasi, modalitas, aspek/waktu, kuantifikasi, dan cakupan negasi berdasarkan pola yang benar-benar didukung.
-- [ ] Perluas interpretasi relasi antarklausa dan pertahankan hubungan antarperistiwa tanpa meratakannya menjadi satu predikat.
-- [ ] Tetapkan penanganan ambiguitas: beberapa interpretasi, interpretasi parsial, atau tidak diketahui; jangan memilih referen/makna tanpa bukti.
-- [ ] Integrasikan data semantik leksikal setelah skemanya disetujui.
-- [ ] Tambahkan uji positif, negatif, ambigu, parsial, dan regresi untuk setiap kemampuan baru.
-
-**Kriteria penerimaan:** frame mempertahankan informasi penting dari parser, membedakan fungsi sintaksis/peran semantik, dan memberi status eksplisit pada ambiguitas atau informasi yang tidak tersedia.
-
-## C. Parser dan cakupan tata bahasa
-
-**Tujuan:** memperluas pemahaman struktur kalimat alami secara terukur, bukan sekadar menambah daftar pola tanpa bukti.
-
-- [ ] Audit pola parser yang sudah didukung dan daftar pola yang masih parsial/tidak didukung; sinkronkan dokumentasi dengan implementasi aktual.
-- [ ] Buat inventaris korpus untuk frasa nomina yang lebih kompleks, pewatas, numeralia, preposisi, dan urutan unsur.
-- [ ] Evaluasi variasi urutan kalimat dan inversi yang umum; tetapkan pola yang didukung serta batasnya.
-- [ ] Kembangkan analisis kalimat majemuk lebih dari dua klausa dan relasi klausa bertingkat secara bertahap.
-- [ ] Evaluasi konstruksi pasif, termasuk pasif tanpa agen eksplisit, tanpa mengubah hasil parsial menjadi analisis lengkap secara keliru.
-- [ ] Kembangkan pertanyaan yang belum tercakup, termasuk pertanyaan dengan frasa panjang dan unsur yang berpindah posisi.
-- [ ] Evaluasi elipsis dan fragmen percakapan; gunakan konteks hanya bila rujukannya dapat dibuktikan.
-- [ ] Pastikan objek/pelengkap tidak dibentuk hanya karena ada nomina setelah verba; gunakan valensi dan bukti sintaksis-semantik.
-- [ ] Uji seluruh penambahan melalui Parser dan pipeline lengkap, termasuk kontrol negatif dan token unknown.
-
-**Kriteria penerimaan:** setiap pola baru memiliki spesifikasi, contoh positif/negatif, hasil struktur yang benar, status parsial yang tepat, dan regresi CI lulus.
-
-## D. Morphological Analyzer
-
-**Tujuan:** memperluas analisis bentuk kata Bahasa Indonesia dengan tetap konservatif dan terverifikasi.
-
-- [ ] Audit bentuk turunan yang gagal pada korpus percakapan; kelompokkan berdasarkan pola morfologi, bukan menebak dari daftar kata.
-- [ ] Evaluasi afiksasi bertingkat, alomorf, peluluhan, klitik, reduplikasi, dan bentuk tidak baku yang sering muncul.
-- [ ] Bedakan kegagalan morfologi dari kata yang memang belum tersedia di kamus.
-- [ ] Tetapkan aturan penerimaan hasil analisis: hasil harus mengarah ke lema yang valid dan POS tunggal; kandidat ambigu tetap tidak dipaksakan.
-- [ ] Uji bentuk benar, bentuk mirip/palsu, lemma yang menyerupai afiks, dan bentuk yang tidak ada di kamus.
-- [ ] Jangan menambah atau mengubah lema kamus sebagai jalan pintas tanpa persetujuan.
-
-**Kriteria penerimaan:** bentuk yang didukung dipetakan dengan benar; bentuk yang tidak didukung/ambigu tetap unknown atau parsial; tidak ada false positive baru pada regresi.
-
-## E. Dialog Manager dan pemahaman konteks
-
-**Tujuan:** membuat percakapan multi-giliran dapat mempertahankan topik dan rujukan secara tepat tanpa mengarang.
-
-- [ ] Audit kebijakan konteks saat ini, termasuk batas 10 pesan, resolusi subjek, dan penggunaan konteks giliran sebelumnya.
-- [ ] Rancang dan uji resolusi pronomina objek serta rujukan selain subjek, dengan syarat kandidat referen tunggal dan jelas.
-- [ ] Evaluasi rujukan jamak, beberapa kandidat referen, pergantian topik, dan percakapan multi-entitas.
-- [ ] Evaluasi elipsis/fragmen sebagai lanjutan konteks; jangan melengkapi informasi jika konteks tidak cukup.
-- [ ] Tetapkan kapan konteks dipertahankan, diperbarui, dibatalkan, atau perlu klarifikasi.
-- [ ] Pastikan pertanyaan lengkap memakai predikat/isi kalimatnya sendiri dan tidak ditimpa topik lama.
-- [ ] Uji isolasi antar-sesi, reset, pesan unknown/parsial, dan konteks yang ambigu.
-
-**Kriteria penerimaan:** rujukan diselesaikan hanya jika jelas, konteks tidak bocor antar-sesi, topik berganti dengan benar, dan sistem meminta klarifikasi pada kasus ambigu.
-
-## F. Response Generator
-
-**Tujuan:** menghasilkan respons dari frame semantik dan konteks secara komposisional, bukan dari tabel dialog template berbasis intent.
-
-- [ ] Audit realisasi frame saat ini untuk pernyataan, pertanyaan, perintah/permintaan, negasi, modalitas, dan relasi antarklausa.
-- [ ] Perluas realisasi struktur semantik kompleks dengan mempertahankan peran, polaritas, modalitas, dan relasi.
-- [ ] Kembangkan variasi susunan kalimat yang tetap setia pada makna; variasi tidak boleh mengubah isi frame.
-- [ ] Integrasikan konteks Dialog Manager tanpa menambahkan referen atau fakta yang tidak tersedia.
-- [ ] Tetapkan strategi respons untuk pertanyaan yang tidak memiliki informasi jawaban: jelaskan batas pengetahuan atau minta klarifikasi, bukan membuat jawaban faktual.
-- [ ] Pastikan label intent hanya menjadi metadata/sinyal fungsi ujaran dan bukan pemilih kalimat balasan tetap.
-- [ ] Pertahankan sapaan/pembuka awal sebagai pengecualian yang diizinkan.
-- [ ] Uji kesetiaan makna antara frame masukan dan respons yang dihasilkan.
-
-**Kriteria penerimaan:** respons berasal dari frame/konteks, mempertahankan makna dan batas pengetahuan, tidak memakai template intent sebagai mesin jawaban, dan lulus evaluasi perilaku.
-
-## G. Evaluasi percakapan bebas dan kualitas respons
-
-## Pekerjaan anotasi gold awal
-
-- [ ] Susun subset anotasi gold terkurasi dari korpus percakapan yang ada, dengan satu record per giliran dan target terpisah untuk struktur sintaksis, frame semantik, konteks/rujukan, serta kriteria kesetiaan respons.
-  - Kriteria: setiap label dapat ditelusuri ke teks dan konteks; fungsi sintaksis tidak disamakan dengan peran semantik; unknown/ambigu/parsial/tidak tersedia dibedakan; tidak ada teks jawaban baku; sampel positif, negatif/parsial, dan rujukan kontekstual tercakup.
-  - Batas: hanya data evaluasi; jangan mengubah kamus 550 lema, Knowledge Base, kode runtime, atau korpus percakapan sumber. Anotasi harus ditandai sebagai draf sampai ditinjau.
-
-## Audit konsistensi anotasi gold awal
-
-- [x] Audit enam record anotasi gold terhadap sumber korpus, keluaran/kontrak Parser dan Semantic Interpreter, serta aturan rujukan Dialog Manager; perbaiki label yang mengunci peran semantik tanpa bukti. (Hasil: `docs/TINJAUAN_ANOTASI_GOLD_V2.md`; dataset direvisi ke schema_version 2. CI data dan dokumentasi lulus.)
-  - Kriteria: fungsi sintaksis P/S/O dicatat terpisah dari peran semantik; kandidat peran yang belum tervalidasi tidak diperlakukan sebagai gold; penanda negasi tidak digabung ke lema predikat; konteks tiap record sesuai urutan giliran dan sesi; status parsial/ambigu/unknown tetap eksplisit.
-  - Batas: hanya memperbaiki data evaluasi dan dokumentasi tinjauan. Tidak mengubah kode runtime, kamus 550 lema, korpus sumber, atau Knowledge Base. Dataset tetap berstatus draf sampai ditinjau secara linguistik.
-- [x] Tambahkan tes otomatis integritas anotasi gold v2 dan kesesuaian status/fungsi sintaksis terhadap Parser aktual pada enam record. (6 metode tes baru; CI akhir 333 tes lulus.)
-  - Kriteria: file JSON terbaca; ID unik; field wajib tersedia; versi/status draf konsisten; fungsi P/S/O sesuai hasil Parser; label peran yang belum divalidasi tetap kosong; kasus unknown dan rujukan ambigu tidak berubah menjadi analisis pasti.
-  - Batas: tes ini memvalidasi struktur dataset dan kesesuaian Parser, bukan mengklaim akurasi peran semantik, resolusi konteks, atau kualitas respons. Tidak mengubah kode runtime, kamus, korpus sumber, atau Knowledge Base.
-- [x] Koreksi anotasi gold_004 berdasarkan perilaku Parser aktual: token unknown menyebabkan parser mengembalikan status parsial tanpa unsur sintaksis yang dikenali. (Tidak mengubah Parser; anotasi kini tidak mengklaim S/P yang tidak dikembalikan.)
-  - Kriteria: jangan mencatat S/P atau klausa yang tidak dikembalikan Parser; simpan token unknown sebagai unresolved pada tingkat ujaran; tes integritas membandingkan struktur yang benar-benar tersedia.
-  - Batas: koreksi anotasi dan tes saja; jangan mengubah Parser atau melonggarkan assertion.
-
-**Tujuan:** mengukur kemampuan nyata, bukan hanya memastikan pipeline tidak error atau menghasilkan teks.
-
-- [x] Susun protokol baseline evaluasi untuk kualitas frame semantik, resolusi konteks, dan kesetiaan respons; inventarisasikan korpus serta bukti uji yang sudah ada sebelum menambah atau mengubah perilaku sistem. (Dokumen: docs/PROTOKOL_EVALUASI_KUALITAS_V2.md; belum ada klaim skor kualitas karena anotasi gold belum tersedia.)
-  - Kriteria: dimensi penilaian terpisah, label gold yang dapat diaudit, aturan penilaian unknown/parsial/ambigu, dan format pelaporan yang bisa dibandingkan; dokumen tidak menyimpan jawaban template untuk ditiru.
-  - Batas: tahap ini mendokumentasikan protokol dan baseline yang benar-benar tersedia; tidak mengklaim kualitas yang belum diukur dan tidak mengubah kode/kamus/KB.
-
-- [ ] Audit korpus percakapan yang ada dan perluas menjadi skenario multi-giliran yang mewakili percakapan alami.
-- [ ] Tambahkan anotasi target untuk parser, frame semantik, rujukan konteks, dan kriteria isi respons; jangan menyimpan jawaban template yang harus diulang.
-- [ ] Buat penilaian kesetiaan respons terhadap frame semantik, ketepatan konteks, relevansi, dan penanganan ketidakpastian.
-- [ ] Tambahkan skenario multi-topik, perubahan topik, rujukan ambigu, pertanyaan lanjutan, koreksi pengguna, dan percakapan dengan unknown.
-- [ ] Ukur false positive: sistem mengaku memahami struktur/makna padahal bukti tidak cukup.
-- [ ] Pisahkan metrik parser, semantik, konteks, dan kualitas respons; jangan menyatukannya menjadi satu angka kelulusan.
-- [ ] Dokumentasikan batas evaluasi dan contoh kegagalan yang belum terselesaikan.
-- [ ] Jalankan evaluasi berkala pada seluruh korpus dan bandingkan hasil sebelum/sesudah perubahan.
-
-**Kriteria penerimaan:** evaluasi mencakup struktur, makna, konteks, dan kualitas respons; hasil dapat dibandingkan dan kegagalan dapat ditelusuri; klaim kemampuan tidak melebihi bukti uji.
-
-## H. Integrasi pipeline dan arsitektur
-
-## Keputusan arsitektur: isolasi penuh Knowledge Base
-
-- [x] Audit seluruh entry point/runtime call path dan tes regresi untuk memastikan Knowledge Base/Retrieval tidak digunakan pada giliran pertama maupun percakapan lanjutan. (Tes AST pada modul runtime inti dan regresi perilaku lulus.)
-  - Kriteria: tidak ada import/pemanggilan KB atau Retrieval pada runtime chatbot/response generator; sapaan awal juga dibentuk tanpa KB; tidak ada fallback ke dialog/answer record; tes otomatis menjaga batas isolasi.
-  - Batas: jangan menghapus file, data, atau tes KB lama pada pekerjaan ini. Pertahankan sebagai komponen legacy nonaktif; perubahan/penghapusan terpisah memerlukan audit dan persetujuan.
-  - Prinsip: percakapan dibangun oleh pipeline NLP dan kamus, bukan sistem dialog template.
-
-- [ ] Audit kontrak data antar-modul dari Tokenizer hingga Response Generator; catat ketergantungan tersembunyi dan informasi yang hilang.
-- [ ] Pastikan pipeline utama menggunakan NLP dan konteks sebagai dasar percakapan lanjutan.
-- [x] Audit semua call path Knowledge Base/Retrieval dan buktikan tidak ada jalur jawaban lanjutan yang menggunakannya. (Audit diperluas: tidak digunakan pada giliran pertama maupun lanjutan.)
-- [ ] Pertahankan modul KB/Retrieval secara terpisah sampai ada audit dan persetujuan khusus untuk perubahan.
-- [ ] Pastikan fallback, exception, input kosong, unknown, dan hasil parsial tidak merusak sesi.
-- [ ] Tambahkan uji integrasi end-to-end untuk kombinasi morfologi, sintaksis, semantik, konteks, dan realisasi respons.
-- [ ] Dokumentasikan kontrak input/output setiap modul dan urutan pipeline yang aktual.
-
-**Kriteria penerimaan:** alur aktual sesuai arsitektur yang disepakati, tidak ada kebocoran jalur KB ke percakapan lanjutan, dan uji integrasi lintas modul lulus.
-
-## I. Dokumentasi dan konsistensi proyek
-
-- [ ] Perbarui README yang masih menyebut 500 lema menjadi fakta terkini 550 lema dan 12 POS.
-- [ ] Perbarui judul dan isi `docs/FREE_CONVERSATION_EVALUATION.md` yang masih menyebut Tahap 17 agar sesuai dengan cakupan evaluasi saat ini tanpa menciptakan tahap baru.
-- [ ] Audit `docs/PARSER.md`, `docs/GRAMMAR_RULES.md`, `docs/MORFOLOGI.md`, `docs/SEMANTIC_INTERPRETER.md`, `docs/DIALOG_MANAGER.md`, dan `docs/RESPONSE_GENERATOR.md` terhadap kode terkini.
-- [ ] Tandai dengan jelas kemampuan yang sudah diuji, kemampuan parsial, dan kemampuan yang belum didukung.
-- [ ] Sinkronkan dokumen v2 dengan hasil implementasi dan CI setelah setiap pekerjaan yang relevan.
-
-**Kriteria penerimaan:** tidak ada klaim jumlah kamus, kemampuan, atau status pengujian yang bertentangan dengan repository dan CI.
-
-## J. Tata kelola kamus dan kosakata
-
-- [ ] Pertahankan kamus utama pada 550 lema selama pengembangan fondasi sistem, kecuali ada persetujuan eksplisit.
-- [ ] Kumpulkan bukti token unknown dari korpus nyata dan kelompokkan menurut frekuensi serta fungsi linguistik.
-- [ ] Bedakan kebutuhan lema baru dari kebutuhan aturan morfologi, normalisasi, nama diri, atau data semantik.
-- [ ] Jika perlu ekspansi, ajukan batch kandidat melalui prosedur Lexicon Admission dan minta persetujuan sebelum mengubah kamus.
-- [ ] Audit satu POS per lema, ejaan, duplikasi, dan regresi seluruh pipeline setelah setiap batch yang disetujui.
-
-**Kriteria penerimaan:** tidak ada perubahan kamus tanpa persetujuan; setiap ekspansi berbasis bukti dan lulus validasi serta regresi.
-
-## Aturan pelaksanaan dan penutupan pekerjaan
-
-1. Pilih satu butir yang paling prioritas berdasarkan audit dan ketergantungan.
-2. Tambahkan subbutir yang lebih spesifik ke dokumen ini **sebelum** implementasi jika pekerjaan belum dirinci.
-3. Catat baseline dan skenario uji pada `docs/REKAP_PENGUJIAN_V2.md`.
-4. Implementasikan perubahan langsung di GitHub pada `main`.
-5. Jalankan GitHub Actions; periksa hasil workflow dan commit yang benar-benar diuji.
-6. Perbarui rekap pengujian dengan hasil aktual.
-7. Centang checklist hanya jika kriteria penerimaan butir terpenuhi dan CI sukses.
-8. Jika muncul pekerjaan tambahan, buat butir checklist baru sebelum mengerjakannya.
-9. Jangan menyatakan seluruh peta v2 selesai hanya karena satu subsistem selesai. Jangan membuat rilis/tag tanpa persetujuan.
-
-## Catatan batas
-
-Peta v2 adalah inventaris dan urutan kerja yang dapat berkembang, bukan janji bahwa semua kemampuan sudah tersedia. Kamus 550 lema dan 12 POS saat ini belum cukup untuk menjamin percakapan bebas tentang semua topik. Pengembangan sistem, data semantik, dan evaluasi harus berjalan berdasarkan bukti; ekspansi kamus bukan solusi otomatis untuk setiap kegagalan.
+## Antrean kerja tunggal dan riwayat penyelesaian
+
+Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada proyek NLP-Chat. V2 tidak membuat Tahap 20 atau nomor tahap pengganti.
+
+## Aturan utama checklist
+
+1. **Hanya bagian “Antrean kerja aktif” yang menentukan urutan pekerjaan.**
+2. Kerjakan dari atas ke bawah. **Butir kosong pertama adalah satu-satunya pekerjaan berikutnya.**
+3. Dilarang memilih butir di bawahnya selama masih ada butir kosong di atasnya.
+4. Jangan mencentang pekerjaan yang hanya selesai sebagian, baru didraf, atau belum memenuhi kriteria penerimaan.
+5. Setiap pekerjaan/perbaikan baru harus dimasukkan ke antrean pada posisi ketergantungan yang benar sebelum implementasi. Jangan langsung menambah pekerjaan di bagian bawah atau mengerjakan secara lompat.
+6. Setelah satu butir selesai, periksa bukti implementasi, pengujian, dan GitHub Actions; perbarui rekap; baru centang butir tersebut.
+7. Jika butir perlu dipecah, pecah menjadi subbutir berurutan tepat di bawah butir induknya. Jangan mencentang induk sebelum seluruh subbutir selesai.
+8. Bagian riwayat di bawah antrean hanya catatan pekerjaan yang sudah selesai. Riwayat tidak menentukan pekerjaan berikutnya.
+9. Jangan mengandalkan catatan posisi percakapan. Saat membuka chat baru, baca dokumen ini dan lanjutkan dari **checkbox kosong pertama**.
+
+## Antrean kerja aktif — WAJIB DIIKUTI DARI ATAS KE BAWAH
+
+### 1. Finalisasi desain kontrak semantik
+- [ ] 1.1 Audit ulang keluaran Parser dan Semantic Interpreter aktual, lalu cocokkan setiap field frame dengan sumber informasinya.
+  - Kriteria: inventaris field, transformasi, dan informasi yang hilang tercatat dengan contoh aktual.
+- [ ] 1.2 Putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
+  - Kriteria: S/P/O/Pel/K tetap fungsi sintaksis; peran seperti pelaku, pengalami, tema/pasien, penerima, lokasi, dan waktu hanya diberikan jika ada bukti; kasus tak pasti tetap belum ditentukan.
+- [ ] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
+  - Kriteria: satu lema dapat memiliki beberapa sense; sense yang belum didukung tidak dipaksakan; sumber dan status verifikasi dapat diaudit.
+- [ ] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
+  - Kriteria: informasi dari parser tidak hilang; sintaksis, peran semantik, dan rujukan wacana terpisah.
+- [ ] 1.5 Putuskan strategi kompatibilitas dan migrasi frame v1 ke v2.
+  - Kriteria: adapter atau migrasi bertahap dijelaskan; perilaku lama yang masih dipakai tidak rusak.
+- [ ] 1.6 Revisi dan sahkan dokumen rancangan frame serta skema leksikal-semantic sebagai spesifikasi implementasi.
+  - Kriteria: seluruh keputusan 1.1–1.5 tertulis, contoh positif/negatif/ambigu tersedia, batas yang belum diputuskan dinyatakan eksplisit. Belum ada perubahan runtime atau kamus pada pekerjaan ini.
+
+### 2. Finalisasi dasar evaluasi dan anotasi gold
+- [ ] 2.1 Tinjau ulang enam record anotasi gold draf memakai kontrak semantik yang telah disepakati pada bagian 1.
+  - Kriteria: setiap label ditopang teks/konteks; label peran semantik tidak diisi sebelum taksonomi disahkan; unknown, parsial, dan ambigu dibedakan.
+- [ ] 2.2 Perluas subset gold secara terkurasi dari korpus percakapan menjadi contoh multi-giliran yang mewakili struktur, semantik, konteks, dan respons.
+  - Kriteria: mencakup positif, negatif, parsial, unknown, ambiguitas, rujukan, perubahan topik, pertanyaan lanjutan, dan koreksi; tidak menyimpan jawaban template.
+- [ ] 2.3 Tetapkan pedoman anotasi dan lakukan pemeriksaan konsistensi antar-record.
+  - Kriteria: satu pedoman yang konsisten; asal label dapat ditelusuri; kasus yang belum dapat diputuskan tetap ditandai belum ditentukan.
+- [ ] 2.4 Tetapkan baseline penilaian terpisah untuk Parser, frame semantik, konteks/rujukan, dan kesetiaan respons.
+  - Kriteria: metrik dan aturan penilaian dapat diulang; tidak menggabungkan semuanya menjadi satu skor yang menutupi kegagalan.
+- [ ] 2.5 Hubungkan dataset gold ke pengujian/evaluasi yang sesuai dan laporkan hasil awal.
+  - Kriteria: tes integritas data dibedakan dari skor kualitas; laporan menyebut cakupan, hasil, dan keterbatasan secara jujur.
+
+### 3. Pengembangan Semantic Interpreter
+- [ ] 3.1 Audit dan dokumentasikan pemetaan Parser ke frame untuk pola yang telah didukung.
+  - Kriteria: pemetaan field, kasus kehilangan informasi, dan status parsial/unknown diuji.
+- [ ] 3.2 Implementasikan pemisahan fungsi sintaksis, peran semantik, dan rujukan wacana sesuai spesifikasi yang disahkan.
+  - Kriteria: tidak mengasumsikan S selalu pelaku atau O selalu tema/pasien; ketidakpastian eksplisit.
+- [ ] 3.3 Perluas representasi negasi, modalitas, aspek/waktu, dan kuantifikasi berdasarkan pola yang didukung.
+  - Kriteria: cakupan/ruang lingkup tidak ditebak; kontrol negatif dan kasus ambigu tersedia.
+- [ ] 3.4 Pertahankan struktur klausa dan relasi antarklausa dalam frame.
+  - Kriteria: setiap klausa dan relasi dapat ditelusuri; tidak diratakan menjadi satu predikat.
+- [ ] 3.5 Implementasikan penanganan multi-sense dan data semantik leksikal setelah skema disetujui.
+  - Kriteria: sense dipilih hanya dengan bukti; lebih dari satu kandidat atau data kosong tetap ambigu/tidak diketahui.
+- [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
+  - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
+
+### 4. Pengembangan Dialog Manager
+- [ ] 4.1 Audit kebijakan konteks, riwayat 10 pesan, topik aktif, dan resolusi rujukan saat ini.
+  - Kriteria: perilaku aktual dan batasnya terdokumentasi dengan skenario uji.
+- [ ] 4.2 Rancang serta implementasikan resolusi pronomina objek dan rujukan selain subjek.
+  - Kriteria: hanya memilih referen jika kandidat tunggal dan jelas; selain itu tetap ambigu atau meminta klarifikasi.
+- [ ] 4.3 Evaluasi rujukan jamak, banyak entitas, pergantian topik, koreksi, dan elipsis.
+  - Kriteria: konteks lama tidak menimpa pertanyaan lengkap atau topik baru; tidak ada referen yang dikarang.
+- [ ] 4.4 Uji kesinambungan dan isolasi konteks antar-giliran/antar-sesi.
+  - Kriteria: reset, sesi baru, pesan unknown/parsial, dan referen ambigu tidak menyebabkan kebocoran konteks.
+
+### 5. Pengembangan Response Generator
+- [ ] 5.1 Audit realisasi frame untuk pernyataan, pertanyaan, perintah/permintaan, negasi, modalitas, dan relasi klausa.
+  - Kriteria: respons aktual dibandingkan dengan isi frame, bukan hanya diperiksa agar tidak error.
+- [ ] 5.2 Kembangkan tanggapan dialog dan realisasi komposisional dari frame serta konteks.
+  - Kriteria: tidak memilih dialog template berdasarkan intent; intent hanya metadata/sinyal fungsi ujaran.
+- [ ] 5.3 Kembangkan variasi realisasi yang mempertahankan makna.
+  - Kriteria: variasi tidak mengubah pelaku, predikat, argumen, polaritas, modalitas, atau relasi.
+- [ ] 5.4 Kembangkan klarifikasi spesifik dan penanganan informasi yang tidak tersedia.
+  - Kriteria: tidak mengarang fakta/referen; pertanyaan yang tidak dapat dijawab menyatakan batas informasi atau meminta klarifikasi yang relevan.
+- [ ] 5.5 Uji kesetiaan respons terhadap frame dan konteks pada dataset evaluasi.
+  - Kriteria: isi respons, relevansi, kesinambungan, dan ketidakpastian dinilai terpisah; tidak ada klaim kemampuan di luar bukti.
+
+### 6. Perluasan Parser dan Morphological Analyzer berbasis bukti korpus
+- [ ] 6.1 Audit kegagalan Parser pada korpus dan petakan pola yang belum didukung.
+  - Kriteria: inventaris mencakup frasa nomina kompleks, pewatas, numeralia, preposisi, inversi, klausa bertingkat, pasif, pertanyaan, elipsis, dan fragmen.
+- [ ] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
+  - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, dan alasan kegagalan.
+- [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
+  - Kriteria: contoh positif, kontrol negatif/false positive, unknown, dan regresi tersedia; hasil parsial tetap dipertahankan bila bukti tidak cukup.
+- [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
+  - Kriteria: hasil sebelum/sesudah dicatat; tidak ada penurunan tersembunyi pada pola yang sudah lulus.
+
+### 7. Integrasi pipeline dan ketahanan sistem
+- [ ] 7.1 Audit kontrak input/output antar-modul dari Tokenizer sampai Response Generator.
+  - Kriteria: ketergantungan tersembunyi, field yang hilang, dan status error/parsial tercatat.
+- [ ] 7.2 Pastikan alur percakapan lanjutan menggunakan pipeline NLP dan konteks, bukan KB/Retrieval atau template dialog.
+  - Kriteria: KB/Retrieval tetap terisolasi penuh dari runtime, termasuk sapaan; tidak ada fallback tersembunyi.
+- [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
+  - Kriteria: sesi tetap konsisten dan sistem tidak mengklaim pemahaman yang tidak didukung.
+- [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
+  - Kriteria: skenario multi-giliran lulus dan hasilnya tercatat di rekap.
+
+### 8. Sinkronisasi dokumentasi
+- [ ] 8.1 Perbarui README dari 500 menjadi fakta kamus aktual 550 lema/12 POS.
+- [ ] 8.2 Perbarui dokumen evaluasi percakapan yang masih memakai judul/rujukan Tahap 17 tanpa menciptakan tahap baru.
+- [ ] 8.3 Audit dokumentasi Parser, Grammar, Morfologi, Semantic Interpreter, Dialog Manager, dan Response Generator terhadap kode aktual.
+- [ ] 8.4 Tandai dengan jelas kemampuan teruji, parsial, belum didukung, serta batas evaluasi.
+- [ ] 8.5 Sinkronkan checklist, audit, dan rekap setelah setiap pekerjaan yang relevan.
+
+### 9. Evaluasi kebutuhan ekspansi kamus — TERAKHIR
+- [ ] 9.1 Kumpulkan token unknown dari korpus nyata dan kelompokkan menurut frekuensi serta fungsi linguistik.
+- [ ] 9.2 Tentukan apakah setiap unknown membutuhkan lema baru, aturan morfologi, normalisasi, nama diri, atau data semantik.
+- [ ] 9.3 Ajukan kandidat lema melalui prosedur Lexicon Admission dan minta persetujuan eksplisit sebelum perubahan.
+- [ ] 9.4 Jika disetujui, audit POS tunggal, ejaan, duplikasi, dan regresi pipeline untuk setiap batch.
+  - Kriteria: kamus tidak berubah tanpa persetujuan; setiap penambahan didukung bukti dan seluruh validasi lulus.
+
+## Riwayat pekerjaan yang sudah selesai
+
+Bagian ini adalah arsip, bukan antrean. Status selesai berikut didukung oleh dokumen dan/atau CI yang tercatat di rekap.
+
+- Checklist v2 dan rekap pengujian v2 dibuat terpisah; tidak membuat Tahap 20.
+- Baseline awal dan audit baca-saja arsitektur/pipeline/kamus diselesaikan; laporan ada di `docs/AUDIT_PENGEMBANGAN_V2.md`.
+- Isolasi Knowledge Base/Retrieval dari runtime percakapan, termasuk sapaan awal, diselesaikan dan diberi tes guard; modul/data KB dipertahankan sebagai legacy nonaktif.
+- Protokol evaluasi kualitas disusun; belum ada skor kualitas yang diklaim.
+- Draf rancangan frame semantik v2 dan skema semantik leksikal dibuat serta ditinjau. Ini **belum** berarti spesifikasi implementasi telah disetujui.
+- Dataset anotasi gold enam record dibuat dan direvisi berdasarkan keluaran Parser aktual; statusnya tetap draf.
+- Enam tes integritas anotasi gold ditambahkan; tes memvalidasi integritas data dan kesesuaian Parser, bukan akurasi semantik/konteks/respons.
+- Perapian checklist sebelumnya diselesaikan, tetapi susunan antrean kerja tunggal ini menggantikan cara navigasi lama yang memisahkan prioritas dan backlog subsistem.
+
+## Aturan proyek yang tidak berubah
+
+- Semua perubahan kode dan dokumen dilakukan langsung di GitHub pada branch `main`; GitHub Actions menjadi verifikasi.
+- Termux hanya untuk uji interaktif chatbot setelah CI lulus, bukan untuk mengedit atau memperbaiki repository.
+- Percakapan harus dibangun dari pipeline NLP dan konteks secara komposisional, bukan pemilihan dialog template berdasarkan intent.
+- Knowledge Base/Retrieval tidak digunakan pada runtime percakapan, termasuk sapaan awal. Komponen legacy tidak dihapus tanpa audit dan persetujuan.
+- Kamus `data/kamus.json` dipertahankan pada 550 lema dan 12 POS sampai ada bukti serta persetujuan eksplisit untuk perubahan.
+- Data semantik per lema harus terpisah dari kamus POS dan Knowledge Base.
+- Fakta, makna, dan rujukan yang tidak didukung tidak boleh ditebak.
+- Setiap pekerjaan baru wajib memiliki checkbox dan kriteria penerimaan sebelum implementasi.
+- Hasil uji aktual dicatat di `docs/REKAP_PENGUJIAN_V2.md`; bedakan jumlah test method, test dieksekusi, hasil CI, dan evaluasi kualitas.
+- Tidak ada rilis/tag tanpa persetujuan eksplisit.
+
+## Cara melanjutkan dari chat baru
+
+Baca bagian **Antrean kerja aktif** dari atas. Temukan checkbox kosong pertama. Kerjakan butir itu saja, tanpa melompati pekerjaan di bawahnya. Bagian riwayat hanya dipakai untuk memahami apa yang sudah terbukti selesai.
