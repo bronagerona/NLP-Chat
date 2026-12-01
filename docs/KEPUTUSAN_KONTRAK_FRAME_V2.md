@@ -185,3 +185,16 @@ Arahan untuk melanjutkan setelah rancangan dan batasnya ditampilkan ditafsirkan 
 7. Contoh pada dokumen bersifat konseptual dan bukan klaim bahwa runtime saat ini sudah menghasilkan frame v2.
 
 **Batas pekerjaan:** keputusan kontrak saja. Belum ada implementasi skema, adapter, migrasi konsumen, atau perubahan data/kamus. Butir 1.5 tetap harus membahas kompatibilitas/migrasi v1 ke v2; butir 1.6 akan menggabungkan keputusan 1.1–1.5 menjadi spesifikasi implementasi.
+
+
+## Addendum final: kontrak makna sederhana — 2026-12-01
+
+Keputusan ini menggantikan seluruh ketentuan lama tentang sense pada dokumen:
+- Satu entri kamus = satu `lemma` + satu `pos` + satu `makna`.
+- Satu lemma memiliki tepat satu POS dan satu makna utama. Makna tidak menambah POS dan tidak membuat entri baru.
+- Predicate/frame tidak menyimpan `sense_id`, `sense_status`, atau `sense_candidates`. Jika diperlukan, frame menyimpan satu nilai makna yang diambil langsung dari kamus.
+- Semantic Interpreter tidak melakukan sense selection atau sense disambiguation; ia menggabungkan makna kamus dengan struktur kalimat dari Parser.
+- Unknown/parsial dipakai bila lemma atau struktur belum dapat dipetakan. Ambiguous hanya boleh berkaitan dengan analisis struktur/rujukan yang benar-benar belum dapat dipastikan, bukan beberapa makna kamus.
+- Hanya tiga field kamus yang diizinkan: `lemma`, `pos`, `makna`.
+
+Seluruh uraian sense pada bagian lama berstatus riwayat desain dan bukan kontrak aktif.
