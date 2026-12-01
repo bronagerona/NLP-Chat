@@ -300,3 +300,12 @@ GitHub Actions commit `3cf3f58b82ff5eee9fa4b9540ea9352b590f4c1a`, workflow run [
 Parser kini menerima pertanyaan jumlah pada pola S-P-O dengan verba transitif diikuti frasa objek `berapa + nomina`, misalnya `Kamu punya berapa buku?`. Semantic Interpreter menandai target `jumlah` dan memisahkan penanda `berapa` dari lemma nomina dalam struktur kuantitas. Response Generator menyampaikan target pertanyaan, tetapi tidak membuat nilai angka dan tidak menggunakan Knowledge Base. Bentuk tanpa nomina, tanpa klausa, nomina bukan POS nomina, serta penggunaan setelah verba intransitif diuji agar tidak dinyatakan cocok penuh.
 
 Pengujian positif, negatif, semantik, dan end-to-end Chatbot ditambahkan. GitHub Actions commit `62e706163aa267104798715446345fb14040f1b3`, workflow run [46610133481](https://github.com/bronagerona/NLP-Chat/actions/runs/46610133481), **completed / success**: validasi kamus lulus dan **293 test lulus, 0 gagal**. Kamus tetap 550 lema. Item subpekerjaan pertanyaan jumlah pada checklist Tahap 18.2 dicentang; item induk Tahap 18.2 tetap terbuka karena subpekerjaan lainnya belum selesai.
+
+
+## Tahap 18.3 — Pencegahan resolusi pronomina ambigu (1 Desember 2026)
+
+Dialog Manager sebelumnya menyimpan subjek nominal terakhir sebagai rujukan aktif tanpa memeriksa apakah klausa yang sama juga menyebut objek nominal eksplisit. Hal ini dapat membuat pronomina pada giliran berikutnya dipaksakan ke salah satu dari dua entitas. Aturan diperketat: jika subjek dan objek sama-sama eksplisit, rujukan aktif dikosongkan; pronomina berikutnya tetap berstatus belum ditentukan. Jika hanya ada satu subjek nominal eksplisit, resolusi yang sudah didukung tetap berjalan.
+
+Test Dialog Manager dan Chatbot mencakup pasangan multi-giliran: satu entitas yang jelas tetap dapat dirujuk dengan "dia", sedangkan setelah "Anak melihat ibu", "Dia tidur" tidak diubah menjadi "Anak tidur" maupun "Ibu tidur". Dokumentasi aturan diperbarui pada `docs/DIALOG_MANAGER.md`.
+
+GitHub Actions untuk commit kode `9ed2f1bd9309030805056e7a791eaefcc77f220f`, workflow run [46610903072](https://github.com/bronagerona/NLP-Chat/actions/runs/46610903072), **completed / success**: validasi kamus lulus dan **295 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan resolusi pronomina ambigu dicentang; item induk peningkatan pemahaman semantik dan konteks antargiliran tetap terbuka.
