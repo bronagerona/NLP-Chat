@@ -496,17 +496,18 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: temuan diklasifikasikan menurut dampak dan bukti; audit tidak mengubah runtime, kamus, atau KB/Retrieval.
     - Laporan: [AUDIT_KONTRAK_INPUT_OUTPUT_V2.md](AUDIT_KONTRAK_INPUT_OUTPUT_V2.md); ringkasan: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.1. Temuan prioritas: envelope input kosong tidak konsisten; frame semantik tidak diekspos untuk game; dua pembacaan kamus dapat berbeda; validasi nested/zip lemma-POS/copy frame perlu diperkuat; tokenisasi Intent diulang; penanganan exception antarmuka terbatas.
     - Audit bersifat baca-saja: tidak ada perubahan runtime, kamus, atau KB/Retrieval; kamus tetap 550 lemma/12 POS.
-- [ ] 7.2 Pastikan alur percakapan lanjutan menggunakan pipeline NLP dan konteks, bukan KB/Retrieval atau template dialog.
-  - Kriteria: KB/Retrieval tetap terisolasi penuh dari runtime, termasuk sapaan; tidak ada fallback tersembunyi.
-- [ ] 7.2 Pastikan alur percakapan lanjutan menggunakan pipeline NLP dan konteks, bukan KB/Retrieval atau template dialog.
-  - [ ] 7.2.1 Telusuri import dan pemanggilan runtime dari Chatbot sampai Response Generator.
+- [x] 7.2 Pastikan alur percakapan lanjutan menggunakan pipeline NLP dan konteks, bukan KB/Retrieval atau template dialog.
+  - [x] 7.2.1 Telusuri import dan pemanggilan runtime dari Chatbot sampai Response Generator.
     - Kriteria: semua jalur runtime aktif terpetakan; tidak ada import, query, atau fallback ke KB/Retrieval.
-  - [ ] 7.2.2 Audit seluruh sumber ujaran tetap dan fallback.
+  - [x] 7.2.2 Audit seluruh sumber ujaran tetap dan fallback.
     - Kriteria: sapaan, klarifikasi, pesan error, dan diagnostik dibedakan dari dialog karakter; tidak ada bank dialog atau template siap pakai yang dipilih untuk percakapan karakter.
-  - [ ] 7.2.3 Verifikasi jalur sosial, unknown, parsial, dan pertanyaan tanpa fakta.
+  - [x] 7.2.3 Verifikasi jalur sosial, unknown, parsial, dan pertanyaan tanpa fakta.
     - Kriteria: tidak ada KB/Retrieval tersembunyi atau kalimat karakter fallback ketika makna tidak tersedia; status metadata dan respons null dipertahankan sesuai kontrak.
-  - [ ] 7.2.4 Dokumentasikan hasil audit dan batas yang masih ada.
+  - [x] 7.2.4 Dokumentasikan hasil audit dan batas yang masih ada.
     - Kriteria: bukti berupa kode dan tes; audit tidak mengubah KB/Retrieval, runtime, kamus, atau menambah dialog tetap.
+    - Laporan: [AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md](AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.2.
+    - Kesimpulan: KB/Retrieval tidak masuk jalur runtime; tidak ditemukan bank dialog/template balasan karakter. Awalan teknis, klarifikasi, dan pesan terminal tetap ada tetapi diklasifikasikan sebagai keluaran sistem, bukan ujaran karakter. Fragmen sosial tetap menghasilkan metadata dengan respons null.
+    - Tidak ada perubahan runtime, kamus, KB/Retrieval, atau dialog tetap.
 - [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
   - Kriteria: sesi tetap konsisten dan sistem tidak mengklaim pemahaman yang tidak didukung.
 - [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
