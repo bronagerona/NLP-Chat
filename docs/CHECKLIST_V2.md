@@ -212,3 +212,6 @@ Peta v2 adalah inventaris dan urutan kerja yang dapat berkembang, bukan janji ba
 - [ ] Tambahkan tes otomatis integritas anotasi gold v2 dan kesesuaian status/fungsi sintaksis terhadap Parser aktual pada enam record.
   - Kriteria: file JSON terbaca; ID unik; field wajib tersedia; versi/status draf konsisten; fungsi P/S/O sesuai hasil Parser; label peran yang belum divalidasi tetap kosong; kasus unknown dan rujukan ambigu tidak berubah menjadi analisis pasti.
   - Batas: tes ini memvalidasi struktur dataset dan kesesuaian Parser, bukan mengklaim akurasi peran semantik, resolusi konteks, atau kualitas respons. Tidak mengubah kode runtime, kamus, korpus sumber, atau Knowledge Base.
+- [ ] Koreksi anotasi gold_004 berdasarkan perilaku Parser aktual: token unknown menyebabkan parser mengembalikan status parsial tanpa unsur sintaksis yang dikenali.
+  - Kriteria: jangan mencatat S/P atau klausa yang tidak dikembalikan Parser; simpan token unknown sebagai unresolved pada tingkat ujaran; tes integritas membandingkan struktur yang benar-benar tersedia.
+  - Batas: koreksi anotasi dan tes saja; jangan mengubah Parser atau melonggarkan assertion.
