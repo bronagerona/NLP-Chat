@@ -10,8 +10,8 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 - [x] Pengembangan lanjutan dicatat dalam v2 tanpa membuat Tahap 20 atau nomor tahap pengganti.
 - [x] Repository tetap menggunakan `main` sebagai sumber kebenaran; tidak membuat branch khusus untuk peta kerja ini.
 - [ ] Percakapan lanjutan harus dibangun dari hasil pipeline NLP dan konteks, bukan pemilihan dialog template berdasarkan intent.
-- [ ] Knowledge Base tidak menjadi mesin jawaban/pencarian untuk percakapan lanjutan. Penggunaannya tetap dibatasi pada sapaan/pembuka awal sesuai keputusan proyek.
-- [ ] Modul Knowledge Base dan Retrieval yang sudah ada tidak dihapus atau diintegrasikan ulang tanpa audit dan persetujuan eksplisit.
+- [ ] Knowledge Base dan Retrieval diisolasi sepenuhnya dari runtime percakapan, termasuk sapaan/pembuka awal. Tidak ada pemanggilan, fallback, pencarian, atau pemilihan dialog dari KB.
+- [ ] Modul dan data Knowledge Base/Retrieval dipertahankan sebagai komponen legacy nonaktif; jangan dihapus tanpa audit dan persetujuan eksplisit.
 - [ ] Kamus `data/kamus.json` dipertahankan tepat 550 lema dan 12 POS; perubahan hanya melalui persetujuan eksplisit dan prosedur penerimaan lema.
 - [ ] Data semantik per lema, jika dikembangkan, harus menjadi lapisan leksikal-semantik terpisah; bukan menjejalkan definisi ke kamus POS atau menjadikan Knowledge Base mesin percakapan.
 - [ ] Token, makna, relasi, dan fakta yang tidak didukung data/aturan tidak boleh ditebak. Sistem harus mempertahankan status parsial/tidak diketahui atau meminta klarifikasi.
@@ -195,3 +195,11 @@ Peta v2 adalah inventaris dan urutan kerja yang dapat berkembang, bukan janji ba
 - [ ] Susun subset anotasi gold terkurasi dari korpus percakapan yang ada, dengan satu record per giliran dan target terpisah untuk struktur sintaksis, frame semantik, konteks/rujukan, serta kriteria kesetiaan respons.
   - Kriteria: setiap label dapat ditelusuri ke teks dan konteks; fungsi sintaksis tidak disamakan dengan peran semantik; unknown/ambigu/parsial/tidak tersedia dibedakan; tidak ada teks jawaban baku; sampel positif, negatif/parsial, dan rujukan kontekstual tercakup.
   - Batas: hanya data evaluasi; jangan mengubah kamus 550 lema, Knowledge Base, kode runtime, atau korpus percakapan sumber. Anotasi harus ditandai sebagai draf sampai ditinjau.
+
+
+## Keputusan arsitektur: isolasi penuh Knowledge Base
+
+- [ ] Audit seluruh entry point/runtime call path dan tes regresi untuk memastikan Knowledge Base/Retrieval tidak digunakan pada giliran pertama maupun percakapan lanjutan.
+  - Kriteria: tidak ada import/pemanggilan KB atau Retrieval pada runtime chatbot/response generator; sapaan awal juga dibentuk tanpa KB; tidak ada fallback ke dialog/answer record; tes otomatis menjaga batas isolasi.
+  - Batas: jangan menghapus file, data, atau tes KB lama pada pekerjaan ini. Pertahankan sebagai komponen legacy nonaktif; perubahan/penghapusan terpisah memerlukan audit dan persetujuan.
+  - Prinsip: percakapan dibangun oleh pipeline NLP dan kamus, bukan sistem dialog template.
