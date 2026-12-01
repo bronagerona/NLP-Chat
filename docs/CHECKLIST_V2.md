@@ -134,17 +134,21 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Bukti: `src/parser.py`, `src/semantic_frame_v2.py`, `tests/test_semantic_frame_v2.py`, `docs/REKAP_PENGUJIAN_V2.md`.
   - CI kode: [46666665163](https://github.com/bronagerona/NLP-Chat/actions/runs/46666665163) — 362 tes lulus, 0 gagal, 0 skip; validasi leksikon 550 lema/12 POS sukses.
   - Kriteria induk terpenuhi: klausa tidak diratakan; relasi tetap terarah dan dapat ditelusuri; metadata yang hilang tidak direka; kontrak Parser top-level tetap kompatibel.
-- [x] 3.5 Implementasikan penanganan multi-sense dan data semantik leksikal setelah skema disetujui.
-  - [x] 3.5.1 Audit struktur repository, sumber POS kanonis, kontrak skema normatif, dan batas integrasi multi-sense.
-    - Kriteria terpenuhi: audit memeriksa data/kamus.json, validator POS, modul frame, tes, dan workflow CI; kontrak normatif disetujui; lokasi data/schema terpisah ditetapkan; tidak ada perubahan runtime atau kamus.
-  - [x] 3.5.2 Implementasikan dataset semantik leksikal terpisah beserta validator skema dan integritas.
-    - Kriteria terpenuhi: data/semantik_leksikal_v2.json memakai schema_version 1 dan saat ini kosong tanpa sense rekaan; schemas/semantik_leksikal_v2.schema.json mendefinisikan struktur; scripts/validate_lexical_semantics.py memvalidasi ID, lemma/POS terhadap kamus, status, gloss/evidence verified, taksonomi role, dan referensi source/example; CI menjalankan validator.
-  - [x] 3.5.3 Implementasikan keputusan multi-sense yang konservatif dan terisolasi dari runtime.
-    - Kriteria terpenuhi: src/lexical_semantics_v2.py hanya memilih sense verified dengan bukti terdaftar dan bukti pembeda eksplisit; beberapa kandidat verified tetap ambiguous; draft/tanpa bukti tetap undetermined; kandidat lintas-lexeme dan bukti tak terdaftar ditolak; modul belum diintegrasikan ke runtime.
-  - Bukti: data/semantik_leksikal_v2.json; schemas/semantik_leksikal_v2.schema.json; scripts/validate_lexical_semantics.py; src/lexical_semantics_v2.py; tests/test_lexical_semantics_v2.py; docs/REKAP_PENGUJIAN_V2.md.
-  - CI kode: [46671018422](https://github.com/bronagerona/NLP-Chat/actions/runs/46671018422) — 378 tes lulus, 0 gagal, 0 skip; validasi kamus 550 lema/12 POS dan validator dataset sukses.
-  - CI rekap: [46671201843](https://github.com/bronagerona/NLP-Chat/actions/runs/46671201843) — completed/success.
-  - Kriteria induk terpenuhi: data semantik terpisah dari kamus dan KB; kamus tetap 550 lema/12 POS; tidak ada sense aktual yang dikarang; tidak ada perubahan runtime percakapan, KB/Retrieval, atau korpus.
+- [ ] 3.5 Koreksi data semantik leksikal menjadi satu POS dan satu sense utama untuk setiap lemma.
+  - [x] 3.5.1 Audit implementasi multi-sense yang bertentangan dengan keputusan pengguna.
+    - Kriteria terpenuhi: audit menemukan bahwa schema/data/validator/resolver/tes mengizinkan banyak sense per lexeme dan menguji status ambiguous; audit memastikan kamus sudah menetapkan tepat satu POS per lemma.
+    - Bukti: commit implementasi 3.5 sebelumnya dan tes multi-sense yang sekarang akan diganti.
+  - [ ] 3.5.2 Revisi kebijakan dan kontrak data menjadi tepat satu sense utama per lemma.
+    - Kriteria: dokumen kebijakan menyatakan satu record per lemma, satu POS dari kamus, tepat satu sense utama; pemilihan makna mengutamakan pemakaian umum dalam percakapan; tidak ada multi-sense/homonim per lemma; tidak mensyaratkan verifikasi KBBI; gloss merupakan rumusan internal yang jujur terhadap keterbatasannya.
+  - [ ] 3.5.3 Ubah schema, dataset, dan validator untuk menegakkan satu sense per lemma.
+    - Kriteria: setiap record lexeme memiliki satu objek sense tunggal (bukan array kandidat); validator menolak lemma duplikat, POS yang berbeda dari kamus, dan struktur dengan sense lebih dari satu; dataset tetap terpisah dari data/kamus.json.
+  - [ ] 3.5.4 Sederhanakan pemilihan sense dan Semantic Interpreter agar tidak menghasilkan ambiguitas antar-sense.
+    - Kriteria: resolver mengambil satu sense utama berdasarkan lemma/POS kanonis; tidak ada status ambiguous atau sense_candidates; unknown/undetermined hanya dipakai bila lemma tidak ada atau input tidak dapat dipetakan, bukan karena beberapa sense bersaing; tidak ada integrasi KB/Retrieval.
+  - [ ] 3.5.5 Ganti tes multi-sense dengan tes satu-sense, POS tunggal, dan regresi.
+    - Kriteria: tes positif/negatif memastikan satu sense per lemma, satu POS kanonis, pemilihan langsung, penolakan duplikasi, dan kamus 550 lemma/12 POS tidak berubah; seluruh CI lulus.
+  - [ ] 3.5.6 Isi satu makna utama untuk seluruh 550 lemma secara bertahap dan tervalidasi otomatis.
+    - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru, tidak ada sense kedua, data disimpan terpisah, dan pemeriksaan cakupan memastikan 550/550 terisi. Pekerjaan dibagi menjadi batch kecil yang tercatat agar tidak bergantung pada satu sesi chat panjang.
+  - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
 - [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
   - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
 
