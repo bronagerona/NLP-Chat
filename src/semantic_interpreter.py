@@ -47,12 +47,24 @@ def _peran(item):
     lemmas = _lemmas(item)
     pos = _pos(item)
     pronominal = "pronomina" in pos
-    return {
+    verbal = "verba" in pos
+    jenis = (
+        "rujukan_pronominal" if pronominal
+        else "pelengkap_verbal" if verbal
+        else "entitas_nominal"
+    )
+    hasil = {
         "lemma": lemmas,
         "kata": list(item.get("kata", [])),
-        "jenis": "rujukan_pronominal" if pronominal else "entitas_nominal",
-        "status_rujukan": "belum_ditentukan" if pronominal else "disebutkan_dalam_teks",
+        "jenis": jenis,
     }
+    if pronominal:
+        hasil["status_rujukan"] = "belum_ditentukan"
+    elif verbal:
+        hasil["status_rujukan"] = "bukan_rujukan"
+    else:
+        hasil["status_rujukan"] = "disebutkan_dalam_teks"
+    return hasil
 
 
 def _analisis_predikat(item):
