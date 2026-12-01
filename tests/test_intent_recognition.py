@@ -13,10 +13,10 @@ with (ROOT / "data" / "kamus.json").open("r", encoding="utf-8") as file:
 
 
 class IntentRecognitionTests(unittest.TestCase):
-    def kenali(self, teks):
+    def kenali(self, teks, giliran=0):
         parser = parse_teks(teks, KAMUS)
         semantik = interpretasi_semantik(parser)
-        return kenali_intent(teks, parser, semantik)
+        return kenali_intent(teks, parser, semantik, giliran=giliran)
 
     def test_sapaan_halo(self):
         self.assertEqual(self.kenali("Halo!")["intent"], "sapaan")
@@ -26,24 +26,21 @@ class IntentRecognitionTests(unittest.TestCase):
         self.assertEqual(hasil["intent"], "sapaan")
         self.assertEqual(hasil["bukti"], ["selamat", "pagi"])
 
-    def test_perkenalan_nama_saya(self):
-        hasil = self.kenali("Nama saya Budi.")
-        self.assertEqual(hasil["intent"], "perkenalan")
+    def test_sapaan_hanya_dikenali_pada_pembuka_awal(self):
+        self.assertEqual(self.kenali("Halo", giliran=0)["intent"], "sapaan")
+        self.assertEqual(self.kenali("Halo", giliran=1)["intent"], "unknown")
 
-    def test_ucapan_terima_kasih(self):
-        self.assertEqual(self.kenali("Terima kasih.")["intent"], "ucapan_terima_kasih")
-
-    def test_permintaan_maaf(self):
-        self.assertEqual(self.kenali("Maaf.")["intent"], "permintaan_maaf")
-
-    def test_frasa_minta_maaf_didahulukan_dari_request(self):
-        self.assertEqual(self.kenali("Minta maaf.")["intent"], "permintaan_maaf")
-
-    def test_perpisahan_sampai_jumpa(self):
-        self.assertEqual(self.kenali("Sampai jumpa.")["intent"], "perpisahan")
-
-    def test_perpisahan_selamat_tinggal(self):
-        self.assertEqual(self.kenali("Selamat tinggal.")["intent"], "perpisahan")
+    def test_ungkapan_sosial_bukan_kategori_intent_tersendiri(self):
+        for teks in (
+            "Nama saya Budi.",
+            "Terima kasih.",
+            "Maaf.",
+            "Minta maaf.",
+            "Sampai jumpa.",
+            "Selamat tinggal.",
+        ):
+            with self.subTest(teks=teks):
+                self.assertEqual(self.kenali(teks)["intent"], "unknown")
 
     def test_pertanyaan_dari_parser(self):
         hasil = self.kenali("Kapan dia pergi?")
@@ -78,6 +75,10 @@ class IntentRecognitionTests(unittest.TestCase):
     def test_input_tidak_valid_ditolak(self):
         with self.assertRaises(TypeError):
             kenali_intent(123)
+
+    def test_giliran_tidak_valid_ditolak(self):
+        with self.assertRaises(ValueError):
+            kenali_intent("Halo", giliran=-1)
 
     def test_hasil_parser_invalid_ditolak(self):
         with self.assertRaises(TypeError):
