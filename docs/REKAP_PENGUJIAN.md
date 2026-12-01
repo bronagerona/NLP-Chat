@@ -373,3 +373,14 @@ Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat
 - Kamus tetap 550 lema dan tidak diubah.
 - GitHub Actions run [46614765296](https://github.com/bronagerona/NLP-Chat/actions/runs/46614765296) sukses: 309 test, 0 gagal.
 - Status Tahap 19: Batch A1 selesai; Batch A2, A3, dan penutupan verifikasi Batch A masih terbuka. Tidak ada rilis/tag.
+
+
+## Tahap 19 — Verifikasi valensi Batch A selesai
+
+- Batch A2: `ketik`, `kejar`, `lipat`, `panjat`, `periksa`, dan `rancang` lulus uji penerimaan objek S-P-O; empat bentuk berimbuhan turut dipetakan dengan benar.
+- Batch A3: `susul`, `tukar`, `ucap`, `unduh`, dan `unggah` lulus uji pipeline melalui bentuk berimbuhan.
+- Bersama Batch A1, 16 dari 17 kandidat ditambahkan ke daftar verba yang dapat menerima O. `hirup` ditunda karena belum ada nomina objek yang sesuai dalam kamus.
+- Seluruh kandidat diuji dengan objek unknown sebagai kontrol negatif; tidak ada O yang dibentuk dari token unknown. Pola S-P yang diterima parser tidak dianggap bukti ambitransitif.
+- Setelah Batch A: 132 verba transitif/ambitransitif yang dapat menerima O, 24 intransitif, satu pola khusus `jadi`, dan 20 belum terklasifikasi. Kamus tetap 550 lema tanpa perubahan.
+- GitHub Actions run [46615034517](https://github.com/bronagerona/NLP-Chat/actions/runs/46615034517) sukses: 311 test, 0 gagal.
+- Tahap 19 belum selesai; kandidat intransitif dan kelompok valensi/komplemen ambigu masih menunggu audit lanjutan. Tidak ada rilis/tag.
