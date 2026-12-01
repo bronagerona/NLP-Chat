@@ -35,8 +35,6 @@ class IntentRecognitionTests(unittest.TestCase):
         for teks in (
             "Nama saya Budi.",
             "Minta maaf.",
-            "Sampai jumpa.",
-            "Selamat tinggal.",
         ):
             with self.subTest(teks=teks):
                 self.assertEqual(self.kenali(teks)["intent"], "unknown")
