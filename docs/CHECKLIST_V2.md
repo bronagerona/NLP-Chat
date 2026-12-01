@@ -202,9 +202,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Uji isolasi field, invariansi makna, dan regresi penuh — 3.5.7.6”.
     - Batas pemisahan field: hanya field `lemma` yang menjadi inventaris kata dan boleh dipakai tokenizer, pencocokan kosakata, morphological analyzer, serta parser; `pos` hanya label gramatikal untuk lemma yang sama; `makna` adalah teks metadata untuk Semantic Interpreter saja. Kata di dalam `makna` tidak boleh didaftarkan, diindeks, ditokenisasi sebagai entri kamus, dipakai sebagai kandidat lemma/POS, atau menambah hitungan kosakata. Semua loader dan konsumen wajib membaca field secara eksplisit.
     - Batas integrasi: Knowledge Base/Retrieval tetap tidak terlibat; runtime tidak boleh mengarang makna untuk entri yang maknanya null; 3.5.8 tidak boleh dimulai sebelum seluruh subbutir 3.5.7 selesai.
-  - [ ] 3.5.8 Lengkapi satu makna utama untuk seluruh 550 lemma langsung di `data/kamus.json`.
+  - [x] 3.5.8 Lengkapi satu makna utama untuk seluruh 550 lemma langsung di `data/kamus.json`.
     - Kriteria induk: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru atau makna kedua; cakupan divalidasi langsung terhadap 550 entri kamus.
-    - Kondisi awal setelah 3.5.7: 30/550 makna sudah berada di kamus; 520 sisanya null. Pengisian dilakukan berurutan dalam batch maksimal 50 lemma, tanpa mengubah lemma/POS atau urutan entri.
+    - Hasil akhir: 550/550 lemma memiliki tepat satu makna utama nonkosong; 0 null. Pengisian diselesaikan berurutan dalam 11 batch maksimal 50 lemma tanpa mengubah lemma/POS atau urutan entri.
     - Setiap batch harus lulus CI, memperbarui jumlah makna non-null/null, dan dicatat dalam rekap sebelum checkbox batch dicentang.
     - [x] 3.5.8.1 Isi makna untuk entri 31–80 (50 lemma pertama yang masih null).
       - Kriteria terpenuhi: hanya field `makna` pada indeks 31–80 yang diisi; setiap entri memiliki satu makna utama nonkosong; lemma/POS/order dan tiga-field contract tetap; total 80 makna terisi dan 470 null.
@@ -257,8 +257,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 10 terisi serta jumlah total 530/20; CI memvalidasi 550 lemma/12 POS.
       - CI kode: [46695678929](https://github.com/bronagerona/NLP-Chat/actions/runs/46695678929) — completed/success; 386 tes lulus, 0 gagal.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 10 — 3.5.8.10”.
-    - [ ] 3.5.8.11 Isi makna untuk entri 531–550.
-      - Kriteria: 20 makna terakhir; total 550 terisi dan 0 null; seluruh 550 lemma tetap unik dan 12 POS terjaga.
+    - [x] 3.5.8.11 Isi makna untuk entri 531–550.
+      - Kriteria terpenuhi: 20 makna terakhir terisi; total 550/550 makna nonkosong dan 0 null; seluruh lemma unik dan 12 POS terjaga.
+      - Tes: `tests/test_main_dictionary_loader.py` memastikan semua 550 record memiliki tiga field, satu makna nonkosong, serta proyeksi 550 lemma/12 POS.
+      - CI final: [46696113362](https://github.com/bronagerona/NLP-Chat/actions/runs/46696113362) — completed/success; 386 tes lulus, 0 gagal.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Cakupan makna lengkap 550/550 — 3.5.8”.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
   - [x] 3.5.6.1 Sederhanakan istilah dan kontrak leksikal: gunakan makna langsung, bukan mekanisme sense.
     - Kriteria: kebijakan, spesifikasi frame, keputusan kontrak, dan checklist secara konsisten menetapkan satu lemma = satu POS = satu makna utama; istilah sense hanya boleh disebut sebagai riwayat desain yang sudah tidak berlaku.
