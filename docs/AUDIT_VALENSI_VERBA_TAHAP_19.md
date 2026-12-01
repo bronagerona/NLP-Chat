@@ -9,8 +9,8 @@ Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandid
 ## Hasil hitung ulang
 
 - Jumlah lema POS verba dalam kamus: **177**
-- Transitif/ambitransitif yang tercantum setelah Batch C1: **138**
-- Intransitif yang sudah tercantum setelah Batch C1: **29**
+- Transitif/ambitransitif yang tercantum setelah Batch C2: **138**
+- Intransitif yang sudah tercantum setelah Batch C2: **29**
 - Konstruksi khusus yang ditangani terpisah: **2** (`jadi`, `ada` eksistensial)
 - Belum terklasifikasi setelah Batch C2: **8**
 
