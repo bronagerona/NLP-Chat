@@ -1,5 +1,10 @@
 # Spesifikasi Normatif Frame Semantik dan Data Semantik Leksikal v2
 
+## Addendum isolasi field leksikal — 2026-12-01
+
+Field `lemma`, `pos`, dan `makna` tidak boleh diperlakukan sebagai satu kumpulan teks yang setara. Hanya `lemma` yang membentuk inventaris kata untuk tokenizer, lookup kamus, morphological analyzer, dan Parser. `pos` merupakan label kategori gramatikal bagi lemma, sedangkan `makna` hanya metadata teks bagi Semantic Interpreter setelah identitas lemma ditetapkan. Isi `makna` tidak boleh dipindai untuk menemukan kata, ditambahkan ke vocabulary, dipakai sebagai kandidat lemma, atau mengubah hitungan entri. Semua akses kamus harus memilih field secara eksplisit. Perubahan gloss harus bersifat inert terhadap tokenisasi dan pengenalan lemma. Kata di dalam gloss hanya dikenali jika juga tercatat sebagai `lemma` pada entri tersendiri.
+
+
 ## Addendum arsitektur kamus tunggal — 2026-12-01
 
 Addendum ini mengesampingkan seluruh bagian spesifikasi yang mensyaratkan dataset semantik leksikal terpisah, termasuk rujukan ke schema dan validator terpisah. Struktur frame v2 tetap berlaku kecuali sumber makna predikat.
