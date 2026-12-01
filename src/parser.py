@@ -407,6 +407,19 @@ def parse(hasil_morfologi):
         if _lemma(item) is None or _pos(item) == "unknown":
             return _hasil("sebagian", alasan=f"Token tidak dikenal: {_token(item)}.")
 
+    # Ungkapan terima kasih merupakan fragmen sosial, bukan klausa S-P.
+    # Pengenalan dibatasi pada dua lema/POS yang tepat; tidak membentuk unsur sintaksis.
+    if (
+        len(items) == 2
+        and [_lemma(item) for item in items] == ["terima", "kasih"]
+        and [_pos(item) for item in items] == ["verba", "nomina"]
+        and tanda_akhir in {None, ".", "!"}
+    ):
+        return _hasil(
+            "cocok", "FRAGMEN-SOSIAL", [],
+            jenis="fragmen_sosial",
+        )
+
     # Konstruksi eksistensial 'ada + FN (+ K)' berbeda dari S-P-O.
     eksistensial = _parse_eksistensial(items)
     if eksistensial is not None:
