@@ -227,7 +227,7 @@ Implementasi awal tersedia di `src/intent_recognition.py`, dengan dokumentasi po
 
 **Hasil audit dan implementasi (1 Desember 2026):** kategori yang dipertahankan adalah `sapaan` (hanya giliran pembuka), `pertanyaan`, `permintaan`, dan `unknown`. Kategori sosial lain dihapus dari keluaran Intent Recognition. Pembuktian bahwa Response Generator tidak memilih balasan berdasarkan label intent merupakan tanggung jawab Tahap 12, sehingga tidak dijadikan prasyarat penyelesaian modul Intent Recognition.
 
-**Kriteria selesai:** Intent Recognition menghasilkan sinyal fungsi ujaran yang terbatas dan teruji; sapaan hanya dikenali pada pembuka sesi; kategori sosial tidak menjadi label intent tersendiri; dan label intent tidak memuat teks atau aturan pemilihan balasan. Pengujian hubungan generator dengan intent menjadi kriteria Tahap 12.
+**Kriteria selesai:** Intent Recognition menghasilkan sinyal fungsi ujaran yang terbatas dan teruji; sapaan hanya dikenali pada pembuka sesi; kategori sosial tidak menjadi label intent tersendiri; dan label intent tidak memuat teks atau aturan pemilihan balasan. **Status: Tahap 10 selesai; 265 test method lulus pada CI commit `a221496` (workflow run `46598187144`).** Pengujian bahwa generator tidak memilih respons berdasarkan intent menjadi kriteria Tahap 12.
 
 ## Tahap 11 — Dialog Manager
 
