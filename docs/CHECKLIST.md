@@ -409,7 +409,8 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
   - [x] Implementasikan kontras `jumpa`/`berjumpa`: bentuk dasar dapat menerima objek, bentuk `ber-` memakai konstruksi intransitif/preposisional; uji bentuk positif dan negatif.
   - [x] Pastikan daftar valensi dasar dan aturan valensi turunan tidak tumpang tindih secara keliru; jalankan seluruh regresi dan dokumentasikan hitungan baru.
   - Hasil: `terbang` dasar masuk daftar intransitif, bentuk berimbuhan `-kan` dapat menerima O dan dikenali pasif `di-...-kan`; `jumpa` dasar menerima O, sedangkan `berjumpa` tidak menerima O langsung dan memakai K preposisional. CI run `46615718845`: 312 test lulus.
-- [ ] **Audit 18 lema verba yang masih belum terklasifikasi setelah Batch A dan B.** Kerjakan per kelompok konstruksi agar valensi dasar, objek, pelengkap, dan modal tidak dicampur.
+- [x] **Audit 18 lema verba yang masih belum terklasifikasi setelah Batch A dan B.** Kerjakan per kelompok konstruksi agar valensi dasar, objek, pelengkap, dan modal tidak dicampur.
+  - Hasil akhir Tahap 19: seluruh 18 lema sisa telah ditinjau melalui Batch C1–C4. Setelah `hirup` terbukti menerima objek `angin`, rekap valensi menjadi 139 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan tujuh modal dengan aturan pelengkap khusus; tidak ada lema verba tersisa tanpa kelompok aturan parser pada audit ini. Kamus tetap 550 lema.
   - [x] Batch C1: audit `ada`, `naik`, `turun`, `tinggal`, `selesai`, dan `dapat`, termasuk konstruksi eksistensial, gerak, polisemis, serta bentuk turunan.
     - [x] Tetapkan pola eksistensial terbatas `ada + FN (+ K)` tanpa menyamakannya dengan S-P-O.
     - [x] Verifikasi `naik` dan `turun` pada S-P dan S-P-K; tahan klaim valensi objek untuk frasa nomina jalur yang masih ambigu.
