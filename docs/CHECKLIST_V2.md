@@ -270,10 +270,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria tambahan: POS tetap label gramatikal tunggal yang melekat pada lemma; perubahan atau perumusan makna tidak membuat POS baru dan tidak menggandakan lemma.
     - Verifikasi: dokumen kebijakan, spesifikasi frame, keputusan kontrak, checklist, dan rekap telah diselaraskan; tidak mengubah kode, data kamus, atau perilaku runtime. CI dokumentasi: [46686002041](https://github.com/bronagerona/NLP-Chat/actions/runs/46686002041) — completed/success untuk commit `647f47af423d0822a6950a8a9f3daaf565e5a8bd`.
 
-- [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk Semantic Interpreter.
-  - Kriteria: evaluasi gold mencakup pernyataan positif, negasi, parser parsial, lemma unknown, struktur yang tidak dapat dipetakan, dan rujukan pronominal yang belum dapat dipastikan; seluruh regresi terkait lulus.
-  - Batas ambiguitas: yang diuji hanya ketidakpastian struktur atau rujukan. Tidak boleh ada ambiguitas/pemilihan antar-makna leksikal karena satu lemma sudah memiliki satu makna utama.
-  - Batas unknown: Semantic Interpreter tidak boleh mengarang makna untuk lemma yang tidak dikenal atau record makna yang tidak tersedia; hasil tetap parsial/tidak tersedia sesuai bukti Parser.
+- [x] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk Semantic Interpreter.
+  - Kriteria terpenuhi: matriks gold mencakup pernyataan positif, negasi, parser parsial karena lemma unknown, struktur tidak dapat dipetakan, dan rujukan pronominal yang belum dapat dipastikan; seluruh regresi terkait lulus.
+  - Batas ambiguitas dipenuhi: ketidakpastian diuji pada rujukan pronominal; tidak ada ambiguitas/pemilihan antar-makna leksikal.
+  - Batas unknown dipenuhi: makna null tidak ditebak dan lemma unknown tetap ditandai melalui alasan Parser.
+  - Tes: `tests/test_semantic_interpreter.py` menambahkan matriks gold dan uji null; suite lengkap juga mencakup Semantic Frame, Parser, Morphology, dan Chatbot.
+  - CI kode: [46696672916](https://github.com/bronagerona/NLP-Chat/actions/runs/46696672916) — completed/success; 388 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
+  - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Matriks gold Semantic Interpreter — 3.6”.
 
 ### 4. Pengembangan Dialog Manager
 - [ ] 4.1 Audit kebijakan konteks, riwayat 10 pesan, topik aktif, dan resolusi rujukan saat ini.
