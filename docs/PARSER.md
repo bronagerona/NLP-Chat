@@ -12,7 +12,7 @@ Parser mengubah keluaran Morphological Analyzer menjadi struktur fungsi sintaksi
 Hasil memiliki:
 - `status`: `cocok`, `sebagian`, atau `tidak_cocok`.
 - `pola`: pola yang cocok penuh, atau `null` jika tidak ada.
-- `jenis_kalimat`: `deklaratif` atau jenis pertanyaan yang didukung.
+- `jenis_kalimat`: `deklaratif`, jenis pertanyaan, atau jenis perintah yang didukung.
 - `unsur`: daftar S/P/O/Pel/K, masing-masing berisi token dan lemma.
 - `alasan`: keterangan kegagalan atau `null` jika cocok.
 
@@ -25,11 +25,17 @@ Hasil memiliki:
 - S-P-K dengan adverbia atau frasa preposisional.
 - S-P-Pel untuk pola verba `jadi` + nomina.
 - S-P-O-K.
-- Tanda baca di akhir kalimat diabaikan dari unsur sintaksis.
+- Tanda baca di akhir kalimat diabaikan dari unsur sintaksis; tanda seru mengaktifkan pengenalan pola perintah.
+- Perintah langsung di awal: `Baca buku!` (P-O); subjek orang kedua dianggap tersirat.
+- Larangan: `Jangan makan!` (P).
+- Permintaan: `Tolong baca buku!` (P-O).
+- Permohonan: `Mohon tunggu!` (P).
+- Ajakan: `Ayo pergi!` (P).
+- Pada pola perintah, penanda `jangan`, `tolong`, `mohon`, dan `ayo` dikelompokkan bersama predikat untuk menjaga label fungsi yang tersedia; POS kamus tidak diubah.
 - Token `unknown` tidak dilewati atau ditebak.
 
 ## Belum didukung
 
-Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah; kalimat majemuk/konjungsi; variasi negator selain `tidak` dan `belum`, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar terbatas belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
+Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk/konjungsi; variasi negator selain `tidak` dan `belum`, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar terbatas belum didukung oleh parser awal. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
 
 Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`; konstruksi nominal lain belum didukung.\n\nDaftar verba transitif adalah aturan valensi sintaksis pada parser, bukan entri atau daftar kata turunan di kamus. Cakupannya akan diperluas hanya melalui aturan yang terdokumentasi dan pengujian.
