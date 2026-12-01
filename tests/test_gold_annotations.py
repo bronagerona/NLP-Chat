@@ -106,5 +106,42 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
         self.assertEqual(context["resolution_policy"], "jangan_memilih_referen")
 
 
+    def test_target_frame_v2_enam_record_mengikuti_kontrak_dan_status_parser(self):
+        for record in GOLD["records"]:
+            with self.subTest(record=record["id"]):
+                frame = record["target_frame_v2"]
+                self.assertEqual(frame["schema_version"], 2)
+                self.assertEqual(frame["parse_status"], (
+                    "complete" if record["parser_observation"]["status"] == "cocok" else "partial"
+                ))
+                self.assertEqual(frame["provenance"]["parser_functions"], record["parser_observation"]["functions"])
+                self.assertEqual(frame["clauses"] == [], record["id"] == "gold_004")
+                for clause in frame["clauses"]:
+                    self.assertIn("predicate", clause)
+                    self.assertIsInstance(clause["arguments"], list)
+                    for mention in clause["arguments"]:
+                        self.assertIsNone(mention["semantic_role"])
+                        self.assertEqual(mention["semantic_role_status"], "undetermined")
+                    self.assertEqual(clause["predicate"]["sense_status"], "undetermined")
+
+    def test_target_frame_v2_membedakan_unknown_negasi_dan_rujukan(self):
+        by_id = {record["id"]: record["target_frame_v2"] for record in GOLD["records"]}
+        unknown = by_id["gold_004"]
+        self.assertEqual(unknown["semantic_status"], "unavailable")
+        self.assertEqual(unknown["unknown_tokens"][0]["surface"], "mayur")
+
+        negated = by_id["gold_003"]["clauses"][0]["predicate"]
+        self.assertEqual(negated["surface"], "tidak minum")
+        self.assertEqual(negated["lemma"], "minum")
+        self.assertEqual(negated["polarity"], "negative")
+        self.assertEqual(negated["negation"][0]["operator"], "tidak")
+
+        resolved = by_id["gold_005"]["clauses"][0]["arguments"][0]["reference"]
+        ambiguous = by_id["gold_006"]["clauses"][0]["arguments"][0]["reference"]
+        self.assertEqual(resolved, {"status": "resolved", "entity_id": "e1"})
+        self.assertEqual(ambiguous, {"status": "ambiguous", "entity_id": None})
+        self.assertEqual(len(by_id["gold_006"]["uncertainty"][-3]["candidates"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
