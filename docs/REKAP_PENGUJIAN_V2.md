@@ -799,3 +799,22 @@ Audit dependensi dan hasil perubahan:
 - GitHub Actions [46691322618](https://github.com/bronagerona/NLP-Chat/actions/runs/46691322618) — completed/success pada commit `7772e1112740675432bd12eade88122cb759bed6`: **385 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
 - GitHub Actions [46691315211](https://github.com/bronagerona/NLP-Chat/actions/runs/46691315211) — completed/success untuk uji isolasi gloss.
 - Tidak ada perubahan isi kamus, lemma, POS, atau integrasi KB/Retrieval pada butir pengujian ini.
+
+
+## Rencana pengisian makna bertahap — 3.5.8
+
+Setelah 3.5.7 selesai, kamus memiliki 30 makna non-null dan 520 null. Pengisian dipisah menjadi 11 batch berurutan agar perubahan mudah diaudit dan tidak mengubah struktur kamus:
+
+- Batch 1: indeks 31–80 (50 lemma).
+- Batch 2: indeks 81–130 (50 lemma).
+- Batch 3: indeks 131–180 (50 lemma).
+- Batch 4: indeks 181–230 (50 lemma).
+- Batch 5: indeks 231–280 (50 lemma).
+- Batch 6: indeks 281–330 (50 lemma).
+- Batch 7: indeks 331–380 (50 lemma).
+- Batch 8: indeks 381–430 (50 lemma).
+- Batch 9: indeks 431–480 (50 lemma).
+- Batch 10: indeks 481–530 (50 lemma).
+- Batch 11: indeks 531–550 (20 lemma).
+
+Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerjakan. Satu lemma tetap satu POS dan satu makna; tidak ada field tambahan, sumber verifikasi, atau dataset terpisah. Setelah setiap batch, CI memvalidasi 550 lemma/12 POS, jumlah gloss terisi, dan seluruh regresi.
