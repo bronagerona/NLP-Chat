@@ -228,7 +228,7 @@ def _build_clause(unsur, pola, suara, jenis, clause_id, kamus_records=None):
             "candidates": [],
         })
     predicate = _predicate(predicate_item, kamus_records)
-    if predicate_item is not None and predicate["sense_id"] is None:
+    if predicate_item is not None and predicate["makna"] is None:
         uncertain.append({
             "scope": "predicate",
             "reason": "no_primary_lexical_meaning_available",
