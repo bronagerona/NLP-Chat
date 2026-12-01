@@ -66,7 +66,13 @@ Kasus negatif/batas:
 
 Kriteria: parser hanya menerima pola tersebut melalui pipeline lengkap; semantik mengembalikan target `jumlah` dan penanda/nomina kuantitas secara eksplisit; Chatbot menyatakan angka belum tersedia tanpa retrieval Knowledge Base atau fakta rekaan. Kamus tidak berubah.
 
-## 6. Hasil implementasi batch pertama
+## 6. Hasil implementasi pertanyaan jumlah
+
+Parser kini menerima pola S-P-O berupa verba transitif diikuti `berapa + nomina`, misalnya `Kamu punya berapa buku?`. Semantic Interpreter menetapkan target `jumlah` dan menyimpan penanda serta nomina pada struktur `kuantitas`; Response Generator menyampaikan target tanpa membuat angka. Kasus tanpa nomina, tanpa klausa, nomina yang tidak sesuai POS, dan verba intransitif ditolak dari kecocokan penuh.
+
+Pengujian unit parser, semantik, dan chatbot telah ditambahkan. Hasil GitHub Actions akan dicatat setelah workflow regresi selesai. Kamus tidak diubah.
+
+## 7. Hasil implementasi batch pertama
 
 Batch pertama telah diterapkan pada `src/parser.py` dan `src/semantic_interpreter.py`:
 - `bila` dikenali sebagai pertanyaan waktu.
