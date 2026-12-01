@@ -469,9 +469,9 @@ Jangan langsung membuat chatbot lengkap. Kerjakan fondasinya lebih dulu:
 
 ## Koreksi rekap pengujian setelah Tahap 19 Batch C2
 
-- [ ] Perbarui snapshot CI, tabel jumlah test per tahap, daftar jumlah test per file, dan total pada `docs/REKAP_PENGUJIAN.md` berdasarkan seluruh definisi `test_*` aktual di repository.
-- [ ] Pisahkan penambahan test Tahap 18 dan Tahap 19 dari jumlah historis tahap pemilik agar tidak terjadi hitung ganda; pertahankan catatan historis CI sebagai riwayat, bukan snapshot terkini.
-- [ ] Verifikasi jumlah test method hasil hitung ulang sama dengan jumlah test yang benar-benar lulus pada GitHub Actions; catat commit, workflow run, dan status CI terbaru.
-- [ ] Pastikan perubahan hanya menyentuh dokumentasi; kamus, kode NLP, dan test tidak berubah.
+- [x] Perbarui snapshot CI, tabel jumlah test per tahap, daftar jumlah test per file, dan total pada `docs/REKAP_PENGUJIAN.md` berdasarkan seluruh definisi `test_*` aktual di repository.
+- [x] Pisahkan penambahan test Tahap 18 dan Tahap 19 dari jumlah historis tahap pemilik agar tidak terjadi hitung ganda; pertahankan catatan historis CI sebagai riwayat, bukan snapshot terkini.
+- [x] Verifikasi jumlah test method hasil hitung ulang sama dengan jumlah test yang benar-benar lulus pada GitHub Actions; 318 test lulus pada workflow run `46619464944`.
+- [x] Pastikan perubahan hanya menyentuh dokumentasi; kamus, kode NLP, dan test tidak berubah.
 
-**Kriteria selesai:** snapshot, tabel per tahap, tabel per file, penjumlahan total, dan catatan CI konsisten dengan repository serta workflow terbaru. Checklist hanya dicentang setelah CI dokumentasi berstatus `completed / success`.
+**Kriteria selesai:** snapshot, tabel per tahap, tabel per file, penjumlahan total, dan catatan CI konsisten dengan repository serta workflow terbaru. CI dokumentasi/regresi run `46619464944` berstatus `completed / success`; validasi kamus lulus, 318 test lulus, 0 gagal. Perubahan koreksi hanya menyentuh `docs/CHECKLIST.md` dan `docs/REKAP_PENGUJIAN.md`.
