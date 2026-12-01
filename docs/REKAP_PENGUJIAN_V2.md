@@ -215,3 +215,12 @@ Perubahan:
 **Checklist:** butir 1.1 dicentang setelah artefak audit ditulis. Checkbox kosong pertama sekarang **1.2 — putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis**. Tidak ada butir di bawah 1.2 yang dikerjakan.
 
 **CI verifikasi antrean dan rekap:** [workflow 46632169357](https://github.com/bronagerona/NLP-Chat/actions/runs/46632169357) — completed/success. Validasi leksikon dan seluruh unit test pada workflow tersebut lulus. Jumlah test method tetap 333; audit ini tidak menambahkan test.
+
+## Antrean kerja v2 — butir 1.2 (draf untuk tinjauan)
+
+- Memulai hanya butir kosong pertama setelah 1.1: taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
+- Membuat `docs/TAKSONOMI_PERAN_SEMANTIK_V2.md` sebagai usulan, bukan keputusan final. Draf memisahkan fungsi sintaksis, peran semantik, dan rujukan wacana; mengelompokkan peran peserta inti, keterangan, dan predikatif; serta menetapkan aturan pemetaan konservatif dan status belum ditentukan/ambigu.
+- Draf menyoroti bahwa S tidak otomatis agent, O tidak otomatis patient/theme, Pel tidak otomatis content/identity, K tidak otomatis location/time, dan A tidak otomatis agent. Contoh pasif dan eksistensial dipakai untuk menguji pemisahan fungsi dan peran.
+- Ada beberapa pilihan taksonomi yang masih memerlukan persetujuan, terutama pemisahan `theme` dan `patient`, label `existent`, serta label `attribute/identity/result`. Karena itu checkbox 1.2 **tetap kosong** sampai keputusan tersebut disepakati.
+- Tidak ada perubahan runtime, kamus 550 lema/12 POS, KB/Retrieval, korpus, atau anotasi gold. Tidak ada test method baru; belum ada klaim skor kualitas.
+- CI untuk commit dokumen dan pembaruan antrean/rekap harus diverifikasi sebelum menyatakan pekerjaan dokumentasi ini tervalidasi.
