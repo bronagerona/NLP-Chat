@@ -23,8 +23,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [x] 1.2 Putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
   - Keputusan disahkan sebagai taksonomi awal pada [TAKSONOMI_PERAN_SEMANTIK_V2.md](TAKSONOMI_PERAN_SEMANTIK_V2.md): `theme` dan `patient` terpisah; `existent` dipertahankan; `attribute`, `identity`, dan `result` menjadi relasi predikatif khusus; status `assigned / undetermined / ambiguous` digunakan.
   - Kriteria terpenuhi: S/P/O/Pel/K/A tetap fungsi sintaksis; pemetaan memerlukan bukti sense/konstruksi/frasa/konteks; fungsi sintaksis, POS, atau preposisi tunggal tidak menentukan peran secara otomatis; kasus tanpa bukti atau dengan beberapa analisis tetap belum ditentukan/ambigu.
-- [ ] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
-  - Kriteria: satu lema dapat memiliki beberapa sense; sense yang belum didukung tidak dipaksakan; sumber dan status verifikasi dapat diaudit.
+- [x] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
+  - Keputusan dicatat di [KEBIJAKAN_SENSE_LEKSIKAL_V2.md](KEBIJAKAN_SENSE_LEKSIKAL_V2.md): identitas lema/POS merujuk tepat ke kamus; lexeme/sense memakai ID stabil; satu lema dapat memiliki banyak sense; homonim dapat dipisah bila terbukti; gloss diparafrasekan; KBBI Daring menjadi rujukan leksikografis utama dan Koin/korpus menjadi bukti penggunaan.
+  - Kriteria terpenuhi: granularitas sense, status `draft/reviewed/verified/rejected/deprecated`, ambiguitas, hierarki sumber, dan jejak bukti ditetapkan. Hanya sense `verified` boleh dipakai runtime.
 - [ ] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
   - Kriteria: informasi dari parser tidak hilang; sintaksis, peran semantik, dan rujukan wacana terpisah.
 - [ ] 1.5 Putuskan strategi kompatibilitas dan migrasi frame v1 ke v2.
@@ -120,6 +121,7 @@ Bagian ini adalah arsip, bukan antrean. Status selesai berikut didukung oleh dok
 
 - Checklist v2 dan rekap pengujian v2 dibuat terpisah; tidak membuat Tahap 20.
 - Keputusan desain taksonomi peran semantik butir 1.2 diselesaikan; rincian dan batas penetapan ada di `docs/TAKSONOMI_PERAN_SEMANTIK_V2.md`.
+- Kebijakan identitas lema, granularitas sense, gloss, sumber bukti, dan status verifikasi butir 1.3 diselesaikan; rinciannya ada di `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md`.
 - Baseline awal dan audit baca-saja arsitektur/pipeline/kamus diselesaikan; laporan ada di `docs/AUDIT_PENGEMBANGAN_V2.md`.
 - Isolasi Knowledge Base/Retrieval dari runtime percakapan, termasuk sapaan awal, diselesaikan dan diberi tes guard; modul/data KB dipertahankan sebagai legacy nonaktif.
 - Protokol evaluasi kualitas disusun; belum ada skor kualitas yang diklaim.
