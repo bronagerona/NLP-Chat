@@ -1,4 +1,7 @@
-# Spesifikasi Normatif Frame Semantik dan Data Semantik Leksikal v2
+# Spesifikasi Frame Semantik v2 — Riwayat dan Kontrak Aktif
+
+> **CATATAN KONTRAK AKTIF:** Bagian lama yang memodelkan sense, sense ID, dataset leksikal terpisah, atau pemilihan makna merupakan riwayat desain dan tidak berlaku. Untuk leksikon, hanya berlaku kontrak satu lemma = satu POS = satu makna utama dalam tiga field `lemma`, `pos`, `makna` di `data/kamus.json`. Tidak ada sense ID/status/kandidat atau validator dataset semantik terpisah. Addendum arsitektur kamus tunggal dan addendum final di bagian bawah adalah aturan normatif terbaru.
+
 
 ## Addendum isolasi field leksikal — 2026-12-01
 
