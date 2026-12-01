@@ -388,15 +388,18 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kriteria induk terpenuhi: seluruh kategori wajib dipetakan; implementasi, bukti korpus, tes unit, OOV, dan gap anotasi dibedakan.
 - [ ] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
   - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, aturan yang dipilih, dan alasan kegagalan; bedakan salah lemma, salah label aturan, serta lema yang tidak tersedia di kamus.
-  - [ ] 6.2.1 Koreksi label analisis pada `memakan` (bukan bug lemma `memakan → akan`).
-    - Koreksi diagnosis: pada kode dan kamus repository saat ini, `akan` tidak ada di kamus; `memakan` dapat menghasilkan lemma `makan` melalui kandidat pola C-e-C yang keliru dilabeli reduplikasi sebagian. Masalah yang perlu diuji adalah label jalur analisis, bukan klaim bahwa lemma akhirnya `akan`.
-    - Urutan wajib: tambahkan tes regresi yang memastikan `memakan` menghasilkan lemma `makan` (POS `verba`) dengan label prefiks `mem-`, bukan reduplikasi sebagian; buktikan tes gagal pada kode saat ini; baru lakukan perbaikan minimal.
-    - Kriteria: lemma/POS tetap benar; label aturan sesuai analisis prefiks; tes kontrol reduplikasi sebagian `dedaun → daun` dan `pepohonan → pohon` tetap lulus; kamus tidak berubah.
-  - [ ] 6.2.2 Cegah pemotongan salah pada `meninggal`.
-    - Urutan wajib: tambahkan tes yang membuktikan keluaran aktual saat ini dan menuntut `meninggal` tidak dianalisis sebagai `tinggal`; verifikasi kegagalan sebelum perbaikan; lalu perbaiki dengan aturan konservatif.
-    - Kriteria: `meninggal` tidak menghasilkan lemma `tinggal`; bentuk prefiks `men-` yang memang valid seperti `menulis → tulis` dan kontrol peluluhan lain tetap lulus; kata dasar kamus tetap dipertahankan.
-  - [ ] 6.2.3 Catat `menarik` dan `mengurus` sebagai kasus lema tidak tersedia.
-    - Kriteria: verifikasi `tarik` dan `urus` tidak ada dalam kamus; jangan menambah lema atau mengubah aturan analyzer untuk menutupi kekurangan kamus; ajukan ekspansi hanya pada antrean evaluasi kamus dan dengan persetujuan eksplisit.
+  - [x] 6.2.1 Koreksi label analisis pada `memakan` (bukan bug lemma `memakan → akan`).
+    - Koreksi diagnosis: `akan` tidak ada di kamus; keluaran lemma `memakan` sebelumnya sudah `makan`, tetapi labelnya keliru sebagai reduplikasi sebagian.
+    - Tes regresi awal membuktikan kegagalan label; perbaikan mendahulukan prefiks dan memulihkan dasar m- untuk alomorf mem-. Kasus `memakan → makan` dan `memasak → masak` kini berlabel prefiks `mem-`.
+    - Kontrol reduplikasi sebagian `dedaun → daun` dan `pepohonan → pohon`, serta tes morfologi lain, lulus. Kamus tidak berubah.
+  - [x] 6.2.2 Cegah pemotongan salah pada `meninggal`.
+    - Tes regresi awal membuktikan `meninggal → tinggal`; guard konservatif kini mencegah pemotongan tersebut. Karena `meninggal` belum ada di kamus, hasilnya `unknown`, bukan lemma baru.
+    - Kontrol prefiks/peluluhan seperti `menulis → tulis` dan `menari → tari`, serta seluruh suite, lulus.
+  - [x] 6.2.3 Catat `menarik` dan `mengurus` sebagai kasus lema tidak tersedia.
+    - `tarik` dan `urus` diverifikasi tidak ada di kamus; tidak ada perubahan kamus atau aturan analyzer untuk menutupi kekurangan ini. Ekspansi tetap menunggu antrean evaluasi kamus dan persetujuan eksplisit.
+  - [ ] 6.2.4 Inventaris cakupan afiksasi, alomorf, peluluhan, klitik, dan reduplikasi.
+    - Kriteria: petakan aturan yang sudah diuji, variasi yang belum diuji, bentuk unknown, dan false positive; setiap kategori dibedakan antara bukti tes, bukti korpus, dan belum terverifikasi. Jangan mengklaim dukungan umum dari contoh terbatas.
+  - Bukti CI akhir: [46758978259](https://github.com/bronagerona/NLP-Chat/actions/runs/46758978259) — completed/success; 423 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus. Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.2.1–6.2.3.
 - [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
   - Kriteria: contoh positif, kontrol negatif/false positive, unknown, dan regresi tersedia; hasil parsial tetap dipertahankan bila bukti tidak cukup.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
