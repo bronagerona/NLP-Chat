@@ -75,6 +75,18 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("Kenapa?")
         self.assertNotIn("terkait makan", hasil["respons"])
 
+    def test_pertanyaan_eliptis_memakai_topik_dari_giliran_sebelumnya(self):
+        bot = Chatbot()
+        bot.kirim("Anak makan.")
+        hasil = bot.kirim("Kenapa?")
+        self.assertIn("tentang alasan terkait makan", hasil["respons"])
+        self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
+
+    def test_pertanyaan_eliptis_tanpa_konteks_tidak_menebak_topik(self):
+        hasil = Chatbot().kirim("Kenapa?")
+        self.assertNotIn("terkait makan", hasil["respons"])
+        self.assertNotIn("terkait tidur", hasil["respons"])
+
     def test_pertanyaan_lengkap_memakai_predikatnya_sendiri(self):
         bot = Chatbot()
         bot.kirim("Budi makan.")
