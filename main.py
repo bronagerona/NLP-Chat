@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from src.lexical_analyzer import analisis_leksikal
+from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
 from src.tokenizer import tokenisasi
 
@@ -17,7 +18,8 @@ def muat_kamus():
 def analisis(teks, kamus):
     token_asli = tokenisasi(teks)
     token_normal = normalisasi(token_asli)
-    return analisis_leksikal(token_asli, token_normal, kamus)
+    hasil_leksikal = analisis_leksikal(token_asli, token_normal, kamus)
+    return analisis_morfologi(hasil_leksikal, kamus)
 
 
 def main():
@@ -29,7 +31,8 @@ def main():
             print("Sistem: Sampai jumpa!")
             break
         for item in analisis(teks, kamus):
-            print(f"{item['kata']} -> {item['pos']}")
+            lemma = item["lemma"] or "-"
+            print(f"{item['kata']} -> lemma: {lemma} | POS: {item['pos']}")
 
 
 if __name__ == "__main__":
