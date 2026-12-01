@@ -99,5 +99,11 @@ class DataKamusTests(unittest.TestCase):
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "nomina")
 
+    def test_kata_tanya_batch_9_memiliki_pos_kanonis(self):
+        kata_tanya = ["apa","siapa","kapan","mana","mengapa","kenapa","bagaimana","berapa","apakah","siapakah"]
+        for kata in kata_tanya:
+            with self.subTest(kata=kata):
+                self.assertEqual(self.kamus[kata], "tanya")
+
 if __name__ == "__main__":
     unittest.main()
