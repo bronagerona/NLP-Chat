@@ -224,6 +224,8 @@ Tujuh verba modal `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak
 
 Cakupan ini eksplisit dan terbatas; tidak menyatakan bahwa seluruh konstruksi modal Bahasa Indonesia telah didukung.
 
+Lema `hirup` dapat menerima objek nomina `angin` pada pola S-P-O (`Aku hirup angin.` dan `Aku menghirup angin.`). Bentuk `menghirup` harus dipetakan ke lemma `hirup` oleh Morphological Analyzer. Objek unknown tidak membentuk O; kalimat tanpa objek tetap dapat cocok sebagai S-P dan tidak dipakai sebagai bukti valensi.
+
 ## 10. Prinsip implementasi
 
 - Grammar Rules menggunakan lemma dan POS hasil analisis sebelumnya.
