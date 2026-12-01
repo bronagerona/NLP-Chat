@@ -843,3 +843,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Makna dirumuskan satu per lemma sesuai POS yang sudah ada; hanya field `makna` berubah.
 - Setelah batch: **180/550 makna terisi, 370 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46692834090](https://github.com/bronagerona/NLP-Chat/actions/runs/46692834090) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 4 — 3.5.8.4 (entri 181–230)
+
+- Diisi 50 makna untuk adjektiva dari `kecil` sampai `pintar`, mencakup ukuran, sifat, suhu, keadaan, rasa, dan perasaan.
+- Setiap lemma tetap satu POS adjektiva dan memperoleh satu makna utama; hanya field `makna` yang diubah.
+- Setelah batch: **230/550 makna terisi, 320 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46693170513](https://github.com/bronagerona/NLP-Chat/actions/runs/46693170513) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
