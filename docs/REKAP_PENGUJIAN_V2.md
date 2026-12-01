@@ -48,6 +48,17 @@ Audit baca-saja dicatat di [`docs/AUDIT_PENGEMBANGAN_V2.md`](AUDIT_PENGEMBANGAN_
 
 Draf [`docs/RANCANGAN_FRAME_SEMANTIK_V2.md`](RANCANGAN_FRAME_SEMANTIK_V2.md) dibuat pada commit `f9b466d13559eff987eddc2eb9cd6dc7ae165e72`. Dokumen memetakan kontrak frame saat ini, mengusulkan pemisahan fungsi sintaksis dan peran semantik, serta skema lapisan semantik leksikal yang terpisah. Ini masih **draf untuk ditinjau**, bukan spesifikasi final atau implementasi. Tidak ada kode, data kamus, maupun Knowledge Base yang diubah; karena itu tidak ada test kode baru yang diklaim lulus.
 
+
+## Tinjauan rancangan semantik v2
+
+Rancangan pada `docs/RANCANGAN_FRAME_SEMANTIK_V2.md` ditinjau dan diperjelas pada commit `d83f832cbd6aa3ec69d8b7032ddcb34b3e8b2a79`. Tinjauan mengunci rekomendasi pemisahan tiga sumbu (fungsi sintaksis, peran semantik, rujukan wacana), struktur frame berbasis klausa, aturan konservatif untuk sense/peran yang belum pasti, batas tanggung jawab antarmodul, serta migrasi bertahap melalui adapter v1→v2. Taksonomi peran semantik, granularitas sense, dan sumber gloss tetap memerlukan validasi linguistik sebelum implementasi.
+
+Checklist terkait ditandai selesai pada commit `7e254088bf3cf09501118935e24bcf0e64bbbc6d`. Status selesai hanya berarti dokumen rancangan telah dibuat dan ditinjau; **bukan** persetujuan implementasi. Tidak ada kode, kamus 550 lema, atau Knowledge Base yang diubah. Jumlah test method tetap 326; tidak ada test kode baru yang diklaim lulus.
+
+| Tanggal | Area / pekerjaan | Commit diuji | Workflow run | Test method | Dieksekusi | Lulus | Gagal | Skip | Status / catatan |
+|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-01 | Tinjauan dan perapian dokumen desain semantik v2 | Menunggu verifikasi Actions untuk commit dokumentasi | Belum diverifikasi | 326 (baseline) | — | — | — | — | Dokumentasi saja; tidak menjalankan atau mengklaim test kode baru. Kode dan kamus tidak berubah. |
+
 ## Matriks hasil pengujian per subsistem v2
 
 | Subsistem / area | Baseline bukti yang tersedia | Pekerjaan v2 | Status |
