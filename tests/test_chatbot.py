@@ -21,6 +21,21 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(kedua["intent"], "unknown")
         self.assertEqual(bot.konteks["giliran"], 2)
 
+    def test_bentuk_morfologis_setara_menghasilkan_respons_setara(self):
+        pasangan = [
+            ("Aku nyanyi lagu.", "Aku menyanyikan lagu."),
+            ("Aku main bola.", "Aku bermain bola."),
+        ]
+        for bentuk_dasar, bentuk_berimbuhan in pasangan:
+            with self.subTest(pasangan=(bentuk_dasar, bentuk_berimbuhan)):
+                hasil_dasar = Chatbot().kirim(bentuk_dasar)
+                hasil_berimbuhan = Chatbot().kirim(bentuk_berimbuhan)
+                self.assertEqual(hasil_dasar["parser"], "cocok")
+                self.assertEqual(hasil_berimbuhan["parser"], "cocok")
+                self.assertEqual(hasil_dasar["semantik"], "lengkap")
+                self.assertEqual(hasil_berimbuhan["semantik"], "lengkap")
+                self.assertEqual(hasil_dasar["respons"], hasil_berimbuhan["respons"])
+
     def test_rujukan_pronominal_dipakai_dalam_respons_lanjutan(self):
         bot = Chatbot()
         bot.kirim("Anak makan.")
