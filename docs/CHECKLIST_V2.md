@@ -510,6 +510,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Tidak ada perubahan runtime, kamus, KB/Retrieval, atau dialog tetap.
 - [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
   - Kriteria: sesi tetap konsisten dan sistem tidak mengklaim pemahaman yang tidak didukung.
+- [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
+  - [ ] 7.3.1 Samakan envelope hasil Chatbot untuk input kosong dan input yang diproses.
+    - Kriteria: semua jalur mengembalikan key wajib yang sama; nilai yang tidak tersedia dinyatakan null, bukan dihilangkan; giliran/konteks tidak berubah pada input kosong.
+  - [ ] 7.3.2 Validasi parameter sebelum pipeline mengubah konteks.
+    - Kriteria: variasi realisasi invalid ditolak sebelum Dialog Manager dipanggil; input invalid tidak menambah giliran atau mengubah referen/topik.
+  - [ ] 7.3.3 Tetapkan batas exception yang konsisten pada Chatbot dan Chat Interface.
+    - Kriteria: kesalahan input/kontrak yang diharapkan memiliki status/penanganan jelas; exception tidak ditelan sebagai respons sukses atau klaim pemahaman.
+  - [ ] 7.3.4 Regresikan unknown, hasil parsial, pertanyaan tanpa fakta, dan fragmen sosial.
+    - Kriteria: unknown/parsial tetap meminta klarifikasi teknis atau menyatakan keterbatasan; tidak membuat frame, fakta, KB/Retrieval, atau dialog karakter fallback.
+  - [ ] 7.3.5 Catat perubahan kontrak dan bukti pengujian.
+    - Kriteria: rekap dan checklist menyebut field/status final; semua tes runtime dan validasi kamus lulus.
 - [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
   - Kriteria: skenario multi-giliran lulus dan hasilnya tercatat di rekap.
 
