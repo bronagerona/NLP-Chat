@@ -1,8 +1,8 @@
-# Antarmuka Chatbot — Tahap 13
+# Antarmuka Chatbot — Tahap 13 dan Knowledge Retrieval
 
 ## Tujuan
 
-Tahap ini menyediakan antarmuka terminal minimal untuk mengirim beberapa pesan dalam satu sesi dan melihat balasan NLP-Chat. Antarmuka dipisahkan dari pipeline dan aturan NLP.
+Antarmuka terminal menyediakan sesi percakapan. Pipeline chatbot kini juga melakukan pencarian Knowledge Base untuk intent pertanyaan.
 
 ## Menjalankan secara lokal
 
@@ -18,20 +18,17 @@ Perintah sesi:
 - Ketik `keluar` untuk berhenti.
 - EOF atau Ctrl+C juga mengakhiri sesi dengan pesan penutup.
 
-## Pemisahan komponen
+## Pipeline
 
-- `src/chatbot.py`: menghubungkan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, dan Response Generator dalam satu kelas sesi.
-- `src/chat_interface.py`: menangani input/output terminal saja.
-- `run_chatbot.py`: titik masuk untuk menjalankan aplikasi lokal.
+- `src/chatbot.py`: menghubungkan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, Knowledge Retrieval, dan Response Generator.
+- `src/chat_interface.py`: menangani input/output terminal.
+- `run_chatbot.py`: titik masuk aplikasi lokal.
+
+Untuk pertanyaan, chatbot mencari record pada `data/knowledge_base.json`. Jawaban yang ditemukan menyertakan path sumber. Jika tidak ada kecocokan yang memadai, chatbot tidak mengarang jawaban.
 
 ## Batas dukungan
 
-- Antarmuka awal berbasis terminal, bukan web atau aplikasi seluler.
-- Jawaban faktual belum tersedia karena Knowledge Base dan Retrieval belum dibangun.
-- Pertanyaan yang membutuhkan fakta akan menerima respons bahwa informasi belum cukup.
-- Sistem mempertahankan konteks dalam memori selama satu proses; belum ada penyimpanan lintas proses.
-- Pesan kosong tidak diteruskan ke pipeline dan tidak menambah nomor giliran.
-
-## Pengujian
-
-`tests/test_chatbot.py` menguji alur dari teks sampai respons, beberapa giliran, reset, input kosong, input tidak valid, perintah keluar, dan penanganan EOF.
+- Antarmuka berbasis terminal.
+- Basis pengetahuan awal hanya memuat informasi proyek NLP-Chat.
+- Retrieval menggunakan kecocokan kata kunci eksplisit; sinonim dan parafrasa belum didukung.
+- Pengetahuan tidak disimpan lintas proses di luar berkas JSON.
