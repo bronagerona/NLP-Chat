@@ -39,3 +39,35 @@ Perintah ini menjalankan jalur diagnostik Tokenizer → Normalizer → Lexical A
 - Audit ini hanya memastikan jalur berdasarkan kode dan tes repository. Perintah belum diverifikasi dengan menjalankan aplikasi pada perangkat Termux.
 
 Tidak ada perubahan runtime, kamus, KB/Retrieval, atau game.
+
+## Audit prasyarat runtime dan dependensi — 8.2.2
+
+### Fakta repository
+
+- Workflow CI `.github/workflows/ci.yml` menggunakan Python **3.12** untuk validasi kamus dan seluruh unit test. Ini adalah versi acuan yang benar-benar diuji CI.
+- Runner percakapan memakai modul Python internal di bawah `src/` dan kamus kanonis `data/kamus.json`.
+- Import runtime yang diaudit hanya memakai standard library Python (`re`, `json`, `pathlib`, `collections.abc`, `typing`) dan modul internal repository.
+- Repository tidak menyediakan `requirements.txt` atau `pyproject.toml` untuk dependensi pihak ketiga. Tidak ada perintah `pip install` yang diperlukan oleh runner percakapan berdasarkan import runtime saat ini.
+- Perintah harus dijalankan dari root repository agar import `src.*` dan path kamus relatif ke repository terselesaikan.
+
+### Persiapan Termux
+
+Pada Termux, prasyarat sistem untuk mengambil dan menjalankan repository:
+
+```sh
+pkg update
+pkg install git python
+```
+
+Verifikasi lingkungan sebelum menjalankan:
+
+```sh
+python --version
+git --version
+pwd
+test -f data/kamus.json && echo "kamus ditemukan"
+```
+
+Catat versi Python yang tampil. Python 3.12 adalah baseline CI; versi Python pada perangkat Termux belum diverifikasi oleh CI dan harus dicatat sebagai lingkungan uji terpisah. Jangan mengklaim versi lain sudah tervalidasi hanya karena paket berhasil dipasang.
+
+Tidak diperlukan virtual environment atau instalasi paket Python eksternal untuk dependency runtime yang saat ini terdeteksi. Jika audit kode di masa depan menambahkan dependency, panduan dan checklist harus diperbarui sebelum pengujian Termux berikutnya.
