@@ -67,6 +67,15 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hasil["makna"]["target_pertanyaan"], "objek")
         self.assertEqual(hasil["makna"]["objek"]["lemma"], ["apa"])
 
+    def test_pertanyaan_berapa_menandai_target_jumlah(self):
+        hasil = self.makna("Kamu punya berapa buku?")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["target_pertanyaan"], "jumlah")
+        self.assertEqual(hasil["makna"]["kuantitas"], {
+            "penanda": "berapa", "nomina": ["buku"]
+        })
+        self.assertEqual(hasil["makna"]["objek"]["lemma"], ["berapa", "buku"])
+
     def test_pertanyaan_bila_menandai_target_waktu(self):
         hasil = self.makna("Bila kamu datang?")
         self.assertEqual(hasil["status"], "lengkap")
