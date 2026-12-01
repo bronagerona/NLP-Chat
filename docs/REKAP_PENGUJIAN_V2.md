@@ -152,3 +152,17 @@ Gunakan satu entri per perubahan yang diuji:
 - CI menjalankan **327 test, 0 gagal** (326 sebelumnya + 1 tes isolasi baru); validasi kamus tetap lulus.
 - File `data/knowledge_base.json`, `src/knowledge_base.py`, `src/knowledge_retrieval.py`, dan tes khusus KB tidak dihapus atau diubah; semuanya dipertahankan sebagai komponen legacy nonaktif.
 - Tidak ada perubahan pada kamus 550 lema. Tidak ada release/tag.
+
+## Audit dan revisi anotasi gold awal
+
+- Dataset `tests/data/anotasi_gold_v2.json` direvisi ke `schema_version: 2` pada commit `f01718f533f5c84a91e36be030f936620b9839b0`.
+- Audit menemukan label peran semantik awal (`pelaku`, `pengalami`, `tema`) belum layak diperlakukan sebagai gold karena taksonomi dan pemetaan sense belum disepakati. Label tersebut kini `null` dengan status `belum_ditentukan`; fungsi sintaksis S/O tetap dicatat terpisah.
+- Fungsi sintaksis P ditambahkan pada predikat; `tidak` dipisahkan dari permukaan predikat leksikal `minum`.
+- Skenario unknown/parsial dan rujukan tunggal bersyarat/ambigu dipertahankan. Tidak ada teks respons baku.
+- Laporan: `docs/TINJAUAN_ANOTASI_GOLD_V2.md`. Dataset tetap draf; belum menjadi gold set final dan belum dipakai menghitung skor kualitas.
+- Tidak ada perubahan kode runtime, test method, korpus sumber, kamus (tetap 550 lema/12 POS), atau Knowledge Base.
+
+| Tanggal | Area / pekerjaan | Commit diuji | Workflow run | Test method | Dieksekusi | Lulus | Gagal | Skip | Status / catatan |
+|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-01 | Revisi format dan label anotasi gold v2 | `f01718f533f5c84a91e36be030f936620b9839b0` | [46628460986](https://github.com/bronagerona/NLP-Chat/actions/runs/46628460986) | 327 | 327 | 327 | 0 | 0 | CI `completed / success`; regresi kode lulus. Dataset anotasi belum dihubungkan ke test kualitas gold otomatis. |
+| 2026-12-01 | Dokumen tinjauan anotasi gold | `67c6596bfb11088a8de69d8f81df96436cd1b3b9` | [46628489083](https://github.com/bronagerona/NLP-Chat/actions/runs/46628489083) | 327 | 327 | 327 | 0 | 0 | CI `completed / success`; dokumentasi dan regresi lulus; tidak ada test method baru. |
