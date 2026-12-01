@@ -1,7 +1,6 @@
-import json
 import unittest
-from pathlib import Path
 
+from main import muat_kamus
 from src.lexical_analyzer import analisis_leksikal
 from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
@@ -9,15 +8,12 @@ from src.parser import parse, parse_teks
 from src.tokenizer import tokenisasi
 
 
-ROOT = Path(__file__).resolve().parents[1]
-KAMUS_PATH = ROOT / "data" / "kamus.json"
 
 
 class PipelineIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with KAMUS_PATH.open("r", encoding="utf-8") as file:
-            cls.kamus = json.load(file)
+        cls.kamus = muat_kamus()
 
     def test_alur_tahap_per_tahap_setara_dengan_parse_teks(self):
         teks = "AKU nggak membaca buku!"
