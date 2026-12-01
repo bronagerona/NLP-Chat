@@ -6,7 +6,7 @@ Grammar Rules menetapkan pola sintaksis yang didukung dan fungsi unsur kalimat. 
 
 Grammar tidak menambah kosakata dan tidak mengubah POS kamus. Setiap contoh di dokumen ini hanya memakai lema yang tersedia dalam `data/kamus.json`. Token yang berstatus `unknown` tidak boleh diberi fungsi sintaksis berdasarkan tebakan.
 
-Dokumen ini adalah spesifikasi aturan. Implementasi Grammar Rules dan Parser merupakan pekerjaan tahap berikutnya.
+Dokumen ini adalah spesifikasi aturan. Implementasi Parser tersedia secara bertahap; cakupan yang telah diterapkan dicatat di `docs/PARSER.md`.
 
 ## 1. Fungsi sintaksis
 
