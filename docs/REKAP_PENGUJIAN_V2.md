@@ -114,12 +114,14 @@ Gunakan satu entri per perubahan yang diuji:
 
 ## Ringkasan status
 
-- Baseline awal v2 (saat peta dibuat): **326 test method**, 19 file test; CI menjalankan 326 test dan seluruhnya lulus.
-- Setelah tes guard isolasi KB/Retrieval, baseline menjadi 327 test method. Setelah enam tes integritas anotasi gold ditambahkan, baseline terkini menjadi **333 test method pada 20 file**; CI akhir menjalankan 333 test, 333 lulus, 0 gagal ([workflow 46628892411](https://github.com/bronagerona/NLP-Chat/actions/runs/46628892411)).
-- Kamus tervalidasi: 550 lema dan 12 POS.
-- Perubahan kode v2 sejauh ini hanya menambah satu tes guard statis untuk isolasi penuh Knowledge Base/Retrieval dan enam tes integritas anotasi gold; tidak ada perubahan perilaku runtime. Pekerjaan rancangan semantik tetap dokumentasi, belum implementasi.
-- Semua area pengembangan pada matriks tetap terbuka sampai pekerjaan dirinci, diimplementasikan, diuji, dan dicatat dengan bukti CI.
-- Tidak ada rilis/tag yang dibuat atau direncanakan otomatis.
+- Baseline awal v2 (saat peta dibuat): **326 test method**, 19 file test; CI saat itu menjalankan 326 test dan seluruhnya lulus.
+- Setelah tes guard isolasi KB/Retrieval, jumlah menjadi 327 test method. Enam tes integritas gold awal menaikkannya menjadi 333; dua tes tambahan untuk struktur target frame v2 menaikkannya menjadi **335 test method pada 20 file test**.
+- Verifikasi kode terbaru: workflow [46641824894](https://github.com/bronagerona/NLP-Chat/actions/runs/46641824894) menjalankan **335 tes: 335 lulus, 0 gagal, 0 skip**; validasi leksikon lulus.
+- Verifikasi dokumentasi terbaru setelah checklist dan rekap diperbarui: commit rekap `4ff7b5f8a88c1be805fd64791753680f3de5fb2c`, workflow [46642002978](https://github.com/bronagerona/NLP-Chat/actions/runs/46642002978), completed/success.
+- Kamus tervalidasi: **550 lema dan 12 POS**.
+- Perubahan kode v2 yang tercatat adalah satu tes guard statis isolasi KB/Retrieval dan delapan tes integritas anotasi gold (enam awal + dua tambahan). Tidak ada perubahan perilaku runtime; spesifikasi frame v2 belum diimplementasikan.
+- Tinjauan enam record menghasilkan target anotasi frame v2, tetapi dataset tetap draf. Tes integritas tidak menghasilkan skor akurasi sense, peran semantik, konteks/rujukan end-to-end, atau kesetiaan respons.
+- Tidak ada rilis/tag yang dibuat. Antrean aktif berhenti di **2.2**; belum dimulai.
 
 
 ## Anotasi gold awal — draf
@@ -299,3 +301,25 @@ Keputusan desain dicatat di [STRATEGI_MIGRASI_FRAME_V1_V2.md](STRATEGI_MIGRASI_F
 - **Tidak ada perubahan** pada runtime `src/`, kamus `data/kamus.json` (tetap 550 lema/12 POS), data semantik leksikal runtime, Knowledge Base/Retrieval, atau korpus percakapan sumber.
 - **Tidak ada skor kualitas/akurasi** yang dihitung. Tes hanya memeriksa integritas anotasi, struktur target dasar, serta konsistensi Parser yang sudah tersedia; bukan akurasi sense, semantic role, resolusi konteks end-to-end, atau kesetiaan respons.
 - Butir 2.1 dicentang setelah tinjauan dan CI akhir lulus. Checkbox kosong pertama berikutnya adalah **2.2 — perluas subset gold secara terkurasi dari korpus percakapan**. Belum ada pekerjaan 2.2 yang dimulai.
+
+
+## Pembaruan rekap terkini — setelah penyelesaian butir 2.1
+
+**Snapshot per 2026-12-01**
+
+| Item | Status terkini |
+|---|---|
+| Test method | **335** |
+| File test | **20** |
+| Eksekusi CI kode terbaru | **335** |
+| Lulus / gagal / skip | **335 / 0 / 0** |
+| Workflow kode | [46641824894](https://github.com/bronagerona/NLP-Chat/actions/runs/46641824894) — completed/success |
+| Workflow dokumentasi checklist + rekap | [46642002978](https://github.com/bronagerona/NLP-Chat/actions/runs/46642002978) — completed/success |
+| Kamus | 550 lema / 12 POS; tidak berubah |
+| Dataset gold | 6 record ditinjau; status tetap draf, belum gold final |
+| Runtime / data sense / KB | Tidak berubah |
+| Skor kualitas semantik/konteks/respons | Belum dihitung |
+
+Perubahan dari snapshot sebelumnya (333 metode) adalah **dua tes integritas tambahan** untuk memeriksa struktur dasar `target_frame_v2`, status Parser, serta pemisahan unknown, negasi, dan status rujukan. Tidak ada perubahan implementasi runtime. Hasil ini tidak boleh ditafsirkan sebagai akurasi semantik atau keberhasilan resolusi konteks.
+
+Antrean checklist: **2.1 selesai; 2.2 adalah checkbox kosong pertama dan belum dimulai.**
