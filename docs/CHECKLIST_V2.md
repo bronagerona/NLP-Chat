@@ -427,7 +427,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Bukti: Parser memakai pola FRAGMEN-SOSIAL tanpa unsur klausa; Semantic Interpreter/Intent Recognition mengklasifikasikan ungkapan terima kasih; Chatbot mengembalikan metadata fungsi tanpa respons karakter (respons=None). Kontrol negatif dan regresi pola lain lulus.
   - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.2; adendum [AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md](AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md). CI: [46763205083](https://github.com/bronagerona/NLP-Chat/actions/runs/46763205083) — sukses, 431 tes lulus, validasi kamus 550 lemma/12 POS.
   - Batas: hanya konstruksi `Terima kasih` yang dikenali; tidak ada balasan karakter, bank dialog, template, perubahan kamus, atau KB/Retrieval. Induk 6.3 tetap terbuka.
-- [ ] 6.3.3 Kenali fragmen sosial interjeksi tunggal Maaf dan Permisi.
+- [x] 6.3.3 Kenali fragmen sosial interjeksi tunggal Maaf dan Permisi.
   - Kriteria penerimaan:
     1. Parser mengenali hanya token tunggal maaf/interjeksi dan permisi/interjeksi sebagai fragmen sosial; tidak membuat klausa atau unsur S/P/O/K.
     2. Semantic Interpreter membedakan fungsi ungkapan_permintaan_maaf dan ungkapan_permisi tanpa menambahkan pelaku, objek, atau maksud yang tidak tersedia.
@@ -436,6 +436,10 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     5. Regresi Terima kasih dan pola klausa, pertanyaan, perintah, serta permintaan yang telah didukung tetap lulus.
     6. Tidak ada penambahan lemma/POS/makna, bank dialog, template ujaran, perubahan KB/Retrieval, atau fallback kalimat.
   - Setelah implementasi: tes unit Parser/Semantic/Intent dan integrasi pipeline lulus; rekap mencatat bahwa pengenalan dibatasi pada dua interjeksi tersebut.
+  - Bukti: Parser mengenali maaf/interjeksi dan permisi/interjeksi sebagai fragmen tanpa klausa; Semantic Interpreter membedakan ungkapan_permintaan_maaf dan ungkapan_permisi. Label intent generik fragmen_sosial dipakai bersama konstruksi Terima kasih; Chatbot tetap tidak membuat respons karakter.
+  - Kontrol negatif dan regresi pola lama lulus. Tidak ada perubahan kamus (550 lemma/12 POS), KB/Retrieval, bank dialog, atau template.
+  - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.3; adendum [AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md](AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md). CI: [46763696318](https://github.com/bronagerona/NLP-Chat/actions/runs/46763696318) — sukses, 431 tes lulus, validasi kamus 550 lemma/12 POS.
+  - Batas: hanya Maaf, Permisi, dan Terima kasih yang dikenali; tidak ada respons karakter atau generalisasi semua fragmen sosial. Induk 6.3 tetap terbuka.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
   - Kriteria: hasil sebelum/sesudah dicatat; tidak ada penurunan tersembunyi pada pola yang sudah lulus.
 
