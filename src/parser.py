@@ -20,6 +20,7 @@ _VERBA_TRANSITIF_DASAR = {
     "jilat", "santap", "makan", "minum",
     "terima", "tolong", "parkir", "nyanyi", "main", "jawab", "tunggu", "tahu", "kenal", "suka", "cinta", "benci", "percaya", "mulai", "ingat", "lupa", "coba", "ganti", "minta", "tolak", "punya", "paham", "ajak", "undang", "panggil", "tanya", "ikut", "sebut", "catat", "simpan", "ajar", "gosok", "cicip", "kunyah", "telan", "korek", "bangun", "buru", "buang", "gulung", "hapus", "hubung", "ketik", "kejar", "lipat", "panjat", "periksa", "rancang", "susul", "tukar", "ucap", "unduh", "unggah", "jumpa", "dapat", "pikir", "mohon", "harap", "bilang",
 }
+_VERBA_MODAL_DENGAN_PELENGKAP = {"ingin", "mau", "bisa", "harus", "perlu", "boleh", "hendak"}
 _VERBA_INTRANSITIF_DASAR = {
     "pergi", "datang", "pulang", "tidur", "duduk",
     "lari", "masuk", "keluar", "istirahat", "tumbuh", "menang",
@@ -115,6 +116,20 @@ def _verba_pasif(item):
         and any(isinstance(aturan, str) and "prefiks di-" in aturan for aturan in imbuhan)
         and _verba_transitif(item)
     )
+
+
+def _frasa_pelengkap_modal(items, indeks, verba_modal):
+    """Ambil pelengkap verbal/nominal yang didukung untuk verba modal."""
+    if indeks >= len(items):
+        return None
+    item = items[indeks]
+    if _lemma(item) is None:
+        return None
+    if _pos(item) == "verba":
+        return indeks + 1, items[indeks:indeks + 1]
+    if _pos(item) in {"nomina", "pronomina"} and verba_modal in {"ingin", "mau", "perlu"}:
+        return _frasa_nominal(items, indeks)
+    return None
 
 
 def _frasa_keterangan(items, indeks):
@@ -492,6 +507,18 @@ def parse(hasil_morfologi):
             unsur=unsur,
             alasan="Konstruksi pasif pada cakupan ini memerlukan agen eksplisit dengan penanda 'oleh'.",
         )
+
+    # Verba modal memerlukan pelengkap; pelengkap verbal/nominal
+    # dipisahkan dari predikat agar tidak keliru dibaca sebagai objek.
+    if _lemma(predikat) in _VERBA_MODAL_DENGAN_PELENGKAP:
+        pelengkap = _frasa_pelengkap_modal(items, indeks, _lemma(predikat))
+        if pelengkap is not None:
+            akhir, bagian = pelengkap
+            unsur.append(_unsur("Pel", bagian))
+            if akhir == len(items):
+                return _hasil("cocok", "S-P-Pel", unsur)
+            return _hasil("sebagian", unsur=unsur, alasan="Token setelah pelengkap modal belum didukung.")
+        return _hasil("sebagian", unsur=unsur, alasan="Predikat modal memerlukan pelengkap verbal atau nominal yang didukung.")
 
     if indeks == len(items):
         return _hasil(
