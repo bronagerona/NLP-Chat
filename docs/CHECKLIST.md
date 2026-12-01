@@ -169,6 +169,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Audit batch keempat dua lema intransitif (`bicara`, `tari`) pada parser; uji bentuk `berbicara` dan `menari` melalui morfologi serta pastikan nomina setelah lemma tidak otomatis menjadi objek, tanpa mengubah kamus atau POS.
 - [x] Audit verba `percaya` sebagai transitif/ambitransitif; uji pola S-P dan S-P-O melalui pipeline, tanpa mengubah kamus atau POS.
 - [ ] Tunda audit valensi `nyanyi` sampai contoh objek alami dapat diuji dengan lema yang tersedia; kata `lagu` belum ada dalam kamus dan kamus tidak boleh diperluas tanpa persetujuan.
+- [ ] Tunda audit valensi `main`: contoh objek alami seperti `bola` belum tersedia dalam kamus; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar. Jangan menambah entri kamus untuk keperluan audit ini.
 
 **Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
 
