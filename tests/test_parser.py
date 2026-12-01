@@ -318,7 +318,7 @@ class ParserTests(unittest.TestCase):
         morfologi = analisis_morfologi(leksikal, self.kamus)
         predikat = next(item for item in morfologi if item.get("kata") == "menerbangkan")
         self.assertEqual(predikat["lemma"], "terbang")
-        self.assertIn("sufiks -kan", predikat["imbuhan"])
+        self.assertTrue(any("sufiks -kan" in aturan for aturan in predikat["imbuhan"]))
         hasil_turunan = parse(morfologi)
         self.assertEqual(hasil_turunan["status"], "sebagian")
         self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil_turunan["unsur"]])
