@@ -224,3 +224,12 @@ Perubahan:
 - Ada beberapa pilihan taksonomi yang masih memerlukan persetujuan, terutama pemisahan `theme` dan `patient`, label `existent`, serta label `attribute/identity/result`. Karena itu checkbox 1.2 **tetap kosong** sampai keputusan tersebut disepakati.
 - Tidak ada perubahan runtime, kamus 550 lema/12 POS, KB/Retrieval, korpus, atau anotasi gold. Tidak ada test method baru; belum ada klaim skor kualitas.
 - CI untuk commit dokumen dan pembaruan antrean/rekap harus diverifikasi sebelum menyatakan pekerjaan dokumentasi ini tervalidasi.
+
+
+## Antrean kerja v2 — penyelesaian butir 1.2
+
+- Keputusan desain taksonomi peran semantik dan aturan pemetaan fungsi sintaksis difinalisasi pada dokumen `docs/TAKSONOMI_PERAN_SEMANTIK_V2.md` (commit `471f8759cc545ff38c1ab93aaa359d82eeb86dba`). Arahan pengguna untuk melanjutkan setelah draf rekomendasi ditampilkan ditafsirkan sebagai persetujuan atas pilihan yang direkomendasikan; keputusan eksplisit dan batasnya dicatat di dokumen.
+- `theme` dan `patient` dipertahankan terpisah; `existent` dipertahankan untuk konstruksi eksistensial; `attribute`, `identity`, dan `result` dipertahankan sebagai relasi predikatif khusus. Status penetapan `assigned`, `undetermined`, dan `ambiguous` disepakati.
+- Fungsi sintaksis S/P/O/Pel/K/A tetap terpisah dari peran semantik. Tidak ada pemetaan otomatis dari fungsi sintaksis, POS, atau preposisi tunggal. Penetapan memerlukan bukti sense predikat, konstruksi, frasa, dan konteks yang terverifikasi.
+- Butir 1.2 dicentang pada checklist setelah keputusan tertulis. Checkbox kosong pertama berikutnya adalah **1.3 — granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal**.
+- **Perubahan runtime/kamus:** tidak ada. **Test method baru:** 0. **Skor kualitas semantik:** tidak dihitung. Pekerjaan ini adalah keputusan desain dokumentasi; validasi CI dokumentasi/regresi dicatat setelah workflow commit terkait selesai.
