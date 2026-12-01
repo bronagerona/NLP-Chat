@@ -147,6 +147,35 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hasil["status"], "tidak_tersedia")
         self.assertIsNone(hasil["makna"])
 
+    def test_gold_matrix_positif_negatif_parsial_unknown_dan_rujukan(self):
+        kasus = (
+            ("Aku baca buku.", "lengkap"),
+            ("Aku tidak makan.", "lengkap"),
+            ("Aku makan mayur.", "sebagian"),
+            ("!!!", "tidak_tersedia"),
+            ("Dia tidur.", "lengkap"),
+        )
+        for teks, status in kasus:
+            with self.subTest(teks=teks):
+                self.assertEqual(self.makna(teks)["status"], status)
+
+        negatif = self.makna("Aku tidak makan.")["makna"]["predikat"]
+        self.assertEqual(negatif["polaritas"], "negatif")
+        self.assertEqual(negatif["makna"], ["Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga."])
+
+        parsial = self.makna("Aku makan mayur.")
+        self.assertIn("mayur", str(parsial["alasan"]))
+
+        rujukan = self.makna("Dia tidur.")["makna"]["pelaku"]
+        self.assertEqual(rujukan["status_rujukan"], "belum_ditentukan")
+
+    def test_makna_null_tidak_ditebak_oleh_semantic_interpreter(self):
+        records = dict(RECORD_KAMUS)
+        records["baca"] = {"lemma": "baca", "pos": "verba", "makna": None}
+        parser = parse_teks("Aku baca buku.", KAMUS)
+        hasil = interpretasi_semantik(parser, records)
+        self.assertEqual(hasil["makna"]["predikat"]["makna"], [None])
+
     def test_input_invalid_ditolak(self):
         with self.assertRaises(TypeError):
             interpretasi_semantik("bukan mapping")
