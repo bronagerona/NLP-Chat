@@ -114,6 +114,74 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(frame["semantic_status"], "unavailable")
         self.assertEqual(frame["clauses"], [])
 
+    def test_negasi_menyimpan_operator_dan_scope_tetap_unknown(self):
+        frame = self.frame("Aku tidak makan.")
+        predicate = frame["clauses"][0]["predicate"]
+        self.assertEqual(predicate["polarity"], "negative")
+        self.assertEqual(
+            [item["operator"] for item in predicate["negation"]],
+            ["tidak"],
+        )
+        self.assertIsNone(predicate["negation"][0]["scope"])
+        self.assertEqual(predicate["negation"][0]["scope_status"], "unknown")
+        self.assertTrue(any(
+            item.get("reason") == "negation_scope_not_exposed_by_parser"
+            for item in frame["uncertainty"]
+        ))
+
+    def test_larangan_dipisahkan_dari_negasi_biasa(self):
+        frame = self.frame("Jangan makan!")
+        predicate = frame["clauses"][0]["predicate"]
+        self.assertEqual(frame["utterance"]["command_type"], "larangan")
+        self.assertEqual(predicate["polarity"], "prohibitive")
+        self.assertEqual(predicate["negation"][0]["operator"], "jangan")
+
+    def test_modalitas_mencatat_operator_tanpa_mengarang_scope(self):
+        frame = self.frame("Aku tidak bisa membaca.")
+        predicate = frame["clauses"][0]["predicate"]
+        self.assertEqual(predicate["polarity"], "negative")
+        self.assertEqual(
+            [(item["operator"], item["kind"]) for item in predicate["modality"]],
+            [("bisa", "ability")],
+        )
+        self.assertIsNone(predicate["modality"][0]["scope"])
+        self.assertEqual(predicate["modality"][0]["scope_status"], "unknown")
+        self.assertEqual(
+            frame["clauses"][0]["features"]["modality"],
+            predicate["modality"],
+        )
+
+    def test_modalitas_tidak_dibuat_jika_operator_tidak_teramati(self):
+        frame = self.frame("Aku tidur.")
+        self.assertEqual(frame["clauses"][0]["predicate"]["modality"], [])
+        self.assertEqual(frame["clauses"][0]["features"]["modality"], [])
+
+    def test_pertanyaan_waktu_tidak_dianggap_sebagai_tense_atau_aspek(self):
+        frame = self.frame("Kapan kamu tidur?")
+        clause = frame["clauses"][0]
+        self.assertEqual(frame["utterance"]["question_target"], "time")
+        self.assertEqual(clause["predicate"]["temporal"], [])
+        self.assertEqual(clause["predicate"]["aspect"], [])
+        self.assertEqual(clause["features"]["temporal"], [])
+        self.assertEqual(clause["features"]["aspect"], [])
+
+    def test_kuantifikasi_berapa_melekat_pada_mention_objek(self):
+        frame = self.frame("Aku makan berapa buku?")
+        clause = frame["clauses"][0]
+        self.assertEqual(frame["utterance"]["question_target"], "quantity")
+        quantifier = clause["arguments"][1]["quantification"]
+        self.assertEqual(quantifier, {
+            "operator": "berapa",
+            "kind": "interrogative_quantity",
+            "value": None,
+            "scope": "mention",
+            "scope_status": "observed",
+        })
+
+    def test_kuantifikasi_tidak_dibuat_pada_objek_tanpa_penanda(self):
+        frame = self.frame("Aku makan buku.")
+        self.assertIsNone(frame["clauses"][0]["arguments"][1]["quantification"])
+
     def test_adapter_v2_tidak_mengubah_kontrak_semantik_legacy(self):
         parser = parse_teks("Aku baca buku.", self.kamus)
         legacy = interpretasi_semantik(parser)
