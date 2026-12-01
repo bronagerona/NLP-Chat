@@ -21,6 +21,13 @@ Belum didukung:
 
 Bentuk yang belum didukung tidak boleh dipaksakan menjadi lemma.
 
+## Pencegahan false positive
+
+- Kecocokan utuh dengan entri kamus selalu diprioritaskan sebelum aturan imbuhan.
+- Seluruh 500 entri kamus diuji dan harus tetap menghasilkan dirinya sendiri sebagai lemma dengan status `kata_dasar`.
+- Kata mandiri yang kebetulan diawali rangkaian mirip prefiks atau diakhiri rangkaian mirip sufiks tidak boleh dipotong jika cocok persis dengan kamus.
+- Jika token tidak cocok dengan kamus dan tidak memiliki kandidat lemma yang terverifikasi, hasilnya tetap `unknown`.
+
 ## Morfofonemik prefiks nasal
 
 Aturan kandidat pemulihan konsonan awal yang diuji:
