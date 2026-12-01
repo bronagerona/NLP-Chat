@@ -11,12 +11,12 @@ from collections import Counter
 from pathlib import Path
 
 from src.chatbot import Chatbot
+from main import muat_kamus
 from src.parser import parse_teks
 
 
 ROOT = Path(__file__).resolve().parents[1]
-with (ROOT / "data" / "kamus.json").open("r", encoding="utf-8") as file:
-    KAMUS = json.load(file)
+KAMUS = muat_kamus()
 with (ROOT / "tests" / "data" / "anotasi_gold_v2.json").open("r", encoding="utf-8") as file:
     GOLD = json.load(file)
 with (ROOT / "tests" / "data" / "percakapan_bebas.json").open("r", encoding="utf-8") as file:
