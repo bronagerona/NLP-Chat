@@ -1,4 +1,425 @@
 {
   "schema_version": 2,
-  "lexemes": []
+  "lexemes": [
+    {
+      "lexeme_id": "saya#pronomina#1",
+      "lemma": "saya",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "saya#pronomina#1:s1",
+        "gloss": "Kata ganti untuk menyebut diri orang yang sedang berbicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "aku#pronomina#1",
+      "lemma": "aku",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "aku#pronomina#1:s1",
+        "gloss": "Kata ganti diri orang pertama tunggal dalam percakapan akrab.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "kamu#pronomina#1",
+      "lemma": "kamu",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "kamu#pronomina#1:s1",
+        "gloss": "Kata ganti untuk orang yang diajak berbicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "engkau#pronomina#1",
+      "lemma": "engkau",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "engkau#pronomina#1:s1",
+        "gloss": "Kata ganti orang kedua tunggal untuk orang yang diajak berbicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "anda#pronomina#1",
+      "lemma": "anda",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "anda#pronomina#1:s1",
+        "gloss": "Kata ganti orang kedua yang digunakan sebagai sapaan sopan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "dia#pronomina#1",
+      "lemma": "dia",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "dia#pronomina#1:s1",
+        "gloss": "Kata ganti untuk orang yang sedang dibicarakan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "ia#pronomina#1",
+      "lemma": "ia",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "ia#pronomina#1:s1",
+        "gloss": "Kata ganti orang ketiga tunggal untuk orang yang sedang dibicarakan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "beliau#pronomina#1",
+      "lemma": "beliau",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "beliau#pronomina#1:s1",
+        "gloss": "Kata ganti orang ketiga untuk orang yang dihormati.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "kami#pronomina#1",
+      "lemma": "kami",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "kami#pronomina#1:s1",
+        "gloss": "Kata ganti kelompok yang mencakup pembicara tetapi tidak mencakup lawan bicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "kita#pronomina#1",
+      "lemma": "kita",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "kita#pronomina#1:s1",
+        "gloss": "Kata ganti kelompok yang mencakup pembicara dan lawan bicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "mereka#pronomina#1",
+      "lemma": "mereka",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "mereka#pronomina#1:s1",
+        "gloss": "Kata ganti untuk beberapa orang yang sedang dibicarakan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "kalian#pronomina#1",
+      "lemma": "kalian",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "kalian#pronomina#1:s1",
+        "gloss": "Kata ganti untuk beberapa orang yang diajak berbicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "ku#pronomina#1",
+      "lemma": "ku",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "ku#pronomina#1:s1",
+        "gloss": "Bentuk ringkas kata ganti orang pertama tunggal yang melekat pada kata lain.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "kau#pronomina#1",
+      "lemma": "kau",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "kau#pronomina#1:s1",
+        "gloss": "Bentuk ringkas kata ganti orang kedua tunggal untuk lawan bicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "mu#pronomina#1",
+      "lemma": "mu",
+      "pos": "pronomina",
+      "sense": {
+        "sense_id": "mu#pronomina#1:s1",
+        "gloss": "Bentuk terikat kata ganti orang kedua tunggal yang melekat pada kata lain.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "ini#penunjuk#1",
+      "lemma": "ini",
+      "pos": "penunjuk",
+      "sense": {
+        "sense_id": "ini#penunjuk#1:s1",
+        "gloss": "Kata penunjuk untuk sesuatu yang dekat dengan pembicara atau sedang ditunjukkan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "itu#penunjuk#1",
+      "lemma": "itu",
+      "pos": "penunjuk",
+      "sense": {
+        "sense_id": "itu#penunjuk#1:s1",
+        "gloss": "Kata penunjuk untuk sesuatu yang tidak dekat dengan pembicara atau sudah disebutkan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "sini#penunjuk#1",
+      "lemma": "sini",
+      "pos": "penunjuk",
+      "sense": {
+        "sense_id": "sini#penunjuk#1:s1",
+        "gloss": "Penunjuk tempat yang dekat dengan pembicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "situ#penunjuk#1",
+      "lemma": "situ",
+      "pos": "penunjuk",
+      "sense": {
+        "sense_id": "situ#penunjuk#1:s1",
+        "gloss": "Penunjuk tempat yang dekat dengan lawan bicara atau berada di tempat yang dituju.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "sana#penunjuk#1",
+      "lemma": "sana",
+      "pos": "penunjuk",
+      "sense": {
+        "sense_id": "sana#penunjuk#1:s1",
+        "gloss": "Penunjuk tempat yang jauh dari pembicara dan lawan bicara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "begini#penunjuk#1",
+      "lemma": "begini",
+      "pos": "penunjuk",
+      "sense": {
+        "sense_id": "begini#penunjuk#1:s1",
+        "gloss": "Penunjuk cara atau keadaan seperti yang sedang diperlihatkan atau dijelaskan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "begitu#penunjuk#1",
+      "lemma": "begitu",
+      "pos": "penunjuk",
+      "sense": {
+        "sense_id": "begitu#penunjuk#1:s1",
+        "gloss": "Penunjuk cara atau keadaan seperti yang telah disebutkan atau ditunjukkan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "dan#konjungsi#1",
+      "lemma": "dan",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "dan#konjungsi#1:s1",
+        "gloss": "Kata penghubung untuk menggabungkan unsur atau pernyataan yang setara.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "atau#konjungsi#1",
+      "lemma": "atau",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "atau#konjungsi#1:s1",
+        "gloss": "Kata penghubung yang menyatakan pilihan antara unsur atau pernyataan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "tetapi#konjungsi#1",
+      "lemma": "tetapi",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "tetapi#konjungsi#1:s1",
+        "gloss": "Kata penghubung yang menyatakan pertentangan antara dua unsur atau pernyataan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "tapi#konjungsi#1",
+      "lemma": "tapi",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "tapi#konjungsi#1:s1",
+        "gloss": "Bentuk percakapan dari kata penghubung yang menyatakan pertentangan.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "karena#konjungsi#1",
+      "lemma": "karena",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "karena#konjungsi#1:s1",
+        "gloss": "Kata penghubung yang menyatakan sebab dari suatu keadaan atau peristiwa.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "jika#konjungsi#1",
+      "lemma": "jika",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "jika#konjungsi#1:s1",
+        "gloss": "Kata penghubung yang menyatakan syarat bagi terjadinya sesuatu.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "kalau#konjungsi#1",
+      "lemma": "kalau",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "kalau#konjungsi#1:s1",
+        "gloss": "Kata penghubung percakapan yang menyatakan syarat atau keadaan tertentu.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    },
+    {
+      "lexeme_id": "apabila#konjungsi#1",
+      "lemma": "apabila",
+      "pos": "konjungsi",
+      "sense": {
+        "sense_id": "apabila#konjungsi#1:s1",
+        "gloss": "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.",
+        "semantic_class": [],
+        "argument_frames": [],
+        "usage_constraints": [],
+        "lexical_relations": [],
+        "examples": []
+      }
+    }
+  ]
 }
