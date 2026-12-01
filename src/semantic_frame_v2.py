@@ -260,7 +260,9 @@ def interpretasi_frame_v2(hasil_parser):
         "kind": (
             "interrogative" if jenis in _JENIS_UJARAN
             else "imperative" if jenis in _JENIS_PERINTAH
-            else "declarative" if jenis in {"deklaratif", "eksistensial"}
+            else "declarative" if jenis in {
+                "deklaratif", "eksistensial", "majemuk_setara", "majemuk_bertingkat"
+            }
             else "unknown"
         ),
         "question_target": _TARGET_PERTANYAAN.get(jenis),
@@ -278,25 +280,37 @@ def interpretasi_frame_v2(hasil_parser):
             clause, clause_uncertainty = _build_clause(
                 source_clause.get("unsur", []),
                 source_clause.get("pola"),
-                "aktif",
-                "deklaratif",
+                source_clause.get("suara", "unknown"),
+                source_clause.get("jenis_kalimat"),
                 f"c{index}",
             )
             clause["source"]["parser_status"] = status
             clause["source"]["parser_clause_index"] = index - 1
             clauses.append(clause)
             uncertainty.extend(clause_uncertainty)
-        if len(clauses) >= 2:
-            first, second = hasil_parser["klausa"][:2]
-            relation = first.get("hubungan")
-            relations.append({
-                "from_clause_id": "c1",
-                "to_clause_id": "c2",
+        source_clauses = hasil_parser["klausa"]
+        for index, source_clause in enumerate(source_clauses[:-1]):
+            relation = source_clause.get("hubungan")
+            if relation == "utama":
+                relation = None
+            edge = {
+                "from_clause_id": f"c{index + 1}",
+                "to_clause_id": f"c{index + 2}",
                 "relation": relation,
-                "conjunction": first.get("konjungsi"),
+                "conjunction": source_clause.get("konjungsi"),
                 "status": "observed" if relation else "unknown",
                 "evidence": "parser_clause_relation",
-            })
+                "source_clause_index": index,
+            }
+            relations.append(edge)
+            if relation is None:
+                uncertainty.append({
+                    "scope": "clause_relation",
+                    "from_clause_id": edge["from_clause_id"],
+                    "to_clause_id": edge["to_clause_id"],
+                    "reason": "parser_did_not_expose_relation_label",
+                    "candidates": [],
+                })
         if status == "sebagian":
             uncertainty.append({
                 "scope": "utterance",
