@@ -47,7 +47,7 @@ class DataKamusTests(unittest.TestCase):
     def test_pronomina_dan_kata_penunjuk_memiliki_pos_kanonis(self):
         kelompok = {
             "pronomina": ("saya", "aku", "kamu", "engkau", "anda", "dia", "ia", "beliau", "kami", "kita", "mereka", "kalian", "ku", "kau", "mu"),
-            "penunjuk": ("ini", "itu", "tersebut", "sini", "situ", "sana", "begini", "begitu"),
+            "penunjuk": ("ini", "itu", "demikian", "sini", "situ", "sana", "begini", "begitu"),
         }
         for pos, daftar_kata in kelompok.items():
             for kata in daftar_kata:
@@ -81,20 +81,20 @@ class DataKamusTests(unittest.TestCase):
 
 
     def test_adjektiva_batch_6_memiliki_pos_kanonis(self):
-        kata_adjektiva = ["baru","benar","besar","kecil","baik","buruk","bagus","jelek","tinggi","rendah","panjang","pendek","lebar","sempit","tebal","tipis","berat","ringan","cepat","lambat","mudah","sulit","lama","tua","muda","panas","dingin","hangat","basah","kering","bersih","kotor","cantik","indah","jelas","enak","lezat","pahit","manis","asin","pedas","senang","sedih","gembira","marah","takut","lapar","haus","kenyang","capek","sakit","sehat","pintar","bodoh","rajin","malas","kaya","miskin","mahal","murah","penuh","kosong","sama","beda","jauh","bahagia","kesal","bosan","ramai","sepi","aman","berbahaya","kuat","lemah","gelap","terang"]
+        kata_adjektiva = ["baru","benar","besar","kecil","baik","buruk","bagus","jelek","tinggi","rendah","panjang","pendek","lebar","sempit","tebal","tipis","berat","ringan","cepat","lambat","mudah","sulit","lama","tua","muda","panas","dingin","hangat","basah","kering","bersih","kotor","cantik","indah","jelas","enak","lezat","pahit","manis","asin","pedas","senang","sedih","gembira","marah","takut","lapar","haus","kenyang","capek","sakit","sehat","pintar","bodoh","rajin","malas","kaya","miskin","mahal","murah","penuh","kosong","sama","beda","jauh","bahagia","kesal","bosan","ramai","sepi","aman","kuat","lemah","gelap","terang","rawan"]
         for kata in kata_adjektiva:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "adjektiva")
 
     def test_verba_batch_7_memiliki_pos_kanonis(self):
-        kata_verba = ["terima","tolong","mohon","kembali","makan","minum","pergi","datang","pulang","tidur","bangun","duduk","berdiri","jalan","lari","melihat","lihat","dengar","bicara","katakan","jawab","baca","tulis","belajar","mengajar","bekerja","main","bermain","tahu","kenal","ingin","mau","suka","cinta","benci","tertawa","menangis","beli","jual","bayar","beri","ambil","taruh","bawa","buka","tutup","masuk","keluar","naik","turun","mulai","selesai","berhenti","tunggu","cari","temukan","pikir","ingat","lupa","coba","buat","masak","cuci","mandi","pakai","ganti","tinggal","hidup","mati","tumbuh","kirim","minta","tolak","setuju","bantu","percaya","bilang","mengerti","paham","ajak","undang","panggil","pindah","pilih","kumpul","bertemu","menang","kalah","gagal","berhasil","bertanya","bermimpi","menolong","mengikuti","menjadi","ada","punya","memiliki","bisa","harus","perlu","boleh","dapat","hendak","kelihatan","berkata","menyebut","mencatat","menyimpan","menghubungi","menelepon","menonton","menyanyi","menari","berenang","menyapu","mengepel","mencuci","memasak","memotong","membeli","menjual","membayar","memesan","meminjam","mengembalikan","membuka","menutup","menyalakan","mematikan","memperbaiki","merusak","membawa","mengantar","menjemput","mengirim","menerima","mencari","menemukan","memakai","melepas","mencoba","menunggu","membantu","istirahat","sarapan","memasuki","meninggalkan","mengunjungi","merawat","menjaga","mengingatkan","menjelaskan","berbicara","menjawab","membaca","menulis","menggambar","menghitung","memilih","memutuskan","berharap","merasa","tertarik","tersenyum"]
+        kata_verba = ["terima","tolong","mohon","kembali","makan","minum","pergi","datang","pulang","tidur","bangun","duduk","jalan","lari","lihat","dengar","bicara","jawab","baca","tulis","belajar","bekerja","main","tahu","kenal","ingin","mau","suka","cinta","benci","beli","jual","bayar","beri","ambil","taruh","bawa","buka","tutup","masuk","keluar","naik","turun","mulai","selesai","tunggu","cari","pikir","ingat","lupa","coba","buat","masak","cuci","mandi","pakai","ganti","tinggal","hidup","mati","tumbuh","kirim","minta","tolak","setuju","bantu","percaya","bilang","mengerti","paham","ajak","undang","panggil","pindah","pilih","kumpul","menang","kalah","gagal","ada","punya","bisa","harus","perlu","boleh","dapat","hendak","istirahat","sarapan","ajar","jumpa","ikut","jadi","sebut","catat","simpan","hubung","tonton","nyanyi","tari","potong","pinjam","antar","jemput","kunjung","rawat","jaga","hitung","harap","gosok","lipat","iris","rebus","panggang","jahit","cicip","hirup","kunyah","telan","aduk","tuang","angkat","dorong","lempar","tangkap","pukul","tendang","peluk","cium","sentuh","pegang","tekan","geser","putar","belok","parkir","sewa","sebar","susun","tata","atur","ukur","timbang","simak","ucap","siram","tanam","tuai","gali","bakar","goreng","cetak","cukur","sikat","rakit","bongkar","pasang","cabut","ikat","korek","pahat","tusuk","ketuk","olah"]
         for kata in kata_verba:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "verba")
         self.assertEqual(self.kamus["khawatir"], "adjektiva")
 
     def test_nomina_batch_8_memiliki_pos_kanonis(self):
-        kata_nomina = ["kasih","siang","malam","rumah","buku","nasi","nama","orang","anak","ibu","bapak","ayah","mama","papa","adik","kakak","teman","guru","murid","sekolah","kampus","kantor","pasar","toko","kota","desa","negara","dunia","bumi","langit","laut","sungai","gunung","hutan","pohon","bunga","daun","air","api","tanah","batu","hujan","angin","matahari","bulan","bintang","hari","minggu","tahun","waktu","jam","menit","detik","pagi","sore","makanan","minuman","kopi","teh","roti","ikan","ayam","daging","sayur","buah","telur","susu","gula","garam","uang","harga","barang","pakaian","kamar","pintu","meja"]
+        kata_nomina = ["kasih","siang","malam","rumah","buku","nasi","nama","orang","anak","ibu","bapak","ayah","mama","papa","adik","kakak","teman","guru","murid","sekolah","kampus","kantor","pasar","toko","kota","desa","negara","dunia","bumi","langit","laut","sungai","gunung","hutan","pohon","bunga","daun","air","api","tanah","batu","hujan","angin","matahari","bulan","bintang","hari","minggu","tahun","waktu","jam","menit","detik","pagi","sore","kopi","teh","roti","ikan","ayam","daging","sayur","buah","telur","susu","gula","garam","uang","harga","barang","kamar","pintu","meja","alat","benda","masalah"]
         for kata in kata_nomina:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "nomina")
@@ -106,7 +106,7 @@ class DataKamusTests(unittest.TestCase):
                 self.assertEqual(self.kamus[kata], "tanya")
 
     def test_konjungsi_preposisi_batch_10_memiliki_pos_kanonis(self):
-        kelompok = {"konjungsi":["dan","atau","tetapi","tapi","karena","jika","kalau","apabila","sehingga","lalu","kemudian","serta","meskipun","walaupun","supaya","agar","bahwa","ketika","saat","setelah","sebelum","namun","sedangkan","padahal","maka","sementara"],"preposisi":["seperti","daripada","di","ke","dari","pada","dengan","oleh","tentang","untuk","bagi","dalam","atas","bawah","antara","menuju","terhadap","sampai","hingga","tanpa","sejak","selama","sekitar","dekat"]}
+        kelompok = {"konjungsi":["dan","atau","tetapi","tapi","karena","jika","kalau","apabila","sehingga","lalu","kemudian","serta","meskipun","walaupun","supaya","agar","bahwa","ketika","saat","setelah","sebelum","namun","sedangkan","padahal","maka","sementara"],"preposisi":["seperti","daripada","di","ke","dari","pada","dengan","oleh","tentang","untuk","bagi","dalam","atas","bawah","antara","lewat","terhadap","sampai","hingga","tanpa","sejak","selama","sekitar","dekat"]}
         for kata in kelompok["konjungsi"]:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "konjungsi")
@@ -115,7 +115,7 @@ class DataKamusTests(unittest.TestCase):
                 self.assertEqual(self.kamus[kata], "preposisi")
 
     def test_numeralia_batch_11_memiliki_pos_kanonis(self):
-        kata_numeralia = ["tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","seratus","seribu","sejuta","nol","ketiga","keempat","kelima"]
+        kata_numeralia = ["tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","seratus","seribu","sejuta","nol","lusin","ratus","miliar","triliun"]
         for kata in kata_numeralia:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "numeralia")
