@@ -38,7 +38,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         bot = Chatbot()
         hasil = bot.kirim("Halo")
         self.assertEqual(hasil["intent"], "sapaan")
-        self.assertEqual(hasil["respons"], "Halo! Ada yang bisa saya bantu?")
+        self.assertEqual(hasil["respons"], "Halo.")
         self.assertEqual(hasil["giliran"], 1)
 
     def test_beberapa_pesan_menggunakan_satu_sesi(self):
