@@ -155,9 +155,14 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Bukti: `tests/test_lexical_semantics_v2.py` menguji schema, satu makna, penolakan multi-sense/duplikasi/POS keliru/lemma tak dikenal/gloss kosong, dan cakupan; `tests/test_semantic_frame_v2.py` menguji pemilihan langsung serta undetermined tanpa ambiguitas. Regresi parsial/unknown tetap tercakup suite frame.
     - CI kode: [46674396007](https://github.com/bronagerona/NLP-Chat/actions/runs/46674396007) — 378 tes lulus, 0 gagal, 0 skip; kamus 550 lemma/12 POS dan validator makna utama sukses.
     - Rekap: `docs/REKAP_PENGUJIAN_V2.md` diperbarui dengan batas bahwa dataset masih 0/550.
-  - [ ] 3.5.6 Isi satu makna utama untuk seluruh 550 lemma secara bertahap dan tervalidasi otomatis.
-    - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru, tidak ada sense kedua, data disimpan terpisah, dan pemeriksaan cakupan memastikan 550/550 terisi. Pekerjaan dibagi menjadi batch kecil yang tercatat agar tidak bergantung pada satu sesi chat panjang.
-    - Progres batch 1: 30/550 lemma terisi (urutan kamus: `saya` sampai `apabila`); satu POS dan satu objek sense per lemma. CI [46674867001](https://github.com/bronagerona/NLP-Chat/actions/runs/46674867001) — 379 tes lulus, 0 gagal, 0 skip; validator makna utama sukses. Induk 3.5.6 tetap belum dicentang sampai cakupan 550/550 tercapai.
+  - [ ] 3.5.6 Tetapkan ulang kontrak agar lemma, POS, dan makna berada langsung dalam satu-satunya `data/kamus.json`.
+    - Kriteria: checklist, kebijakan leksikal, spesifikasi normatif, kontrak frame, dan rekap secara konsisten menetapkan kamus sebagai satu-satunya sumber data leksikal; setiap entri berbentuk satu lemma + satu POS + satu string makna utama; tidak ada dataset metadata kamus/semantik terpisah; makna internal tidak mensyaratkan verifikasi KBBI/sumber eksternal; KB/Retrieval tetap di luar pipeline; batas 550 lemma/12 POS dipertahankan.
+    - Bukti: dokumen normatif dan checklist diperbarui; tidak ada perubahan kode/runtime/data pada subbutir ini; CI dokumentasi sukses.
+  - [ ] 3.5.7 Migrasikan mekanisme semantik leksikal ke kamus tunggal dan wajibkan makna saat Lexical Admission.
+    - Kriteria: 30 makna yang sudah dirumuskan dipindahkan tanpa kehilangan ke entri kamus; schema/validator/resolver/dataset terpisah dipensiunkan setelah audit dependensi; Semantic Interpreter membaca makna langsung dari kamus; Lexical Admission menolak entri baru tanpa lemma, satu POS kanonis, dan satu makna utama; kamus tetap 550 lemma/12 POS; tes positif/negatif/regresi dan seluruh CI lulus; KB/Retrieval tidak terlibat.
+  - [ ] 3.5.8 Isi satu makna utama untuk seluruh 550 lemma secara bertahap di dalam `data/kamus.json`.
+    - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru atau makna kedua; cakupan divalidasi langsung terhadap 550 entri kamus; pengisian dibagi menjadi batch kecil yang tercatat.
+    - Progres sementara dari rancangan lama: 30/550 makna telah dirumuskan di dataset terpisah dan harus dimigrasikan pada 3.5.7 sebelum pengisian berikutnya.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
 - [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
   - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
@@ -244,7 +249,7 @@ Bagian ini adalah arsip, bukan antrean. Status selesai berikut didukung oleh dok
 - Percakapan harus dibangun dari pipeline NLP dan konteks secara komposisional, bukan pemilihan dialog template berdasarkan intent.
 - Knowledge Base/Retrieval tidak digunakan pada runtime percakapan, termasuk sapaan awal. Komponen legacy tidak dihapus tanpa audit dan persetujuan.
 - Kamus `data/kamus.json` dipertahankan pada 550 lema dan 12 POS sampai ada bukti serta persetujuan eksplisit untuk perubahan.
-- Data semantik per lema harus terpisah dari kamus POS dan Knowledge Base.
+- Lemma, POS, dan satu makna utama wajib berada dalam entri yang sama di `data/kamus.json`; tidak boleh ada dataset metadata kamus/semantik terpisah. Knowledge Base tetap komponen terpisah dan tidak digunakan di runtime.
 - Fakta, makna, dan rujukan yang tidak didukung tidak boleh ditebak.
 - Setiap pekerjaan baru wajib memiliki checkbox dan kriteria penerimaan sebelum implementasi.
 - Hasil uji aktual dicatat di `docs/REKAP_PENGUJIAN_V2.md`; bedakan jumlah test method, test dieksekusi, hasil CI, dan evaluasi kualitas.
