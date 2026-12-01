@@ -19,7 +19,7 @@ with (ROOT / "tests" / "data" / "percakapan_bebas.json").open("r", encoding="utf
 class GoldAnnotationIntegrityTests(unittest.TestCase):
     def test_dataset_memiliki_versi_status_dan_id_unik(self):
         self.assertEqual(GOLD["schema_version"], 2)
-        self.assertEqual(GOLD["status"], "ditinjau_2_2_belum_gold_final")
+        self.assertEqual(GOLD["status"], "ditinjau_2_3_belum_gold_final")
         self.assertEqual(len(GOLD["records"]), 22)
         ids = [record["id"] for record in GOLD["records"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -200,6 +200,68 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
                 for token in frame["unknown_tokens"]:
                     self.assertIsInstance(token["surface"], str)
                     self.assertTrue(token["surface"])
+
+
+    def test_ekspektasi_rujukan_konsisten_dengan_anafora_dan_entitas(self):
+        for record in GOLD["records"]:
+            frame = record["target_frame_v2"]
+            context = record["context_target_v2"]
+            refs = [
+                mention["reference"]
+                for clause in frame["clauses"]
+                for mention in clause["arguments"] + clause["adjuncts"]
+            ]
+            anaphoric = [
+                ref for ref in refs
+                if ref["status"] in ("resolved", "ambiguous", "unresolved")
+            ]
+            with self.subTest(record=record["id"]):
+                if not anaphoric:
+                    self.assertEqual(context["reference_expectation"], "not_required")
+                else:
+                    statuses = {ref["status"] for ref in anaphoric}
+                    self.assertEqual(len(statuses), 1)
+                    self.assertEqual(context["reference_expectation"], next(iter(statuses)))
+
+                entity_ids = {
+                    entity["entity_id"] for entity in context.get("entities", [])
+                }
+                for ref in refs:
+                    if ref["status"] == "explicit":
+                        self.assertIsNone(ref["entity_id"])
+                    elif ref["status"] == "resolved":
+                        self.assertIsNotNone(ref["entity_id"])
+                        self.assertIn(ref["entity_id"], entity_ids)
+                    else:
+                        self.assertIsNone(ref["entity_id"])
+
+                if context["reference_expectation"] == "ambiguous":
+                    self.assertGreaterEqual(len(entity_ids), 2)
+                    candidate_sets = [
+                        item["candidates"]
+                        for item in frame["uncertainty"]
+                        if item["scope"].endswith(".reference")
+                    ]
+                    self.assertTrue(candidate_sets)
+                    candidate_ids = {
+                        candidate["entity_id"]
+                        for candidates in candidate_sets
+                        for candidate in candidates
+                    }
+                    self.assertTrue(candidate_ids.issubset(entity_ids))
+
+    def test_policy_anotasi_gold_konsisten_di_seluruh_record(self):
+        self.assertEqual(GOLD["annotation_policy"]["guideline_version"], "2.3")
+        self.assertIn("not_required", GOLD["annotation_policy"]["reference_expectation"])
+        for record in GOLD["records"]:
+            with self.subTest(record=record["id"]):
+                self.assertTrue(record["response_criteria"])
+                self.assertEqual(record["target_frame_v2"]["schema_version"], 2)
+                for clause in record["target_frame_v2"]["clauses"]:
+                    self.assertEqual(clause["predicate"]["sense_status"], "undetermined")
+                    for mention in clause["arguments"] + clause["adjuncts"]:
+                        self.assertIsNone(mention["semantic_role"])
+                        self.assertEqual(mention["semantic_role_status"], "undetermined")
 
 
 if __name__ == "__main__":
