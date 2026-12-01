@@ -743,3 +743,16 @@ Perubahan pada branch `main`:
 - Format `data/kamus.json` belum diubah pada butir ini; masih 550 lemma/12 POS. Record lama sementara menghasilkan `makna: null`. Migrasi format dan pemindahan 30 gloss tetap pekerjaan 3.5.7.3. Integrasi makna runtime dan syarat makna Lexical Admission tetap pekerjaan 3.5.7.4. Mekanisme dataset semantik transisi belum dipensiunkan.
 
 Verifikasi final: GitHub Actions [46687877549](https://github.com/bronagerona/NLP-Chat/actions/runs/46687877549) completed/success pada commit `7d3f806ed3fe532b69c0c1951b1fad6ebde03753`; validasi kamus **550 lemma/12 POS**, validator dataset transisi sukses, dan **395 tes lulus, 0 gagal**. Run [46687222323](https://github.com/bronagerona/NLP-Chat/actions/runs/46687222323) juga sukses pada snapshot sebelumnya dengan hasil yang sama. Beberapa run perantara sempat gagal saat integrasi path/import dan saat file admission terpotong dalam pengeditan; penyebab diperbaiki dan run final di atas sukses. Tidak ada perubahan data kamus atau rilis/tag.
+
+
+## Migrasi data kamus kanonis dan 30 makna — 3.5.7.3
+
+- `data/kamus.json` telah diubah dari mapping datar menjadi object `entries` berisi tepat 550 record. Setiap record memiliki tepat tiga field: `lemma`, `pos`, `makna`.
+- Seluruh 550 lemma dan label POS dipertahankan dalam urutan semula; 12 kategori POS tetap terwakili.
+- 30 gloss dari dataset transisi dipindahkan ke field `makna` dengan teks persis sama dan POS yang cocok. Pengujian membandingkan seluruh pasangan lemma/POS/gloss untuk mencegah kehilangan atau perubahan.
+- 520 record lainnya memiliki `makna: null` sementara. Tidak ada makna yang dibuat otomatis atau ditebak pada migrasi ini; pengisian bertahap tetap pekerjaan 3.5.8.
+- `main.muat_record_kamus()` membaca format kanonis; `main.muat_kamus()` tetap memberi proyeksi lemma/POS eksplisit sehingga tokenizer, lexical analyzer, morphology, dan parser tidak mengonsumsi teks makna.
+- Dataset transisi, schema, validator, dan resolver belum dihapus karena masih dipakai sebagai pembanding/legacy pada tahap transisi. `data/kamus.json` adalah satu-satunya sumber aktif. Tidak boleh ada penulisan makna baru ke dataset transisi; pensiun total dilakukan pada 3.5.7.5 setelah dependensi runtime dipindahkan.
+- Tes: `tests/test_main_dictionary_loader.py` menguji 550 record/tiga field, tepat 30 makna dan 520 null, kesetaraan POS/gloss seluruh 30 migrasi, serta proyeksi lemma/POS.
+- GitHub Actions [46688658579](https://github.com/bronagerona/NLP-Chat/actions/runs/46688658579) — completed/success pada commit `e47afa093728c7b62278ce6a02eb0ed9f2d13077`: **396 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**; validasi data transisi sukses.
+- Tidak ada perubahan KB/Retrieval, penambahan lemma, perubahan POS, atau rilis/tag.
