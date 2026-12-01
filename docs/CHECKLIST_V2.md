@@ -103,14 +103,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Bukti: [AUDIT_PEMETAAN_PARSER_KE_FRAME_V2.md](AUDIT_PEMETAAN_PARSER_KE_FRAME_V2.md); rekap hasil pada `docs/REKAP_PENGUJIAN_V2.md`.
   - CI: [46658953677](https://github.com/bronagerona/NLP-Chat/actions/runs/46658953677) completed/success; validasi leksikon 550 lema/12 POS; 343 tes lulus, 0 gagal, 0 skip.
   - Kriteria induk terpenuhi: laporan audit dapat ditelusuri ke kode dan tes; pola yang didukung serta batasnya tercakup; tidak ada perubahan runtime/kamus pada butir audit.
-- [ ] 3.2 Implementasikan pemisahan fungsi sintaksis, peran semantik, dan rujukan wacana sesuai spesifikasi yang disahkan.
-  - [ ] 3.2.1 Tetapkan batas adapter frame v2 yang konservatif berdasarkan keluaran Parser aktual.
-    - Kriteria: field sumber dipetakan tanpa menebak sense/role/reference; field yang belum tersedia dicatat null/empty/unknown sesuai kontrak; frame legacy v1 tetap kompatibel.
-  - [ ] 3.2.2 Implementasikan pembentukan frame v2 aditif dari hasil Parser.
-    - Kriteria: syntax_function, semantic_role/status/candidates, dan reference/status/entity_id disimpan terpisah; S/O tidak otomatis diberi role; eksistensial hanya diberi existent bila konstruksi Parser teridentifikasi; parse dan semantic status independen.
-  - [ ] 3.2.3 Tambahkan tes positif, kontrol negatif, parsial, unknown, pasif, eksistensial, dan regresi kontrak.
-    - Kriteria: tes memeriksa struktur frame v2, ketidakpastian, sumber/provenance, dan kompatibilitas fungsi legacy; tidak mengklaim resolusi lintas giliran sebelum Dialog Manager dimigrasikan.
-  - Kriteria induk: frame v2 dapat dibentuk tanpa mengubah kontrak v1; tidak ada role atau entity ID yang ditebak; kamus dan KB/Retrieval tidak berubah.
+- [x] 3.2 Implementasikan pemisahan fungsi sintaksis, peran semantik, dan rujukan wacana sesuai spesifikasi yang disahkan.
+  - [x] 3.2.1 Tetapkan batas adapter frame v2 yang konservatif berdasarkan keluaran Parser aktual.
+    - Kriteria terpenuhi: field sumber dipetakan tanpa menebak sense/role/reference; field yang belum tersedia dicatat null/empty/unknown sesuai kontrak; frame legacy v1 tetap kompatibel.
+  - [x] 3.2.2 Implementasikan pembentukan frame v2 aditif dari hasil Parser.
+    - Kriteria terpenuhi: syntax_function, semantic_role/status/candidates, dan reference/status/entity_id disimpan terpisah; S/O tidak otomatis diberi role; eksistensial hanya diberi existent bila konstruksi Parser teridentifikasi; parse dan semantic status independen.
+  - [x] 3.2.3 Tambahkan tes positif, kontrol negatif, parsial, unknown, pasif, eksistensial, dan regresi kontrak.
+    - Kriteria terpenuhi: tes memeriksa struktur frame v2, ketidakpastian, sumber/provenance, dan kompatibilitas fungsi legacy; tidak mengklaim resolusi lintas giliran sebelum Dialog Manager dimigrasikan.
+  - Bukti: `src/semantic_frame_v2.py`, `tests/test_semantic_frame_v2.py`, rekap `docs/REKAP_PENGUJIAN_V2.md`.
+  - CI kode: [46663800442](https://github.com/bronagerona/NLP-Chat/actions/runs/46663800442) — 352 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
+  - CI rekap: [46663908086](https://github.com/bronagerona/NLP-Chat/actions/runs/46663908086) — completed/success.
+  - Kriteria induk terpenuhi: frame v2 dapat dibentuk tanpa mengubah kontrak v1; tidak ada role atau entity ID yang ditebak; kamus dan KB/Retrieval tidak berubah.
 - [ ] 3.3 Perluas representasi negasi, modalitas, aspek/waktu, dan kuantifikasi berdasarkan pola yang didukung.
   - Kriteria: cakupan/ruang lingkup tidak ditebak; kontrol negatif dan kasus ambigu tersedia.
 - [ ] 3.4 Pertahankan struktur klausa dan relasi antarklausa dalam frame.
