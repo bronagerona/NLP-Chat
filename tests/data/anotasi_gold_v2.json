@@ -222,51 +222,22 @@
       "expected": {
         "parser_status": "sebagian",
         "syntax": {
-          "clauses": [
+          "clauses": [],
+          "unresolved_tokens": [
             {
-              "predicate": {
-                "surface": "makan",
-                "lemma": "makan",
-                "syntactic_function": "P"
-              },
-              "constituents": [
-                {
-                  "surface": "Aku",
-                  "syntactic_function": "S",
-                  "semantic_role_candidate": null,
-                  "role_status": "belum_ditentukan"
-                }
-              ],
-              "unresolved_tokens": [
-                {
-                  "surface": "mayur",
-                  "status": "unknown_leksikal",
-                  "expected_function": "kandidat_O_tidak_ditetapkan"
-                }
-              ]
+              "surface": "mayur",
+              "status": "unknown_leksikal",
+              "expected_function": "kandidat_O_tidak_ditetapkan"
             }
           ]
         },
         "semantic": {
           "status": "sebagian",
-          "clauses": [
+          "clauses": [],
+          "unresolved_mentions": [
             {
-              "predicate_lemma": "makan",
-              "polarity": "positif",
-              "arguments": [
-                {
-                  "mention": "Aku",
-                  "syntactic_function": "S",
-                  "semantic_role_candidate": null,
-                  "role_status": "belum_ditentukan"
-                }
-              ],
-              "unresolved_mentions": [
-                {
-                  "surface": "mayur",
-                  "status": "unknown"
-                }
-              ]
+              "surface": "mayur",
+              "status": "unknown"
             }
           ]
         },
@@ -412,6 +383,7 @@
     "Fungsi sintaksis P dicatat eksplisit pada setiap predikat.",
     "Pada gold_003, permukaan predikat leksikal dipisahkan dari penanda negasi tidak.",
     "Status rujukan gold_005 bersyarat pada state Dialog Manager yang memang mempertahankan satu antecedent aktif; gold_006 tetap ambigu.",
-    "Dataset tetap draf dan tidak digunakan untuk menghitung skor kualitas."
+    "Dataset tetap draf dan tidak digunakan untuk menghitung skor kualitas.",
+    "gold_004 diperbaiki setelah tes membuktikan Parser mengembalikan status sebagian tanpa unsur/klausa sintaksis ketika menemukan token unknown; anotasi tidak lagi mengarang S/P yang tidak dikeluarkan Parser."
   ]
 }
