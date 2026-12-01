@@ -4,73 +4,74 @@ from src.response_generator import buat_respons
 
 
 class TestResponseGenerator(unittest.TestCase):
-    def hasil(self, intent, status="dikenali"):
-        return {"status": status, "intent": intent, "bukti": [], "alasan": "test"}
+    def hasil(self, intent="unknown"):
+        return {"status": "unknown", "intent": intent, "bukti": [], "alasan": "test"}
 
-    def test_template_sapaan(self):
+    def test_sapaan_pembuka(self):
         hasil = buat_respons(self.hasil("sapaan"))
         self.assertEqual(hasil["respons"], "Halo! Ada yang bisa saya bantu?")
+
+    def test_pernyataan_disusun_dari_frame(self):
+        makna = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["Budi"]},
+            "predikat": {"lemma": ["makan"], "polaritas": "positif"},
+            "objek": {"kata": ["nasi"]},
+            "pelengkap": None,
+            "keterangan": [],
+        }
+        hasil = buat_respons(self.hasil(), {"status": "lengkap", "makna": makna})
+        self.assertEqual(hasil["respons"], "Saya menangkap informasi berikut: Budi makan nasi.")
         self.assertEqual(hasil["status"], "dihasilkan")
 
-    def test_template_perkenalan(self):
-        self.assertIn("Salam kenal", buat_respons(self.hasil("perkenalan"))["respons"])
+    def test_label_intent_tidak_mengubah_realisasi_frame(self):
+        makna = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["Ani"]},
+            "predikat": {"lemma": ["tidur"], "polaritas": "positif"},
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        semantik = {"status": "lengkap", "makna": makna}
+        a = buat_respons(self.hasil("pertanyaan"), semantik)
+        b = buat_respons(self.hasil("permintaan"), semantik)
+        self.assertEqual(a["respons"], b["respons"])
 
-    def test_template_pertanyaan_tidak_mengarang_jawaban(self):
-        hasil = buat_respons(self.hasil("pertanyaan"))
-        self.assertIn("belum memiliki informasi", hasil["respons"])
+    def test_pertanyaan_tidak_mengarang_fakta(self):
+        makna = {
+            "jenis": "pertanyaan", "target_pertanyaan": "pelaku",
+            "pelaku": None,
+            "predikat": {"lemma": ["memimpin"], "polaritas": "positif"},
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        hasil = buat_respons(self.hasil("pertanyaan"), {"status": "lengkap", "makna": makna})
+        self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
 
-    def test_template_permintaan(self):
-        self.assertEqual(buat_respons(self.hasil("permintaan"))["respons"], "Baik, saya akan mencoba membantu.")
-
-    def test_template_terima_kasih(self):
-        self.assertIn("Sama-sama", buat_respons(self.hasil("ucapan_terima_kasih"))["respons"])
-
-    def test_template_permintaan_maaf(self):
-        self.assertEqual(buat_respons(self.hasil("permintaan_maaf"))["respons"], "Tidak apa-apa.")
-
-    def test_template_perpisahan(self):
-        self.assertIn("Sampai jumpa", buat_respons(self.hasil("perpisahan"))["respons"])
-
-    def test_fallback_unknown(self):
-        hasil = buat_respons(self.hasil("unknown", "unknown"))
-        self.assertEqual(hasil["status"], "fallback")
-        self.assertIn("belum memahami", hasil["respons"])
-
-    def test_semantik_sebagian_meminta_klarifikasi(self):
-        hasil = buat_respons(self.hasil("pertanyaan"), {"status": "sebagian"})
-        self.assertEqual(hasil["status"], "perlu_klarifikasi")
-        self.assertIn("jelaskan", hasil["respons"])
-
-    def test_dialog_meminta_klarifikasi(self):
-        hasil = buat_respons(
-            self.hasil("permintaan"),
-            hasil_dialog={"status": "perlu_klarifikasi"}
-        )
+    def test_klarifikasi_menyebut_unsur_yang_kurang(self):
+        makna = {
+            "jenis": "pernyataan", "pelaku": None,
+            "predikat": {"lemma": ["makan"]},
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        hasil = buat_respons(self.hasil(), {"status": "sebagian", "makna": makna})
+        self.assertIn("pelaku", hasil["respons"])
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
 
-    def test_semantik_tidak_tersedia_tidak_membuat_jawaban_fakta(self):
-        hasil = buat_respons(
-            self.hasil("pertanyaan"),
-            {"status": "tidak_tersedia", "makna": None}
-        )
-        self.assertIn("belum memiliki informasi", hasil["respons"])
+    def test_frame_tidak_tersedia_meminta_perumusan_ulang(self):
+        hasil = buat_respons(self.hasil(), {"status": "tidak_tersedia", "makna": None})
+        self.assertIn("susun ulang", hasil["respons"])
 
-    def test_konteks_tidak_diperlukan_untuk_sapaan(self):
-        hasil = buat_respons(self.hasil("sapaan"), hasil_dialog={
-            "status": "konteks_diperbarui", "konteks_terkait": None
-        })
-        self.assertEqual(hasil["status"], "dihasilkan")
+    def test_konteks_membantu_menentukan_topik_pertanyaan(self):
+        makna = {
+            "jenis": "pertanyaan", "target_pertanyaan": "pelaku",
+            "predikat": {"lemma": ["melakukannya"]},
+        }
+        dialog = {"status": "konteks_diperbarui", "konteks_terkait": {"topik": ["makan"]}}
+        hasil = buat_respons(self.hasil("unknown"), {"status": "lengkap", "makna": makna}, dialog)
+        self.assertIn("terkait makan", hasil["respons"])
 
-    def test_konteks_pertanyaan_tidak_dijadikan_fakta(self):
-        hasil = buat_respons(self.hasil("pertanyaan"), hasil_dialog={
-            "status": "konteks_diperbarui",
-            "konteks_terkait": {"topik": ["makan"], "pelaku": {"kata": ["Budi"]}}
-        })
-        self.assertIn("belum memiliki informasi", hasil["respons"])
-
-    def test_input_intent_tidak_valid(self):
+    def test_input_tidak_valid(self):
         with self.assertRaises(TypeError):
-            buat_respons("sapaan")
+            buat_respons("unknown")
 
     def test_label_intent_tidak_valid(self):
         with self.assertRaises(ValueError):
@@ -78,11 +79,11 @@ class TestResponseGenerator(unittest.TestCase):
 
     def test_status_semantik_tidak_valid(self):
         with self.assertRaises(ValueError):
-            buat_respons(self.hasil("sapaan"), {"status": "aneh"})
+            buat_respons(self.hasil(), {"status": "aneh"})
 
     def test_status_dialog_tidak_valid(self):
         with self.assertRaises(ValueError):
-            buat_respons(self.hasil("sapaan"), hasil_dialog={"status": "aneh"})
+            buat_respons(self.hasil(), hasil_dialog={"status": "aneh"})
 
 
 if __name__ == "__main__":
