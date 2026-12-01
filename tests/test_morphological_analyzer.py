@@ -126,6 +126,47 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         hasil = analisis_token_morfologi("dibaca", self.kamus)
         self.assertEqual(hasil["lemma"], "baca")
 
+    def test_proklitik_ku_dan_kau(self):
+        kasus = {"kubaca": "baca", "kaubaca": "baca"}
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["jenis"], "kata_berklitik")
+                self.assertIn("proklitik", hasil["imbuhan"][0])
+
+    def test_enklitik_ku_mu_dan_nya_pada_nomina(self):
+        kasus = {"bukuku": "buku", "rumahmu": "rumah", "bukunya": "buku"}
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["jenis"], "kata_berklitik")
+                self.assertIn("enklitik", hasil["imbuhan"][0])
+
+    def test_enklitik_setelah_bentuk_berimbuhan(self):
+        kasus = {"membacaku": "baca", "membacanya": "baca"}
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["jenis"], "kata_berklitik")
+                self.assertIn("enklitik", hasil["imbuhan"][0])
+
+    def test_klitik_palsu_tidak_ditebak(self):
+        for bentuk in ("kuxyz", "kauxyz", "xyzku", "xyzmu", "xyznnya"):
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertIsNone(hasil["lemma"])
+                self.assertEqual(hasil["pos"], "unknown")
+
+    def test_entri_ku_kau_mu_tetap_kata_dasar(self):
+        for bentuk in ("ku", "kau", "mu"):
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], bentuk)
+                self.assertEqual(hasil["jenis"], "kata_dasar")
+
     def test_sufiks_an(self):
         hasil = analisis_token_morfologi("bacaan", self.kamus)
         self.assertEqual(hasil["lemma"], "baca")
