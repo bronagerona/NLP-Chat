@@ -23,9 +23,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [x] 1.2 Putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
   - Keputusan disahkan sebagai taksonomi awal pada [TAKSONOMI_PERAN_SEMANTIK_V2.md](TAKSONOMI_PERAN_SEMANTIK_V2.md): `theme` dan `patient` terpisah; `existent` dipertahankan; `attribute`, `identity`, dan `result` menjadi relasi predikatif khusus; status `assigned / undetermined / ambiguous` digunakan.
   - Kriteria terpenuhi: S/P/O/Pel/K/A tetap fungsi sintaksis; pemetaan memerlukan bukti sense/konstruksi/frasa/konteks; fungsi sintaksis, POS, atau preposisi tunggal tidak menentukan peran secara otomatis; kasus tanpa bukti atau dengan beberapa analisis tetap belum ditentukan/ambigu.
-- [x] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
-  - Keputusan dicatat di [KEBIJAKAN_SENSE_LEKSIKAL_V2.md](KEBIJAKAN_SENSE_LEKSIKAL_V2.md): identitas lema/POS merujuk tepat ke kamus; lexeme/sense memakai ID stabil; satu lema dapat memiliki banyak sense; homonim dapat dipisah bila terbukti; gloss diparafrasekan; KBBI Daring menjadi rujukan leksikografis utama dan Koin/korpus menjadi bukti penggunaan.
-  - Kriteria terpenuhi: granularitas sense, status `draft/reviewed/verified/rejected/deprecated`, ambiguitas, hierarki sumber, dan jejak bukti ditetapkan. Hanya sense `verified` boleh dipakai runtime.
+- [x] 1.3 (KEPUTUSAN LAMA — DIGANTIKAN) Draf awal tentang granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss.
+  - Catatan sejarah: rancangan awal mengizinkan banyak sense per lemma, ID sense, status verifikasi, serta rujukan sumber. Keputusan tersebut tidak lagi berlaku dan tidak boleh menjadi acuan implementasi.
+  - Kontrak aktif ditetapkan ulang pada 3.5.6 dan disederhanakan lagi pada 3.5.6.1: satu lemma = satu POS = satu makna utama langsung di `data/kamus.json`; tanpa multi-sense, ID sense, pemilihan sense, atau verifikasi eksternal.
 - [x] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
   - Keputusan dicatat di [KEPUTUSAN_KONTRAK_FRAME_V2.md](KEPUTUSAN_KONTRAK_FRAME_V2.md): frame berbasis daftar klausa; predicate/arguments/adjuncts/features terpisah; relasi klausa terarah; status parse dan semantik independen; unknown, negasi/scope, modalitas, aspek/waktu, kuantifikasi, rujukan, dan ketidakpastian dipertahankan.
   - Kriteria terpenuhi: fungsi sintaksis, peran semantik, dan rujukan wacana terpisah; nilai null/empty/unknown/ambiguous dibedakan; field yang belum didukung Parser tidak ditebak. Implementasi dan migrasi belum dimulai.
@@ -159,7 +159,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: checklist, kebijakan leksikal, spesifikasi normatif, kontrak frame, dan rekap secara konsisten menetapkan kamus sebagai satu-satunya sumber data leksikal; setiap entri berbentuk satu lemma + satu POS + satu string makna utama; tidak ada dataset metadata kamus/semantik terpisah; makna internal tidak mensyaratkan verifikasi KBBI/sumber eksternal; KB/Retrieval tetap di luar pipeline; batas 550 lemma/12 POS dipertahankan.
     - Bukti: `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md`, `docs/SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md`, `docs/KEPUTUSAN_KONTRAK_FRAME_V2.md`, `docs/REKAP_PENGUJIAN_V2.md`, dan checklist diperbarui. Tidak ada perubahan kode/runtime/data pada subbutir ini.
     - CI: [46677242178](https://github.com/bronagerona/NLP-Chat/actions/runs/46677242178) — completed/success untuk commit `776ec16c4d7621835d606b6796ae99958b748dd7`; verifikasi dokumentasi, bukan uji migrasi runtime.
-  - [ ] 3.5.7 Migrasikan mekanisme semantik leksikal ke kamus tunggal dan wajibkan makna saat Lexical Admission.
+  - [ ] 3.5.7 Migrasikan makna langsung ke kamus tunggal dan wajibkan makna saat Lexical Admission.
     - [x] 3.5.7.1 Tetapkan dan implementasikan loader kamus kanonis sebelum mengubah data.
       - Kriteria terpenuhi: `src/dictionary_loader_v2.py` membaca struktur `entries` dan memvalidasi tepat tiga field `lemma`, `pos`, dan `makna`; lemma unik; POS termasuk 12 kategori kanonis; makna berupa string nonkosong atau null selama migrasi sebelum pengisian 3.5.8. Loader menyediakan akses record kanonis dan proyeksi `lemma -> POS` untuk pipeline lama.
       - Pemisahan field: proyeksi kosakata dibangun eksplisit hanya dari `lemma` dan `pos`; `makna` tidak pernah dibaca sebagai token/kosakata. Field metadata tambahan ditolak.
@@ -184,6 +184,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru atau makna kedua; cakupan divalidasi langsung terhadap 550 entri kamus; pengisian dibagi menjadi batch kecil yang tercatat.
     - Progres sementara dari rancangan lama: 30/550 makna telah dirumuskan di dataset terpisah dan harus dimigrasikan pada 3.5.7 sebelum pengisian berikutnya.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
+  - [ ] 3.5.6.1 Sederhanakan istilah dan kontrak leksikal: gunakan makna langsung, bukan mekanisme sense.
+    - Kriteria: kebijakan, spesifikasi frame, keputusan kontrak, dan checklist secara konsisten menetapkan satu lemma = satu POS = satu makna utama; istilah sense hanya boleh disebut sebagai riwayat desain yang sudah tidak berlaku.
+    - Tidak ada sense_id, sense_candidates, pemilihan/ranking sense, status ambiguous untuk makna leksikal, atau pemisahan data makna dari kamus.
+    - Semantic Interpreter mengambil satu field `makna` langsung dari entri kamus berdasarkan lemma yang sudah dikenali. Ketidakpastian hanya dipertahankan untuk struktur kalimat/rujukan yang memang belum dapat ditentukan, bukan karena kompetisi makna.
+    - Kriteria tambahan: POS tetap label gramatikal tunggal yang melekat pada lemma; perubahan atau perumusan makna tidak membuat POS baru dan tidak menggandakan lemma.
+    - Verifikasi: pemeriksaan konsistensi dokumen; tidak mengubah kode, data kamus, atau perilaku runtime.
+
 - [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
   - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
 
