@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "ditinjau_2_2_belum_gold_final",
+  "status": "ditinjau_2_3_belum_gold_final",
   "purpose": "Subset anotasi gold awal untuk evaluasi struktur, frame semantik, konteks, dan kesetiaan respons. Bukan data runtime dan bukan kumpulan jawaban untuk ditiru.",
   "source": "tests/data/percakapan_bebas.json",
   "annotation_policy": {
@@ -12,7 +12,9 @@
     "semantic_roles": "Taksonomi peran telah disahkan, tetapi label tetap null/status undetermined sampai ada sense verified dan bukti predikat-konstruksi-frasa-konteks yang memadai.",
     "response": "Kriteria semantik dan batas isi, bukan teks jawaban baku.",
     "syntax_semantics": "Fungsi sintaksis dicatat terpisah; predikat harus ditandai sebagai P. Penanda negasi bukan bagian dari lema/predikat leksikal.",
-    "frame_target": "target_frame_v2 mengikuti spesifikasi normatif; parser_observation hanya menyatakan bukti yang diverifikasi; record perluasan yang belum diverifikasi tidak membuat klaim fungsi sintaksis; expected historis hanya dipertahankan pada enam record 2.1."
+    "frame_target": "target_frame_v2 mengikuti spesifikasi normatif; parser_observation hanya menyatakan bukti yang diverifikasi; record perluasan yang belum diverifikasi tidak membuat klaim fungsi sintaksis; expected historis hanya dipertahankan pada enam record 2.1.",
+    "guideline_version": "2.3",
+    "reference_expectation": "not_required berarti tidak ada anafora yang perlu diresolusikan pada giliran saat ini; resolved/ambiguous/unresolved hanya dipakai bila ada mention anaforis yang membutuhkan keputusan referen. Entitas eksplisit boleh dicatat sebagai kandidat wacana tanpa mengubah ekspektasi menjadi explicit."
   },
   "records": [
     {
@@ -3074,7 +3076,7 @@
         }
       },
       "context_target_v2": {
-        "reference_expectation": "explicit",
+        "reference_expectation": "not_required",
         "entities": [
           {
             "entity_id": "e1",
@@ -3082,7 +3084,7 @@
             "source_history_turn": 1
           }
         ],
-        "runtime_context_note": "Pernyataan dasar pembuka rantai rujukan."
+        "runtime_context_note": "Pernyataan dasar pembuka rantai rujukan. Ekspektasi resolusi lintas giliran adalah not_required karena mention subjek dinyatakan eksplisit pada giliran ini; entitas tetap dapat dicatat untuk giliran berikutnya."
       },
       "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks.",
       "response_criteria": [
@@ -3206,7 +3208,7 @@
         }
       },
       "context_target_v2": {
-        "reference_expectation": "explicit",
+        "reference_expectation": "not_required",
         "entities": [
           {
             "entity_id": "e1",
@@ -3214,7 +3216,7 @@
             "source_history_turn": 1
           }
         ],
-        "runtime_context_note": "Pernyataan sebelum pesan perantara."
+        "runtime_context_note": "Pernyataan sebelum pesan perantara. Ekspektasi resolusi lintas giliran adalah not_required karena mention subjek dinyatakan eksplisit pada giliran ini; entitas tetap dapat dicatat untuk giliran berikutnya."
       },
       "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks.",
       "response_criteria": [
@@ -3472,7 +3474,7 @@
         }
       },
       "context_target_v2": {
-        "reference_expectation": "explicit",
+        "reference_expectation": "not_required",
         "entities": [
           {
             "entity_id": "e1",
@@ -3480,7 +3482,7 @@
             "source_history_turn": 1
           }
         ],
-        "runtime_context_note": "Pernyataan sebelum pertanyaan lengkap yang mengganti topik."
+        "runtime_context_note": "Pernyataan sebelum pertanyaan lengkap yang mengganti topik. Ekspektasi resolusi lintas giliran adalah not_required karena mention subjek dinyatakan eksplisit pada giliran ini; entitas tetap dapat dicatat untuk giliran berikutnya."
       },
       "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks.",
       "response_criteria": [
