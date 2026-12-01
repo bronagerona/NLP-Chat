@@ -9,10 +9,10 @@ Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandid
 ## Hasil hitung ulang
 
 - Jumlah lema POS verba dalam kamus: **177**
-- Transitif/ambitransitif yang tercantum setelah Batch C1: **134**
+- Transitif/ambitransitif yang tercantum setelah Batch C1: **138**
 - Intransitif yang sudah tercantum setelah Batch C1: **29**
 - Konstruksi khusus yang ditangani terpisah: **2** (`jadi`, `ada` eksistensial)
-- Belum terklasifikasi setelah Batch C1: **12**
+- Belum terklasifikasi setelah Batch C2: **8**
 
 Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua set valensi Parser serta aturan `jadi`. Tidak ada perubahan pada 550 lema atau POS.
 
@@ -37,18 +37,18 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 | `ucap` | Terverifikasi menerima objek | `Aku mengucap nama.` dipetakan ke lemma `ucap` dan menghasilkan S-P-O. |
 | `unduh` | Terverifikasi menerima objek | `Aku mengunduh buku.` dipetakan ke lemma `unduh` dan menghasilkan S-P-O. |
 | `unggah` | Terverifikasi menerima objek | `Aku mengunggah surat.` dipetakan ke lemma `unggah` dan menghasilkan S-P-O. |
-| `bilang` | Perlu uji pelengkap isi | Dapat diikuti isi ujaran atau klausa; jangan otomatis menyamakan semua pelengkap dengan objek nomina. |
+| `bilang` | Terverifikasi menerima objek isi nominal; klausa isi belum didukung | `Aku bilang nama.` menghasilkan S-P-O; klausa setelah `bahwa` tetap sebagian. |
 | `jumpa` | Terverifikasi: dasar transitif, bentuk `ber-` intransitif | `Aku jumpa teman.` menghasilkan S-P-O; `Aku berjumpa dengan teman.` menghasilkan S-P-K dan `Aku berjumpa teman.` tidak membentuk O. |
 | `terbang` | Terverifikasi: dasar intransitif, turunan `-kan` transitif | `Dia terbang.` menghasilkan S-P; `Aku menerbangkan orang.` menghasilkan S-P-O; `Orang diterbangkan oleh aku.` menghasilkan pasif S-P-A. |
 | `ada` | Terverifikasi sebagai konstruksi eksistensial khusus | `Ada buku.` → P-S; `Ada buku di meja.` → P-S-K. Tidak diperlakukan sebagai S-P-O. |
 | `naik` | Bentuk dasar intransitif pada cakupan teruji | `Aku naik.` → S-P; `Aku naik ke rumah.` → S-P-K. `Aku naik tangga.` masih sebagian; NP jalur tidak dipaksakan menjadi O. |
 | `turun` | Bentuk dasar intransitif pada cakupan teruji | `Aku turun.` → S-P; `Aku turun ke rumah.` → S-P-K. `Aku turun tangga.` masih sebagian; NP jalur tidak dipaksakan menjadi O. |
 | `tinggal` | Bentuk dasar intransitif; turunan `-kan` transitif | `Aku tinggal di rumah.` → S-P-K; `Aku meninggalkan rumah.` → S-P-O; pasif `Rumah ditinggalkan oleh aku.` → S-P-A. |
-| `pikir` | Perlu uji komplemen | Dapat diikuti isi pikiran/frasa atau klausa; uji `Aku pikir masalah itu.` dan bentuk turunan `memikirkan`. |
+| `pikir` | Terverifikasi menerima objek nominal; klausa isi belum didukung | `Aku pikir masalah.` dan `Aku memikirkan masalah.` menghasilkan S-P-O; klausa setelah `bahwa` tetap sebagian. |
 | `selesai` | Bentuk dasar intransitif; turunan `-kan` transitif | `Kerja selesai.` → S-P; `Aku menyelesaikan kerja.` → S-P-O; pasif `Kerja diselesaikan oleh aku.` → S-P-A. |
 | `dapat` | Transitif pada makna memperoleh; modal masih terbatas | `Aku dapat uang.` dan `Aku mendapat uang.` → S-P-O. `Aku dapat tidur.` belum didukung sebagai konstruksi modal dan tidak membentuk O. |
-| `mohon` | Verba permohonan/penanda kesantunan | `Aku mohon bantuan.` perlu dibedakan dari penanda perintah `Mohon tunggu!`. |
-| `harap` | Perlu uji komplemen | Dapat mengambil nomina atau isi klausa: `Aku harap bantuan.` / `Aku harap kamu datang.`. |
+| `mohon` | Terverifikasi menerima objek nominal; juga penanda permohonan | `Aku mohon uang.` menghasilkan S-P-O; `Mohon tunggu!` tetap dikenali sebagai perintah jenis permohonan. |
+| `harap` | Terverifikasi menerima objek nominal; klausa isi belum didukung | `Aku harap uang.` dan `Aku mengharapkan uang.` menghasilkan S-P-O; klausa setelah `bahwa` tetap sebagian. |
 | `ingin` | Verba modal/komplemen | Memerlukan pola pelengkap nominal atau klausa verbal: `Aku ingin tidur.`; bukan objek transitif biasa secara otomatis. |
 | `mau` | Verba modal/komplemen | Mirip `ingin`; uji `Aku mau makan.` dan `Aku mau buku.`. |
 | `bisa` | Modal kemampuan | Umumnya diikuti predikat/komplemen: `Aku bisa membaca.`; perlu aturan predikat bantu. |
@@ -124,3 +124,15 @@ Batch C1 memverifikasi enam lema tanpa memaksakan pola yang belum terbukti:
 - `dapat`: dimasukkan ke daftar yang dapat menerima O pada makna memperoleh (`dapat uang`, `mendapat uang`). Penggunaan modal `dapat + verba` tetap belum didukung dan tidak diperlakukan sebagai objek.
 
 Kontrol negatif menggunakan objek unknown, bukan predikat tanpa objek, karena parser memang menerima pola S-P secara umum. CI run [46617550385](https://github.com/bronagerona/NLP-Chat/actions/runs/46617550385) lulus: 316 test, 0 gagal. Hitungan terbaru: 134 verba yang dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 12 belum terklasifikasi. Kamus tetap 550 lema tanpa perubahan.
+
+
+## Hasil verifikasi Batch C2
+
+Empat lema berikut terbukti dapat menerima frasa nomina isi/objek yang tersedia di kamus:
+
+- `pikir`: `Aku pikir masalah.` dan bentuk turunan `Aku memikirkan masalah.` menghasilkan S-P-O.
+- `harap`: `Aku harap uang.` dan `Aku mengharapkan uang.` menghasilkan S-P-O.
+- `mohon`: `Aku mohon uang.` menghasilkan S-P-O; fungsi khusus `Mohon tunggu!` sebagai perintah jenis permohonan tetap berjalan.
+- `bilang`: `Aku bilang nama.` menghasilkan S-P-O.
+
+Klausa isi seperti `Aku pikir bahwa kamu datang.`, `Aku harap bahwa kamu datang.`, dan `Aku bilang bahwa kamu datang.` tetap berstatus sebagian; parser tidak menyulap klausa menjadi O nominal. Kontrol negatif menggunakan token `xyz` yang tidak dikenal dan memastikan O tidak terbentuk. Contoh awal dengan `bantuan` gagal karena `bantuan` tidak ada dalam kamus 550 lema; diganti dengan `uang` yang memang ada, tanpa mengubah kamus. CI run [46617997843](https://github.com/bronagerona/NLP-Chat/actions/runs/46617997843) lulus: 318 test, 0 gagal. Setelah C2: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 8 belum terklasifikasi.
