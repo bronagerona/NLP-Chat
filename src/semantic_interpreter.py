@@ -6,7 +6,7 @@ from collections.abc import Mapping
 _NEGASI = {"tidak", "tak", "belum", "bukan", "jangan"}
 _NEGASI_NON_LARANGAN = {"tidak", "tak", "belum", "bukan"}
 _KATA_WAKTU = {
-    "sekarang", "kemarin", "besok", "nanti", "tadi", "dulu",
+    "sekarang", "kemarin", "besok", "nanti", "tadi", "dulu", "kapan",
     "kemudian", "segera", "selalu", "sering", "jarang",
 }
 
