@@ -68,7 +68,7 @@ Temuan penting: korpus saat ini berisi 9 sesi/22 giliran, tetapi label per gilir
 
 | Tanggal | Area / pekerjaan | Commit diuji | Workflow run | Test method | Dieksekusi | Lulus | Gagal | Skip | Status / catatan |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-01 | Protokol baseline evaluasi kualitas | a6b7a34d3f0281191464627e7642761cedfb3e26 | [46626667895](https://github.com/bronagerona/NLP-Chat/actions/runs/46626667895) | 326 (baseline) | — | — | — | — | Workflow masih berjalan saat rekap diperbarui; dokumentasi saja, tidak ada klaim test kode baru. |
+| 2026-12-01 | Protokol baseline evaluasi kualitas | a6b7a34d3f0281191464627e7642761cedfb3e26 | [46626667895](https://github.com/bronagerona/NLP-Chat/actions/runs/46626667895) | 326 (baseline) | — | — | — | — | CI dokumentasi/regresi `completed / success`; tidak ada test kode baru yang diklaim. Kode dan kamus tidak berubah. |
 
 ## Matriks hasil pengujian per subsistem v2
 
