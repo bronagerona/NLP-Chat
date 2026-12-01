@@ -28,7 +28,7 @@ Hasil memiliki:
 - `nyanyi` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku menyanyi.`) dan S-P-O (`Aku menyanyikan lagu.`). Morphological Analyzer memetakan `menyanyi` dan `menyanyikan` ke lemma `nyanyi`; untuk dasar berawalan `ny-`, kandidat pemulihan `ny` diuji sebelum peluluhan `s` dan tetap wajib cocok dengan kamus.
 - `main` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku bermain.`) dan S-P-O (`Aku bermain bola.`); bentuk `mempermainkan orang` juga diuji melalui pipeline dan dipetakan ke lemma `main`.
 
-Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 133 lema diklasifikasikan transitif/ambitransitif, 25 intransitif, satu verba berpelengkap (`jadi`), dan 18 masih belum diklasifikasikan setelah verifikasi Batch A dan valensi turunan. Seluruh 36 lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
+Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 134 lema diklasifikasikan transitif/ambitransitif, 29 intransitif, dua konstruksi khusus (`jadi` dan `ada` eksistensial), dan 12 masih belum diklasifikasikan setelah Batch C1. Lema yang belum terklasifikasi sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan token objek yang tidak dikenal tidak otomatis membentuk O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
 - `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
 - K-S-P deklaratif dengan satu keterangan sederhana di depan, misalnya `Di rumah aku tidur.`; hanya jika diikuti S dan P yang dikenali dan tidak ada unsur tambahan setelah P.
@@ -102,3 +102,13 @@ Parser tidak hanya melihat lemma untuk dua pola yang telah diuji:
 - `jumpa` dasar dapat mengambil O (`Aku jumpa teman.`), tetapi bentuk dengan prefiks `ber-` (`Aku berjumpa dengan teman.`) memakai konstruksi intransitif dengan K preposisional dan tidak menerima O langsung.
 
 Aturan ini eksplisit dan terbatas pada dua lema tersebut. Tidak ada generalisasi otomatis untuk verba lain. Jumlah terbaru: 133 transitif/ambitransitif, 25 intransitif, satu pola khusus `jadi`, 18 belum terklasifikasi; kamus tetap 550 lema.
+
+
+### Tahap 19 Batch C1 — valensi dan konstruksi khusus
+
+- `ada` memiliki konstruksi eksistensial terbatas `ada + FN (+ K)` dengan pola P-S/P-S-K.
+- `naik` dan `turun` diuji pada S-P dan S-P-K; NP jalur seperti `tangga` belum dipaksakan menjadi O.
+- `tinggal` dan `selesai` adalah intransitif pada bentuk dasar, sedangkan bentuk turunan bersufiks `-kan` dapat mengambil O dan dikenali dalam pola pasif yang diuji.
+- `dapat` dapat mengambil O pada makna memperoleh; penggunaan modal `dapat + verba` tetap belum didukung dan tidak membentuk O.
+- Setelah C1: 134 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 12 belum terklasifikasi. Kamus tetap 550 lema.
+- CI run [46617550385](https://github.com/bronagerona/NLP-Chat/actions/runs/46617550385): 316 test lulus, 0 gagal.
