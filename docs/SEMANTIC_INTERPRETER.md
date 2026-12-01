@@ -36,6 +36,10 @@ Keterangan waktu dikenali untuk daftar penanda waktu eksplisit serta pertanyaan 
 
 Pronomina seperti `dia` dan `mereka` disimpan sebagai `rujukan_pronominal` dengan status `belum_ditentukan`. Modul ini belum memiliki konteks dialog untuk menyelesaikan siapa referennya.
 
+## Konstruksi pasif
+
+Untuk hasil parser dengan `suara: pasif`, unsur S diperlakukan sebagai pasien dan unsur A (frasa `oleh`) diperlakukan sebagai pelaku. Frame semantik menormalkan peran tersebut menjadi `pelaku` dan `objek`, serta mempertahankan penanda `suara: pasif`. Karena itu, pasangan aktif `Aku tulis surat.` dan pasif `Surat ditulis oleh aku.` menghasilkan peran semantik yang setara. Pasif tanpa agen eksplisit tetap parsial dan tidak diberi pelaku rekaan.
+
 ## Kalimat majemuk
 
 Hasil `MAJEMUK` diolah per klausa. Semantic Interpreter mempertahankan konjungsi dan hubungan yang sudah ditetapkan parser, seperti penambahan, pilihan, pertentangan, sebab, dan syarat. Makna tiap klausa disimpan terpisah.
