@@ -351,8 +351,8 @@ Pengujian ini mengukur kemampuan sistem memahami dan menanggapi percakapan baru,
 
 Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi percakapan Bahasa Indonesia berdasarkan pipeline NLP yang sudah ada. **Tahap ini bukan tahap rilis.** Tidak ada pembuatan versi/tag rilis. Kamus utama tetap 550 lema dan tidak boleh diubah tanpa persetujuan eksplisit.
 
-- [ ] **Audit cakupan pipeline terhadap kamus 550 lema.** Petakan lema/POS yang sudah dan belum dapat digunakan secara tepat oleh morfologi, parser, dan semantik. Catat temuan berdasarkan hasil uji; jangan mengubah data/kamus.json.
-  - Kriteria: tersedia laporan cakupan yang menunjukkan kategori/lema dan pola yang berhasil, parsial, atau belum didukung; audit tidak mengubah isi maupun jumlah kamus.
+- [x] **Audit cakupan pipeline terhadap kamus 550 lema.** Petakan lema/POS yang sudah dan belum dapat digunakan secara tepat oleh morfologi, parser, dan semantik. Catat temuan berdasarkan hasil uji; jangan mengubah data/kamus.json.
+  - Hasil: laporan docs/AUDIT_CAKUPAN_PIPELINE.md mencatat distribusi 12 POS, cakupan tiap lapisan, aturan morfologi, pola parser, batas semantik/konteks, serta ketidaksesuaian dokumentasi. Kamus tidak diubah.
 - [ ] **Identifikasi dan lengkapi pola bahasa yang belum didukung.** Prioritaskan pola morfologi dan sintaksis yang dapat dibangun dari lema yang sudah ada; setiap pola baru harus memiliki contoh positif, negatif, dan batas dukungan.
   - Kriteria: aturan yang dipilih terdokumentasi dan memiliki unit test pipeline; sistem menolak atau menandai pola di luar cakupan tanpa menebak.
 - [ ] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
@@ -361,6 +361,8 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
 - [ ] **Verifikasi generator respons tetap komposisional.** Uji variasi makna dan struktur baru agar respons dibangun dari frame semantik serta konteks, bukan template intent atau retrieval Knowledge Base.
   - Kriteria: pengujian membuktikan isi respons mengikuti frame/konteks, tidak memilih balasan dari label intent, dan tidak mengarang fakta yang tidak tersedia.
+- [ ] **Sinkronkan dokumentasi cakupan yang kedaluwarsa.** Koreksi jumlah lema pada docs/MORFOLOGI.md dan jumlah verba belum terklasifikasi pada docs/PARSER.md serta docs/REKAP_PENGUJIAN.md berdasarkan audit.
+  - Kriteria: angka sesuai dengan data/kamus.json dan daftar valensi aktual di src/parser.py; tidak ada perubahan pada kamus atau aturan NLP.
 
 **Kriteria selesai:** kemampuan tambahan yang dipilih berdasarkan audit telah diimplementasikan dan diuji melalui pipeline serta percakapan multi-giliran; seluruh regresi lulus CI; keterbatasan yang tersisa dicatat. Tahap ini tidak menetapkan target rilis dan tidak mengizinkan perubahan kamus tanpa persetujuan.
 
