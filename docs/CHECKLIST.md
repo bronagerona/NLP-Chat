@@ -261,6 +261,7 @@ Implementasi awal tersedia di `src/response_generator.py`; dokumentasi cakupan a
 - [x] Pertahankan sapaan sebagai satu-satunya respons pembuka tetap; kategori intent sosial lainnya tidak memiliki template.
 - [ ] Uji respons baru dengan variasi masukan yang memiliki makna setara, struktur sintaksis berbeda, dan konteks multi-giliran. Uji kesetaraan bentuk morfologis sudah ditambahkan; variasi pola sintaksis berbeda masih belum terbukti.
 - [ ] Audit dan dukung pasangan konstruksi aktif-pasif yang dapat dipetakan secara semantik tanpa menebak pelaku: tetapkan pola parser, representasi peran semantik, dan realisasi respons; tambahkan unit serta integration test untuk pasangan kalimat setara dan kasus batas yang harus ditolak. Jangan mengubah kamus 550 lema.
+- [ ] Normalkan kapitalisasi realisasi peran semantik agar perbedaan kapitalisasi posisi awal pada kalimat aktif/pasif tidak membuat respons untuk makna setara menjadi berbeda; uji regresi generator dan pipeline.
 - [x] Uji independensi isi respons dari label intent dan pastikan generator tidak mengakses Knowledge Base.
 
 **Kriteria selesai:** respons dibentuk dari frame semantik dan konteks dialog secara komposisional; tidak ada jalur dialog template per intent; klarifikasi mengacu pada kekurangan analisis yang nyata; dan sistem tidak mengarang fakta. Implementasi lama serta 17 test historisnya bukan bukti bahwa kriteria baru ini sudah selesai.
