@@ -114,5 +114,21 @@ class TestResponseGenerator(unittest.TestCase):
             buat_respons(self.hasil(), hasil_dialog={"status": "aneh"})
 
 
+    def test_keterangan_depan_direalisasikan_dengan_kapitalisasi_internal(self):
+        makna = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["Aku"]},
+            "predikat": {"lemma": ["tidur"], "polaritas": "positif"},
+            "objek": None,
+            "pelengkap": None,
+            "keterangan": [{"kata": ["Di", "rumah"]}],
+        }
+        hasil = buat_respons(self.hasil(), {"status": "lengkap", "makna": makna})
+        self.assertEqual(
+            hasil["respons"],
+            "Saya menangkap informasi berikut: Aku tidur di rumah.",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -73,7 +73,9 @@ def _frasa_keterangan(keterangan):
     if not isinstance(keterangan, list):
         return hasil
     for unsur in keterangan:
-        hasil.extend(_kata_peran(unsur))
+        # Keterangan direalisasikan setelah predikat; kapitalisasi awal pada
+        # posisi depan kalimat harus dinormalkan menjadi huruf kecil.
+        hasil.extend(_kapitalisasi_peran(_kata_peran(unsur), False))
     return hasil
 
 

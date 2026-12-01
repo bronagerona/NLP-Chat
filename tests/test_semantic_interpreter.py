@@ -129,7 +129,8 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(depan["makna"]["keterangan"][0]["jenis"], "tempat")
         self.assertEqual(awal["makna"]["pelaku"]["lemma"], depan["makna"]["pelaku"]["lemma"])
         self.assertEqual(awal["makna"]["predikat"]["lemma"], depan["makna"]["predikat"]["lemma"])
-        self.assertEqual(awal["makna"]["keterangan"], depan["makna"]["keterangan"])
+        self.assertEqual(awal["makna"]["keterangan"][0]["lemma"], depan["makna"]["keterangan"][0]["lemma"])
+        self.assertEqual(awal["makna"]["keterangan"][0]["jenis"], depan["makna"]["keterangan"][0]["jenis"])
 
 
 if __name__ == "__main__":

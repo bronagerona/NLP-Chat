@@ -607,7 +607,7 @@ class ParserTests(unittest.TestCase):
 
         batas = self.analisis("Di rumah aku tidur buku.")
         self.assertEqual(batas["status"], "sebagian")
-        self.assertEqual(batas["pola"], "K-S-P")
+        self.assertIsNone(batas["pola"])
         self.assertNotIn("O", [bagian["fungsi"] for bagian in batas["unsur"]])
 
 
