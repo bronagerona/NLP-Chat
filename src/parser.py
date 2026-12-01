@@ -409,16 +409,27 @@ def parse(hasil_morfologi):
 
     # Ungkapan terima kasih merupakan fragmen sosial, bukan klausa S-P.
     # Pengenalan dibatasi pada dua lema/POS yang tepat; tidak membentuk unsur sintaksis.
-    if (
+    pasangan_sosial = (
         len(items) == 2
         and [_lemma(item) for item in items] == ["terima", "kasih"]
         and [_pos(item) for item in items] == ["verba", "nomina"]
         and tanda_akhir in {None, ".", "!"}
-    ):
-        return _hasil(
+    )
+    interjeksi_sosial = (
+        len(items) == 1
+        and _lemma(items[0]) in {"maaf", "permisi"}
+        and _pos(items[0]) == "interjeksi"
+        and tanda_akhir in {None, ".", "!"}
+    )
+    if pasangan_sosial or interjeksi_sosial:
+        hasil_sosial = _hasil(
             "cocok", "FRAGMEN-SOSIAL", [],
             jenis="fragmen_sosial",
         )
+        hasil_sosial["bukti_leksikal"] = [
+            {"lemma": _lemma(item), "pos": _pos(item)} for item in items
+        ]
+        return hasil_sosial
 
     # Konstruksi eksistensial 'ada + FN (+ K)' berbeda dari S-P-O.
     eksistensial = _parse_eksistensial(items)
