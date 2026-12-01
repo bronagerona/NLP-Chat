@@ -72,6 +72,35 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         hasil = analisis_token_morfologi("pembacaan", self.kamus)
         self.assertEqual(hasil["lemma"], "baca")
 
+    def test_reduplikasi_penuh_dikenali_dari_tiga_token(self):
+        asli = tokenisasi("buku-buku")
+        normal = normalisasi(asli)
+        leksikal = analisis_leksikal(asli, normal, self.kamus)
+        hasil = analisis_morfologi(leksikal, self.kamus)
+        self.assertEqual(len(hasil), 1)
+        self.assertEqual(hasil[0]["kata"], "buku-buku")
+        self.assertEqual(hasil[0]["lemma"], "buku")
+        self.assertEqual(hasil[0]["pos"], self.kamus["buku"])
+        self.assertEqual(hasil[0]["jenis_morfologi"], "reduplikasi_penuh")
+
+    def test_reduplikasi_tidak_dipaksakan_jika_lemma_tidak_ada(self):
+        item = [
+            {"kata": "xyz", "token_normal": "xyz"},
+            {"kata": "-", "token_normal": "-"},
+            {"kata": "xyz", "token_normal": "xyz"},
+        ]
+        hasil = analisis_morfologi(item, self.kamus)
+        self.assertEqual(len(hasil), 3)
+        self.assertEqual(hasil[0]["pos"], "unknown")
+
+    def test_reduplikasi_dengan_kata_berbeda_tidak_digabung(self):
+        asli = tokenisasi("sayur-mayur")
+        normal = normalisasi(asli)
+        leksikal = analisis_leksikal(asli, normal, self.kamus)
+        hasil = analisis_morfologi(leksikal, self.kamus)
+        self.assertEqual(len(hasil), 3)
+        self.assertNotEqual(hasil[0]["jenis_morfologi"], "reduplikasi_penuh")
+
     def test_kata_tidak_dikenali_tetap_unknown(self):
         hasil = analisis_token_morfologi("xyzabc", self.kamus)
         self.assertIsNone(hasil["lemma"])
