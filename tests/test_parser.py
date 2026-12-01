@@ -2,7 +2,12 @@ import json
 import unittest
 from pathlib import Path
 
-from src.parser import parse, parse_teks
+from src.parser import (
+    _VERBA_INTRANSITIF_DASAR,
+    _VERBA_TRANSITIF_DASAR,
+    parse,
+    parse_teks,
+)
 from src.tokenizer import tokenisasi
 from src.normalizer import normalisasi
 from src.lexical_analyzer import analisis_leksikal
@@ -87,6 +92,92 @@ class ParserTests(unittest.TestCase):
                 hasil = self.analisis(teks)
                 self.assertEqual(hasil["status"], "cocok")
                 self.assertEqual(hasil["pola"], "S-P")
+
+    def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
+        def token(kata, pos):
+            return {"kata": kata, "lemma": kata, "pos": pos}
+
+        for verba in sorted(_VERBA_TRANSITIF_DASAR):
+            with self.subTest(valensi="transitif", verba=verba):
+                hasil = parse([
+                    token("aku", "pronomina"),
+                    token(verba, "verba"),
+                    token("buku", "nomina"),
+                ])
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+
+        for verba in sorted(_VERBA_INTRANSITIF_DASAR):
+            with self.subTest(valensi="intransitif", verba=verba):
+                hasil = parse([
+                    token("aku", "pronomina"),
+                    token(verba, "verba"),
+                    token("buku", "nomina"),
+                ])
+                self.assertEqual(hasil["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
+    def test_daftar_valensi_hanya_berisi_verba_kamus_dan_tidak_tumpang_tindih(self):
+        self.assertTrue(_VERBA_TRANSITIF_DASAR.isdisjoint(_VERBA_INTRANSITIF_DASAR))
+        for verba in _VERBA_TRANSITIF_DASAR | _VERBA_INTRANSITIF_DASAR:
+            with self.subTest(verba=verba):
+                self.assertEqual(self.kamus.get(verba), "verba")
+
+    def test_verba_transitif_tambahan_dengan_contoh_kamus(self):
+        contoh = {
+            "Aku terima uang.": "terima",
+            "Aku tolong dia.": "tolong",
+            "Aku jawab dia.": "jawab",
+            "Aku tunggu dia.": "tunggu",
+            "Aku tahu nama.": "tahu",
+            "Aku kenal dia.": "kenal",
+            "Aku suka kopi.": "suka",
+            "Aku cinta dia.": "cinta",
+            "Aku benci dia.": "benci",
+            "Aku mulai kerja.": "mulai",
+            "Aku ingat nama.": "ingat",
+            "Aku lupa nama.": "lupa",
+            "Aku coba kopi.": "coba",
+            "Aku ganti barang.": "ganti",
+            "Aku minta uang.": "minta",
+            "Aku tolak barang.": "tolak",
+            "Aku punya rumah.": "punya",
+            "Aku paham masalah.": "paham",
+            "Aku ajak dia.": "ajak",
+            "Aku undang teman.": "undang",
+            "Aku panggil dia.": "panggil",
+            "Aku tanya dia.": "tanya",
+            "Aku ikut dia.": "ikut",
+            "Aku sebut nama.": "sebut",
+            "Aku catat nama.": "catat",
+            "Aku simpan uang.": "simpan",
+            "Aku ajar anak.": "ajar",
+            "Aku gosok meja.": "gosok",
+            "Aku cicip kopi.": "cicip",
+            "Aku kunyah roti.": "kunyah",
+            "Aku telan nasi.": "telan",
+            "Aku korek tanah.": "korek",
+            "Aku bangun rumah.": "bangun",
+        }
+        for teks, verba in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+
+    def test_verba_ambitransitif_bangun_tanpa_objek(self):
+        hasil = self.analisis("Aku bangun.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P")
+
+    def test_verba_yang_belum_diklasifikasikan_tidak_diberi_objek_otomatis(self):
+        for teks in ("Aku bicara buku.", "Aku tinggal rumah.", "Aku nyanyi buku."):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
 
     def test_pola_spk(self):
         hasil = self.analisis("Dia pergi sekarang.")
