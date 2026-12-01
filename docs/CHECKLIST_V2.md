@@ -403,7 +403,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Batas: audit baca-saja; tidak mengubah runtime, kamus 550 lema/12 POS, atau KB/Retrieval. Korpus 9 sesi/22 giliran tidak dianggap bukti afiksasi sistematis.
   - Bukti CI kode 6.2.1–6.2.3: [46758978259](https://github.com/bronagerona/NLP-Chat/actions/runs/46758978259) — completed/success; 423 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
   - [x] Kriteria induk 6.2 terpenuhi: kasus label salah, false positive, kekurangan lema, dan cakupan aturan telah dipisahkan; bukti implementasi dan tes 6.2.1–6.2.3 serta inventaris 6.2.4 terdokumentasi.
-  - CI dokumentasi 6.2.4: menunggu hasil workflow.
+  - CI laporan audit: [46761553462](https://github.com/bronagerona/NLP-Chat/actions/runs/46761553462) — sukses.
+  - CI rekap audit: [46761579215](https://github.com/bronagerona/NLP-Chat/actions/runs/46761579215) — sukses.
+  - CI checklist audit: [46761625414](https://github.com/bronagerona/NLP-Chat/actions/runs/46761625414) — sukses.
 - [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
   - Kriteria: contoh positif, kontrol negatif/false positive, unknown, dan regresi tersedia; hasil parsial tetap dipertahankan bila bukti tidak cukup.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
