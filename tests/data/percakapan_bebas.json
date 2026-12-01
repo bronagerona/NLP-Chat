@@ -86,6 +86,85 @@
           "semantik": "lengkap"
         }
       ]
+    },
+    {
+      "id": "rujukan_ambigu_subjek_objek",
+      "fokus": "Mencegah pronomina pelaku dipaksakan ke subjek atau objek yang sama-sama eksplisit.",
+      "giliran": [
+        {
+          "teks": "Anak melihat ibu.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Dia tidur.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
+    },
+    {
+      "id": "rantai_rujukan_pronominal",
+      "fokus": "Memastikan rantai pronomina yang memiliki satu referen jelas tetap berlanjut.",
+      "giliran": [
+        {
+          "teks": "Budi makan.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Dia tidur.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Dia datang.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
+    },
+    {
+      "id": "rujukan_terputus_pesan_perantara",
+      "fokus": "Memastikan referen lama tidak melompati pesan tanpa subjek yang mendukung kesinambungan.",
+      "giliran": [
+        {
+          "teks": "Budi makan.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Terima kasih.",
+          "parser": "tidak_cocok",
+          "semantik": "tidak_tersedia"
+        },
+        {
+          "teks": "Dia tidur.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
+    },
+    {
+      "id": "pertanyaan_lengkap_topik_baru",
+      "fokus": "Memastikan pertanyaan lengkap memakai predikatnya sendiri dan tidak diwarisi topik lama.",
+      "giliran": [
+        {
+          "teks": "Budi makan.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Mengapa kamu tidur?",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Kenapa kamu datang?",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
     }
   ]
 }
