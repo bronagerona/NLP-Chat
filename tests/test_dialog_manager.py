@@ -163,6 +163,11 @@ class TestDialogManager(unittest.TestCase):
             konteks = kelola_dialog(konteks, f"pesan {nomor}")["konteks"]
         self.assertEqual(len(konteks["riwayat"]), 10)
         self.assertEqual(konteks["riwayat"][0]["giliran"], 3)
+        self.assertEqual(konteks["riwayat"][-1]["giliran"], 12)
+        self.assertEqual(
+            set(konteks["riwayat"][-1]),
+            {"giliran", "teks", "intent", "status_semantik"},
+        )
 
     def test_input_tidak_valid(self):
         with self.assertRaises(TypeError):
