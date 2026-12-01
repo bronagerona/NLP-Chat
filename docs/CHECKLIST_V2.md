@@ -134,7 +134,8 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Bukti: `src/parser.py`, `src/semantic_frame_v2.py`, `tests/test_semantic_frame_v2.py`, `docs/REKAP_PENGUJIAN_V2.md`.
   - CI kode: [46666665163](https://github.com/bronagerona/NLP-Chat/actions/runs/46666665163) — 362 tes lulus, 0 gagal, 0 skip; validasi leksikon 550 lema/12 POS sukses.
   - Kriteria induk terpenuhi: klausa tidak diratakan; relasi tetap terarah dan dapat ditelusuri; metadata yang hilang tidak direka; kontrak Parser top-level tetap kompatibel.
-- [ ] 3.5 Koreksi data semantik leksikal menjadi satu POS dan satu sense utama untuk setiap lemma.
+- [x] 3.5 Koreksi data semantik leksikal menjadi satu POS dan satu makna utama untuk setiap lemma.
+  - Kriteria terpenuhi: kontrak satu lemma = satu POS = satu makna utama diterapkan di kamus tunggal; migrasi, integrasi runtime, pensiun mekanisme semantik terpisah, pengujian pemisahan field, dan pengisian 550 makna selesai.
   - [x] 3.5.1 Audit implementasi multi-sense yang bertentangan dengan keputusan pengguna.
     - Kriteria terpenuhi: audit menemukan bahwa schema/data/validator/resolver/tes mengizinkan banyak sense per lexeme dan menguji status ambiguous; audit memastikan kamus sudah menetapkan tepat satu POS per lemma.
     - Bukti: commit implementasi 3.5 sebelumnya dan tes multi-sense yang sekarang akan diganti.
@@ -159,7 +160,8 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: checklist, kebijakan leksikal, spesifikasi normatif, kontrak frame, dan rekap secara konsisten menetapkan kamus sebagai satu-satunya sumber data leksikal; setiap entri berbentuk satu lemma + satu POS + satu string makna utama; tidak ada dataset metadata kamus/semantik terpisah; makna internal tidak mensyaratkan verifikasi KBBI/sumber eksternal; KB/Retrieval tetap di luar pipeline; batas 550 lemma/12 POS dipertahankan.
     - Bukti: `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md`, `docs/SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md`, `docs/KEPUTUSAN_KONTRAK_FRAME_V2.md`, `docs/REKAP_PENGUJIAN_V2.md`, dan checklist diperbarui. Tidak ada perubahan kode/runtime/data pada subbutir ini.
     - CI: [46677242178](https://github.com/bronagerona/NLP-Chat/actions/runs/46677242178) — completed/success untuk commit `776ec16c4d7621835d606b6796ae99958b748dd7`; verifikasi dokumentasi, bukan uji migrasi runtime.
-  - [ ] 3.5.7 Migrasikan makna langsung ke kamus tunggal dan wajibkan makna saat Lexical Admission.
+  - [x] 3.5.7 Migrasikan makna langsung ke kamus tunggal dan wajibkan makna saat Lexical Admission.
+    - Kriteria terpenuhi: seluruh subbutir 3.5.7.1–3.5.7.6 selesai; loader dan konsumen memakai kontrak tiga field; 30 makna lama dimigrasikan; Semantic Interpreter dan Lexical Admission memakai kamus tunggal; mekanisme semantik terpisah dipensiunkan; regresi lulus.
     - [x] 3.5.7.1 Tetapkan dan implementasikan loader kamus kanonis sebelum mengubah data.
       - Kriteria terpenuhi: `src/dictionary_loader_v2.py` membaca struktur `entries` dan memvalidasi tepat tiga field `lemma`, `pos`, dan `makna`; lemma unik; POS termasuk 12 kategori kanonis; makna berupa string nonkosong atau null selama migrasi sebelum pengisian 3.5.8. Loader menyediakan akses record kanonis dan proyeksi `lemma -> POS` untuk pipeline lama.
       - Pemisahan field: proyeksi kosakata dibangun eksplisit hanya dari `lemma` dan `pos`; `makna` tidak pernah dibaca sebagai token/kosakata. Field metadata tambahan ditolak.
