@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `6a94b2cb9cb71774a2d767d00016f9c5f6a379ed` |
-| Workflow run | [46571542687](https://github.com/bronagerona/NLP-Chat/actions/runs/46571542687) |
+| Commit yang diuji | `27ff2717db099bb290dc7451765e0b55747e83b6` |
+| Workflow run | [46572248130](https://github.com/bronagerona/NLP-Chat/actions/runs/46571542687) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **172 lulus** |
+| Unit test | **174 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -33,9 +33,9 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **55** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
-| Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
+| Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (12), `tests/test_candidate_linguistic_integration.py` (5) | **17** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **11 file pengujian** | **172** |
+| | **TOTAL** | **11 file pengujian** | **174** |
 
 ### Ringkasan per tahap
 
@@ -47,10 +47,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
 - Tahap 8: 64 (55 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
-- Persiapan Lexicon Admission: 15
+- Persiapan Lexicon Admission: 17
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 15 = 172 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 17 = 174 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -71,7 +71,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_parser.py` | 8 | 55 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
-| `tests/test_lexicon_admission.py` | Persiapan | 10 |
+| `tests/test_lexicon_admission.py` | Persiapan | 12 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
 | **Total** | | **172** |
 
@@ -98,11 +98,13 @@ Catatan: perintah di atas menghitung definisi test method, bukan jumlah seluruh 
 
 ## Pekerjaan Tahap 8 yang masih tertunda
 
-Snapshot CI 172 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
+Snapshot CI 174 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
 
 - Audit valensi `nyanyi` ditunda karena lema objek alami `lagu` belum tersedia di kamus.
 - Audit valensi `main` ditunda karena lema objek alami `bola` belum tersedia; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar.
 - Audit valensi `parkir` masih direncanakan dan belum boleh dicatat sebagai selesai sebelum contoh yang sesuai diuji.
+
+Pemeriksa Lexicon Admission kini menandai satu kandidat, `melainkan`, sebagai dugaan pola `me-...-kan` dengan dugaan dasar `lain` (belum tersedia di kamus); statusnya tetap perlu tinjauan, bukan penolakan otomatis. `sekalipun` tidak ditandai oleh heuristik khusus ini. Heuristik ini masih terbatas dan tidak menggantikan pemeriksaan linguistik seluruh kandidat.
 
 Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali oleh Lexical Analyzer dan Morphological Analyzer; 48 pola Parser lulus, sedangkan dua konjungsi dikenali tetapi pola sintaksisnya belum didukung. Pengujian menggunakan salinan kamus di memori, sehingga kamus utama tetap 500 entri. Kata yang belum ada tidak boleh disisipkan ke korpus atau contoh uji seolah-olah sudah tersedia di kamus. Penambahan lema harus melalui prosedur Lexicon Admission dan persetujuan terlebih dahulu.
 
