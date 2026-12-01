@@ -38,8 +38,8 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 | `unduh` | Terverifikasi menerima objek | `Aku mengunduh buku.` dipetakan ke lemma `unduh` dan menghasilkan S-P-O. |
 | `unggah` | Terverifikasi menerima objek | `Aku mengunggah surat.` dipetakan ke lemma `unggah` dan menghasilkan S-P-O. |
 | `bilang` | Perlu uji pelengkap isi | Dapat diikuti isi ujaran atau klausa; jangan otomatis menyamakan semua pelengkap dengan objek nomina. |
-| `jumpa` | Kandidat intransitif | Lazimnya bertemu dengan pihak lain; uji frasa preposisional seperti `Aku jumpa dengan teman.` |
-| `terbang` | Kandidat intransitif kuat | Peristiwa gerak tanpa objek langsung: `Burung terbang.` |
+| `jumpa` | Ditunda — variasi valensi belum dipisahkan | `Aku berjumpa dengan teman.` menghasilkan S-P-K, sedangkan `Aku jumpa teman.` belum didukung sebagai objek; perlu membedakan lema dasar, bentuk `ber-`, dan penggunaan transitif informal. |
+| `terbang` | Ditunda — derivasi mengubah valensi | `Dia terbang.` menghasilkan S-P, tetapi `menerbangkan` dipetakan ke lemma `terbang` dan memerlukan objek; parser belum menangani perubahan valensi oleh sufiks `-kan`. |
 | `ada` | Pola eksistensial khusus | Konstruksi seperti `Ada buku di meja.` tidak sama dengan S-P-O biasa; perlu pola tersendiri. |
 | `naik` | Ambiguitas valensi/keterangan | `Aku naik.` dan `Aku naik tangga.`; perlu putuskan apakah nomina merupakan objek atau unsur jalur/ukuran. |
 | `turun` | Ambiguitas valensi/keterangan | `Air turun.` dan `Aku turun tangga.`; perlu pisahkan gerak intransitif dari konstruksi yang tampak berobjek. |
@@ -92,3 +92,13 @@ Batch A2 membuktikan bahwa `ketik`, `kejar`, `lipat`, `panjat`, `periksa`, dan `
 Batch A3 membuktikan bahwa `susul`, `tukar`, `ucap`, `unduh`, dan `unggah` menerima objek melalui bentuk berimbuhan `menyusul`, `menukar`, `mengucap`, `mengunduh`, dan `mengunggah`.
 
 Setiap kandidat diuji dengan objek kamus, tanpa objek (S-P umum), dan objek unknown. Objek unknown tidak membentuk O. S-P tidak dipakai sebagai bukti ambitransitif. Total Batch A: 16 kandidat ditambahkan ke daftar verba yang menerima objek; `hirup` tetap ditunda karena tidak ada objek yang cocok di kamus. Setelah Batch A, daftar Parser memuat 132 transitif/ambitransitif yang menerima O, 24 intransitif, satu konstruksi khusus `jadi`, dan 20 belum terklasifikasi. CI run [46615034517](https://github.com/bronagerona/NLP-Chat/actions/runs/46615034517) sukses: 311 test, 0 gagal. Kamus tidak berubah.
+
+
+## Hasil audit Batch B
+
+Pengujian diagnostik menunjukkan dua kandidat ini tidak aman dimasukkan begitu saja ke daftar intransitif berbasis lemma:
+
+- `terbang`: `Dia terbang.` menghasilkan S-P. Bentuk turunan `menerbangkan` dipetakan Morphological Analyzer ke lemma `terbang` dengan sufiks `-kan`, tetapi Parser belum mengizinkan O untuk lemma tersebut. Ini menunjukkan perubahan valensi akibat derivasi perlu direpresentasikan terpisah dari valensi lema dasar.
+- `jumpa`: `Aku berjumpa dengan teman.` menghasilkan S-P-K, sedangkan `Aku jumpa teman.` belum didukung sebagai S-P-O. Bentuk ber- dan penggunaan dasar memerlukan pemisahan analisis yang lebih teliti.
+
+Keduanya **ditunda**, bukan diklasifikasikan intransitif. Tidak ada perubahan daftar valensi Parser atau kamus. Test diagnostik lulus pada CI run [46615365929](https://github.com/bronagerona/NLP-Chat/actions/runs/46615365929): 312 test. Run awal [46615292706](https://github.com/bronagerona/NLP-Chat/actions/runs/46615292706) gagal hanya karena assertion test mengharapkan label sufiks persis, sementara analyzer mengembalikan label gabungan prefiks+sufiks; ekspektasi diperbaiki tanpa mengubah aturan morfologi.
