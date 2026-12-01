@@ -1160,3 +1160,15 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - CI akhir: [46764421382](https://github.com/bronagerona/NLP-Chat/actions/runs/46764421382) — completed/success; 438 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
 - Tidak ada perubahan kamus, KB/Retrieval, bank dialog, atau template ujaran.
 - Batas: hanya satu adjektiva setelah nomina pada posisi objek/perintah transitif; pewatas bertingkat, lebih dari satu adjektiva, dan frasa nominal subjek belum didukung oleh perubahan ini.
+
+## Evaluasi ulang korpus setelah perbaikan 6.3 — 6.4.1–6.4.4 (2026-12-02)
+
+- Replay ulang mencakup 9/9 sesi dan 22/22 giliran; setiap sesi memakai instance Chatbot baru. Status Parser dan Semantic Interpreter cocok dengan label korpus yang diperbarui pada seluruh 22 giliran.
+- Tes perbandingan terhadap artefak baseline 5.5 memastikan 21 record tidak berubah. Satu perubahan yang diharapkan adalah gold_016 ("Terima kasih."): status Parser cocok, semantik lengkap, intent fragmen_sosial, fungsi ujaran ungkapan_terima_kasih, status dikenali_tanpa_respons, dan respons null.
+- State referen/topik pada gold_016 tetap null; pesan sosial tetap memutus kesinambungan referen lama. Tidak ada perubahan tak terduga pada 21 record lain.
+- Artefak baseline lama dipertahankan: tests/data/hasil_evaluasi_respons_v2.json. Artefak baru: tests/data/hasil_evaluasi_respons_v2_setelah_6_3.json (22 record, 9 sesi, provenance CI dan commit tercatat).
+- Tinjauan tiga kriteria gold_016: tidak_mengarang_klausa_atau_predikat tetap terpenuhi; kriteria pengakuan tanggapan kini dipenuhi pada tingkat metadata pengenalan, tetapi tidak dihitung sebagai dialog lisan karena respons null; tidak_mewariskan_rujukan_lama_tanpa_bukti tetap terpenuhi.
+- Seluruh 68 kriteria dan anotasi gold draf dipertahankan. Skor 5.5 tidak dihitung ulang karena perubahan rubric/anotasi belum disahkan dan respons null tidak boleh dianggap dialog berhasil. Skor lama tetap baseline historis, bukan hasil pasca-6.3.
+- gold_004 (OOV mayur), gold_006 (referen ambigu), gold_014 (state dua kandidat), dan gold_021 (klarifikasi setelah referen terputus) tidak berubah dan tetap menjadi gap.
+- CI: [46764805732](https://github.com/bronagerona/NLP-Chat/actions/runs/46764805732) — completed/success; 439 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Batas: evaluasi ini membuktikan tidak ada regresi pada 21 record dan perubahan terarah pada satu record; bukan bukti naturalness atau percakapan bebas. Tidak ada skor gabungan.
