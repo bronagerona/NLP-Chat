@@ -1,5 +1,8 @@
 # Keputusan Kontrak Frame Semantik v2
 
+> **STATUS PEMUTAKHIRAN:** Pernyataan lama tentang `sense_id`, `sense_status`, `sense_gloss`, schema/dataset terpisah, atau verifikasi sense di bawah ini telah digantikan. Kontrak aktif: Semantic Interpreter dan Frame membaca satu field `makna` dari record lemma/POS di `data/kamus.json`; tidak ada sense ID atau sense selection. Bagian historis tetap dipertahankan untuk jejak keputusan, bukan acuan implementasi.
+
+
 ## Addendum sumber makna leksikal — 2026-12-01
 
 Makna utama predikat tidak lagi berasal dari dataset semantik terpisah. `data/kamus.json` adalah sumber tunggal yang memuat lemma, satu POS, dan satu string `makna` untuk setiap entri. Semantic Interpreter membaca gloss dari entri kamus yang sama; tidak ada resolver atau fallback dataset leksikal terpisah. Predicate tetap boleh menyimpan `sense_status=selected|undetermined` dan `sense_gloss` sebagai hasil frame, tetapi `sense_id` berbasis dataset terpisah tidak diperlukan dan harus ditinjau/dihapus pada migrasi 3.5.7. Satu lemma tidak memiliki sense kedua atau ambiguitas antar-sense. Lexical Admission wajib mengisi makna dalam entri yang sama. Tidak ada kewajiban verifikasi KBBI/sumber eksternal. KB/Retrieval tetap terisolasi.
