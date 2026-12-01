@@ -163,19 +163,21 @@ def _bentuk_isi(makna, konteks_terkait=None):
     pelengkap = _kata_peran(makna.get("pelengkap"))
     keterangan = _frasa_keterangan(makna.get("keterangan"))
 
-    if not predikat:
-        return None
-
     if jenis == "pertanyaan":
         target = makna.get("target_pertanyaan", "informasi")
         topik = " ".join(predikat)
         if konteks_terkait and konteks_terkait.get("topik"):
             topik = " ".join(str(x) for x in konteks_terkait["topik"])
+        if not topik:
+            return None
         return (
             "Saya memahami bahwa pertanyaanmu meminta informasi tentang "
             + str(target).replace("_", " ") + " terkait " + topik
             + ", tetapi informasi untuk menjawabnya belum tersedia."
         )
+
+    if not predikat:
+        return None
 
     analisis_predikat = makna.get("predikat")
     negasi = (
@@ -221,9 +223,19 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
         )
         status_semantik = hasil_semantik.get("status") if hasil_semantik else "tidak_tersedia"
         konteks = hasil_dialog.get("konteks_terkait") if hasil_dialog else None
+        pertanyaan_eliptis_terkonteks = (
+            isinstance(makna, Mapping)
+            and makna.get("jenis") == "pertanyaan"
+            and not _frasa_predikat(makna.get("predikat"))
+            and isinstance(konteks, Mapping)
+            and bool(konteks.get("topik"))
+        )
         if (
-            status_semantik != "lengkap"
-            or (hasil_dialog and hasil_dialog.get("status") == "perlu_klarifikasi")
+            (
+                status_semantik != "lengkap"
+                or (hasil_dialog and hasil_dialog.get("status") == "perlu_klarifikasi")
+            )
+            and not pertanyaan_eliptis_terkonteks
         ):
             teks = _klarifikasi(makna)
             status = "perlu_klarifikasi"
