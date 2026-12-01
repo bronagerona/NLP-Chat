@@ -99,17 +99,17 @@ Checklist:
 
 Bangun aturan morfologi secara bertahap.
 
-- [ ] Tentukan daftar prefiks yang didukung, misalnya `me-`, `ber-`, `ter-`, `di-`, `ke-`, dan `pe-`.
-- [ ] Tentukan daftar sufiks yang didukung, misalnya `-kan`, `-i`, dan `-an`.
-- [ ] Tentukan aturan konfiks yang akan didukung.
-- [ ] Tangani reduplikasi, misalnya `buku-buku`.
-- [ ] Tangani perubahan bentuk akibat peluluhan atau penyesuaian bunyi jika cakupannya sudah ditetapkan.
-- [ ] Kembalikan bentuk dasar/lemma dan informasi imbuhan.
-- [ ] Tetapkan prioritas aturan agar satu kata tidak diproses secara bertentangan.
-- [ ] Jangan menghapus imbuhan secara membabi buta; gunakan aturan dan pengecekan kamus.
-- [ ] Buat pengujian untuk setiap jenis imbuhan dan kasus pengecualian.
+- [x] Tetapkan prefiks awal: `me-`, variasi nasal `mem-`, `men-`, `meng-`, `meny-`, `menge-`, serta `ber-`, `ter-`, `di-`, `ke-`, `se-`, `pe-`, variasi nasal `pem-`, `pen-`, `peng-`, `peny-`, `penge-`, dan `per-`.
+- [x] Tetapkan sufiks awal: `-kan`, `-i`, dan `-an`.
+- [x] Tetapkan pola konfiks awal: `ke-...-an`, `pe-...-an`, `per-...-an`, dan `ber-...-an`.
+- [ ] Tangani reduplikasi, misalnya bentuk ulang yang dipisahkan tanda hubung oleh tokenizer.
+- [x] Terapkan aturan peluluhan awal untuk pasangan prefiks nasal dan konsonan `p`, `t`, `k`, dan `s`, dengan verifikasi lemma di kamus.
+- [x] Kembalikan bentuk dasar/lemma, satu POS dari kamus, jenis analisis, dan informasi aturan imbuhan.
+- [x] Tetapkan prioritas: kata yang cocok langsung dengan kamus didahulukan; kandidat imbuhan diuji berurutan dan harus ada di kamus.
+- [x] Hindari penghapusan imbuhan tanpa validasi kamus.
+- [x] Buat unit test untuk kata dasar, prefiks, sufiks, konfiks, kombinasi imbuhan, peluluhan awal, tanda baca, dan kata yang tidak dikenal.
 
-**Kriteria selesai:** bentuk berimbuhan yang didukung dapat dipetakan ke bentuk dasar secara teruji.
+**Kriteria selesai:** cakupan imbuhan awal dapat memetakan bentuk yang didukung ke lemma kamus secara teruji. **Status: implementasi awal selesai; reduplikasi dan aturan morfofonemik lanjutan masih terbuka.**
 
 ## Tahap 7 — Grammar Rules
 
