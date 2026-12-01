@@ -522,21 +522,22 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Bukti: envelope Chatbot konsisten pada tujuh field; input kosong tidak mengubah konteks; variasi invalid ditolak sebelum pipeline; KeyError internal tidak ditelan oleh Chat Interface.
     - Regresi unknown/OOV, parsial, pertanyaan tanpa fakta, dan fragmen sosial tetap mempertahankan status aman tanpa KB/Retrieval atau dialog karakter fallback.
     - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.3. CI: [46765830457](https://github.com/bronagerona/NLP-Chat/actions/runs/46765830457) — sukses, 442 tes lulus, validasi kamus 550 lemma/12 POS.
-- [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
-  - Kriteria: skenario multi-giliran lulus dan hasilnya tercatat di rekap.
+
+- [x] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
+  - [x] 7.4.1 Tetapkan matriks skenario lintas lapisan dengan lemma yang diverifikasi di kamus.
+    - Kriteria: setiap skenario menyebut bentuk input, hasil morfologi/sintaksis yang diharapkan, status semantik, fungsi ujaran, dan respons/status.
+  - [x] 7.4.2 Uji jalur end-to-end satu giliran.
+    - Kriteria: bentuk berimbuhan, negasi, frasa objek, perintah/permintaan, pertanyaan tanpa fakta, dan fragmen sosial melewati Chatbot tanpa kontrak yang hilang.
+  - [x] 7.4.3 Uji konteks multi-giliran dan pemutusan konteks.
+    - Kriteria: rujukan tunggal yang didukung terselesaikan; pesan sosial memutus referen sesuai aturan; sesi baru tidak mewarisi konteks sesi lain.
+  - [x] 7.4.4 Uji kontrol negatif dan isolasi.
+    - Kriteria: OOV/hasil parsial tidak dianggap sukses; tidak ada KB/Retrieval, dialog tetap, atau fakta yang dikarang.
+  - [x] 7.4.5 Catat hasil dan bukti CI.
+    - Kriteria: semua skenario dan batasnya tercatat; tes end-to-end serta validasi kamus lulus.
+    - Bukti: tests/test_pipeline_end_to_end_v2.py mencakup bentuk berimbuhan/negasi, objek berpewatas, permintaan, pertanyaan tanpa fakta, fragmen sosial, OOV, kesinambungan dan pemutusan referen, serta isolasi sesi.
+    - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.4. CI: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — sukses, 449 tes lulus, validasi kamus 550 lemma/12 POS.
 
 ### 8. Pengujian interaktif percakapan melalui Termux
-- [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
-  - [ ] 7.4.1 Tetapkan matriks skenario lintas lapisan dengan lemma yang diverifikasi di kamus.
-    - Kriteria: setiap skenario menyebut bentuk input, hasil morfologi/sintaksis yang diharapkan, status semantik, fungsi ujaran, dan respons/status.
-  - [ ] 7.4.2 Uji jalur end-to-end satu giliran.
-    - Kriteria: bentuk berimbuhan, negasi, frasa objek, perintah/permintaan, pertanyaan tanpa fakta, dan fragmen sosial melewati Chatbot tanpa kontrak yang hilang.
-  - [ ] 7.4.3 Uji konteks multi-giliran dan pemutusan konteks.
-    - Kriteria: rujukan tunggal yang didukung terselesaikan; pesan sosial memutus referen sesuai aturan; sesi baru tidak mewarisi konteks sesi lain.
-  - [ ] 7.4.4 Uji kontrol negatif dan isolasi.
-    - Kriteria: OOV/hasil parsial tidak dianggap sukses; tidak ada KB/Retrieval, dialog tetap, atau fakta yang dikarang.
-  - [ ] 7.4.5 Catat hasil dan bukti CI.
-    - Kriteria: semua skenario dan batasnya tercatat; tes end-to-end serta validasi kamus lulus.
 - [ ] 8.1 Tetapkan skenario uji percakapan sehari-hari untuk karakter simulasi suami-istri.
   - Kriteria: skenario mencakup pembukaan percakapan, pertanyaan/tanggapan, permintaan, perubahan topik, konteks lintas giliran, salah paham/klarifikasi, dan percakapan multi-giliran; skenario hanya menetapkan situasi serta tujuan evaluasi, bukan kalimat jawaban yang harus diucapkan.
 - [ ] 8.2 Audit dan siapkan cara menjalankan NLP-Chat secara interaktif di Termux setelah CI kode terkait lulus.
