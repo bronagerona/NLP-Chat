@@ -361,7 +361,7 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
 - [ ] **Verifikasi generator respons tetap komposisional.** Uji variasi makna dan struktur baru agar respons dibangun dari frame semantik serta konteks, bukan template intent atau retrieval Knowledge Base.
   - Kriteria: pengujian membuktikan isi respons mengikuti frame/konteks, tidak memilih balasan dari label intent, dan tidak mengarang fakta yang tidak tersedia.
-- [ ] **Sinkronkan dokumentasi cakupan yang kedaluwarsa.** Koreksi jumlah lema pada docs/MORFOLOGI.md dan jumlah verba belum terklasifikasi pada docs/PARSER.md serta docs/REKAP_PENGUJIAN.md berdasarkan audit.
+- [x] **Sinkronkan dokumentasi cakupan yang kedaluwarsa.** Koreksi jumlah lema pada docs/MORFOLOGI.md dan jumlah verba belum terklasifikasi pada docs/PARSER.md serta docs/REKAP_PENGUJIAN.md berdasarkan audit.
   - Kriteria: angka sesuai dengan data/kamus.json dan daftar valensi aktual di src/parser.py; tidak ada perubahan pada kamus atau aturan NLP.
 
 **Kriteria selesai:** kemampuan tambahan yang dipilih berdasarkan audit telah diimplementasikan dan diuji melalui pipeline serta percakapan multi-giliran; seluruh regresi lulus CI; keterbatasan yang tersisa dicatat. Tahap ini tidak menetapkan target rilis dan tidak mengizinkan perubahan kamus tanpa persetujuan.
