@@ -407,10 +407,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI rekap audit: [46761579215](https://github.com/bronagerona/NLP-Chat/actions/runs/46761579215) — sukses.
   - CI checklist audit: [46761625414](https://github.com/bronagerona/NLP-Chat/actions/runs/46761625414) — sukses.
 - [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
-  - [ ] 6.3.1 Lengkapi verifikasi struktur Parser pada 16 record korpus yang belum diverifikasi sebagai gold struktur.
-    - Kriteria: setiap record diperiksa terhadap keluaran Parser aktual; status, pola, jenis kalimat, fungsi sintaksis, rentang unsur, dan klausa (bila majemuk) dicocokkan dengan anotasi; mismatch tidak dipaksakan lulus dan harus dicatat sebagai gap atau koreksi anotasi berbukti.
-    - Tes otomatis harus memeriksa struktur rinci, bukan hanya status/fungsi agregat; OOV dan fragmen tetap dibedakan dari kegagalan pola yang didukung.
-    - Tidak mengubah grammar/runtime, kamus, atau KB/Retrieval pada subbutir verifikasi ini.
+  - [x] 6.3.1 Lengkapi verifikasi struktur Parser pada 16 record korpus yang belum diverifikasi sebagai gold struktur.
+    - Tes `tests/test_parser_frame_alignment.py` membandingkan 16 frame sintaksis perluasan dengan keluaran Parser aktual: jumlah klausa, fungsi, rentang permukaan, dan lemma predikat.
+    - Penanda negasi/permintaan dalam rentang P ditangani sesuai kontrak Parser; fragmen `Terima kasih.` tetap tidak cocok dan tidak diberi klausa rekaan.
+    - Batas: ini verifikasi keselarasan target frame, bukan gold final atau pengukuran akurasi independen. Dataset tetap berstatus draf.
+    - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.1. CI: [46762202424](https://github.com/bronagerona/NLP-Chat/actions/runs/46762202424) — sukses.
+    - Tidak ada perubahan grammar/runtime, kamus, atau KB/Retrieval.
   - Kriteria induk: setiap kelompok perbaikan berikutnya memiliki contoh positif, kontrol negatif/false positive, unknown, dan regresi; hasil parsial dipertahankan bila bukti tidak cukup.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
   - Kriteria: hasil sebelum/sesudah dicatat; tidak ada penurunan tersembunyi pada pola yang sudah lulus.
