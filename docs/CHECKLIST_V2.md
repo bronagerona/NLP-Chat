@@ -206,6 +206,6 @@ Peta v2 adalah inventaris dan urutan kerja yang dapat berkembang, bukan janji ba
 
 ## Audit konsistensi anotasi gold awal
 
-- [ ] Audit enam record anotasi gold terhadap sumber korpus, keluaran/kontrak Parser dan Semantic Interpreter, serta aturan rujukan Dialog Manager; perbaiki label yang mengunci peran semantik tanpa bukti.
+- [x] Audit enam record anotasi gold terhadap sumber korpus, keluaran/kontrak Parser dan Semantic Interpreter, serta aturan rujukan Dialog Manager; perbaiki label yang mengunci peran semantik tanpa bukti. (Hasil: `docs/TINJAUAN_ANOTASI_GOLD_V2.md`; dataset direvisi ke schema_version 2. CI data dan dokumentasi lulus.)
   - Kriteria: fungsi sintaksis P/S/O dicatat terpisah dari peran semantik; kandidat peran yang belum tervalidasi tidak diperlakukan sebagai gold; penanda negasi tidak digabung ke lema predikat; konteks tiap record sesuai urutan giliran dan sesi; status parsial/ambigu/unknown tetap eksplisit.
   - Batas: hanya memperbaiki data evaluasi dan dokumentasi tinjauan. Tidak mengubah kode runtime, kamus 550 lema, korpus sumber, atau Knowledge Base. Dataset tetap berstatus draf sampai ditinjau secara linguistik.
