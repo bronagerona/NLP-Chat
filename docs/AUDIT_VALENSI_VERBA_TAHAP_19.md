@@ -38,8 +38,8 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 | `unduh` | Terverifikasi menerima objek | `Aku mengunduh buku.` dipetakan ke lemma `unduh` dan menghasilkan S-P-O. |
 | `unggah` | Terverifikasi menerima objek | `Aku mengunggah surat.` dipetakan ke lemma `unggah` dan menghasilkan S-P-O. |
 | `bilang` | Perlu uji pelengkap isi | Dapat diikuti isi ujaran atau klausa; jangan otomatis menyamakan semua pelengkap dengan objek nomina. |
-| `jumpa` | Ditunda — variasi valensi belum dipisahkan | `Aku berjumpa dengan teman.` menghasilkan S-P-K, sedangkan `Aku jumpa teman.` belum didukung sebagai objek; perlu membedakan lema dasar, bentuk `ber-`, dan penggunaan transitif informal. |
-| `terbang` | Ditunda — derivasi mengubah valensi | `Dia terbang.` menghasilkan S-P, tetapi `menerbangkan` dipetakan ke lemma `terbang` dan memerlukan objek; parser belum menangani perubahan valensi oleh sufiks `-kan`. |
+| `jumpa` | Terverifikasi: dasar transitif, bentuk `ber-` intransitif | `Aku jumpa teman.` menghasilkan S-P-O; `Aku berjumpa dengan teman.` menghasilkan S-P-K dan `Aku berjumpa teman.` tidak membentuk O. |
+| `terbang` | Terverifikasi: dasar intransitif, turunan `-kan` transitif | `Dia terbang.` menghasilkan S-P; `Aku menerbangkan orang.` menghasilkan S-P-O; `Orang diterbangkan oleh aku.` menghasilkan pasif S-P-A. |
 | `ada` | Pola eksistensial khusus | Konstruksi seperti `Ada buku di meja.` tidak sama dengan S-P-O biasa; perlu pola tersendiri. |
 | `naik` | Ambiguitas valensi/keterangan | `Aku naik.` dan `Aku naik tangga.`; perlu putuskan apakah nomina merupakan objek atau unsur jalur/ukuran. |
 | `turun` | Ambiguitas valensi/keterangan | `Air turun.` dan `Aku turun tangga.`; perlu pisahkan gerak intransitif dari konstruksi yang tampak berobjek. |
@@ -102,3 +102,13 @@ Pengujian diagnostik menunjukkan dua kandidat ini tidak aman dimasukkan begitu s
 - `jumpa`: `Aku berjumpa dengan teman.` menghasilkan S-P-K, sedangkan `Aku jumpa teman.` belum didukung sebagai S-P-O. Bentuk ber- dan penggunaan dasar memerlukan pemisahan analisis yang lebih teliti.
 
 Keduanya **ditunda**, bukan diklasifikasikan intransitif. Tidak ada perubahan daftar valensi Parser atau kamus. Test diagnostik lulus pada CI run [46615365929](https://github.com/bronagerona/NLP-Chat/actions/runs/46615365929): 312 test. Run awal [46615292706](https://github.com/bronagerona/NLP-Chat/actions/runs/46615292706) gagal hanya karena assertion test mengharapkan label sufiks persis, sementara analyzer mengembalikan label gabungan prefiks+sufiks; ekspektasi diperbaiki tanpa mengubah aturan morfologi.
+
+
+## Implementasi valensi turunan — `terbang` dan `jumpa`
+
+Parser kini membedakan valensi bentuk morfologis, bukan hanya lemma:
+
+- `terbang` dasar diklasifikasikan intransitif. Bentuk turunan dengan sufiks `-kan` seperti `menerbangkan` dapat mengambil O; bentuk pasif `diterbangkan oleh ...` dikenali sebagai S-P-A. Bentuk dasar `terbang` tidak menerima O langsung.
+- `jumpa` dasar diklasifikasikan dapat menerima O (`Aku jumpa teman.`). Bentuk dengan prefiks `ber-` seperti `berjumpa` tidak menerima O langsung dan menggunakan keterangan preposisional (`Aku berjumpa dengan teman.`).
+
+Aturan dibatasi pada dua kontras yang diuji; tidak digeneralisasi ke semua lema atau semua sufiks. Setelah perubahan: 133 verba transitif/ambitransitif yang dapat menerima O, 25 intransitif, satu konstruksi khusus `jadi`, dan 18 belum terklasifikasi. Kamus tetap 550 lema. CI run [46615718845](https://github.com/bronagerona/NLP-Chat/actions/runs/46615718845) sukses: 312 test, 0 gagal.
