@@ -20,9 +20,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 ### 1. Finalisasi desain kontrak semantik
 - [x] 1.1 Audit ulang keluaran Parser dan Semantic Interpreter aktual, lalu cocokkan setiap field frame dengan sumber informasinya.
   - Kriteria terpenuhi: inventaris field, transformasi, dan informasi yang hilang tercatat dengan contoh aktual di [AUDIT_KONTRAK_FRAME_V2.md](AUDIT_KONTRAK_FRAME_V2.md). Audit baca-saja; tidak mengubah runtime atau kamus.
-- [ ] 1.2 Putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
-  - Draf untuk ditinjau: [TAKSONOMI_PERAN_SEMANTIK_V2.md](TAKSONOMI_PERAN_SEMANTIK_V2.md).
-  - Kriteria: taksonomi dan batas antarperan disepakati; S/P/O/Pel/K/A tetap fungsi sintaksis; pemetaan hanya dilakukan dengan bukti sense/konstruksi/frasa; kasus tanpa bukti atau dengan beberapa analisis tetap belum ditentukan/ambigu. Belum boleh dicentang sebelum keputusan disepakati.
+- [x] 1.2 Putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis.
+  - Keputusan disahkan sebagai taksonomi awal pada [TAKSONOMI_PERAN_SEMANTIK_V2.md](TAKSONOMI_PERAN_SEMANTIK_V2.md): `theme` dan `patient` terpisah; `existent` dipertahankan; `attribute`, `identity`, dan `result` menjadi relasi predikatif khusus; status `assigned / undetermined / ambiguous` digunakan.
+  - Kriteria terpenuhi: S/P/O/Pel/K/A tetap fungsi sintaksis; pemetaan memerlukan bukti sense/konstruksi/frasa/konteks; fungsi sintaksis, POS, atau preposisi tunggal tidak menentukan peran secara otomatis; kasus tanpa bukti atau dengan beberapa analisis tetap belum ditentukan/ambigu.
 - [ ] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
   - Kriteria: satu lema dapat memiliki beberapa sense; sense yang belum didukung tidak dipaksakan; sumber dan status verifikasi dapat diaudit.
 - [ ] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
@@ -119,6 +119,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 Bagian ini adalah arsip, bukan antrean. Status selesai berikut didukung oleh dokumen dan/atau CI yang tercatat di rekap.
 
 - Checklist v2 dan rekap pengujian v2 dibuat terpisah; tidak membuat Tahap 20.
+- Keputusan desain taksonomi peran semantik butir 1.2 diselesaikan; rincian dan batas penetapan ada di `docs/TAKSONOMI_PERAN_SEMANTIK_V2.md`.
 - Baseline awal dan audit baca-saja arsitektur/pipeline/kamus diselesaikan; laporan ada di `docs/AUDIT_PENGEMBANGAN_V2.md`.
 - Isolasi Knowledge Base/Retrieval dari runtime percakapan, termasuk sapaan awal, diselesaikan dan diberi tes guard; modul/data KB dipertahankan sebagai legacy nonaktif.
 - Protokol evaluasi kualitas disusun; belum ada skor kualitas yang diklaim.
