@@ -52,16 +52,16 @@ Checklist:
 - [x] Periksa ejaan dan duplikasi kata.
 - [x] Audit seluruh 500 entri dan dokumentasikan temuan di `docs/AUDIT_KATA_DASAR.md`.
 - [x] Hapus 94 bentuk turunan yang sudah teridentifikasi jelas dan ganti dengan 94 lema; jumlah kamus tetap tepat 500.
-- [ ] Putuskan 8 entri yang masih memerlukan penilaian leksikal/imbuhan sebelum menyatakan kamus sepenuhnya berisi kata dasar.
+- [x] Tinjau dan tetapkan delapan bentuk yang dipertahankan sebagai lema leksikal; dokumentasikan alasannya di laporan audit.
 - [x] Perbarui validator agar menolak jumlah selain tepat 500 entri.
 - [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
 - [x] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
 - [x] Pastikan 12 kategori POS terwakili.
-- [x] Targetkan minimal 500 entri kata yang berguna dalam percakapan sehari-hari.
+- [x] Tetapkan target tepat 500 entri kata dasar/lema leksikal yang berguna dalam percakapan sehari-hari.
 - [ ] Siapkan korpus kalimat uji terpisah untuk menguji pipeline; jangan jadikan kalimat uji sebagai kamus atau sumber kosakata.
 - [x] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
 
-**Kriteria selesai:** kamus valid, konsisten, berisi tepat 500 lemma/kata dasar yang relevan, dan setiap kata memiliki tepat satu POS. **Status: 94 bentuk turunan telah dibersihkan; 8 entri masih menunggu keputusan dan verifikasi CI.**
+**Kriteria selesai:** kamus valid, konsisten, berisi tepat 500 lemma/kata dasar yang relevan, dan setiap kata memiliki tepat satu POS. **Status: 94 bentuk turunan telah dihapus, delapan lema leksikal telah ditinjau dan diputuskan, serta validator mewajibkan tepat 500 entri.**
 
 ## Tahap 3 — Tokenizer
 
