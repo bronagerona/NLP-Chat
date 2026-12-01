@@ -167,8 +167,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - CI kode: [46683310884](https://github.com/bronagerona/NLP-Chat/actions/runs/46683310884) — **389 tes lulus, 0 gagal, 0 skip**; validasi leksikon dan dataset semantik transisi sukses.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Loader kamus kanonis — butir 3.5.7.1”.
       - Batas: `data/kamus.json` belum diubah dan loader belum dihubungkan ke loader utama/konsumen. Mekanisme semantik terpisah belum dipensiunkan; pekerjaan tersebut tetap pada subbutir berikutnya.
-    - [ ] 3.5.7.2 Migrasikan seluruh konsumen dan alat kamus ke loader/kontrak baru.
-      - Kriteria: `main.muat_kamus()`, tokenizer/lexical analyzer, morphological analyzer, parser, validator kamus, skrip integrasi kandidat, tes, dan alat terkait tidak lagi mengasumsikan nilai JSON mentah adalah string POS; konsumen menerima proyeksi yang sesuai atau record kanonis secara eksplisit. Tidak ada flattening nilai objek.
+    - [x] 3.5.7.2 Migrasikan seluruh konsumen dan alat kamus ke loader/kontrak baru.
+      - Kriteria terpenuhi: `main.muat_record_kamus()` dan `main.muat_kamus()` memakai loader bersama; tokenizer/lexical analyzer, morphological analyzer, parser, validator kamus, skrip integrasi kandidat, Lexicon Admission, validator semantik transisi, tes, dan alat terkait tidak membaca JSON mentah sebagai mapping POS. Konsumen menerima proyeksi lemma/POS atau record kanonis secara eksplisit. Tidak ada flattening nilai objek.
+      - Format lama dan format kanonis dibaca melalui fungsi kompatibilitas terpusat; format lama dinormalisasi ke record tiga field dengan makna null sementara. Format data belum dimigrasikan pada butir ini.
+      - Tes: `tests/test_main_dictionary_loader.py`, pembaruan tes parser/morfologi/pipeline/validator/admission dan loader.
+      - CI final: [46687877549](https://github.com/bronagerona/NLP-Chat/actions/runs/46687877549) — completed/success; 395 tes lulus, 0 gagal; kamus 550 lemma/12 POS; validator transisi sukses.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Migrasi konsumen kamus ke loader bersama — 3.5.7.2”.
     - [ ] 3.5.7.3 Pindahkan data ke format kanonis dan migrasikan 30 makna yang sudah ada.
       - Kriteria: `data/kamus.json` menjadi satu-satunya sumber lemma/POS/makna dengan satu record per lemma; seluruh 550 lemma dan 12 POS terjaga; 30 gloss dipindahkan persis tanpa kehilangan/perubahan; 520 makna yang belum diisi boleh null sementara sampai 3.5.8; tidak ada dataset metadata kamus/semantik kedua.
     - [ ] 3.5.7.4 Hubungkan Semantic Interpreter dan Lexical Admission ke kamus tunggal.
