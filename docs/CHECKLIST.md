@@ -415,6 +415,7 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
     - [ ] Verifikasi `naik` dan `turun` pada S-P dan S-P-K; tahan klaim valensi objek untuk frasa nomina jalur yang masih ambigu.
     - [ ] Verifikasi `tinggal` dan `selesai` sebagai bentuk dasar intransitif serta bentuk turunan `-kan` yang dapat menerima objek.
     - [ ] Verifikasi `dapat` pada makna memperoleh dengan objek nomina; pastikan penggunaan modal diikuti verba tidak salah dibaca sebagai O.
+    - [ ] Koreksi kontrol negatif Batch C1: pola S-P diterima parser secara umum, jadi gunakan objek tidak dikenal untuk menguji bahwa O tidak terbentuk; jangan menganggap predikat tanpa objek sebagai kegagalan.
 
   - [ ] Batch C2: audit `pikir`, `mohon`, `harap`, dan `bilang`, bedakan objek nomina dari pelengkap isi/klausa dan fungsi penanda permohonan.
   - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
