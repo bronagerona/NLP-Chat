@@ -104,8 +104,21 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
             "imbuhan": [],
         }
 
-    # Coba analisis imbuhan lebih dahulu. Ini juga mencegah bentuk turunan
-    # yang telanjur tercatat di kamus lama dianggap sebagai lemma utama.
+    # Entri kamus yang cocok persis selalu dipertahankan sebagai lemma.
+    # Ini mencegah kata mandiri seperti "sebelum" atau "mengapa" salah
+    # dipotong menjadi prefiks + kata lain yang kebetulan ada di kamus.
+    if token in kamus:
+        return {
+            "kata": token,
+            "lemma": token,
+            "pos": kamus[token],
+            "status": "ditemukan",
+            "jenis": "kata_dasar",
+            "imbuhan": [],
+        }
+
+    # Hanya token yang tidak cocok persis dengan kamus yang diuji sebagai
+    # bentuk berimbuhan. Kandidat tetap wajib cocok persis dengan lemma kamus.
     for kandidat, aturan in _kandidat_lemma(token):
         if kandidat in kamus:
             return {
@@ -116,17 +129,6 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
                 "jenis": "kata_berimbuhan",
                 "imbuhan": [aturan],
             }
-
-    # Jika tidak ada dasar yang cocok, pertahankan kecocokan langsung kamus.
-    if token in kamus:
-        return {
-            "kata": token,
-            "lemma": token,
-            "pos": kamus[token],
-            "status": "ditemukan",
-            "jenis": "kata_dasar",
-            "imbuhan": [],
-        }
 
     return {
         "kata": token,
