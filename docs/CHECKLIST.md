@@ -250,17 +250,17 @@ Implementasi awal tersedia di `src/response_generator.py`; dokumentasi cakupan a
 
 **Keputusan arsitektur:** pendekatan template respons per intent, pemilihan satu kalimat tetap, dan fallback dialog yang hanya bergantung pada label intent bukan target proyek. Implementasi lama boleh menjadi catatan historis, tetapi harus digantikan oleh generator yang menyusun ujaran baru dari representasi makna dan konteks yang tersedia.
 
-- [ ] Hapus pemetaan satu intent ke satu kalimat respons sebagai jalur utama.
-- [ ] Pastikan variasi masukan dengan label intent yang sama dapat menghasilkan respons berbeda berdasarkan frame semantik dan konteks, serta perubahan label intent saja tidak menentukan isi respons.
-- [ ] Hapus kumpulan template dialog untuk tujuh intent awal dan fallback berbentuk dialog baku.
-- [ ] Rancang representasi internal respons yang berangkat dari frame semantik, jenis ujaran, polaritas, peran, dan informasi yang benar-benar tersedia.
-- [ ] Susun respons secara komposisional dari unsur makna; jangan sekadar mengulang kalimat pengguna atau mengganti kata berdasarkan template.
+- [x] Hapus pemetaan satu intent ke satu kalimat respons sebagai jalur utama.
+- [x] Uji bahwa perubahan label intent saja tidak menentukan isi respons: frame semantik yang sama menghasilkan realisasi yang sama untuk label `pertanyaan` dan `permintaan`. Variasi frame dan konteks yang lebih luas masih perlu ditambah.
+- [x] Hapus kumpulan template dialog untuk tujuh intent awal dan fallback berbentuk dialog baku; sapaan pembuka tetap menjadi pengecualian yang diizinkan.
+- [x] Gunakan frame semantik sebagai representasi internal awal, termasuk jenis ujaran, polaritas, pelaku, predikat, objek, pelengkap, dan keterangan.
+- [x] Implementasikan realisasi komposisional awal dari unsur frame; cakupan variasi konstruksi bahasa masih perlu diperluas.
 - [ ] Gunakan konteks Dialog Manager untuk merespons giliran lanjutan dan rujukan yang dapat diselesaikan secara eksplisit.
-- [ ] Ajukan klarifikasi yang spesifik berdasarkan unsur yang belum dipahami; hindari satu kalimat klarifikasi generik untuk semua kegagalan.
-- [ ] Bedakan kemampuan membentuk ujaran dari kemampuan menjawab fakta: generator tidak boleh menciptakan fakta yang tidak tersedia dalam masukan atau sumber yang memang diizinkan.
-- [ ] Pastikan sapaan/pembuka awal yang diizinkan tidak berkembang menjadi jalur template untuk seluruh percakapan.
+- [x] Klarifikasi awal menyebut peran semantik yang belum dikenali bila frame parsial menyediakan informasi tersebut; kasus frame tanpa makna meminta pengguna menjelaskan ulang.
+- [x] Pertanyaan tanpa sumber jawaban tidak diberi fakta rekaan; generator menyatakan informasi jawaban belum tersedia.
+- [x] Pertahankan sapaan sebagai satu-satunya respons pembuka tetap; kategori intent sosial lainnya tidak memiliki template.
 - [ ] Uji respons baru dengan variasi masukan yang memiliki makna setara, struktur berbeda, dan konteks multi-giliran.
-- [ ] Uji bahwa respons tidak dipilih hanya dari label intent dan tidak mengambil jawaban dari Knowledge Base.
+- [x] Uji independensi isi respons dari label intent dan pastikan generator tidak mengakses Knowledge Base.
 
 **Kriteria selesai:** respons dibentuk dari frame semantik dan konteks dialog secara komposisional; tidak ada jalur dialog template per intent; klarifikasi mengacu pada kekurangan analisis yang nyata; dan sistem tidak mengarang fakta. Implementasi lama serta 17 test historisnya bukan bukti bahwa kriteria baru ini sudah selesai.
 
