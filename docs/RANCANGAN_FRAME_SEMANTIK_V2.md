@@ -1,4 +1,4 @@
-# Rancangan Kontrak Frame Semantik dan Lapisan Semantik Leksikal v2
+> **Status diperbarui:** dokumen ini adalah arsip draf desain. Spesifikasi normatif yang disetujui pada checklist 1.6 berada di [SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md](SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md). Jika ada perbedaan, spesifikasi normatif tersebut yang berlaku. Draf ini dipertahankan untuk jejak proses desain; bukan acuan implementasi aktif.\n\n# Rancangan Kontrak Frame Semantik dan Lapisan Semantik Leksikal v2
 ## Dokumen desain — hasil tinjauan, menunggu persetujuan sebelum implementasi
 
 **Status:** telah ditinjau dan dirapikan sebagai usulan kontrak; belum disetujui untuk implementasi.  
