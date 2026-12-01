@@ -174,7 +174,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 
 **Titik akhir Tahap 8:** Tahap ini baru dapat dinyatakan selesai setelah seluruh pola Grammar Rules yang disepakati memiliki pengujian, daftar valensi yang sudah diklasifikasikan telah diuji melalui pipeline, verba yang belum memiliki bukti tetap ditandai belum terklasifikasi atau ditunda secara eksplisit, seluruh pengujian regresi lulus, dan `docs/REKAP_PENGUJIAN.md` mencatat snapshot CI terbaru yang sama dengan status checklist.
 
-**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; audit `nyanyi` dan `main` masih tertunda karena lema objek alami belum tersedia, sedangkan audit `parkir` masih direncanakan. Tahap 8 masih berlangsung.**
+**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; audit `nyanyi` dan `main` masih tertunda karena lema objek alami belum tersedia, audit `parkir` telah selesai sebagai verba ambitransitif. Tahap 8 masih berlangsung.**
 
 ## Persiapan sebelum Tahap 9 — Penerimaan Entri Kamus (Lexicon Admission)
 
