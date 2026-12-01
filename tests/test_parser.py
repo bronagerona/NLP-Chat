@@ -179,6 +179,22 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["status"], "sebagian")
                 self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
 
+        belum_diklasifikasikan = {
+            kata for kata, pos in self.kamus.items()
+            if pos == "verba"
+            and kata not in _VERBA_TRANSITIF_DASAR
+            and kata not in _VERBA_INTRANSITIF_DASAR
+        }
+        for verba in sorted(belum_diklasifikasikan):
+            with self.subTest(verba_belum_diklasifikasikan=verba):
+                hasil = parse([
+                    {"kata": "aku", "lemma": "aku", "pos": "pronomina"},
+                    {"kata": verba, "lemma": verba, "pos": "verba"},
+                    {"kata": "buku", "lemma": "buku", "pos": "nomina"},
+                ])
+                self.assertEqual(hasil["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
     def test_pola_spk(self):
         hasil = self.analisis("Dia pergi sekarang.")
         self.assertEqual(hasil["status"], "cocok")
