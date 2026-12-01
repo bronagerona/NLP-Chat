@@ -58,7 +58,11 @@ def _kandidat_prefiks(kata: str):
             yield sisa, label
             huruf_luluh = _PELULUHAN.get(prefiks)
             if huruf_luluh:
-                yield huruf_luluh + sisa, label + " (peluluhan)"
+                if prefiks == "meny":
+                # Pada dasar berawalan ny-, bunyi ny dipertahankan:
+                # menyanyi -> nyanyi. Kandidat tetap wajib cocok ke kamus.
+                yield "ny" + sisa, label + " (dasar ny-)"
+            yield huruf_luluh + sisa, label + " (peluluhan)"
 
 
 def _kandidat_reduplikasi_sebagian(kata: str):
