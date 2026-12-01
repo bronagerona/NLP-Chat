@@ -28,7 +28,7 @@ Hasil memiliki:
 - `nyanyi` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku menyanyi.`) dan S-P-O (`Aku menyanyikan lagu.`). Morphological Analyzer memetakan `menyanyi` dan `menyanyikan` ke lemma `nyanyi`; untuk dasar berawalan `ny-`, kandidat pemulihan `ny` diuji sebelum peluluhan `s` dan tetap wajib cocok dengan kamus.
 - `main` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku bermain.`) dan S-P-O (`Aku bermain bola.`); bentuk `mempermainkan orang` juga diuji melalui pipeline dan dipetakan ke lemma `main`.
 
-Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 116 lema diklasifikasikan transitif/ambitransitif, 24 intransitif, satu verba berpelengkap (`jadi`), dan 36 masih belum diklasifikasikan. Seluruh 36 lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
+Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 121 lema diklasifikasikan transitif/ambitransitif, 24 intransitif, satu verba berpelengkap (`jadi`), dan 31 masih belum diklasifikasikan setelah verifikasi Batch A1. Seluruh 36 lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
 - `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
 - K-S-P deklaratif dengan satu keterangan sederhana di depan, misalnya `Di rumah aku tidur.`; hanya jika diikuti S dan P yang dikenali dan tidak ada unsur tambahan setelah P.
@@ -73,3 +73,10 @@ Kumpulan kalimat lintas modul disimpan terpisah dari kamus di `tests/data/kalima
 ## Pertanyaan tambahan — Tahap 18.2
 
 Parser mendukung kata tanya awal `bila` (waktu), `mengapa`/`kenapa` (alasan), `bagaimana` (cara), serta frasa `di mana` (lokasi), `ke mana` (tujuan), dan `dari mana` (asal), jika diikuti klausa sederhana S-P yang lengkap. Kata/frasa tanya menjadi unsur K dan jenis pertanyaan disimpan secara eksplisit. Klausa inti yang tidak lengkap tetap berstatus `sebagian`. Pertanyaan jumlah dengan `berapa`, kata tanya di akhir, inversi, dan elipsis belum didukung.
+
+
+### Penambahan valensi — Tahap 19 Batch A1
+
+Lima lemma `buru`, `buang`, `gulung`, `hapus`, dan `hubung` ditambahkan ke daftar verba yang dapat menerima objek setelah pengujian pipeline bentuk berimbuhan: `memburu orang`, `membuang barang`, `menggulung baju`, `menghapus nama`, dan `menghubungi teman`. Masing-masing menghasilkan pola S-P-O dan lemma yang benar. Kontrol objek unknown menghasilkan status sebagian dan tidak membentuk O.
+
+Parser juga menerima pola S-P tanpa objek untuk contoh-contoh tersebut karena S-P merupakan pola umum. Hal ini tidak dipakai sebagai bukti ambitransitif; klasifikasi yang dibuktikan di sini hanya kemampuan menerima objek. `hirup` ditunda karena belum ada nomina objek yang sesuai di kamus. CI run `46614765296`: 309 test lulus.
