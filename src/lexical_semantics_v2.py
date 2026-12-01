@@ -1,66 +1,26 @@
-"""Operasi sense leksikal v2 yang konservatif; belum dipanggil runtime."""
+"""Lookup makna utama leksikal berdasarkan lemma dan POS kanonis."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from typing import Any
 
 
-def pilih_sense(
-    dataset: Mapping[str, Any],
-    lexeme_id: str,
-    candidate_sense_ids: Sequence[str],
-    evidence_refs: Sequence[str] = (),
-    bukti_membedakan: bool = False,
-) -> dict[str, Any]:
-    """Pilih sense dari kandidat verified dan bukti eksplisit.
-
-    Kandidat harus sudah disaring oleh analisis konteks/konstruksi eksternal.
-    Fungsi ini tidak melakukan pencocokan makna otomatis.
-    """
+def ambil_makna_utama(dataset: Mapping[str, Any], lemma: str, pos: str) -> dict[str, Any] | None:
+    """Ambil satu makna utama; tidak melakukan disambiguasi antar-sense."""
     if not isinstance(dataset, Mapping):
-        raise TypeError("Dataset harus berupa mapping.")
-    if not isinstance(candidate_sense_ids, (list, tuple)):
-        raise TypeError("candidate_sense_ids harus berupa sequence.")
-    if len(set(candidate_sense_ids)) != len(candidate_sense_ids):
-        raise ValueError("Daftar kandidat sense tidak boleh duplikat.")
-
-    lexeme = next(
-        (item for item in dataset.get("lexemes", [])
-         if isinstance(item, Mapping) and item.get("lexeme_id") == lexeme_id),
-        None,
-    )
-    if lexeme is None:
-        raise ValueError(f"Lexeme tidak ditemukan: {lexeme_id}")
-
-    senses = {
-        sense.get("sense_id"): sense
-        for sense in lexeme.get("senses", [])
-        if isinstance(sense, Mapping) and isinstance(sense.get("sense_id"), str)
-    }
-    for sense_id in candidate_sense_ids:
-        if sense_id not in senses:
-            raise ValueError(f"Sense bukan milik lexeme {lexeme_id}: {sense_id}")
-
-    sources = {
-        source.get("source_id")
-        for source in dataset.get("sources", [])
-        if isinstance(source, Mapping)
-    }
-    if any(not isinstance(ref, str) or ref not in sources for ref in evidence_refs):
-        raise ValueError("evidence_refs harus menunjuk source_id yang terdaftar.")
-
-    if not evidence_refs:
-        return {"sense_id": None, "sense_status": "undetermined",
-                "sense_candidates": [], "evidence_refs": []}
-
-    verified = [
-        sense_id for sense_id in candidate_sense_ids
-        if senses[sense_id].get("verification", {}).get("status") == "verified"
-    ]
-    if len(verified) > 1:
-        return {"sense_id": None, "sense_status": "ambiguous",
-                "sense_candidates": verified, "evidence_refs": list(evidence_refs)}
-    if len(verified) == 1 and bukti_membedakan:
-        return {"sense_id": verified[0], "sense_status": "selected",
-                "sense_candidates": [], "evidence_refs": list(evidence_refs)}
-    return {"sense_id": None, "sense_status": "undetermined",
-            "sense_candidates": [], "evidence_refs": list(evidence_refs)}
+        raise TypeError("Dataset semantik harus berupa mapping.")
+    if not isinstance(lemma, str) or not lemma:
+        raise ValueError("Lemma wajib berupa string nonkosong.")
+    if not isinstance(pos, str) or not pos:
+        raise ValueError("POS wajib berupa string nonkosong.")
+    lexemes = dataset.get("lexemes")
+    if not isinstance(lexemes, list):
+        raise ValueError("Dataset lexemes harus berupa array.")
+    matches = [item for item in lexemes if isinstance(item, Mapping) and item.get("lemma") == lemma and item.get("pos") == pos]
+    if len(matches) > 1:
+        raise ValueError(f"Dataset melanggar keunikan lemma: {lemma}/{pos}.")
+    if not matches:
+        return None
+    sense = matches[0].get("sense")
+    if not isinstance(sense, Mapping):
+        raise ValueError(f"Makna utama tidak valid untuk {lemma}/{pos}.")
+    return dict(sense)
