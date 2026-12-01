@@ -31,10 +31,9 @@ class IntentRecognitionTests(unittest.TestCase):
         self.assertEqual(self.kenali("Halo", giliran=0)["intent"], "sapaan")
         self.assertEqual(self.kenali("Halo", giliran=1)["intent"], "unknown")
 
-    def test_ungkapan_sosial_bukan_kategori_intent_tersendiri(self):
+    def test_ungkapan_sosial_lain_tetap_unknown(self):
         for teks in (
             "Nama saya Budi.",
-            "Terima kasih.",
             "Maaf.",
             "Minta maaf.",
             "Sampai jumpa.",
@@ -42,6 +41,11 @@ class IntentRecognitionTests(unittest.TestCase):
         ):
             with self.subTest(teks=teks):
                 self.assertEqual(self.kenali(teks)["intent"], "unknown")
+
+    def test_terima_kasih_dikenali_sebagai_tanggapan_sosial(self):
+        hasil = self.kenali("Terima kasih.")
+        self.assertEqual(hasil["intent"], "tanggapan_sosial")
+        self.assertEqual(hasil["bukti"], ["terima", "kasih"])
 
     def test_pertanyaan_dari_parser(self):
         hasil = self.kenali("Kapan dia pergi?")
