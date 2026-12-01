@@ -54,3 +54,15 @@ python -m unittest discover -s tests -v
 Setiap kata memiliki minimal satu contoh kalimat. Kata `belas` dan `puluh` dicontohkan sebagai komponen bilangan yang muncul terpisah, misalnya dalam bilangan majemuk.
 
 **Status batch 3:** 28 contoh ditambahkan. Total cakupan saat ini: 92 kata unik dari 500.
+
+
+## Batch 4 — interjeksi dan partikel
+
+**Cakupan:** 25 kata baru.
+
+- Interjeksi: `halo`, `hai`, `hei`, `selamat`, `makasih`, `maaf`, `oke`, `wah`, `aduh`, `hore`, `permisi`, `silakan`, `astaga`, `ayo`, `yuk`.
+- Partikel: `saja`, `aja`, `sih`, `dong`, `kok`, `deh`, `lah`, `kan`, `ya`, `pun`.
+
+Setiap kata memiliki minimal satu contoh dalam kalimat sehari-hari. Contoh disusun mengikuti satu POS kanonis per entri di kamus.
+
+**Status batch 4:** 25 contoh ditambahkan. Total cakupan saat ini: 117 kata unik dari 500.
