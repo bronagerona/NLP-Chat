@@ -885,3 +885,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Definisi dibuat satu per lemma sesuai POS tetap; hanya field `makna` yang diisi.
 - Setelah batch: **430/550 makna terisi, 120 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46695036879](https://github.com/bronagerona/NLP-Chat/actions/runs/46695036879) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 9 — 3.5.8.9 (entri 431–480)
+
+- Diisi 50 makna untuk verba `antar` sampai `cetak`, mencakup pengantaran/perawatan, kegiatan rumah tangga, memasak, gerak, interaksi, pengaturan, pengukuran, dan kegiatan produksi.
+- Satu makna utama untuk setiap lemma; tidak ada perubahan POS atau bentuk entri.
+- Setelah batch: **480/550 makna terisi, 70 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46695361872](https://github.com/bronagerona/NLP-Chat/actions/runs/46695361872) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
