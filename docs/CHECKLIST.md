@@ -365,6 +365,8 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
     - Kriteria: uji multi-giliran positif untuk satu referen, uji negatif untuk dua entitas, dan pastikan respons tidak mengganti pronomina dengan referen yang ambigu.
   - [x] Batasi rujukan pronominal pada konteks subjek yang masih berkesinambungan; jangan gunakan referen lama setelah giliran perantara yang tidak menyediakan subjek atau memutus kesinambungan.
     - Kriteria: uji bahwa referen tidak melompati giliran tanpa makna/subjek, serta uji bahwa rantai pronomina yang jelas tetap dapat berlanjut.
+  - [ ] Batasi pewarisan topik pada pertanyaan eliptis yang benar-benar membutuhkan konteks langsung; jangan bawa topik lama melewati pesan perantara atau menimpa topik pertanyaan lengkap.
+    - Kriteria: uji pertanyaan eliptis setelah giliran perantara tanpa topik, serta pastikan pertanyaan lengkap menggunakan predikatnya sendiri meski sesi memiliki topik sebelumnya.
 - [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
   - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
 - [ ] **Verifikasi generator respons tetap komposisional.** Uji variasi makna dan struktur baru agar respons dibangun dari frame semantik serta konteks, bukan template intent atau retrieval Knowledge Base.
