@@ -344,3 +344,15 @@ Antrean checklist: **2.1 selesai; 2.2 adalah checkbox kosong pertama dan belum d
 - Checklist 2.2.1–2.2.4 dan induk 2.2 ditandai selesai setelah verifikasi. Butir kosong berikutnya adalah **2.3 — pedoman anotasi dan pemeriksaan konsistensi antar-record**.
 
 **Batas dan dampak:** dataset tetap draf, belum gold final. Tidak ada skor akurasi Parser, frame semantik, konteks, atau respons. Tidak ada perubahan pada runtime `src/`, kamus (tetap 550 lema/12 POS), data sense runtime, Knowledge Base/Retrieval, atau korpus sumber. Tidak ada rilis/tag.
+
+
+### Riwayat kegagalan CI selama perluasan 2.2
+
+Kegagalan antara dicatat dan diperbaiki sebelum penutupan butir:
+
+- [46644086378](https://github.com/bronagerona/NLP-Chat/actions/runs/46644086378) gagal karena tes Parser masih membandingkan fungsi sintaksis record perluasan yang memang belum diverifikasi. Perbaikan: tambahkan penanda `verified_by_parser_test`; hanya enam record 2.1 yang mempertahankan assertion struktur Parser, sedangkan 16 record tambahan menandai fungsi/pola sebagai null.
+- [46644374786](https://github.com/bronagerona/NLP-Chat/actions/runs/46644374786) gagal karena tes masih mengakses field `expected` pada record baru setelah proyeksi pra-kontrak sengaja tidak lagi disalin ke record tersebut. Perbaikan: target frame/konteks/kriteria respons disimpan terpisah; `expected` hanya dipertahankan pada enam record historis 2.1.
+- Perbaikan akhir diverifikasi pada [46644439444](https://github.com/bronagerona/NLP-Chat/actions/runs/46644439444): 338 tes lulus, 0 gagal, 0 skip.
+- Pembaruan checklist dan rekap diverifikasi ulang pada [46644796476](https://github.com/bronagerona/NLP-Chat/actions/runs/46644796476): validasi leksikon dan 338 tes lulus.
+
+Kegagalan tersebut tidak mengubah runtime atau korpus sumber dan tidak disamarkan sebagai keberhasilan.
