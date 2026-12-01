@@ -57,8 +57,6 @@
   "kenapa": "tanya",
   "bagaimana": "tanya",
   "berapa": "tanya",
-  "apakah": "tanya",
-  "siapakah": "tanya",
   "di": "preposisi",
   "ke": "preposisi",
   "dari": "preposisi",
@@ -271,8 +269,6 @@
   "jawab": "verba",
   "baca": "verba",
   "tulis": "verba",
-  "belajar": "verba",
-  "bekerja": "verba",
   "main": "verba",
   "tahu": "verba",
   "kenal": "verba",
@@ -498,5 +494,9 @@
   "pahat": "verba",
   "tusuk": "verba",
   "ketuk": "verba",
-  "olah": "verba"
+  "olah": "verba",
+  "jilat": "verba",
+  "kerja": "nomina",
+  "bila": "tanya",
+  "kala": "nomina"
 }
