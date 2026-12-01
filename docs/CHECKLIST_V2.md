@@ -453,6 +453,15 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kontrol negatif dan regresi tiga fragmen sosial sebelumnya serta pola klausa/pertanyaan/perintah/permintaan lulus. Tidak ada perubahan kamus (550 lemma/12 POS), KB/Retrieval, bank dialog, atau template.
   - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.4; adendum [AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md](AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md). CI: [46764138510](https://github.com/bronagerona/NLP-Chat/actions/runs/46764138510) — sukses, 431 tes lulus, validasi kamus 550 lemma/12 POS.
   - Batas: hanya dua konstruksi perpisahan yang dikenali; tidak ada respons karakter atau generalisasi semua fragmen sosial. Induk 6.3 tetap terbuka.
+- [ ] 6.3.5 Dukung satu pewatas adjektiva pada frasa objek nominal setelah verba transitif.
+  - Kriteria penerimaan:
+    1. Parser menerima satu pola terbatas nomina + adjektiva sebagai objek setelah verba yang memang terdaftar transitif; pewatas tidak digeneralisasi ke semua frasa nominal.
+    2. Pola perintah transitif dapat memakai frasa objek yang sama; unsur S/P/O tetap tepat dan tidak dibuat untuk verba intransitif.
+    3. Semantic Interpreter mempertahankan kedua lemma dalam satu peran objek tanpa membuat peran sintaksis atau sense tambahan; Response Generator merealisasikan keduanya sebagai frasa objek.
+    4. Kontrol negatif memastikan predikat adjektiva pada kalimat seperti Buku bagus. tetap dibaca sebagai P, Aku tidur baru. tidak memperoleh O, dan token unknown tidak dilewati.
+    5. Regresi pola S-P, S-P-O, perintah, pertanyaan, serta fragmen sosial yang telah didukung tetap lulus.
+    6. Tidak ada perubahan kamus, POS, makna, KB/Retrieval, bank dialog, atau template ujaran.
+  - Setelah implementasi: tes unit Parser/Semantic dan integrasi Chatbot lulus; rekap mencatat batas pewatas tunggal pada posisi objek.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
   - Kriteria: hasil sebelum/sesudah dicatat; tidak ada penurunan tersembunyi pada pola yang sudah lulus.
 
