@@ -187,6 +187,11 @@ Bagian ini menjadi prosedur tetap sebelum kamus menerima entri baru, baik satu k
 - [x] Jalankan seluruh calon sebagai satu batch dan hasilkan laporan JSON serta Markdown yang diunggah sebagai artifact GitHub Actions.
 - [x] Tambahkan uji otomatis untuk memastikan batch 50 calon diproses sekaligus dan jumlah/distribusi POS tercatat.
 - [x] Jalankan 50 calon awal: 0 ditolak secara struktural/duplikasi dan 50 berstatus PERLU_TINJAUAN; belum ada yang otomatis diterima.
+- [x] Buat penguji integrasi batch yang menggabungkan calon hanya ke salinan kamus di memori, lalu menguji pengenalan lemma/POS pada Lexical Analyzer dan Morphological Analyzer.
+- [x] Uji kandidat pada pola dasar Parser yang didukung; bedakan kata yang dikenali tetapi pola sintaksisnya belum didukung.
+- [x] Jalankan GitHub Actions untuk batch 50: 50/50 dikenali Lexical Analyzer, 50/50 dikenali Morphological Analyzer, 48/50 lulus pola Parser dan 2/50 dikenali sebagai konjungsi dengan pola Parser belum didukung.
+- [x] Pastikan pengujian batch tidak mengubah kamus utama; jumlah tetap 500 entri.
+- [x] Unggah laporan integrasi linguistik sebagai artifact bersama laporan Lexicon Admission.
 - [ ] Periksa bahwa setiap calon merupakan lema/kata dasar atau lema leksikal mandiri, bukan bentuk berimbuhan, infleksi, atau bentuk turunan yang seharusnya ditangani Morphological Analyzer.
 - [ ] Periksa ejaan, makna, relevansi untuk percakapan sehari-hari, dan bukti pemakaian; tandai calon yang meragukan untuk ditinjau, bukan langsung diterima.
 - [x] Pastikan calon belum ada di kamus dan bukan duplikasi atau variasi ejaan yang tidak perlu (pemeriksaan otomatis awal; 50 calon lolos pemeriksaan konflik).
