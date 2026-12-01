@@ -18,8 +18,8 @@ class MainDictionaryLoaderTests(unittest.TestCase):
 
     def test_migrasi_mempertahankan_30_gloss_dan_menyisakan_520_null(self):
         records = muat_record_kamus()
-        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 480)
-        self.assertEqual(sum(record["makna"] is None for record in records.values()), 70)
+        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 530)
+        self.assertEqual(sum(record["makna"] is None for record in records.values()), 20)
         self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
         self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
         self.assertEqual(records["apabila"]["makna"], "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.")
@@ -35,6 +35,16 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertEqual(records["rumah"]["makna"], "Bangunan yang digunakan sebagai tempat tinggal.")
         self.assertEqual(records["minggu"]["makna"], "Jangka waktu tujuh hari berturut-turut.")
         self.assertEqual(records["antar"]["makna"], "Membawa atau mengirim seseorang atau sesuatu ke tempat tujuan.")
+        self.assertEqual(records["bola"]["makna"], "Benda berbentuk bulat yang digunakan dalam berbagai permainan.")
+        self.assertEqual(records["hapus"]["makna"], "Menghilangkan tulisan, tanda, atau data dari suatu permukaan atau media.")
+        self.assertTrue(all(records[lemma]["makna"] for lemma in (
+            "cukur", "sikat", "rakit", "bongkar", "pasang", "cabut", "ikat", "korek",
+            "pahat", "tusuk", "ketuk", "olah", "jilat", "kerja", "bila", "kala", "amat",
+            "waduh", "santap", "sadar", "bola", "lagu", "surat", "pensil", "pulpen", "tas",
+            "sepatu", "baju", "celana", "topi", "piring", "gelas", "sendok", "garpu",
+            "pisau", "komputer", "telepon", "mobil", "motor", "bus", "kereta", "jendela",
+            "kursi", "dapur", "kebun", "buang", "kejar", "terbang", "ketik", "hapus",
+        )))
         self.assertEqual(records["cetak"]["makna"], "Menghasilkan tulisan, gambar, atau bentuk dengan alat atau proses pencetakan.")
         self.assertTrue(all(records[lemma]["makna"] for lemma in (
             "antar", "jemput", "kunjung", "rawat", "jaga", "hitung", "harap", "gosok",
