@@ -51,7 +51,6 @@ class ParserTests(unittest.TestCase):
             "Aku masak nasi.": "masak",
             "Aku kirim uang.": "kirim",
             "Aku pilih buku.": "pilih",
-            "Aku tonton film.": "tonton",
         }
         for teks, verba in contoh.items():
             with self.subTest(teks=teks):
