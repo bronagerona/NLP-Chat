@@ -72,6 +72,11 @@ class TestKnowledgeRetrieval(unittest.TestCase):
         self.assertEqual(hasil["status"], "tidak_ditemukan")
         self.assertIsNone(hasil["hasil"])
 
+    def test_satu_kata_umum_tidak_memicu_jawaban_proyek(self):
+        hasil = cari_pengetahuan("Siapa presiden Indonesia?", self.kb)
+        self.assertEqual(hasil["status"], "tidak_ditemukan")
+        self.assertIsNone(hasil["hasil"])
+
     def test_hasil_imbang_dinyatakan_ambigu(self):
         kb = {
             "records": [
