@@ -33,11 +33,11 @@ class CandidateLinguisticIntegrationTests(unittest.TestCase):
             x["parser"] != "GAGAL" for x in self.laporan["hasil"]
         ))
 
-    def test_pengujian_tidak_mengubah_kamus_utama(self):
-        self.assertEqual(self.kamus, self.kamus_awal)
-        self.assertEqual(len(self.kamus), 500)
+    def test_seluruh_kandidat_sudah_terintegrasi_dengan_pos_yang_sesuai(self):
+        self.assertEqual(len(self.kamus), 550)
         for item in self.calon["calon_lema"]:
-            self.assertNotIn(item["lema"], self.kamus)
+            self.assertEqual(self.kamus[item["lema"]], item["pos"])
+        self.assertEqual(self.kamus, self.kamus_awal)
 
 
 if __name__ == "__main__":
