@@ -2,49 +2,48 @@
 
 Dokumen ini bersama `docs/CHECKLIST.md` menjadi dua catatan kerja yang diperbarui selama pengembangan: checklist untuk status pekerjaan, dan dokumen ini untuk jumlah serta hasil pengujian. **README tidak perlu diperbarui untuk pencatatan rutin tersebut.**
 
-Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dikelompokkan menurut tahap pengembangan yang memiliki tanggung jawab atas pengujian tersebut. Tujuannya agar setiap pengujian jelas berasal dari tahap mana, bukan sekadar menampilkan satu angka total.
+Dokumen ini mencatat jumlah **test method** yang ditemukan dari definisi `def test_*` pada seluruh file `tests/test_*.py`, dikelompokkan menurut tahap pemilik pengujiannya. Satu test method dapat menjalankan beberapa subtest; subtest tidak dihitung sebagai method terpisah. Test lintas tahap hanya dialokasikan sekali agar total tidak ganda.
 
-## Snapshot hasil CI
+## Snapshot hasil CI terkini
 
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `ee96a334cc96c8c5d371288e23b7801f891c3ba3` |
-| Workflow run | [46605222084](https://github.com/bronagerona/NLP-Chat/actions/runs/46605222084) |
+| Commit yang diuji | `238a4ade27bb8bffa7cf26f0450599befacbf8b9` |
+| Workflow run | [46617997843](https://github.com/bronagerona/NLP-Chat/actions/runs/46617997843) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **278 lulus** |
+| Unit test | **318 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
-Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit tersebut. Ini **bukan** penjumlahan semua pengulangan CI dari waktu ke waktu. Subtest yang berjalan melalui `subTest` merupakan beberapa kasus di dalam satu test method dan tidak dihitung sebagai test method terpisah.
+Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Catatan pada bagian bawah yang merujuk run lebih lama tetap dipertahankan sebagai **riwayat pengujian**, bukan sebagai angka kondisi terkini. Snapshot terbaru ini adalah hasil CI kode Tahap 19 Batch C2; commit dokumentasi koreksi rekap akan menjalankan CI dokumentasi/regresi lagi dan hasilnya dicatat setelah selesai.
 
 ## Rekap jumlah pengujian per tahap
 
-| Tahap | Modul / tanggung jawab | File pengujian | Jumlah |
+| Tahap pemilik | Modul / tanggung jawab | File atau alokasi test method | Jumlah |
 |---|---|---|---:|
-| 1 — Persiapan proyek | Belum ada unit test khusus | — | 0 |
-| 2 — Kamus / lexicon | Validasi isi, jumlah, POS, lema, dan konsistensi data kamus | `tests/test_validate_kamus.py` (9), `tests/test_lexicon_data.py` (18) | **27** |
-| 3 — Tokenizer | Pemecahan teks menjadi token, tanda baca, angka, singkatan, dan input tidak valid | `tests/test_tokenizer.py` | **9** |
-| 4 — Normalizer | Huruf kecil, variasi informal, pelestarian tanda baca dan bentuk asli | `tests/test_normalizer.py` | **10** |
-| 5 — Lexical Analyzer | Pencarian lemma/POS, kata tidak dikenal, dan tanda baca | `tests/test_lexical_analyzer.py` | **9** |
-| 6 — Morphological Analyzer | Imbuhan, morfofonemik, klitik, reduplikasi yang didukung, dan perlindungan lema kamus | `tests/test_morphological_analyzer.py` | **39** |
-| 7 — Grammar Rules | Belum memiliki file unit test mandiri; aturan grammar diuji saat parser diimplementasikan pada Tahap 8 | Dicakup oleh `tests/test_parser.py` (tidak dihitung dua kali) | **0 khusus** |
-| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, audit valensi, serta variasi K-S-P | `tests/test_parser.py` | **61** |
-| 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
-| 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
-| Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
-| 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan pronominal, dan hubungan antarklausa | `tests/test_semantic_interpreter.py` | **18** |
-| 10 — Intent Recognition | Empat status/kategori terbatas, sapaan pembuka, pertanyaan, permintaan, ungkapan sosial nonkategori, fallback, prioritas, dan validasi input | `tests/test_intent_recognition.py` | **15** |
-| 11 — Dialog Manager | Konteks sesi, giliran, riwayat terbatas, resolusi rujukan, pengaitan pertanyaan lanjutan, klarifikasi, dan reset | `tests/test_dialog_manager.py` | **12** |
-| 12 — Response Generator | Realisasi komposisional, independensi intent, kapitalisasi peran/keterangan, klarifikasi, dan perlindungan dari jawaban tanpa sumber | `tests/test_response_generator.py` (13), `tests/test_chatbot.py` (5 integrasi Tahap 12) | **18** |
-| 13 — Antarmuka chatbot | Pipeline percakapan, antarmuka terminal, sesi multi-pesan, reset, dan penanganan input | `tests/test_chatbot.py` (7 test Tahap 13) | **7** |
-| 14 — Pengujian dan evaluasi | Korpus lintas pipeline, variasi informal, typo, kata unknown, dan batas cakupan | `tests/test_evaluation.py` | **6** |
-| 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, dan ambang skor | `tests/test_knowledge_retrieval.py` | **14** |
-| 15 — Knowledge Base & Retrieval | Implementasi awal selesai | `tests/test_knowledge_retrieval.py` + integrasi chatbot | **15** |
-| 16 — Penguatan mesin percakapan NLP | Realisasi hubungan antarklausa, negasi klausa, dan regresi integrasi; dua uji isolasi Knowledge Base tetap dihitung pada tahap ini | `tests/test_response_generator.py` (1), `tests/test_chatbot.py` (3 integrasi Tahap 16) | **4** |
-| 17 — Pengujian Percakapan Bebas | Validasi struktur korpus, eksekusi giliran, pemeriksaan respons, serta konteks dan rujukan | `tests/test_free_conversation.py` (4), `tests/test_response_generator.py` (1 regresi negasi) | **5** |
-| | **TOTAL** | **19 file pengujian** | **278** |
+| 1 — Persiapan proyek | Belum ada unit test khusus | — | **0** |
+| 2 — Kamus / lexicon | Validasi isi, jumlah, POS, lema, dan konsistensi data kamus | `test_validate_kamus.py` (9), `test_lexicon_data.py` (18) | **27** |
+| 3 — Tokenizer | Pemecahan teks, tanda baca, angka, singkatan, dan input tidak valid | `test_tokenizer.py` | **9** |
+| 4 — Normalizer | Huruf kecil, variasi informal, tanda baca, dan bentuk asli | `test_normalizer.py` | **10** |
+| 5 — Lexical Analyzer | Pencarian lemma/POS, kata tidak dikenal, dan tanda baca | `test_lexical_analyzer.py` | **9** |
+| 6 — Morphological Analyzer | Imbuhan, morfofonemik, klitik, reduplikasi, dan perlindungan lema | `test_morphological_analyzer.py` | **39** |
+| 7 — Grammar Rules | Belum memiliki test method mandiri; aturan diuji melalui Parser | Dicakup pada Tahap 8; tidak dihitung dua kali | **0** |
+| 8 — Parser (cakupan dasar) | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, majemuk, valensi dasar, dan variasi K-S-P | `test_parser.py` (61 awal), `test_pipeline_corpus.py` (3), `test_pipeline_integration.py` (6) | **70** |
+| Persiapan Lexicon Admission | Pemeriksaan kandidat lema dan integrasi linguistik batch | `test_lexicon_admission.py` (10), `test_candidate_linguistic_integration.py` (5) | **15** |
+| 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan, dan antarklausa | `test_semantic_interpreter.py` (18 awal) | **18** |
+| 10 — Intent Recognition | Sinyal fungsi ujaran, sapaan pembuka, pertanyaan, permintaan, fallback, prioritas, dan validasi | `test_intent_recognition.py` | **15** |
+| 11 — Dialog Manager | Konteks sesi, giliran, riwayat, resolusi rujukan, topik lanjutan, klarifikasi, dan reset | `test_dialog_manager.py` (12 awal) | **12** |
+| 12 — Response Generator | Realia­si komposisional dasar, independensi intent, kapitalisasi, klarifikasi, dan perlindungan fakta | `test_response_generator.py` (13), `test_chatbot.py` (5 integrasi) | **18** |
+| 13 — Antarmuka chatbot | Pipeline percakapan, terminal, sesi multi-pesan, reset, dan input | `test_chatbot.py` (7) | **7** |
+| 14 — Pengujian dan evaluasi | Korpus pipeline, variasi informal, typo, unknown, dan batas cakupan | `test_evaluation.py` | **6** |
+| 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, dan ambang skor | `test_knowledge_retrieval.py` | **14** |
+| 16 — Penguatan mesin percakapan NLP | Realisasi hubungan antarklausa, negasi klausa, dan isolasi Knowledge Base | `test_response_generator.py` (1), `test_chatbot.py` (3) | **4** |
+| 17 — Pengujian Percakapan Bebas | Validasi korpus, eksekusi giliran, respons, konteks, dan rujukan | `test_free_conversation.py` (4), `test_response_generator.py` (1 regresi negasi) | **5** |
+| 18 — Pengembangan lanjutan percakapan | Tambahan uji pola pertanyaan, semantik, konteks, korpus, generator komposisional, dan integrasi Chatbot | Tambahan lintas file: Parser (8), Semantic Interpreter (5), Dialog Manager (5), Response Generator (2), Chatbot (8), korpus percakapan bebas (2) | **30** |
+| 19 — Pendalaman valensi verba | Uji valensi dan konstruksi khusus Batch A, B, C1, dan C2 pada Parser | Tambahan `test_parser.py` setelah baseline Tahap 18 | **10** |
+| | **TOTAL** | **19 file pengujian** | **318** |
 
 ### Ringkasan per tahap
 
@@ -55,19 +54,48 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 5: 9
 - Tahap 6: 39
 - Tahap 7: 0 test method khusus
-- Tahap 8: 70 (61 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
+- Tahap 8 — Parser dan pipeline dasar: 70
 - Persiapan Lexicon Admission: 15
 - Tahap 9: 18
 - Tahap 10: 15
 - Tahap 11: 12
-- Tahap 12: 18 (13 unit test generator + 5 integrasi chatbot)
+- Tahap 12: 18
 - Tahap 13: 7
 - Tahap 14: 6
-- Tahap 15 — Knowledge Base & Retrieval: 14
-- Tahap 16 — Penguatan mesin percakapan NLP: 4
-- Tahap 17 — Pengujian Percakapan Bebas: 5
+- Tahap 15: 14
+- Tahap 16: 4
+- Tahap 17: 5
+- Tahap 18 — Pengembangan lanjutan percakapan: 30
+- Tahap 19 — Pendalaman valensi verba: 10
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 + 5 = 278 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 + 5 + 30 + 10 = 318 test method.**
+
+## Daftar file dan jumlah test method aktual
+
+Jumlah berikut dihitung ulang langsung dari definisi `def test_*` pada setiap file saat koreksi rekap. Angka pada tabel ini adalah jumlah penuh per file; alokasi per tahap di atas memisahkan test lintas tahap tanpa menghitung satu method dua kali.
+
+| File | Tahap pemilik / cakupan | Jumlah |
+|---|---|---:|
+| `tests/test_validate_kamus.py` | 2 | **9** |
+| `tests/test_lexicon_data.py` | 2 | **18** |
+| `tests/test_tokenizer.py` | 3 | **9** |
+| `tests/test_normalizer.py` | 4 | **10** |
+| `tests/test_lexical_analyzer.py` | 5 | **9** |
+| `tests/test_morphological_analyzer.py` | 6 | **39** |
+| `tests/test_parser.py` | 8, 18, 19 | **79** |
+| `tests/test_pipeline_corpus.py` | 8 | **3** |
+| `tests/test_pipeline_integration.py` | 8 | **6** |
+| `tests/test_lexicon_admission.py` | Persiapan | **10** |
+| `tests/test_candidate_linguistic_integration.py` | Persiapan | **5** |
+| `tests/test_semantic_interpreter.py` | 9, 18 | **23** |
+| `tests/test_intent_recognition.py` | 10 | **15** |
+| `tests/test_dialog_manager.py` | 11, 18 | **17** |
+| `tests/test_response_generator.py` | 12, 16, 17, 18 | **17** |
+| `tests/test_chatbot.py` | 12, 13, 16, 18 | **23** |
+| `tests/test_evaluation.py` | 14 | **6** |
+| `tests/test_knowledge_retrieval.py` | 15 | **14** |
+| `tests/test_free_conversation.py` | 17, 18 | **6** |
+| **Total** | **19 file** | **318** |
 
 ## Hubungan Tahap 7 dan Tahap 8
 
