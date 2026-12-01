@@ -24,7 +24,7 @@ Gunakan Python 3.10 atau lebih baru:
 python main.py
 ```
 
-Kamus berada di `data/kamus.json` dan saat ini berisi 500 entri kata dengan 12 kategori POS. Setiap entri memiliki tepat satu label POS. Validasi ejaan dan cakupan kosakata masih menjadi pekerjaan lanjutan.
+Kamus berada di `data/kamus.json` dan berisi 500 entri kata dengan 12 kategori POS. Setiap entri memiliki tepat satu label POS. Audit kamus dicatat di `docs/AUDIT_KAMUS.md`.
 
 
 ## Validasi kamus
@@ -61,3 +61,21 @@ Kebijakan saat ini:
 
 - [Audit kualitas kamus](docs/AUDIT_KAMUS.md) — catatan koreksi ejaan dan POS yang sudah dilakukan.
 - [Checklist pengembangan](docs/CHECKLIST.md) — status seluruh pekerjaan proyek.
+
+## Normalizer
+
+Modul normalizer berada di `src/normalizer.py` dan dijalankan setelah tokenizer.
+
+Kebijakan saat ini:
+- Mengubah huruf menjadi lowercase.
+- Menyeragamkan variasi informal negasi `nggak`, `gak`, `enggak`, dan `ga` menjadi `tidak`.
+- Mempertahankan tanda baca apa adanya.
+- Tidak mengubah kata lain atau menghapus imbuhan.
+- Token asli tetap disimpan pada hasil analisis; token normal digunakan untuk pencarian POS.
+- Spasi berlebih sudah diabaikan oleh tokenizer sehingga tidak muncul sebagai token.
+
+Jalankan pengujian normalizer bersama seluruh unit test:
+
+```bash
+python -m unittest discover -s tests -v
+```
