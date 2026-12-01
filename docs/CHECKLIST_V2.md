@@ -215,3 +215,9 @@ Peta v2 adalah inventaris dan urutan kerja yang dapat berkembang, bukan janji ba
 - [x] Koreksi anotasi gold_004 berdasarkan perilaku Parser aktual: token unknown menyebabkan parser mengembalikan status parsial tanpa unsur sintaksis yang dikenali. (Tidak mengubah Parser; anotasi kini tidak mengklaim S/P yang tidak dikembalikan.)
   - Kriteria: jangan mencatat S/P atau klausa yang tidak dikembalikan Parser; simpan token unknown sebagai unresolved pada tingkat ujaran; tes integritas membandingkan struktur yang benar-benar tersedia.
   - Batas: koreksi anotasi dan tes saja; jangan mengubah Parser atau melonggarkan assertion.
+
+## Perapian struktur dan urutan peta kerja v2
+
+- [ ] Susun ulang checklist v2 menjadi urutan kerja yang jelas berdasarkan ketergantungan teknis; pisahkan prinsip tetap, pekerjaan selesai, pekerjaan aktif/berikutnya, dan backlog per subsistem. Pertahankan seluruh butir, kriteria penerimaan, status centang, serta keputusan bahwa tidak ada Tahap 20.
+  - Kriteria: ada ringkasan urutan prioritas di awal; pekerjaan yang sudah selesai tidak tercampur di bawah backlog; setiap butir punya lokasi yang konsisten; tidak ada tugas hilang/duplikat; rekap pengujian tetap di dokumen terpisah.
+  - Batas: perapian dokumentasi saja, tanpa perubahan kode runtime, kamus, korpus, atau Knowledge Base.
