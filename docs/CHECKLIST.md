@@ -263,19 +263,19 @@ Implementasi tersedia di `src/chatbot.py`, `src/chat_interface.py`, dan titik ma
 
 ## Tahap 14 — Pengujian dan evaluasi
 
-- [ ] Buat unit test untuk setiap modul.
-- [x] Buat integration test untuk seluruh pipeline.
-- [ ] Siapkan kumpulan kalimat uji sehari-hari.
-- [ ] Uji variasi bahasa formal dan informal yang ditargetkan.
-- [ ] Uji salah ketik dan kata yang tidak ada di kamus.
-- [ ] Uji kalimat ambigu dan kalimat di luar cakupan.
-- [ ] Catat hasil yang benar, salah, dan belum didukung.
-- [x] Buat rekap jumlah test method berdasarkan tahap pemilik, termasuk file test, total, dan snapshot hasil CI di `docs/REKAP_PENGUJIAN.md`.
-- [ ] Perbaiki aturan berdasarkan hasil pengujian, bukan tebakan.
-- [ ] Jalankan seluruh test setiap kali ada perubahan penting.
+Implementasi evaluasi awal tersedia di `tests/test_evaluation.py` dan dokumentasi `docs/EVALUASI.md`. Korpus tetap terpisah dari kamus.
 
-**Kriteria selesai:** pengujian dapat dijalankan ulang dan hasilnya terdokumentasi.
+- [x] Unit test tersedia untuk modul-modul yang sudah diimplementasikan; evaluasi lintas pipeline ditambahkan.
+- [x] Integration test untuk seluruh pipeline.
+- [x] Kumpulan kalimat uji sehari-hari tersedia di `tests/data/kalimat_uji_pipeline.json`.
+- [x] Variasi bahasa informal yang memang didukung normalizer diuji kesetaraannya.
+- [x] Salah ketik dan kata yang tidak ada di kamus diuji agar tidak ditebak otomatis.
+- [x] Kasus batas cakupan diuji melalui status parser dan respons chatbot; evaluasi ambiguitas pragmatis yang lebih luas masih menjadi keterbatasan.
+- [x] Rekap jumlah test method berdasarkan tahap, file, total, dan snapshot CI dicatat di `docs/REKAP_PENGUJIAN.md`.
+- [x] Perubahan aturan harus didukung kasus regresi, bukan tebakan.
+- [x] Seluruh test dijalankan ulang melalui CI.
 
+**Kriteria selesai:** evaluasi awal dapat dijalankan ulang dan hasilnya terdokumentasi. **Status: selesai untuk cakupan evaluasi awal; 6 test khusus Tahap 14 dan 253 test keseluruhan lulus pada CI commit `0c24e1a`.** Ambiguitas pragmatis yang kompleks, typo correction, dan pengetahuan faktual belum didukung dan tidak diklaim selesai.
 ## Tahap 15 — Optimasi dan rilis
 
 - [ ] Rapikan kode dan hilangkan duplikasi aturan.
