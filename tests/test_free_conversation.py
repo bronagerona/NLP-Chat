@@ -76,6 +76,28 @@ class FreeConversationCorpusTests(unittest.TestCase):
         self.assertIn("pelaku", klarifikasi["respons"])
 
 
+    def test_rujukan_pronominal_dan_topik_berlanjut_antargiliran(self):
+        sesi_rujukan = next(
+            sesi for sesi in self.korpus["sesi"]
+            if sesi["id"] == "rujukan_pelaku_dan_keterangan_depan"
+        )
+        bot_rujukan = Chatbot()
+        bot_rujukan.kirim(sesi_rujukan["giliran"][0]["teks"])
+        lanjutan = bot_rujukan.kirim(sesi_rujukan["giliran"][1]["teks"])
+        self.assertIn("Anak tidur di rumah", lanjutan["respons"])
+        self.assertNotIn("Dia tidur", lanjutan["respons"])
+
+        sesi_tanya = next(
+            sesi for sesi in self.korpus["sesi"]
+            if sesi["id"] == "pernyataan_dan_pertanyaan_lanjutan"
+        )
+        bot_tanya = Chatbot()
+        bot_tanya.kirim(sesi_tanya["giliran"][0]["teks"])
+        pertanyaan = bot_tanya.kirim(sesi_tanya["giliran"][1]["teks"])
+        self.assertIn("terkait baca", pertanyaan["respons"])
+        self.assertIn("belum tersedia", pertanyaan["respons"])
+
+
 
 if __name__ == "__main__":
     unittest.main()
