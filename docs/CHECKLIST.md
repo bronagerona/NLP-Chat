@@ -409,6 +409,13 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
   - [x] Implementasikan kontras `jumpa`/`berjumpa`: bentuk dasar dapat menerima objek, bentuk `ber-` memakai konstruksi intransitif/preposisional; uji bentuk positif dan negatif.
   - [x] Pastikan daftar valensi dasar dan aturan valensi turunan tidak tumpang tindih secara keliru; jalankan seluruh regresi dan dokumentasikan hitungan baru.
   - Hasil: `terbang` dasar masuk daftar intransitif, bentuk berimbuhan `-kan` dapat menerima O dan dikenali pasif `di-...-kan`; `jumpa` dasar menerima O, sedangkan `berjumpa` tidak menerima O langsung dan memakai K preposisional. CI run `46615718845`: 312 test lulus.
+- [ ] **Audit 18 lema verba yang masih belum terklasifikasi setelah Batch A dan B.** Kerjakan per kelompok konstruksi agar valensi dasar, objek, pelengkap, dan modal tidak dicampur.
+  - [ ] Batch C1: audit `ada`, `naik`, `turun`, `tinggal`, `selesai`, dan `dapat`, termasuk konstruksi eksistensial, gerak, polisemis, serta bentuk turunan.
+  - [ ] Batch C2: audit `pikir`, `mohon`, `harap`, dan `bilang`, bedakan objek nomina dari pelengkap isi/klausa dan fungsi penanda permohonan.
+  - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
+  - [ ] Batch C4: tinjau ulang `hirup` hanya jika tersedia nomina objek kamus yang sesuai; jika tidak, pertahankan status ditunda tanpa mengubah kamus.
+  - Kriteria: setiap keputusan dibuktikan lewat pipeline dan kontrol negatif; pola eksistensial/modal/pelengkap tidak dipaksa menjadi S-P-O; kandidat tanpa bukti tetap ditunda; kamus tidak berubah.
+
 
   
 **Kriteria selesai tahap audit:** laporan audit memuat daftar verba, alasan klasifikasi sementara, kekurangan bukti, serta usulan urutan implementasi. Audit tidak mengubah kamus, parser, atau aturan NLP.
