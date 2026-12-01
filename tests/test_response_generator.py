@@ -36,6 +36,55 @@ class TestResponseGenerator(unittest.TestCase):
         b = buat_respons(self.hasil("permintaan"), semantik)
         self.assertEqual(a["respons"], b["respons"])
 
+    def test_perintah_direalisasikan_dari_frame_tanpa_pembuka_template(self):
+        makna = {
+            "jenis": "perintah",
+            "jenis_perintah": "perintah_langsung",
+            "pelaku": {"jenis": "subjek_tersirat", "kata": []},
+            "predikat": {"lemma": ["ambil"], "polaritas": "positif", "negasi": []},
+            "objek": {"kata": ["buku"]},
+            "pelengkap": None,
+            "keterangan": [],
+        }
+        hasil = buat_respons(
+            self.hasil("unknown"), {"status": "lengkap", "makna": makna}
+        )
+        self.assertEqual(hasil["respons"], "ambil buku.")
+        self.assertEqual(hasil["fungsi_ujaran"], "perintah_langsung")
+
+    def test_larangan_mempertahankan_negasi_dari_frame(self):
+        makna = {
+            "jenis": "perintah",
+            "jenis_perintah": "larangan",
+            "pelaku": {"jenis": "subjek_tersirat", "kata": []},
+            "predikat": {
+                "lemma": ["merokok"], "polaritas": "larangan",
+                "negasi": ["jangan"],
+            },
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        hasil = buat_respons(
+            self.hasil("unknown"), {"status": "lengkap", "makna": makna}
+        )
+        self.assertEqual(hasil["respons"], "jangan merokok.")
+        self.assertEqual(hasil["fungsi_ujaran"], "larangan")
+
+    def test_fungsi_perintah_tidak_diambil_dari_label_intent(self):
+        makna = {
+            "jenis": "perintah",
+            "jenis_perintah": "permohonan",
+            "pelaku": {"jenis": "subjek_tersirat", "kata": []},
+            "predikat": {"lemma": ["buka"], "polaritas": "positif", "negasi": []},
+            "objek": {"kata": ["pintu"]},
+            "pelengkap": None, "keterangan": [],
+        }
+        semantik = {"status": "lengkap", "makna": makna}
+        a = buat_respons(self.hasil("unknown"), semantik)
+        b = buat_respons(self.hasil("pertanyaan"), semantik)
+        self.assertEqual(a["respons"], b["respons"])
+        self.assertEqual(a["fungsi_ujaran"], "permohonan")
+        self.assertEqual(b["fungsi_ujaran"], "permohonan")
+
     def test_frame_berbeda_menghasilkan_isi_berbeda_pada_intent_sama(self):
         semantik_a = {"status": "lengkap", "makna": {
             "jenis": "pernyataan", "pelaku": {"kata": ["Ani"]},
