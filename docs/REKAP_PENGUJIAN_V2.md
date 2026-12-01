@@ -672,3 +672,29 @@ GitHub Actions [46666665163](https://github.com/bronagerona/NLP-Chat/actions/run
 - Tes memeriksa urutan 30 lemma pertama, POS kanonis, struktur satu-sense, dan validasi dataset.
 - CI [46674867001](https://github.com/bronagerona/NLP-Chat/actions/runs/46674867001) — sukses; **379 tes lulus, 0 gagal, 0 skip**; kamus 550 lemma/12 POS dan validator makna utama lulus.
 - Percobaan CI sebelumnya [46674758327](https://github.com/bronagerona/NLP-Chat/actions/runs/46674758327) dan [46674792151](https://github.com/bronagerona/NLP-Chat/actions/runs/46674792151) gagal karena tes lama masih mengharapkan dataset kosong setelah batch pertama ditambahkan. Ekspektasi tes diperbarui untuk 30 entri; CI final di atas lulus.
+
+
+## Audit dependensi sebelum migrasi kamus tunggal — 2026-12-01
+
+Audit dilakukan terhadap struktur data, loader, pemakai runtime, alat admission, validator, dan tes yang terkait dengan kamus serta dataset makna.
+
+### Temuan aktual
+
+- `data/kamus.json` saat ini adalah object datar `lemma: POS` (550 key; 12 kategori POS). Tidak ada field `lemma` eksplisit per record dan belum ada field `makna`.
+- `data/semantik_leksikal_v2.json` berisi tepat 30 record makna. Validator lama mencocokkan lemma/POS terhadap object kamus datar.
+- Loader utama `main.muat_kamus()` mengembalikan JSON mentah. Parser, lexical analyzer, dan morphological analyzer mengharapkan mapping `lemma -> POS`; parser meneruskan mapping ini ke dua analyzer.
+- Validator kamus membaca `data.items()` dan `data.values()`; tes data kamus mengasumsikan nilai langsung berupa string POS.
+- `scripts/candidate_linguistic_integration.py` membaca JSON mentah lalu membuat salinan mapping untuk uji lexical/morphology/parser.
+- `scripts/lexicon_admission.py` saat ini hanya memeriksa lema dan POS, tidak mensyaratkan makna. Daftar kandidat aktif berisi 50 lema yang sudah ada di kamus, sehingga duplikasi yang sudah terintegrasi harus tetap dapat dikenali tanpa diperlakukan sebagai entri baru.
+- `src/semantic_frame_v2.py` adalah satu-satunya konsumen runtime dari mekanisme makna terpisah; menerima dataset opsional dan memanggil `src/lexical_semantics_v2.py`. Jalur Chatbot saat ini belum memanggil frame v2; jalur legacy `src/semantic_interpreter.py` tetap terpisah dan tidak menggunakan dataset makna.
+- Modul/schema/validator/dataset semantik terpisah serta tes khususnya memiliki dependensi langsung yang harus dipindahkan sebelum dipensiunkan. Knowledge Base/Retrieval tidak ditemukan sebagai konsumen kamus makna dan tetap tidak boleh masuk runtime.
+
+### Kontrak migrasi yang dipilih
+
+Format kanonis `data/kamus.json` akan menjadi object dengan satu field koleksi `entries`, berisi record eksplisit `lemma`, `pos`, dan `makna`. Setiap record memiliki satu lemma unik dan satu POS; `makna` bernilai string untuk 30 lema yang telah dirumuskan dan `null` sementara untuk lema lain sampai butir 3.5.8. Tidak ada kata dari isi `makna` yang boleh diproyeksikan menjadi lemma.
+
+Untuk menjaga kompatibilitas pipeline, loader utama akan menyediakan proyeksi eksplisit `lemma -> POS` yang dibentuk hanya dari field `lemma` dan `pos`; Semantic Frame v2 akan membaca field `makna` dari record kanonis yang sama. Konsumen tidak boleh memakai flattening nilai JSON. Validator dan admission akan memvalidasi record kanonis. Entri baru pada Lexical Admission wajib membawa `makna` nonkosong; kandidat yang sudah identik dengan entri kanonis tetap dilaporkan sebagai sudah terintegrasi.
+
+### Batas audit
+
+Audit ini belum mengubah kode, kamus, data makna, atau runtime. Migrasi 30 makna belum dilakukan. Jumlah 550 lemma/12 POS tetap menjadi invariant yang harus diuji ulang setelah implementasi. Hasil CI dokumentasi sebelumnya tidak dihitung sebagai bukti migrasi atau regresi runtime.
