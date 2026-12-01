@@ -1,7 +1,7 @@
 # Rancangan Kontrak Frame Semantik dan Lapisan Semantik Leksikal v2
-## Dokumen desain — belum menjadi spesifikasi implementasi final
+## Dokumen desain — hasil tinjauan, menunggu persetujuan sebelum implementasi
 
-**Status:** rancangan untuk ditinjau; belum diimplementasikan.  
+**Status:** telah ditinjau dan dirapikan sebagai usulan kontrak; belum disetujui untuk implementasi.  
 **Cakupan:** Semantic Interpreter dan data semantik leksikal yang terpisah.  
 **Batas:** tidak mengubah `data/kamus.json`, Knowledge Base, Parser, Dialog Manager, atau Response Generator pada dokumen ini.
 
@@ -116,7 +116,7 @@ Bentuk berikut adalah rancangan struktur, bukan data runtime yang sudah berlaku:
 }
 ```
 
-Nama field dan enum di atas masih dapat berubah setelah uji desain. Jangan menulis kode yang bergantung pada rancangan ini sebelum kontraknya disetujui.
+Nama field konseptual pada contoh tetap usulan; keputusan kontrak normatif dijelaskan pada Bagian 8A. Jangan menulis kode yang bergantung pada rancangan ini sebelum kontraknya disetujui.
 
 ### 3.3 Pemisahan tanggung jawab
 
@@ -239,14 +239,44 @@ Kriteria keberhasilan desain:
 - data semantik leksikal tidak mengubah kamus POS atau KB;
 - kontrak dapat dipakai lintas modul tanpa merusak hasil uji yang sudah ada.
 
+
+## 8A. Keputusan desain hasil tinjauan
+
+Keputusan berikut direkomendasikan sebagai dasar spesifikasi implementasi. Ini mengurangi ambiguitas antar-modul tanpa mengunci semua detail linguistik yang belum memiliki bukti.
+
+1. **Pisahkan tiga sumbu data:** fungsi sintaksis berasal dari Parser; peran semantik ditafsirkan Semantic Interpreter; rujukan dikelola Dialog Manager. Ketiganya tidak saling menggantikan.
+2. **Satu frame memuat daftar klausa.** Setiap klausa memiliki predikat, argumen, dan adjunct sendiri. Relasi antarklausa disimpan sebagai relasi terarah yang menunjuk ID klausa, bukan hanya label hubungan yang kehilangan pasangan klausa.
+3. **Argumen dan adjunct dibedakan berdasarkan analisis sintaksis**, tetapi keduanya tetap menyimpan fungsi sintaksis asal dan mention sumber. Jangan memindahkan keterangan menjadi peran semantik tanpa bukti.
+4. **Peran semantik boleh kosong.** Gunakan status eksplisit seperti tertentu, belum ditentukan, atau ambigu; jangan mengisi peran default dari S/O.
+5. **Rujukan tidak disamakan dengan peran.** Mention dapat eksplisit tanpa ID entitas; ID entitas hanya diisi Dialog Manager jika resolusi tunggal dan didukung konteks. Referen ambigu/tidak tersedia tetap demikian.
+6. **Sense dipilih hanya jika ada bukti.** ID sense boleh kosong; status sense membedakan belum dipilih, terpilih, dan ambigu. Sense yang belum diverifikasi tidak boleh memaksa peran atau kerangka argumen.
+7. **Modalitas, aspek, waktu, polaritas, dan negasi menjadi dimensi terpisah.** Nilai yang tidak dianalisis tetap tidak diketahui, bukan disimpulkan dari bentuk permukaan secara berlebihan.
+8. **Skema leksikal menggunakan key lema + daftar sense dengan ID stabil.** POS harus cocok dengan data/kamus.json; validasi lintas data dilakukan otomatis. Satu lema boleh punya banyak sense.
+9. **Status verifikasi harus menyimpan jejak bukti.** Minimal mencatat sumber/jenis bukti, contoh, proses peninjauan, dan status. Data berstatus draft tidak boleh dipakai sebagai pengetahuan pasti oleh runtime.
+10. **Migrasi dilakukan dengan adapter v1 ke v2 terlebih dahulu.** Output v1 tetap tersedia selama pemakai lama belum dipindahkan; adapter tidak boleh mengarang field yang tidak ada di v1. Penghapusan v1 baru dipertimbangkan setelah seluruh konsumen dan tes kontrak berpindah.
+
+### 8B. Kontrak tanggung jawab antarmodul yang direkomendasikan
+
+| Modul | Boleh menetapkan | Tidak boleh mengambil alih |
+|---|---|---|
+| Parser | Fungsi sintaksis, batas frasa/klausa, relasi struktur yang didukung | Peran semantik final atau referen wacana |
+| Lapisan semantik leksikal | Sense terverifikasi, kelas semantik, kerangka argumen leksikal | Struktur kalimat aktual atau fakta dunia nyata |
+| Semantic Interpreter | Frame klausa, pemetaan peran berbasis bukti, polaritas/modalitas yang teranalisis, ketidakpastian | Resolusi entitas lintas giliran |
+| Dialog Manager | Status konteks dan resolusi referen yang memiliki kandidat tunggal | Mengubah fungsi sintaksis atau memilih sense tanpa bukti |
+| Response Generator | Realisasi isi frame dan konteks yang tersedia | Menambah argumen, referen, atau fakta yang tidak ada |
+
+### 8C. Batas yang sengaja belum dikunci
+
+Taksonomi final peran semantik, daftar kelas semantik, granularitas sense untuk setiap lema, dan sumber otoritatif gloss belum dapat diputuskan hanya dari audit kode. Keputusan tersebut harus diuji pada sampel korpus dan ditinjau secara linguistik. Karena itu, desain menetapkan mekanisme untuk menyimpan nilai yang belum diketahui, bukan memaksakan daftar label final terlalu dini.
+
 ## 8. Keputusan yang masih terbuka
 
-Dokumen ini belum menetapkan keputusan final untuk:
-- nama dan enum field final;
-- apakah frame v2 menggantikan v1 atau diperkenalkan melalui adapter;
-- daftar final kelas semantik dan peran argumen;
-- tingkat granularitas sense;
-- sumber dan prosedur verifikasi gloss;
-- format penyimpanan final (JSON atau format lain).
+Dokumen ini belum mengunci rincian implementasi berikut:
+- persetujuan atas kontrak rekomendasi pada Bagian 8A sebelum implementasi;
+- detail teknis adapter v1 ke v2 dan urutan migrasi konsumen;
+- daftar final kelas semantik dan peran argumen setelah validasi korpus;
+- tingkat granularitas sense untuk lema yang polisemis;
+- sumber dan prosedur verifikasi gloss yang dapat diaudit;
+- format penyimpanan final (JSON direkomendasikan untuk konsistensi awal, tetapi perlu validasi kebutuhan tooling).
 
-Keputusan tersebut harus ditetapkan setelah review desain dan contoh kasus. **Belum ada implementasi atau perubahan kamus sebagai bagian dari rancangan ini.**
+Keputusan tersebut harus ditetapkan setelah review desain dan contoh kasus. **Belum ada implementasi atau perubahan kamus sebagai bagian dari rancangan ini.** Persetujuan desain diperlukan sebelum membuat skema runtime atau memigrasikan konsumen.
