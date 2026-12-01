@@ -189,6 +189,32 @@ Batch ini meninjau seluruh 10 entri yang berlabel `tanya`. Seluruh kata dipertah
 
 **Status batch 9:** 10 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci seluruh label. Jumlah kamus tetap 500.
 
+
+## Audit batch 10 — konjungsi dan preposisi
+
+Batch ini meninjau 50 entri: 26 konjungsi dan 24 preposisi. Semua label dipertahankan; tidak ada perubahan pada kamus.
+
+### Konjungsi (26)
+
+| Kelompok fungsi | Entri | Contoh |
+|---|---|---|
+| Penambahan dan pilihan | `dan`, `atau`, `tetapi`, `tapi`, `serta` | `Saya dan kamu belajar.`, `Teh atau kopi?` |
+| Sebab, syarat, akibat, dan tujuan | `karena`, `jika`, `kalau`, `apabila`, `sehingga`, `lalu`, `supaya`, `agar` | `Saya pulang karena hujan.`, `Jika sempat, saya datang.` |
+| Waktu dan urutan | `bahwa`, `ketika`, `saat`, `setelah`, `sebelum`, `lalu`, `kemudian` | `Setelah makan, kami pergi.`, `Dia datang lalu duduk.` |
+| Pertentangan dan penjelasan | `kemudian`, `serta`, `meskipun`, `walaupun`, `namun`, `sedangkan`, `padahal`, `maka`, `sementara` | `Saya ingin pergi, tetapi hujan.`, `Dia diam, padahal tahu.` |
+
+### Preposisi (24)
+
+| Fungsi | Entri | Contoh |
+|---|---|---|
+| Tempat dan arah | `seperti`, `daripada`, `di`, `atas`, `bawah`, `antara`, `menuju` | `Buku di meja.`, `Kami pergi ke pasar.` |
+| Hubungan dan sasaran | `ke`, `dari`, `pada`, `dengan`, `oleh`, `tentang`, `untuk`, `terhadap` | `Surat dari ibu.`, `Hadiah untuk adik.` |
+| Batas, rentang, dan ketiadaan | `menuju`, `terhadap`, `sampai`, `hingga`, `tanpa`, `sejak`, `selama`, `sekitar`, `dekat` | `Toko buka sampai malam.`, `Dia pergi tanpa payung.` |
+
+**Keputusan POS:** seluruh entri dipertahankan sesuai kategori saat ini. Kata yang bisa muncul dalam fungsi lain, seperti `saat`, `setelah`, `sebelum`, `sampai`, `hingga`, dan `selama`, diberi satu POS kanonis berdasarkan penggunaan penghubung atau pengantar frasa yang umum. Kata `atas` dan `bawah` dipertahankan sebagai preposisi kanonis dalam pola seperti `di atas` dan `di bawah`. Tidak ada entri multi-kata yang ditambahkan.
+
+**Status batch 10:** 50 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci semua label. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
