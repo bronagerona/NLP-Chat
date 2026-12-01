@@ -565,8 +565,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 8.2.4 Dokumentasikan gerbang CI, pencatatan sesi, dan batas perangkat.
     - Kriteria: hanya commit dengan CI kode sukses yang diuji; versi commit/perangkat/Python dan hasil aktual dicatat; Termux tidak digunakan untuk perbaikan.
     - Bukti: runbook mewajibkan workflow NLP-Chat checks sukses dan pencocokan SHA; mencatat metadata perangkat/sesi/input/output/status; batas perangkat tidak diberi angka tanpa pengukuran. Panduan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.4; rekap bagian 8.2.4. Belum ada pengujian perangkat nyata.
-  - [ ] 8.2.5 Verifikasi runbook terhadap antarmuka dan tes yang tersedia.
+  - [x] 8.2.5 Verifikasi runbook terhadap antarmuka dan tes yang tersedia.
     - Kriteria: perintah sesuai entry point aktual; kontrol reset/keluar dan input kosong/fragmen konsisten dengan implementasi; keterbatasan uji perangkat nyata dinyatakan.
+    - Bukti: runbook diverifikasi terhadap `src/chat_interface.py`, `src/chatbot.py`, dan tes antarmuka untuk multi-pesan/reset/keluar/EOF/input kosong/fragmen sosial. KeyboardInterrupt diverifikasi dari handler kode, belum diuji di perangkat. CI kode: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — sukses, 449 tes. Panduan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.5; rekap bagian 8.2.5. Belum ada sertifikasi perangkat Termux.
 
 - [ ] 8.3 Jalankan pengujian percakapan multi-giliran secara interaktif.
   - Kriteria: uji mencakup beberapa sesi dan pergantian konteks; dialog muncul dari pipeline NLP-Chat secara dinamis; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
