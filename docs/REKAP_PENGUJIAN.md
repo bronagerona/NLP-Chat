@@ -10,7 +10,7 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
 | Commit yang diuji | `9c0c6c42ee10e9fe5544da7eef50eaa7293b207c` |
-| Workflow run | [46583754820](https://github.com/bronagerona/NLP-Chat/actions/runs/46583754820) |
+| Workflow run | [46583754820](https://github.com/bronagerona/NLP-Chat/actions/runs/46584366048) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
 | Unit test | **210 lulus** |
