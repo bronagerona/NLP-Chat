@@ -414,6 +414,16 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.1. CI: [46762202424](https://github.com/bronagerona/NLP-Chat/actions/runs/46762202424) — sukses.
     - Tidak ada perubahan grammar/runtime, kamus, atau KB/Retrieval.
   - Kriteria induk: setiap kelompok perbaikan berikutnya memiliki contoh positif, kontrol negatif/false positive, unknown, dan regresi; hasil parsial dipertahankan bila bukti tidak cukup.
+- [ ] 6.3.2 Kenali fragmen sosial `Terima kasih.` tanpa memaksanya menjadi klausa S-P atau menghasilkan dialog tetap.
+  - Kriteria penerimaan:
+    1. Parser mengenali konstruksi `Terima kasih.` sebagai fragmen sosial tersendiri, bukan kalimat lengkap; tidak membuat unsur S/P/O/K atau klausa rekaan.
+    2. Pengenalan hanya berlaku bila kedua lema dan POS aktual sesuai kamus (`terima`/verba, `kasih`/nomina); kamus tetap 550 lema/12 POS dan tidak ditambah metadata.
+    3. Semantic Interpreter dan Intent Recognition meneruskan fungsi sosial `ungkapan_terima_kasih` sebagai tindakan ujaran, tanpa menebak pelaku, objek, atau konteks yang tidak tersedia.
+    4. Pipeline Chatbot menandai fragmen sosial dikenali tanpa mengubahnya menjadi klarifikasi generik dan tanpa menghasilkan kalimat balasan tetap; hasil ini adalah metadata pemahaman, bukan dialog karakter.
+    5. Kontrol negatif memastikan token unknown atau susunan yang tidak cocok tidak diklasifikasikan sebagai ungkapan terima kasih.
+    6. Regresi memastikan pola klausa biasa, pertanyaan, perintah, dan permintaan yang telah didukung tetap tidak berubah.
+    7. Tidak ada bank dialog, template ujaran, fallback kalimat siap pakai, perubahan KB/Retrieval, atau perubahan kamus.
+  - Setelah implementasi: tes unit Parser/Semantic/Intent dan integrasi pipeline lulus; rekap mencatat cakupan serta batas pengenalan konstruksi.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
   - Kriteria: hasil sebelum/sesudah dicatat; tidak ada penurunan tersembunyi pada pola yang sudah lulus.
 
