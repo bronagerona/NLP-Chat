@@ -9,10 +9,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from src.dictionary_loader_v2 import muat_record_kamus, proyeksi_lemma_pos
 
 POS_VALID = {"nomina","verba","adjektiva","adverbia","pronomina","penunjuk","konjungsi","preposisi","numeralia","interjeksi","partikel","tanya"}
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CALON = ROOT / "kamus" / "kandidat_lema.json"
 DEFAULT_KAMUS = ROOT / "data" / "kamus.json"
 LEMA_VALID = re.compile(r"^[a-z]+$")
