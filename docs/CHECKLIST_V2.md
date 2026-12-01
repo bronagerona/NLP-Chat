@@ -397,9 +397,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kontrol prefiks/peluluhan seperti `menulis → tulis` dan `menari → tari`, serta seluruh suite, lulus.
   - [x] 6.2.3 Catat `menarik` dan `mengurus` sebagai kasus lema tidak tersedia.
     - `tarik` dan `urus` diverifikasi tidak ada di kamus; tidak ada perubahan kamus atau aturan analyzer untuk menutupi kekurangan ini. Ekspansi tetap menunggu antrean evaluasi kamus dan persetujuan eksplisit.
-  - [ ] 6.2.4 Inventaris cakupan afiksasi, alomorf, peluluhan, klitik, dan reduplikasi.
-    - Kriteria: petakan aturan yang sudah diuji, variasi yang belum diuji, bentuk unknown, dan false positive; setiap kategori dibedakan antara bukti tes, bukti korpus, dan belum terverifikasi. Jangan mengklaim dukungan umum dari contoh terbatas.
-  - Bukti CI akhir: [46758978259](https://github.com/bronagerona/NLP-Chat/actions/runs/46758978259) — completed/success; 423 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus. Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.2.1–6.2.3.
+  - [x] 6.2.4 Inventaris cakupan afiksasi, alomorf, peluluhan, klitik, dan reduplikasi.
+    - Kriteria terpenuhi: aturan aktual, bukti tes unit, bukti korpus, unknown/false positive, dan gap belum terverifikasi dipetakan terpisah; tidak ada klaim dukungan umum dari contoh terbatas.
+    - Laporan: [AUDIT_CAKUPAN_MORFOLOGI_V2.md](AUDIT_CAKUPAN_MORFOLOGI_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.2.4.
+    - Batas: audit baca-saja; tidak mengubah runtime, kamus 550 lema/12 POS, atau KB/Retrieval. Korpus 9 sesi/22 giliran tidak dianggap bukti afiksasi sistematis.
+  - Bukti CI kode 6.2.1–6.2.3: [46758978259](https://github.com/bronagerona/NLP-Chat/actions/runs/46758978259) — completed/success; 423 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
+  - [x] Kriteria induk 6.2 terpenuhi: kasus label salah, false positive, kekurangan lema, dan cakupan aturan telah dipisahkan; bukti implementasi dan tes 6.2.1–6.2.3 serta inventaris 6.2.4 terdokumentasi.
+  - CI dokumentasi 6.2.4: menunggu hasil workflow.
 - [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
   - Kriteria: contoh positif, kontrol negatif/false positive, unknown, dan regresi tersedia; hasil parsial tetap dipertahankan bila bukti tidak cukup.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
