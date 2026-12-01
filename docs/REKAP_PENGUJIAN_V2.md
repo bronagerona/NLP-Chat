@@ -1226,3 +1226,12 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Batas eksplisit: Termux menguji satu pipeline per sesi dan peran pembicara dicatat manual; identitas dua karakter, konteks dunia, aktivitas, dan dialog otonom belum diintegrasikan.
 - Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md). Ini rancangan skenario, bukan bukti hasil uji percakapan interaktif.
 - Tidak ada perubahan runtime, kamus (550 lemma/12 POS), KB/Retrieval, atau komponen game.
+
+## Kondisi dan kriteria penilaian skenario Termux — 8.1.2 (2026-12-02)
+
+- Untuk 10 skenario TERMUX-01–10 ditetapkan kondisi awal, tujuan uji, observasi lulus, dan indikator gagal.
+- Sesi baru memakai instance baru; kesinambungan hanya diuji dalam giliran sesi yang sama. Kondisi simulasi rumah tangga dicatat sebagai konteks tester, bukan dianggap sebagai world state yang sudah terintegrasi.
+- Kriteria menilai Parser, semantik, intent/fungsi ujaran, konteks/referen, dan realisasi secara terpisah. Pengenalan fragmen sosial dengan respons null hanya lulus pada pengenalan, bukan keberhasilan dialog.
+- Unknown, parsial, klarifikasi, dan fakta tidak tersedia dinilai sesuai tujuan penanganan aman; tidak dipaksa menjadi sukses penuh atau kegagalan tanpa melihat bukti.
+- Dokumen diperbarui: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md), bagian “Kondisi awal, tujuan, dan observasi lulus/gagal”.
+- Ini masih rancangan protokol. Belum ada klaim hasil uji interaktif Termux dan tidak ada perubahan runtime/kamus/KB/Retrieval.
