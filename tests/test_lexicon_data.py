@@ -105,5 +105,14 @@ class DataKamusTests(unittest.TestCase):
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "tanya")
 
+    def test_konjungsi_preposisi_batch_10_memiliki_pos_kanonis(self):
+        kelompok = {"konjungsi":["dan","atau","tetapi","tapi","karena","jika","kalau","apabila","sehingga","lalu","kemudian","serta","meskipun","walaupun","supaya","agar","bahwa","ketika","saat","setelah","sebelum","namun","sedangkan","padahal","maka","sementara"],"preposisi":["seperti","daripada","di","ke","dari","pada","dengan","oleh","tentang","untuk","bagi","dalam","atas","bawah","antara","menuju","terhadap","sampai","hingga","tanpa","sejak","selama","sekitar","dekat"]}
+        for kata in kelompok["konjungsi"]:
+            with self.subTest(kata=kata):
+                self.assertEqual(self.kamus[kata], "konjungsi")
+        for kata in kelompok["preposisi"]:
+            with self.subTest(kata=kata):
+                self.assertEqual(self.kamus[kata], "preposisi")
+
 if __name__ == "__main__":
     unittest.main()
