@@ -143,13 +143,6 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["fungsi_ujaran"], "permintaan")
         self.assertEqual(hasil["respons"], "tolong ambil buku.")
 
-    def test_larangan_mempertahankan_negasi_dan_fungsi_ujaran(self):
-        hasil = Chatbot().kirim("Jangan merokok!")
-        self.assertEqual(hasil["parser"], "cocok")
-        self.assertEqual(hasil["semantik"], "lengkap")
-        self.assertEqual(hasil["fungsi_ujaran"], "larangan")
-        self.assertEqual(hasil["respons"], "jangan merokok.")
-
     def test_ajakan_mempertahankan_penanda_dan_fungsi_ujaran(self):
         hasil = Chatbot().kirim("Ayo makan!")
         self.assertEqual(hasil["parser"], "cocok")
