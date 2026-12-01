@@ -1,6 +1,9 @@
 import unittest
 
 from main import muat_kamus, muat_record_kamus
+from src.lexical_analyzer import analisis_leksikal
+from src.normalizer import normalisasi
+from src.tokenizer import tokenisasi
 
 
 class MainDictionaryLoaderTests(unittest.TestCase):
@@ -27,6 +30,14 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertTrue(all(isinstance(pos, str) for pos in kamus.values()))
         self.assertNotIn("makna", kamus)
         self.assertEqual(len(set(kamus.values())), 12)
+
+    def test_kata_yang_hanya_muncul_di_gloss_tidak_menjadi_lemma(self):
+        kamus = muat_kamus()
+        self.assertNotIn("tunggal", kamus)  # muncul di gloss lemma "aku"
+        tokens = tokenisasi("tunggal")
+        leksikal = analisis_leksikal(tokens, normalisasi(tokens), kamus)
+        self.assertEqual(leksikal[0]["status"], "tidak_ditemukan")
+        self.assertEqual(leksikal[0]["token_normal"], "tunggal")
 
     def test_proyeksi_mempertahankan_pos_kanonis(self):
         kamus = muat_kamus()
