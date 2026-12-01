@@ -26,6 +26,13 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertEqual(hasil["pos"], "verba")
         self.assertEqual(hasil["jenis"], "kata_dasar")
 
+    def test_bentuk_turunan_di_kamus_tetap_dikembalikan_ke_lemma(self):
+        # "membaca" masih tercatat pada kamus saat ini, tetapi bentuk dasarnya
+        # "baca" juga tersedia sehingga analyzer harus memilih lemma dasar.
+        hasil = analisis_token_morfologi("membaca", self.kamus)
+        self.assertEqual(hasil["lemma"], "baca")
+        self.assertEqual(hasil["jenis"], "kata_berimbuhan")
+
     def test_prefiks_mem_dengan_peluluhan(self):
         hasil = analisis_token_morfologi("membaca", self.kamus)
         self.assertEqual(hasil["lemma"], "baca")
