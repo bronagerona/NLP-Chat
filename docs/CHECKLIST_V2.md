@@ -157,6 +157,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Rekap: `docs/REKAP_PENGUJIAN_V2.md` diperbarui dengan batas bahwa dataset masih 0/550.
   - [ ] 3.5.6 Isi satu makna utama untuk seluruh 550 lemma secara bertahap dan tervalidasi otomatis.
     - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru, tidak ada sense kedua, data disimpan terpisah, dan pemeriksaan cakupan memastikan 550/550 terisi. Pekerjaan dibagi menjadi batch kecil yang tercatat agar tidak bergantung pada satu sesi chat panjang.
+    - Progres batch 1: 30/550 lemma terisi (urutan kamus: `saya` sampai `apabila`); satu POS dan satu objek sense per lemma. CI [46674867001](https://github.com/bronagerona/NLP-Chat/actions/runs/46674867001) — 379 tes lulus, 0 gagal, 0 skip; validator makna utama sukses. Induk 3.5.6 tetap belum dicentang sampai cakupan 550/550 tercapai.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
 - [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
   - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
