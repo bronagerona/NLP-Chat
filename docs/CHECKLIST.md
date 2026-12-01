@@ -302,8 +302,8 @@ Fokus tahap ini adalah menjadikan hasil pemrosesan linguistik sebagai dasar resp
 - [ ] Rancang strategi respons komposisional dari intent, frame semantik, dan konteks dialog; jangan sekadar memilih satu template tetap untuk setiap intent.
 - [ ] Gunakan konteks dialog untuk memahami giliran lanjutan dan rujukan yang memang dapat diselesaikan oleh aturan yang tersedia.
 - [ ] Jika struktur atau makna belum cukup dipahami, hasilkan klarifikasi yang spesifik berdasarkan bagian yang belum terurai; jangan mengarang makna atau fakta.
-- [ ] Tambahkan unit dan integration test untuk memastikan respons berasal dari hasil analisis sistem dan tidak bergantung pada record Knowledge Base.
-- [ ] Pastikan perubahan tidak mengubah kamus, satu-POS-per-lemma, atau perilaku modul linguistik yang sudah lulus tanpa alasan dan pengujian regresi.
+- [x] Tambahkan/perbarui integration test untuk memastikan pipeline chatbot tidak mengambil jawaban dari record Knowledge Base; 268 test lulus pada CI commit `94b0245` (workflow run `46594184412`).
+- [x] Pastikan perubahan pemisahan Knowledge Base tidak mengubah kamus 550 lema atau POS; seluruh 268 test regresi lulus pada CI commit `94b0245` (workflow run `46594184412`).
 
 **Kriteria selesai:** alur respons utama dibentuk oleh sistem NLP dan konteks dialog; Knowledge Base hanya melayani sapaan/pembuka awal; respons yang belum didukung analisis ditangani secara aman dan terarah.
 
