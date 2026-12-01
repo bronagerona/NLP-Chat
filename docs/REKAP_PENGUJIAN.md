@@ -9,15 +9,15 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan dari definisi `def te
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `238a4ade27bb8bffa7cf26f0450599befacbf8b9` |
-| Workflow run | [46617997843](https://github.com/bronagerona/NLP-Chat/actions/runs/46617997843) |
+| Commit yang diuji | `768c80f9f1a093ed0bf31567d74a9d83b1bcbd9a` |
+| Workflow run | [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **318 lulus** |
+| Unit test | **323 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
-Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Catatan pada bagian bawah yang merujuk run lebih lama tetap dipertahankan sebagai **riwayat pengujian**, bukan sebagai angka kondisi terkini. Snapshot terbaru ini adalah hasil CI kode Tahap 19 Batch C2; commit dokumentasi koreksi rekap akan menjalankan CI dokumentasi/regresi lagi dan hasilnya dicatat setelah selesai.
+Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Catatan pada bagian bawah yang merujuk run lebih lama tetap dipertahankan sebagai **riwayat pengujian**, bukan sebagai angka kondisi terkini. Snapshot terbaru ini adalah hasil CI kode Tahap 19 Batch C3; commit dokumentasi koreksi rekap akan menjalankan CI dokumentasi/regresi lagi dan hasilnya dicatat setelah selesai.
 
 ## Rekap jumlah pengujian per tahap
 
@@ -42,8 +42,8 @@ Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Ca
 | 16 — Penguatan mesin percakapan NLP | Realisasi hubungan antarklausa, negasi klausa, dan isolasi Knowledge Base | `test_response_generator.py` (1), `test_chatbot.py` (3) | **4** |
 | 17 — Pengujian Percakapan Bebas | Validasi korpus, eksekusi giliran, respons, konteks, dan rujukan | `test_free_conversation.py` (4), `test_response_generator.py` (1 regresi negasi) | **5** |
 | 18 — Pengembangan lanjutan percakapan | Tambahan uji pola pertanyaan, semantik, konteks, korpus, generator komposisional, dan integrasi Chatbot | Tambahan lintas file: Parser (8), Semantic Interpreter (5), Dialog Manager (5), Response Generator (2), Chatbot (8), korpus percakapan bebas (2) | **30** |
-| 19 — Pendalaman valensi verba | Uji valensi dan konstruksi khusus Batch A, B, C1, dan C2 pada Parser | Tambahan `test_parser.py` setelah baseline Tahap 18 | **10** |
-| | **TOTAL** | **19 file pengujian** | **318** |
+| 19 — Pendalaman valensi verba | Uji valensi dan konstruksi khusus Batch A, B, C1, C2, dan C3 pada Parser | Tambahan `test_parser.py` (14) dan `test_semantic_interpreter.py` (1) setelah baseline Tahap 18 | **15** |
+| | **TOTAL** | **19 file pengujian** | **323** |
 
 ### Ringkasan per tahap
 
@@ -68,7 +68,7 @@ Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Ca
 - Tahap 18 — Pengembangan lanjutan percakapan: 30
 - Tahap 19 — Pendalaman valensi verba: 10
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 + 5 + 30 + 10 = 318 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 + 5 + 30 + 15 = 323 test method.**
 
 ## Daftar file dan jumlah test method aktual
 
@@ -82,12 +82,12 @@ Jumlah berikut dihitung ulang langsung dari definisi `def test_*` pada setiap fi
 | `tests/test_normalizer.py` | 4 | **10** |
 | `tests/test_lexical_analyzer.py` | 5 | **9** |
 | `tests/test_morphological_analyzer.py` | 6 | **39** |
-| `tests/test_parser.py` | 8, 18, 19 | **79** |
+| `tests/test_parser.py` | 8, 18, 19 | **83** |
 | `tests/test_pipeline_corpus.py` | 8 | **3** |
 | `tests/test_pipeline_integration.py` | 8 | **6** |
 | `tests/test_lexicon_admission.py` | Persiapan | **10** |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | **5** |
-| `tests/test_semantic_interpreter.py` | 9, 18 | **23** |
+| `tests/test_semantic_interpreter.py` | 9, 18, 19 | **24** |
 | `tests/test_intent_recognition.py` | 10 | **15** |
 | `tests/test_dialog_manager.py` | 11, 18 | **17** |
 | `tests/test_response_generator.py` | 12, 16, 17, 18 | **17** |
@@ -95,7 +95,7 @@ Jumlah berikut dihitung ulang langsung dari definisi `def test_*` pada setiap fi
 | `tests/test_evaluation.py` | 14 | **6** |
 | `tests/test_knowledge_retrieval.py` | 15 | **14** |
 | `tests/test_free_conversation.py` | 17, 18 | **6** |
-| **Total** | **19 file** | **318** |
+| **Total** | **19 file** | **323** |
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -461,3 +461,11 @@ Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat
 Tabel utama sebelumnya tertinggal pada snapshot 278 test dan hanya merinci tahap sampai Tahap 17, meskipun catatan naratif Tahap 18 dan Tahap 19 telah ditambahkan. Koreksi ini memperbarui snapshot, pembagian per tahap, daftar seluruh 19 file pengujian, dan penjumlahan total. Hitungan ulang definisi `def test_*` menghasilkan 318 test method. Tambahan Tahap 18 (30 method) dan Tahap 19 (10 method) dipisahkan dari alokasi historis agar tidak ada penghitungan ganda.
 
 Verifikasi GitHub Actions pada commit koreksi rekap `f2ec5bfe2221febfaf4f9154f84167860cef486b`, workflow run [46619464944](https://github.com/bronagerona/NLP-Chat/actions/runs/46619464944), berstatus **completed / success**: validasi kamus lulus, **318 test lulus, 0 gagal**. Perubahan koreksi hanya menyentuh dokumentasi; kamus, kode NLP, dan file test tidak diubah.
+
+
+## Pembaruan rekap setelah Tahap 19 Batch C3
+
+- CI kode commit `768c80f9f1a093ed0bf31567d74a9d83b1bcbd9a`, workflow run [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862): validasi kamus lulus, **323 test lulus, 0 gagal**.
+- Penambahan lima test method: empat pada `tests/test_parser.py` dan satu pada `tests/test_semantic_interpreter.py`.
+- Jumlah file pengujian tetap 19; total method naik dari 318 menjadi 323.
+- Alokasi Tahap 19 naik dari 10 menjadi 15 test method. Tidak ada perubahan pada kamus.
