@@ -156,6 +156,25 @@ Batch ini meninjau 166 entri yang semula berlabel `verba`. Sebanyak 165 entri di
 
 **Status batch 7:** 166 entri diperiksa, 1 label POS disesuaikan, 165 label dipertahankan, dan unit test ditambahkan untuk mengunci seluruh keputusan. Jumlah kamus tetap 500.
 
+
+## Audit batch 8 — nomina
+
+Batch ini meninjau seluruh 76 entri yang berlabel `nomina`. Semua entri dipertahankan sebagai nomina kanonis; tidak ditemukan salah klasifikasi yang cukup jelas untuk mengubah label. Jumlah kamus tetap 500.
+
+| Kelompok makna | Entri | Contoh penggunaan |
+|---|---|---|
+| Keluarga dan manusia | `orang`, `anak`, `ibu`, `bapak`, `ayah`, `mama`, `papa`, `adik`, `kakak`, `teman`, `guru`, `murid` | `Guru itu datang.`, `Adik membaca buku.` |
+| Tempat dan lingkungan sosial | `rumah`, `sekolah`, `kampus`, `kantor`, `pasar`, `toko`, `kota`, `desa`, `negara`, `dunia` | `Rumah saya dekat sekolah.`, `Pasar ramai.` |
+| Alam dan benda alam | `bumi`, `langit`, `laut`, `sungai`, `gunung`, `hutan`, `pohon`, `bunga`, `daun`, `air`, `api`, `tanah`, `batu`, `hujan`, `angin`, `matahari`, `bulan`, `bintang` | `Air sungai jernih.`, `Bunga itu indah.` |
+| Waktu | `siang`, `malam`, `hari`, `minggu`, `tahun`, `waktu`, `jam`, `menit`, `detik`, `pagi`, `sore` | `Kami pulang sore.`, `Malam ini dingin.` |
+| Makanan dan minuman | `makanan`, `minuman`, `kopi`, `teh`, `roti`, `ikan`, `ayam`, `daging`, `sayur`, `buah`, `telur`, `susu`, `gula`, `garam`, `nasi` | `Saya membeli roti.`, `Ibu memasak sayur.` |
+| Benda dan konsep sehari-hari | `buku`, `nama`, `uang`, `harga`, `barang`, `pakaian`, `kamar`, `pintu`, `meja` | `Buku ada di meja.`, `Harga barang itu murah.` |
+| Konsep abstrak | `kasih` | `Kasih ibu sepanjang masa.` |
+
+**Keputusan POS:** seluruh entri dipertahankan sebagai `nomina`. Kata `kasih` dipilih sebagai nomina dengan makna rasa sayang; bentuk verbal percakapan seperti `kasih tahu` tidak mengubah POS kanonis tunggal yang dipilih untuk entri ini. `siang` dan `malam` dipertahankan sebagai nomina karena menamai bagian waktu. Kata `makanan` dan `minuman` adalah nomina turunan yang menamai sesuatu yang dikonsumsi.
+
+**Status batch 8:** 76 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci semua label. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
