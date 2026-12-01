@@ -119,6 +119,10 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 
 **Tujuan:** mengukur kemampuan nyata, bukan hanya memastikan pipeline tidak error atau menghasilkan teks.
 
+- [ ] Susun protokol baseline evaluasi untuk kualitas frame semantik, resolusi konteks, dan kesetiaan respons; inventarisasikan korpus serta bukti uji yang sudah ada sebelum menambah atau mengubah perilaku sistem.
+  - Kriteria: dimensi penilaian terpisah, label gold yang dapat diaudit, aturan penilaian unknown/parsial/ambigu, dan format pelaporan yang bisa dibandingkan; dokumen tidak menyimpan jawaban template untuk ditiru.
+  - Batas: tahap ini mendokumentasikan protokol dan baseline yang benar-benar tersedia; tidak mengklaim kualitas yang belum diukur dan tidak mengubah kode/kamus/KB.
+
 - [ ] Audit korpus percakapan yang ada dan perluas menjadi skenario multi-giliran yang mewakili percakapan alami.
 - [ ] Tambahkan anotasi target untuk parser, frame semantik, rujukan konteks, dan kriteria isi respons; jangan menyimpan jawaban template yang harus diulang.
 - [ ] Buat penilaian kesetiaan respons terhadap frame semantik, ketepatan konteks, relevansi, dan penanganan ketidakpastian.
