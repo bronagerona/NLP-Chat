@@ -24,7 +24,7 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 - [x] Pisahkan daftar pekerjaan sistem dari rekap hasil pengujian.
 - [x] Lakukan baseline ulang atas branch `main`: commit, jumlah test method aktual, jumlah test yang dieksekusi, dan status CI terbaru.
 - [x] Cocokkan seluruh butir v2 dengan implementasi aktual melalui audit baca-saja; temuan dan batas audit dicatat dalam `docs/AUDIT_PENGEMBANGAN_V2.md`.
-- [ ] Buat dan sinkronkan laporan audit pengembangan v2 beserta rekomendasi prioritas.
+- [x] Buat laporan audit pengembangan v2 beserta rekomendasi prioritas di `docs/AUDIT_PENGEMBANGAN_V2.md`.
 
 ## A. Fondasi semantik leksikal
 
@@ -47,6 +47,7 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 
 - [ ] Audit frame semantik saat ini: aktor, predikat, objek, pelengkap, keterangan, polaritas, modalitas, jenis ujaran, dan relasi antarklausa.
 - [ ] Identifikasi informasi sintaksis yang hilang atau berubah ketika parser mengirim hasil ke Semantic Interpreter.
+- [ ] Susun spesifikasi kontrak frame semantik: inventaris field saat ini, asal informasi, dan pemisahan fungsi sintaksis dari peran semantik.
 - [ ] Definisikan representasi peran semantik yang konsisten dan bedakan fungsi sintaksis dari peran semantik.
 - [ ] Perluas penanganan negasi, modalitas, aspek/waktu, kuantifikasi, dan cakupan negasi berdasarkan pola yang benar-benar didukung.
 - [ ] Perluas interpretasi relasi antarklausa dan pertahankan hubungan antarperistiwa tanpa meratakannya menjadi satu predikat.
