@@ -1243,3 +1243,12 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Pemetaan adalah panduan observasi, bukan klaim bahwa penyebab kegagalan sudah diketahui. Penyebab harus ditetapkan dari bukti aktual tiap lapisan; satu kegagalan dapat melibatkan beberapa lapisan.
 - Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md), bagian “Pemetaan skenario ke lapisan pipeline”.
 - Belum ada pengujian interaktif atau perubahan runtime/kamus/KB/Retrieval.
+
+## Batas dan protokol interaktif Termux — 8.1.4 (2026-12-02)
+
+- Pelaksanaan Termux mensyaratkan CI kode terkait sukses; Termux hanya untuk menjalankan dan memasukkan ujaran bebas, bukan mengedit, memperbaiki, atau commit repository.
+- Protokol mengharuskan sesi terpisah, pencatatan commit/perangkat/Python/CI/ID skenario/input/output/status lapisan, dan penyimpanan output null/parsial/unknown apa adanya.
+- Bila ditemukan bug, perbaikan kembali ke GitHub dengan checklist dan kriteria penerimaan; uji interaktif diulang setelah CI kode lulus.
+- Batas: belum ada dua karakter otonom, integrasi world state, identitas karakter/sesi game, atau penilaian naturalness otomatis. Skenario Termux belum membuktikan kesiapan percakapan bebas panjang.
+- Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md), bagian “Batas pelaksanaan pengujian interaktif Termux”.
+- Belum ada pengujian interaktif aktual atau perubahan runtime/kamus/KB/Retrieval.
