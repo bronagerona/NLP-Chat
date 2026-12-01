@@ -92,7 +92,15 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 
 ### 3. Pengembangan Semantic Interpreter
 - [ ] 3.1 Audit dan dokumentasikan pemetaan Parser ke frame untuk pola yang telah didukung.
-  - Kriteria: pemetaan field, kasus kehilangan informasi, dan status parsial/unknown diuji.
+  - [ ] 3.1.1 Inventarisasi seluruh bentuk keluaran Parser yang didukung dan cabang pola aktual.
+    - Kriteria: pola satu klausa, konstruksi khusus, pertanyaan, perintah, pasif, eksistensial, keterangan, dan majemuk dipetakan dari kode serta tes yang benar-benar ada; batas pola yang tidak didukung dicatat.
+  - [ ] 3.1.2 Petakan setiap field/unsur Parser ke transformasi Semantic Interpreter.
+    - Kriteria: sumber, transformasi, kondisi, dan tujuan setiap field dicatat; field yang dibuang, dinormalisasi, atau hanya dipakai untuk kontrol ditandai.
+  - [ ] 3.1.3 Audit kehilangan informasi, ketidakpastian, dan status parsial/unknown.
+    - Kriteria: kasus lengkap, parsial, tidak cocok, unknown, dan konstruksi majemuk ditelusuri; tidak ada informasi yang diasumsikan tersedia jika tidak ada pada output Parser.
+  - [ ] 3.1.4 Cocokkan hasil audit dengan spesifikasi frame v2 dan dokumentasikan gap tanpa mengubah runtime.
+    - Kriteria: matriks cakupan dan contoh uji aktual tersedia; pemisahan syntax function/semantic role/reference, sense, features, clause identity/relations, serta provenance dinilai; audit ini tidak mengaktifkan frame v2 atau mengubah kamus.
+  - Kriteria induk: laporan audit dapat ditelusuri ke kode dan tes; semua pola yang didukung serta batasnya tercakup; tidak ada perubahan runtime/kamus pada butir audit.
 - [ ] 3.2 Implementasikan pemisahan fungsi sintaksis, peran semantik, dan rujukan wacana sesuai spesifikasi yang disahkan.
   - Kriteria: tidak mengasumsikan S selalu pelaku atau O selalu tema/pasien; ketidakpastian eksplisit.
 - [ ] 3.3 Perluas representasi negasi, modalitas, aspek/waktu, dan kuantifikasi berdasarkan pola yang didukung.
