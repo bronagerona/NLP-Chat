@@ -220,10 +220,12 @@ Implementasi awal tersedia di `src/intent_recognition.py`, dengan dokumentasi po
 - [x] Tentukan prioritas aturan untuk frasa yang berpotensi tumpang tindih.
 - [x] Sediakan status `unknown` jika fungsi ujaran belum dapat dikenali.
 - [x] Uji contoh positif, negatif, prioritas pola, dan input tidak valid.
-- [ ] Audit dan sederhanakan kategori yang hanya membedakan jenis sapaan atau ungkapan sosial jika tidak memberi informasi tambahan bagi pemahaman dialog.
+- [x] Audit kategori intent sosial: `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak memberi informasi tambahan yang diperlukan untuk analisis semantik/konteks dan terutama melayani pemilihan template; putuskan untuk menghapusnya sebagai kategori intent tersendiri. `sapaan` dipertahankan khusus pembuka awal, sedangkan `pertanyaan`, `permintaan`, dan `unknown` dipertahankan sementara sebagai sinyal analisis. Implementasi penghapusan label lama dilakukan bersama refaktor Response Generator di Tahap 16.
 - [ ] Pastikan Response Generator tidak memilih respons berdasarkan pemetaan satu intent ke satu kalimat.
 
-**Kriteria selesai:** pengenalan fungsi ujaran membantu analisis struktur dan tujuan pesan, tetapi tidak mengendalikan pemilihan dialog template. Status implementasi awal tetap dipertahankan; audit peran intent terhadap generator menjadi bagian Tahap 16.
+**Hasil audit kategori (1 Desember 2026):** empat label sosial `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` diputuskan tidak dipertahankan sebagai kategori intent tersendiri karena saat ini terutama memicu template balasan. `sapaan` hanya dipertahankan untuk pembuka awal. `pertanyaan` dan `permintaan` dipertahankan sementara sebagai sinyal fungsi ujaran; `unknown` tetap menjadi status saat pola belum dikenali. Penghapusan label lama dari implementasi akan dilakukan bersama refaktor generator pada Tahap 16.
+
+**Kriteria selesai:** pengenalan fungsi ujaran membantu analisis struktur dan tujuan pesan, tetapi tidak mengendalikan pemilihan dialog template. Audit kategori selesai; pembuktian bahwa intent tidak lagi menjadi kunci pemilihan respons tetap menunggu refaktor dan pengujian Tahap 16.
 
 ## Tahap 11 — Dialog Manager
 
