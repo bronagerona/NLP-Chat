@@ -583,5 +583,20 @@ class ParserTests(unittest.TestCase):
             parse([None])
 
 
+    def test_konstruksi_pasif_dengan_agen_eksplisit(self):
+        hasil = self.analisis("Surat ditulis oleh aku.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P-A")
+        self.assertEqual(hasil["suara"], "pasif")
+        self.assertEqual([bagian["fungsi"] for bagian in hasil["unsur"]], ["S", "P", "A"])
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["tulis"])
+        self.assertEqual(hasil["unsur"][2]["lemma"], ["aku"])
+
+    def test_konstruksi_pasif_tanpa_agen_belum_didukung_penuh(self):
+        hasil = self.analisis("Surat ditulis.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNone(hasil["pola"])
+        self.assertIn("agen eksplisit", hasil["alasan"])
+
 if __name__ == "__main__":
     unittest.main()
