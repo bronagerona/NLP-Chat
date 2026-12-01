@@ -9,10 +9,10 @@ Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandid
 ## Hasil hitung ulang
 
 - Jumlah lema POS verba dalam kamus: **177**
-- Transitif/ambitransitif yang tercantum setelah Batch C3: **138**
+- Transitif/ambitransitif yang tercantum setelah Batch C4: **139**
 - Intransitif yang sudah tercantum setelah Batch C3: **29**
 - Konstruksi khusus yang ditangani terpisah: **2** (`jadi`, `ada` eksistensial)
-- Belum terklasifikasi setelah Batch C3: **1**
+- Belum terklasifikasi setelah Batch C4: **0**
 
 Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua set valensi Parser serta aturan `jadi`. Tidak ada perubahan pada 550 lema atau POS.
 
@@ -24,7 +24,7 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 | `buang` | Terverifikasi transitif pada cakupan parser | `Aku membuang barang.` dipetakan ke lemma `buang` dan menghasilkan S-P-O pada pipeline. |
 | `gulung` | Terverifikasi transitif pada cakupan parser | `Aku menggulung baju.` dipetakan ke lemma `gulung` dan menghasilkan S-P-O pada pipeline. |
 | `hapus` | Terverifikasi transitif pada cakupan parser | `Aku menghapus nama.` dipetakan ke lemma `hapus` dan menghasilkan S-P-O pada pipeline. |
-| `hirup` | Ditunda — objek uji belum tersedia | Objek yang paling wajar seperti `udara` atau `asap` belum tersedia sebagai nomina di kamus; tidak dipaksakan memakai objek yang tidak sesuai makna. |
+| `hirup` | Terverifikasi menerima objek | `Aku hirup angin.` dan `Aku menghirup angin.` menghasilkan S-P-O; bentuk berimbuhan dipetakan ke lemma `hirup`. `angin` tersedia sebagai nomina kamus. |
 | `hubung` | Terverifikasi transitif pada cakupan parser | `Aku menghubungi teman.` dipetakan melalui prefiks dan sufiks ke lemma `hubung`, lalu menghasilkan S-P-O. |
 | `ketik` | Terverifikasi menerima objek | `Aku ketik nama.` menghasilkan S-P-O melalui `parse_teks`. |
 | `kejar` | Terverifikasi menerima objek | `Anak kejar bola.` menghasilkan S-P-O melalui `parse_teks`. |
@@ -154,4 +154,17 @@ Ketujuh lema modal pada daftar sisa diuji melalui pipeline. Parser menggunakan k
 
 Semua pola yang diuji menghasilkan S-P-Pel. Pelengkap verbal tetap memiliki POS verba dan pada Semantic Interpreter diberi jenis `pelengkap_verbal`; pelengkap nominal hanya didukung untuk tiga modal yang ditandai. Modal tanpa pelengkap, pola nominal yang belum didukung, serta token unknown tidak dinaikkan menjadi cocok penuh dan tidak menghasilkan O. Uji negasi `Aku tidak bisa membaca.` memastikan `tidak` tetap menjadi bagian predikat modal.
 
-Regresi awal mengungkap bahwa test umum untuk verba belum terklasifikasi masih memasukkan tujuh modal ini dalam daftar kandidat; test tersebut dikoreksi agar memeriksa verba yang benar-benar belum memiliki aturan khusus. Tidak ada perubahan kamus/POS. Setelah C3: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), tujuh modal dengan aturan pelengkap khusus, dan satu lema tertunda (`hirup`). CI run [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862) lulus: 323 test, 0 gagal.
+Regresi awal mengungkap bahwa test umum untuk verba belum terklasifikasi masih memasukkan tujuh modal ini dalam daftar kandidat; test tersebut dikoreksi agar memeriksa verba yang benar-benar belum memiliki aturan khusus. Tidak ada perubahan kamus/POS. Setelah C4: 139 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), tujuh modal dengan aturan pelengkap khusus, dan tidak ada lema verba yang tertunda dalam audit ini. CI run [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862) lulus: 323 test, 0 gagal.
+
+
+## Hasil verifikasi Batch C4 — `hirup`
+
+Audit seluruh 104 nomina kamus menemukan `angin` sebagai objek yang wajar untuk makna menghirup udara/angin; `air` tersedia juga tetapi bukan contoh utama yang dipakai untuk membuktikan valensi pada batch ini. Nomina seperti `udara` dan `asap` memang belum tersedia di kamus, tetapi ketiadaan keduanya tidak lagi menghalangi pengujian karena `angin` merupakan nomina kamus yang relevan.
+
+Pipeline memverifikasi:
+- `Aku hirup angin.` → S-P-O.
+- `Aku menghirup angin.` → S-P-O; Morphological Analyzer memetakan `menghirup` ke lemma `hirup`.
+- `Aku menghirup xyz.` → sebagian; token unknown tidak membentuk O.
+- `Aku menghirup.` → S-P saja; pola umum S-P tidak dipakai sebagai bukti valensi transitif.
+
+Karena contoh positif dengan nomina kamus dan bentuk turunan lulus, `hirup` ditambahkan ke `_VERBA_TRANSITIF_DASAR`. Tidak ada perubahan kamus atau aturan morfologi. Setelah C4: 139 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), tujuh modal dengan aturan pelengkap khusus, dan nol verba tersisa tanpa klasifikasi aturan parser dalam audit ini. CI run [46622075571](https://github.com/bronagerona/NLP-Chat/actions/runs/46622075571) lulus: 326 test, 0 gagal.
