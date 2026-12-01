@@ -77,3 +77,14 @@ Setiap kata memiliki minimal satu contoh dalam kalimat sehari-hari. Contoh disus
 Contoh menggunakan pemakaian sehari-hari dan mengikuti satu POS kanonis setiap kata di kamus. Variasi lisan seperti `nggak`, `gak`, dan `ga` tetap dicontohkan sebagai bentuk yang terdaftar secara terpisah.
 
 **Status batch 5:** 46 contoh ditambahkan. Total cakupan saat ini: 163 kata unik dari 500.
+
+
+## Batch 6 — adjektiva (kata sifat)
+
+**Cakupan:** 77 kata baru.
+
+`baru`, `benar`, `besar`, `kecil`, `baik`, `buruk`, `bagus`, `jelek`, `tinggi`, `rendah`, `panjang`, `pendek`, `lebar`, `sempit`, `tebal`, `tipis`, `berat`, `ringan`, `cepat`, `lambat`, `mudah`, `sulit`, `lama`, `tua`, `muda`, `panas`, `dingin`, `hangat`, `basah`, `kering`, `bersih`, `kotor`, `cantik`, `indah`, `jelas`, `enak`, `lezat`, `pahit`, `manis`, `asin`, `pedas`, `senang`, `sedih`, `gembira`, `marah`, `takut`, `lapar`, `haus`, `kenyang`, `capek`, `sakit`, `sehat`, `pintar`, `bodoh`, `rajin`, `malas`, `kaya`, `miskin`, `mahal`, `murah`, `penuh`, `kosong`, `sama`, `beda`, `jauh`, `bahagia`, `kesal`, `bosan`, `ramai`, `sepi`, `aman`, `berbahaya`, `kuat`, `lemah`, `gelap`, `terang`, `khawatir`.
+
+Setiap kata diberi contoh kalimat sehari-hari dan tetap menggunakan satu POS kanonis sesuai kamus.
+
+**Status batch 6:** 77 contoh ditambahkan. Total cakupan saat ini: 240 kata unik dari 500.
