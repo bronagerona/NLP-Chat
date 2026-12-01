@@ -117,3 +117,16 @@ Aturan ini eksplisit dan terbatas pada dua lema tersebut. Tidak ada generalisasi
 ### Tahap 19 Batch C2 — verba isi nominal
 
 Lema `pikir`, `mohon`, `harap`, dan `bilang` kini dapat menerima frasa nomina isi/objek yang dikenali kamus. Uji bentuk turunan `memikirkan` dan `mengharapkan` juga berhasil dipetakan ke lemma masing-masing. `Mohon tunggu!` tetap dikenali sebagai perintah jenis permohonan. Klausa isi setelah `bahwa` masih di luar cakupan dan harus berstatus sebagian, bukan O nominal. Hitungan terbaru: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus, dan 8 belum terklasifikasi. Kamus tetap 550 lema.
+
+
+### Tahap 19 Batch C3 — verba modal dan pelengkap
+
+Tujuh lema `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` ditangani melalui aturan pelengkap modal khusus, bukan dimasukkan ke daftar transitif atau intransitif sederhana.
+
+- Pelengkap verbal didukung untuk ketujuh modal, misalnya `Aku ingin tidur.`, `Aku bisa membaca.`, dan `Aku harus pergi.`.
+- Pelengkap nominal dibatasi pada `ingin`, `mau`, dan `perlu`, misalnya `Aku mau buku.` dan `Aku perlu buku.`.
+- Struktur direpresentasikan sebagai S-P-Pel. Pelengkap verbal tetap bertipe verba; Semantic Interpreter menandainya sebagai `pelengkap_verbal`, bukan entitas nominal atau objek.
+- Modal tanpa pelengkap yang didukung, modal diikuti token unknown, dan konstruksi yang tidak cocok tetap parsial. Tidak ada O otomatis.
+- Negasi sebelum modal tetap menjadi bagian P, misalnya `Aku tidak bisa membaca.`.
+
+Setelah C3: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), tujuh modal dengan aturan pelengkap khusus, dan satu lema belum terklasifikasi (`hirup`). Kamus tetap 550 lema. CI run [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862): 323 test lulus, 0 gagal.
