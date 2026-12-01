@@ -255,7 +255,7 @@ Implementasi awal tersedia di `src/response_generator.py`; dokumentasi cakupan a
 - [x] Hapus kumpulan template dialog untuk tujuh intent awal dan fallback berbentuk dialog baku; sapaan pembuka tetap menjadi pengecualian yang diizinkan.
 - [x] Gunakan frame semantik sebagai representasi internal awal, termasuk jenis ujaran, polaritas, pelaku, predikat, objek, pelengkap, dan keterangan.
 - [x] Implementasikan realisasi komposisional awal dari unsur frame; cakupan variasi konstruksi bahasa masih perlu diperluas.
-- [ ] Gunakan konteks Dialog Manager untuk merespons giliran lanjutan dan rujukan yang dapat diselesaikan secara eksplisit.
+- [x] Gunakan konteks Dialog Manager untuk merespons giliran lanjutan dan rujukan pelaku pronominal yang dapat diselesaikan secara eksplisit; diuji melalui unit test generator dan percakapan pipeline dua giliran. Rujukan objek tetap tidak ditebak.
 - [x] Klarifikasi awal menyebut peran semantik yang belum dikenali bila frame parsial menyediakan informasi tersebut; kasus frame tanpa makna meminta pengguna menjelaskan ulang.
 - [x] Pertanyaan tanpa sumber jawaban tidak diberi fakta rekaan; generator menyatakan informasi jawaban belum tersedia.
 - [x] Pertahankan sapaan sebagai satu-satunya respons pembuka tetap; kategori intent sosial lainnya tidak memiliki template.
