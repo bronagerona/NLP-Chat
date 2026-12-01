@@ -126,3 +126,32 @@ Pesan seperti pemberitahuan reset, input kosong, dan penutup sesi adalah keluara
 Keluar dari sesi, lalu jalankan kembali perintah `python -m src.chat_interface`. Untuk menguji reset di tengah sesi, gunakan `reset`. Catat apakah konteks lama benar-benar hilang; jangan hanya mengandalkan tampilan pesan kontrol.
 
 Tidak ada perintah untuk menjalankan percakapan melalui `python main.py`; file itu tetap jalur diagnostik morfologi.
+
+## Gerbang CI, pencatatan sesi, dan batas perangkat — 8.2.4
+
+### Gerbang sebelum uji
+
+- Buka GitHub Actions repository dan pastikan workflow **NLP-Chat checks** untuk commit kode yang akan diuji berstatus completed/success.
+- Cocokkan SHA commit pada Termux dengan SHA commit pada workflow. Jangan menjalankan versi kode yang belum lulus CI.
+- Workflow dokumentasi saja tidak menggantikan CI kode. Jika yang berubah hanya dokumentasi setelah CI kode terakhir, pastikan commit kode yang dijalankan sama dengan commit kode yang telah lulus.
+- Jika CI gagal, jangan mencoba memperbaiki file di Termux. Catat kegagalan dan kembali ke alur perbaikan GitHub.
+
+### Data yang dicatat per sesi
+
+1. Tanggal dan waktu pengujian.
+2. SHA commit dan URL/run CI kode yang menjadi gerbang.
+3. Versi Android, versi aplikasi Termux, arsitektur perangkat bila tersedia, versi Python, dan versi Git.
+4. ID skenario, ID sesi manual, nomor giliran, serta peran pembicara yang dicatat tester.
+5. Input aktual, respons aktual atau null, dan status Parser/semantik/intent/fungsi ujaran yang ditampilkan atau dapat diperoleh.
+6. Catatan konteks sebelum/sesudah, apakah reset dilakukan, serta hasil akhir lulus/gagal/parsial.
+7. Gangguan perangkat yang memengaruhi pengujian: aplikasi ditutup sistem, proses terputus, ruang penyimpanan rendah, baterai/performa, atau koneksi saat mengambil repository.
+
+Jangan mencatat rahasia akun, token, password, atau data pribadi yang tidak diperlukan. Simpan catatan pengujian terpisah dari source code; jangan mengubah file repository di Termux.
+
+### Batas perangkat dan interpretasi hasil
+
+- Tidak ada minimum RAM, ruang kosong, versi Android, atau durasi sesi yang telah diukur dan disahkan untuk proyek ini. Jangan menciptakan angka minimum.
+- Koneksi internet diperlukan untuk clone/pull dan membuka GitHub Actions; setelah repository tersedia, pipeline runtime yang diaudit tidak memerlukan koneksi jaringan untuk memproses input.
+- Performa dan stabilitas Termux dapat berbeda menurut perangkat, versi Android, versi Python, dan kondisi aplikasi. Catat lingkungan aktual; jangan menganggap hasil satu perangkat mewakili semua perangkat.
+- Jika Android menghentikan proses atau terminal terputus, tandai sesi sebagai terganggu dan ulangi dari sesi baru. Jangan menggabungkan konteks dari dua proses.
+- Hasil manual pada Termux melengkapi, bukan menggantikan, unit test dan CI. Satu sesi berhasil tidak membuktikan percakapan bebas panjang atau kesiapan game.
