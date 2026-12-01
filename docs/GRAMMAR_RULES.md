@@ -65,10 +65,10 @@ Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `deng
 Contoh pola yang didukung:
 - `Aku baca buku.` — S-P-O.
 - `Aku lihat buku.` — S-P-O.
-- `Aku tulis surat.` — S-P-O.
+- `Aku tulis nama.` — S-P-O.
 - `Aku beli buku.` — S-P-O.
 - `Aku ambil buku.` — S-P-O.
-- `Aku buat kue.` — S-P-O.
+- `Aku buat kopi.` — S-P-O.
 
 Verba intransitif yang secara eksplisit dikenali pada tahap ini antara lain `pergi`, `datang`, `pulang`, `tidur`, `bangun`, `duduk`, `lari`, `masuk`, `keluar`, `istirahat`, `tumbuh`, `menang`, `kalah`, dan `gagal`. Contohnya `Aku tidur.` (S-P) dan `Dia pergi sekarang.` (S-P-K). Nomina setelah verba tersebut tidak otomatis menjadi O.
 
