@@ -164,6 +164,8 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             ("terima", "kasih"): "ungkapan_terima_kasih",
             ("maaf",): "ungkapan_permintaan_maaf",
             ("permisi",): "ungkapan_permisi",
+            ("sampai", "jumpa"): "ungkapan_perpisahan",
+            ("selamat", "tinggal"): "ungkapan_perpisahan",
         }.get(tuple(lemmas))
         if fungsi_sosial is None:
             return {
