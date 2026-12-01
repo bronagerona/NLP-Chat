@@ -160,9 +160,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Bukti: `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md`, `docs/SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md`, `docs/KEPUTUSAN_KONTRAK_FRAME_V2.md`, `docs/REKAP_PENGUJIAN_V2.md`, dan checklist diperbarui. Tidak ada perubahan kode/runtime/data pada subbutir ini.
     - CI: [46677242178](https://github.com/bronagerona/NLP-Chat/actions/runs/46677242178) — completed/success untuk commit `776ec16c4d7621835d606b6796ae99958b748dd7`; verifikasi dokumentasi, bukan uji migrasi runtime.
   - [ ] 3.5.7 Migrasikan mekanisme semantik leksikal ke kamus tunggal dan wajibkan makna saat Lexical Admission.
-    - [ ] 3.5.7.1 Tetapkan dan implementasikan loader kamus kanonis sebelum mengubah data.
-      - Kriteria: loader membaca struktur `entries` dan memvalidasi field `lemma`, `pos`, serta `makna`; lemma unik; POS termasuk 12 kategori kanonis; makna berupa string nonkosong atau null hanya untuk entri lama yang menunggu pengisian 3.5.8. Loader menyediakan akses record kanonis untuk komponen semantik dan proyeksi `lemma -> POS` untuk pipeline lama.
-      - Batas: proyeksi kosakata dibangun eksplisit hanya dari `lemma` dan `pos`; `makna` tidak pernah dibaca sebagai token atau kosakata. Tahap ini belum mengubah `data/kamus.json` dan belum memensiunkan mekanisme lama.
+    - [x] 3.5.7.1 Tetapkan dan implementasikan loader kamus kanonis sebelum mengubah data.
+      - Kriteria terpenuhi: `src/dictionary_loader_v2.py` membaca struktur `entries` dan memvalidasi tepat tiga field `lemma`, `pos`, dan `makna`; lemma unik; POS termasuk 12 kategori kanonis; makna berupa string nonkosong atau null selama migrasi sebelum pengisian 3.5.8. Loader menyediakan akses record kanonis dan proyeksi `lemma -> POS` untuk pipeline lama.
+      - Pemisahan field: proyeksi kosakata dibangun eksplisit hanya dari `lemma` dan `pos`; `makna` tidak pernah dibaca sebagai token/kosakata. Field metadata tambahan ditolak.
+      - Tes: `tests/test_dictionary_loader_v2.py` — 10 tes baru mencakup validasi struktur/field, keunikan lemma, 12 POS, null/gloss, proyeksi, dan invariansi proyeksi ketika makna berubah.
+      - CI kode: [46683310884](https://github.com/bronagerona/NLP-Chat/actions/runs/46683310884) — **389 tes lulus, 0 gagal, 0 skip**; validasi leksikon dan dataset semantik transisi sukses.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Loader kamus kanonis — butir 3.5.7.1”.
+      - Batas: `data/kamus.json` belum diubah dan loader belum dihubungkan ke loader utama/konsumen. Mekanisme semantik terpisah belum dipensiunkan; pekerjaan tersebut tetap pada subbutir berikutnya.
     - [ ] 3.5.7.2 Migrasikan seluruh konsumen dan alat kamus ke loader/kontrak baru.
       - Kriteria: `main.muat_kamus()`, tokenizer/lexical analyzer, morphological analyzer, parser, validator kamus, skrip integrasi kandidat, tes, dan alat terkait tidak lagi mengasumsikan nilai JSON mentah adalah string POS; konsumen menerima proyeksi yang sesuai atau record kanonis secara eksplisit. Tidak ada flattening nilai objek.
     - [ ] 3.5.7.3 Pindahkan data ke format kanonis dan migrasikan 30 makna yang sudah ada.
