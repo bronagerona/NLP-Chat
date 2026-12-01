@@ -60,4 +60,5 @@ Kebijakan saat ini:
 ## Dokumentasi kamus
 
 - [Audit kualitas kamus](docs/AUDIT_KAMUS.md) — catatan koreksi ejaan dan POS yang sudah dilakukan.
+- [Contoh kalimat kamus](docs/CONTOH_KALIMAT.md) — contoh penggunaan kata dan status cakupan 500 entri.
 - [Checklist pengembangan](docs/CHECKLIST.md) — status seluruh pekerjaan proyek.
