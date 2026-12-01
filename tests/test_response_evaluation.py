@@ -1,0 +1,70 @@
+"""Replay korpus gold dan keluarkan jejak respons aktual untuk evaluasi 5.5."""
+
+import json
+import unittest
+from pathlib import Path
+
+from src.chatbot import Chatbot
+
+
+ROOT = Path(__file__).resolve().parents[1]
+with (ROOT / "tests" / "data" / "percakapan_bebas.json").open("r", encoding="utf-8") as file:
+    KORPUS = json.load(file)
+with (ROOT / "tests" / "data" / "anotasi_gold_v2.json").open("r", encoding="utf-8") as file:
+    GOLD = json.load(file)
+
+
+class ResponseEvaluationReplayTests(unittest.TestCase):
+    def test_replay_semua_sesi_merekam_respons_aktual(self):
+        gold_by_pair = {
+            (record["session_id"], record["turn_id"]): record
+            for record in GOLD["records"]
+        }
+        hasil_replay = []
+        for sesi in KORPUS["sesi"]:
+            # Instance baru menjamin tidak ada konteks yang bocor antar-sesi.
+            bot = Chatbot()
+            for nomor, pesan in enumerate(sesi["giliran"], start=1):
+                hasil = bot.kirim(pesan["teks"])
+                gold = gold_by_pair[(sesi["id"], nomor)]
+                hasil_replay.append({
+                    "id": gold["id"],
+                    "session_id": sesi["id"],
+                    "turn_id": nomor,
+                    "input": pesan["teks"],
+                    "response": hasil["respons"],
+                    "response_status": hasil["status"],
+                    "parser_status": hasil["parser"],
+                    "semantic_status": hasil["semantik"],
+                    "intent": hasil["intent"],
+                    "speech_function": hasil["fungsi_ujaran"],
+                    "active_reference": bot.konteks.get("rujukan_aktif"),
+                    "active_topic": bot.konteks.get("topik_aktif"),
+                })
+                self.assertTrue(hasil["respons"].strip(), gold["id"])
+                self.assertEqual(hasil["parser"], pesan["parser"], gold["id"])
+                self.assertEqual(hasil["semantik"], pesan["semantik"], gold["id"])
+
+        self.assertEqual(len(hasil_replay), 22)
+        self.assertEqual(len(KORPUS["sesi"]), 9)
+        print(
+            "RESPONSE_EVALUATION_V2="
+            + json.dumps(hasil_replay, ensure_ascii=False, sort_keys=True),
+            flush=True,
+        )
+
+    def test_dimensi_evaluasi_mencakup_semua_kriteria_gold(self):
+        dimensi = {"isi", "relevansi", "kesinambungan", "ketidakpastian"}
+        for record in GOLD["records"]:
+            with self.subTest(record=record["id"]):
+                pemetaan = record["response_criteria_by_dimension"]
+                self.assertTrue(set(pemetaan).issubset(dimensi))
+                semua = [
+                    item for daftar in pemetaan.values() for item in daftar
+                ]
+                self.assertEqual(len(semua), len(set(semua)))
+                self.assertEqual(set(semua), set(record["response_criteria"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
