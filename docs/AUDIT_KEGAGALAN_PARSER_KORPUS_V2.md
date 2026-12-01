@@ -101,3 +101,9 @@ Perluasan interjeksi tunggal pada 6.3.3 diverifikasi melalui [GitHub Actions 467
 
 
 Dua konstruksi perpisahan pada 6.3.4 diverifikasi melalui [GitHub Actions 46764138510](https://github.com/bronagerona/NLP-Chat/actions/runs/46764138510) — completed/success, 431 tes lulus; validasi kamus tetap 550 lemma/12 POS.
+
+## Adendum cakupan frasa objek — 6.3.5
+
+Audit 6.1 mencatat frasa nominal kompleks dan pewatas sebagai cakupan terbatas. Pada 6.3.5, Parser ditambah dukungan yang sengaja sempit untuk satu adjektiva setelah nomina hanya pada posisi objek setelah verba transitif. Kontrol "Buku bagus." memastikan predikat adjektiva tetap menjadi P; kontrol "Aku tidur baru." memastikan verba intransitif tidak memperoleh O; token unknown tetap menghentikan parse. Ini belum berarti frasa nominal kompleks secara umum telah didukung.
+
+Verifikasi: [GitHub Actions 46764421382](https://github.com/bronagerona/NLP-Chat/actions/runs/46764421382) — completed/success, 438 tes lulus; validasi kamus tetap 550 lemma/12 POS.
