@@ -1067,3 +1067,15 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Penilaian kriteria dilakukan melalui inspeksi satu reviewer atas keluaran aktual; belum ada inter-annotator agreement. Dataset tetap draf, dan 16 record belum memiliki verifikasi struktur Parser rinci. Skor tidak boleh ditafsirkan sebagai akurasi keseluruhan pipeline, naturalness, atau kesiapan percakapan bebas.
 - CI kode dan replay: [46721798432](https://github.com/bronagerona/NLP-Chat/actions/runs/46721798432) — completed/success; 420 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
 - Tidak ada perubahan runtime, kamus, atau KB/Retrieval. Tidak ada dialog template, bank kalimat, atau jawaban baku yang ditambahkan.
+
+
+## Audit kegagalan Parser pada korpus — 6.1
+
+- Kriteria 6.1.1–6.1.5 dicatat sebelum replay: inventaris semua giliran, pemetaan kategori, pemisahan OOV dari gap grammar, dan laporan baca-saja.
+- Replay langsung `parse_teks` mencakup 22/22 giliran pada 9/9 sesi. Status Parser aktual cocok dengan label status korpus pada 22/22; hasil aktual terdiri dari 20 `cocok`, 1 `sebagian`, dan 1 `tidak_cocok`. Kecocokan status bukan akurasi struktur Parser.
+- Enam record gold memiliki verifikasi struktur Parser rinci; 16 record lainnya belum. Karena itu 22 record tidak diperlakukan sebagai gold struktur penuh.
+- Dua temuan non-cocok-penuh dipisahkan: `Aku makan mayur.` menjadi `sebagian` karena token `mayur` OOV (batas lexical/morfologi), sedangkan `Terima kasih.` menjadi `tidak_cocok` karena fragmen sosial belum menjadi pola Parser.
+- Matriks audit mencakup frasa nomina kompleks, pewatas, numeralia, preposisi, inversi, klausa setara/bertingkat, pasif, pertanyaan, elipsis, fragmen, dan unknown. Korpus hanya membuktikan subset: PP depan K-S-P, pertanyaan objek/alasan, perintah, negasi, dan klausa setara `tetapi`. Pola lain dibedakan sebagai bukti tes unit, didukung terbatas, belum didukung, atau belum ada contoh korpus.
+- Laporan: `docs/AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md`; replay per giliran: `tests/data/hasil_audit_parser_korpus_v2.json`; tes diagnostik baca-saja: `tests/test_parser_corpus_audit.py`.
+- CI replay: [46754878212](https://github.com/bronagerona/NLP-Chat/actions/runs/46754878212) — completed/success; 421 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
+- Tidak ada perubahan runtime Parser/Morphology, kamus, atau KB/Retrieval. Prioritas rekomendasi tidak dikerjakan pada butir audit ini; perbaikan tetap menunggu antrean 6.2/6.3 dan bukti tambahan.
