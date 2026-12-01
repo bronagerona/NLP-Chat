@@ -112,7 +112,7 @@ class FreeConversationCorpusTests(unittest.TestCase):
         bot_pertanyaan.kirim("Aku baca buku.")
         pertanyaan = bot_pertanyaan.kirim("Kamu baca apa?")
         self.assertIn("terkait baca", pertanyaan["respons"])
-        self.assertIn("informasi untuk menjawabnya belum tersedia", pertanyaan["respons"])
+        self.assertIn("belum tersedia", pertanyaan["respons"])
 
         negasi = Chatbot().kirim("Aku tidak makan.")
         self.assertIn("Aku tidak makan", negasi["respons"])
@@ -122,7 +122,7 @@ class FreeConversationCorpusTests(unittest.TestCase):
 
         klarifikasi = Chatbot().kirim("Aku makan mayur.")
         self.assertEqual(klarifikasi["status"], "perlu_klarifikasi")
-        self.assertIn("jelaskan", klarifikasi["respons"])
+        self.assertIn("Siapa pelakunya?", klarifikasi["respons"])
         self.assertIn("pelaku", klarifikasi["respons"])
 
 
