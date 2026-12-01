@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from src.lexical_analyzer import analisis_token
 from src.morphological_analyzer import analisis_token_morfologi
 from src.parser import parse_teks
 
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CALON = ROOT / "kamus" / "kandidat_lema.json"
 DEFAULT_KAMUS = ROOT / "data" / "kamus.json"
 
