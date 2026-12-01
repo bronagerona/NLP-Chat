@@ -111,9 +111,11 @@ Bangun aturan morfologi secara bertahap.
 - [x] Uji alomorf prefiks nasal yang mengalami peluluhan dan yang mempertahankan konsonan awal, termasuk bentuk sebelum vokal.
 - [x] Pastikan kandidat hasil pemulihan morfofonemik hanya diterima jika cocok persis dengan lemma di kamus.
 - [x] Kembalikan bentuk dasar/lemma, satu POS dari kamus, jenis analisis, dan informasi aturan imbuhan.
-- [x] Tetapkan prioritas: kandidat lemma hasil aturan imbuhan diuji lebih dahulu; jika tidak cocok, gunakan kecocokan langsung kamus sebagai fallback.
+- [x] Tetapkan prioritas: kecocokan langsung dengan lemma kamus didahulukan; analisis imbuhan hanya dijalankan jika token tidak ditemukan secara utuh.
 - [x] Hindari penghapusan imbuhan tanpa validasi kamus.
 - [x] Buat unit test untuk kata dasar, prefiks, sufiks, konfiks, kombinasi imbuhan, peluluhan awal, tanda baca, dan kata yang tidak dikenal.
+- [x] Uji seluruh 500 entri kamus agar tidak salah dipotong sebagai bentuk berimbuhan.
+- [x] Uji kata mandiri yang bentuknya menyerupai kata berimbuhan dan bentuk palsu yang tidak boleh ditebak.
 
 **Kriteria selesai:** cakupan imbuhan awal dapat memetakan bentuk yang didukung ke lemma kamus secara teruji. **Status: reduplikasi penuh identik dan pola morfofonemik nasal yang diuji telah diimplementasikan. Bentuk ulang berbeda, perubahan bunyi di luar cakupan aturan, serta pola yang memerlukan konteks leksikal tetap dinyatakan belum didukung; tidak ditebak.**
 
