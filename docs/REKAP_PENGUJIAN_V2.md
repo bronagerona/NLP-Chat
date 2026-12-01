@@ -1202,3 +1202,19 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Tes diperbarui di tests/test_chatbot.py; seluruh suite CI [46765830457](https://github.com/bronagerona/NLP-Chat/actions/runs/46765830457) — completed/success; 442 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
 - Batas: pesan input kosong masih berupa pesan sistem tetap untuk terminal/UI; tidak boleh dipakai sebagai dialog karakter. Audit tidak mengubah strategi klarifikasi teknis yang ada.
 - Tidak ada perubahan kamus, KB/Retrieval, bank dialog, atau template ujaran karakter.
+
+## Uji end-to-end lintas lapisan — 7.4.1–7.4.5 (2026-12-02)
+
+- Tes baru: tests/test_pipeline_end_to_end_v2.py; seluruh skenario melewati Chatbot, bukan hanya pemanggilan Parser/Semantic secara terpisah.
+- Matriks skenario:
+  - "Aku nggak membaca buku!" — variasi negasi dinormalisasi, bentuk berimbuhan direduksi ke lemma, Parser S-P-O, semantik negatif, respons mempertahankan negasi dan objek.
+  - "Aku beli buku baru." — frasa objek nomina + satu adjektiva dipertahankan sebagai O dan direalisasikan utuh.
+  - "Tolong baca buku!" — perintah/permintaan dikenali sebagai fungsi ujaran permintaan.
+  - "Mengapa kamu tidur?" — pertanyaan dikenali; informasi jawaban dinyatakan belum tersedia, tanpa mengarang fakta.
+  - "Maaf." — fragmen sosial dikenali sebagai ungkapan_permintaan_maaf dengan respons null, bukan balasan tetap.
+  - "Aku makan mayur." — token OOV menghasilkan Parser/semantik parsial dan klarifikasi, bukan klaim pemahaman.
+  - Multi-giliran: rujukan "Dia" terselesaikan ke "Anak" ketika ada satu referen aktif; "Terima kasih" memutus referen; giliran berikutnya tidak mewarisi referen lama.
+  - Sesi baru tidak mewarisi state sesi sebelumnya.
+- Lemma contoh diverifikasi tersedia di kamus; tidak ada perubahan kamus atau KB/Retrieval.
+- CI: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — completed/success; 449 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Batas: pengujian membuktikan integrasi modul dan konsistensi status/frame/respons teknis pada skenario terpilih, bukan naturalness atau percakapan bebas. Respons sosial tetap null; output teknis tidak boleh dianggap dialog karakter.
