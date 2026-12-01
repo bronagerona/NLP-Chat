@@ -729,3 +729,17 @@ Kriteria eksplisit mempertahankan 550 lemma/12 POS, melarang pemakaian teks `mak
 Checklist dan dokumen normatif diarahkan ulang agar tidak lagi memperlakukan makna sebagai entitas sense terpisah. Kontrak aktif: satu lemma = satu POS = satu makna utama, disimpan langsung sebagai tiga field `lemma`, `pos`, `makna` di `data/kamus.json`. Tidak ada sense ID, kandidat/ranking sense, sense disambiguation, atau status ambiguous untuk makna leksikal. Semantic Interpreter mengambil satu makna dari kamus dan menggabungkannya dengan struktur kalimat.
 
 Pekerjaan ini hanya koreksi dokumen dan urutan kerja. Tidak ada kode, runtime, atau data kamus yang diubah. Butir pertama berikutnya adalah 3.5.6.1 untuk verifikasi konsistensi dokumen; setelah lulus, antrean kembali ke migrasi konsumen pada 3.5.7.2. Verifikasi dokumentasi pada commit `647f47af423d0822a6950a8a9f3daaf565e5a8bd`: GitHub Actions [46686002041](https://github.com/bronagerona/NLP-Chat/actions/runs/46686002041) completed/success. Ini hanya verifikasi dokumentasi; tidak ada hasil tes runtime baru yang diklaim.
+
+
+## Migrasi konsumen kamus ke loader bersama — 3.5.7.2
+
+Perubahan pada branch `main`:
+
+- `src/dictionary_loader_v2.py` kini menyediakan pembaca kompatibilitas untuk format lama `lemma -> POS` dan format kanonis `entries`. Format lama dinormalisasi menjadi record tiga field dengan `makna: null` sementara; format kanonis tetap divalidasi ketat. Duplikasi key JSON ditolak.
+- `main.muat_record_kamus()` menjadi pintu masuk record kamus; `main.muat_kamus()` menghasilkan proyeksi kompatibilitas `lemma -> POS` yang dibangun hanya dari dua field itu.
+- Lexical Analyzer, Morphological Analyzer, dan Parser tetap menerima proyeksi yang eksplisit. Tes morfologi, Parser, pipeline, semantik, evaluasi, anotasi gold, dan data leksikon kini memuat kamus melalui `main.muat_kamus()`, bukan membaca JSON mentah.
+- Validator kamus, skrip integrasi kandidat, Lexicon Admission, dan validator dataset semantik transisi menggunakan loader/proyeksi bersama. Daftar 12 POS di alat validasi/admission diambil dari konstanta loader agar tidak menyimpang.
+- Ditambahkan `tests/test_main_dictionary_loader.py` untuk memastikan 550 record berisi tepat tiga field, proyeksi pipeline hanya berisi lemma/POS, dan 12 kategori POS terjaga.
+- Format `data/kamus.json` belum diubah pada butir ini; masih 550 lemma/12 POS. Record lama sementara menghasilkan `makna: null`. Migrasi format dan pemindahan 30 gloss tetap pekerjaan 3.5.7.3. Integrasi makna runtime dan syarat makna Lexical Admission tetap pekerjaan 3.5.7.4. Mekanisme dataset semantik transisi belum dipensiunkan.
+
+Verifikasi final: GitHub Actions [46687877549](https://github.com/bronagerona/NLP-Chat/actions/runs/46687877549) completed/success pada commit `7d3f806ed3fe532b69c0c1951b1fad6ebde03753`; validasi kamus **550 lemma/12 POS**, validator dataset transisi sukses, dan **395 tes lulus, 0 gagal**. Run [46687222323](https://github.com/bronagerona/NLP-Chat/actions/runs/46687222323) juga sukses pada snapshot sebelumnya dengan hasil yang sama. Beberapa run perantara sempat gagal saat integrasi path/import dan saat file admission terpotong dalam pengeditan; penyebab diperbaiki dan run final di atas sukses. Tidak ada perubahan data kamus atau rilis/tag.
