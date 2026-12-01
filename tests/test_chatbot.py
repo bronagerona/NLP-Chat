@@ -50,6 +50,18 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(kedua["intent"], "unknown")
         self.assertEqual(bot.konteks["giliran"], 2)
 
+    def test_variasi_realisasi_dapat_dipilih_melalui_pipeline_chatbot(self):
+        akhir = Chatbot().kirim("Aku tidur di rumah.", variasi_realisasi=0)
+        depan = Chatbot().kirim("Aku tidur di rumah.", variasi_realisasi=1)
+
+        self.assertEqual(akhir["parser"], "cocok")
+        self.assertEqual(depan["parser"], "cocok")
+        self.assertEqual(akhir["semantik"], "lengkap")
+        self.assertEqual(depan["semantik"], "lengkap")
+        self.assertIn("Aku tidur di rumah", akhir["respons"])
+        self.assertIn("Di rumah, Aku tidur", depan["respons"])
+        self.assertNotEqual(akhir["respons"], depan["respons"])
+
     def test_bentuk_morfologis_setara_menghasilkan_respons_setara(self):
         pasangan = [
             ("Aku nyanyi lagu.", "Aku menyanyikan lagu."),
