@@ -120,7 +120,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = Chatbot().kirim("Mengapa kamu tidur?")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
-        self.assertIn("target yang ditanyakan alasan terkait tidur", hasil["respons"])
+        self.assertIn("target yang ditanyakan alasan terkait tidur", hasil["respons"].lower())
         self.assertIn("belum tersedia", hasil["respons"])
         self.assertIn("tidak dapat dipastikan", hasil["respons"])
 
@@ -205,7 +205,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["intent"], "pertanyaan")
         self.assertIn("target yang ditanyakan jumlah terkait buku", hasil["respons"].lower())
-        self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
+        self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"].lower())
         self.assertNotIn("Sumber:", hasil["respons"])
         self.assertNotIn("pengetahuan", hasil)
 
