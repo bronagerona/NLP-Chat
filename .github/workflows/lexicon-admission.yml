@@ -38,12 +38,12 @@ jobs:
           python-version: "3.12"
       - name: Run batch Lexicon Admission
         run: |
-          python scripts/lexicon_admission.py \\
-            --output artifacts/laporan_admisi.json \\
+          python scripts/lexicon_admission.py \
+            --output artifacts/laporan_admisi.json \
             --markdown-output artifacts/laporan_admisi.md
       - name: Run batch linguistic integration
         run: |
-          python scripts/candidate_linguistic_integration.py \\
+          python scripts/candidate_linguistic_integration.py \
             --output artifacts/laporan_integrasi_linguistik.json
       - name: Test Lexicon Admission and linguistic integration
         run: |
