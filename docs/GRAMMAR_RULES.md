@@ -124,6 +124,16 @@ Batas awal:
 - Bentuk pertanyaan kompleks, pertanyaan bertingkat, dan konstruksi dengan kata tanya yang berpindah posisi belum ditargetkan.
 - Kata `apakah` tidak digunakan dalam contoh atau aturan karena bukan entri kamus saat ini.
 
+### Pertanyaan tambahan yang didukung pada Tahap 18.2
+
+Pertanyaan dengan kata/frasa tanya di awal dapat diikuti satu klausa sederhana S-P yang telah dikenali:
+- `Bila kamu datang?` — pertanyaan waktu; `bila` diperlakukan setara dengan `kapan`.
+- `Mengapa kamu tidur?` dan `Kenapa kamu tidur?` — pertanyaan alasan.
+- `Bagaimana kamu pergi?` — pertanyaan cara.
+- `Di mana kamu tidur?`, `Ke mana kamu pergi?`, dan `Dari mana kamu datang?` — pertanyaan lokasi, tujuan, dan asal.
+
+Kata tanya/frasa tanya awal direpresentasikan sebagai K, sedangkan unsur klausa inti tetap S dan P. Semantic Interpreter harus mempertahankan target pertanyaan yang spesifik. Klausa inti tanpa S atau P tidak boleh dinyatakan cocok penuh. Pertanyaan `berapa`, kata tanya di akhir, inversi, elipsis, dan bentuk bertingkat tetap di luar cakupan ini.
+
 ## 7. Aturan perintah
 
 Perintah sederhana tidak wajib memiliki S yang dinyatakan. Subjek orang kedua dapat tersirat dalam cakupan ini.
