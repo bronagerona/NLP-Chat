@@ -20,7 +20,7 @@ class SemanticFrameV2Tests(unittest.TestCase):
         frame = self.frame("Aku baca buku.")
         self.assertEqual(frame["schema_version"], 2)
         self.assertEqual(frame["parse_status"], "complete")
-        self.assertEqual(frame["semantic_status"], "partial")
+        self.assertEqual(frame["semantic_status"], "complete")
         klausa = frame["clauses"][0]
         self.assertEqual(klausa["arguments"][0]["syntax_function"], "S")
         self.assertIsNone(klausa["arguments"][0]["semantic_role"])
