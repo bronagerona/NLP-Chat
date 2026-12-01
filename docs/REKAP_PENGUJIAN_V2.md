@@ -1029,3 +1029,28 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Variasi tidak dipilih secara acak; pemanggil harus memilih `variasi_realisasi=0` atau `1`. Ini menjaga hasil deterministik dan dapat diuji.
 - Keberhasilan tes integrasi hanya membuktikan pola keterangan tempat yang diuji, bukan keluwesan variasi percakapan secara umum.
 
+## Klarifikasi spesifik dan penanganan informasi yang tidak tersedia — 5.4
+
+### Implementasi
+- Response Generator membedakan frame parsial, pertanyaan tanpa topik, dan pertanyaan lengkap yang menanyakan fakta yang belum tersedia.
+- Bila pelaku tidak tersedia tetapi predikat dikenali, klarifikasi menyebut tindakan yang diketahui dan meminta identifikasi pelaku.
+- Bila predikat tidak tersedia tetapi pelaku dikenali, klarifikasi menyebut pelaku dan meminta tindakan/keadaan yang dimaksud.
+- Bila kedua unsur inti tidak tersedia, sistem menyebut keduanya sebagai bagian yang belum dikenali; tidak mengarang unsur pengganti.
+- Untuk pertanyaan yang didukung Parser tetapi jawabannya tidak tersedia, respons menyebut target pertanyaan dan topik/predikat yang benar-benar ada pada frame, menyatakan informasi belum tersedia, dan menyatakan jawaban tidak dapat dipastikan dari konteks saat ini.
+- Pertanyaan jumlah menggunakan nomina yang tersimpan pada metadata kuantitas sebagai topik, bukan menebak dari kata kerja `punya`.
+- Konteks hanya boleh mengisi topik untuk pertanyaan eliptis bila Dialog Manager memang menyediakan konteks terkait. Konteks tidak dipakai sebagai sumber jawaban faktual.
+- Klarifikasi teknis tetap berstatus `perlu_klarifikasi` dan bukan dialog karakter/fallback ujaran untuk game.
+
+### Pengujian
+- Tes unit mencakup pelaku hilang dengan predikat tersedia, predikat hilang dengan pelaku tersedia, pertanyaan eliptis tanpa topik, pertanyaan eliptis dengan topik konteks, dan pertanyaan yang meminta fakta tanpa bukti jawaban.
+- Tes integrasi mencakup pertanyaan lengkap berbasis kosakata kamus seperti `Mengapa kamu tidur?`, `Di mana kamu tidur?`, `Ke mana kamu pergi?`, `Dari mana kamu datang?`, serta pertanyaan jumlah `Kamu punya berapa buku?`.
+- Token/lemma inti untuk contoh integrasi tersebut diverifikasi tersedia dalam `data/kamus.json` (termasuk `mengapa`, `kamu`, `tidur`, `di`, `mana`, `pergi`, `dari`, `datang`, `berapa`, `punya`, dan `buku`). Kasus `Aku makan mayur.` tetap dipertahankan hanya sebagai kontrol negatif OOV yang disengaja, bukan sebagai bukti kemampuan kosakata in-vocabulary.
+- Tes memastikan target dan topik pertanyaan dinyatakan, tetapi tidak ada jawaban sebab/lokasi/tujuan/asal/jumlah yang dikarang.
+- GitHub Actions final: [46720406613](https://github.com/bronagerona/NLP-Chat/actions/runs/46720406613) — completed/success; 417 tes dieksekusi, 417 lulus, 0 gagal; validasi leksikon sukses.
+
+### Batas kemampuan
+- Parser belum mendukung semua pertanyaan eliptis satu kata seperti `Kenapa?` sebagai pola percakapan end-to-end yang cocok. Karena itu, perilaku pertanyaan eliptis dengan konteks saat ini dibuktikan pada tes unit Response Generator dengan konteks yang diberikan secara eksplisit, bukan diklaim lulus pada pipeline Chatbot untuk semua bentuk elipsis.
+- Pertanyaan lengkap yang menanyakan fakta dunia tetap tidak dijawab jika runtime tidak memiliki fakta tersebut; KB/Retrieval tidak digunakan.
+- Klarifikasi yang dibentuk adalah keluaran teknis pipeline. Ini bukan bukti bahwa karakter game sudah mampu mengajukan dialog klarifikasi alami.
+- Kamus tidak berubah: tetap 550 lemma/12 POS. KB/Retrieval tidak diubah.
+
