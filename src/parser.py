@@ -84,6 +84,52 @@ def _hasil(status, pola=None, unsur=None, alasan=None, jenis="deklaratif"):
     }
 
 
+def _parse_perintah(items, tanda_akhir):
+    """Kenali pola perintah yang secara eksplisit tercantum di Grammar Rules."""
+    if tanda_akhir != "!":
+        return None
+
+    awal = 0
+    jenis = "perintah_langsung"
+    lemma_awal = _lemma(items[0])
+
+    if lemma_awal == "jangan" and _pos(items[0]) == "adverbia":
+        awal = 1
+        jenis = "larangan"
+    elif lemma_awal == "tolong" and _pos(items[0]) == "verba":
+        awal = 1
+        jenis = "permintaan"
+    elif lemma_awal == "mohon" and _pos(items[0]) == "verba":
+        awal = 1
+        jenis = "permohonan"
+    elif lemma_awal == "ayo" and _pos(items[0]) == "interjeksi":
+        awal = 1
+        jenis = "ajakan"
+    elif _pos(items[0]) != "verba":
+        return None
+
+    if awal >= len(items) or _pos(items[awal]) != "verba" or _lemma(items[awal]) is None:
+        return _hasil("sebagian", alasan="Penanda perintah tidak diikuti predikat verbal yang dikenali.", jenis=jenis)
+
+    predikat = items[awal]
+    unsur = [_unsur("P", items[:awal + 1])]
+    indeks = awal + 1
+
+    if indeks == len(items):
+        return _hasil("cocok", "P", unsur, jenis=jenis)
+
+    if _lemma(predikat) in _VERBA_TRANSITIF_DASAR:
+        objek = _frasa_nominal(items, indeks)
+        if objek is not None:
+            akhir, bagian = objek
+            unsur.append(_unsur("O", bagian))
+            if akhir == len(items):
+                return _hasil("cocok", "P-O", unsur, jenis=jenis)
+            return _hasil("sebagian", unsur=unsur, alasan="Token setelah objek perintah belum didukung.", jenis=jenis)
+
+    return _hasil("sebagian", unsur=unsur, alasan="Bentuk perintah memiliki unsur lanjutan yang belum didukung.", jenis=jenis)
+
+
 def parse(hasil_morfologi):
     """Parse satu kalimat dari keluaran Morphological Analyzer.
 
@@ -111,6 +157,11 @@ def parse(hasil_morfologi):
             return _hasil("sebagian", alasan="Tanda baca di tengah kalimat belum didukung.")
         if _lemma(item) is None or _pos(item) == "unknown":
             return _hasil("sebagian", alasan=f"Token tidak dikenal: {_token(item)}.")
+
+    # Perintah dikenali dari tanda seru dan pola awal yang ditetapkan.
+    perintah = _parse_perintah(items, tanda_akhir)
+    if perintah is not None:
+        return perintah
 
     # Pertanyaan subjek: kata tanya siapa mengisi posisi S.
     if (
