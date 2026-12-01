@@ -318,3 +318,12 @@ Dialog Manager kini membatasi referen pronominal pada subjek yang masih berkesin
 Pengujian Dialog Manager dan Chatbot mencakup referen yang tidak boleh melompati "Terima kasih", kesinambungan rantai pronomina, dan pemeliharaan konteks pertanyaan eliptis. Aturan dicatat pada `docs/DIALOG_MANAGER.md`.
 
 GitHub Actions untuk commit kode `1dcdd50f41342eb6dda1deab09046f3f33a47e05`, workflow run [46611434384](https://github.com/bronagerona/NLP-Chat/actions/runs/46611434384), **completed / success**: validasi kamus lulus dan **299 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan kesinambungan rujukan dicentang; item induk Tahap 18.3 tetap terbuka untuk audit dan perbaikan konteks lainnya.
+
+
+## Tahap 18.3 — Batas pewarisan topik pada pertanyaan lanjutan (1 Desember 2026)
+
+Dialog Manager kini hanya memasok konteks topik/referen untuk pertanyaan eliptis yang tidak memiliki predikat, misalnya "Kenapa?". Pertanyaan lengkap seperti "Mengapa kamu tidur?" memakai predikatnya sendiri dan tidak ditimpa topik dari giliran sebelumnya. Topik dan referen tidak lagi bertahan melewati pesan perantara yang memutus kesinambungan; konteks eliptis tetap tersedia dari giliran langsung sebelumnya.
+
+Pengujian Dialog Manager dan Chatbot mencakup: topik tidak melompati pesan "Terima kasih"; pertanyaan eliptis setelah pesan perantara tidak menerima topik lama; pertanyaan lengkap memakai topik "tidur" dan bukan topik sebelumnya "makan". Dokumentasi aturan diperbarui pada `docs/DIALOG_MANAGER.md`.
+
+GitHub Actions untuk commit pengujian Chatbot `ffd0ad7d4efdea775a53d37deaa91bedaeec2af5`, workflow run [46611680048](https://github.com/bronagerona/NLP-Chat/actions/runs/46611680048), **completed / success**: validasi kamus lulus dan **303 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan batas pewarisan topik dicentang; item induk peningkatan pemahaman semantik dan konteks antargiliran tetap terbuka untuk audit lanjutan.
