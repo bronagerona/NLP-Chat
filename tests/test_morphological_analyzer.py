@@ -153,6 +153,24 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
                 self.assertEqual(hasil["jenis"], "kata_berklitik")
                 self.assertIn("enklitik", hasil["imbuhan"][0])
 
+    def test_kombinasi_imbuhan_berlapis(self):
+        kasus = {
+            "memperbaiki": "baik",
+            "mempermainkan": "main",
+        }
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["jenis"], "kata_berimbuhan")
+                self.assertGreaterEqual(len(hasil["imbuhan"]), 2)
+
+    def test_klitik_di_luar_kombinasi_imbuhan_berlapis(self):
+        hasil = analisis_token_morfologi("memperbaikinya", self.kamus)
+        self.assertEqual(hasil["lemma"], "baik")
+        self.assertEqual(hasil["jenis"], "kata_berklitik")
+        self.assertGreaterEqual(len(hasil["imbuhan"]), 3)
+
     def test_klitik_palsu_tidak_ditebak(self):
         for bentuk in ("kuxyz", "kauxyz", "xyzku", "xyzmu", "xyznnya"):
             with self.subTest(bentuk=bentuk):
