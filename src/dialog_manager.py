@@ -73,9 +73,9 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     Rujukan pronominal hanya diselesaikan bila ada satu subjek nominal eksplisit
     dari giliran sebelumnya.
     """
-    _validasi(konteks, hasil_semantik, intent)
     if not isinstance(teks, str):
         raise TypeError("Teks giliran harus berupa string.")
+    _validasi(konteks, hasil_semantik, intent)
 
     baru = konteks_baru()
     baru["giliran"] = konteks["giliran"]
@@ -92,6 +92,7 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     if isinstance(makna, dict):
         pelaku = makna.get("pelaku")
         if isinstance(pelaku, Mapping) and pelaku.get("jenis") == "rujukan_pronominal":
+            pelaku.setdefault("status_rujukan", "belum_ditentukan")
             acuan = baru.get("rujukan_aktif")
             if acuan and acuan.get("giliran") < nomor:
                 pelaku["rujukan"] = {
