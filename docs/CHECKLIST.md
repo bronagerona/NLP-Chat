@@ -278,19 +278,18 @@ Implementasi evaluasi awal tersedia di `tests/test_evaluation.py` dan dokumentas
 **Kriteria selesai:** evaluasi awal dapat dijalankan ulang dan hasilnya terdokumentasi. **Status: selesai untuk cakupan evaluasi awal; 6 test khusus Tahap 14 dan 253 test keseluruhan lulus pada CI commit `0c24e1a`.** Ambiguitas pragmatis yang kompleks, typo correction, dan pengetahuan faktual belum didukung dan tidak diklaim selesai.
 ## Tahap 15 — Knowledge Base dan Knowledge Retrieval
 
-Tahap ini menambahkan sumber pengetahuan faktual yang terpisah dari kamus linguistik. Implementasi belum dimulai.
+Implementasi awal tersedia di `data/knowledge_base.json`, `src/knowledge_base.py`, dan `src/knowledge_retrieval.py`. Integrasi chatbot dilakukan melalui `src/chatbot.py` dan `src/response_generator.py`; dokumentasi ada di `docs/KNOWLEDGE_BASE.md`.
 
-- [ ] Tetapkan skema data Knowledge Base untuk fakta/definisi, identitas, kategori, dan sumber.
-- [ ] Buat penyimpanan Knowledge Base terpisah dari `data/kamus.json`; penambahan pengetahuan tidak mengubah jumlah lema atau POS kamus.
-- [ ] Buat mekanisme pencarian pengetahuan berdasarkan representasi pertanyaan yang tersedia.
-- [ ] Tetapkan aturan relevansi dan ambang kecocokan; hasil yang tidak cukup cocok harus dinyatakan tidak ditemukan.
-- [ ] Pastikan setiap fakta dapat ditelusuri ke sumbernya dan sistem tidak mengarang fakta ketika sumber tidak tersedia.
-- [ ] Hubungkan hasil retrieval ke Response Generator tanpa mengubah tanggung jawab modul linguistik.
-- [ ] Uji pencarian yang berhasil, tidak ditemukan, ambigu, dan jawaban yang bersumber; uji integrasi melalui chatbot.
-- [ ] Dokumentasikan format penambahan, pembaruan, dan pemeliharaan pengetahuan.
+- [x] Tetapkan skema data Knowledge Base untuk fakta/definisi, identitas, kategori, dan sumber.
+- [x] Buat penyimpanan Knowledge Base terpisah dari `data/kamus.json`; penambahan pengetahuan tidak mengubah jumlah lema atau POS kamus.
+- [x] Buat mekanisme pencarian pengetahuan berdasarkan representasi pertanyaan yang tersedia.
+- [x] Tetapkan aturan relevansi dan ambang kecocokan; hasil yang tidak cukup cocok harus dinyatakan tidak ditemukan.
+- [x] Pastikan setiap fakta dapat ditelusuri ke sumbernya dan sistem tidak mengarang fakta ketika sumber tidak tersedia.
+- [x] Hubungkan hasil retrieval ke Response Generator tanpa mengubah tanggung jawab modul linguistik.
+- [x] Uji pencarian yang berhasil, tidak ditemukan, ambigu, dan jawaban yang bersumber; uji integrasi melalui chatbot.
+- [x] Dokumentasikan format penambahan, pembaruan, dan pemeliharaan pengetahuan.
 
-**Kriteria selesai:** chatbot dapat mengambil dan menyampaikan pengetahuan yang tersedia beserta sumbernya, serta menolak mengarang jawaban ketika tidak ada hasil yang memadai. **Status: belum dimulai.**
-
+**Kriteria selesai:** chatbot dapat mengambil dan menyampaikan pengetahuan yang tersedia beserta sumbernya, serta menolak mengarang jawaban ketika tidak ada hasil yang memadai. **Status: Tahap 15 selesai untuk implementasi awal. Knowledge Base saat ini memuat tiga record tentang proyek NLP-Chat; retrieval berbasis kata kunci dengan ambang kecocokan 0,5. Sinonim, parafrasa, semantic search, dan pengetahuan umum belum didukung. Sebanyak 14 test terkait Tahap 15 lulus pada CI.**
 ## Tahap 16 — Optimasi dan rilis
 
 - [ ] Rapikan kode dan hilangkan duplikasi aturan.
