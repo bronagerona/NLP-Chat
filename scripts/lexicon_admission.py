@@ -212,7 +212,8 @@ def buat_laporan_markdown(laporan: dict[str, Any]) -> str:
         peringatan = tinjauan.get("peringatan", [])
         if peringatan:
             catatan = "; ".join(x.get("alasan", "") for x in peringatan)
-        baris.append(f"| {item.get('nomor')} | {item.get('lema')} | {item.get('pos')} | {tinjauan.get('status_screening', '-')} | {catatan.replace('|', '\\|')} |")
+        catatan = catatan.replace("|", "\\\\|")
+        baris.append(f"| {item.get('nomor')} | {item.get('lema')} | {item.get('pos')} | {tinjauan.get('status_screening', '-')} | {catatan} |")
     baris += ["", "## Hasil pemeriksaan struktural", "", "| No. | Lema | POS | Status | Alasan |", "|---:|---|---|---|---|"]
     for item in laporan.get("hasil", []):
         alasan = "; ".join(item.get("alasan", [])).replace("|", "\\|")
