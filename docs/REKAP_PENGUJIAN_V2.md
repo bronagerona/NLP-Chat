@@ -533,3 +533,30 @@ Tujuh tes baru meliputi:
 GitHub Actions [46665683735](https://github.com/bronagerona/NLP-Chat/actions/runs/46665683735) — **359 tes lulus, 0 gagal, 0 skip**; validasi leksikon sukses. Tes lokal tidak dijalankan pada lingkungan kerja ini.
 
 **Batas:** fitur yang belum disediakan Parser (aspek, tense, ekspresi waktu aktual, scope negasi/modal) belum dapat diputuskan. Pekerjaan ini memperkaya representasi atas bukti yang tersedia, bukan memperluas kemampuan grammar Parser atau menyatakan akurasi semantik penuh.
+
+
+## Pelestarian struktur klausa dan relasi antarklausa — butir 3.4
+
+**Implementasi:** `src/parser.py`, `src/semantic_frame_v2.py`  
+**Tes:** `tests/test_semantic_frame_v2.py`
+
+### Hasil audit dan perubahan
+
+- Parser v1 telah menghasilkan dua klausa sederhana untuk pola majemuk yang didukung (setara: `dan/atau/tetapi`; bertingkat: `karena/jika/kalau`). Setiap entri sudah memuat pola, unsur, konjungsi, dan hubungan pada klausa pertama.
+- Audit menemukan metadata jenis kalimat lokal dan suara klausa anak sebelumnya dibuang saat serialisasi hasil majemuk. Adapter juga sebelumnya memaksakan setiap klausa anak menjadi deklaratif-aktif. Ini berisiko menghilangkan informasi, terutama untuk klausa pasif.
+- Parser kini menyertakan `jenis_kalimat` dan `suara` pada setiap entri klausa majemuk. Nilai suara aktif/pasif diturunkan dari hasil parse klausa sederhana yang bersangkutan; kontrak hasil Parser top-level tetap kompatibel.
+- Adapter membentuk ID lokal berurutan (`c1`, `c2`, ...), mempertahankan pola, unsur/fungsi sintaksis, jenis klausa, suara, dan indeks klausa sumber.
+- Relasi disimpan sebagai edge terarah dari klausa ke klausa berikutnya, dengan label hubungan, konjungsi, indeks sumber, status bukti, dan provenance. Label yang tidak tersedia menjadi null/status unknown dan memunculkan uncertainty, bukan ditebak.
+- Jenis ujaran frame tingkat atas untuk `majemuk_setara` dan `majemuk_bertingkat` dipetakan sebagai deklaratif; jenis klausa lokal tetap mengikuti metadata masing-masing.
+- Parser saat ini hanya mendukung dua klausa per konstruksi majemuk. Adapter tidak mengklaim grammar tiga klausa telah didukung; loop edge menjaga pemetaan berurutan jika struktur Parser kelak diperluas.
+
+### Pengujian
+
+Tiga tes baru memastikan:
+1. metadata jenis/suara lokal dipertahankan, termasuk klausa pasif diikuti klausa aktif;
+2. relasi syarat bertingkat mempertahankan arah c1→c2, label, konjungsi, dan provenance;
+3. relasi/jenis/suara yang tidak disediakan fixture tetap unknown dan tercatat sebagai uncertainty.
+
+GitHub Actions [46666665163](https://github.com/bronagerona/NLP-Chat/actions/runs/46666665163) — **362 tes lulus, 0 gagal, 0 skip**; validasi leksikon sukses (550 lema, 12 kategori POS). Tes lokal tidak dijalankan pada lingkungan kerja ini.
+
+**Batas dan dampak:** perubahan memperkaya metadata majemuk secara aditif; tidak mengubah jumlah lema/POS, data sense, KB/Retrieval, Dialog Manager, Response Generator, atau runtime chatbot utama. Tidak ada klaim bahwa seluruh jenis relasi bahasa Indonesia atau struktur majemuk bertingkat dalam kedalaman arbitrer sudah didukung.
