@@ -220,7 +220,7 @@ Implementasi awal tersedia di `src/intent_recognition.py`, dengan dokumentasi po
 - [x] Tentukan prioritas aturan untuk frasa yang berpotensi tumpang tindih.
 - [x] Sediakan status `unknown` jika fungsi ujaran belum dapat dikenali.
 - [x] Uji contoh positif, negatif, prioritas pola, dan input tidak valid.
-- [x] Audit kategori intent sosial: `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak memberi informasi tambahan yang diperlukan untuk analisis semantik/konteks dan terutama melayani pemilihan template; putuskan untuk menghapusnya sebagai kategori intent tersendiri. `sapaan` dipertahankan khusus pembuka awal, sedangkan `pertanyaan`, `permintaan`, dan `unknown` dipertahankan sementara sebagai sinyal analisis. Implementasi penghapusan label lama dilakukan bersama refaktor Response Generator di Tahap 16.
+- [x] Audit kategori intent sosial dan tetapkan keputusan: `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak dipertahankan sebagai kategori intent tersendiri; `sapaan` hanya untuk pembuka awal; `pertanyaan`, `permintaan`, dan `unknown` menjadi sinyal analisis.
 - [x] Hapus kategori sosial `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` dari keluaran Intent Recognition; ungkapan tersebut tidak menjadi kategori intent tersendiri.
 - [x] Batasi intent `sapaan` pada pembuka sesi (giliran pertama); giliran berikutnya tidak diklasifikasikan sebagai sapaan pembuka.
 - [x] Uji kategori yang dipertahankan, pembatasan sapaan, fallback, prioritas pola, dan validasi input.
@@ -313,7 +313,7 @@ Fokus tahap ini adalah mengganti generator template dengan mesin respons komposi
 - [x] Audit alur `src/chatbot.py` dan `src/response_generator.py`; temuan: generator masih memilih template tetap; frame semantik dan konteks dialog belum membentuk isi respons. Laporan: `docs/AUDIT_ALUR_RESPONS.md`.
 - [x] Pisahkan Knowledge Retrieval dari jalur percakapan utama; chatbot tidak mengambil jawaban pertanyaan dari Knowledge Base.
 - [x] Pertahankan Knowledge Base dan Knowledge Retrieval sebagai modul terpisah, tidak dipakai sebagai mesin jawaban percakapan.
-- [ ] Audit Tahap 10: pastikan intent hanya menjadi sinyal fungsi ujaran dan bukan kunci pemilihan kalimat balasan.
+- [x] Audit Tahap 10: pastikan intent hanya menjadi sinyal fungsi ujaran dan bukan kunci pemilihan kalimat balasan; kategori sosial lama telah dihapus dari keluaran Intent Recognition dan sapaan dibatasi pada pembuka sesi.
 - [ ] Hapus seluruh pemetaan intent-ke-template dan fallback dialog tetap dari `src/response_generator.py`.
 - [ ] Bangun generator respons komposisional berdasarkan frame semantik: pelaku, predikat, objek, pelengkap, keterangan, polaritas, jenis ujaran, serta hubungan antarklausa yang tersedia.
 - [ ] Integrasikan konteks Dialog Manager untuk kesinambungan topik, rujukan pronominal, dan giliran lanjutan yang dapat dipastikan.
