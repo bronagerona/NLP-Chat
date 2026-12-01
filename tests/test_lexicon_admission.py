@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from main import muat_kamus
 from scripts.lexicon_admission import ROOT, buat_laporan_markdown, evaluasi_calon
 
 
@@ -57,7 +58,7 @@ class LexiconAdmissionTests(unittest.TestCase):
 
     def test_batch_50_calon_diproses_sekaligus(self):
         calon=json.loads((ROOT/"kamus"/"kandidat_lema.json").read_text(encoding="utf-8"))
-        kamus=json.loads((ROOT/"data"/"kamus.json").read_text(encoding="utf-8"))
+        kamus=muat_kamus()
         hasil=evaluasi_calon(calon,kamus)
         self.assertEqual(hasil["jumlah_diperiksa"],50)
         self.assertEqual(hasil["jumlah_ditolak"],0)
