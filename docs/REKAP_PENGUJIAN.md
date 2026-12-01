@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `608ef85cd15e19344f23fcda022c75240d86d811` |
-| Workflow run | `46559169869` |
+| Commit yang diuji | `637b5c454a7744014910a0bd6cf6dd14d5bb4ef2` |
+| Workflow run | `46560335416` |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **139 lulus** |
+| Unit test | **145 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -32,8 +32,9 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 7 — Grammar Rules | Belum memiliki file unit test mandiri; aturan grammar diuji saat parser diimplementasikan pada Tahap 8 | Dicakup oleh `tests/test_parser.py` (tidak dihitung dua kali) | **0 khusus** |
 | 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba | `tests/test_parser.py` | **43** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
+| 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **8 file pengujian** | **139** |
+| | **TOTAL** | **9 file pengujian** | **145** |
 
 ### Ringkasan per tahap
 
@@ -44,10 +45,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 5: 9
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
-- Tahap 8: 46 (43 unit test parser + 3 test korpus pipeline)
+- Tahap 8: 52 (43 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 46 = 139 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 52 = 145 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -67,7 +68,8 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_morphological_analyzer.py` | 6 | 38 |
 | `tests/test_parser.py` | 8 | 43 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
-| **Total** | | **139** |
+| `tests/test_pipeline_integration.py` | 8 | 6 |
+| **Total** | | **145** |
 
 ## Cara memperbarui rekap
 
