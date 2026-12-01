@@ -69,22 +69,27 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
                 }
                 self.assertEqual(fungsi_aktual, fungsi_gold)
 
-    def test_peran_semantik_yang_belum_disepakati_tidak_dijadikan_gold(self):
+    def test_peran_semantik_yang_belum_didukung_tidak_dijadikan_gold(self):
         for record in GOLD["records"]:
             with self.subTest(record=record["id"]):
-                unsur = [
-                    item
-                    for klausa in record["expected"]["syntax"].get("clauses", [])
-                    for item in klausa.get("constituents", [])
-                ]
-                argumen = [
-                    item
-                    for klausa in record["expected"]["semantic"].get("clauses", [])
-                    for item in klausa.get("arguments", [])
-                ]
-                for item in unsur + argumen:
-                    self.assertIsNone(item["semantic_role_candidate"])
-                    self.assertEqual(item["role_status"], "belum_ditentukan")
+                for clause in record["target_frame_v2"]["clauses"]:
+                    for mention in clause["arguments"] + clause["adjuncts"]:
+                        self.assertIsNone(mention["semantic_role"])
+                        self.assertEqual(mention["semantic_role_status"], "undetermined")
+                if "expected" in record:
+                    unsur = [
+                        item
+                        for klausa in record["expected"]["syntax"].get("clauses", [])
+                        for item in klausa.get("constituents", [])
+                    ]
+                    argumen = [
+                        item
+                        for klausa in record["expected"]["semantic"].get("clauses", [])
+                        for item in klausa.get("arguments", [])
+                    ]
+                    for item in unsur + argumen:
+                        self.assertIsNone(item["semantic_role_candidate"])
+                        self.assertEqual(item["role_status"], "belum_ditentukan")
 
     def test_negasi_dipisahkan_dari_predikat_leksikal(self):
         record = next(
@@ -119,7 +124,7 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
         self.assertEqual(context["resolution_policy"], "jangan_memilih_referen")
 
 
-    def test_target_frame_v2_enam_record_mengikuti_kontrak_dan_status_parser(self):
+    def test_seluruh_target_frame_v2_mengikuti_kontrak_dan_status_parser(self):
         for record in GOLD["records"]:
             with self.subTest(record=record["id"]):
                 frame = record["target_frame_v2"]
@@ -175,8 +180,26 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
                 self.assertIsNone(observation["functions"])
                 self.assertIsNone(record["target_frame_v2"]["provenance"]["parser_functions"])
                 self.assertIn("belum diverifikasi", observation["verification"])
-            self.assertIsInstance(record["expected"]["response_criteria"], list)
-            self.assertTrue(record["expected"]["response_criteria"])
+            self.assertIsInstance(record["response_criteria"], list)
+            self.assertTrue(record["response_criteria"])
+            self.assertFalse(any("jawaban baku" in item or "template" in item for item in record["response_criteria"]))
+
+
+    def test_struktur_frame_dan_relasi_klausa_valid(self):
+        for record in GOLD["records"]:
+            frame = record["target_frame_v2"]
+            with self.subTest(record=record["id"]):
+                for key in ("schema_version", "parse_status", "semantic_status", "utterance",
+                            "clauses", "clause_relations", "unknown_tokens", "uncertainty", "provenance"):
+                    self.assertIn(key, frame)
+                clause_ids = [clause["clause_id"] for clause in frame["clauses"]]
+                self.assertEqual(len(clause_ids), len(set(clause_ids)))
+                for relation in frame["clause_relations"]:
+                    self.assertIn(relation["from_clause_id"], clause_ids)
+                    self.assertIn(relation["to_clause_id"], clause_ids)
+                for token in frame["unknown_tokens"]:
+                    self.assertIsInstance(token["surface"], str)
+                    self.assertTrue(token["surface"])
 
 
 if __name__ == "__main__":
