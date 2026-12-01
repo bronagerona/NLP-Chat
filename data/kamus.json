@@ -1653,252 +1653,252 @@
     {
       "lemma": "dapat",
       "pos": "verba",
-      "makna": null
+      "makna": "Memperoleh atau menerima sesuatu dari pihak lain."
     },
     {
       "lemma": "hendak",
       "pos": "verba",
-      "makna": null
+      "makna": "Berniat atau berkeinginan melakukan sesuatu."
     },
     {
       "lemma": "istirahat",
       "pos": "verba",
-      "makna": null
+      "makna": "Berhenti sejenak dari kegiatan untuk memulihkan tenaga."
     },
     {
       "lemma": "siang",
       "pos": "nomina",
-      "makna": null
+      "makna": "Waktu dalam sehari ketika matahari telah terbit tinggi dan belum terbenam."
     },
     {
       "lemma": "malam",
       "pos": "nomina",
-      "makna": null
+      "makna": "Waktu dalam sehari sejak matahari terbenam hingga terbit kembali."
     },
     {
       "lemma": "khawatir",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Merasa cemas terhadap kemungkinan buruk yang dapat terjadi."
     },
     {
       "lemma": "rumah",
       "pos": "nomina",
-      "makna": null
+      "makna": "Bangunan yang digunakan sebagai tempat tinggal."
     },
     {
       "lemma": "buku",
       "pos": "nomina",
-      "makna": null
+      "makna": "Kumpulan lembaran berisi tulisan atau gambar yang dijilid menjadi satu."
     },
     {
       "lemma": "nasi",
       "pos": "nomina",
-      "makna": null
+      "makna": "Beras yang telah dimasak dengan air hingga menjadi makanan."
     },
     {
       "lemma": "nama",
       "pos": "nomina",
-      "makna": null
+      "makna": "Kata atau sebutan yang digunakan untuk mengenali seseorang atau sesuatu."
     },
     {
       "lemma": "orang",
       "pos": "nomina",
-      "makna": null
+      "makna": "Manusia sebagai individu atau anggota masyarakat."
     },
     {
       "lemma": "anak",
       "pos": "nomina",
-      "makna": null
+      "makna": "Manusia yang masih muda atau belum dewasa."
     },
     {
       "lemma": "ibu",
       "pos": "nomina",
-      "makna": null
+      "makna": "Perempuan yang melahirkan atau menjadi orang tua bagi seorang anak."
     },
     {
       "lemma": "bapak",
       "pos": "nomina",
-      "makna": null
+      "makna": "Laki-laki yang menjadi orang tua bagi seorang anak."
     },
     {
       "lemma": "ayah",
       "pos": "nomina",
-      "makna": null
+      "makna": "Laki-laki yang menjadi orang tua bagi seorang anak."
     },
     {
       "lemma": "mama",
       "pos": "nomina",
-      "makna": null
+      "makna": "Sebutan akrab untuk ibu."
     },
     {
       "lemma": "papa",
       "pos": "nomina",
-      "makna": null
+      "makna": "Sebutan akrab untuk ayah."
     },
     {
       "lemma": "adik",
       "pos": "nomina",
-      "makna": null
+      "makna": "Saudara yang lebih muda daripada saudara lainnya."
     },
     {
       "lemma": "kakak",
       "pos": "nomina",
-      "makna": null
+      "makna": "Saudara yang lebih tua daripada saudara lainnya."
     },
     {
       "lemma": "teman",
       "pos": "nomina",
-      "makna": null
+      "makna": "Orang yang memiliki hubungan akrab atau bersahabat dengan orang lain."
     },
     {
       "lemma": "guru",
       "pos": "nomina",
-      "makna": null
+      "makna": "Orang yang pekerjaan atau tugasnya mengajar dan membimbing murid."
     },
     {
       "lemma": "murid",
       "pos": "nomina",
-      "makna": null
+      "makna": "Orang yang sedang belajar kepada guru atau di lembaga pendidikan."
     },
     {
       "lemma": "sekolah",
       "pos": "nomina",
-      "makna": null
+      "makna": "Lembaga pendidikan tempat murid belajar dan guru mengajar."
     },
     {
       "lemma": "kampus",
       "pos": "nomina",
-      "makna": null
+      "makna": "Kawasan tempat gedung dan kegiatan suatu perguruan tinggi berada."
     },
     {
       "lemma": "kantor",
       "pos": "nomina",
-      "makna": null
+      "makna": "Tempat orang bekerja atau mengurus kegiatan administrasi."
     },
     {
       "lemma": "pasar",
       "pos": "nomina",
-      "makna": null
+      "makna": "Tempat bertemunya penjual dan pembeli untuk melakukan jual beli."
     },
     {
       "lemma": "toko",
       "pos": "nomina",
-      "makna": null
+      "makna": "Tempat usaha yang menjual barang kepada pembeli."
     },
     {
       "lemma": "kota",
       "pos": "nomina",
-      "makna": null
+      "makna": "Kawasan permukiman yang padat dengan penduduk dan kegiatan perkotaan."
     },
     {
       "lemma": "desa",
       "pos": "nomina",
-      "makna": null
+      "makna": "Wilayah permukiman yang lebih kecil dan berciri kehidupan perdesaan."
     },
     {
       "lemma": "negara",
       "pos": "nomina",
-      "makna": null
+      "makna": "Wilayah yang memiliki pemerintahan dan kedaulatan sendiri."
     },
     {
       "lemma": "dunia",
       "pos": "nomina",
-      "makna": null
+      "makna": "Tempat kehidupan manusia dan makhluk hidup berlangsung."
     },
     {
       "lemma": "bumi",
       "pos": "nomina",
-      "makna": null
+      "makna": "Planet tempat manusia dan makhluk hidup tinggal."
     },
     {
       "lemma": "langit",
       "pos": "nomina",
-      "makna": null
+      "makna": "Ruang yang tampak membentang di atas permukaan bumi."
     },
     {
       "lemma": "laut",
       "pos": "nomina",
-      "makna": null
+      "makna": "Perairan luas yang berisi air asin dan menghubungkan wilayah daratan."
     },
     {
       "lemma": "sungai",
       "pos": "nomina",
-      "makna": null
+      "makna": "Aliran air alami yang mengalir dari hulu menuju hilir."
     },
     {
       "lemma": "gunung",
       "pos": "nomina",
-      "makna": null
+      "makna": "Bentuk permukaan bumi yang menjulang tinggi dibanding daerah sekitarnya."
     },
     {
       "lemma": "hutan",
       "pos": "nomina",
-      "makna": null
+      "makna": "Kawasan luas yang ditumbuhi banyak pohon dan tumbuhan liar."
     },
     {
       "lemma": "pohon",
       "pos": "nomina",
-      "makna": null
+      "makna": "Tumbuhan berkayu yang memiliki batang dan cabang."
     },
     {
       "lemma": "bunga",
       "pos": "nomina",
-      "makna": null
+      "makna": "Bagian tumbuhan yang menjadi alat perkembangbiakan dan sering memiliki warna menarik."
     },
     {
       "lemma": "daun",
       "pos": "nomina",
-      "makna": null
+      "makna": "Bagian tumbuhan yang biasanya pipih dan menjadi tempat utama fotosintesis."
     },
     {
       "lemma": "air",
       "pos": "nomina",
-      "makna": null
+      "makna": "Cairan bening yang dibutuhkan makhluk hidup untuk bertahan hidup."
     },
     {
       "lemma": "api",
       "pos": "nomina",
-      "makna": null
+      "makna": "Panas dan cahaya yang dihasilkan oleh proses pembakaran."
     },
     {
       "lemma": "tanah",
       "pos": "nomina",
-      "makna": null
+      "makna": "Lapisan permukaan bumi tempat tumbuhan tumbuh dan manusia berpijak."
     },
     {
       "lemma": "batu",
       "pos": "nomina",
-      "makna": null
+      "makna": "Benda padat keras yang terbentuk secara alami dari mineral."
     },
     {
       "lemma": "hujan",
       "pos": "nomina",
-      "makna": null
+      "makna": "Air yang jatuh dari awan ke permukaan bumi."
     },
     {
       "lemma": "angin",
       "pos": "nomina",
-      "makna": null
+      "makna": "Udara yang bergerak dari satu tempat ke tempat lain."
     },
     {
       "lemma": "matahari",
       "pos": "nomina",
-      "makna": null
+      "makna": "Bintang yang menjadi pusat tata surya dan sumber cahaya serta panas bagi bumi."
     },
     {
       "lemma": "bulan",
       "pos": "nomina",
-      "makna": null
+      "makna": "Satelit alami bumi yang tampak berubah bentuk selama peredarannya."
     },
     {
       "lemma": "bintang",
       "pos": "nomina",
-      "makna": null
+      "makna": "Benda langit yang memancarkan cahaya sendiri."
     },
     {
       "lemma": "hari",
       "pos": "nomina",
-      "makna": null
+      "makna": "Jangka waktu sekitar dua puluh empat jam."
     },
     {
       "lemma": "minggu",
