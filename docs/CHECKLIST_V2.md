@@ -409,12 +409,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
   - [x] 6.3.1 Lengkapi verifikasi struktur Parser pada 16 record korpus yang belum diverifikasi sebagai gold struktur.
     - Tes `tests/test_parser_frame_alignment.py` membandingkan 16 frame sintaksis perluasan dengan keluaran Parser aktual: jumlah klausa, fungsi, rentang permukaan, dan lemma predikat.
-    - Penanda negasi/permintaan dalam rentang P ditangani sesuai kontrak Parser; fragmen `Terima kasih.` tetap tidak cocok dan tidak diberi klausa rekaan.
+    - Penanda negasi/permintaan dalam rentang P ditangani sesuai kontrak Parser; pada baseline audit 6.1, fragmen `Terima kasih.` belum dikenali dan tidak diberi klausa rekaan. Penanganan fragmen tersebut kemudian dikerjakan terpisah pada 6.3.2.
     - Batas: ini verifikasi keselarasan target frame, bukan gold final atau pengukuran akurasi independen. Dataset tetap berstatus draf.
     - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.1. CI: [46762202424](https://github.com/bronagerona/NLP-Chat/actions/runs/46762202424) — sukses.
     - Tidak ada perubahan grammar/runtime, kamus, atau KB/Retrieval.
   - Kriteria induk: setiap kelompok perbaikan berikutnya memiliki contoh positif, kontrol negatif/false positive, unknown, dan regresi; hasil parsial dipertahankan bila bukti tidak cukup.
-- [ ] 6.3.2 Kenali fragmen sosial `Terima kasih.` tanpa memaksanya menjadi klausa S-P atau menghasilkan dialog tetap.
+- [x] 6.3.2 Kenali fragmen sosial `Terima kasih.` tanpa memaksanya menjadi klausa S-P atau menghasilkan dialog tetap.
   - Kriteria penerimaan:
     1. Parser mengenali konstruksi `Terima kasih.` sebagai fragmen sosial tersendiri, bukan kalimat lengkap; tidak membuat unsur S/P/O/K atau klausa rekaan.
     2. Pengenalan hanya berlaku bila kedua lema dan POS aktual sesuai kamus (`terima`/verba, `kasih`/nomina); kamus tetap 550 lema/12 POS dan tidak ditambah metadata.
@@ -424,6 +424,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     6. Regresi memastikan pola klausa biasa, pertanyaan, perintah, dan permintaan yang telah didukung tetap tidak berubah.
     7. Tidak ada bank dialog, template ujaran, fallback kalimat siap pakai, perubahan KB/Retrieval, atau perubahan kamus.
   - Setelah implementasi: tes unit Parser/Semantic/Intent dan integrasi pipeline lulus; rekap mencatat cakupan serta batas pengenalan konstruksi.
+  - Bukti: Parser memakai pola FRAGMEN-SOSIAL tanpa unsur klausa; Semantic Interpreter/Intent Recognition mengklasifikasikan ungkapan terima kasih; Chatbot mengembalikan metadata fungsi tanpa respons karakter (respons=None). Kontrol negatif dan regresi pola lain lulus.
+  - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.2; adendum [AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md](AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md). CI: [46763205083](https://github.com/bronagerona/NLP-Chat/actions/runs/46763205083) — sukses, 431 tes lulus, validasi kamus 550 lemma/12 POS.
+  - Batas: hanya konstruksi `Terima kasih` yang dikenali; tidak ada balasan karakter, bank dialog, template, perubahan kamus, atau KB/Retrieval. Induk 6.3 tetap terbuka.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
   - Kriteria: hasil sebelum/sesudah dicatat; tidak ada penurunan tersembunyi pada pola yang sudah lulus.
 
