@@ -1,6 +1,6 @@
-import json
 from pathlib import Path
 
+from src.dictionary_loader_v2 import muat_record_kamus as _muat_record_kamus, proyeksi_lemma_pos
 from src.lexical_analyzer import analisis_leksikal
 from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
@@ -9,10 +9,14 @@ from src.tokenizer import tokenisasi
 KAMUS_PATH = Path(__file__).parent / "data" / "kamus.json"
 
 
+def muat_record_kamus():
+    """Muat record lemma/POS/makna melalui loader kamus bersama."""
+    return _muat_record_kamus(KAMUS_PATH)
+
+
 def muat_kamus():
-    """Muat kamus kata -> satu label POS dari file JSON."""
-    with KAMUS_PATH.open("r", encoding="utf-8") as file:
-        return json.load(file)
+    """Proyeksi kompatibilitas lemma -> POS untuk analyzer/parser lama."""
+    return proyeksi_lemma_pos(muat_record_kamus())
 
 
 def analisis(teks, kamus):
