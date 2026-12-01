@@ -286,3 +286,10 @@ Perubahan ini hanya menyelaraskan dokumentasi. Kamus, kode NLP, aturan parser, d
 Pemeriksaan read-only menemukan bahwa kamus sudah memiliki kata tanya `bila`, `mana`, `mengapa`, `kenapa`, `bagaimana`, dan `berapa`, tetapi parser/semantik belum mendukung seluruh fungsi tanyanya. Prioritas pertama ditetapkan untuk pertanyaan waktu dengan `bila`, alasan dengan `mengapa/kenapa`, cara dengan `bagaimana`, serta lokasi/tujuan/asal dengan `di/ke/dari mana`. Pertanyaan jumlah dengan `berapa` ditunda karena memerlukan aturan frasa nominal kuantitatif tersendiri.
 
 Ruang lingkup, contoh positif-negatif, dan kriteria implementasi dicatat pada `docs/AUDIT_POLA_BAHASA_TAHAP_18_2.md`. Audit ini tidak mengubah kode, test, aturan NLP, atau kamus. Item audit pada checklist Tahap 18.2 dicentang; item induk implementasi tetap belum selesai.
+
+
+## Tahap 18.2 — Implementasi batch pertama pola pertanyaan (1 Desember 2026)
+
+Parser dan Semantic Interpreter kini menangani pertanyaan waktu `bila`, alasan `mengapa/kenapa`, cara `bagaimana`, serta lokasi/tujuan/asal melalui `di/ke/dari mana`, selama diikuti klausa sederhana S-P yang lengkap. Kasus klausa tidak lengkap dan kata tanya di akhir diuji agar tidak memperoleh kecocokan penuh. Response Generator diuji melalui Chatbot: target pertanyaan disampaikan, informasi yang tidak tersedia dinyatakan belum tersedia, dan tidak ada retrieval Knowledge Base atau fakta rekaan.
+
+GitHub Actions commit `3cf3f58b82ff5eee9fa4b9540ea9352b590f4c1a`, workflow run [46609538768](https://github.com/bronagerona/NLP-Chat/actions/runs/46609538768), **completed / success**: validasi kamus lulus, **289 test lulus, 0 gagal**. Kamus tetap 550 lema. Pertanyaan jumlah `berapa` belum diimplementasikan dan dicatat sebagai subpekerjaan checklist tersendiri; karena itu item induk Tahap 18.2 tetap terbuka.
