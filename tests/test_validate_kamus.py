@@ -58,6 +58,15 @@ class ValidasiKamusTests(unittest.TestCase):
         masalah = validasi_data(data, minimal_kata=12, jumlah_kata=12)
         self.assertTrue(any("harus tepat 12" in pesan for pesan in masalah))
 
+    def test_membaca_format_kamus_kanonis_dengan_tiga_field(self):
+        data = {"entries": [{"lemma": f"kata{i}", "pos": pos, "makna": None} for i, pos in enumerate(sorted(POS_VALID))]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "kamus.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            hasil, masalah = muat_dan_validasi(path, minimal_kata=12, jumlah_kata=12)
+        self.assertEqual(len(hasil), 12)
+        self.assertEqual(masalah, [])
+
     def test_membaca_file_json_valid(self):
         data = self.kamus_lengkap()
         with tempfile.TemporaryDirectory() as folder:
