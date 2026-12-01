@@ -43,7 +43,7 @@ class LexiconAdmissionTests(unittest.TestCase):
     def test_menolak_duplikasi_di_daftar(self):
         data={"status":"calon","jumlah":2,"calon_lema":[{"lema":"bola","pos":"nomina","makna":"Benda bulat untuk permainan."},{"lema":"bola","pos":"nomina","makna":"Benda bulat untuk permainan."}]}
         hasil=evaluasi_calon(data,self.kamus)
-        self.assertEqual(hasil["jumlah_ditolak"],1)
+        self.assertEqual(hasil["jumlah_ditolak"],1,hasil)
         self.assertIn("duplikat",hasil["hasil"][1]["alasan"][0])
 
     def test_menolak_pos_tidak_valid(self):
