@@ -382,6 +382,17 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
 
 ---
 
+## Tahap 19 — Pendalaman Cakupan Valensi Verba
+
+Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yang belum memiliki klasifikasi valensi eksplisit pada Parser. Kamus tetap 550 lema dan tidak boleh diubah tanpa persetujuan eksplisit. Tidak ada sasaran rilis.
+
+- [ ] **Audit verba yang belum terklasifikasi valensinya.** Periksa daftar verba yang belum masuk klasifikasi transitif/ambitransitif, intransitif, atau verba berpelengkap; tentukan bukti penggunaan dari aturan linguistik dan korpus uji yang tersedia.
+  - Kriteria: daftar lema diverifikasi terhadap kamus dan daftar valensi Parser; tiap lema diberi status audit (cukup bukti, perlu contoh tambahan, atau belum dapat diputuskan); tidak ada klasifikasi atau perubahan kode yang ditebak.
+  
+**Kriteria selesai tahap audit:** laporan audit memuat daftar verba, alasan klasifikasi sementara, kekurangan bukti, serta usulan urutan implementasi. Audit tidak mengubah kamus, parser, atau aturan NLP.
+
+---
+
 ## Kriteria penerimaan akhir
 
 - [x] Kamus memiliki 550 entri kata dasar yang telah diperiksa (target awal 500 telah diperluas melalui batch yang disetujui).
