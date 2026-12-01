@@ -1,5 +1,10 @@
 # Rekap Pengujian NLP-Chat v2
 
+## Klarifikasi isolasi field kamus — 2026-12-01
+
+Pengguna menegaskan bahwa sistem wajib membedakan `lemma`, `pos`, dan `makna`. Hanya field `lemma` masuk inventaris kosakata dan boleh dikonsumsi tokenizer/lookup/morfologi/parser; `pos` hanya label gramatikal; `makna` hanya metadata untuk Semantic Interpreter. Kata yang muncul di dalam gloss tidak otomatis menjadi kata kamus atau token. Checklist 3.5.7 kini memuat tes bahwa perubahan makna tidak mengubah tokenisasi/inventaris lemma, serta kata di gloss tidak dikenali kecuali memiliki entri lemma tersendiri. Kebijakan leksikal dan spesifikasi frame telah diperbarui. Belum ada implementasi atau hasil tes runtime untuk aturan ini; menunggu pekerjaan 3.5.7.
+
+
 ## Koreksi arsitektur sumber leksikal — keputusan baru 2026-12-01
 
 Keputusan pengguna terbaru mengesampingkan rancangan 3.5 yang menyimpan gloss di `data/semantik_leksikal_v2.json`: **lemma, POS, dan makna utama wajib berada langsung dalam satu-satunya `data/kamus.json`**. Dataset metadata kamus/semantik terpisah tidak diperbolehkan karena setiap penambahan lemma harus langsung lengkap dan tidak boleh memerlukan sinkronisasi/backfill terpisah.
