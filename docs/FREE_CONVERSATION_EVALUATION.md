@@ -12,15 +12,11 @@ Korpus ini berisi percakapan multi-giliran baru untuk menguji pemrosesan NLP-Cha
 - Setiap giliran mencatat teks masukan serta status parser dan semantik yang diharapkan.
 - Korpus sengaja tidak menyimpan teks respons yang harus diulang. Respons harus tetap dibentuk oleh pipeline dari frame semantik dan konteks Dialog Manager.
 
-## Skenario awal
+## Skenario
 
-1. Resolusi rujukan pelaku bersama variasi keterangan depan K-S-P.
-2. Pernyataan yang diikuti pertanyaan objek.
-3. Perubahan polaritas dan hubungan antarklausa.
-4. Permintaan yang diikuti masukan dengan token di luar kamus untuk memicu klarifikasi.
-5. Pernyataan yang diikuti tanggapan singkat.
+Korpus awal memuat lima sesi untuk rujukan pelaku/K-S-P, pertanyaan objek, polaritas dan hubungan antarklausa, permintaan dan token di luar kamus, serta tanggapan singkat. Korpus diperluas dengan empat sesi tambahan: rujukan ambigu antara subjek dan objek, rantai pronomina yang jelas, putusnya rujukan setelah pesan tanpa makna, dan pertanyaan lengkap yang harus memakai predikatnya sendiri.
 
-Korpus ini belum membuktikan bahwa seluruh percakapan berhasil. Setiap skenario akan dijalankan melalui chatbot dan dievaluasi terpisah pada butir Tahap 17 berikutnya.
+Korpus ini belum membuktikan bahwa seluruh percakapan berhasil. Sembilan sesi dijalankan melalui Chatbot; setiap giliran memiliki status parser/semantik yang diharapkan dan skenario konteks memiliki assertion perilaku tersendiri.
 
 ## Batas
 
@@ -46,9 +42,9 @@ Pengujian konteks memakai dua sesi korpus. Satu menguji penyelesaian rujukan pel
 
 | Dimensi | Bukti pengujian | Hasil |
 |---|---|---|
-| Parser dan semantik | Lima sesi, 11 giliran; status setiap giliran dibandingkan dengan korpus | Semua cocok dengan ekspektasi; token `mayur` tetap parsial |
+| Parser dan semantik | Sembilan sesi, 22 giliran; status setiap giliran dibandingkan dengan korpus | Semua cocok dengan ekspektasi; token `mayur` tetap parsial dan `Terima kasih.` ditandai tidak cocok/tidak tersedia |
 | Variasi sintaksis | S-P-K/K-S-P, pertanyaan, negasi, kalimat majemuk, perintah | Pola yang termasuk cakupan dikenali |
-| Konteks | `Anak makan.` → `Di rumah dia tidur.`; `Aku baca buku.` → `Kamu baca apa?` | Referen pelaku menjadi `Anak`; topik pertanyaan tetap `baca` |
+| Konteks | Rujukan ambigu, rantai pronomina, pesan perantara, pertanyaan lengkap | Referen ambigu tidak ditebak; rantai tunggal berlanjut; pesan perantara memutus referen; predikat pertanyaan lengkap tidak ditimpa topik lama |
 | Kualitas respons | Pernyataan, tanggapan, pertanyaan, negasi, permintaan, klarifikasi | Isi semantik dipertahankan; pertanyaan tanpa sumber tidak dijawab dengan fakta rekaan |
 | Isolasi Knowledge Base | Regresi pertanyaan umum dan pertanyaan tentang proyek pada chatbot | Jalur percakapan tidak mengambil jawaban dari Knowledge Base |
 | Regresi | Kapitalisasi keterangan depan, negasi sederhana, hubungan antarklausa | Kasus yang pernah gagal kini memiliki test regresi dan lulus CI |
@@ -60,4 +56,4 @@ Pengujian konteks memakai dua sesi korpus. Satu menguji penyelesaian rujukan pel
 - Token di luar kamus tidak ditebak; hasilnya dapat berupa klarifikasi.
 - Kalimat majemuk lebih dari dua klausa, elipsis, dan relasi di luar konjungsi yang didukung belum diuji.
 - Pertanyaan faktual tidak memperoleh jawaban umum dari Knowledge Base dalam percakapan lanjutan.
-- Korpus ini menguji lima skenario rule-based, bukan seluruh variasi percakapan alami.
+- Korpus ini menguji sembilan skenario rule-based, bukan seluruh variasi percakapan alami.
