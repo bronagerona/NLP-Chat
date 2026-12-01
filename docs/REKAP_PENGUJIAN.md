@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `3b8f7e2d16f58b2bfe63987d58c848f727f21dcc` |
-| Workflow run | [46578503572](https://github.com/bronagerona/NLP-Chat/actions/runs/46578503572) |
+| Commit yang diuji | `92166ffd6bb3805dc44d5b8ef4463805b0035b25` |
+| Workflow run | [46579154216](https://github.com/bronagerona/NLP-Chat/actions/runs/46578503572) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **173 lulus** |
+| Unit test | **176 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -28,14 +28,14 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 3 — Tokenizer | Pemecahan teks menjadi token, tanda baca, angka, singkatan, dan input tidak valid | `tests/test_tokenizer.py` | **9** |
 | 4 — Normalizer | Huruf kecil, variasi informal, pelestarian tanda baca dan bentuk asli | `tests/test_normalizer.py` | **10** |
 | 5 — Lexical Analyzer | Pencarian lemma/POS, kata tidak dikenal, dan tanda baca | `tests/test_lexical_analyzer.py` | **9** |
-| 6 — Morphological Analyzer | Imbuhan, morfofonemik, klitik, reduplikasi yang didukung, dan perlindungan lema kamus | `tests/test_morphological_analyzer.py` | **38** |
+| 6 — Morphological Analyzer | Imbuhan, morfofonemik, klitik, reduplikasi yang didukung, dan perlindungan lema kamus | `tests/test_morphological_analyzer.py` | **39** |
 | 7 — Grammar Rules | Belum memiliki file unit test mandiri; aturan grammar diuji saat parser diimplementasikan pada Tahap 8 | Dicakup oleh `tests/test_parser.py` (tidak dihitung dua kali) | **0 khusus** |
-| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **56** |
+| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **58** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **11 file pengujian** | **173** |
+| | **TOTAL** | **11 file pengujian** | **176** |
 
 ### Ringkasan per tahap
 
@@ -46,11 +46,11 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 5: 9
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
-- Tahap 8: 65 (56 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
+- Tahap 8: 67 (58 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 65 + 15 = 173 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 = 176 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -98,11 +98,7 @@ Catatan: perintah di atas menghitung definisi test method, bukan jumlah seluruh 
 
 ## Pekerjaan Tahap 8 yang masih tertunda
 
-Snapshot CI 173 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
-
-- Audit valensi `nyanyi` ditunda karena lema objek alami `lagu` belum tersedia di kamus.
-- Audit valensi `main` ditunda karena lema objek alami `bola` belum tersedia; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar.
-- Audit valensi `parkir` telah selesai sebagai verba ambitransitif; tiga contoh pipeline mencakup pola S-P-O, S-P-K, dan bentuk berimbuhan `memarkir`.
+Snapshot CI 176 test lulus. Audit valensi `nyanyi`, `main`, dan `parkir` telah selesai sebagai verba ambitransitif. Pengujian `nyanyi` mencakup `menyanyi`/`menyanyikan` dengan objek `lagu`; pengujian `main` mencakup `bermain bola` dan `mempermainkan orang`. Sebanyak 22 verba lain tetap belum diklasifikasikan karena belum memiliki bukti valensi yang memadai; parser sengaja tidak menebak objek untuk verba tersebut.
 
 Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi. Kelayakan lema ditinjau manusia secara batch tanpa pencarian web rutin atau vonis heuristik. Kamus utama telah diperluas dari 500 menjadi 550 entri setelah persetujuan batch.
 
