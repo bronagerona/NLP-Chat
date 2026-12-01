@@ -141,8 +141,10 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 3.5.2 Revisi kebijakan dan kontrak data menjadi tepat satu sense utama per lemma.
     - Kriteria: dokumen kebijakan menyatakan satu record per lemma, satu POS dari kamus, tepat satu sense utama; pemilihan makna mengutamakan pemakaian umum dalam percakapan; tidak ada multi-sense/homonim per lemma; tidak mensyaratkan verifikasi KBBI; gloss merupakan rumusan internal yang jujur terhadap keterbatasannya.
     - Bukti: `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md` diperbarui; CI kode [46673529709](https://github.com/bronagerona/NLP-Chat/actions/runs/46673529709) — validator kamus, validator dataset lama, dan seluruh tes lulus. Ini memverifikasi regresi kode lama, belum mengesahkan schema baru.
-  - [ ] 3.5.3 Ubah schema, dataset, dan validator untuk menegakkan satu sense per lemma.
+  - [x] 3.5.3 Ubah schema, dataset, dan validator untuk menegakkan satu sense per lemma.
     - Kriteria: setiap record lexeme memiliki satu objek sense tunggal (bukan array kandidat); validator menolak lemma duplikat, POS yang berbeda dari kamus, dan struktur dengan sense lebih dari satu; dataset tetap terpisah dari data/kamus.json.
+    - Bukti: `schemas/semantik_leksikal_v2.schema.json` schema v2; `data/semantik_leksikal_v2.json` memakai kontrak satu objek `sense`; `scripts/validate_lexical_semantics.py` menolak array `senses`, lemma duplikat, POS tidak kanonis, dan ID tidak konsisten. Tes validator diperbarui.
+    - CI kode: [46673853697](https://github.com/bronagerona/NLP-Chat/actions/runs/46673853697) — sukses; validasi kamus 550 lemma/12 POS, validasi dataset, dan suite unit test lulus.
   - [ ] 3.5.4 Sederhanakan pemilihan sense dan Semantic Interpreter agar tidak menghasilkan ambiguitas antar-sense.
     - Kriteria: resolver mengambil satu sense utama berdasarkan lemma/POS kanonis; tidak ada status ambiguous atau sense_candidates; unknown/undetermined hanya dipakai bila lemma tidak ada atau input tidak dapat dipetakan, bukan karena beberapa sense bersaing; tidak ada integrasi KB/Retrieval.
   - [ ] 3.5.5 Ganti tes multi-sense dengan tes satu-sense, POS tunggal, dan regresi.
