@@ -61,7 +61,7 @@ _DUGAAN_TURUNAN_TERKONFIRMASI = {
 
 _LEKSIKALISASI_DIKECUALIKAN_DARI_HEURISTIK = {
     "sekalipun": {
-        "alasan": "Bentuk serangkai sekalipun berfungsi sebagai konjungsi leksikal; jangan dipotong sebagai prefiks se- + dasar lain.",
+        "alasan": "Dalam fungsi konjungsi konsesif, sekalipun merupakan bentuk padu dari sekali + pun; EYD V menetapkan bentuk konjungsi ini ditulis serangkai. Ini gabungan leksikal/partikel, bukan bukti kata dasar tunggal; perlu keputusan proyek apakah bentuk leksikal padu boleh menjadi satu lema.",
     }
 }
 
@@ -187,7 +187,9 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
         "distribusi_pos":distribusi,
         "ringkasan":masalah_umum or ["Tidak ada konflik struktural/duplikasi yang ditemukan."],
         "hasil":hasil,
-        "jumlah_dicurigai_bentuk_turunan":sum(bool(x.get("tinjauan_lema_dasar", {}).get("peringatan")) for x in hasil),
+        "jumlah_dengan_catatan_screening_lema":sum(bool(x.get("tinjauan_lema_dasar", {}).get("peringatan")) for x in hasil),
+        "jumlah_indikasi_turunan_terkonfirmasi":sum(x.get("tinjauan_lema_dasar", {}).get("status_screening") == "INDIKASI_TURUNAN_TERKONFIRMASI" for x in hasil),
+        "jumlah_leksikalisasi_serangkai_perlu_tinjauan":sum(x.get("tinjauan_lema_dasar", {}).get("status_screening") == "LEKSIKALISASI_SERANGKAI_PERLU_TINJAUAN" for x in hasil),
         "ringkasan_screening_lema":dict(sorted(Counter(x.get("tinjauan_lema_dasar", {}).get("status_screening", "TIDAK_DAPAT_DIPERIKSA") for x in hasil).items())),
         "catatan":"Laporan batch tidak menetapkan kelayakan linguistik final dan tidak menulis ke data/kamus.json. Peringatan pola imbuhan adalah sinyal tinjauan, bukan vonis otomatis."
     }
@@ -200,6 +202,8 @@ def buat_laporan_markdown(laporan: dict[str, Any]) -> str:
         f"- **Diperiksa:** {laporan.get('jumlah_diperiksa',0)}",
         f"- **Ditolak otomatis:** {laporan.get('jumlah_ditolak',0)}",
         f"- **Perlu tinjauan linguistik:** {laporan.get('jumlah_perlu_tinjauan',0)}",
+        f"- **Indikasi bentuk turunan terkonfirmasi:** {laporan.get('jumlah_indikasi_turunan_terkonfirmasi',0)}",
+        f"- **Bentuk leksikal serangkai yang perlu keputusan:** {laporan.get('jumlah_leksikalisasi_serangkai_perlu_tinjauan',0)}",
         "", "## Distribusi POS", "",
         "| POS | Jumlah |", "|---|---:|"
     ]
