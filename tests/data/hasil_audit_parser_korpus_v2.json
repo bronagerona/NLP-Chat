@@ -1,0 +1,1026 @@
+{
+  "audit_version": 1,
+  "source_corpus": "tests/data/percakapan_bebas.json",
+  "source_gold": "tests/data/anotasi_gold_v2.json",
+  "source_commit": "c7d5cbc2e8567c0394e1d89a243b0f5ef3a60ba7",
+  "workflow_run": 46754878212,
+  "session_count": 9,
+  "turn_count": 22,
+  "parser_replay": [
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Anak"
+            ],
+            "lemma": [
+              "anak"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "makan"
+            ],
+            "lemma": [
+              "makan"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": true,
+      "id": "gold_001",
+      "session_id": "rujukan_pelaku_dan_keterangan_depan",
+      "text": "Anak makan.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "K-S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "K",
+            "kata": [
+              "Di",
+              "rumah"
+            ],
+            "lemma": [
+              "di",
+              "rumah"
+            ],
+            "pos": [
+              "preposisi",
+              "nomina"
+            ]
+          },
+          {
+            "fungsi": "S",
+            "kata": [
+              "dia"
+            ],
+            "lemma": [
+              "dia"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "tidur"
+            ],
+            "lemma": [
+              "tidur"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_007",
+      "session_id": "rujukan_pelaku_dan_keterangan_depan",
+      "text": "Di rumah dia tidur.",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P-O",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Aku"
+            ],
+            "lemma": [
+              "aku"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "baca"
+            ],
+            "lemma": [
+              "baca"
+            ],
+            "pos": [
+              "verba"
+            ]
+          },
+          {
+            "fungsi": "O",
+            "kata": [
+              "buku"
+            ],
+            "lemma": [
+              "buku"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": true,
+      "id": "gold_002",
+      "session_id": "pernyataan_dan_pertanyaan_lanjutan",
+      "text": "Aku baca buku.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "pertanyaan_objek",
+        "pola": "S-P-O",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Kamu"
+            ],
+            "lemma": [
+              "kamu"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "baca"
+            ],
+            "lemma": [
+              "baca"
+            ],
+            "pos": [
+              "verba"
+            ]
+          },
+          {
+            "fungsi": "O",
+            "kata": [
+              "apa"
+            ],
+            "lemma": [
+              "apa"
+            ],
+            "pos": [
+              "tanya"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_008",
+      "session_id": "pernyataan_dan_pertanyaan_lanjutan",
+      "text": "Kamu baca apa?",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P-O",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Aku"
+            ],
+            "lemma": [
+              "aku"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "makan"
+            ],
+            "lemma": [
+              "makan"
+            ],
+            "pos": [
+              "verba"
+            ]
+          },
+          {
+            "fungsi": "O",
+            "kata": [
+              "nasi"
+            ],
+            "lemma": [
+              "nasi"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_009",
+      "session_id": "negasi_dan_hubungan_antarklausa",
+      "text": "Aku makan nasi.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P-O",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Aku"
+            ],
+            "lemma": [
+              "aku"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "tidak",
+              "minum"
+            ],
+            "lemma": [
+              "tidak",
+              "minum"
+            ],
+            "pos": [
+              "adverbia",
+              "verba"
+            ]
+          },
+          {
+            "fungsi": "O",
+            "kata": [
+              "air"
+            ],
+            "lemma": [
+              "air"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": true,
+      "id": "gold_003",
+      "session_id": "negasi_dan_hubungan_antarklausa",
+      "text": "Aku tidak minum air.",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "majemuk_setara",
+        "klausa": [
+          {
+            "hubungan": "pertentangan",
+            "jenis_kalimat": "deklaratif",
+            "konjungsi": "tetapi",
+            "pola": "S-P",
+            "suara": "aktif",
+            "unsur": [
+              {
+                "fungsi": "S",
+                "kata": [
+                  "Aku"
+                ],
+                "lemma": [
+                  "aku"
+                ],
+                "pos": [
+                  "pronomina"
+                ]
+              },
+              {
+                "fungsi": "P",
+                "kata": [
+                  "tidak",
+                  "makan"
+                ],
+                "lemma": [
+                  "tidak",
+                  "makan"
+                ],
+                "pos": [
+                  "adverbia",
+                  "verba"
+                ]
+              }
+            ]
+          },
+          {
+            "hubungan": "utama",
+            "jenis_kalimat": "deklaratif",
+            "konjungsi": null,
+            "pola": "S-P",
+            "suara": "aktif",
+            "unsur": [
+              {
+                "fungsi": "S",
+                "kata": [
+                  "dia"
+                ],
+                "lemma": [
+                  "dia"
+                ],
+                "pos": [
+                  "pronomina"
+                ]
+              },
+              {
+                "fungsi": "P",
+                "kata": [
+                  "tidur"
+                ],
+                "lemma": [
+                  "tidur"
+                ],
+                "pos": [
+                  "verba"
+                ]
+              }
+            ]
+          }
+        ],
+        "pola": "MAJEMUK",
+        "status": "cocok",
+        "unsur": []
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_010",
+      "session_id": "negasi_dan_hubungan_antarklausa",
+      "text": "Aku tidak makan, tetapi dia tidur.",
+      "turn_id": 3
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "permintaan",
+        "pola": "P-O",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "P",
+            "kata": [
+              "Tolong",
+              "baca"
+            ],
+            "lemma": [
+              "tolong",
+              "baca"
+            ],
+            "pos": [
+              "verba",
+              "verba"
+            ]
+          },
+          {
+            "fungsi": "O",
+            "kata": [
+              "buku"
+            ],
+            "lemma": [
+              "buku"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_011",
+      "session_id": "permintaan_dan_batas_kosakata",
+      "text": "Tolong baca buku!",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": "Token tidak dikenal: mayur.",
+        "jenis_kalimat": "deklaratif",
+        "pola": null,
+        "status": "sebagian",
+        "unsur": []
+      },
+      "corpus_parser_status": "sebagian",
+      "gold_parser_status": "sebagian",
+      "gold_parser_verified": true,
+      "id": "gold_004",
+      "session_id": "permintaan_dan_batas_kosakata",
+      "text": "Aku makan mayur.",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P-O",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Anak"
+            ],
+            "lemma": [
+              "anak"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "makan"
+            ],
+            "lemma": [
+              "makan"
+            ],
+            "pos": [
+              "verba"
+            ]
+          },
+          {
+            "fungsi": "O",
+            "kata": [
+              "nasi"
+            ],
+            "lemma": [
+              "nasi"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_012",
+      "session_id": "pernyataan_dan_tanggapan",
+      "text": "Anak makan nasi.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Aku"
+            ],
+            "lemma": [
+              "aku"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "setuju"
+            ],
+            "lemma": [
+              "setuju"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_013",
+      "session_id": "pernyataan_dan_tanggapan",
+      "text": "Aku setuju.",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P-O",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Anak"
+            ],
+            "lemma": [
+              "anak"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "melihat"
+            ],
+            "lemma": [
+              "lihat"
+            ],
+            "pos": [
+              "verba"
+            ]
+          },
+          {
+            "fungsi": "O",
+            "kata": [
+              "ibu"
+            ],
+            "lemma": [
+              "ibu"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_014",
+      "session_id": "rujukan_ambigu_subjek_objek",
+      "text": "Anak melihat ibu.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Dia"
+            ],
+            "lemma": [
+              "dia"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "tidur"
+            ],
+            "lemma": [
+              "tidur"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": true,
+      "id": "gold_006",
+      "session_id": "rujukan_ambigu_subjek_objek",
+      "text": "Dia tidur.",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Anak"
+            ],
+            "lemma": [
+              "anak"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "makan"
+            ],
+            "lemma": [
+              "makan"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_019",
+      "session_id": "rantai_rujukan_pronominal",
+      "text": "Anak makan.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Dia"
+            ],
+            "lemma": [
+              "dia"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "tidur"
+            ],
+            "lemma": [
+              "tidur"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": true,
+      "id": "gold_005",
+      "session_id": "rantai_rujukan_pronominal",
+      "text": "Dia tidur.",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Dia"
+            ],
+            "lemma": [
+              "dia"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "datang"
+            ],
+            "lemma": [
+              "datang"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_015",
+      "session_id": "rantai_rujukan_pronominal",
+      "text": "Dia datang.",
+      "turn_id": 3
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Anak"
+            ],
+            "lemma": [
+              "anak"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "makan"
+            ],
+            "lemma": [
+              "makan"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_020",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "text": "Anak makan.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": "Subjek awal bukan frasa nomina/pronomina yang didukung.",
+        "jenis_kalimat": "deklaratif",
+        "pola": null,
+        "status": "tidak_cocok",
+        "unsur": []
+      },
+      "corpus_parser_status": "tidak_cocok",
+      "gold_parser_status": "tidak_cocok",
+      "gold_parser_verified": false,
+      "id": "gold_016",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "text": "Terima kasih.",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Dia"
+            ],
+            "lemma": [
+              "dia"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "tidur"
+            ],
+            "lemma": [
+              "tidur"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_021",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "text": "Dia tidur.",
+      "turn_id": 3
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "deklaratif",
+        "pola": "S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "S",
+            "kata": [
+              "Anak"
+            ],
+            "lemma": [
+              "anak"
+            ],
+            "pos": [
+              "nomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "makan"
+            ],
+            "lemma": [
+              "makan"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_022",
+      "session_id": "pertanyaan_lengkap_topik_baru",
+      "text": "Anak makan.",
+      "turn_id": 1
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "pertanyaan_alasan",
+        "pola": "K-S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "K",
+            "kata": [
+              "Mengapa"
+            ],
+            "lemma": [
+              "mengapa"
+            ],
+            "pos": [
+              "tanya"
+            ]
+          },
+          {
+            "fungsi": "S",
+            "kata": [
+              "kamu"
+            ],
+            "lemma": [
+              "kamu"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "tidur"
+            ],
+            "lemma": [
+              "tidur"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_017",
+      "session_id": "pertanyaan_lengkap_topik_baru",
+      "text": "Mengapa kamu tidur?",
+      "turn_id": 2
+    },
+    {
+      "actual_parser": {
+        "alasan": null,
+        "jenis_kalimat": "pertanyaan_alasan",
+        "pola": "K-S-P",
+        "status": "cocok",
+        "unsur": [
+          {
+            "fungsi": "K",
+            "kata": [
+              "Kenapa"
+            ],
+            "lemma": [
+              "kenapa"
+            ],
+            "pos": [
+              "tanya"
+            ]
+          },
+          {
+            "fungsi": "S",
+            "kata": [
+              "kamu"
+            ],
+            "lemma": [
+              "kamu"
+            ],
+            "pos": [
+              "pronomina"
+            ]
+          },
+          {
+            "fungsi": "P",
+            "kata": [
+              "datang"
+            ],
+            "lemma": [
+              "datang"
+            ],
+            "pos": [
+              "verba"
+            ]
+          }
+        ]
+      },
+      "corpus_parser_status": "cocok",
+      "gold_parser_status": "cocok",
+      "gold_parser_verified": false,
+      "id": "gold_018",
+      "session_id": "pertanyaan_lengkap_topik_baru",
+      "text": "Kenapa kamu datang?",
+      "turn_id": 3
+    }
+  ]
+}
