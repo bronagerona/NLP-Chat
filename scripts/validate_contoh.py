@@ -1,11 +1,14 @@
 """Validasi contoh kalimat terhadap kamus dan tokenizer proyek."""
 
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from src.tokenizer import tokenisasi
 
-ROOT = Path(__file__).resolve().parents[1]
 KAMUS_PATH = ROOT / "data" / "kamus.json"
 CONTOH_PATH = ROOT / "data" / "contoh_kalimat.json"
 
