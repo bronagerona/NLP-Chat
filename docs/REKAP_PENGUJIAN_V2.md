@@ -869,3 +869,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Setelah batch: **330/550 makna terisi, 220 null**; kamus tetap **550 lemma/12 POS**.
 - Tes frame diperbarui untuk mempertahankan status parsial ketika semantic role belum dapat ditentukan dan status lengkap ketika makna predikat `ada` tersedia.
 - GitHub Actions [46694346876](https://github.com/bronagerona/NLP-Chat/actions/runs/46694346876) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 7 — 3.5.8.7 (entri 331–380)
+
+- Diisi 50 makna untuk verba `dapat`, `hendak`, `istirahat`; adjektiva `khawatir`; nomina `siang` sampai `hari`, termasuk manusia, keluarga, pendidikan, tempat, alam, dan benda dasar.
+- Semua entri mempertahankan lemma dan POS yang sudah ada; hanya field `makna` yang diisi.
+- Setelah batch: **380/550 makna terisi, 170 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46694707977](https://github.com/bronagerona/NLP-Chat/actions/runs/46694707977) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
