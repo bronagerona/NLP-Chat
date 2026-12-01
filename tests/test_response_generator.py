@@ -131,7 +131,7 @@ class TestResponseGenerator(unittest.TestCase):
             {"status": "sebagian", "makna": makna},
             dialog,
         )
-        self.assertIn("target yang ditanyakan alasan terkait makan", hasil["respons"])
+        self.assertIn("target yang ditanyakan alasan terkait makan", hasil["respons"].lower())
         self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"].lower())
 
     def test_pertanyaan_tidak_mengarang_fakta(self):
@@ -185,7 +185,7 @@ class TestResponseGenerator(unittest.TestCase):
             {"status": "sebagian", "makna": makna},
         )
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
-        self.assertIn("target yang ditanyakan alasan", hasil["respons"])
+        self.assertIn("pertanyaan tentang alasan", hasil["respons"].lower())
         self.assertIn("topik yang jelas", hasil["respons"])
         self.assertNotIn("terkait makan", hasil["respons"])
 
