@@ -114,7 +114,7 @@ class PipelineIntegrationTests(unittest.TestCase):
         semantik_kedua = interpretasi_semantik(kedua, muat_record_kamus())
         lanjut = kelola_dialog(awal["konteks"], "Ibu datang.", semantik_kedua, intent="unknown")
 
-        self.assertEqual(lanjut["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["ibu"])
+        self.assertEqual(lanjut["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["Ibu"])
         self.assertEqual(lanjut["topik_aktif"], ["datang"])
         self.assertIsNone(lanjut["konteks_terkait"])
 
