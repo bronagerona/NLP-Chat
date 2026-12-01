@@ -772,3 +772,17 @@ Verifikasi final: GitHub Actions [46687877549](https://github.com/bronagerona/NL
 - GitHub Actions [46690068799](https://github.com/bronagerona/NLP-Chat/actions/runs/46690068799) — completed/success pada commit `1882d6b73f29cde0e80f3c659e641d2ae03d4a3b`: **398 tes lulus, 0 gagal**; kamus **550 lemma/12 POS**.
 - GitHub Actions Lexical Admission [46689794612](https://github.com/bronagerona/NLP-Chat/actions/runs/46689794612) — completed/success; laporan batch historis 50 kandidat seluruhnya terintegrasi dan tes admission/integrasi lulus.
 - Tidak ada perubahan jumlah lemma/POS, Knowledge Base/Retrieval, atau rilis/tag. Dataset semantik transisi masih ada untuk dibersihkan pada 3.5.7.5.
+
+
+## Pensiun mekanisme semantik leksikal terpisah — 3.5.7.5
+
+Audit dependensi dan hasil perubahan:
+
+- Semantic Interpreter runtime dan Semantic Frame v2 mengambil `makna` langsung dari record `data/kamus.json`; Semantic Frame tidak lagi mengimpor resolver semantik terpisah atau menghasilkan field sense.
+- Lexical Admission membaca record kanonis dan mewajibkan makna untuk lemma baru. Workflow batch tidak membutuhkan dataset makna terpisah.
+- Langkah `Validate lexical semantic dataset` dihapus dari `.github/workflows/ci.yml`; validasi kamus kanonis tetap berjalan.
+- Dihapus dari branch `main`: `data/semantik_leksikal_v2.json`, `schemas/semantik_leksikal_v2.schema.json`, `scripts/validate_lexical_semantics.py`, `src/lexical_semantics_v2.py`, dan `tests/test_lexical_semantics_v2.py`.
+- Tes integrasi kamus tidak lagi membaca dataset transisi; pengujian memeriksa jumlah 30 makna/520 null dan sampel gloss langsung dari record kamus.
+- Dokumen kebijakan sense, spesifikasi frame, dan keputusan kontrak diberi penanda eksplisit bahwa rancangan lama merupakan arsip nonaktif. Rekap dan catatan checklist mempertahankan rujukan lama hanya untuk audit historis.
+- GitHub Actions [46690819204](https://github.com/bronagerona/NLP-Chat/actions/runs/46690819204) — completed/success pada commit `c8aa788ba76822dc8121eb5b35a0a0e2a8a9783e`: **383 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
+- Tidak ada sumber kebenaran leksikal kedua yang tersisa pada runtime atau workflow aktif. KB/Retrieval tetap tidak disentuh.
