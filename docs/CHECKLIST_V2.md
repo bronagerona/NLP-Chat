@@ -539,8 +539,6 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 
 ### 8. Pengujian interaktif percakapan melalui Termux
 - [ ] 8.1 Tetapkan skenario uji percakapan sehari-hari untuk karakter simulasi suami-istri.
-  - Kriteria: skenario mencakup pembukaan percakapan, pertanyaan/tanggapan, permintaan, perubahan topik, konteks lintas giliran, salah paham/klarifikasi, dan percakapan multi-giliran; skenario hanya menetapkan situasi serta tujuan evaluasi, bukan kalimat jawaban yang harus diucapkan.
-- [ ] 8.1 Tetapkan skenario uji percakapan sehari-hari untuk karakter simulasi suami-istri.
   - [ ] 8.1.1 Susun matriks skenario kehidupan sehari-hari.
     - Kriteria: ada skenario pembukaan, rutinitas/aktivitas, pertanyaan dan tanggapan, permintaan, perubahan topik, kesinambungan referen, salah paham/klarifikasi, fragmen sosial, dan multi-giliran.
   - [ ] 8.1.2 Definisikan kondisi awal, tujuan uji, dan observasi lulus/gagal setiap skenario.
