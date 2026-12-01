@@ -35,3 +35,8 @@ Setiap sesi dijalankan berurutan melalui `Chatbot` dengan satu konteks sesi. Tes
 ## Pengujian isi respons
 
 Test perilaku percakapan memeriksa bahwa respons memuat isi semantik untuk pernyataan dan tanggapan, mempertahankan topik pada pertanyaan lanjutan tanpa mengarang fakta, mempertahankan penanda negasi, merealisasikan permintaan, serta meminta klarifikasi untuk masukan parsial. Penanda negasi sederhana dipertahankan secara eksplisit pada teks hasil generator.
+
+
+## Kesinambungan konteks
+
+Pengujian konteks memakai dua sesi korpus. Satu menguji penyelesaian rujukan pelaku `dia` dari subjek nominal `Anak` pada giliran sebelumnya bersama keterangan depan K-S-P. Satu lagi menguji topik pertanyaan lanjutan `baca` dan memastikan generator tidak mengarang jawaban faktual. Resolusi objek pronominal tetap di luar cakupan.

@@ -339,7 +339,7 @@ Pengujian ini mengukur kemampuan sistem memahami dan menanggapi percakapan baru,
 - [x] Uji variasi susunan kalimat dalam korpus melalui `Chatbot`; seluruh status parser dan semantik pada setiap giliran cocok dengan ekspektasi korpus, termasuk pola K-S-P, pertanyaan, negasi, majemuk, permintaan, dan token unknown.
 - [x] Uji respons untuk pernyataan, pertanyaan lanjutan berbasis topik, tanggapan, negasi, permintaan, dan klarifikasi melalui pipeline chatbot; respons dinilai dari isi semantik yang relevan, bukan pencocokan dialog baku.
 - [x] Pastikan penanda negasi pada frame semantik direalisasikan dalam teks klausa sederhana (misalnya `Aku tidak makan.` tetap memuat `tidak`), bukan hanya diberi label negatif; regresi unit dan pipeline lulus pada CI run `46602649818`.
-- [ ] Uji penggunaan pronomina dan kesinambungan topik antar-giliran sesuai kemampuan Dialog Manager.
+- [x] Uji rujukan pelaku pronominal pada giliran lanjutan (termasuk K-S-P) dan kesinambungan topik pada pertanyaan berikutnya; referen `dia` diselesaikan ke `Anak`, sedangkan pertanyaan tetap memakai topik `baca` tanpa mengarang fakta.
 - [ ] Uji bahwa sistem dapat membentuk respons dari frame semantik dan konteks, bukan mengambil jawaban dialog dari Knowledge Base.
 - [ ] Catat keberhasilan, kegagalan parser/semantik, ketepatan konteks, dan kualitas respons secara terpisah.
 - [ ] Tambahkan setiap kegagalan yang ditemukan sebagai kasus regresi.
