@@ -607,3 +607,41 @@ GitHub Actions [46666665163](https://github.com/bronagerona/NLP-Chat/actions/run
 - Tidak ada perubahan data/kamus.json (tetap 550 lema/12 POS), Parser, src/semantic_frame_v2.py, runtime chatbot, Knowledge Base/Retrieval, Dialog Manager, Response Generator, atau korpus gold. Tidak ada rilis/tag.
 
 **Penutupan teknis 3.5:** subbutir 3.5.1–3.5.3 memenuhi kriteria implementasi dan regresi pada CI. Status penutupan checklist menunggu CI dokumentasi/rekap dan checklist itu sendiri.
+
+
+## Koreksi implementasi makna leksikal — satu makna utama per lemma (butir 3.5)
+
+**Tanggal:** 2026-12-01  
+**Keputusan:** menggantikan rancangan multi-sense pada implementasi awal 3.5. Satu lemma kanonis memiliki tepat satu POS dan tepat satu makna utama yang paling lazim dalam percakapan. Tidak ada sense kedua, homonim paralel, kandidat sense, atau ambiguitas antar-sense. Gloss disusun sebagai rumusan internal; verifikasi KBBI/korpus tidak diwajibkan.
+
+### Perubahan kebijakan dan kontrak
+
+- `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md` ditulis ulang untuk menetapkan satu lemma → satu POS → satu makna utama.
+- `docs/SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md` dan `docs/KEPUTUSAN_KONTRAK_FRAME_V2.md` diberi addendum yang secara eksplisit mengesampingkan aturan multi-sense lama. Ambiguitas semantic role/reference tetap dimungkinkan; ambiguitas antar-sense tidak.
+- Data semantik tetap terpisah dari `data/kamus.json` dan tidak menggunakan Knowledge Base/Retrieval.
+
+### Schema dan validator
+
+- Dataset `data/semantik_leksikal_v2.json` kini menggunakan `schema_version: 2` dan record dengan satu objek `sense`, bukan array `senses`.
+- Schema `schemas/semantik_leksikal_v2.schema.json` mengunci objek sense tunggal dan tidak mensyaratkan katalog sumber atau status verifikasi.
+- `scripts/validate_lexical_semantics.py` menolak array multi-sense, lemma duplikat, lemma yang tidak ada di kamus, POS yang tidak cocok, ID yang tidak konsisten, dan gloss kosong. Mode `--require-complete` akan memeriksa cakupan 550/550 ketika pengisian selesai.
+- Dataset saat ini masih kosong (0/550). Ini berarti kontrak dan validator sudah diperbaiki, tetapi pengisian semua makna utama belum selesai.
+
+### Resolver dan frame
+
+- `src/lexical_semantics_v2.py` sekarang menyediakan `ambil_makna_utama(dataset, lemma, pos)`, yang mengambil satu objek sense langsung dari pasangan lemma/POS.
+- `src/semantic_frame_v2.py` menerima dataset semantik opsional dan dapat mengisi `sense_id`, `sense_status=selected`, dan `sense_gloss` langsung pada predikat. Tanpa data makna yang tersedia, status tetap `undetermined`; tidak ada `sense_candidates` atau status `ambiguous` untuk sense leksikal.
+- Pemanggilan frame dari runtime utama belum diaktifkan. Tidak ada integrasi Knowledge Base/Retrieval.
+
+### Pengujian dan CI
+
+- Tes validator mencakup dataset satu-sense valid, array multi-sense ditolak, lemma duplikat, POS nonkanonis, lemma tidak dikenal, gloss kosong, cakupan parsial, kontrak schema, dan kamus tetap 550 lemma/12 POS.
+- Tes resolver/frame mencakup lookup satu makna utama, POS tidak cocok, duplikasi ditolak, frame memilih sense utama, serta kontrol tanpa data yang tetap undetermined dan tidak ambiguous.
+- GitHub Actions [46674396007](https://github.com/bronagerona/NLP-Chat/actions/runs/46674396007) — completed/success; validasi kamus **550 lemma / 12 POS**, validasi makna utama sukses, **378 tes lulus, 0 gagal, 0 skip**.
+- Tes lokal tidak dijalankan; tidak ada klaim hasil lokal.
+
+### Status dan batas
+
+- Subbutir 3.5.1–3.5.5 telah ditangani sesuai keputusan koreksi dan CI.
+- Subbutir 3.5.6 belum selesai: seluruh 550 makna utama belum diisi. Pengisian akan dilakukan bertahap dalam batch kecil, dengan satu gloss per lemma dan validasi cakupan otomatis.
+- Tidak ada perubahan jumlah lemma/POS, Knowledge Base/Retrieval, korpus gold, atau rilis/tag.
