@@ -42,16 +42,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Artefak: `tests/data/anotasi_gold_v2.json` dan `docs/TINJAUAN_ANOTASI_GOLD_V2.md`.
   - Verifikasi: 2 tes integritas tambahan; GitHub Actions [46641824894](https://github.com/bronagerona/NLP-Chat/actions/runs/46641824894) completed/success, 335 tes lulus. Tes ini tidak mengukur akurasi sense/peran, resolusi konteks end-to-end, atau kesetiaan respons.
   - Batas: dataset tetap draf, bukan gold final; tidak ada perubahan runtime, kamus, data sense, KB/Retrieval, atau korpus sumber.
-- [ ] 2.2 Perluas subset gold secara terkurasi dari korpus percakapan menjadi contoh multi-giliran yang mewakili struktur, semantik, konteks, dan respons.
-  - [ ] 2.2.1 Inventarisasi seluruh 9 sesi/22 giliran dan petakan cakupan anotasi yang sudah ada.
-    - Kriteria: setiap giliran sumber terdaftar dengan session/turn ID, riwayat yang benar, label status sumber, dan kategori fenomena; enam record lama tidak dihitung ganda.
-  - [ ] 2.2.2 Tetapkan subset perluasan yang mencakup rantai multi-giliran dan fenomena prioritas.
-    - Kriteria: pilihan kasus mencakup struktur positif/negatif/parsial/unknown, ambiguitas, rujukan tunggal dan rantai, pesan pemutus konteks, perubahan topik, pertanyaan lanjutan, tanggapan, permintaan, serta koreksi bila tersedia di korpus; kasus yang tidak tersedia dinyatakan sebagai gap, bukan dibuat seolah-olah berasal dari korpus.
-  - [ ] 2.2.3 Anotasikan target frame, konteks, dan kriteria respons tanpa jawaban baku.
-    - Kriteria: satu record per giliran terpilih; target frame v2 mengikuti spesifikasi; parser observation dipisahkan dari target; riwayat sesuai urutan sesi; respons dinilai dengan kriteria makna/batas, bukan string template; ketidakpastian eksplisit.
-  - [ ] 2.2.4 Validasi integritas subset perluasan dan keterlacakan sumber.
-    - Kriteria: ID unik, teks/riwayat cocok dengan korpus, urutan giliran benar, struktur frame sesuai skema, status Parser tidak diklaim melebihi bukti aktual, dan tes tidak mengklaim akurasi kualitas.
-  - Kriteria penutupan 2.2: subbutir 2.2.1–2.2.4 selesai; subset multi-giliran terdokumentasi; tes integritas dan GitHub Actions lulus; tidak ada jawaban template atau perubahan runtime/kamus/KB.
+- [x] 2.2 Perluas subset gold secara terkurasi dari korpus percakapan menjadi contoh multi-giliran yang mewakili struktur, semantik, konteks, dan respons.
+  - [x] 2.2.1 Inventarisasi seluruh 9 sesi/22 giliran dan petakan cakupan anotasi yang sudah ada.
+    - Kriteria terpenuhi: seluruh pasangan session/turn tercatat tepat satu kali dengan teks dan riwayat sumber; enam record 2.1 diselaraskan ke lokasi korpus sebenarnya.
+  - [x] 2.2.2 Tetapkan subset perluasan yang mencakup rantai multi-giliran dan fenomena prioritas.
+    - Kriteria terpenuhi: 9 skenario mencakup pernyataan, negasi, klausa majemuk, parsial/unknown, pertanyaan objek/alasan, permintaan, tanggapan, rujukan tunggal/rantai/ambigu, pesan pemutus konteks, dan perubahan topik. Korpus tidak memiliki koreksi eksplisit; gap dicatat tanpa membuat data sumber palsu.
+  - [x] 2.2.3 Anotasikan target frame, konteks, dan kriteria respons tanpa jawaban baku.
+    - Kriteria terpenuhi: 22 record satu per giliran; target frame v2, konteks, dan kriteria respons dipisahkan; semua sense/peran yang belum berbukti tetap undetermined; respons berupa kriteria makna, bukan string template.
+  - [x] 2.2.4 Validasi integritas subset perluasan dan keterlacakan sumber.
+    - Kriteria terpenuhi: tes memeriksa ID unik, teks/riwayat dan urutan sesi, cakupan 22 giliran, struktur dasar frame, relasi klausa, dan status bukti Parser. Hanya enam record lama yang mengklaim verifikasi struktur Parser rinci; 16 record tambahan tidak mengklaim fungsi/pola Parser yang belum diuji.
+  - Bukti: dataset `tests/data/anotasi_gold_v2.json`; tinjauan `docs/TINJAUAN_ANOTASI_GOLD_V2.md`; CI kode [46644439444](https://github.com/bronagerona/NLP-Chat/actions/runs/46644439444) — 338 tes lulus, 0 gagal; CI dokumentasi [46644610717](https://github.com/bronagerona/NLP-Chat/actions/runs/46644610717) — completed/success.
+  - Batas: dataset tetap draf, bukan gold final. Koreksi eksplisit tidak ada di korpus; belum ada skor akurasi semantik, konteks, atau respons. Tidak ada perubahan runtime, kamus, data sense runtime, atau KB.
 - [ ] 2.3 Tetapkan pedoman anotasi dan lakukan pemeriksaan konsistensi antar-record.
   - Kriteria: satu pedoman yang konsisten; asal label dapat ditelusuri; kasus yang belum dapat diputuskan tetap ditandai belum ditentukan.
 - [ ] 2.4 Tetapkan baseline penilaian terpisah untuk Parser, frame semantik, konteks/rujukan, dan kesetiaan respons.
