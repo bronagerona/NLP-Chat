@@ -39,6 +39,44 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "S-P-O")
         self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["S", "P", "O"])
 
+    def test_valensi_transitif_tambahan_dengan_objek(self):
+        contoh = {
+            "Aku lihat buku.": "lihat",
+            "Aku tulis surat.": "tulis",
+            "Aku beli buku.": "beli",
+            "Aku ambil buku.": "ambil",
+            "Aku buka pintu.": "buka",
+            "Aku cari buku.": "cari",
+            "Aku buat kue.": "buat",
+            "Aku masak nasi.": "masak",
+            "Aku cuci baju.": "cuci",
+            "Aku kirim surat.": "kirim",
+            "Aku pilih buku.": "pilih",
+            "Aku tonton film.": "tonton",
+        }
+        for teks, verba in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+
+    def test_verba_intransitif_tetap_tidak_menerima_objek_langsung(self):
+        for teks in ("Aku tidur buku.", "Dia pergi rumah.", "Mereka datang nasi."):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "sebagian")
+                self.assertIsNone(hasil["pola"])
+                self.assertNotIn("O", [x["fungsi"] for x in hasil["unsur"]])
+
+    def test_verba_intransitif_dapat_membentuk_pola_sp(self):
+        for teks in ("Aku tidur.", "Dia datang.", "Mereka pulang."):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P")
+
     def test_pola_spk(self):
         hasil = self.analisis("Dia pergi sekarang.")
         self.assertEqual(hasil["status"], "cocok")
