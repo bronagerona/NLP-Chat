@@ -97,5 +97,14 @@ class ChatInterfaceTests(unittest.TestCase):
         self.assertIn("Sampai jumpa!", teks)
 
 
+    def test_kalimat_aktif_dan_pasif_setara_menghasilkan_respons_setara(self):
+        aktif = Chatbot().kirim("Aku tulis surat.")
+        pasif = Chatbot().kirim("Surat ditulis oleh aku.")
+        self.assertEqual(aktif["parser"], "cocok")
+        self.assertEqual(pasif["parser"], "cocok")
+        self.assertEqual(aktif["semantik"], "lengkap")
+        self.assertEqual(pasif["semantik"], "lengkap")
+        self.assertEqual(aktif["respons"], pasif["respons"])
+
 if __name__ == "__main__":
     unittest.main()
