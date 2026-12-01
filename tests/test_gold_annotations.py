@@ -40,12 +40,17 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
                 hasil = parse_teks(record["text"], KAMUS)
                 expected = record["expected"]
                 self.assertEqual(hasil["status"], expected["parser_status"])
-                klausa = expected["syntax"]["clauses"][0]
-                fungsi_gold = {
-                    item["syntactic_function"]
-                    for item in klausa.get("constituents", [])
-                }
-                fungsi_gold.add(klausa["predicate"]["syntactic_function"])
+                klausa_list = expected["syntax"].get("clauses", [])
+                fungsi_gold = set()
+                for klausa in klausa_list:
+                    fungsi_gold.update(
+                        item["syntactic_function"]
+                        for item in klausa.get("constituents", [])
+                    )
+                    if klausa.get("predicate") is not None:
+                        fungsi_gold.add(
+                            klausa["predicate"]["syntactic_function"]
+                        )
                 fungsi_aktual = {
                     item["fungsi"] for item in hasil.get("unsur", [])
                 }
@@ -54,11 +59,16 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
     def test_peran_semantik_yang_belum_disepakati_tidak_dijadikan_gold(self):
         for record in GOLD["records"]:
             with self.subTest(record=record["id"]):
-                klausa_sintaksis = record["expected"]["syntax"]["clauses"][0]
-                unsur = list(klausa_sintaksis.get("constituents", []))
-                argumen = record["expected"]["semantic"]["clauses"][0].get(
-                    "arguments", []
-                )
+                unsur = [
+                    item
+                    for klausa in record["expected"]["syntax"].get("clauses", [])
+                    for item in klausa.get("constituents", [])
+                ]
+                argumen = [
+                    item
+                    for klausa in record["expected"]["semantic"].get("clauses", [])
+                    for item in klausa.get("arguments", [])
+                ]
                 for item in unsur + argumen:
                     self.assertIsNone(item["semantic_role_candidate"])
                     self.assertEqual(item["role_status"], "belum_ditentukan")
@@ -79,9 +89,8 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
         unknown = next(
             item for item in GOLD["records"] if item["id"] == "gold_004"
         )
-        unresolved = unknown["expected"]["syntax"]["clauses"][0][
-            "unresolved_tokens"
-        ][0]
+        self.assertEqual(unknown["expected"]["syntax"]["clauses"], [])
+        unresolved = unknown["expected"]["syntax"]["unresolved_tokens"][0]
         self.assertEqual(unresolved["surface"], "mayur")
         self.assertEqual(unresolved["status"], "unknown_leksikal")
         self.assertEqual(
