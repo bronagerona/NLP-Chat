@@ -110,6 +110,15 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
     def test_lookup_pos_tidak_kanonis_tidak_memilih_makna(self):
         self.assertIsNone(ambil_makna_utama(self.valid, "makan", "nomina"))
 
+    def test_batch_pertama_memuat_30_lemma_kanonis_dengan_satu_makna(self):
+        data = json.loads((ROOT / "data" / "semantik_leksikal_v2.json").read_text(encoding="utf-8"))
+        kamus = json.loads((ROOT / "data" / "kamus.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(data["lexemes"]), 30)
+        self.assertEqual([item["lemma"] for item in data["lexemes"]], list(kamus)[:30])
+        self.assertEqual(validasi_dataset(data, kamus), [])
+        self.assertTrue(all(isinstance(item.get("sense"), dict) for item in data["lexemes"]))
+        self.assertTrue(all("senses" not in item for item in data["lexemes"]))
+
 
 if __name__ == "__main__":
     unittest.main()
