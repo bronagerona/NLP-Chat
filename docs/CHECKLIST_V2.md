@@ -26,8 +26,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [x] 1.3 Putuskan granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal.
   - Keputusan dicatat di [KEBIJAKAN_SENSE_LEKSIKAL_V2.md](KEBIJAKAN_SENSE_LEKSIKAL_V2.md): identitas lema/POS merujuk tepat ke kamus; lexeme/sense memakai ID stabil; satu lema dapat memiliki banyak sense; homonim dapat dipisah bila terbukti; gloss diparafrasekan; KBBI Daring menjadi rujukan leksikografis utama dan Koin/korpus menjadi bukti penggunaan.
   - Kriteria terpenuhi: granularitas sense, status `draft/reviewed/verified/rejected/deprecated`, ambiguitas, hierarki sumber, dan jejak bukti ditetapkan. Hanya sense `verified` boleh dipakai runtime.
-- [ ] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
-  - Kriteria: informasi dari parser tidak hilang; sintaksis, peran semantik, dan rujukan wacana terpisah.
+- [x] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
+  - Keputusan dicatat di [KEPUTUSAN_KONTRAK_FRAME_V2.md](KEPUTUSAN_KONTRAK_FRAME_V2.md): frame berbasis daftar klausa; predicate/arguments/adjuncts/features terpisah; relasi klausa terarah; status parse dan semantik independen; unknown, negasi/scope, modalitas, aspek/waktu, kuantifikasi, rujukan, dan ketidakpastian dipertahankan.
+  - Kriteria terpenuhi: fungsi sintaksis, peran semantik, dan rujukan wacana terpisah; nilai null/empty/unknown/ambiguous dibedakan; field yang belum didukung Parser tidak ditebak. Implementasi dan migrasi belum dimulai.
 - [ ] 1.5 Putuskan strategi kompatibilitas dan migrasi frame v1 ke v2.
   - Kriteria: adapter atau migrasi bertahap dijelaskan; perilaku lama yang masih dipakai tidak rusak.
 - [ ] 1.6 Revisi dan sahkan dokumen rancangan frame serta skema leksikal-semantic sebagai spesifikasi implementasi.
@@ -122,6 +123,7 @@ Bagian ini adalah arsip, bukan antrean. Status selesai berikut didukung oleh dok
 - Checklist v2 dan rekap pengujian v2 dibuat terpisah; tidak membuat Tahap 20.
 - Keputusan desain taksonomi peran semantik butir 1.2 diselesaikan; rincian dan batas penetapan ada di `docs/TAKSONOMI_PERAN_SEMANTIK_V2.md`.
 - Kebijakan identitas lema, granularitas sense, gloss, sumber bukti, dan status verifikasi butir 1.3 diselesaikan; rinciannya ada di `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md`.
+- Kontrak frame semantik v2 butir 1.4 diputuskan; rinciannya ada di `docs/KEPUTUSAN_KONTRAK_FRAME_V2.md`.
 - Baseline awal dan audit baca-saja arsitektur/pipeline/kamus diselesaikan; laporan ada di `docs/AUDIT_PENGEMBANGAN_V2.md`.
 - Isolasi Knowledge Base/Retrieval dari runtime percakapan, termasuk sapaan awal, diselesaikan dan diberi tes guard; modul/data KB dipertahankan sebagai legacy nonaktif.
 - Protokol evaluasi kualitas disusun; belum ada skor kualitas yang diklaim.
