@@ -42,6 +42,16 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("Dia tidur.")
         self.assertIn("Anak tidur", hasil["respons"])
 
+    def test_rujukan_dia_tidak_ditebak_setelah_dua_entitas_nominal(self):
+        bot = Chatbot()
+        pertama = bot.kirim("Anak melihat ibu.")
+        self.assertEqual(pertama["parser"], "cocok")
+        kedua = bot.kirim("Dia tidur.")
+        self.assertEqual(kedua["semantik"], "lengkap")
+        self.assertNotIn("Anak tidur", kedua["respons"])
+        self.assertNotIn("Ibu tidur", kedua["respons"])
+        self.assertIn("Dia tidur", kedua["respons"])
+
     def test_pertanyaan_umum_diproses_tanpa_retrieval_pengetahuan(self):
         hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
         self.assertEqual(hasil["intent"], "pertanyaan")
