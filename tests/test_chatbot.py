@@ -26,6 +26,18 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["intent"], "pertanyaan")
         self.assertIn("jelaskan", hasil["respons"])
 
+    def test_pertanyaan_tentang_proyek_dijawab_dengan_sumber(self):
+        hasil = Chatbot().kirim("Apa itu NLP-Chat?")
+        self.assertEqual(hasil["pengetahuan"], "ditemukan")
+        self.assertIn("rule-based", hasil["respons"])
+        self.assertIn("Sumber: README.md", hasil["respons"])
+
+    def test_pertanyaan_di_luar_basis_pengetahuan_tidak_dijawab(self):
+        hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
+        self.assertEqual(hasil["pengetahuan"], "tidak_ditemukan")
+        self.assertNotIn("Jakarta", hasil["respons"])
+        self.assertIn("belum memiliki informasi", hasil["respons"])
+
     def test_pesan_kosong_tidak_menambah_giliran(self):
         bot = Chatbot()
         hasil = bot.kirim("   ")
