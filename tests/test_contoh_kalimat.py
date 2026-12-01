@@ -1,9 +1,20 @@
+import json
 import unittest
+from pathlib import Path
 
 from scripts.validate_contoh import validasi_contoh
 
 
 class ValidasiContohTests(unittest.TestCase):
+    def test_data_contoh_proyek_valid(self):
+        root = Path(__file__).resolve().parents[1]
+        with (root / "data" / "kamus.json").open(encoding="utf-8") as file:
+            kamus = json.load(file)
+        with (root / "data" / "contoh_kalimat.json").open(encoding="utf-8") as file:
+            contoh = json.load(file)
+        self.assertEqual(validasi_contoh(kamus, contoh), [])
+        self.assertEqual(len(contoh), 64)
+
     def test_contoh_valid_diterima(self):
         masalah = validasi_contoh(
             {"saya": "pronomina"},
