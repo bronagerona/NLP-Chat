@@ -1138,3 +1138,14 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Tes diperluas pada tests/test_social_fragment.py dan tes intent/Chatbot yang terkait.
 - CI akhir: [46763696318](https://github.com/bronagerona/NLP-Chat/actions/runs/46763696318) — completed/success; 431 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
 - Batas: hanya tiga bentuk yang dikenali secara eksplisit: "Terima kasih", "Maaf", dan "Permisi". Tidak ada generalisasi ke semua fragmen sosial dan tidak ada realisasi dialog balasan.
+
+## Pengenalan fragmen sosial perpisahan — 6.3.4 (2026-12-02)
+
+- Parser mengenali dua konstruksi perpisahan secara eksplisit: "Sampai jumpa." dengan pasangan lemma/POS sampai/preposisi + jumpa/verba, serta "Selamat tinggal." dengan selamat/interjeksi + tinggal/verba.
+- Keduanya memakai pola FRAGMEN-SOSIAL tanpa unsur S/P/O/K dan tanpa klausa rekaan. Bukti leksikal lemma/POS diteruskan sebagai metadata.
+- Semantic Interpreter memetakan kedua konstruksi ke fungsi ungkapan_perpisahan. Intent tetap fragmen_sosial, sedangkan Chatbot tidak menghasilkan balasan karakter (respons=None).
+- Kontrol negatif mencakup urutan terbalik, token tambahan, token unknown, dan tanda tanya. Regresi memeriksa tiga jenis fragmen sosial sebelumnya serta klausa, pertanyaan, perintah, dan permintaan.
+- Seluruh lema/POS sudah tersedia di kamus: sampai/preposisi, jumpa/verba, selamat/interjeksi, tinggal/verba. Tidak ada perubahan kamus (550 lemma/12 POS) atau KB/Retrieval.
+- Tes: tests/test_social_fragment.py.
+- CI akhir: [46764138510](https://github.com/bronagerona/NLP-Chat/actions/runs/46764138510) — completed/success; 431 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Batas: hanya dua konstruksi perpisahan tersebut yang dikenali; belum ada generalisasi ke semua ungkapan perpisahan dan tidak ada respons karakter yang dihasilkan.
