@@ -337,6 +337,95 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(berjumpa_objek["status"], "sebagian")
         self.assertNotIn("O", [bagian["fungsi"] for bagian in berjumpa_objek["unsur"]])
 
+    def test_batch_c1_konstruksi_eksistensial_ada(self):
+        tanpa_keterangan = self.analisis("Ada buku.")
+        self.assertEqual(tanpa_keterangan["status"], "cocok")
+        self.assertEqual(tanpa_keterangan["pola"], "P-S")
+        self.assertEqual(tanpa_keterangan["jenis_kalimat"], "eksistensial")
+
+        dengan_keterangan = self.analisis("Ada buku di meja.")
+        self.assertEqual(dengan_keterangan["status"], "cocok")
+        self.assertEqual(dengan_keterangan["pola"], "P-S-K")
+        self.assertEqual([bagian["fungsi"] for bagian in dengan_keterangan["unsur"]], ["P", "S", "K"])
+
+        tanpa_nomina = self.analisis("Ada di meja.")
+        self.assertEqual(tanpa_nomina["status"], "sebagian")
+
+    def test_batch_c1_naik_turun_intransitif_dengan_keterangan(self):
+        contoh = {
+            "Aku naik.": ("S-P", "naik"),
+            "Aku naik ke rumah.": ("S-P-K", "naik"),
+            "Aku turun.": ("S-P", "turun"),
+            "Aku turun ke rumah.": ("S-P-K", "turun"),
+        }
+        for teks, (pola, lemma) in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], pola)
+                self.assertEqual(hasil["unsur"][1]["lemma"], [lemma])
+
+        # NP jalur seperti 'tangga' belum diputuskan sebagai objek langsung.
+        self.assertEqual(self.analisis("Aku naik tangga.")["status"], "sebagian")
+        self.assertEqual(self.analisis("Aku turun tangga.")["status"], "sebagian")
+
+    def test_batch_c1_tinggal_dan_selesai_dengan_valensi_turunan(self):
+        contoh_intransitif = {
+            "Aku tinggal.": ("S-P", "tinggal"),
+            "Aku tinggal di rumah.": ("S-P-K", "tinggal"),
+            "Kerja selesai.": ("S-P", "selesai"),
+        }
+        for teks, (pola, lemma) in contoh_intransitif.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], pola)
+                self.assertEqual(hasil["unsur"][1]["lemma"], [lemma])
+
+        turunan = {
+            "Aku meninggalkan rumah.": "tinggal",
+            "Aku menyelesaikan kerja.": "selesai",
+        }
+        for teks, lemma in turunan.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [lemma])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+
+        pasif = {
+            "Rumah ditinggalkan oleh aku.": "tinggal",
+            "Kerja diselesaikan oleh aku.": "selesai",
+        }
+        for teks, lemma in pasif.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-A")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [lemma])
+                self.assertEqual(hasil.get("suara"), "pasif")
+
+        self.assertEqual(self.analisis("Aku tinggal rumah.")["status"], "sebagian")
+        self.assertEqual(self.analisis("Kerja menyelesaikan.")["status"], "sebagian")
+
+    def test_batch_c1_dapat_makna_memperoleh_vs_modal(self):
+        contoh = {
+            "Aku dapat uang.": "dapat",
+            "Aku mendapat uang.": "dapat",
+        }
+        for teks, lemma in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [lemma])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+
+        modal = self.analisis("Aku dapat tidur.")
+        self.assertEqual(modal["status"], "sebagian")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in modal["unsur"]])
+
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
             return {"kata": kata, "lemma": kata, "pos": pos}
