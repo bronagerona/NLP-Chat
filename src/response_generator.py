@@ -67,7 +67,7 @@ def _klarifikasi(makna):
     if not makna.get("predikat") or not _frasa_predikat(makna.get("predikat")):
         kurang.append(_NAMA_PERAN["predikat"])
     if kurang:
-        return "Saya belum mengenali " + " dan ".join(kurang) + ". Bisa lengkapi bagian itu?"
+        return "Saya belum mengenali " + " dan ".join(kurang) + ". Bisa jelaskan bagian itu?"
     return "Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?"
 
 
