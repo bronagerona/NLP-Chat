@@ -553,8 +553,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: skenario dapat dijalankan interaktif dengan input bebas; tidak ada dialog bank, skrip percakapan, template, atau fallback kalimat siap pakai.
     - Bukti: dokumen mencakup aturan input bebas, prasyarat CI sukses, larangan mengedit di Termux, pencatatan hasil aktual, alur bug kembali ke GitHub, dan batas belum adanya integrasi karakter/world state. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.4. Ini protokol, bukan hasil uji interaktif.
 - [ ] 8.2 Audit dan siapkan cara menjalankan NLP-Chat secara interaktif di Termux setelah CI kode terkait lulus.
-  - [ ] 8.2.1 Audit entry point terminal dan pilih jalur yang benar untuk percakapan.
+  - [x] 8.2.1 Audit entry point terminal dan pilih jalur yang benar untuk percakapan.
     - Kriteria: bedakan jalur analisis morfologi dari jalur Chatbot percakapan; perintah menjalankan dipastikan dari struktur modul aktual.
+    - Bukti: runner percakapan adalah `python -m src.chat_interface`; `python main.py` hanya jalur diagnostik tokenisasi/leksikal/morfologi. Tes antarmuka mencakup beberapa pesan, reset, keluar, EOF, dan error. Laporan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.2.1. Belum diuji pada perangkat Termux.
   - [ ] 8.2.2 Audit prasyarat runtime dan dependensi.
     - Kriteria: versi Python, dependensi eksternal, struktur repository, dan file kamus yang dibutuhkan dicatat berdasarkan CI/kode; jangan mengarang kebutuhan paket.
   - [ ] 8.2.3 Dokumentasikan langkah persiapan, mulai, reset, dan berhenti.
