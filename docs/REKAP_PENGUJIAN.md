@@ -153,3 +153,11 @@ Tahap Optimasi dan Rilis yang sebelumnya bernomor 15 digeser menjadi **Tahap 16*
 
 
 **Status Tahap 15: selesai untuk implementasi awal.** Knowledge Base terpisah dari kamus menyimpan tiga record bersumber tentang proyek. Retrieval menggunakan tokenisasi, normalisasi, overlap kata kunci, ambang skor, dan penanganan hasil ambigu. Chatbot menyampaikan jawaban bersama path sumber, meminta klarifikasi untuk hasil ambigu, dan tidak mengarang jawaban saat pengetahuan tidak ditemukan. Sebanyak 13 test khusus Knowledge Base/Retrieval dan dua test integrasi chatbot termasuk dalam total 268 test yang lulus pada CI commit `aa52788` (workflow run `46588582724`). Pencarian sinonim, parafrasa, dan pengetahuan umum masih di luar cakupan awal.
+
+## Pembaruan Tahap 16 — Pemisahan Knowledge Base dari mesin percakapan
+
+Keputusan arsitektur terbaru menetapkan Knowledge Base hanya boleh digunakan untuk sapaan/pembuka awal; percakapan setelahnya harus diproses oleh sistem NLP. Implementasi chatbot kini tidak memuat Knowledge Base dan tidak memanggil Knowledge Retrieval untuk intent pertanyaan. Response Generator juga tidak lagi menerima hasil retrieval sebagai argumen. Modul dan data Knowledge Base/Retrieval tetap dipertahankan secara terpisah, tidak dihapus.
+
+Test integrasi chatbot telah diubah: pertanyaan tentang informasi proyek tidak lagi dijawab dengan mengambil record Knowledge Base, dan pertanyaan umum tidak memanggil jalur retrieval. Perilaku lama yang mengharapkan jawaban bersumber dari Knowledge Base tidak lagi menjadi bagian dari pipeline percakapan.
+
+**Verifikasi:** 268 test lulus pada CI commit `94b0245f7d7fc1434a48a9fdc8415533b9269c8d`, workflow run `46594184412` (`completed / success`). Kamus tidak diubah. Response Generator masih menggunakan template dasar untuk intent; pembentukan respons komposisional dari frame semantik dan konteks dialog masih menjadi pekerjaan Tahap 16 yang belum selesai.
