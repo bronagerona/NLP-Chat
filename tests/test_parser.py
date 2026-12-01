@@ -1,6 +1,6 @@
-import json
 import unittest
-from pathlib import Path
+
+from main import muat_kamus
 
 from src.parser import (
     _VERBA_INTRANSITIF_DASAR,
@@ -14,14 +14,11 @@ from src.lexical_analyzer import analisis_leksikal
 from src.morphological_analyzer import analisis_morfologi
 
 
-KAMUS_PATH = Path(__file__).resolve().parents[1] / "data" / "kamus.json"
-
 
 class ParserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with KAMUS_PATH.open("r", encoding="utf-8") as file:
-            cls.kamus = json.load(file)
+        cls.kamus = muat_kamus()
 
     def analisis(self, teks):
         return parse_teks(teks, self.kamus)
