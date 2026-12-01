@@ -171,6 +171,49 @@ class ParserTests(unittest.TestCase):
         self.assertNotEqual(hasil["jenis_kalimat"], "perintah_langsung")
         self.assertNotEqual(hasil["status"], "cocok")
 
+    def test_majemuk_setara_dan(self):
+        hasil = self.analisis("Aku makan dan dia minum.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "MAJEMUK")
+        self.assertEqual(hasil["jenis_kalimat"], "majemuk_setara")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "penambahan")
+        self.assertEqual([k["pola"] for k in hasil["klausa"]], ["S-P", "S-P"])
+
+    def test_majemuk_setara_atau(self):
+        hasil = self.analisis("Aku makan atau dia minum?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "majemuk_setara")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "pilihan")
+
+    def test_majemuk_setara_tetapi_dengan_koma(self):
+        hasil = self.analisis("Aku makan, tetapi dia tidur.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "majemuk_setara")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "pertentangan")
+
+    def test_majemuk_bertingkat_sebab(self):
+        hasil = self.analisis("Aku tidur karena aku sakit.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "majemuk_bertingkat")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "sebab")
+
+    def test_majemuk_bertingkat_syarat_jika(self):
+        hasil = self.analisis("Jika kamu datang, aku pergi.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "majemuk_bertingkat")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "syarat")
+
+    def test_majemuk_bertingkat_syarat_kalau(self):
+        hasil = self.analisis("Kalau kamu datang, aku pergi.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "majemuk_bertingkat")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "syarat")
+
+    def test_konjungsi_tanpa_dua_klausa_tidak_dipaksakan_cocok(self):
+        hasil = self.analisis("Aku makan dan.")
+        self.assertNotEqual(hasil["status"], "cocok")
+        self.assertIsNone(hasil["pola"])
+
     def test_input_bukan_urutan_ditolak(self):
         with self.assertRaises(TypeError):
             parse("Aku tidur.")
