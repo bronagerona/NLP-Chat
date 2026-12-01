@@ -3,7 +3,7 @@
 from collections.abc import Mapping, Sequence
 
 
-_NEGATOR_VERBAL = {"tidak", "belum"}
+_NEGATOR_VERBAL = {"tidak", "tak", "belum"}
 _VERBA_TRANSITIF_DASAR = {"baca", "bawa"}
 
 
