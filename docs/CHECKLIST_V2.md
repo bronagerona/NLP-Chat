@@ -372,7 +372,18 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 
 ### 6. Perluasan Parser dan Morphological Analyzer berbasis bukti korpus
 - [ ] 6.1 Audit kegagalan Parser pada korpus dan petakan pola yang belum didukung.
-  - Kriteria: inventaris mencakup frasa nomina kompleks, pewatas, numeralia, preposisi, inversi, klausa bertingkat, pasif, pertanyaan, elipsis, dan fragmen.
+  - [ ] 6.1.1 Inventarisasi hasil Parser untuk seluruh 22 giliran pada 9 sesi korpus.
+    - Kriteria: setiap giliran memiliki teks sumber, hasil aktual Parser (status, pola, jenis kalimat, unsur, alasan), status korpus, serta identitas sesi/giliran; hasil Parser langsung dibedakan dari status semantik/Chatbot.
+  - [ ] 6.1.2 Kelompokkan pola yang sudah didukung, parsial, dan tidak cocok.
+    - Kriteria: setiap record diklasifikasikan menurut struktur yang benar-benar diuji; record dengan label status cocok tetapi belum memiliki verifikasi struktur Parser rinci tidak dihitung sebagai bukti pola/akurasi struktur.
+  - [ ] 6.1.3 Audit cakupan kategori sintaksis prioritas.
+    - Kriteria: matriks mencakup frasa nomina kompleks dan pewatas, numeralia/kuantitas, frasa preposisional, inversi/K-S-P, klausa majemuk setara dan bertingkat, pasif, pertanyaan (subjek/objek/waktu/tempat/arah/alasan/cara/jumlah/ya-tidak), elipsis, dan fragmen/tanggapan sosial.
+    - Setiap kategori diberi status: didukung dan dibuktikan, didukung terbatas, parsial, belum didukung, atau belum dapat dinilai dari korpus; sertakan contoh yang benar-benar ada dan gap contoh bila tidak ada.
+  - [ ] 6.1.4 Pisahkan penyebab kegagalan Parser dari masalah kosakata/morfologi dan batas korpus.
+    - Kriteria: token OOV/hasil morfologi unknown tidak dicatat sebagai kegagalan aturan sintaksis murni; pola sintaksis yang tidak didukung, bukti input yang tidak cukup, dan ketiadaan contoh korpus dibedakan dengan alasan.
+  - [ ] 6.1.5 Dokumentasikan audit dan rekomendasi prioritas tanpa mengubah runtime.
+    - Kriteria: laporan memuat seluruh 22 hasil aktual, matriks kategori, contoh dan alasan per gap, keterbatasan anotasi, serta urutan rekomendasi yang tidak melompati antrean. Tidak ada perubahan Parser, Morphological Analyzer, kamus, atau KB/Retrieval pada 6.1.
+  - Kriteria induk: inventaris mencakup frasa nomina kompleks, pewatas, numeralia, preposisi, inversi, klausa bertingkat, pasif, pertanyaan, elipsis, dan fragmen.
 - [ ] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
   - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, dan alasan kegagalan.
   - [ ] 6.2.1 Perbaiki analisis bentuk `memakan` yang salah memilih lema `akan`.
