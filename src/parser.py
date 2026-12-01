@@ -228,10 +228,15 @@ def parse(hasil_morfologi):
 
     # Simpan jenis tanda baca akhir sebelum dikeluarkan dari unsur sintaksis.
     tanda_akhir = None
-    while items and _bukan_kata(items[-1]):
+    if items and _bukan_kata(items[-1]):
         tanda_akhir = _token(items[-1])
         items.pop()
     pertanyaan = tanda_akhir == "?"
+
+    # Hanya satu tanda baca penutup yang didukung. Jangan diam-diam
+    # membuang koma/tanda baca tambahan di akhir kalimat.
+    if items and _bukan_kata(items[-1]):
+        return _hasil("sebagian", alasan="Rangkaian tanda baca akhir belum didukung.")
 
     majemuk = _parse_majemuk(items, tanda_akhir)
     if majemuk is not None:
