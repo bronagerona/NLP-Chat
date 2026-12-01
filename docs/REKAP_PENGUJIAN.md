@@ -9,8 +9,8 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `72a50c56c86202e03636e23fbc375d9318729384` |
-| Workflow run | [46602835381](https://github.com/bronagerona/NLP-Chat/actions/runs/46602835381) |
+| Commit yang diuji | `ee96a334cc96c8c5d371288e23b7801f891c3ba3` |
+| Workflow run | [46605222084](https://github.com/bronagerona/NLP-Chat/actions/runs/46605222084) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
 | Unit test | **278 lulus** |
@@ -268,4 +268,4 @@ Temuan utama:
 - Korpus percakapan bebas yang ada berisi lima sesi dan sebelas giliran; hasilnya tidak membuktikan percakapan tanpa batas.
 - Ditemukan dokumentasi kedaluwarsa: `docs/MORFOLOGI.md` masih menyebut 500 lema, sedangkan `docs/PARSER.md` dan catatan historis rekap menyebut 22 verba belum diklasifikasikan. Koreksi dokumentasi dicatat sebagai pekerjaan checklist terpisah dan belum dilakukan.
 
-Audit ini tidak menambah atau mengubah test method dan tidak mengubah kode maupun kamus. Karena itu, angka **278 test lulus** tetap merupakan snapshot CI terverifikasi terakhir pada commit `72a50c56c86202e03636e23fbc375d9318729384`, workflow run [46602835381](https://github.com/bronagerona/NLP-Chat/actions/runs/46602835381). Workflow CI untuk commit dokumentasi audit dijalankan terpisah; kelulusannya tidak boleh disamakan dengan penambahan cakupan pengujian.
+Audit ini tidak menambah atau mengubah test method dan tidak mengubah kode maupun kamus. GitHub Actions pada commit `ee96a334cc96c8c5d371288e23b7801f891c3ba3`, workflow run [46605222084](https://github.com/bronagerona/NLP-Chat/actions/runs/46605222084), berstatus **completed / success**: validasi kamus lulus dan **278 test lulus, 0 gagal**. Ini memverifikasi regresi yang sudah ada; audit dokumentasi tidak menambah cakupan test.
