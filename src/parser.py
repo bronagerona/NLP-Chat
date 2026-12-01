@@ -233,17 +233,17 @@ def parse(hasil_morfologi):
         items.pop()
     pertanyaan = tanda_akhir == "?"
 
+    if not items:
+        return _hasil("tidak_cocok", alasan="Kalimat tidak memiliki token kata.")
+
     # Hanya satu tanda baca penutup yang didukung. Jangan diam-diam
     # membuang koma/tanda baca tambahan di akhir kalimat.
-    if items and _bukan_kata(items[-1]):
+    if _bukan_kata(items[-1]):
         return _hasil("sebagian", alasan="Rangkaian tanda baca akhir belum didukung.")
 
     majemuk = _parse_majemuk(items, tanda_akhir)
     if majemuk is not None:
         return majemuk
-
-    if not items:
-        return _hasil("tidak_cocok", alasan="Kalimat tidak memiliki token kata.")
 
     # Token tanda baca di tengah kalimat dan token unknown tidak boleh
     # dilewati agar parser tidak membentuk struktur palsu.
