@@ -179,8 +179,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Tes: `tests/test_main_dictionary_loader.py` memastikan 550 record tepat tiga field, 30 makna non-null, 520 null, dan kesamaan POS/gloss terhadap seluruh 30 data asal; proyeksi pipeline hanya lemma/POS.
       - CI: [46688658579](https://github.com/bronagerona/NLP-Chat/actions/runs/46688658579) — completed/success; 396 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS; validasi data transisi sukses.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Migrasi data kamus kanonis dan 30 makna — 3.5.7.3”.
-    - [ ] 3.5.7.4 Hubungkan Semantic Interpreter dan Lexical Admission ke kamus tunggal.
-      - Kriteria: Semantic Interpreter/Frame mengambil makna dari field `makna` pada record lemma yang dikenali; Lexical Admission untuk entri baru mewajibkan lemma, satu POS kanonis, dan satu makna utama nonkosong dalam satu record; kandidat yang sudah identik tetap dilaporkan sudah terintegrasi; makna tidak ditulis ke dataset terpisah.
+    - [x] 3.5.7.4 Hubungkan Semantic Interpreter dan Lexical Admission ke kamus tunggal.
+      - Kriteria terpenuhi: Semantic Interpreter runtime menerima record kamus dan mengambil makna langsung untuk lemma/POS yang cocok; Semantic Frame v2 juga membaca field `makna` langsung dari record, tanpa sense ID/status/gloss terpisah; nilai makna yang belum tersedia tetap null dan tidak ditebak.
+      - Lexical Admission mewajibkan makna utama nonkosong untuk lemma baru; kandidat yang sudah ada dengan POS sama tetap dilaporkan sudah terintegrasi tanpa memerlukan pengisian ulang; kandidat dengan makna yang bertentangan ditolak; makna tidak ditulis ke dataset terpisah.
+      - Tes: Semantic Interpreter menguji makna pada peran/predikat; Semantic Frame menguji lookup record langsung dan tidak lagi menghasilkan field sense; Lexical Admission menguji makna wajib, kecocokan/konflik makna, duplikasi, serta batch lama 50 kandidat.
+      - CI kode: [46690068799](https://github.com/bronagerona/NLP-Chat/actions/runs/46690068799) — completed/success; 398 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
+      - CI Lexical Admission: [46689794612](https://github.com/bronagerona/NLP-Chat/actions/runs/46689794612) — completed/success; batch kandidat lama 50/50 terintegrasi dan tes admission/integrasi lulus.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Integrasi Semantic Interpreter dan Lexical Admission ke kamus tunggal — 3.5.7.4”.
     - [ ] 3.5.7.5 Pensiunkan mekanisme semantik terpisah setelah audit dependensi dan migrasi.
       - Kriteria: tidak ada runtime, skrip, workflow, dokumentasi aktif, atau tes yang masih bergantung pada `data/semantik_leksikal_v2.json`, schema, validator, atau resolver terpisah; dependensi yang sah telah dipindahkan; artefak lama dan tes khususnya dihapus atau diarsipkan secara eksplisit tanpa menyisakan sumber kebenaran kedua.
     - [ ] 3.5.7.6 Tambahkan tes pemisahan field, kompatibilitas, dan regresi penuh.
