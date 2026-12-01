@@ -1,5 +1,17 @@
 # Keputusan Kontrak Frame Semantik v2
 
+## Addendum kontrak makna utama — 2026-12-01
+
+Koreksi ini mengesampingkan field dan contoh sense lama yang mengizinkan multi-sense:
+- Predicate memakai `sense_id`, `sense_status` (`selected` atau `undetermined`), dan `sense_gloss`.
+- `sense_candidates[]` dihapus dari predicate; status `ambiguous` tidak digunakan untuk sense leksikal.
+- Satu lemma/POS kanonis mempunyai satu makna utama yang dipilih berdasarkan penggunaan paling lazim; tidak ada proses pemilihan antar-sense atau verifikasi KBBI.
+- Status ambiguous pada semantic role/reference tetap sah jika beberapa analisis non-leksikal memang didukung.
+- Makna yang belum tersedia boleh tetap undetermined; itu bukan abstention akibat dua sense.
+
+Lihat `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md` dan schema dataset v2 untuk kontrak data terkini.
+
+
 **Status:** keputusan desain untuk butir 1.4; menjadi input finalisasi spesifikasi pada butir 1.6. Belum diimplementasikan.
 **Dasar:** audit aktual `AUDIT_KONTRAK_FRAME_V2.md`, rancangan `RANCANGAN_FRAME_SEMANTIK_V2.md`, taksonomi peran `TAKSONOMI_PERAN_SEMANTIK_V2.md`, dan kebijakan sense `KEBIJAKAN_SENSE_LEKSIKAL_V2.md`.
 **Batas:** tidak mengubah runtime, Parser, kamus, KB/Retrieval, Dialog Manager, Response Generator, atau dataset gold.
