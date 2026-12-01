@@ -409,10 +409,16 @@ def parse(hasil_morfologi):
 
     # Ungkapan terima kasih merupakan fragmen sosial, bukan klausa S-P.
     # Pengenalan dibatasi pada dua lema/POS yang tepat; tidak membentuk unsur sintaksis.
+    pola_frasa_sosial = {
+        ("terima", "kasih"): ("verba", "nomina"),
+        ("sampai", "jumpa"): ("preposisi", "verba"),
+        ("selamat", "tinggal"): ("interjeksi", "verba"),
+    }
+    lemmas_sosial = tuple(_lemma(item) for item in items)
+    poses_sosial = tuple(_pos(item) for item in items)
     pasangan_sosial = (
-        len(items) == 2
-        and [_lemma(item) for item in items] == ["terima", "kasih"]
-        and [_pos(item) for item in items] == ["verba", "nomina"]
+        lemmas_sosial in pola_frasa_sosial
+        and poses_sosial == pola_frasa_sosial[lemmas_sosial]
         and tanda_akhir in {None, ".", "!"}
     )
     interjeksi_sosial = (
