@@ -158,13 +158,27 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         }
 
     if hasil_parser.get("jenis_kalimat") == "fragmen_sosial":
+        bukti = hasil_parser.get("bukti_leksikal", [])
+        lemmas = [item.get("lemma") for item in bukti if isinstance(item, Mapping)]
+        fungsi_sosial = {
+            ("terima", "kasih"): "ungkapan_terima_kasih",
+            ("maaf",): "ungkapan_permintaan_maaf",
+            ("permisi",): "ungkapan_permisi",
+        }.get(tuple(lemmas))
+        if fungsi_sosial is None:
+            return {
+                "status": "tidak_tersedia",
+                "jenis_kalimat": "fragmen_sosial",
+                "makna": None,
+                "alasan": "Bukti leksikal fragmen sosial tidak dikenali.",
+            }
         return {
             "status": "lengkap",
             "jenis_kalimat": "fragmen_sosial",
             "makna": {
                 "jenis": "tindakan_sosial",
-                "fungsi_sosial": "ungkapan_terima_kasih",
-                "bukti_lemma": ["terima", "kasih"],
+                "fungsi_sosial": fungsi_sosial,
+                "bukti_lemma": lemmas,
                 "pelaku": None,
                 "objek": None,
             },
