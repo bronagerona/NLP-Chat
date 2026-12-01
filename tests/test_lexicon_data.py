@@ -93,5 +93,11 @@ class DataKamusTests(unittest.TestCase):
                 self.assertEqual(self.kamus[kata], "verba")
         self.assertEqual(self.kamus["khawatir"], "adjektiva")
 
+    def test_nomina_batch_8_memiliki_pos_kanonis(self):
+        kata_nomina = ["kasih","siang","malam","rumah","buku","nasi","nama","orang","anak","ibu","bapak","ayah","mama","papa","adik","kakak","teman","guru","murid","sekolah","kampus","kantor","pasar","toko","kota","desa","negara","dunia","bumi","langit","laut","sungai","gunung","hutan","pohon","bunga","daun","air","api","tanah","batu","hujan","angin","matahari","bulan","bintang","hari","minggu","tahun","waktu","jam","menit","detik","pagi","sore","makanan","minuman","kopi","teh","roti","ikan","ayam","daging","sayur","buah","telur","susu","gula","garam","uang","harga","barang","pakaian","kamar","pintu","meja"]
+        for kata in kata_nomina:
+            with self.subTest(kata=kata):
+                self.assertEqual(self.kamus[kata], "nomina")
+
 if __name__ == "__main__":
     unittest.main()
