@@ -132,3 +132,14 @@ Contoh menggunakan konteks kegiatan dan percakapan sehari-hari.
 Contoh memakai konteks sehari-hari dan tetap mengikuti POS tunggal dalam kamus.
 
 **Status batch 7D:** 30 contoh ditambahkan. Total cakupan saat ini: 360 kata unik dari 500.
+
+
+## Batch 7E — verba (kata kerja), bagian 5
+
+**Cakupan:** 30 kata berikutnya.
+
+`membeli`, `menjual`, `membayar`, `memesan`, `meminjam`, `mengembalikan`, `membuka`, `menutup`, `menyalakan`, `mematikan`, `memperbaiki`, `merusak`, `membawa`, `mengantar`, `menjemput`, `mengirim`, `menerima`, `mencari`, `menemukan`, `memakai`, `melepas`, `mencoba`, `menunggu`, `membantu`, `istirahat`, `sarapan`, `memasuki`, `meninggalkan`, `mengunjungi`, `merawat`.
+
+Contoh menggambarkan kegiatan rumah, sekolah, pekerjaan, dan interaksi sehari-hari.
+
+**Status batch 7E:** 30 contoh ditambahkan. Total cakupan saat ini: 390 kata unik dari 500.
