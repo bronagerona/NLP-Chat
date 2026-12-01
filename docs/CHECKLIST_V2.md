@@ -469,15 +469,18 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kontrol "Buku bagus." tetap S-P; "Aku tidur baru." tidak mendapat O; token unknown tidak dilewati. Tes: tests/test_nominal_object_modifier.py.
   - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.5; adendum [AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md](AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md). CI: [46764421382](https://github.com/bronagerona/NLP-Chat/actions/runs/46764421382) — sukses, 438 tes lulus, validasi kamus 550 lemma/12 POS.
   - Batas: satu adjektiva pada posisi objek/perintah transitif saja; frasa nominal kompleks umum belum didukung. Tidak ada perubahan kamus, KB/Retrieval, bank dialog, atau template. Induk 6.3 tetap terbuka.
-- [ ] 6.4 Jalankan evaluasi ulang seluruh korpus setelah rangkaian perbaikan 6.3.
-  - [ ] 6.4.1 Replay ulang seluruh 9 sesi/22 giliran dengan instance baru per sesi.
+- [x] 6.4 Jalankan evaluasi ulang seluruh korpus setelah rangkaian perbaikan 6.3.
+  - [x] 6.4.1 Replay ulang seluruh 9 sesi/22 giliran dengan instance baru per sesi.
     - Kriteria: status Parser dan Semantic Interpreter cocok dengan label korpus yang diperbarui; semua giliran diproses dan hasil aktual direkam.
-  - [ ] 6.4.2 Bandingkan replay baru dengan artefak baseline 5.5.
+  - [x] 6.4.2 Bandingkan replay baru dengan artefak baseline 5.5.
     - Kriteria: seluruh perubahan per record diinventarisasi; hanya perubahan yang diharapkan dari 6.3 yang diterima; 21 record lain tidak berubah tanpa alasan terverifikasi.
-  - [ ] 6.4.3 Perbarui artefak replay aktual beserta provenance.
+  - [x] 6.4.3 Perbarui artefak replay aktual beserta provenance.
     - Kriteria: 22 record/9 sesi lengkap; input, respons/null, status, intent, fungsi ujaran, referen, dan topik aktif disimpan; run CI dan commit sumber dicatat.
-  - [ ] 6.4.4 Tinjau ulang dampak pada 68 kriteria respons dan laporan evaluasi.
+  - [x] 6.4.4 Tinjau ulang dampak pada 68 kriteria respons dan laporan evaluasi.
     - Kriteria: bedakan pengenalan metadata dari respons karakter yang benar-benar dihasilkan; jangan menilai respons null sebagai dialog berhasil; pertahankan skor yang belum memiliki bukti untuk diubah; tidak membuat skor gabungan.
+    - Hasil: 22/22 giliran cocok dengan status korpus; 21 record identik dengan baseline 5.5 dan hanya gold_016 berubah sesuai pengenalan fragmen sosial. Artefak baru: tests/data/hasil_evaluasi_respons_v2_setelah_6_3.json; artefak lama dipertahankan sebagai baseline.
+    - Tinjauan gold_016 membedakan pengenalan metadata dari dialog lisan. Respons null tidak dihitung sebagai dialog berhasil; skor 5.5 dipertahankan sebagai baseline historis, tanpa skor gabungan.
+    - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.4.1–6.4.4; laporan: [EVALUASI_KESETIAAN_RESPONS_V2.md](EVALUASI_KESETIAAN_RESPONS_V2.md). CI: [46764805732](https://github.com/bronagerona/NLP-Chat/actions/runs/46764805732) — sukses, 439 tes lulus, validasi kamus 550 lemma/12 POS.
 
 ### 7. Integrasi pipeline dan ketahanan sistem
 - [ ] 7.1 Audit kontrak input/output antar-modul dari Tokenizer sampai Response Generator.
