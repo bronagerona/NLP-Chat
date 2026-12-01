@@ -933,3 +933,14 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Tes tambahan memeriksa bentuk item riwayat 10 pesan dan isolasi referen antar-objek Chatbot.
 - GitHub Actions [46697078088](https://github.com/bronagerona/NLP-Chat/actions/runs/46697078088) — completed/success: **389 tes lulus, 0 gagal**; kamus 550 lemma/12 POS.
 - GitHub Actions dokumentasi [46697162514](https://github.com/bronagerona/NLP-Chat/actions/runs/46697162514) — completed/success.
+
+
+## Resolusi rujukan subjek dan objek dengan kandidat tunggal — 4.2
+
+- Struktur konteks tetap sederhana: hanya satu field `rujukan_aktif`, tanpa daftar kandidat, skor, atau ranking.
+- Kandidat aktif dapat berasal dari subjek atau objek nominal eksplisit pada giliran sebelumnya, tetapi hanya jika giliran tersebut memuat tepat satu mention entitas yang jelas.
+- Pada giliran saat ini, satu pronomina (subjek atau objek) dapat diselesaikan dari kandidat tunggal pada giliran tepat sebelumnya. Hasil penyelesaian mencatat role yang diselesaikan (`pelaku` atau `objek`).
+- Dua pronomina dalam satu giliran tidak dipetakan ke satu referen yang sama secara otomatis. Dua entitas eksplisit pada giliran sebelumnya juga tidak menghasilkan kandidat aktif.
+- Jika bukti tidak cukup, status tetap `belum_ditentukan`; tidak ada tebakan atau pemilihan kandidat berbobot.
+- Tes baru mencakup objek eksplisit sebagai kandidat tunggal, objek pronominal yang merujuk pada kandidat sebelumnya, serta dua pronomina yang tetap unresolved.
+- GitHub Actions [46697757244](https://github.com/bronagerona/NLP-Chat/actions/runs/46697757244) — completed/success: **392 tes lulus, 0 gagal**; kamus 550 lemma/12 POS.
