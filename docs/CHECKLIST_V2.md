@@ -296,10 +296,10 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI kode: [46697757244](https://github.com/bronagerona/NLP-Chat/actions/runs/46697757244) — completed/success; 392 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
   - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Resolusi rujukan subjek dan objek dengan kandidat tunggal — 4.2”.
 - [ ] 4.3 Evaluasi rujukan jamak, banyak entitas, pergantian topik, koreksi, dan elipsis.
-  - [ ] 4.3.1 Audit cakupan tes dan perilaku aktual untuk rujukan tunggal/jamak, pergantian topik, koreksi, elipsis, dan klausa majemuk.
-    - Kriteria: setiap perilaku dipisahkan antara yang sudah diuji, yang hanya diuji pada unit Dialog Manager, dan yang belum didukung Parser/pipeline; tidak menganggap tes unit sebagai bukti intent atau pemahaman end-to-end.
-  - [ ] 4.3.2 Tambahkan regresi untuk batas banyak entitas dan struktur majemuk.
-    - Kriteria: kalimat dengan beberapa entitas yang tidak dapat dipetakan ke satu kandidat tidak menghasilkan rujukan aktif hasil tebakan; klausa majemuk tidak diratakan menjadi satu entitas/topik; struktur yang tidak didukung tetap parsial/tidak tersedia.
+  - [x] 4.3.1 Audit cakupan tes dan perilaku aktual untuk rujukan tunggal/jamak, pergantian topik, koreksi, elipsis, dan klausa majemuk.
+    - Kriteria terpenuhi: perilaku dipisahkan antara yang sudah diuji, yang hanya diuji pada unit Dialog Manager, dan yang belum didukung Parser/pipeline; tidak menganggap tes unit sebagai bukti intent atau pemahaman end-to-end. Laporan: `docs/EVALUASI_RUJUKAN_JAMAK_V2.md`.
+  - [x] 4.3.2 Tambahkan regresi untuk batas banyak entitas dan struktur majemuk.
+    - Kriteria terpenuhi: kalimat dengan beberapa entitas yang tidak dapat dipetakan ke satu kandidat tidak menghasilkan rujukan aktif hasil tebakan; klausa majemuk tidak diratakan menjadi satu entitas/topik; struktur yang tidak didukung tetap parsial. Tes integrasi: `tests/test_pipeline_integration.py`; GitHub Actions [46706570343](https://github.com/bronagerona/NLP-Chat/actions/runs/46706570343) — 398 tes lulus, 0 gagal.
   - [ ] 4.3.3 Dokumentasikan hasil evaluasi, batas runtime, dan bukti CI.
     - Kriteria: laporan membedakan hasil unit Dialog Manager, Parser/Semantic Interpreter, dan pipeline; seluruh skenario 4.3 memiliki hasil aktual atau dinyatakan belum didukung; kamus tetap 550 lemma/12 POS.
   - Kriteria induk: konteks lama tidak menimpa pertanyaan/kalimat lengkap atau topik baru; koreksi dengan entitas eksplisit memperbarui kandidat; pertanyaan eliptis hanya mewarisi konteks yang jelas dari giliran sebelumnya. Jika ada lebih dari satu entitas eksplisit atau beberapa kemungkinan referen, jangan memilih satu secara otomatis; status tetap belum ditentukan. Struktur banyak entitas di luar dukungan Parser dicatat sebagai batas, bukan diatasi dengan tebakan.
