@@ -1260,3 +1260,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Antarmuka percakapan mendukung input bebas, `reset`, `keluar`, EOF, dan Ctrl+C. Tes terkait ada di `tests/test_chatbot.py`.
 - Audit berdasarkan kode/tes repository; belum merupakan bukti aplikasi sudah dijalankan di perangkat Termux.
 - Laporan/runbook: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md). Tidak ada perubahan runtime/kamus/KB/Retrieval.
+
+## Prasyarat Python dan dependensi Termux — 8.2.2 (2026-12-02)
+
+- Workflow CI memakai Python 3.12 sebagai baseline. Runner runtime memakai standard library dan modul internal repository; tidak ada `requirements.txt` atau `pyproject.toml` yang mendeklarasikan dependency pihak ketiga.
+- Data runtime wajib mencakup `data/kamus.json`; perintah harus dijalankan dari root repository agar import dan path data terselesaikan.
+- Persiapan Termux: `pkg update`, `pkg install git python`; verifikasi `python --version`, `git --version`, direktori kerja, dan keberadaan kamus.
+- Versi Python Termux harus dicatat terpisah; selain baseline CI 3.12 belum diverifikasi oleh workflow.
+- Dokumen: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.2. Tidak ada dependency/runtime/kamus yang diubah.
