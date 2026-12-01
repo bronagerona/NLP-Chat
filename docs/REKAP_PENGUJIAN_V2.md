@@ -1218,3 +1218,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Lemma contoh diverifikasi tersedia di kamus; tidak ada perubahan kamus atau KB/Retrieval.
 - CI: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — completed/success; 449 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
 - Batas: pengujian membuktikan integrasi modul dan konsistensi status/frame/respons teknis pada skenario terpilih, bukan naturalness atau percakapan bebas. Respons sosial tetap null; output teknis tidak boleh dianggap dialog karakter.
+
+## Matriks skenario kehidupan sehari-hari untuk Termux — 8.1.1 (2026-12-02)
+
+- Disusun 10 situasi uji untuk konteks simulasi suami-istri: pembukaan, rutinitas, pertanyaan/tanggapan, permintaan, perubahan topik, kesinambungan referen, salah paham/klarifikasi, fragmen sosial, multi-giliran, dan unknown/OOV/fakta tidak tersedia.
+- Matriks menetapkan situasi, fokus percakapan, dan observasi; tidak menetapkan kalimat yang harus diucapkan, skrip, bank dialog, atau respons target.
+- Batas eksplisit: Termux menguji satu pipeline per sesi dan peran pembicara dicatat manual; identitas dua karakter, konteks dunia, aktivitas, dan dialog otonom belum diintegrasikan.
+- Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md). Ini rancangan skenario, bukan bukti hasil uji percakapan interaktif.
+- Tidak ada perubahan runtime, kamus (550 lemma/12 POS), KB/Retrieval, atau komponen game.
