@@ -152,7 +152,65 @@ class TestResponseGenerator(unittest.TestCase):
         }
         hasil = buat_respons(self.hasil(), {"status": "sebagian", "makna": makna})
         self.assertIn("pelaku", hasil["respons"])
+        self.assertIn("tindakan makan", hasil["respons"])
+        self.assertIn("Siapa pelakunya?", hasil["respons"])
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
+
+    def test_klarifikasi_predikat_hilang_menyebut_pelaku_yang_sudah_diketahui(self):
+        makna = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["Aku"]},
+            "predikat": None,
+            "objek": None,
+            "pelengkap": None,
+            "keterangan": [],
+        }
+        hasil = buat_respons(self.hasil(), {"status": "sebagian", "makna": makna})
+        self.assertEqual(hasil["status"], "perlu_klarifikasi")
+        self.assertIn("untuk pelaku Aku", hasil["respons"])
+        self.assertIn("Tindakan atau keadaan apa", hasil["respons"])
+
+    def test_pertanyaan_eliptis_tanpa_topik_meminta_topik_spesifik(self):
+        makna = {
+            "jenis": "pertanyaan",
+            "target_pertanyaan": "alasan",
+            "pelaku": None,
+            "predikat": None,
+            "objek": None,
+            "pelengkap": None,
+            "keterangan": [],
+        }
+        hasil = buat_respons(
+            self.hasil("pertanyaan"),
+            {"status": "sebagian", "makna": makna},
+        )
+        self.assertEqual(hasil["status"], "perlu_klarifikasi")
+        self.assertIn("tentang alasan", hasil["respons"])
+        self.assertIn("topik yang jelas", hasil["respons"])
+        self.assertNotIn("terkait makan", hasil["respons"])
+
+    def test_pertanyaan_tidak_mengarang_fakta_dari_topik_konteks(self):
+        makna = {
+            "jenis": "pertanyaan",
+            "target_pertanyaan": "alasan",
+            "pelaku": None,
+            "predikat": None,
+            "objek": None,
+        }
+        dialog = {
+            "status": "konteks_diperbarui",
+            "konteks_terkait": {"topik": ["tidur"], "pelaku": None},
+        }
+        hasil = buat_respons(
+            self.hasil("pertanyaan"),
+            {"status": "sebagian", "makna": makna},
+            dialog,
+        )
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertIn("alasan terkait tidur", hasil["respons"])
+        self.assertIn("belum tersedia", hasil["respons"])
+        self.assertIn("tidak dapat dipastikan", hasil["respons"])
+        self.assertNotIn("karena", hasil["respons"])
 
     def test_frame_tidak_tersedia_meminta_perumusan_ulang(self):
         hasil = buat_respons(self.hasil(), {"status": "tidak_tersedia", "makna": None})
