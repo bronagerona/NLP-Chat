@@ -40,7 +40,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 12 — Response Generator | Template tujuh intent, fallback, klarifikasi, dan perlindungan dari jawaban tanpa sumber | `tests/test_response_generator.py` | **17** |
 | 13 — Antarmuka chatbot | Pipeline percakapan, antarmuka terminal, sesi multi-pesan, reset, dan penanganan input | `tests/test_chatbot.py` | **8** |
 | 14 — Pengujian dan evaluasi | Korpus lintas pipeline, variasi informal, typo, kata unknown, dan batas cakupan | `tests/test_evaluation.py` | **6** |
-| 15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
+| 15 — Knowledge Base & Retrieval | Belum dimulai / belum memiliki test suite | — | 0 |
+| 16 — Optimasi dan rilis | Belum dikerjakan / belum memiliki test suite | — | 0 |
 | | **TOTAL** | **17 file pengujian** | **253** |
 
 ### Ringkasan per tahap
@@ -60,7 +61,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 12: 17
 - Tahap 13: 8
 - Tahap 14: 6
-- Tahap 15: 0
+- Tahap 15 — Knowledge Base & Retrieval: 0 (belum dimulai)
+- Tahap 16 — Optimasi dan rilis: 0
 
 **Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 18 + 12 + 17 + 8 + 6 = 253 test method.**
 
@@ -139,3 +141,10 @@ Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali
 
 
 **Status Tahap 14: selesai untuk cakupan evaluasi awal.** Korpus terkurasi diuji ulang melalui pipeline, variasi negasi informal dibandingkan, dan salah ketik/kata di luar kamus dipastikan tidak ditebak otomatis. Batas dukungan seperti ambiguitas pragmatis dan typo correction dicatat, bukan dianggap sudah teratasi. Enam test khusus Tahap 14 termasuk dalam total 253 test yang lulus pada CI.
+
+
+## Rencana Tahap 15 — Knowledge Base dan Knowledge Retrieval
+
+Tahap 15 telah ditambahkan ke checklist sebagai pekerjaan berikutnya, tetapi implementasi dan pengujiannya **belum dimulai**. Knowledge Base akan menjadi penyimpanan pengetahuan faktual yang terpisah dari `data/kamus.json`. Kamus tetap berfungsi sebagai lexicon yang menyimpan lema dan satu POS per entri; Knowledge Base menyimpan fakta/definisi beserta identitas dan sumbernya. Mekanisme retrieval harus mengembalikan hasil yang relevan dan dapat ditelusuri, atau menyatakan tidak ditemukan jika kecocokan tidak memadai. Integrasi ke Response Generator dan chatbot akan diuji sebelum tahap ini dinyatakan selesai.
+
+Tahap Optimasi dan Rilis yang sebelumnya bernomor 15 digeser menjadi **Tahap 16**. Tidak ada perubahan pada implementasi atau jumlah test Tahap 1–14 dalam revisi penomoran ini.
