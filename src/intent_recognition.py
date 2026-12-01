@@ -74,7 +74,8 @@ def kenali_intent(teks, hasil_parser=None, hasil_semantik=None, giliran=0):
     perintah_parser = jenis_parser in {"permintaan", "permohonan"}
     penanda_awal = awal in _PENANDA_PERMINTAAN
     predikat_minta = "minta" in predikat_semantik
-    if perintah_parser or penanda_awal or predikat_minta:
+    ungkapan_maaf = dua_awal == ["minta", "maaf"] or awal == "maaf"
+    if not ungkapan_maaf and (perintah_parser or penanda_awal or predikat_minta):
         bukti = [awal] if penanda_awal else (
             ["minta"] if predikat_minta else [jenis_parser]
         )
