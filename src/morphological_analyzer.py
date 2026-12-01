@@ -146,9 +146,37 @@ def analisis_morfologi(hasil_leksikal: Sequence[dict], kamus: Mapping[str, str])
         raise TypeError("Kamus harus berupa mapping kata ke POS.")
 
     hasil = []
-    for item in hasil_leksikal:
+    indeks = 0
+    while indeks < len(hasil_leksikal):
+        item = hasil_leksikal[indeks]
         if not isinstance(item, Mapping):
             raise TypeError("Setiap hasil leksikal harus berupa mapping.")
+
+        # Reduplikasi penuh dikenali dari tiga token berurutan: lema, tanda
+        # hubung, lalu pengulangan lema yang sama. Lemanya wajib ada di kamus.
+        if indeks + 2 < len(hasil_leksikal):
+            tanda_hubung = hasil_leksikal[indeks + 1]
+            pengulangan = hasil_leksikal[indeks + 2]
+            if not isinstance(tanda_hubung, Mapping) or not isinstance(pengulangan, Mapping):
+                raise TypeError("Setiap hasil leksikal harus berupa mapping.")
+            token_awal = item.get("token_normal", item.get("kata"))
+            token_ulang = pengulangan.get("token_normal", pengulangan.get("kata"))
+            token_tengah = tanda_hubung.get("token_normal", tanda_hubung.get("kata"))
+            if token_awal in kamus and token_awal == token_ulang and token_tengah == "-":
+                gabungan = dict(item)
+                gabungan.update({
+                    "kata": f'{item.get("kata", token_awal)}-{pengulangan.get("kata", token_ulang)}',
+                    "token_normal": f"{token_awal}-{token_ulang}",
+                    "lemma": token_awal,
+                    "pos": kamus[token_awal],
+                    "status_morfologi": "ditemukan",
+                    "jenis_morfologi": "reduplikasi_penuh",
+                    "imbuhan": ["reduplikasi penuh"],
+                })
+                hasil.append(gabungan)
+                indeks += 3
+                continue
+
         token = item.get("token_normal", item.get("kata"))
         morfologi = analisis_token_morfologi(token, kamus)
         gabungan = dict(item)
@@ -160,4 +188,5 @@ def analisis_morfologi(hasil_leksikal: Sequence[dict], kamus: Mapping[str, str])
             "imbuhan": morfologi["imbuhan"],
         })
         hasil.append(gabungan)
+        indeks += 1
     return hasil
