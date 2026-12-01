@@ -51,8 +51,17 @@ Kasus uji berada di `tests/test_morphological_analyzer.py`, terpisah dari kamus.
 Didukung secara konservatif:
 - Proklitik `ku-` dan `kau-` pada bentuk yang melekat, misalnya `kubaca` dan `kaubaca`.
 - Enklitik `-ku`, `-mu`, dan `-nya`, misalnya `bukuku`, `rumahmu`, dan `bukunya`.
-- Klitik pada bentuk berimbuhan yang sudah didukung, misalnya `membacanya`, diproses setelah klitik dilepas.
-- Sisa bentuk setelah pelepasan klitik harus cocok dengan lemma kamus secara langsung atau melalui kandidat morfologi yang juga diverifikasi ke kamus.
+- Klitik pada bentuk berimbuhan diproses dengan melepas klitik terluar, lalu menelusuri imbuhan pada sisa bentuk.
+- Sisa bentuk dapat diproses melalui beberapa lapis aturan; setiap tahap harus mengurangi panjang bentuk dan hasil akhir wajib cocok persis dengan lemma kamus.
 - Kecocokan kata utuh di kamus tetap diprioritaskan; entri `ku`, `kau`, dan `mu` tidak dipotong.
 
-Bentuk klitik yang tidak menghasilkan lemma terverifikasi tetap `unknown`. Implementasi ini belum mengklaim menyelesaikan seluruh variasi klitik, pemisahan morfem ambigu, atau semua kombinasi imbuhan bertingkat.
+## Kombinasi imbuhan bertingkat
+
+Didukung secara terbatas melalui pencarian bertahap dengan batas maksimum tiga lapis transformasi. Contoh yang diuji:
+- `memperbaiki` → `baik`
+- `mempermainkan` → `main`
+- `memperbaikinya` → `baik`
+
+Urutan pelepasan klitik terluar diprioritaskan sebelum imbuhan pada bentuk tersisa. Semua jalur tetap dibatasi pada aturan yang terdaftar dan verifikasi lemma kamus. Batas kedalaman mencegah pencarian tanpa akhir dan menekan pemotongan berlebihan.
+
+Bentuk yang tidak menghasilkan lemma terverifikasi tetap `unknown`. Implementasi ini belum mengklaim menyelesaikan seluruh variasi klitik, pemisahan morfem ambigu, atau semua kombinasi imbuhan bertingkat.
