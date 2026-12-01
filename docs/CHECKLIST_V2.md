@@ -63,18 +63,18 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Bukti: docs/PEDOMAN_ANOTASI_GOLD_V2.md; docs/AUDIT_KONSISTENSI_ANOTASI_GOLD_V2.md; tests/data/anotasi_gold_v2.json; tests/test_gold_annotations.py.
   - CI kode: [46649087994](https://github.com/bronagerona/NLP-Chat/actions/runs/46649087994) — 340 tes lulus, 0 gagal, 0 skip; validasi leksikon lulus.
   - Batas: belum ada anotasi independen dua anotator/inter-annotator agreement; dataset tetap draf, belum gold final; 16 record perluasan belum diverifikasi struktur Parser secara rinci; tidak ada skor kualitas.
-- [ ] 2.4 Tetapkan baseline penilaian terpisah untuk Parser, frame semantik, konteks/rujukan, dan kesetiaan respons.
-  - [ ] 2.4.1 Tetapkan unit evaluasi, penyebut, status dapat dinilai/tidak dapat dinilai, dan identitas snapshot baseline.
+- [x] 2.4 Tetapkan baseline penilaian terpisah untuk Parser, frame semantik, konteks/rujukan, dan kesetiaan respons.
+  - [x] 2.4.1 Tetapkan unit evaluasi, penyebut, status dapat dinilai/tidak dapat dinilai, dan identitas snapshot baseline.
     - Kriteria: setiap metrik memiliki unit, denominator, aturan pencocokan, perlakuan unknown/parsial/ambigu, dan bukti sumber yang dapat diulang.
-  - [ ] 2.4.2 Tetapkan baseline Parser dari record yang benar-benar diverifikasi.
+  - [x] 2.4.2 Tetapkan baseline Parser dari record yang benar-benar diverifikasi.
     - Kriteria: struktur dan status dibandingkan hanya pada record dengan bukti Parser; record yang belum diverifikasi dikecualikan secara eksplisit, bukan dianggap lulus/gagal.
-  - [ ] 2.4.3 Tetapkan baseline frame semantik dengan batas kompatibilitas v1/v2.
+  - [x] 2.4.3 Tetapkan baseline frame semantik dengan batas kompatibilitas v1/v2.
     - Kriteria: akurasi hanya dihitung bila keluaran aktual dan target memakai kontrak sebanding; gap field v1 terhadap v2 dilaporkan sebagai coverage/gap, bukan akurasi semantik.
-  - [ ] 2.4.4 Tetapkan baseline konteks dan rujukan.
+  - [x] 2.4.4 Tetapkan baseline konteks dan rujukan.
     - Kriteria: kasus resolved, ambiguous, unresolved, dan not_required memiliki aturan skor terpisah; hanya replay/hasil runtime yang benar-benar tersedia boleh dihitung.
-  - [ ] 2.4.5 Tetapkan baseline kesetiaan respons.
+  - [x] 2.4.5 Tetapkan baseline kesetiaan respons.
     - Kriteria: kriteria isi didukung frame/konteks, tidak menambah fakta/referen, mempertahankan negasi/modalitas/relasi; respons yang belum dievaluasi ditandai belum terukur.
-  - [ ] 2.4.6 Susun laporan baseline empat dimensi dan batas evaluasi.
+  - [x] 2.4.6 Susun laporan baseline empat dimensi dan batas evaluasi.
     - Kriteria: Parser, frame semantik, konteks/rujukan, dan respons dilaporkan terpisah; tidak ada skor gabungan; setiap angka punya kasus dinilai/penyebut dan sumber bukti.
   - Kriteria induk: metrik dan aturan penilaian dapat diulang; tidak menggabungkan semuanya menjadi satu skor yang menutupi kegagalan.
 - [ ] 2.5 Hubungkan dataset gold ke pengujian/evaluasi yang sesuai dan laporkan hasil awal.
