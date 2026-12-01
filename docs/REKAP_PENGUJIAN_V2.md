@@ -433,3 +433,6 @@ Dataset tetap draf, belum ada adjudikasi dua anotator. Tes lokal tidak dijalanka
 - Baru: `tests/test_gold_evaluation.py` — tiga tes untuk subset Parser terverifikasi, replay 22 record, dan inventaris cakupan.
 - Baru: `docs/HASIL_AWAL_EVALUASI_GOLD_V2.md` — hasil per dimensi dan batas evaluasi.
 - Checklist 2.5 dipecah menjadi subbutir 2.5.1–2.5.5; belum dicentang sebelum CI dokumentasi dan pembaruan rekap diverifikasi.
+
+
+**Penutupan butir 2.5:** seluruh subbutir 2.5.1–2.5.5 dan induk 2.5 dicentang setelah tes kode, laporan hasil awal, rekap, dan CI dokumentasi berhasil diverifikasi. Checklist commit `aaf36db4e8ecfb6bbea3f09ad646202c7724b492`; workflow checklist akan diverifikasi pada commit tersebut. Checkbox kosong pertama berikutnya ditentukan ulang dari checklist `main` setelah CI.
