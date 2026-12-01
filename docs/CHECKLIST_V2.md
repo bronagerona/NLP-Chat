@@ -571,7 +571,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Bukti: runbook diverifikasi terhadap `src/chat_interface.py`, `src/chatbot.py`, dan tes antarmuka untuk multi-pesan/reset/keluar/EOF/input kosong/fragmen sosial. KeyboardInterrupt diverifikasi dari handler kode, belum diuji di perangkat. CI kode: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — sukses, 449 tes. Panduan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.5; rekap bagian 8.2.5. Belum ada sertifikasi perangkat Termux.
 
 - [ ] 8.3 Jalankan pengujian percakapan multi-giliran secara interaktif.
-  - Kriteria: uji mencakup beberapa sesi dan pergantian konteks; dialog muncul dari pipeline NLP-Chat secara dinamis; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
+  - [ ] 8.3.1 Jalankan sesi interaktif awal dengan input bebas.
+    - Kriteria: sesi dijalankan pada commit yang memiliki CI kode sukses; input aktual mencakup pembukaan, pernyataan aktivitas, pertanyaan, dan permintaan tanpa menyalin kalimat target.
+  - [ ] 8.3.2 Uji perubahan topik dan kesinambungan referen dalam satu sesi.
+    - Kriteria: topik/referen yang jelas dipertahankan; topik baru tidak tercampur dengan topik lama; ambiguitas tidak diselesaikan secara acak.
+  - [ ] 8.3.3 Uji klarifikasi, fragmen sosial, unknown, dan fakta tidak tersedia.
+    - Kriteria: hasil parsial/unknown tetap ditandai; klarifikasi spesifik; metadata sosial dengan respons null tidak dihitung sebagai dialog berhasil; tidak ada fakta rekaan.
+  - [ ] 8.3.4 Uji reset dan isolasi beberapa sesi.
+    - Kriteria: reset menghapus konteks sesi; proses baru tidak mewarisi referen/topik sesi sebelumnya; gangguan perangkat dicatat terpisah.
+  - [ ] 8.3.5 Rekam transcript aktual dan hasil penilaian.
+    - Kriteria: input, respons/null, status lapisan, konteks, ID skenario, giliran, commit, CI, dan metadata perangkat dicatat; hasil tidak dipoles menjadi dialog ideal.
+  - Kriteria induk: uji mencakup beberapa sesi dan pergantian konteks; dialog yang dihasilkan berasal dari pipeline NLP-Chat; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
 - [ ] 8.4 Rekam dan klasifikasikan kegagalan percakapan dari hasil uji Termux.
   - Kriteria: contoh input, respons aktual, konteks, hasil analisis yang tersedia, dan jenis kegagalan dicatat; pisahkan kegagalan tokenizer/morfologi, Parser, semantik, konteks, dan realisasi respons tanpa mengarang penyebab.
 - [ ] 8.5 Ubah temuan uji menjadi regresi dan perbaikan terurut di GitHub.
