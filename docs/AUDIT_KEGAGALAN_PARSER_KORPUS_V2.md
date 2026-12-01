@@ -92,6 +92,9 @@ Status pada tabel membedakan bukti tes Parser dari bukti yang benar-benar muncul
 
 ## Adendum setelah perbaikan fragmen sosial — 6.3.2
 
-Temuan bahwa "Terima kasih." berada di luar cakupan Parser adalah benar pada saat audit 6.1 dilakukan. Pada 6.3.2, konstruksi tersebut kemudian dikenali secara eksplisit sebagai fragmen sosial, bukan klausa lengkap. Parser tidak menambahkan unsur S/P/O/K atau klausa rekaan; Semantic Interpreter dan Intent Recognition meneruskan fungsi ungkapan terima kasih. Pipeline tidak menghasilkan balasan karakter. Cakupan tetap terbatas pada pasangan lemma/POS terima/verba + kasih/nomina. Perubahan ini tidak mengubah kamus atau KB/Retrieval.
+Temuan bahwa "Terima kasih." berada di luar cakupan Parser adalah benar pada saat audit 6.1 dilakukan. Pada 6.3.2, konstruksi tersebut kemudian dikenali secara eksplisit sebagai fragmen sosial, bukan klausa lengkap. Parser tidak menambahkan unsur S/P/O/K atau klausa rekaan; Semantic Interpreter dan Intent Recognition meneruskan fungsi ungkapan terima kasih. Pipeline tidak menghasilkan balasan karakter. Cakupan kemudian diperluas secara eksplisit ke pasangan terima/verba + kasih/nomina serta interjeksi tunggal maaf dan permisi. Ketiga bentuk dibedakan pada fungsi sosial semantik dan tetap tidak membentuk klausa. Perubahan ini tidak mengubah kamus atau KB/Retrieval.
 
 Verifikasi akhir 6.3.2: [GitHub Actions 46763205083](https://github.com/bronagerona/NLP-Chat/actions/runs/46763205083) — completed/success, 431 tes lulus; validasi kamus 550 lemma/12 POS lulus.
+
+
+Perluasan interjeksi tunggal pada 6.3.3 diverifikasi melalui [GitHub Actions 46763696318](https://github.com/bronagerona/NLP-Chat/actions/runs/46763696318) — completed/success, 431 tes lulus; validasi kamus tetap 550 lemma/12 POS.
