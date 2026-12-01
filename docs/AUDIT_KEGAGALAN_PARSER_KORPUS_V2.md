@@ -89,3 +89,9 @@ Status pada tabel membedakan bukti tes Parser dari bukti yang benar-benar muncul
 - Replay langsung seluruh korpus: [GitHub Actions 46754878212](https://github.com/bronagerona/NLP-Chat/actions/runs/46754878212) — completed/success, 421 tes lulus, 0 gagal; validasi kamus sukses, 550 lema dan 12 POS.
 - Artefak hasil Parser per giliran: `tests/data/hasil_audit_parser_korpus_v2.json`.
 - Audit ini tidak mengubah `src/parser.py`, Morphological Analyzer, kamus 550 lema/12 POS, atau KB/Retrieval. Tidak ada pola baru yang diklaim terdukung hanya dari status korpus.
+
+## Adendum setelah perbaikan fragmen sosial — 6.3.2
+
+Temuan bahwa "Terima kasih." berada di luar cakupan Parser adalah benar pada saat audit 6.1 dilakukan. Pada 6.3.2, konstruksi tersebut kemudian dikenali secara eksplisit sebagai fragmen sosial, bukan klausa lengkap. Parser tidak menambahkan unsur S/P/O/K atau klausa rekaan; Semantic Interpreter dan Intent Recognition meneruskan fungsi ungkapan terima kasih. Pipeline tidak menghasilkan balasan karakter. Cakupan tetap terbatas pada pasangan lemma/POS terima/verba + kasih/nomina. Perubahan ini tidak mengubah kamus atau KB/Retrieval.
+
+Verifikasi akhir 6.3.2: [GitHub Actions 46763205083](https://github.com/bronagerona/NLP-Chat/actions/runs/46763205083) — completed/success, 431 tes lulus; validasi kamus 550 lemma/12 POS lulus.
