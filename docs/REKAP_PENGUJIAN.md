@@ -13,11 +13,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan dari definisi `def te
 | Workflow run | [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **323 lulus** |
+| Unit test | **326 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
-Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Catatan pada bagian bawah yang merujuk run lebih lama tetap dipertahankan sebagai **riwayat pengujian**, bukan sebagai angka kondisi terkini. Snapshot terbaru ini adalah hasil CI kode Tahap 19 Batch C3; commit dokumentasi koreksi rekap akan menjalankan CI dokumentasi/regresi lagi dan hasilnya dicatat setelah selesai.
+Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Catatan pada bagian bawah yang merujuk run lebih lama tetap dipertahankan sebagai **riwayat pengujian**, bukan sebagai angka kondisi terkini. Snapshot terbaru ini adalah hasil CI kode Tahap 19 Batch C4; commit dokumentasi koreksi rekap akan menjalankan CI dokumentasi/regresi lagi dan hasilnya dicatat setelah selesai.
 
 ## Rekap jumlah pengujian per tahap
 
@@ -467,7 +467,7 @@ Verifikasi GitHub Actions pada commit koreksi rekap `f2ec5bfe2221febfaf4f9154f84
 
 - CI kode commit `949461da1e1443bb21c961980d5af3be5408840b`, workflow run [46622075571](https://github.com/bronagerona/NLP-Chat/actions/runs/46622075571): validasi kamus lulus, **326 test lulus, 0 gagal**.
 - Penambahan tiga test method pada `tests/test_parser.py` untuk `hirup`: dua pola positif, satu kontrol unknown, dan satu kontrol S-P tanpa objek dikemas dalam tiga method.
-- Jumlah file pengujian tetap 19; total method naik dari 318 menjadi 323.
+- Jumlah file pengujian tetap 19; total method naik dari 323 menjadi 326.
 - Alokasi Tahap 19 naik dari 15 menjadi 18 test method. Tidak ada perubahan pada kamus.
 
 
