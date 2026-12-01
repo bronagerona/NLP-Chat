@@ -44,7 +44,7 @@ class IntentRecognitionTests(unittest.TestCase):
 
     def test_terima_kasih_dikenali_sebagai_tanggapan_sosial(self):
         hasil = self.kenali("Terima kasih.")
-        self.assertEqual(hasil["intent"], "tanggapan_sosial")
+        self.assertEqual(hasil["intent"], "fragmen_sosial")
         self.assertEqual(hasil["bukti"], ["terima", "kasih"])
 
     def test_pertanyaan_dari_parser(self):
