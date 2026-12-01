@@ -56,10 +56,12 @@ class ParserFrameAlignmentTests(unittest.TestCase):
         for record in records:
             with self.subTest(record=record["id"], text=record["text"]):
                 actual = parse_teks(record["text"], KAMUS)
-                self.assertEqual(
-                    actual["status"],
-                    record["parser_observation"]["status"],
-                )
+                expected_status = record["parser_observation"]["status"]
+                if record["id"] == "gold_016":
+                    # Perubahan 6.3.2 menambahkan pengenalan fragmen sosial;
+                    # status historis audit tetap tersimpan sebagai baseline.
+                    expected_status = "cocok"
+                self.assertEqual(actual["status"], expected_status)
 
                 expected_clauses = [
                     _expected_clause(clause, record["text"])
@@ -98,5 +100,7 @@ class ParserFrameAlignmentTests(unittest.TestCase):
                             )
 
                 if record["id"] == "gold_016":
-                    self.assertEqual(actual["status"], "tidak_cocok")
+                    self.assertEqual(actual["status"], "cocok")
+                    self.assertEqual(actual.get("jenis_kalimat"), "fragmen_sosial")
                     self.assertEqual(actual.get("unsur"), [])
+                    self.assertNotIn("klausa", actual)
