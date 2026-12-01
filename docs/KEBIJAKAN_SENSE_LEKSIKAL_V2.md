@@ -1,5 +1,16 @@
 # Kebijakan Makna Utama Leksikal — v2
 
+## Addendum batas field lemma, POS, dan makna — 2026-12-01
+
+Ketiga field memiliki fungsi dan batas konsumsi yang berbeda secara ketat:
+
+- `lemma` adalah satu-satunya nilai yang menjadi anggota inventaris kosakata. Tokenizer, pencocokan kamus, morphological analyzer, dan Parser hanya boleh mengambil bentuk kata dari field ini.
+- `pos` adalah label gramatikal yang melekat pada lemma tersebut; POS bukan kata/lemma tersendiri dan tidak diperlakukan sebagai token.
+- `makna` adalah teks penjelas yang hanya dikonsumsi sebagai metadata semantik oleh Semantic Interpreter setelah lemma dikenali. Kata apa pun yang kebetulan tertulis di dalam gloss tidak otomatis menjadi entri kamus, kandidat token, atau lemma.
+
+Loader tidak boleh meratakan seluruh nilai/teks dalam objek kamus menjadi inventaris kata. Perubahan gloss tidak boleh mengubah tokenisasi, hasil lookup lemma, jumlah entri, atau POS. Kata yang muncul di gloss hanya dapat dikenali sebagai lemma apabila kata itu mempunyai field `lemma` pada entri kanonisnya sendiri. Lexical Admission harus menulis ketiga field ke satu entri dan tidak pernah mengindeks isi `makna` sebagai kosakata.
+
+
 ## Addendum sumber kebenaran tunggal — 2026-12-01
 
 Addendum ini menggantikan seluruh bagian dokumen yang masih menyebut dataset makna leksikal terpisah. Ketentuan lama yang menyebut `data/kamus.json` hanya menyimpan POS dan gloss disimpan sebagai riwayat desain, bukan aturan aktif.
