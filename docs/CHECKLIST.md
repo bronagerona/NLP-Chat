@@ -390,6 +390,10 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
   - Kriteria: daftar lema diverifikasi terhadap kamus dan daftar valensi Parser; tiap lema diberi status audit (cukup bukti, perlu contoh tambahan, atau belum dapat diputuskan); tidak ada klasifikasi atau perubahan kode yang ditebak.
   - Hasil: `docs/AUDIT_VALENSI_VERBA_TAHAP_19.md` mencatat 36 lema yang belum terklasifikasi, status audit, contoh diagnostik, dan prioritas implementasi. Audit read-only; kamus dan kode tidak berubah.
 - [ ] **Verifikasi kandidat Batch A valensi transitif.** Uji kandidat dengan frasa objek nomina yang tersedia di kamus; bedakan transitif dan ambitransitif berdasarkan bukti pola S-P-O serta kemungkinan S-P.
+  - [ ] Batch A1: uji `buru`, `buang`, `gulung`, `hapus`, `hirup`, dan `hubung` melalui `parse_teks`; gunakan nomina kamus, uji pola objek dan batas S-P, serta catat kandidat yang tertunda.
+  - [ ] Batch A2: uji `ketik`, `kejar`, `lipat`, `panjat`, `periksa`, dan `rancang` dengan kriteria pipeline yang sama.
+  - [ ] Batch A3: uji `susul`, `tukar`, `ucap`, `unduh`, dan `unggah` dengan kriteria pipeline yang sama.
+  - [ ] Pastikan setiap klasifikasi valensi ditopang contoh positif dan kontrol negatif; jangan menyamakan S-P yang diterima parser dengan bukti ambitransitif tanpa analisis leksikal.
   - Kriteria: hanya lemma yang lulus pengujian positif/negatif ditambahkan ke daftar eksplisit Parser; kandidat yang tidak terbukti tetap ditunda; tidak ada perubahan kamus.
   
 **Kriteria selesai tahap audit:** laporan audit memuat daftar verba, alasan klasifikasi sementara, kekurangan bukti, serta usulan urutan implementasi. Audit tidak mengubah kamus, parser, atau aturan NLP.
