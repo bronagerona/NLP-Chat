@@ -24,6 +24,26 @@ def _muat_json(path: Path) -> tuple[Any | None, str | None]:
         return None, str(error)
 
 
+
+def deteksi_bentuk_turunan_dicurigai(lema: str, kamus: dict[str, str]) -> list[dict[str, str]]:
+    """Tandai pola me-...-kan yang tampak; ini sinyal tinjauan, bukan vonis."""
+    if len(lema) >= 6 and lema.startswith("me") and lema.endswith("kan"):
+        dasar = lema[2:-3]
+        if len(dasar) >= 2:
+            ada = dasar in kamus
+            return [{
+                "pola": "me-...-kan",
+                "dugaan_dasar": dasar,
+                "dasar_ada_di_kamus": "ya" if ada else "tidak",
+                "alasan": (
+                    f"Bentuk {lema!r} cocok dengan pola me-...-kan; "
+                    f"kandidat dasar {dasar!r} {'ada' if ada else 'belum ada'} "
+                    "di kamus. Perlu verifikasi linguistik; pola saja bukan bukti final."
+                ),
+            }]
+    return []
+
+
 def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
     """Periksa seluruh batch. Status linguistik yang lolos tetap perlu tinjauan manusia."""
     if not isinstance(kamus, dict):
@@ -58,10 +78,16 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
         if not isinstance(pos, str) or pos not in POS_VALID:
             alasan.append("POS harus tepat satu string dari 12 kategori proyek.")
 
+        peringatan_turunan = (
+            deteksi_bentuk_turunan_dicurigai(lema, kamus)
+            if isinstance(lema, str) and LEMA_VALID.fullmatch(lema) else []
+        )
         status = "DITOLAK" if alasan else "PERLU_TINJAUAN"
         if not alasan:
             alasan.append("Lolos pemeriksaan format dan konflik otomatis; status lema dasar, makna, POS kanonis, frekuensi, kebutuhan uji, dan dampak modul perlu penilaian linguistik.")
-        hasil.append({"nomor":nomor,"lema":lema,"pos":pos,"status":status,"alasan":alasan})
+        for peringatan in peringatan_turunan:
+            alasan.append("PERINGATAN: " + peringatan["alasan"])
+        hasil.append({"nomor":nomor,"lema":lema,"pos":pos,"status":status,"alasan":alasan,"peringatan_bentuk_turunan":peringatan_turunan})
 
     if masalah_umum:
         for item in hasil:
@@ -80,7 +106,8 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
         "distribusi_pos":distribusi,
         "ringkasan":masalah_umum or ["Tidak ada konflik struktural/duplikasi yang ditemukan."],
         "hasil":hasil,
-        "catatan":"Laporan batch tidak menetapkan kelayakan linguistik final dan tidak menulis ke data/kamus.json."
+        "jumlah_dicurigai_bentuk_turunan":sum(bool(x.get("peringatan_bentuk_turunan")) for x in hasil),
+        "catatan":"Laporan batch tidak menetapkan kelayakan linguistik final dan tidak menulis ke data/kamus.json. Peringatan pola imbuhan adalah sinyal tinjauan, bukan vonis otomatis."
     }
 
 
