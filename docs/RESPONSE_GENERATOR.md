@@ -1,27 +1,18 @@
-# Response Generator — Tahap 12 dan penguatan Tahap 16
+# Response Generator — Tahap 12
 
 ## Tujuan
 
-Response Generator membentuk balasan dari hasil Intent Recognition, Semantic Interpreter, dan Dialog Manager. Modul ini tidak melakukan pencarian pengetahuan dan tidak mengakses Knowledge Base.
+Response Generator merealisasikan representasi semantik menjadi ujaran balasan. Label intent disimpan sebagai metadata fungsi ujaran, bukan kunci untuk memilih kalimat. Modul tidak mengakses Knowledge Base atau melakukan retrieval.
 
-## Antarmuka
+## Perilaku implementasi awal komposisional
 
-`buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None)`
+- Sapaan pembuka tetap menjadi satu-satunya respons pembuka yang diizinkan.
+- Pernyataan disusun dari pelaku, predikat, objek, pelengkap, keterangan, dan polaritas yang tersedia.
+- Pertanyaan dikenali dari target dan topik semantik; sistem tidak mengarang fakta yang tidak tersedia.
+- Konteks Dialog Manager dapat membantu mempertahankan topik pada pertanyaan lanjutan.
+- Klarifikasi menyebut unsur semantik yang belum dikenali jika frame menyediakan informasi tersebut.
+- Frame yang belum dapat direalisasikan menghasilkan permintaan perumusan ulang, bukan dialog berdasarkan intent.
 
-## Perilaku saat ini
+## Batas dukungan yang masih terbuka
 
-- Klarifikasi didahulukan jika hasil semantik parsial atau Dialog Manager meminta klarifikasi.
-- Tujuh intent awal masih memiliki template dasar sebagai perilaku sementara.
-- Intent yang tidak dikenali menggunakan fallback.
-- Pertanyaan tidak dijawab dengan mengambil record Knowledge Base.
-- Respons faktual tidak boleh dikarang jika frame semantik dan pengetahuan yang diizinkan tidak menyediakan dasar jawaban.
-
-## Arah pengembangan Tahap 16
-
-Template intent bukan target akhir. Generator akan dikembangkan agar menggunakan unsur frame semantik (pelaku, predikat, objek, pelengkap, keterangan, polaritas, jenis ujaran) dan konteks dialog untuk membentuk respons yang sesuai isi percakapan. Perubahan dilakukan bertahap dan disertai integration test.
-
-## Batas dukungan
-
-- Respons komposisional belum diimplementasikan sepenuhnya.
-- Konteks dialog yang belum jelas tidak boleh dipaksakan menjadi rujukan.
-- Generator tidak mengarang fakta atau menyimpulkan informasi yang tidak didukung sistem.
+Implementasi ini merupakan tahap awal. Realisasi variasi sintaksis yang lebih luas, hubungan antarklausa, resolusi rujukan yang lebih kaya, variasi ujaran alami, dan pengujian percakapan bebas masih perlu dikembangkan. Pengakuan informasi dalam kalimat bukan jawaban faktual; sistem tidak boleh mengklaim mengetahui fakta yang tidak tersedia.
