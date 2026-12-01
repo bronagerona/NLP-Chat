@@ -1,5 +1,4 @@
 import unittest
-from unittest.mock import patch
 
 from src.chatbot import Chatbot
 from src.chat_interface import jalankan
@@ -21,22 +20,18 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(kedua["giliran"], 2)
         self.assertEqual(bot.konteks["giliran"], 2)
 
-    def test_pertanyaan_tidak_mengarang_jawaban_fakta(self):
+    def test_pertanyaan_umum_diproses_tanpa_retrieval_pengetahuan(self):
         hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
         self.assertEqual(hasil["intent"], "pertanyaan")
-        self.assertIn("belum memiliki informasi", hasil["respons"])
-
-    def test_pertanyaan_tentang_proyek_dijawab_dengan_sumber(self):
-        hasil = Chatbot().kirim("Apa itu NLP-Chat?")
-        self.assertEqual(hasil["pengetahuan"], "ditemukan")
-        self.assertIn("rule-based", hasil["respons"])
-        self.assertIn("Sumber: README.md", hasil["respons"])
-
-    def test_pertanyaan_di_luar_basis_pengetahuan_tidak_dijawab(self):
-        hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
-        self.assertEqual(hasil["pengetahuan"], "tidak_ditemukan")
+        self.assertNotIn("pengetahuan", hasil)
         self.assertNotIn("Jakarta", hasil["respons"])
-        self.assertIn("belum memiliki informasi", hasil["respons"])
+
+    def test_pertanyaan_tentang_proyek_tidak_diambil_dari_knowledge_base(self):
+        hasil = Chatbot().kirim("Apa itu NLP-Chat?")
+        self.assertEqual(hasil["intent"], "pertanyaan")
+        self.assertNotIn("pengetahuan", hasil)
+        self.assertNotIn("rule-based", hasil["respons"])
+        self.assertNotIn("Sumber: README.md", hasil["respons"])
 
     def test_pesan_kosong_tidak_menambah_giliran(self):
         bot = Chatbot()
