@@ -157,6 +157,20 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             "alasan": hasil_parser.get("alasan"),
         }
 
+    if hasil_parser.get("jenis_kalimat") == "fragmen_sosial":
+        return {
+            "status": "lengkap",
+            "jenis_kalimat": "fragmen_sosial",
+            "makna": {
+                "jenis": "tindakan_sosial",
+                "fungsi_sosial": "ungkapan_terima_kasih",
+                "bukti_lemma": ["terima", "kasih"],
+                "pelaku": None,
+                "objek": None,
+            },
+            "alasan": None,
+        }
+
     if "klausa" in hasil_parser:
         klausa_semantik = []
         for klausa in hasil_parser["klausa"]:
