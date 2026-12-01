@@ -14,7 +14,7 @@ Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan sampai rilis. 
 
 ## Alur pemrosesan
 
-`Input pengguna → Tokenizer → Normalizer → Lexical Analyzer → Morphological Analyzer → Grammar Rules → Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → Response Generator → Output`
+`Input pengguna → Tokenizer → Normalizer → Lexical Analyzer → Morphological Analyzer → Grammar Rules → Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → Knowledge Retrieval (jika pertanyaan faktual) → Response Generator → Output`
 
 ---
 
@@ -276,7 +276,22 @@ Implementasi evaluasi awal tersedia di `tests/test_evaluation.py` dan dokumentas
 - [x] Seluruh test dijalankan ulang melalui CI.
 
 **Kriteria selesai:** evaluasi awal dapat dijalankan ulang dan hasilnya terdokumentasi. **Status: selesai untuk cakupan evaluasi awal; 6 test khusus Tahap 14 dan 253 test keseluruhan lulus pada CI commit `0c24e1a`.** Ambiguitas pragmatis yang kompleks, typo correction, dan pengetahuan faktual belum didukung dan tidak diklaim selesai.
-## Tahap 15 — Optimasi dan rilis
+## Tahap 15 — Knowledge Base dan Knowledge Retrieval
+
+Tahap ini menambahkan sumber pengetahuan faktual yang terpisah dari kamus linguistik. Implementasi belum dimulai.
+
+- [ ] Tetapkan skema data Knowledge Base untuk fakta/definisi, identitas, kategori, dan sumber.
+- [ ] Buat penyimpanan Knowledge Base terpisah dari `data/kamus.json`; penambahan pengetahuan tidak mengubah jumlah lema atau POS kamus.
+- [ ] Buat mekanisme pencarian pengetahuan berdasarkan representasi pertanyaan yang tersedia.
+- [ ] Tetapkan aturan relevansi dan ambang kecocokan; hasil yang tidak cukup cocok harus dinyatakan tidak ditemukan.
+- [ ] Pastikan setiap fakta dapat ditelusuri ke sumbernya dan sistem tidak mengarang fakta ketika sumber tidak tersedia.
+- [ ] Hubungkan hasil retrieval ke Response Generator tanpa mengubah tanggung jawab modul linguistik.
+- [ ] Uji pencarian yang berhasil, tidak ditemukan, ambigu, dan jawaban yang bersumber; uji integrasi melalui chatbot.
+- [ ] Dokumentasikan format penambahan, pembaruan, dan pemeliharaan pengetahuan.
+
+**Kriteria selesai:** chatbot dapat mengambil dan menyampaikan pengetahuan yang tersedia beserta sumbernya, serta menolak mengarang jawaban ketika tidak ada hasil yang memadai. **Status: belum dimulai.**
+
+## Tahap 16 — Optimasi dan rilis
 
 - [ ] Rapikan kode dan hilangkan duplikasi aturan.
 - [ ] Periksa pesan kesalahan dan logging.
@@ -299,6 +314,7 @@ Implementasi evaluasi awal tersedia di `tests/test_evaluation.py` dan dokumentas
 - [x] Semantic interpreter menghasilkan representasi informasi untuk pola yang didukung.
 - [ ] Intent recognition, dialog manager, dan response generator terhubung.
 - [ ] Chatbot dapat menjalankan percakapan sederhana.
+- [ ] Knowledge Base terpisah dari kamus dan Knowledge Retrieval dapat memberikan jawaban faktual yang bersumber.
 - [x] Unit test dan integration test lulus pada CI commit `3b8f7e2d16f58b2bfe63987d58c848f727f21dcc`.
 - [ ] README dan dokumentasi penggunaan tersedia.
 
@@ -312,6 +328,8 @@ Jangan langsung membuat chatbot lengkap. Kerjakan fondasinya lebih dulu:
 4. Implementasikan normalizer dan unit test.
 5. Lanjutkan ke lexical analyzer, lalu morphological analyzer.
 6. Setelah fondasi stabil, bangun grammar rules dan parser.
-7. Terakhir, bangun semantic interpreter sampai antarmuka chatbot.
+7. Bangun semantic interpreter, intent recognition, dialog manager, response generator, dan antarmuka chatbot.
+8. Bangun Knowledge Base dan Knowledge Retrieval, lalu integrasikan ke chatbot.
+9. Lakukan optimasi dan persiapan rilis.
 
 > **Catatan:** Checklist ini adalah target pengembangan. Centang setiap pekerjaan hanya setelah implementasi dan pengujiannya benar-benar selesai.
