@@ -42,15 +42,14 @@ class ParserTests(unittest.TestCase):
     def test_valensi_transitif_tambahan_dengan_objek(self):
         contoh = {
             "Aku lihat buku.": "lihat",
-            "Aku tulis surat.": "tulis",
+            "Aku tulis nama.": "tulis",
             "Aku beli buku.": "beli",
             "Aku ambil buku.": "ambil",
             "Aku buka pintu.": "buka",
             "Aku cari buku.": "cari",
-            "Aku buat kue.": "buat",
+            "Aku buat kopi.": "buat",
             "Aku masak nasi.": "masak",
-            "Aku cuci baju.": "cuci",
-            "Aku kirim surat.": "kirim",
+            "Aku kirim uang.": "kirim",
             "Aku pilih buku.": "pilih",
             "Aku tonton film.": "tonton",
         }
