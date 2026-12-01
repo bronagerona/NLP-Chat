@@ -43,3 +43,14 @@ python -m unittest discover -s tests -v
 - [ ] Tambahkan contoh kalimat untuk entri kamus yang belum tercakup.
 - [ ] Tinjau kewajaran dan kealamian setiap contoh.
 - [ ] Tambahkan contoh tambahan untuk kata yang memerlukan lebih dari satu konteks.
+
+
+## Batch 3 — numeralia (kata bilangan)
+
+**Cakupan:** 28 kata baru.
+
+`satu`, `dua`, `tiga`, `empat`, `lima`, `enam`, `tujuh`, `delapan`, `sembilan`, `sepuluh`, `sebelas`, `belas`, `puluh`, `seratus`, `seribu`, `sejuta`, `nol`, `pertama`, `kedua`, `ketiga`, `keempat`, `kelima`, `banyak`, `sedikit`, `semua`, `beberapa`, `setiap`, `seluruh`.
+
+Setiap kata memiliki minimal satu contoh kalimat. Kata `belas` dan `puluh` dicontohkan sebagai komponen bilangan yang muncul terpisah, misalnya dalam bilangan majemuk.
+
+**Status batch 3:** 28 contoh ditambahkan. Total cakupan saat ini: 92 kata unik dari 500.
