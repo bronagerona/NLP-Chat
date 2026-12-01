@@ -102,6 +102,13 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
                 self.assertEqual(hasil["lemma"], lemma)
                 self.assertIn("peluluhan", hasil["imbuhan"][0])
 
+    def test_prefiks_meny_pada_dasar_berawalan_ny(self):
+        for bentuk in ("menyanyi", "menyanyikan"):
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], "nyanyi")
+                self.assertEqual(hasil["pos"], "verba")
+
     def test_morfofonemik_nasal_tanpa_peluluhan(self):
         kasus = {
             "mengambil": "ambil",
