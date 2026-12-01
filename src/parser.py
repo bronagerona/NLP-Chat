@@ -229,6 +229,57 @@ def _parse_majemuk(items, tanda_akhir):
     }
 
 
+def _parse_pertanyaan_depan(items):
+    """Kenali kata/frasa tanya awal yang diikuti klausa sederhana S-P."""
+    if len(items) < 2:
+        return None
+
+    pertama = _lemma(items[0])
+    if _pos(items[0]) != "tanya":
+        pertama = None
+
+    if pertama == "bila":
+        awal_klausa = 1
+        label_k = items[:1]
+        jenis = "pertanyaan_waktu"
+    elif pertama in {"mengapa", "kenapa"}:
+        awal_klausa = 1
+        label_k = items[:1]
+        jenis = "pertanyaan_alasan"
+    elif pertama == "bagaimana":
+        awal_klausa = 1
+        label_k = items[:1]
+        jenis = "pertanyaan_cara"
+    elif (
+        len(items) >= 3
+        and _pos(items[0]) == "preposisi"
+        and _lemma(items[0]) in {"di", "ke", "dari"}
+        and _pos(items[1]) == "tanya"
+        and _lemma(items[1]) == "mana"
+    ):
+        awal_klausa = 2
+        label_k = items[:2]
+        jenis = {
+            "di": "pertanyaan_lokasi",
+            "ke": "pertanyaan_tujuan",
+            "dari": "pertanyaan_asal",
+        }[_lemma(items[0])]
+    else:
+        return None
+
+    hasil_klausa = parse(items[awal_klausa:])
+    unsur = [_unsur("K", label_k), *hasil_klausa.get("unsur", [])]
+    if hasil_klausa["status"] != "cocok" or hasil_klausa.get("pola") != "S-P":
+        return _hasil(
+            "sebagian",
+            unsur=unsur,
+            alasan="Kata tanya awal harus diikuti klausa sederhana S-P yang lengkap.",
+            jenis=jenis,
+        )
+
+    return _hasil("cocok", "K-S-P", unsur, jenis=jenis)
+
+
 def parse(hasil_morfologi):
     """Parse satu kalimat dari keluaran Morphological Analyzer.
 
@@ -270,6 +321,11 @@ def parse(hasil_morfologi):
     perintah = _parse_perintah(items, tanda_akhir)
     if perintah is not None:
         return perintah
+
+    # Pertanyaan dengan kata/frasa tanya di awal dan klausa sederhana S-P.
+    pertanyaan_depan = _parse_pertanyaan_depan(items) if pertanyaan else None
+    if pertanyaan_depan is not None:
+        return pertanyaan_depan
 
     # Pertanyaan subjek: kata tanya siapa mengisi posisi S.
     if (
