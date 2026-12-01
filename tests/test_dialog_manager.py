@@ -214,6 +214,41 @@ class TestDialogManager(unittest.TestCase):
         hasil = kelola_dialog(konteks_baru(), "Aku ...", semantik(status="sebagian"))
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
 
+    def test_pesan_unknown_memutus_topik_dan_referensi_sebelumnya(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        unknown = kelola_dialog(
+            awal["konteks"], "pesan tidak dikenal",
+            {"status": "tidak_tersedia", "makna": None}, intent="unknown"
+        )
+        self.assertIsNone(unknown["konteks"]["rujukan_aktif"])
+        self.assertIsNone(unknown["konteks"]["topik_aktif"])
+
+        lanjut = kelola_dialog(unknown["konteks"], "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        self.assertEqual(lanjut["makna"]["pelaku"]["status_rujukan"], "belum_ditentukan")
+        self.assertNotIn("rujukan", lanjut["makna"]["pelaku"])
+
+    def test_pesan_parsial_tanpa_makna_memutus_konteks_lama(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        parsial = kelola_dialog(
+            awal["konteks"], "kalimat parsial",
+            {"status": "sebagian", "makna": None}, intent="unknown"
+        )
+        self.assertEqual(parsial["status"], "perlu_klarifikasi")
+        self.assertIsNone(parsial["konteks"]["rujukan_aktif"])
+        self.assertIsNone(parsial["konteks"]["topik_aktif"])
+
+        lanjut = kelola_dialog(parsial["konteks"], "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        self.assertEqual(lanjut["makna"]["pelaku"]["status_rujukan"], "belum_ditentukan")
+        self.assertNotIn("rujukan", lanjut["makna"]["pelaku"])
+
     def test_tidak_tersedia_tidak_mengarang_makna(self):
         hasil = kelola_dialog(konteks_baru(), "Kalimat asing.", {
             "status": "tidak_tersedia", "makna": None
