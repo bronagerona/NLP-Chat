@@ -956,3 +956,14 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Tes integrasi baru: `tests/test_pipeline_integration.py`; laporan: `docs/EVALUASI_RUJUKAN_JAMAK_V2.md`.
 - GitHub Actions [46706570343](https://github.com/bronagerona/NLP-Chat/actions/runs/46706570343) — completed/success: **398 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
 - Tidak ada perubahan runtime, isi kamus, jumlah lemma/POS, atau integrasi Knowledge Base/Retrieval.
+
+## Uji kesinambungan dan isolasi konteks antar-giliran/antar-sesi — 4.4
+
+- Audit terhadap `src/dialog_manager.py` dan `src/chatbot.py` mengonfirmasi bahwa setiap objek `Chatbot` memulai konteks sendiri; `reset()` mengosongkan giliran, riwayat, referen aktif, topik aktif, dan intent terakhir.
+- Kebijakan konteks tetap konservatif: pesan tanpa makna dan pesan parsial tanpa makna memutus referen/topik lama; referen pronominal tidak diselesaikan tanpa kandidat tunggal yang sah; pesan dengan beberapa entitas tidak menghasilkan referen aktif hasil tebakan.
+- Ditambahkan regresi pada `tests/test_dialog_manager.py` untuk memastikan pesan unknown dan parsial tanpa makna memutus topik/referen sebelumnya, serta pronomina pada giliran berikutnya tetap belum ditentukan.
+- Ditambahkan regresi pada `tests/test_chatbot.py` untuk memastikan sesi baru tidak mewarisi topik/referen dari objek lain dan reset setelah konteks terisi menghapus seluruh state sebelum giliran berikutnya.
+- Tes isolasi referen setelah dua entitas eksplisit dan pesan tanpa makna yang sudah ada tetap dipertahankan; tidak ada perubahan aturan runtime atau penambahan mekanisme kandidat.
+- GitHub Actions [46715726984](https://github.com/bronagerona/NLP-Chat/actions/runs/46715726984) — completed/success: **402 tes lulus, 0 gagal**; validasi kamus berhasil dengan **550 lemma** dan 12 kategori POS.
+- GitHub Actions [46715720488](https://github.com/bronagerona/NLP-Chat/actions/runs/46715720488) — completed/success pada commit pengujian Dialog Manager: **400 tes lulus, 0 gagal**; validasi kamus berhasil dengan 550 lemma.
+- Batas: kesinambungan yang diuji adalah aturan konteks sederhana berbasis giliran langsung dan satu kandidat referen; ini tidak membuktikan pemahaman wacana bebas atau resolusi rujukan kompleks/lintas-klausa. Tidak ada perubahan `data/kamus.json`, KB/Retrieval, atau arsitektur runtime.
