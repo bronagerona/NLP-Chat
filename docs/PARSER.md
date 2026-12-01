@@ -28,7 +28,7 @@ Hasil memiliki:
 - `nyanyi` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku menyanyi.`) dan S-P-O (`Aku menyanyikan lagu.`). Morphological Analyzer memetakan `menyanyi` dan `menyanyikan` ke lemma `nyanyi`; untuk dasar berawalan `ny-`, kandidat pemulihan `ny` diuji sebelum peluluhan `s` dan tetap wajib cocok dengan kamus.
 - `main` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku bermain.`) dan S-P-O (`Aku bermain bola.`); bentuk `mempermainkan orang` juga diuji melalui pipeline dan dipetakan ke lemma `main`.
 
-Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 138 lema diklasifikasikan transitif/ambitransitif, 29 intransitif, dua konstruksi khusus (`jadi` dan `ada` eksistensial), dan 8 masih belum diklasifikasikan setelah Batch C2. Lema yang belum terklasifikasi sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan token objek yang tidak dikenal tidak otomatis membentuk O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
+Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit setelah Tahap 19 Batch C4, 139 lema diklasifikasikan dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi` dan `ada` eksistensial), serta tujuh modal yang memakai aturan pelengkap khusus. Tidak ada lema verba kamus yang tersisa tanpa kelompok aturan parser dalam audit ini. Lema yang belum terklasifikasi sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan token objek yang tidak dikenal tidak otomatis membentuk O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
 - `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
 - K-S-P deklaratif dengan satu keterangan sederhana di depan, misalnya `Di rumah aku tidur.`; hanya jika diikuti S dan P yang dikenali dan tidak ada unsur tambahan setelah P.
@@ -130,3 +130,12 @@ Tujuh lema `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` ditan
 - Negasi sebelum modal tetap menjadi bagian P, misalnya `Aku tidak bisa membaca.`.
 
 Setelah C3: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), tujuh modal dengan aturan pelengkap khusus, dan satu lema belum terklasifikasi (`hirup`). Kamus tetap 550 lema. CI run [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862): 323 test lulus, 0 gagal.
+
+
+### Tahap 19 Batch C3 — verba modal
+
+Tujuh verba modal `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` memakai aturan pelengkap khusus, bukan daftar transitif/intransitif. Pelengkap verbal ketujuh modal dan pelengkap nominal untuk `ingin`, `mau`, serta `perlu` diuji sebagai S-P-Pel. Pelengkap verbal tetap bertipe verba; token unknown atau modal tanpa pelengkap yang dikenali tidak dipaksa menjadi cocok penuh atau O. Negasi `tidak` sebelum modal tetap menjadi bagian P. Cakupan ini terbatas pada pola yang diuji.
+
+### Tahap 19 Batch C4 — valensi `hirup`
+
+Lema `hirup` ditambahkan ke daftar verba yang dapat menerima O setelah `Aku hirup angin.` dan `Aku menghirup angin.` menghasilkan S-P-O. Bentuk `menghirup` dipetakan oleh Morphological Analyzer ke lemma `hirup`. Kontrol `Aku menghirup xyz.` tetap sebagian tanpa O, sedangkan `Aku menghirup.` hanya menghasilkan S-P. Kamus tetap 550 lema. Setelah C4, 139 verba dapat menerima O, 29 intransitif, dua konstruksi khusus, dan tujuh modal dengan aturan pelengkap khusus. CI run [46622075571](https://github.com/bronagerona/NLP-Chat/actions/runs/46622075571): 326 test lulus, 0 gagal.
