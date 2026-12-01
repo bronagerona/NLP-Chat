@@ -194,6 +194,8 @@ Bagian ini menjadi prosedur tetap sebelum kamus menerima entri baru, baik satu k
 - [x] Unggah laporan integrasi linguistik sebagai artifact bersama laporan Lexicon Admission.
 - [x] Tambahkan heuristik peringatan bentuk yang cocok dengan pola `me-...-kan`; uji `melainkan` sebagai dugaan turunan dari `lain` dan pastikan `sekalipun` tidak salah ditandai oleh pola khusus tersebut.
 - [x] Tampilkan jumlah dan alasan peringatan bentuk turunan dalam laporan Lexicon Admission tanpa melakukan penolakan otomatis berdasarkan heuristik.
+- [x] Jalankan screening pola prefiks, sufiks, konfiks, dan pemulihan nasal terhadap seluruh 50 calon; hasil: 1 turunan terkonfirmasi (`melainkan`), 1 bentuk leksikal serangkai yang perlu keputusan (`sekalipun`), dan 48 tanpa indikasi otomatis.
+- [x] Dokumentasikan dasar linguistik dan batas screening; jangan menganggap 48 hasil negatif sebagai bukti final bahwa semua calon adalah kata dasar.
 - [ ] Periksa bahwa setiap calon merupakan lema/kata dasar atau lema leksikal mandiri, bukan bentuk berimbuhan, infleksi, atau bentuk turunan yang seharusnya ditangani Morphological Analyzer.
 - [ ] Periksa ejaan, makna, relevansi untuk percakapan sehari-hari, dan bukti pemakaian; tandai calon yang meragukan untuk ditinjau, bukan langsung diterima.
 - [x] Pastikan calon belum ada di kamus dan bukan duplikasi atau variasi ejaan yang tidak perlu (pemeriksaan otomatis awal; 50 calon lolos pemeriksaan konflik).
