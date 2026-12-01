@@ -206,8 +206,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria induk: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru atau makna kedua; cakupan divalidasi langsung terhadap 550 entri kamus.
     - Kondisi awal setelah 3.5.7: 30/550 makna sudah berada di kamus; 520 sisanya null. Pengisian dilakukan berurutan dalam batch maksimal 50 lemma, tanpa mengubah lemma/POS atau urutan entri.
     - Setiap batch harus lulus CI, memperbarui jumlah makna non-null/null, dan dicatat dalam rekap sebelum checkbox batch dicentang.
-    - [ ] 3.5.8.1 Isi makna untuk entri 31–80 (50 lemma pertama yang masih null).
-      - Kriteria: hanya field `makna` pada entri indeks 31–80 yang diisi; satu makna utama nonkosong per lemma; lemma/POS/order dan tiga-field contract tetap; total 80 makna terisi dan 470 null.
+    - [x] 3.5.8.1 Isi makna untuk entri 31–80 (50 lemma pertama yang masih null).
+      - Kriteria terpenuhi: hanya field `makna` pada indeks 31–80 yang diisi; setiap entri memiliki satu makna utama nonkosong; lemma/POS/order dan tiga-field contract tetap; total 80 makna terisi dan 470 null.
+      - Tes: `tests/test_main_dictionary_loader.py` memastikan 80 makna/470 null dan semua 50 lemma batch ini terisi; CI memvalidasi 550 lemma/12 POS.
+      - Diff audit: commit `23d7f28fbeaaae10e5d9345bcd70747d2323cda1` hanya mengubah 50 nilai `makna` pada indeks 31–80; tidak ada perubahan lemma/POS.
+      - CI kode: [46692034182](https://github.com/bronagerona/NLP-Chat/actions/runs/46692034182) — completed/success; 386 tes lulus, 0 gagal.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 1 — 3.5.8.1”.
     - [ ] 3.5.8.2 Isi makna untuk entri 81–130.
       - Kriteria: 50 makna baru; total 130 terisi dan 420 null; tidak ada perubahan lemma/POS/order.
     - [ ] 3.5.8.3 Isi makna untuk entri 131–180.
