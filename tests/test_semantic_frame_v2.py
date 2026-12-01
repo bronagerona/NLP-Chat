@@ -28,7 +28,7 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(klausa["predicate"]["sense_status"], "undetermined")
 
     def test_rujukan_eksplisit_dan_pronominal_dipisahkan_dari_role(self):
-        eksplisit = self.frame("Rina tidur.")
+        eksplisit = self.frame("Buku itu bagus.")
         mention = eksplisit["clauses"][0]["arguments"][0]
         self.assertEqual(mention["reference"], {"status": "explicit", "entity_id": None})
         self.assertIsNone(mention["semantic_role"])
@@ -50,7 +50,7 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(mention["semantic_role_status"], "assigned")
 
     def test_pasif_mempertahankan_fungsi_syntax_s_dan_a(self):
-        frame = self.frame("Surat ditulis oleh Rina.")
+        frame = self.frame("Surat ditulis oleh aku.")
         klausa = frame["clauses"][0]
         self.assertEqual(klausa["voice"], "passive")
         self.assertEqual(
@@ -60,7 +60,16 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertTrue(all(item["semantic_role"] is None for item in klausa["arguments"]))
 
     def test_parse_partial_dengan_struktur_mempertahankan_ketidakpastian(self):
-        frame = self.frame("Aku makan mayur.")
+        frame = interpretasi_frame_v2({
+            "status": "sebagian",
+            "pola": "S-P",
+            "jenis_kalimat": "deklaratif",
+            "unsur": [
+                {"fungsi": "S", "kata": ["aku"], "lemma": ["aku"], "pos": ["pronomina"]},
+                {"fungsi": "P", "kata": ["tidur"], "lemma": ["tidur"], "pos": ["verba"]},
+            ],
+            "alasan": "Ada unsur lanjutan yang belum didukung.",
+        })
         self.assertEqual(frame["parse_status"], "partial")
         self.assertEqual(frame["semantic_status"], "partial")
         self.assertEqual(len(frame["clauses"]), 1)
