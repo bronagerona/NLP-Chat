@@ -190,13 +190,39 @@ def _bentuk_isi(makna, konteks_terkait=None):
         return None
     kalimat = " ".join(bagian)
     if jenis == "perintah":
-        return "Saya memahami permintaan ini: " + kalimat + "."
+        # Fungsi perintah berasal dari frame semantik, bukan label intent.
+        # Ujaran dibentuk dari unsur yang benar-benar tersedia; tidak memilih
+        # kalimat siap pakai berdasarkan jenis perintah.
+        klausa = _bentuk_klausa(makna, kapital_pelaku=False)
+        return klausa + "." if klausa else None
     polaritas = (makna.get("predikat") or {}).get("polaritas")
     if polaritas == "negatif":
         return "Saya menangkap informasi negatif: " + kalimat + "."
     if polaritas == "larangan":
         return "Saya memahami larangan ini: " + kalimat + "."
     return "Saya menangkap informasi berikut: " + kalimat + "."
+
+
+def _fungsi_ujaran(makna):
+    """Ambil fungsi ujaran dari frame semantik tanpa menebak dari intent."""
+    if not isinstance(makna, Mapping):
+        return None
+    jenis = makna.get("jenis")
+    if jenis == "pertanyaan":
+        return "pertanyaan"
+    if jenis == "perintah":
+        jenis_perintah = makna.get("jenis_perintah")
+        if jenis_perintah in {
+            "perintah_langsung", "larangan", "permintaan",
+            "permohonan", "ajakan",
+        }:
+            return jenis_perintah
+        return "perintah"
+    if jenis == "hubungan_antarklausa":
+        return "pernyataan_majemuk"
+    if jenis == "pernyataan":
+        return "pernyataan"
+    return None
 
 
 def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
@@ -249,9 +275,15 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
             else:
                 status = "dihasilkan"
                 alasan = "Respons dibentuk dari frame semantik dan konteks."
+    makna_final = (
+        hasil_dialog.get("makna")
+        if hasil_dialog and hasil_dialog.get("makna") is not None
+        else hasil_semantik.get("makna") if hasil_semantik else None
+    )
     return {
         "status": status,
         "intent": intent,
+        "fungsi_ujaran": "sapaan" if intent == "sapaan" else _fungsi_ujaran(makna_final),
         "respons": teks,
         "alasan": alasan,
     }
