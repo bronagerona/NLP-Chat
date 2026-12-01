@@ -101,3 +101,22 @@ Pemetaan ini menunjukkan lapisan yang perlu diamati, bukan dugaan awal bahwa kes
 9. **Kontrak/integrasi:** field hilang, tipe/status tidak konsisten, atau hasil antarmodul tidak dapat dikonsumsi lapisan berikutnya.
 
 Satu kegagalan dapat melibatkan lebih dari satu lapisan. Catat lapisan pertama yang menunjukkan penyimpangan dan lapisan hilir yang terdampak; jangan memaksa satu label penyebab bila bukti belum cukup.
+
+## Batas pelaksanaan pengujian interaktif Termux — 8.1.4
+
+1. Jalankan pengujian interaktif hanya setelah GitHub Actions untuk perubahan kode yang akan diuji berstatus sukses.
+2. Termux digunakan untuk menjalankan NLP-Chat dan memasukkan ujaran bebas. Jangan mengedit file repository, mengubah kamus, memperbaiki kode, atau melakukan commit dari Termux.
+3. Bila ditemukan bug, hentikan perubahan lokal. Catat input dan keluaran aktual, lalu buat butir checklist/kriteria penerimaan dan lakukan perbaikan di GitHub. Setelah CI kode lulus, ulangi skenario terkait di Termux.
+4. Pisahkan sesi pengujian. Mulai sesi baru untuk menguji isolasi konteks; jangan menganggap proses baru otomatis mewakili karakter atau sesi game.
+5. Peran suami/istri, situasi, dan konteks dunia dicatat oleh tester sebagai metadata pengujian. Jangan menganggap engine sudah menerima identitas karakter, waktu simulasi, kebutuhan, aktivitas, atau peristiwa game.
+6. Gunakan input spontan sesuai tujuan skenario. Matriks tidak boleh diubah menjadi skrip percakapan atau daftar ujaran wajib.
+7. Catat versi commit yang diuji, status CI terkait, perangkat/versi Python yang digunakan, ID skenario, nomor sesi/giliran, input aktual, respons aktual/null, status Parser/semantik/intent/dialog, serta catatan kegagalan.
+8. Jika respons tidak tersedia, klarifikasi teknis muncul, atau status pipeline parsial/unknown, simpan hasil apa adanya. Jangan mengganti output dengan kalimat buatan tester dan jangan menghitungnya sebagai dialog karakter berhasil.
+
+### Hal yang belum dapat dibuktikan melalui Termux saat ini
+
+- Dua karakter belum berjalan secara otonom dan saling memulai percakapan.
+- Game belum mengirim world state ke NLP-Chat; situasi rumah tangga hanya menjadi konteks skenario bagi tester.
+- Belum ada kontrak identitas karakter/sesi game atau pemisahan konteks runtime untuk suami dan istri.
+- Pengujian manual dengan satu input dan satu respons tidak membuktikan naturalness, percakapan bebas yang panjang, atau kesiapan integrasi game.
+- Tidak ada mekanisme otomatis untuk menilai kualitas dialog; penilaian harus disertai bukti input/output dan analisis lapisan.
