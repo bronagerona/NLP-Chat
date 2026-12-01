@@ -553,7 +553,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: skenario dapat dijalankan interaktif dengan input bebas; tidak ada dialog bank, skrip percakapan, template, atau fallback kalimat siap pakai.
     - Bukti: dokumen mencakup aturan input bebas, prasyarat CI sukses, larangan mengedit di Termux, pencatatan hasil aktual, alur bug kembali ke GitHub, dan batas belum adanya integrasi karakter/world state. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.4. Ini protokol, bukan hasil uji interaktif.
 - [ ] 8.2 Audit dan siapkan cara menjalankan NLP-Chat secara interaktif di Termux setelah CI kode terkait lulus.
-  - Kriteria: instruksi menjalankan, prasyarat, cara memulai/mengakhiri sesi, dan batasan perangkat terdokumentasi; Termux hanya dipakai untuk menjalankan dan menguji, bukan mengedit atau memperbaiki repository.
+  - [ ] 8.2.1 Audit entry point terminal dan pilih jalur yang benar untuk percakapan.
+    - Kriteria: bedakan jalur analisis morfologi dari jalur Chatbot percakapan; perintah menjalankan dipastikan dari struktur modul aktual.
+  - [ ] 8.2.2 Audit prasyarat runtime dan dependensi.
+    - Kriteria: versi Python, dependensi eksternal, struktur repository, dan file kamus yang dibutuhkan dicatat berdasarkan CI/kode; jangan mengarang kebutuhan paket.
+  - [ ] 8.2.3 Dokumentasikan langkah persiapan, mulai, reset, dan berhenti.
+    - Kriteria: perintah Termux dapat diikuti tanpa mengedit kode; perilaku reset/keluar dan penanganan EOF/interrupt dijelaskan.
+  - [ ] 8.2.4 Dokumentasikan gerbang CI, pencatatan sesi, dan batas perangkat.
+    - Kriteria: hanya commit dengan CI kode sukses yang diuji; versi commit/perangkat/Python dan hasil aktual dicatat; Termux tidak digunakan untuk perbaikan.
+  - [ ] 8.2.5 Verifikasi runbook terhadap antarmuka dan tes yang tersedia.
+    - Kriteria: perintah sesuai entry point aktual; kontrol reset/keluar dan input kosong/fragmen konsisten dengan implementasi; keterbatasan uji perangkat nyata dinyatakan.
+
 - [ ] 8.3 Jalankan pengujian percakapan multi-giliran secara interaktif.
   - Kriteria: uji mencakup beberapa sesi dan pergantian konteks; dialog muncul dari pipeline NLP-Chat secara dinamis; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
 - [ ] 8.4 Rekam dan klasifikasikan kegagalan percakapan dari hasil uji Termux.
