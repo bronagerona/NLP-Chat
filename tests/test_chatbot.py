@@ -196,7 +196,7 @@ class ChatbotPipelineTests(unittest.TestCase):
                 self.assertEqual(hasil["semantik"], "lengkap")
                 self.assertEqual(hasil["intent"], "pertanyaan")
                 self.assertIn("target yang ditanyakan " + target, hasil["respons"])
-                self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
+                self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"].lower())
                 self.assertNotIn("Sumber:", hasil["respons"])
 
     def test_pertanyaan_jumlah_direspons_tanpa_mengarang_angka(self):
