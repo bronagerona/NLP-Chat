@@ -13,7 +13,7 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Workflow run | [46575260843](https://github.com/bronagerona/NLP-Chat/actions/runs/46575260843) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **173 lulus** |
+| Unit test | **172 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -35,7 +35,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **11 file pengujian** | **172** |
+| | **TOTAL** | **11 file pengujian** | **173** |
 
 ### Ringkasan per tahap
 
@@ -50,7 +50,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Persiapan Lexicon Admission: 15
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 15 = 173 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 65 + 15 = 173 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -73,7 +73,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_pipeline_integration.py` | 8 | 6 |
 | `tests/test_lexicon_admission.py` | Persiapan | 10 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
-| **Total** | | **172** |
+| **Total** | | **173** |
 
 ## Cara memperbarui rekap
 
