@@ -185,7 +185,7 @@ class TestResponseGenerator(unittest.TestCase):
             {"status": "sebagian", "makna": makna},
         )
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
-        self.assertIn("tentang alasan", hasil["respons"])
+        self.assertIn("target yang ditanyakan alasan", hasil["respons"])
         self.assertIn("topik yang jelas", hasil["respons"])
         self.assertNotIn("terkait makan", hasil["respons"])
 
