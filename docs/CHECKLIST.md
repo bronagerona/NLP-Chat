@@ -11,10 +11,12 @@ Dokumen ini menjadi peta kerja pengembangan proyek dari persiapan sampai rilis. 
 - [ ] Aturan dibuat bertahap; mulai dari pola sederhana yang sering dipakai.
 - [ ] Jika suatu bentuk ambigu, tetapkan satu klasifikasi kanonis untuk proyek agar implementasi konsisten.
 - [ ] Jangan menganggap frasa yang terdiri dari beberapa kata sebagai satu token, kecuali tokenizer memang mendukung pencocokan frasa.
+- [ ] Mesin NLP (kamus, morfologi, parser, semantik, intent, dan dialog manager) menjadi dasar utama percakapan; Knowledge Base bukan mesin utama pembentuk jawaban.
+- [ ] Knowledge Base hanya boleh digunakan untuk sapaan/pembuka awal; percakapan berikutnya diproses dan direspons oleh sistem NLP.
 
 ## Alur pemrosesan
 
-`Input pengguna → Tokenizer → Normalizer → Lexical Analyzer → Morphological Analyzer → Grammar Rules → Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → Knowledge Retrieval (jika pertanyaan faktual) → Response Generator → Output`
+`Input pengguna → Tokenizer → Normalizer → Lexical Analyzer → Morphological Analyzer → Grammar Rules → Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → Response Generator → Output`
 
 ---
 
@@ -289,8 +291,38 @@ Implementasi awal tersedia di `data/knowledge_base.json`, `src/knowledge_base.py
 - [x] Uji pencarian yang berhasil, tidak ditemukan, ambigu, dan jawaban yang bersumber; uji integrasi melalui chatbot.
 - [x] Dokumentasikan format penambahan, pembaruan, dan pemeliharaan pengetahuan.
 
-**Kriteria selesai:** chatbot dapat mengambil dan menyampaikan pengetahuan yang tersedia beserta sumbernya, serta menolak mengarang jawaban ketika tidak ada hasil yang memadai. **Status: Tahap 15 selesai untuk implementasi awal. Knowledge Base saat ini memuat tiga record tentang proyek NLP-Chat; retrieval berbasis kata kunci dengan ambang kecocokan 0,5. Sinonim, parafrasa, semantic search, dan pengetahuan umum belum didukung. Sebanyak 15 test terkait Tahap 15 lulus pada CI.**
-## Tahap 16 — Optimasi dan rilis
+**Kriteria selesai:** chatbot dapat mengambil dan menyampaikan pengetahuan yang tersedia beserta sumbernya, serta menolak mengarang jawaban ketika tidak ada hasil yang memadai. **Status: Tahap 15 selesai secara implementasi dan pengujian teknis. Knowledge Base saat ini memuat tiga record tentang proyek NLP-Chat; retrieval berbasis kata kunci dengan ambang kecocokan 0,5. Namun, berdasarkan keputusan arsitektur terbaru, Knowledge Base tidak digunakan sebagai jalur utama untuk menjawab pertanyaan atau percakapan; penggunaannya dibatasi untuk sapaan/pembuka awal. Mekanisme retrieval faktual yang sudah dibuat dipertahankan sebagai modul terpisah, tetapi tidak boleh mengambil alih respons percakapan. Sebanyak 15 test terkait Tahap 15 lulus pada CI.**
+## Tahap 16 — Penguatan Mesin Percakapan Berbasis NLP
+
+Fokus tahap ini adalah menjadikan hasil pemrosesan linguistik sebagai dasar respons. Pertahankan kamus 550 lema dan seluruh modul yang sudah selesai; jangan mengulang atau mengubah pekerjaan tersebut tanpa temuan uji yang membenarkannya.
+
+- [ ] Audit alur `src/chatbot.py` dan `src/response_generator.py`; petakan bagaimana hasil tokenizer, normalizer, lexical analyzer, morphological analyzer, parser, semantic interpreter, intent recognition, dan dialog manager digunakan untuk membentuk respons.
+- [ ] Batasi pemanggilan Knowledge Base agar hanya menangani sapaan/pembuka awal; pertanyaan dan percakapan setelahnya tidak otomatis diarahkan ke Knowledge Retrieval.
+- [ ] Pertahankan modul Knowledge Base dan Knowledge Retrieval secara terpisah tanpa menjadikannya sumber dialog template atau mesin utama respons.
+- [ ] Rancang strategi respons komposisional dari intent, frame semantik, dan konteks dialog; jangan sekadar memilih satu template tetap untuk setiap intent.
+- [ ] Gunakan konteks dialog untuk memahami giliran lanjutan dan rujukan yang memang dapat diselesaikan oleh aturan yang tersedia.
+- [ ] Jika struktur atau makna belum cukup dipahami, hasilkan klarifikasi yang spesifik berdasarkan bagian yang belum terurai; jangan mengarang makna atau fakta.
+- [ ] Tambahkan unit dan integration test untuk memastikan respons berasal dari hasil analisis sistem dan tidak bergantung pada record Knowledge Base.
+- [ ] Pastikan perubahan tidak mengubah kamus, satu-POS-per-lemma, atau perilaku modul linguistik yang sudah lulus tanpa alasan dan pengujian regresi.
+
+**Kriteria selesai:** alur respons utama dibentuk oleh sistem NLP dan konteks dialog; Knowledge Base hanya melayani sapaan/pembuka awal; respons yang belum didukung analisis ditangani secara aman dan terarah.
+
+## Tahap 17 — Pengujian Percakapan Bebas
+
+Pengujian ini mengukur kemampuan sistem memahami dan menanggapi percakapan baru, bukan kecocokan dengan dialog yang disimpan.
+
+- [ ] Susun korpus percakapan multi-giliran yang tidak disalin dari template atau record Knowledge Base.
+- [ ] Uji variasi susunan kalimat yang masih berada dalam cakupan grammar dan parser.
+- [ ] Uji percakapan pernyataan, pertanyaan lanjutan, tanggapan, negasi, permintaan, dan klarifikasi.
+- [ ] Uji penggunaan pronomina dan kesinambungan topik antar-giliran sesuai kemampuan Dialog Manager.
+- [ ] Uji bahwa sistem dapat membentuk respons dari frame semantik dan konteks, bukan mengambil jawaban dialog dari Knowledge Base.
+- [ ] Catat keberhasilan, kegagalan parser/semantik, ketepatan konteks, dan kualitas respons secara terpisah.
+- [ ] Tambahkan setiap kegagalan yang ditemukan sebagai kasus regresi.
+- [ ] Perbarui `docs/REKAP_PENGUJIAN.md` berdasarkan hasil CI yang benar-benar terverifikasi.
+
+**Kriteria selesai:** kemampuan percakapan bebas dalam cakupan rule-based yang disepakati telah diuji lintas giliran; batas dukungan dan hasilnya terdokumentasi, serta seluruh regresi lulus CI.
+
+## Tahap 18 — Optimasi dan rilis
 
 - [ ] Rapikan kode dan hilangkan duplikasi aturan.
 - [ ] Periksa pesan kesalahan dan logging.
