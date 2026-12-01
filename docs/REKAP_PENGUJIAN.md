@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `a221496967471d98b4d4e354c09031c723831b62` |
-| Workflow run | [46598187144](https://github.com/bronagerona/NLP-Chat/actions/runs/46598187144) |
+| Commit yang diuji | `548163eae2e9cdcc8717fd585b66141c3683f6cd` |
+| Workflow run | [46601243608](https://github.com/bronagerona/NLP-Chat/actions/runs/46601243608) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **265 lulus** |
+| Unit test | **271 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -30,20 +30,20 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 5 — Lexical Analyzer | Pencarian lemma/POS, kata tidak dikenal, dan tanda baca | `tests/test_lexical_analyzer.py` | **9** |
 | 6 — Morphological Analyzer | Imbuhan, morfofonemik, klitik, reduplikasi yang didukung, dan perlindungan lema kamus | `tests/test_morphological_analyzer.py` | **39** |
 | 7 — Grammar Rules | Belum memiliki file unit test mandiri; aturan grammar diuji saat parser diimplementasikan pada Tahap 8 | Dicakup oleh `tests/test_parser.py` (tidak dihitung dua kali) | **0 khusus** |
-| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **58** |
+| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, audit valensi, serta variasi K-S-P | `tests/test_parser.py` | **61** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
-| 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan pronominal, dan hubungan antarklausa | `tests/test_semantic_interpreter.py` | **16** |
+| 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan pronominal, dan hubungan antarklausa | `tests/test_semantic_interpreter.py` | **18** |
 | 10 — Intent Recognition | Empat status/kategori terbatas, sapaan pembuka, pertanyaan, permintaan, ungkapan sosial nonkategori, fallback, prioritas, dan validasi input | `tests/test_intent_recognition.py` | **15** |
 | 11 — Dialog Manager | Konteks sesi, giliran, riwayat terbatas, resolusi rujukan, pengaitan pertanyaan lanjutan, klarifikasi, dan reset | `tests/test_dialog_manager.py` | **12** |
-| 12 — Response Generator | Template tujuh intent, fallback, klarifikasi, dan perlindungan dari jawaban tanpa sumber | `tests/test_response_generator.py` | **17** |
-| 13 — Antarmuka chatbot | Pipeline percakapan, antarmuka terminal, sesi multi-pesan, reset, dan penanganan input | `tests/test_chatbot.py` (8 test tahap 13; 2 integrasi tahap 15) | **8** |
+| 12 — Response Generator | Realisasi komposisional, independensi intent, kapitalisasi peran/keterangan, klarifikasi, dan perlindungan dari jawaban tanpa sumber | `tests/test_response_generator.py` (13), `tests/test_chatbot.py` (5 integrasi Tahap 12) | **18** |
+| 13 — Antarmuka chatbot | Pipeline percakapan, antarmuka terminal, sesi multi-pesan, reset, dan penanganan input | `tests/test_chatbot.py` (7 test Tahap 13) | **7** |
 | 14 — Pengujian dan evaluasi | Korpus lintas pipeline, variasi informal, typo, kata unknown, dan batas cakupan | `tests/test_evaluation.py` | **6** |
-| 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, ambang skor, dan integrasi chatbot | `tests/test_knowledge_retrieval.py` (13), `tests/test_chatbot.py` (2 integrasi) | **15** |
+| 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, dan ambang skor | `tests/test_knowledge_retrieval.py` | **14** |
 | 15 — Knowledge Base & Retrieval | Implementasi awal selesai | `tests/test_knowledge_retrieval.py` + integrasi chatbot | **15** |
-| 16 — Optimasi dan rilis | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **18 file pengujian** | **265** |
+| 16 — Optimasi dan rilis | Belum dikerjakan; dua uji regresi memastikan chatbot tidak memakai retrieval KB | `tests/test_chatbot.py` (2 integrasi Tahap 16) | **2** |
+| | **TOTAL** | **18 file pengujian** | **271** |
 
 ### Ringkasan per tahap
 
@@ -54,18 +54,18 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 5: 9
 - Tahap 6: 39
 - Tahap 7: 0 test method khusus
-- Tahap 8: 67 (58 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
+- Tahap 8: 70 (61 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
-- Tahap 9: 16
+- Tahap 9: 18
 - Tahap 10: 15
 - Tahap 11: 12
-- Tahap 12: 17
-- Tahap 13: 8
+- Tahap 12: 18 (13 unit test generator + 5 integrasi chatbot)
+- Tahap 13: 7
 - Tahap 14: 6
-- Tahap 15 — Knowledge Base & Retrieval: 15
-- Tahap 16 — Optimasi dan rilis: 0
+- Tahap 15 — Knowledge Base & Retrieval: 14
+- Tahap 16 — Optimasi dan rilis: 2
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 15 + 12 + 17 + 8 + 6 + 15 = 265 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 2 = 271 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -83,19 +83,19 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_normalizer.py` | 4 | 10 |
 | `tests/test_lexical_analyzer.py` | 5 | 9 |
 | `tests/test_morphological_analyzer.py` | 6 | 39 |
-| `tests/test_parser.py` | 8 | 58 |
+| `tests/test_parser.py` | 8 | 61 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
 | `tests/test_lexicon_admission.py` | Persiapan | 10 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
-| `tests/test_semantic_interpreter.py` | 9 | 16 |
+| `tests/test_semantic_interpreter.py` | 9 | 18 |
 | `tests/test_intent_recognition.py` | 10 | 15 |
 | `tests/test_dialog_manager.py` | 11 | 12 |
-| `tests/test_response_generator.py` | 12 | 17 |
-| `tests/test_chatbot.py` | 13 dan 15 | 10 |
+| `tests/test_response_generator.py` | 12 | 13 |
+| `tests/test_chatbot.py` | 12, 13, dan 16 | 14 |
 | `tests/test_evaluation.py` | 14 | 6 |
-| `tests/test_knowledge_retrieval.py` | 15 | 13 |
-| **Total** | | **268** |
+| `tests/test_knowledge_retrieval.py` | 15 | 14 |
+| **Total** | | **271** |
 
 ## Perubahan Tahap 10 (1 Desember 2026)\n\nIntent Recognition kini hanya mengeluarkan `sapaan` pada giliran pembuka, `pertanyaan`, `permintaan`, atau `unknown`. Kategori `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak lagi menjadi label intent. Uji regresi mencakup pembatasan sapaan dan ungkapan sosial nonkategori. Seluruh **265 test method** lulus pada CI commit `a221496967471d98b4d4e354c09031c723831b62` (workflow run `46598187144`).\n\n## Cara memperbarui rekap
 
@@ -152,7 +152,7 @@ Tahap 15 telah ditambahkan ke checklist sebagai pekerjaan berikutnya, tetapi imp
 Tahap Optimasi dan Rilis yang sebelumnya bernomor 15 digeser menjadi **Tahap 16**. Tidak ada perubahan pada implementasi atau jumlah test Tahap 1–14 dalam revisi penomoran ini.
 
 
-**Status Tahap 15: selesai untuk implementasi awal.** Knowledge Base terpisah dari kamus menyimpan tiga record bersumber tentang proyek. Retrieval menggunakan tokenisasi, normalisasi, overlap kata kunci, ambang skor, dan penanganan hasil ambigu. Chatbot menyampaikan jawaban bersama path sumber, meminta klarifikasi untuk hasil ambigu, dan tidak mengarang jawaban saat pengetahuan tidak ditemukan. Sebanyak 13 test khusus Knowledge Base/Retrieval dan dua test integrasi chatbot termasuk dalam total 268 test yang lulus pada CI commit `aa52788` (workflow run `46588582724`). Pencarian sinonim, parafrasa, dan pengetahuan umum masih di luar cakupan awal.
+**Status Tahap 15: selesai untuk implementasi retrieval awal yang berdiri terpisah.** Knowledge Base terpisah dari kamus menyimpan record bersumber tentang proyek. Retrieval menggunakan tokenisasi, normalisasi, overlap kata kunci, ambang skor, dan penanganan hasil ambigu. Sebanyak 14 test khusus Knowledge Base/Retrieval tercatat; jalur ini tidak digunakan untuk membentuk jawaban percakapan lanjutan setelah keputusan pemisahan pada Tahap 16. Pencarian sinonim, parafrasa, dan pengetahuan umum masih di luar cakupan awal.
 
 ## Pembaruan Tahap 16 — Pemisahan Knowledge Base dari mesin percakapan
 
@@ -197,3 +197,12 @@ Batas yang diuji secara eksplisit: pasif tanpa agen, misalnya `Surat ditulis.`, 
 GitHub Actions **completed / success** pada commit dokumentasi `880d2ec1e5ca4d8ab78a3de9acfe2fc207e980e0`, workflow run `46600469017`; validasi kamus berhasil dan **266 test lulus**. Pengujian baru meliputi parser pasif beragen, penolakan kecocokan penuh untuk pasif tanpa agen, normalisasi peran semantik, dan kesetaraan respons aktif-pasif.
 
 **Status pekerjaan aktif-pasif Tahap 12:** implementasi dan pengujian cakupan awal selesai. Pengujian variasi sintaksis lain dan penggabungan variasi sintaksis dengan konteks multi-giliran masih terbuka; Tahap 12 belum dinyatakan selesai.
+
+
+## Pembaruan Tahap 12 — Variasi posisi keterangan dan konteks multi-giliran (1 Desember 2026)
+
+Parser kini mendukung pola deklaratif K-S-P dengan satu keterangan sederhana di depan, misalnya `Di rumah aku tidur.`, sebagai variasi dari S-P-K (`Aku tidur di rumah.`). Semantic Interpreter mempertahankan peran yang sama; Response Generator menormalkan kapitalisasi awal keterangan agar bentuk yang setara menghasilkan respons identik. Pada giliran lanjutan, `Anak makan.` diikuti `Di rumah dia tidur.` menguji gabungan pola K-S-P dengan resolusi rujukan pelaku oleh Dialog Manager. Token tambahan setelah pola K-S-P tetap menghasilkan status parsial dan tidak diberi peran objek.
+
+Empat test baru ditambahkan pada parser, Semantic Interpreter, dan integrasi chatbot, serta satu regresi unit generator untuk kapitalisasi keterangan. Seluruh **271 test method** lulus; validasi kamus lulus. GitHub Actions **completed / success** pada commit `548163eae2e9cdcc8717fd585b66141c3683f6cd`, workflow run [46601243608](https://github.com/bronagerona/NLP-Chat/actions/runs/46601243608). Kamus 550 lema tidak diubah.
+
+**Status Tahap 12: selesai untuk cakupan komposisional yang ditetapkan dan variasi sintaksis yang diuji.** Pasif tanpa agen, inversi lain, variasi sintaksis yang belum didukung, serta percakapan bebas tanpa batas tetap berada di luar klaim dukungan.
