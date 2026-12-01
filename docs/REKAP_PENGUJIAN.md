@@ -363,3 +363,13 @@ Audit ulang terhadap `data/kamus.json` dan daftar valensi di `src/parser.py` men
 Hasil audit membagi kandidat menjadi 17 verba dengan kemungkinan objek nomina yang relatif jelas untuk batch awal, dua kandidat intransitif, satu pola eksistensial khusus (`ada`), serta 16 lema yang memerlukan analisis makna ganda, modalitas, atau komplemen lebih lanjut. Status tersebut masih berupa kandidat; tidak ada lemma yang otomatis ditambahkan ke daftar Parser. Tidak ada perubahan pada kamus 550 lema, parser, atau aturan NLP dalam audit ini.
 
 Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat Batch A dengan contoh positif/negatif dan hanya mengklasifikasikan lema yang terbukti oleh test pipeline.
+
+
+## Tahap 19 — Verifikasi valensi Batch A1
+
+- Menambahkan `buru`, `buang`, `gulung`, `hapus`, dan `hubung` ke daftar verba yang menerima objek di Parser setelah uji pipeline bentuk berimbuhan.
+- Uji positif S-P-O, S-P tanpa objek, dan kontrol objek unknown untuk kelima lema; S-P tidak dianggap bukti ambitransitif karena pola itu tersedia secara umum.
+- `hirup` ditunda karena nomina objek yang sesuai belum tersedia dalam kamus.
+- Kamus tetap 550 lema dan tidak diubah.
+- GitHub Actions run [46614765296](https://github.com/bronagerona/NLP-Chat/actions/runs/46614765296) sukses: 309 test, 0 gagal.
+- Status Tahap 19: Batch A1 selesai; Batch A2, A3, dan penutupan verifikasi Batch A masih terbuka. Tidak ada rilis/tag.
