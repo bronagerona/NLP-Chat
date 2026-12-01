@@ -10,7 +10,7 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
 | Commit yang diuji | `92166ffd6bb3805dc44d5b8ef4463805b0035b25` |
-| Workflow run | [46579154216](https://github.com/bronagerona/NLP-Chat/actions/runs/46578503572) |
+| Workflow run | [46579154216](https://github.com/bronagerona/NLP-Chat/actions/runs/46579154216) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
 | Unit test | **176 lulus** |
@@ -44,7 +44,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 3: 9
 - Tahap 4: 10
 - Tahap 5: 9
-- Tahap 6: 38
+- Tahap 6: 39
 - Tahap 7: 0 test method khusus
 - Tahap 8: 67 (58 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
@@ -67,13 +67,13 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_tokenizer.py` | 3 | 9 |
 | `tests/test_normalizer.py` | 4 | 10 |
 | `tests/test_lexical_analyzer.py` | 5 | 9 |
-| `tests/test_morphological_analyzer.py` | 6 | 38 |
-| `tests/test_parser.py` | 8 | 56 |
+| `tests/test_morphological_analyzer.py` | 6 | 39 |
+| `tests/test_parser.py` | 8 | 58 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
 | `tests/test_lexicon_admission.py` | Persiapan | 10 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
-| **Total** | | **173** |
+| **Total** | | **176** |
 
 ## Cara memperbarui rekap
 
@@ -104,4 +104,4 @@ Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi.
 
 Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali oleh Lexical Analyzer dan Morphological Analyzer; 48 pola Parser lulus, sedangkan dua konjungsi dikenali tetapi pola sintaksisnya belum didukung. Pengujian awal menggunakan salinan kamus di memori. Setelah persetujuan, 50 lema telah ditambahkan ke kamus utama sehingga totalnya 550 entri. Semua 50 lema kandidat kini tersedia di kamus utama dengan satu POS per lema. Penambahan berikutnya tetap harus melalui prosedur Lexicon Admission dan persetujuan terlebih dahulu.
 
-**Status Tahap 8: masih berlangsung.** Snapshot CI di atas menunjukkan kondisi teknis pada commit yang diuji, bukan pernyataan bahwa seluruh pekerjaan Tahap 8 telah tuntas.
+**Status Tahap 8: selesai.** Seluruh pola yang disepakati, audit valensi, korpus uji pipeline, dan regresi telah diimplementasikan serta lulus CI. Sebanyak 22 verba yang belum memiliki bukti valensi tetap ditandai belum diklasifikasikan dan tidak diberi objek secara otomatis.
