@@ -1153,252 +1153,252 @@
     {
       "lemma": "bodoh",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki kemampuan memahami atau berpikir yang rendah."
     },
     {
       "lemma": "rajin",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Tekun dan bersungguh-sungguh dalam melakukan pekerjaan atau kegiatan."
     },
     {
       "lemma": "malas",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Tidak bersemangat atau enggan melakukan pekerjaan atau kegiatan."
     },
     {
       "lemma": "kaya",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki harta atau sumber daya dalam jumlah banyak."
     },
     {
       "lemma": "miskin",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki harta atau sumber daya yang sangat terbatas."
     },
     {
       "lemma": "mahal",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki harga yang tinggi."
     },
     {
       "lemma": "murah",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki harga yang rendah."
     },
     {
       "lemma": "penuh",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Terisi seluruhnya sehingga tidak ada ruang yang tersisa."
     },
     {
       "lemma": "kosong",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Tidak berisi atau tidak ditempati sesuatu."
     },
     {
       "lemma": "sama",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Tidak berbeda dalam hal yang dibandingkan."
     },
     {
       "lemma": "beda",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Tidak sama dengan sesuatu yang menjadi pembanding."
     },
     {
       "lemma": "jauh",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Berada pada jarak yang besar dari suatu tempat atau titik."
     },
     {
       "lemma": "bahagia",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Merasakan keadaan hati yang penuh kebahagiaan."
     },
     {
       "lemma": "kesal",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Merasakan jengkel karena sesuatu yang mengganggu atau tidak sesuai harapan."
     },
     {
       "lemma": "bosan",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Merasakan jenuh karena sesuatu berlangsung berulang atau tidak menarik."
     },
     {
       "lemma": "ramai",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki banyak orang atau kegiatan di suatu tempat."
     },
     {
       "lemma": "sepi",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki sedikit orang atau kegiatan sehingga terasa sunyi."
     },
     {
       "lemma": "aman",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Bebas dari bahaya atau ancaman."
     },
     {
       "lemma": "kuat",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki tenaga atau daya yang besar."
     },
     {
       "lemma": "lemah",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki tenaga atau daya yang kecil."
     },
     {
       "lemma": "gelap",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Tidak cukup mendapat cahaya sehingga sulit dilihat."
     },
     {
       "lemma": "terang",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Mendapat banyak cahaya sehingga mudah dilihat."
     },
     {
       "lemma": "makan",
       "pos": "verba",
-      "makna": null
+      "makna": "Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga."
     },
     {
       "lemma": "minum",
       "pos": "verba",
-      "makna": null
+      "makna": "Memasukkan cairan ke dalam tubuh melalui mulut."
     },
     {
       "lemma": "pergi",
       "pos": "verba",
-      "makna": null
+      "makna": "Berpindah dari tempat sekarang ke tempat lain."
     },
     {
       "lemma": "datang",
       "pos": "verba",
-      "makna": null
+      "makna": "Tiba di tempat yang dituju atau tempat seseorang berada."
     },
     {
       "lemma": "pulang",
       "pos": "verba",
-      "makna": null
+      "makna": "Kembali ke rumah atau tempat asal seseorang."
     },
     {
       "lemma": "tidur",
       "pos": "verba",
-      "makna": null
+      "makna": "Beristirahat dalam keadaan tidak sadar penuh dengan mata terpejam."
     },
     {
       "lemma": "bangun",
       "pos": "verba",
-      "makna": null
+      "makna": "Berhenti tidur dan kembali sadar."
     },
     {
       "lemma": "duduk",
       "pos": "verba",
-      "makna": null
+      "makna": "Menempatkan tubuh dengan bertumpu pada bagian pantat."
     },
     {
       "lemma": "jalan",
       "pos": "verba",
-      "makna": null
+      "makna": "Bergerak dengan melangkahkan kaki secara bergantian."
     },
     {
       "lemma": "lari",
       "pos": "verba",
-      "makna": null
+      "makna": "Bergerak cepat dengan langkah kaki yang lebih cepat daripada berjalan."
     },
     {
       "lemma": "lihat",
       "pos": "verba",
-      "makna": null
+      "makna": "Menangkap sesuatu dengan indra penglihatan."
     },
     {
       "lemma": "dengar",
       "pos": "verba",
-      "makna": null
+      "makna": "Menangkap bunyi dengan indra pendengaran."
     },
     {
       "lemma": "bicara",
       "pos": "verba",
-      "makna": null
+      "makna": "Mengucapkan kata-kata untuk menyampaikan pikiran atau informasi."
     },
     {
       "lemma": "jawab",
       "pos": "verba",
-      "makna": null
+      "makna": "Memberikan tanggapan terhadap pertanyaan atau pernyataan."
     },
     {
       "lemma": "baca",
       "pos": "verba",
-      "makna": null
+      "makna": "Melihat dan memahami tulisan atau teks."
     },
     {
       "lemma": "tulis",
       "pos": "verba",
-      "makna": null
+      "makna": "Membentuk huruf atau tanda untuk menyampaikan kata dan informasi."
     },
     {
       "lemma": "main",
       "pos": "verba",
-      "makna": null
+      "makna": "Melakukan kegiatan untuk hiburan atau kesenangan."
     },
     {
       "lemma": "tahu",
       "pos": "verba",
-      "makna": null
+      "makna": "Memiliki pengetahuan atau informasi tentang sesuatu."
     },
     {
       "lemma": "kenal",
       "pos": "verba",
-      "makna": null
+      "makna": "Mengenali seseorang atau sesuatu karena pernah mengetahui atau berhubungan dengannya."
     },
     {
       "lemma": "ingin",
       "pos": "verba",
-      "makna": null
+      "makna": "Memiliki keinginan untuk memperoleh atau melakukan sesuatu."
     },
     {
       "lemma": "mau",
       "pos": "verba",
-      "makna": null
+      "makna": "Bersedia atau berkeinginan melakukan atau memperoleh sesuatu."
     },
     {
       "lemma": "suka",
       "pos": "verba",
-      "makna": null
+      "makna": "Memiliki rasa senang atau tertarik terhadap sesuatu."
     },
     {
       "lemma": "cinta",
       "pos": "verba",
-      "makna": null
+      "makna": "Memiliki rasa kasih dan sayang yang mendalam terhadap seseorang atau sesuatu."
     },
     {
       "lemma": "benci",
       "pos": "verba",
-      "makna": null
+      "makna": "Memiliki rasa tidak suka yang sangat kuat terhadap seseorang atau sesuatu."
     },
     {
       "lemma": "beli",
       "pos": "verba",
-      "makna": null
+      "makna": "Memperoleh barang atau jasa dengan memberikan uang sebagai pembayaran."
     },
     {
       "lemma": "jual",
       "pos": "verba",
-      "makna": null
+      "makna": "Menyerahkan barang atau jasa kepada pihak lain dengan menerima pembayaran."
     },
     {
       "lemma": "bayar",
       "pos": "verba",
-      "makna": null
+      "makna": "Menyerahkan uang untuk melunasi harga, biaya, atau kewajiban."
     },
     {
       "lemma": "beri",
       "pos": "verba",
-      "makna": null
+      "makna": "Menyerahkan sesuatu kepada orang lain untuk dimiliki atau digunakan."
     },
     {
       "lemma": "ambil",
