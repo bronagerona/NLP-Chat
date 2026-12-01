@@ -56,6 +56,10 @@ def _kandidat_prefiks(kata: str):
         if kata.startswith(prefiks) and len(kata) > len(prefiks) + 1:
             sisa = kata[len(prefiks):]
             yield sisa, label
+            if prefiks == "mem" and sisa and sisa[0] in "aeiou":
+                # Bentuk meN- + dasar berawalan m, misalnya memakan:
+                # pulihkan m dasar yang tidak ikut diluluhkan.
+                yield "m" + sisa, label + " (dasar m-)"
             if prefiks == "meny":
                 # Pada dasar berawalan ny-, bunyi ny dipertahankan:
                 # menyanyi -> nyanyi. Kandidat tetap wajib cocok ke kamus.
@@ -103,11 +107,12 @@ def _kandidat_lemma(kata: str):
         if kata.endswith(sufiks) and len(kata) > len(sufiks) + 1:
             yield kata[:-len(sufiks)], label
 
+    # Prefiks tunggal didahulukan dari pola C-e-C agar bentuk berprefiks
+    # seperti memakan tidak salah dibaca sebagai reduplikasi sebagian.
+    yield from _kandidat_prefiks(kata)
+
     # Reduplikasi sebagian berpola C-e-C, misalnya dedaun -> daun.
     yield from _kandidat_reduplikasi_sebagian(kata)
-
-    # Prefiks tunggal.
-    yield from _kandidat_prefiks(kata)
 
     # Kombinasi prefiks + sufiks, misalnya membaca / bacaan.
     for sufiks, label_sufiks in _SUFIKS:
