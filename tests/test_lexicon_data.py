@@ -19,7 +19,7 @@ class DataKamusTests(unittest.TestCase):
         self.assertTrue(all(isinstance(pos, str) for pos in self.kamus.values()))
 
     def test_bentuk_turunan_tidak_disimpan_di_kamus(self):
-        for kata in ("membaca", "menulis", "bermain", "belajar", "bekerja", "makanan", "minuman", "pakaian", "apakah", "siapakah"):
+        for kata in ("membaca", "menulis", "bermain", "belajar", "bekerja", "mengerti", "sarapan", "silakan", "terlalu", "makanan", "minuman", "pakaian", "apakah", "siapakah", "mengerti", "sarapan", "silakan", "terlalu"):
             with self.subTest(kata=kata):
                 self.assertNotIn(kata, self.kamus)
 
@@ -62,7 +62,7 @@ class DataKamusTests(unittest.TestCase):
 
     def test_interjeksi_verba_permintaan_kata_ingkar_dan_partikel(self):
         kelompok = {
-            "interjeksi": ("halo", "hai", "hei", "selamat", "makasih", "maaf", "oke", "wah", "aduh", "hore", "permisi", "silakan", "astaga", "ayo", "yuk"),
+            "interjeksi": ("halo", "hai", "hei", "selamat", "makasih", "maaf", "oke", "wah", "aduh", "hore", "permisi", "waduh", "astaga", "ayo", "yuk"),
             "verba": ("tolong", "mohon"),
             "adverbia": ("tidak", "bukan", "jangan", "belum", "tak", "nggak", "gak", "enggak", "ga"),
             "partikel": ("saja", "aja", "sih", "dong", "kok", "deh", "lah", "kan", "ya", "pun"),
@@ -75,7 +75,7 @@ class DataKamusTests(unittest.TestCase):
 
     def test_adverbia_dan_kata_yang_dialihkan_memiliki_pos_kanonis(self):
         kelompok = {
-            "adverbia": ("tidak", "bukan", "jangan", "belum", "tak", "nggak", "gak", "enggak", "ga", "sudah", "masih", "sangat", "sekali", "agak", "cukup", "terlalu", "lebih", "paling", "juga", "hanya", "cuma", "selalu", "sering", "jarang", "kadang", "pernah", "segera", "hampir", "sekarang", "nanti", "tadi", "kemarin", "besok", "lusa", "dulu", "kini", "mungkin", "pasti", "tentu", "memang", "langsung", "perlahan", "lagi", "pula", "terus", "sungguh"),
+            "adverbia": ("tidak", "bukan", "jangan", "belum", "tak", "nggak", "gak", "enggak", "ga", "sudah", "masih", "sangat", "sekali", "agak", "cukup", "lebih", "paling", "juga", "hanya", "cuma", "selalu", "sering", "jarang", "kadang", "pernah", "segera", "hampir", "sekarang", "nanti", "tadi", "kemarin", "besok", "lusa", "dulu", "kini", "mungkin", "pasti", "tentu", "memang", "langsung", "amat", "perlahan", "lagi", "pula", "terus", "sungguh"),
             "adjektiva": ("benar", "baru"),
             "verba": ("kembali",),
         }
@@ -92,7 +92,7 @@ class DataKamusTests(unittest.TestCase):
                 self.assertEqual(self.kamus[kata], "adjektiva")
 
     def test_verba_batch_7_memiliki_pos_kanonis(self):
-        kata_verba = ["terima","tolong","mohon","kembali","makan","minum","pergi","datang","pulang","tidur","bangun","duduk","jalan","lari","lihat","dengar","bicara","jawab","baca","tulis","main","tahu","kenal","ingin","mau","suka","cinta","benci","beli","jual","bayar","beri","ambil","taruh","bawa","buka","tutup","masuk","keluar","naik","turun","mulai","selesai","tunggu","cari","pikir","ingat","lupa","coba","buat","masak","cuci","mandi","pakai","ganti","tinggal","hidup","mati","tumbuh","kirim","minta","tolak","setuju","bantu","percaya","bilang","mengerti","paham","ajak","undang","panggil","pindah","pilih","kumpul","menang","kalah","gagal","ada","punya","bisa","harus","perlu","boleh","dapat","hendak","istirahat","sarapan","ajar","jumpa","ikut","jadi","sebut","catat","simpan","hubung","tonton","nyanyi","tari","potong","pinjam","antar","jemput","kunjung","rawat","jaga","hitung","harap","gosok","lipat","iris","rebus","panggang","jahit","cicip","hirup","kunyah","telan","aduk","tuang","angkat","dorong","lempar","tangkap","pukul","tendang","peluk","cium","sentuh","pegang","tekan","geser","putar","belok","parkir","sewa","sebar","susun","tata","atur","ukur","timbang","simak","ucap","siram","tanam","tuai","gali","bakar","goreng","cetak","cukur","sikat","rakit","bongkar","pasang","cabut","ikat","korek","pahat","tusuk","ketuk","olah","jilat"]
+        kata_verba = ["terima","tolong","mohon","kembali","makan","minum","pergi","datang","pulang","tidur","bangun","duduk","jalan","lari","lihat","dengar","bicara","jawab","baca","tulis","main","tahu","kenal","ingin","mau","suka","cinta","benci","beli","jual","bayar","beri","ambil","taruh","bawa","buka","tutup","masuk","keluar","naik","turun","mulai","selesai","tunggu","cari","pikir","ingat","lupa","coba","buat","masak","cuci","mandi","pakai","ganti","tinggal","hidup","mati","tumbuh","kirim","minta","tolak","setuju","bantu","percaya","bilang","paham","ajak","undang","panggil","pindah","pilih","kumpul","menang","kalah","gagal","ada","punya","bisa","harus","perlu","boleh","dapat","hendak","istirahat","santap","ajar","jumpa","ikut","jadi","sebut","catat","simpan","hubung","tonton","nyanyi","tari","potong","pinjam","antar","jemput","kunjung","rawat","jaga","hitung","harap","gosok","lipat","iris","rebus","panggang","jahit","cicip","hirup","kunyah","telan","aduk","tuang","angkat","dorong","lempar","tangkap","pukul","tendang","peluk","cium","sentuh","pegang","tekan","geser","putar","belok","parkir","sewa","sebar","susun","tata","atur","ukur","timbang","simak","ucap","siram","tanam","tuai","gali","bakar","goreng","cetak","cukur","sikat","rakit","bongkar","pasang","cabut","ikat","korek","pahat","tusuk","ketuk","olah","jilat"]
         for kata in kata_verba:
             with self.subTest(kata=kata):
                 self.assertEqual(self.kamus[kata], "verba")
