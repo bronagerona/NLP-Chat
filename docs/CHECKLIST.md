@@ -124,6 +124,7 @@ Bangun aturan morfologi secara bertahap.
 - [x] Uji variasi prefiks nasal dengan konsonan awal dasar yang tetap dipertahankan.
 - [x] Uji kombinasi prefiks nasal dan sufiks pada bentuk turunan bertingkat.
 - [x] Kenali reduplikasi penuh berimbuhan jika kedua unsur menghasilkan lemma kamus yang sama.
+- [x] Kenali reduplikasi sebagian berpola terbatas C-e-C jika hasilnya cocok persis dengan lemma kamus, termasuk bentuk dengan sufiks -an yang telah diuji.
 - [x] Pastikan reduplikasi berimbuhan dengan lemma berbeda tidak digabung.
 
 **Kriteria selesai:** cakupan imbuhan awal dapat memetakan bentuk yang didukung ke lemma kamus secara teruji. **Status: reduplikasi penuh identik dan pola morfofonemik nasal yang diuji telah diimplementasikan. Bentuk ulang berbeda, perubahan bunyi di luar cakupan aturan, serta pola yang memerlukan konteks leksikal tetap dinyatakan belum didukung; tidak ditebak.**
