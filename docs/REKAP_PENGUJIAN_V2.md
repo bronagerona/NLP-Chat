@@ -1275,3 +1275,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Perintah runner: `python -m src.chat_interface`; `reset` memulai ulang konteks, `keluar`/Ctrl+C/EOF mengakhiri sesi. Input kosong tidak menambah giliran.
 - Pemberitahuan reset/input kosong/penutup dan metadata fragmen sosial dibedakan dari dialog karakter; tidak boleh dipakai sebagai fallback game.
 - Dokumen: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.3. Ini instruksi berdasarkan kode aktual; belum dieksekusi pada perangkat Termux.
+
+## Gerbang CI dan pencatatan uji perangkat Termux — 8.2.4 (2026-12-02)
+
+- Runbook mensyaratkan workflow **NLP-Chat checks** sukses untuk commit kode yang diuji; SHA pada Termux harus dicocokkan dengan SHA CI. CI dokumentasi tidak menggantikan CI kode.
+- Metadata sesi mencakup SHA/URL CI, tanggal, versi Android/Termux/Python/Git, arsitektur bila tersedia, ID skenario/sesi/giliran, input/output aktual, status pipeline, konteks, dan gangguan perangkat.
+- Tidak menetapkan minimum RAM/storage/Android atau durasi sesi tanpa pengukuran. Internet dibutuhkan untuk clone/pull dan akses GitHub; runtime yang diaudit tidak menggunakan jaringan untuk memproses input.
+- Proses yang terputus harus ditandai terganggu dan diulang sebagai sesi baru; jangan menggabungkan konteks dua proses.
+- Dokumen: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.4. Belum ada hasil uji perangkat nyata.
