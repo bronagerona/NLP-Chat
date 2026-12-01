@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from scripts.validate_lexical_semantics import validasi_dataset
+from src.lexical_semantics_v2 import ambil_makna_utama
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +84,21 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
         kamus = json.loads((ROOT / "data" / "kamus.json").read_text(encoding="utf-8"))
         self.assertEqual(len(kamus), 550)
         self.assertEqual(len(set(kamus.values())), 12)
+    def test_lookup_mengembalikan_satu_makna_utama(self):
+        result = ambil_makna_utama(self.valid, "makan", "verba")
+        self.assertEqual(result["sense_id"], "makan#verba#1:s1")
+        self.assertIn("makanan", result["gloss"])
+
+    def test_lookup_tidak_membuat_ambiguitas_antar_sense(self):
+        self.assertIsNone(ambil_makna_utama(self.valid, "buku", "nomina"))
+
+    def test_lookup_menolak_duplikasi_lemma(self):
+        data = {"schema_version": 2, "lexemes": [
+            self.valid["lexemes"][0], self.valid["lexemes"][0]
+        ]}
+        with self.assertRaises(ValueError):
+            ambil_makna_utama(data, "makan", "verba")
+
 
 if __name__ == "__main__":
     unittest.main()
