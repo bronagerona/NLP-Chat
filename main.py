@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from src.normalizer import normalisasi
 from src.tokenizer import tokenisasi
 
 KAMUS_PATH = Path(__file__).parent / "data" / "kamus.json"
@@ -12,21 +13,29 @@ def muat_kamus():
         return json.load(file)
 
 
-def analisis_leksikal(token, kamus):
-    """Ambil satu POS tetap untuk setiap kata yang terdaftar."""
+def analisis_leksikal(token_asli, token_normal, kamus):
+    """Ambil satu POS tetap berdasarkan token yang sudah dinormalisasi."""
     return {
-        "kata": token,
-        "pos": kamus.get(token.lower(), "tidak_dikenal")
+        "kata": token_asli,
+        "token_normal": token_normal,
+        "pos": kamus.get(token_normal, "tidak_dikenal")
     }
 
 
 def analisis(teks, kamus):
+    token_asli = tokenisasi(teks)
+    token_normal = normalisasi(token_asli)
+
     hasil = []
-    for token in tokenisasi(teks):
-        if token and token[0].isalnum():
-            hasil.append(analisis_leksikal(token, kamus))
+    for asli, normal in zip(token_asli, token_normal):
+        if normal and normal[0].isalnum():
+            hasil.append(analisis_leksikal(asli, normal, kamus))
         else:
-            hasil.append({"kata": token, "pos": "tanda_baca"})
+            hasil.append({
+                "kata": asli,
+                "token_normal": normal,
+                "pos": "tanda_baca"
+            })
     return hasil
 
 
