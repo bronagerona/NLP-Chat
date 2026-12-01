@@ -707,3 +707,18 @@ Checklist 3.5.7 dipecah menjadi enam subbutir berurutan agar migrasi tidak melom
 Kriteria eksplisit mempertahankan 550 lemma/12 POS, melarang pemakaian teks `makna` sebagai kosakata, mewajibkan makna nonkosong untuk admission entri baru, mempertahankan duplikasi kandidat lama sebagai status sudah terintegrasi, dan melarang Knowledge Base/Retrieval masuk runtime. Entri lama yang belum memiliki gloss boleh bernilai null hanya selama migrasi 3.5.7; runtime tidak boleh mengarang maknanya.
 
 **Status:** perubahan ini hanya memperjelas urutan dan kriteria kerja. Belum ada perubahan kode, data kamus, 30 gloss, Semantic Interpreter, atau Lexical Admission. 3.5.7 dan seluruh subbutirnya tetap terbuka; 3.5.8 belum dimulai. CI dokumentasi, bila sukses, hanya memvalidasi dokumen dan tidak menjadi bukti implementasi atau regresi runtime.
+
+
+## Loader kamus kanonis — butir 3.5.7.1
+
+**Implementasi:** `src/dictionary_loader_v2.py`  
+**Tes:** `tests/test_dictionary_loader_v2.py`
+
+- Loader menerima format kanonis dengan satu koleksi `entries`; setiap record wajib memiliki tepat tiga field: `lemma`, `pos`, dan `makna`. Tidak ada field metadata tambahan.
+- Validasi memastikan lemma berupa satu token huruf kecil dan unik, POS termasuk salah satu dari 12 kategori kanonis, serta makna berupa string nonkosong atau `null` selama masa migrasi sebelum pengisian 3.5.8.
+- Loader menyediakan indeks record berdasarkan lemma, akses record individual, dan proyeksi kompatibilitas `lemma -> POS`.
+- Proyeksi kompatibilitas membaca eksplisit hanya `lemma` dan `pos`; teks `makna` tidak dapat menambah token, lemma, atau jumlah kosakata. Tes juga memastikan perubahan gloss tidak mengubah proyeksi.
+- Tes negatif mencakup struktur JSON lama, field tambahan/hilang, lemma duplikat, POS nonkanonis, makna kosong/tipe salah, serta lemma dengan whitespace atau kapitalisasi tidak sesuai.
+- GitHub Actions [46683310884](https://github.com/bronagerona/NLP-Chat/actions/runs/46683310884) — **389 tes lulus, 0 gagal, 0 skip**; validasi leksikon dan validasi dataset semantik yang masih aktif pada tahap transisi sama-sama sukses.
+- Commit implementasi loader: `6ae9ba9c19148b2f15faae7a83aac001d442e40e`; commit tes: `d8916db80115dc866c57acbf49ff90778ba1b844`.
+- Batas: format `data/kamus.json` belum diubah dan loader belum dihubungkan ke `main.muat_kamus()` atau konsumen lain. Itu pekerjaan 3.5.7.2 dan 3.5.7.3; mekanisme makna terpisah belum dipensiunkan. Karena format file utama masih lama, pemanggilan `muat_kamus_kanonis()` terhadap file produksi saat ini memang belum kompatibel sampai migrasi data dilakukan.
