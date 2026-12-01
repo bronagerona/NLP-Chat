@@ -1,0 +1,95 @@
+import unittest
+
+from src.dictionary_loader_v2 import (
+    KesalahanKamusKanonis,
+    ambil_record_lemma,
+    proyeksi_lemma_pos,
+    validasi_data_kamus,
+)
+
+
+class DictionaryLoaderV2Tests(unittest.TestCase):
+    def setUp(self):
+        self.data = {
+            "entries": [
+                {
+                    "lemma": "makan",
+                    "pos": "verba",
+                    "makna": "Memasukkan makanan ke dalam mulut lalu menelannya.",
+                },
+                {"lemma": "saya", "pos": "pronomina", "makna": None},
+            ]
+        }
+
+    def test_validasi_menghasilkan_record_kanonis(self):
+        records = validasi_data_kamus(self.data)
+        self.assertEqual(records["makan"]["pos"], "verba")
+        self.assertEqual(records["makan"]["makna"], self.data["entries"][0]["makna"])
+        self.assertIsNone(records["saya"]["makna"])
+
+    def test_proyeksi_hanya_memuat_lemma_dan_pos(self):
+        records = validasi_data_kamus(self.data)
+        self.assertEqual(
+            proyeksi_lemma_pos(records),
+            {"makan": "verba", "saya": "pronomina"},
+        )
+        self.assertNotIn("Memasukkan", proyeksi_lemma_pos(records))
+
+    def test_perubahan_makna_tidak_mengubah_proyeksi(self):
+        records_awal = validasi_data_kamus(self.data)
+        data_ubah = {
+            "entries": [
+                {**self.data["entries"][0], "makna": "Arti yang berbeda."},
+                self.data["entries"][1],
+            ]
+        }
+        records_ubah = validasi_data_kamus(data_ubah)
+        self.assertEqual(
+            proyeksi_lemma_pos(records_awal),
+            proyeksi_lemma_pos(records_ubah),
+        )
+
+    def test_record_dapat_diambil_berdasarkan_lemma(self):
+        records = validasi_data_kamus(self.data)
+        self.assertEqual(ambil_record_lemma(records, "makan")["pos"], "verba")
+        self.assertIsNone(ambil_record_lemma(records, "tidak-ada"))
+
+    def test_menolak_struktur_lama_atau_top_level_tambahan(self):
+        with self.assertRaises(KesalahanKamusKanonis):
+            validasi_data_kamus({"makan": "verba"})
+        with self.assertRaises(KesalahanKamusKanonis):
+            validasi_data_kamus({"entries": [], "metadata": {}})
+
+    def test_menolak_field_record_tambahan_dan_field_hilang(self):
+        for entry in (
+            {"lemma": "makan", "pos": "verba", "makna": "Arti.", "contoh": []},
+            {"lemma": "makan", "pos": "verba"},
+        ):
+            with self.subTest(entry=entry), self.assertRaises(KesalahanKamusKanonis):
+                validasi_data_kamus({"entries": [entry]})
+
+    def test_menolak_lemma_duplikat(self):
+        entry = self.data["entries"][0]
+        with self.assertRaisesRegex(KesalahanKamusKanonis, "duplikat"):
+            validasi_data_kamus({"entries": [entry, dict(entry)]})
+
+    def test_menolak_pos_di_luar_12_kategori(self):
+        entry = {**self.data["entries"][0], "pos": "kata_benda"}
+        with self.assertRaises(KesalahanKamusKanonis):
+            validasi_data_kamus({"entries": [entry]})
+
+    def test_makna_hanya_string_non_kosong_atau_null(self):
+        for makna in ("", "   ", 42, [], {}):
+            entry = {**self.data["entries"][0], "makna": makna}
+            with self.subTest(makna=makna), self.assertRaises(KesalahanKamusKanonis):
+                validasi_data_kamus({"entries": [entry]})
+
+    def test_menolak_lemma_bukan_satu_token_atau_bukan_lowercase(self):
+        for lemma in ("dua kata", "Makan", " makan"):
+            entry = {**self.data["entries"][0], "lemma": lemma}
+            with self.subTest(lemma=lemma), self.assertRaises(KesalahanKamusKanonis):
+                validasi_data_kamus({"entries": [entry]})
+
+
+if __name__ == "__main__":
+    unittest.main()
