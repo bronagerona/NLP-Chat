@@ -115,7 +115,7 @@ Gunakan satu entri per perubahan yang diuji:
 ## Ringkasan status
 
 - Baseline awal v2 (saat peta dibuat): **326 test method**, 19 file test; CI menjalankan 326 test dan seluruhnya lulus.
-- Setelah penambahan satu tes guard isolasi KB/Retrieval, baseline kode terbaru menjadi **327 test method**; CI pada commit `f01718f533f5c84a91e36be030f936620b9839b0` menjalankan 327 test, 327 lulus, 0 gagal ([workflow 46628460986](https://github.com/bronagerona/NLP-Chat/actions/runs/46628460986)).
+- Setelah tes guard isolasi KB/Retrieval, baseline menjadi 327 test method. Setelah enam tes integritas anotasi gold ditambahkan, baseline terkini menjadi **333 test method pada 20 file**; CI akhir menjalankan 333 test, 333 lulus, 0 gagal ([workflow 46628892411](https://github.com/bronagerona/NLP-Chat/actions/runs/46628892411)).
 - Kamus tervalidasi: 550 lema dan 12 POS.
 - Perubahan kode v2 sejauh ini terbatas pada satu tes guard statis untuk menjaga isolasi penuh Knowledge Base/Retrieval; tidak ada perubahan perilaku runtime. Pekerjaan rancangan dan anotasi semantik tetap dokumentasi/data evaluasi, belum implementasi.
 - Semua area pengembangan pada matriks tetap terbuka sampai pekerjaan dirinci, diimplementasikan, diuji, dan dicatat dengan bukti CI.
@@ -166,3 +166,12 @@ Gunakan satu entri per perubahan yang diuji:
 |---|---|---|---|---:|---:|---:|---:|---:|---|
 | 2026-12-01 | Revisi format dan label anotasi gold v2 | `f01718f533f5c84a91e36be030f936620b9839b0` | [46628460986](https://github.com/bronagerona/NLP-Chat/actions/runs/46628460986) | 327 | 327 | 327 | 0 | 0 | CI `completed / success`; regresi kode lulus. Dataset anotasi belum dihubungkan ke test kualitas gold otomatis. |
 | 2026-12-01 | Dokumen tinjauan anotasi gold | `67c6596bfb11088a8de69d8f81df96436cd1b3b9` | [46628489083](https://github.com/bronagerona/NLP-Chat/actions/runs/46628489083) | 327 | 327 | 327 | 0 | 0 | CI `completed / success`; dokumentasi dan regresi lulus; tidak ada test method baru. |
+
+## Validasi otomatis integritas anotasi gold dan kesesuaian Parser
+
+- Menambahkan `tests/test_gold_annotations.py` dengan 6 metode tes. File ini memvalidasi versi/status dataset, ID unik, keterlacakan teks ke korpus sumber, status Parser dan fungsi sintaksis aktual, ketiadaan label peran semantik yang belum disepakati, pemisahan negasi, serta perlakuan unknown dan rujukan ambigu.
+- Uji membandingkan status dan fungsi sintaksis terhadap Parser aktual pada enam record. Uji ini **tidak** mengukur kebenaran peran semantik, resolusi konteks, atau kesetiaan respons.
+- CI awal mengungkap dua masalah anotasi/test yang diperbaiki secara terbuka: `gold_004` semula mengklaim S/P walau Parser mengembalikan parsial tanpa unsur; setelah koreksi, assertion disesuaikan untuk menerima tidak adanya klausa yang teranalisis. Tidak ada perubahan pada Parser/runtime.
+- Run antara yang gagal: [46628754213](https://github.com/bronagerona/NLP-Chat/actions/runs/46628754213) (gold_004 tidak sesuai keluaran Parser) dan [46628871071](https://github.com/bronagerona/NLP-Chat/actions/runs/46628871071) (test masih mengakses struktur klausa lama setelah data diperbaiki). Kedua kegagalan ditangani; tidak disembunyikan atau diubah menjadi kelulusan.
+- Hasil akhir: commit `421cabea070ee4fc93534a42595dcf2be1971491`, workflow [46628892411](https://github.com/bronagerona/NLP-Chat/actions/runs/46628892411), `Ran 333 tests`, `OK`; 333 lulus, 0 gagal. Jumlah test method naik dari 327 menjadi 333; jumlah file test naik dari 19 menjadi 20.
+- Kamus tetap 550 lema/12 POS. Tidak ada perubahan pada kode runtime, KB/Retrieval, atau korpus percakapan sumber. Dataset tetap draf dan tidak menghasilkan skor kualitas.
