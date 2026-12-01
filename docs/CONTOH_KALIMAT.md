@@ -18,6 +18,17 @@ Semua 30 kata memiliki minimal satu contoh kalimat. Bentuk terikat `ku`, `kau`, 
 
 **Status batch 1:** 30 contoh ditambahkan; validator dan unit test disiapkan untuk memeriksa keberadaan kata sebagai token utuh. Batch ini belum menyelesaikan audit contoh untuk seluruh 500 kata.
 
+## Batch 2 — kata tanya dan preposisi
+
+**Cakupan:** 34 kata baru.
+
+- Kata tanya: `apa`, `siapa`, `kapan`, `mana`, `mengapa`, `kenapa`, `bagaimana`, `berapa`, `apakah`, `siapakah`.
+- Preposisi: `seperti`, `daripada`, `di`, `ke`, `dari`, `pada`, `dengan`, `oleh`, `tentang`, `untuk`, `bagi`, `dalam`, `atas`, `bawah`, `antara`, `menuju`, `terhadap`, `sampai`, `hingga`, `tanpa`, `sejak`, `selama`, `sekitar`, `dekat`.
+
+Setiap kata memiliki minimal satu contoh kalimat. Untuk preposisi `di`, `ke`, dan `dari`, contoh menggunakan pemakaian terpisah sebagai kata depan, bukan imbuhan.
+
+**Status batch 2:** 34 contoh ditambahkan. Total cakupan saat ini: 64 kata unik dari 500.
+
 ## Validasi
 
 Jalankan:
