@@ -104,7 +104,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI: [46658953677](https://github.com/bronagerona/NLP-Chat/actions/runs/46658953677) completed/success; validasi leksikon 550 lema/12 POS; 343 tes lulus, 0 gagal, 0 skip.
   - Kriteria induk terpenuhi: laporan audit dapat ditelusuri ke kode dan tes; pola yang didukung serta batasnya tercakup; tidak ada perubahan runtime/kamus pada butir audit.
 - [ ] 3.2 Implementasikan pemisahan fungsi sintaksis, peran semantik, dan rujukan wacana sesuai spesifikasi yang disahkan.
-  - Kriteria: tidak mengasumsikan S selalu pelaku atau O selalu tema/pasien; ketidakpastian eksplisit.
+  - [ ] 3.2.1 Tetapkan batas adapter frame v2 yang konservatif berdasarkan keluaran Parser aktual.
+    - Kriteria: field sumber dipetakan tanpa menebak sense/role/reference; field yang belum tersedia dicatat null/empty/unknown sesuai kontrak; frame legacy v1 tetap kompatibel.
+  - [ ] 3.2.2 Implementasikan pembentukan frame v2 aditif dari hasil Parser.
+    - Kriteria: syntax_function, semantic_role/status/candidates, dan reference/status/entity_id disimpan terpisah; S/O tidak otomatis diberi role; eksistensial hanya diberi existent bila konstruksi Parser teridentifikasi; parse dan semantic status independen.
+  - [ ] 3.2.3 Tambahkan tes positif, kontrol negatif, parsial, unknown, pasif, eksistensial, dan regresi kontrak.
+    - Kriteria: tes memeriksa struktur frame v2, ketidakpastian, sumber/provenance, dan kompatibilitas fungsi legacy; tidak mengklaim resolusi lintas giliran sebelum Dialog Manager dimigrasikan.
+  - Kriteria induk: frame v2 dapat dibentuk tanpa mengubah kontrak v1; tidak ada role atau entity ID yang ditebak; kamus dan KB/Retrieval tidak berubah.
 - [ ] 3.3 Perluas representasi negasi, modalitas, aspek/waktu, dan kuantifikasi berdasarkan pola yang didukung.
   - Kriteria: cakupan/ruang lingkup tidak ditebak; kontrol negatif dan kasus ambigu tersedia.
 - [ ] 3.4 Pertahankan struktur klausa dan relasi antarklausa dalam frame.
