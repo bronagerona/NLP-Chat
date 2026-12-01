@@ -1,552 +1,2754 @@
 {
-  "saya": "pronomina",
-  "aku": "pronomina",
-  "kamu": "pronomina",
-  "engkau": "pronomina",
-  "anda": "pronomina",
-  "dia": "pronomina",
-  "ia": "pronomina",
-  "beliau": "pronomina",
-  "kami": "pronomina",
-  "kita": "pronomina",
-  "mereka": "pronomina",
-  "kalian": "pronomina",
-  "ku": "pronomina",
-  "kau": "pronomina",
-  "mu": "pronomina",
-  "ini": "penunjuk",
-  "itu": "penunjuk",
-  "sini": "penunjuk",
-  "situ": "penunjuk",
-  "sana": "penunjuk",
-  "begini": "penunjuk",
-  "begitu": "penunjuk",
-  "dan": "konjungsi",
-  "atau": "konjungsi",
-  "tetapi": "konjungsi",
-  "tapi": "konjungsi",
-  "karena": "konjungsi",
-  "jika": "konjungsi",
-  "kalau": "konjungsi",
-  "apabila": "konjungsi",
-  "sehingga": "konjungsi",
-  "lalu": "konjungsi",
-  "kemudian": "konjungsi",
-  "serta": "konjungsi",
-  "meskipun": "konjungsi",
-  "walaupun": "konjungsi",
-  "supaya": "konjungsi",
-  "agar": "konjungsi",
-  "bahwa": "konjungsi",
-  "ketika": "konjungsi",
-  "saat": "konjungsi",
-  "setelah": "konjungsi",
-  "sebelum": "konjungsi",
-  "namun": "konjungsi",
-  "sedangkan": "konjungsi",
-  "padahal": "konjungsi",
-  "maka": "konjungsi",
-  "sementara": "konjungsi",
-  "seperti": "preposisi",
-  "daripada": "preposisi",
-  "apa": "tanya",
-  "siapa": "tanya",
-  "kapan": "tanya",
-  "mana": "tanya",
-  "mengapa": "tanya",
-  "kenapa": "tanya",
-  "bagaimana": "tanya",
-  "berapa": "tanya",
-  "di": "preposisi",
-  "ke": "preposisi",
-  "dari": "preposisi",
-  "pada": "preposisi",
-  "dengan": "preposisi",
-  "oleh": "preposisi",
-  "tentang": "preposisi",
-  "untuk": "preposisi",
-  "bagi": "preposisi",
-  "dalam": "preposisi",
-  "atas": "preposisi",
-  "bawah": "preposisi",
-  "antara": "preposisi",
-  "terhadap": "preposisi",
-  "sampai": "preposisi",
-  "hingga": "preposisi",
-  "tanpa": "preposisi",
-  "sejak": "preposisi",
-  "selama": "preposisi",
-  "sekitar": "preposisi",
-  "dekat": "preposisi",
-  "satu": "numeralia",
-  "dua": "numeralia",
-  "tiga": "numeralia",
-  "empat": "numeralia",
-  "lima": "numeralia",
-  "enam": "numeralia",
-  "tujuh": "numeralia",
-  "delapan": "numeralia",
-  "sembilan": "numeralia",
-  "sepuluh": "numeralia",
-  "sebelas": "numeralia",
-  "belas": "numeralia",
-  "puluh": "numeralia",
-  "seratus": "numeralia",
-  "seribu": "numeralia",
-  "sejuta": "numeralia",
-  "nol": "numeralia",
-  "pertama": "numeralia",
-  "banyak": "numeralia",
-  "sedikit": "numeralia",
-  "semua": "numeralia",
-  "beberapa": "numeralia",
-  "setiap": "numeralia",
-  "seluruh": "numeralia",
-  "halo": "interjeksi",
-  "hai": "interjeksi",
-  "hei": "interjeksi",
-  "selamat": "interjeksi",
-  "terima": "verba",
-  "kasih": "nomina",
-  "makasih": "interjeksi",
-  "maaf": "interjeksi",
-  "tolong": "verba",
-  "oke": "interjeksi",
-  "wah": "interjeksi",
-  "aduh": "interjeksi",
-  "hore": "interjeksi",
-  "permisi": "interjeksi",
-  "mohon": "verba",
-  "astaga": "interjeksi",
-  "ayo": "interjeksi",
-  "yuk": "interjeksi",
-  "tidak": "adverbia",
-  "bukan": "adverbia",
-  "jangan": "adverbia",
-  "belum": "adverbia",
-  "tak": "adverbia",
-  "nggak": "adverbia",
-  "gak": "adverbia",
-  "enggak": "adverbia",
-  "ga": "adverbia",
-  "saja": "partikel",
-  "aja": "partikel",
-  "sih": "partikel",
-  "dong": "partikel",
-  "kok": "partikel",
-  "deh": "partikel",
-  "lah": "partikel",
-  "kan": "partikel",
-  "ya": "partikel",
-  "pun": "partikel",
-  "sudah": "adverbia",
-  "masih": "adverbia",
-  "sangat": "adverbia",
-  "sekali": "adverbia",
-  "agak": "adverbia",
-  "cukup": "adverbia",
-  "lebih": "adverbia",
-  "paling": "adverbia",
-  "juga": "adverbia",
-  "hanya": "adverbia",
-  "cuma": "adverbia",
-  "selalu": "adverbia",
-  "sering": "adverbia",
-  "jarang": "adverbia",
-  "kadang": "adverbia",
-  "pernah": "adverbia",
-  "baru": "adjektiva",
-  "segera": "adverbia",
-  "hampir": "adverbia",
-  "sekarang": "adverbia",
-  "nanti": "adverbia",
-  "tadi": "adverbia",
-  "kemarin": "adverbia",
-  "besok": "adverbia",
-  "lusa": "adverbia",
-  "dulu": "adverbia",
-  "kini": "adverbia",
-  "mungkin": "adverbia",
-  "pasti": "adverbia",
-  "tentu": "adverbia",
-  "memang": "adverbia",
-  "benar": "adjektiva",
-  "langsung": "adverbia",
-  "perlahan": "adverbia",
-  "lagi": "adverbia",
-  "pula": "adverbia",
-  "terus": "adverbia",
-  "kembali": "verba",
-  "sungguh": "adverbia",
-  "besar": "adjektiva",
-  "kecil": "adjektiva",
-  "baik": "adjektiva",
-  "buruk": "adjektiva",
-  "bagus": "adjektiva",
-  "jelek": "adjektiva",
-  "tinggi": "adjektiva",
-  "rendah": "adjektiva",
-  "panjang": "adjektiva",
-  "pendek": "adjektiva",
-  "lebar": "adjektiva",
-  "sempit": "adjektiva",
-  "tebal": "adjektiva",
-  "tipis": "adjektiva",
-  "berat": "adjektiva",
-  "ringan": "adjektiva",
-  "cepat": "adjektiva",
-  "lambat": "adjektiva",
-  "mudah": "adjektiva",
-  "sulit": "adjektiva",
-  "lama": "adjektiva",
-  "tua": "adjektiva",
-  "muda": "adjektiva",
-  "panas": "adjektiva",
-  "dingin": "adjektiva",
-  "hangat": "adjektiva",
-  "basah": "adjektiva",
-  "kering": "adjektiva",
-  "bersih": "adjektiva",
-  "kotor": "adjektiva",
-  "cantik": "adjektiva",
-  "indah": "adjektiva",
-  "jelas": "adjektiva",
-  "enak": "adjektiva",
-  "lezat": "adjektiva",
-  "pahit": "adjektiva",
-  "manis": "adjektiva",
-  "asin": "adjektiva",
-  "pedas": "adjektiva",
-  "senang": "adjektiva",
-  "sedih": "adjektiva",
-  "gembira": "adjektiva",
-  "marah": "adjektiva",
-  "takut": "adjektiva",
-  "lapar": "adjektiva",
-  "haus": "adjektiva",
-  "kenyang": "adjektiva",
-  "capek": "adjektiva",
-  "sakit": "adjektiva",
-  "sehat": "adjektiva",
-  "pintar": "adjektiva",
-  "bodoh": "adjektiva",
-  "rajin": "adjektiva",
-  "malas": "adjektiva",
-  "kaya": "adjektiva",
-  "miskin": "adjektiva",
-  "mahal": "adjektiva",
-  "murah": "adjektiva",
-  "penuh": "adjektiva",
-  "kosong": "adjektiva",
-  "sama": "adjektiva",
-  "beda": "adjektiva",
-  "jauh": "adjektiva",
-  "bahagia": "adjektiva",
-  "kesal": "adjektiva",
-  "bosan": "adjektiva",
-  "ramai": "adjektiva",
-  "sepi": "adjektiva",
-  "aman": "adjektiva",
-  "kuat": "adjektiva",
-  "lemah": "adjektiva",
-  "gelap": "adjektiva",
-  "terang": "adjektiva",
-  "makan": "verba",
-  "minum": "verba",
-  "pergi": "verba",
-  "datang": "verba",
-  "pulang": "verba",
-  "tidur": "verba",
-  "bangun": "verba",
-  "duduk": "verba",
-  "jalan": "verba",
-  "lari": "verba",
-  "lihat": "verba",
-  "dengar": "verba",
-  "bicara": "verba",
-  "jawab": "verba",
-  "baca": "verba",
-  "tulis": "verba",
-  "main": "verba",
-  "tahu": "verba",
-  "kenal": "verba",
-  "ingin": "verba",
-  "mau": "verba",
-  "suka": "verba",
-  "cinta": "verba",
-  "benci": "verba",
-  "beli": "verba",
-  "jual": "verba",
-  "bayar": "verba",
-  "beri": "verba",
-  "ambil": "verba",
-  "taruh": "verba",
-  "bawa": "verba",
-  "buka": "verba",
-  "tutup": "verba",
-  "masuk": "verba",
-  "keluar": "verba",
-  "naik": "verba",
-  "turun": "verba",
-  "mulai": "verba",
-  "selesai": "verba",
-  "tunggu": "verba",
-  "cari": "verba",
-  "pikir": "verba",
-  "ingat": "verba",
-  "lupa": "verba",
-  "coba": "verba",
-  "buat": "verba",
-  "masak": "verba",
-  "cuci": "verba",
-  "mandi": "verba",
-  "pakai": "verba",
-  "ganti": "verba",
-  "tinggal": "verba",
-  "hidup": "verba",
-  "mati": "verba",
-  "tumbuh": "verba",
-  "kirim": "verba",
-  "minta": "verba",
-  "tolak": "verba",
-  "setuju": "verba",
-  "bantu": "verba",
-  "percaya": "verba",
-  "bilang": "verba",
-  "paham": "verba",
-  "ajak": "verba",
-  "undang": "verba",
-  "panggil": "verba",
-  "pindah": "verba",
-  "pilih": "verba",
-  "kumpul": "verba",
-  "menang": "verba",
-  "kalah": "verba",
-  "gagal": "verba",
-  "ada": "verba",
-  "punya": "verba",
-  "bisa": "verba",
-  "harus": "verba",
-  "perlu": "verba",
-  "boleh": "verba",
-  "dapat": "verba",
-  "hendak": "verba",
-  "istirahat": "verba",
-  "siang": "nomina",
-  "malam": "nomina",
-  "khawatir": "adjektiva",
-  "rumah": "nomina",
-  "buku": "nomina",
-  "nasi": "nomina",
-  "nama": "nomina",
-  "orang": "nomina",
-  "anak": "nomina",
-  "ibu": "nomina",
-  "bapak": "nomina",
-  "ayah": "nomina",
-  "mama": "nomina",
-  "papa": "nomina",
-  "adik": "nomina",
-  "kakak": "nomina",
-  "teman": "nomina",
-  "guru": "nomina",
-  "murid": "nomina",
-  "sekolah": "nomina",
-  "kampus": "nomina",
-  "kantor": "nomina",
-  "pasar": "nomina",
-  "toko": "nomina",
-  "kota": "nomina",
-  "desa": "nomina",
-  "negara": "nomina",
-  "dunia": "nomina",
-  "bumi": "nomina",
-  "langit": "nomina",
-  "laut": "nomina",
-  "sungai": "nomina",
-  "gunung": "nomina",
-  "hutan": "nomina",
-  "pohon": "nomina",
-  "bunga": "nomina",
-  "daun": "nomina",
-  "air": "nomina",
-  "api": "nomina",
-  "tanah": "nomina",
-  "batu": "nomina",
-  "hujan": "nomina",
-  "angin": "nomina",
-  "matahari": "nomina",
-  "bulan": "nomina",
-  "bintang": "nomina",
-  "hari": "nomina",
-  "minggu": "nomina",
-  "tahun": "nomina",
-  "waktu": "nomina",
-  "jam": "nomina",
-  "menit": "nomina",
-  "detik": "nomina",
-  "pagi": "nomina",
-  "sore": "nomina",
-  "kopi": "nomina",
-  "teh": "nomina",
-  "roti": "nomina",
-  "ikan": "nomina",
-  "ayam": "nomina",
-  "daging": "nomina",
-  "sayur": "nomina",
-  "buah": "nomina",
-  "telur": "nomina",
-  "susu": "nomina",
-  "gula": "nomina",
-  "garam": "nomina",
-  "uang": "nomina",
-  "harga": "nomina",
-  "barang": "nomina",
-  "kamar": "nomina",
-  "pintu": "nomina",
-  "meja": "nomina",
-  "demikian": "penunjuk",
-  "lewat": "preposisi",
-  "lusin": "numeralia",
-  "ratus": "numeralia",
-  "miliar": "numeralia",
-  "triliun": "numeralia",
-  "rawan": "adjektiva",
-  "alat": "nomina",
-  "benda": "nomina",
-  "masalah": "nomina",
-  "ajar": "verba",
-  "jumpa": "verba",
-  "tanya": "verba",
-  "ikut": "verba",
-  "jadi": "verba",
-  "sebut": "verba",
-  "catat": "verba",
-  "simpan": "verba",
-  "hubung": "verba",
-  "tonton": "verba",
-  "nyanyi": "verba",
-  "tari": "verba",
-  "potong": "verba",
-  "pinjam": "verba",
-  "antar": "verba",
-  "jemput": "verba",
-  "kunjung": "verba",
-  "rawat": "verba",
-  "jaga": "verba",
-  "hitung": "verba",
-  "harap": "verba",
-  "gosok": "verba",
-  "lipat": "verba",
-  "iris": "verba",
-  "rebus": "verba",
-  "panggang": "verba",
-  "jahit": "verba",
-  "cicip": "verba",
-  "hirup": "verba",
-  "kunyah": "verba",
-  "telan": "verba",
-  "aduk": "verba",
-  "tuang": "verba",
-  "angkat": "verba",
-  "dorong": "verba",
-  "lempar": "verba",
-  "tangkap": "verba",
-  "pukul": "verba",
-  "tendang": "verba",
-  "peluk": "verba",
-  "cium": "verba",
-  "sentuh": "verba",
-  "pegang": "verba",
-  "tekan": "verba",
-  "geser": "verba",
-  "putar": "verba",
-  "belok": "verba",
-  "parkir": "verba",
-  "sewa": "verba",
-  "sebar": "verba",
-  "susun": "verba",
-  "tata": "verba",
-  "atur": "verba",
-  "ukur": "verba",
-  "timbang": "verba",
-  "simak": "verba",
-  "ucap": "verba",
-  "siram": "verba",
-  "tanam": "verba",
-  "tuai": "verba",
-  "gali": "verba",
-  "bakar": "verba",
-  "goreng": "verba",
-  "cetak": "verba",
-  "cukur": "verba",
-  "sikat": "verba",
-  "rakit": "verba",
-  "bongkar": "verba",
-  "pasang": "verba",
-  "cabut": "verba",
-  "ikat": "verba",
-  "korek": "verba",
-  "pahat": "verba",
-  "tusuk": "verba",
-  "ketuk": "verba",
-  "olah": "verba",
-  "jilat": "verba",
-  "kerja": "nomina",
-  "bila": "tanya",
-  "kala": "nomina",
-  "amat": "adverbia",
-  "waduh": "interjeksi",
-  "santap": "verba",
-  "sadar": "adjektiva",
-  "bola": "nomina",
-  "lagu": "nomina",
-  "surat": "nomina",
-  "pensil": "nomina",
-  "pulpen": "nomina",
-  "tas": "nomina",
-  "sepatu": "nomina",
-  "baju": "nomina",
-  "celana": "nomina",
-  "topi": "nomina",
-  "piring": "nomina",
-  "gelas": "nomina",
-  "sendok": "nomina",
-  "garpu": "nomina",
-  "pisau": "nomina",
-  "komputer": "nomina",
-  "telepon": "nomina",
-  "mobil": "nomina",
-  "motor": "nomina",
-  "bus": "nomina",
-  "kereta": "nomina",
-  "jendela": "nomina",
-  "kursi": "nomina",
-  "dapur": "nomina",
-  "kebun": "nomina",
-  "buang": "verba",
-  "kejar": "verba",
-  "terbang": "verba",
-  "ketik": "verba",
-  "hapus": "verba",
-  "unduh": "verba",
-  "unggah": "verba",
-  "periksa": "verba",
-  "rancang": "verba",
-  "susul": "verba",
-  "tukar": "verba",
-  "buru": "verba",
-  "panjat": "verba",
-  "gulung": "verba",
-  "selam": "nomina",
-  "licin": "adjektiva",
-  "tajam": "adjektiva",
-  "tumpul": "adjektiva",
-  "sibuk": "adjektiva",
-  "ramah": "adjektiva",
-  "kelak": "adverbia",
-  "barangkali": "adverbia",
-  "justru": "adverbia",
-  "melainkan": "konjungsi",
-  "sekalipun": "konjungsi"
+  "entries": [
+    {
+      "lemma": "saya",
+      "pos": "pronomina",
+      "makna": "Kata ganti untuk menyebut diri orang yang sedang berbicara."
+    },
+    {
+      "lemma": "aku",
+      "pos": "pronomina",
+      "makna": "Kata ganti diri orang pertama tunggal dalam percakapan akrab."
+    },
+    {
+      "lemma": "kamu",
+      "pos": "pronomina",
+      "makna": "Kata ganti untuk orang yang diajak berbicara."
+    },
+    {
+      "lemma": "engkau",
+      "pos": "pronomina",
+      "makna": "Kata ganti orang kedua tunggal untuk orang yang diajak berbicara."
+    },
+    {
+      "lemma": "anda",
+      "pos": "pronomina",
+      "makna": "Kata ganti orang kedua yang digunakan sebagai sapaan sopan."
+    },
+    {
+      "lemma": "dia",
+      "pos": "pronomina",
+      "makna": "Kata ganti untuk orang yang sedang dibicarakan."
+    },
+    {
+      "lemma": "ia",
+      "pos": "pronomina",
+      "makna": "Kata ganti orang ketiga tunggal untuk orang yang sedang dibicarakan."
+    },
+    {
+      "lemma": "beliau",
+      "pos": "pronomina",
+      "makna": "Kata ganti orang ketiga untuk orang yang dihormati."
+    },
+    {
+      "lemma": "kami",
+      "pos": "pronomina",
+      "makna": "Kata ganti kelompok yang mencakup pembicara tetapi tidak mencakup lawan bicara."
+    },
+    {
+      "lemma": "kita",
+      "pos": "pronomina",
+      "makna": "Kata ganti kelompok yang mencakup pembicara dan lawan bicara."
+    },
+    {
+      "lemma": "mereka",
+      "pos": "pronomina",
+      "makna": "Kata ganti untuk beberapa orang yang sedang dibicarakan."
+    },
+    {
+      "lemma": "kalian",
+      "pos": "pronomina",
+      "makna": "Kata ganti untuk beberapa orang yang diajak berbicara."
+    },
+    {
+      "lemma": "ku",
+      "pos": "pronomina",
+      "makna": "Bentuk ringkas kata ganti orang pertama tunggal yang melekat pada kata lain."
+    },
+    {
+      "lemma": "kau",
+      "pos": "pronomina",
+      "makna": "Bentuk ringkas kata ganti orang kedua tunggal untuk lawan bicara."
+    },
+    {
+      "lemma": "mu",
+      "pos": "pronomina",
+      "makna": "Bentuk terikat kata ganti orang kedua tunggal yang melekat pada kata lain."
+    },
+    {
+      "lemma": "ini",
+      "pos": "penunjuk",
+      "makna": "Kata penunjuk untuk sesuatu yang dekat dengan pembicara atau sedang ditunjukkan."
+    },
+    {
+      "lemma": "itu",
+      "pos": "penunjuk",
+      "makna": "Kata penunjuk untuk sesuatu yang tidak dekat dengan pembicara atau sudah disebutkan."
+    },
+    {
+      "lemma": "sini",
+      "pos": "penunjuk",
+      "makna": "Penunjuk tempat yang dekat dengan pembicara."
+    },
+    {
+      "lemma": "situ",
+      "pos": "penunjuk",
+      "makna": "Penunjuk tempat yang dekat dengan lawan bicara atau berada di tempat yang dituju."
+    },
+    {
+      "lemma": "sana",
+      "pos": "penunjuk",
+      "makna": "Penunjuk tempat yang jauh dari pembicara dan lawan bicara."
+    },
+    {
+      "lemma": "begini",
+      "pos": "penunjuk",
+      "makna": "Penunjuk cara atau keadaan seperti yang sedang diperlihatkan atau dijelaskan."
+    },
+    {
+      "lemma": "begitu",
+      "pos": "penunjuk",
+      "makna": "Penunjuk cara atau keadaan seperti yang telah disebutkan atau ditunjukkan."
+    },
+    {
+      "lemma": "dan",
+      "pos": "konjungsi",
+      "makna": "Kata penghubung untuk menggabungkan unsur atau pernyataan yang setara."
+    },
+    {
+      "lemma": "atau",
+      "pos": "konjungsi",
+      "makna": "Kata penghubung yang menyatakan pilihan antara unsur atau pernyataan."
+    },
+    {
+      "lemma": "tetapi",
+      "pos": "konjungsi",
+      "makna": "Kata penghubung yang menyatakan pertentangan antara dua unsur atau pernyataan."
+    },
+    {
+      "lemma": "tapi",
+      "pos": "konjungsi",
+      "makna": "Bentuk percakapan dari kata penghubung yang menyatakan pertentangan."
+    },
+    {
+      "lemma": "karena",
+      "pos": "konjungsi",
+      "makna": "Kata penghubung yang menyatakan sebab dari suatu keadaan atau peristiwa."
+    },
+    {
+      "lemma": "jika",
+      "pos": "konjungsi",
+      "makna": "Kata penghubung yang menyatakan syarat bagi terjadinya sesuatu."
+    },
+    {
+      "lemma": "kalau",
+      "pos": "konjungsi",
+      "makna": "Kata penghubung percakapan yang menyatakan syarat atau keadaan tertentu."
+    },
+    {
+      "lemma": "apabila",
+      "pos": "konjungsi",
+      "makna": "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu."
+    },
+    {
+      "lemma": "sehingga",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "lalu",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "kemudian",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "serta",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "meskipun",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "walaupun",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "supaya",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "agar",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "bahwa",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "ketika",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "saat",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "setelah",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "sebelum",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "namun",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "sedangkan",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "padahal",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "maka",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "sementara",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "seperti",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "daripada",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "apa",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "siapa",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "kapan",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "mana",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "mengapa",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "kenapa",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "bagaimana",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "berapa",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "di",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "ke",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "dari",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "pada",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "dengan",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "oleh",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "tentang",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "untuk",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "bagi",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "dalam",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "atas",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "bawah",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "antara",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "terhadap",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "sampai",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "hingga",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "tanpa",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "sejak",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "selama",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "sekitar",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "dekat",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "satu",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "dua",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "tiga",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "empat",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "lima",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "enam",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "tujuh",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "delapan",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "sembilan",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "sepuluh",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "sebelas",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "belas",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "puluh",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "seratus",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "seribu",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "sejuta",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "nol",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "pertama",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "banyak",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "sedikit",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "semua",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "beberapa",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "setiap",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "seluruh",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "halo",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "hai",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "hei",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "selamat",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "terima",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kasih",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "makasih",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "maaf",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "tolong",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "oke",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "wah",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "aduh",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "hore",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "permisi",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "mohon",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "astaga",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "ayo",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "yuk",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "tidak",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "bukan",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "jangan",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "belum",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "tak",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "nggak",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "gak",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "enggak",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "ga",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "saja",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "aja",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "sih",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "dong",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "kok",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "deh",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "lah",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "kan",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "ya",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "pun",
+      "pos": "partikel",
+      "makna": null
+    },
+    {
+      "lemma": "sudah",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "masih",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "sangat",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "sekali",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "agak",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "cukup",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "lebih",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "paling",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "juga",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "hanya",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "cuma",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "selalu",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "sering",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "jarang",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "kadang",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "pernah",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "baru",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "segera",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "hampir",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "sekarang",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "nanti",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "tadi",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "kemarin",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "besok",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "lusa",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "dulu",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "kini",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "mungkin",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "pasti",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "tentu",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "memang",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "benar",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "langsung",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "perlahan",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "lagi",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "pula",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "terus",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "kembali",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "sungguh",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "besar",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kecil",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "baik",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "buruk",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "bagus",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "jelek",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "tinggi",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "rendah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "panjang",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "pendek",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "lebar",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sempit",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "tebal",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "tipis",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "berat",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "ringan",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "cepat",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "lambat",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "mudah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sulit",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "lama",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "tua",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "muda",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "panas",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "dingin",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "hangat",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "basah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kering",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "bersih",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kotor",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "cantik",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "indah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "jelas",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "enak",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "lezat",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "pahit",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "manis",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "asin",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "pedas",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "senang",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sedih",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "gembira",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "marah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "takut",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "lapar",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "haus",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kenyang",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "capek",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sakit",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sehat",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "pintar",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "bodoh",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "rajin",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "malas",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kaya",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "miskin",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "mahal",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "murah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "penuh",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kosong",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sama",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "beda",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "jauh",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "bahagia",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kesal",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "bosan",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "ramai",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sepi",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "aman",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kuat",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "lemah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "gelap",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "terang",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "makan",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "minum",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pergi",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "datang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pulang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tidur",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bangun",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "duduk",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jalan",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "lari",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "lihat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "dengar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bicara",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jawab",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "baca",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tulis",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "main",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tahu",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kenal",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ingin",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "mau",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "suka",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cinta",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "benci",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "beli",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jual",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bayar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "beri",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ambil",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "taruh",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bawa",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "buka",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tutup",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "masuk",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "keluar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "naik",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "turun",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "mulai",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "selesai",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tunggu",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cari",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pikir",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ingat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "lupa",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "coba",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "buat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "masak",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cuci",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "mandi",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pakai",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ganti",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tinggal",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "hidup",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "mati",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tumbuh",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kirim",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "minta",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tolak",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "setuju",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bantu",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "percaya",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bilang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "paham",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ajak",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "undang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "panggil",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pindah",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pilih",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kumpul",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "menang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kalah",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "gagal",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ada",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "punya",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bisa",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "harus",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "perlu",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "boleh",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "dapat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "hendak",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "istirahat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "siang",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "malam",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "khawatir",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "rumah",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "buku",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "nasi",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "nama",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "orang",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "anak",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "ibu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "bapak",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "ayah",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "mama",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "papa",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "adik",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kakak",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "teman",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "guru",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "murid",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "sekolah",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kampus",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kantor",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "pasar",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "toko",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kota",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "desa",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "negara",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "dunia",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "bumi",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "langit",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "laut",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "sungai",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "gunung",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "hutan",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "pohon",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "bunga",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "daun",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "air",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "api",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "tanah",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "batu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "hujan",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "angin",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "matahari",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "bulan",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "bintang",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "hari",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "minggu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "tahun",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "waktu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "jam",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "menit",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "detik",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "pagi",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "sore",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kopi",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "teh",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "roti",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "ikan",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "ayam",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "daging",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "sayur",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "buah",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "telur",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "susu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "gula",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "garam",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "uang",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "harga",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "barang",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kamar",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "pintu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "meja",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "demikian",
+      "pos": "penunjuk",
+      "makna": null
+    },
+    {
+      "lemma": "lewat",
+      "pos": "preposisi",
+      "makna": null
+    },
+    {
+      "lemma": "lusin",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "ratus",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "miliar",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "triliun",
+      "pos": "numeralia",
+      "makna": null
+    },
+    {
+      "lemma": "rawan",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "alat",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "benda",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "masalah",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "ajar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jumpa",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tanya",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ikut",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jadi",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "sebut",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "catat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "simpan",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "hubung",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tonton",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "nyanyi",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tari",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "potong",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pinjam",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "antar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jemput",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kunjung",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "rawat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jaga",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "hitung",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "harap",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "gosok",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "lipat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "iris",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "rebus",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "panggang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jahit",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cicip",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "hirup",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kunyah",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "telan",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "aduk",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tuang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "angkat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "dorong",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "lempar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tangkap",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pukul",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tendang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "peluk",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cium",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "sentuh",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pegang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tekan",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "geser",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "putar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "belok",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "parkir",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "sewa",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "sebar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "susun",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tata",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "atur",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ukur",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "timbang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "simak",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ucap",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "siram",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tanam",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tuai",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "gali",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bakar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "goreng",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cetak",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cukur",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "sikat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "rakit",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "bongkar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pasang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "cabut",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ikat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "korek",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "pahat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tusuk",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ketuk",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "olah",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "jilat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kerja",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "bila",
+      "pos": "tanya",
+      "makna": null
+    },
+    {
+      "lemma": "kala",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "amat",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "waduh",
+      "pos": "interjeksi",
+      "makna": null
+    },
+    {
+      "lemma": "santap",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "sadar",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "bola",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "lagu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "surat",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "pensil",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "pulpen",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "tas",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "sepatu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "baju",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "celana",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "topi",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "piring",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "gelas",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "sendok",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "garpu",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "pisau",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "komputer",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "telepon",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "mobil",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "motor",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "bus",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kereta",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "jendela",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kursi",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "dapur",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "kebun",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "buang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "kejar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "terbang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "ketik",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "hapus",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "unduh",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "unggah",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "periksa",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "rancang",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "susul",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "tukar",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "buru",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "panjat",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "gulung",
+      "pos": "verba",
+      "makna": null
+    },
+    {
+      "lemma": "selam",
+      "pos": "nomina",
+      "makna": null
+    },
+    {
+      "lemma": "licin",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "tajam",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "tumpul",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "sibuk",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "ramah",
+      "pos": "adjektiva",
+      "makna": null
+    },
+    {
+      "lemma": "kelak",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "barangkali",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "justru",
+      "pos": "adverbia",
+      "makna": null
+    },
+    {
+      "lemma": "melainkan",
+      "pos": "konjungsi",
+      "makna": null
+    },
+    {
+      "lemma": "sekalipun",
+      "pos": "konjungsi",
+      "makna": null
+    }
+  ]
 }
