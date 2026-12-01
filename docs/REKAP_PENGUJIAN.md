@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `e1e1ebc92bfec598cb73d3f6c71274fb26a88541` |
-| Workflow run | [46586747698](https://github.com/bronagerona/NLP-Chat/actions/runs/46586747698) |
+| Commit yang diuji | `0c24e1a79c413e482aa0c71002b00d5b530be11b` |
+| Workflow run | [46587133755](https://github.com/bronagerona/NLP-Chat/actions/runs/46587133755) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **247 lulus** |
+| Unit test | **253 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -39,8 +39,9 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 11 — Dialog Manager | Konteks sesi, giliran, riwayat terbatas, resolusi rujukan, pengaitan pertanyaan lanjutan, klarifikasi, dan reset | `tests/test_dialog_manager.py` | **12** |
 | 12 — Response Generator | Template tujuh intent, fallback, klarifikasi, dan perlindungan dari jawaban tanpa sumber | `tests/test_response_generator.py` | **17** |
 | 13 — Antarmuka chatbot | Pipeline percakapan, antarmuka terminal, sesi multi-pesan, reset, dan penanganan input | `tests/test_chatbot.py` | **8** |
-| 14–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **16 file pengujian** | **247** |
+| 14 — Pengujian dan evaluasi | Korpus lintas pipeline, variasi informal, typo, kata unknown, dan batas cakupan | `tests/test_evaluation.py` | **6** |
+| 15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
+| | **TOTAL** | **17 file pengujian** | **253** |
 
 ### Ringkasan per tahap
 
@@ -58,9 +59,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 11: 12
 - Tahap 12: 17
 - Tahap 13: 8
-- Tahap 14–15: 0
+- Tahap 14: 6
+- Tahap 15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 18 + 12 + 17 + 8 = 247 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 18 + 12 + 17 + 8 + 6 = 253 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -88,7 +90,8 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_dialog_manager.py` | 11 | 12 |
 | `tests/test_response_generator.py` | 12 | 17 |
 | `tests/test_chatbot.py` | 13 | 8 |
-| **Total** | | **247** |
+| `tests/test_evaluation.py` | 14 | 6 |
+| **Total** | | **253** |
 
 ## Cara memperbarui rekap
 
@@ -113,7 +116,7 @@ Catatan: perintah di atas menghitung definisi test method, bukan jumlah seluruh 
 
 ## Pekerjaan Tahap 8 yang masih tertunda
 
-Snapshot CI 247 test lulus. Audit valensi `nyanyi`, `main`, dan `parkir` telah selesai sebagai verba ambitransitif. Pengujian `nyanyi` mencakup `menyanyi`/`menyanyikan` dengan objek `lagu`; pengujian `main` mencakup `bermain bola` dan `mempermainkan orang`. Sebanyak 22 verba lain tetap belum diklasifikasikan karena belum memiliki bukti valensi yang memadai; parser sengaja tidak menebak objek untuk verba tersebut.
+Snapshot CI 253 test lulus. Audit valensi `nyanyi`, `main`, dan `parkir` telah selesai sebagai verba ambitransitif. Pengujian `nyanyi` mencakup `menyanyi`/`menyanyikan` dengan objek `lagu`; pengujian `main` mencakup `bermain bola` dan `mempermainkan orang`. Sebanyak 22 verba lain tetap belum diklasifikasikan karena belum memiliki bukti valensi yang memadai; parser sengaja tidak menebak objek untuk verba tersebut.
 
 Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi. Kelayakan lema ditinjau manusia secara batch tanpa pencarian web rutin atau vonis heuristik. Kamus utama telah diperluas dari 500 menjadi 550 entri setelah persetujuan batch.
 
@@ -123,13 +126,16 @@ Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali
 
 **Status Tahap 9: selesai untuk cakupan awal.** Semantic Interpreter mengubah struktur parser menjadi frame makna, mencatat negasi dan jenis kalimat, mempertahankan hubungan antarklausa, serta menandai rujukan pronominal yang belum dapat diselesaikan tanpa konteks dialog. Sebanyak 16 test khusus Tahap 9 termasuk dalam total pengujian.
 
-**Status Tahap 10: selesai untuk tujuh intent awal.** Intent Recognition mengenali sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan, serta menyediakan fallback `unknown`. Sebanyak 18 test khusus Tahap 10 termasuk dalam total 247 test yang lulus.
+**Status Tahap 10: selesai untuk tujuh intent awal.** Intent Recognition mengenali sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan, serta menyediakan fallback `unknown`. Sebanyak 18 test khusus Tahap 10 termasuk dalam total 253 test yang lulus.
 
 
-**Status Tahap 11: selesai untuk pengelolaan konteks sesi awal.** Dialog Manager menghitung giliran, menyimpan maksimal 10 pesan, mempertahankan subjek nominal sebagai kandidat rujukan, menyelesaikan subjek pronominal hanya jika acuannya jelas, melampirkan topik dan pelaku pada pertanyaan lanjutan, menandai hasil parsial untuk klarifikasi, dan menyediakan reset konteks. Sebanyak 12 test khusus Tahap 11 termasuk dalam total 247 test yang lulus pada CI.
+**Status Tahap 11: selesai untuk pengelolaan konteks sesi awal.** Dialog Manager menghitung giliran, menyimpan maksimal 10 pesan, mempertahankan subjek nominal sebagai kandidat rujukan, menyelesaikan subjek pronominal hanya jika acuannya jelas, melampirkan topik dan pelaku pada pertanyaan lanjutan, menandai hasil parsial untuk klarifikasi, dan menyediakan reset konteks. Sebanyak 12 test khusus Tahap 11 termasuk dalam total 253 test yang lulus pada CI.
 
 
-**Status Tahap 12: selesai untuk tujuh intent awal.** Response Generator menyediakan template deterministik untuk sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan; fallback untuk intent yang tidak dikenali; serta respons klarifikasi untuk hasil semantik parsial. Generator tidak mengarang jawaban faktual tanpa sumber pengetahuan. Sebanyak 17 test khusus Tahap 12 termasuk dalam total 247 test yang lulus pada CI.
+**Status Tahap 12: selesai untuk tujuh intent awal.** Response Generator menyediakan template deterministik untuk sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan; fallback untuk intent yang tidak dikenali; serta respons klarifikasi untuk hasil semantik parsial. Generator tidak mengarang jawaban faktual tanpa sumber pengetahuan. Sebanyak 17 test khusus Tahap 12 termasuk dalam total 253 test yang lulus pada CI.
 
 
-**Status Tahap 13: selesai.** Antarmuka terminal menjalankan pipeline percakapan lengkap, mendukung beberapa pesan per sesi, reset konteks, perintah keluar, dan penanganan EOF/input bermasalah. Delapan test khusus Tahap 13 termasuk dalam total 247 test yang lulus pada CI.
+**Status Tahap 13: selesai.** Antarmuka terminal menjalankan pipeline percakapan lengkap, mendukung beberapa pesan per sesi, reset konteks, perintah keluar, dan penanganan EOF/input bermasalah. Delapan test khusus Tahap 13 termasuk dalam total 253 test yang lulus pada CI.
+
+
+**Status Tahap 14: selesai untuk cakupan evaluasi awal.** Korpus terkurasi diuji ulang melalui pipeline, variasi negasi informal dibandingkan, dan salah ketik/kata di luar kamus dipastikan tidak ditebak otomatis. Batas dukungan seperti ambiguitas pragmatis dan typo correction dicatat, bukan dianggap sudah teratasi. Enam test khusus Tahap 14 termasuk dalam total 253 test yang lulus pada CI.
