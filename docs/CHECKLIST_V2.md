@@ -279,8 +279,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Matriks gold Semantic Interpreter — 3.6”.
 
 ### 4. Pengembangan Dialog Manager
-- [ ] 4.1 Audit kebijakan konteks, riwayat 10 pesan, topik aktif, dan resolusi rujukan saat ini.
-  - Kriteria: perilaku aktual dan batasnya terdokumentasi dengan skenario uji.
+- [x] 4.1 Audit kebijakan konteks, riwayat 10 pesan, topik aktif, dan resolusi rujukan saat ini.
+  - Kriteria terpenuhi: perilaku aktual, batas resolusi subjek/objek, kebijakan elipsis, pergantian topik, riwayat, reset, dan isolasi sesi terdokumentasi beserta skenario uji.
+  - Dokumen audit: `docs/AUDIT_DIALOG_MANAGER_V2.md`.
+  - Tes: `tests/test_dialog_manager.py` memverifikasi batas 10 pesan, bentuk item riwayat, konteks eliptis, topik, dan batas rujukan; `tests/test_chatbot.py` memverifikasi isolasi antar-sesi.
+  - CI kode: [46697078088](https://github.com/bronagerona/NLP-Chat/actions/runs/46697078088) — completed/success; 389 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
+  - CI dokumentasi: [46697162514](https://github.com/bronagerona/NLP-Chat/actions/runs/46697162514) — completed/success.
 - [ ] 4.2 Rancang serta implementasikan resolusi pronomina objek dan rujukan selain subjek.
   - Kriteria: hanya memilih referen jika kandidat tunggal dan jelas; selain itu tetap ambigu atau meminta klarifikasi.
 - [ ] 4.3 Evaluasi rujukan jamak, banyak entitas, pergantian topik, koreksi, dan elipsis.
