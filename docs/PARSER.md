@@ -28,7 +28,7 @@ Hasil memiliki:
 - `nyanyi` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku menyanyi.`) dan S-P-O (`Aku menyanyikan lagu.`). Morphological Analyzer memetakan `menyanyi` dan `menyanyikan` ke lemma `nyanyi`; untuk dasar berawalan `ny-`, kandidat pemulihan `ny` diuji sebelum peluluhan `s` dan tetap wajib cocok dengan kamus.
 - `main` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku bermain.`) dan S-P-O (`Aku bermain bola.`); bentuk `mempermainkan orang` juga diuji melalui pipeline dan dipetakan ke lemma `main`.
 
-Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 134 lema diklasifikasikan transitif/ambitransitif, 29 intransitif, dua konstruksi khusus (`jadi` dan `ada` eksistensial), dan 12 masih belum diklasifikasikan setelah Batch C1. Lema yang belum terklasifikasi sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan token objek yang tidak dikenal tidak otomatis membentuk O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
+Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 138 lema diklasifikasikan transitif/ambitransitif, 29 intransitif, dua konstruksi khusus (`jadi` dan `ada` eksistensial), dan 8 masih belum diklasifikasikan setelah Batch C2. Lema yang belum terklasifikasi sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan token objek yang tidak dikenal tidak otomatis membentuk O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
 - `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
 - K-S-P deklaratif dengan satu keterangan sederhana di depan, misalnya `Di rumah aku tidur.`; hanya jika diikuti S dan P yang dikenali dan tidak ada unsur tambahan setelah P.
@@ -112,3 +112,8 @@ Aturan ini eksplisit dan terbatas pada dua lema tersebut. Tidak ada generalisasi
 - `dapat` dapat mengambil O pada makna memperoleh; penggunaan modal `dapat + verba` tetap belum didukung dan tidak membentuk O.
 - Setelah C1: 134 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 12 belum terklasifikasi. Kamus tetap 550 lema.
 - CI run [46617550385](https://github.com/bronagerona/NLP-Chat/actions/runs/46617550385): 316 test lulus, 0 gagal.
+
+
+### Tahap 19 Batch C2 — verba isi nominal
+
+Lema `pikir`, `mohon`, `harap`, dan `bilang` kini dapat menerima frasa nomina isi/objek yang dikenali kamus. Uji bentuk turunan `memikirkan` dan `mengharapkan` juga berhasil dipetakan ke lemma masing-masing. `Mohon tunggu!` tetap dikenali sebagai perintah jenis permohonan. Klausa isi setelah `bahwa` masih di luar cakupan dan harus berstatus sebagian, bukan O nominal. Hitungan terbaru: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus, dan 8 belum terklasifikasi. Kamus tetap 550 lema.
