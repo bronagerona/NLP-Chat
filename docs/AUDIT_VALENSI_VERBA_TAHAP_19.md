@@ -9,10 +9,10 @@ Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandid
 ## Hasil hitung ulang
 
 - Jumlah lema POS verba dalam kamus: **177**
-- Transitif/ambitransitif yang tercantum setelah Batch C2: **138**
-- Intransitif yang sudah tercantum setelah Batch C2: **29**
+- Transitif/ambitransitif yang tercantum setelah Batch C3: **138**
+- Intransitif yang sudah tercantum setelah Batch C3: **29**
 - Konstruksi khusus yang ditangani terpisah: **2** (`jadi`, `ada` eksistensial)
-- Belum terklasifikasi setelah Batch C2: **8**
+- Belum terklasifikasi setelah Batch C3: **1**
 
 Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua set valensi Parser serta aturan `jadi`. Tidak ada perubahan pada 550 lema atau POS.
 
@@ -135,4 +135,23 @@ Empat lema berikut terbukti dapat menerima frasa nomina isi/objek yang tersedia 
 - `mohon`: `Aku mohon uang.` menghasilkan S-P-O; fungsi khusus `Mohon tunggu!` sebagai perintah jenis permohonan tetap berjalan.
 - `bilang`: `Aku bilang nama.` menghasilkan S-P-O.
 
-Klausa isi seperti `Aku pikir bahwa kamu datang.`, `Aku harap bahwa kamu datang.`, dan `Aku bilang bahwa kamu datang.` tetap berstatus sebagian; parser tidak menyulap klausa menjadi O nominal. Kontrol negatif menggunakan token `xyz` yang tidak dikenal dan memastikan O tidak terbentuk. Contoh awal dengan `bantuan` gagal karena `bantuan` tidak ada dalam kamus 550 lema; diganti dengan `uang` yang memang ada, tanpa mengubah kamus. CI run [46617997843](https://github.com/bronagerona/NLP-Chat/actions/runs/46617997843) lulus: 318 test, 0 gagal. Setelah C2: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 8 belum terklasifikasi.
+Klausa isi seperti `Aku pikir bahwa kamu datang.`, `Aku harap bahwa kamu datang.`, dan `Aku bilang bahwa kamu datang.` tetap berstatus sebagian; parser tidak menyulap klausa menjadi O nominal. Kontrol negatif menggunakan token `xyz` yang tidak dikenal dan memastikan O tidak terbentuk. Contoh awal dengan `bantuan` gagal karena `bantuan` tidak ada dalam kamus 550 lema; diganti dengan `uang` yang memang ada, tanpa mengubah kamus. CI run [46617997843](https://github.com/bronagerona/NLP-Chat/actions/runs/46617997843) lulus: 318 test, 0 gagal. Setelah C2 (snapshot historis): 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 8 belum terklasifikasi.
+
+
+## Hasil verifikasi Batch C3 — verba modal
+
+Ketujuh lema modal pada daftar sisa diuji melalui pipeline. Parser menggunakan kelompok aturan pelengkap khusus, bukan daftar valensi transitif/intransitif:
+
+| Modal | Pelengkap verbal | Pelengkap nominal |
+|---|---|---|
+| `ingin` | `Aku ingin tidur.` | `Aku ingin buku.` |
+| `mau` | `Aku mau makan.` | `Aku mau buku.` |
+| `bisa` | `Aku bisa membaca.` | Tidak ditetapkan |
+| `harus` | `Aku harus pergi.` | Tidak ditetapkan |
+| `perlu` | `Aku perlu tidur.` | `Aku perlu buku.` |
+| `boleh` | `Kamu boleh pergi.` | Tidak ditetapkan |
+| `hendak` | `Aku hendak pergi.` | Tidak ditetapkan |
+
+Semua pola yang diuji menghasilkan S-P-Pel. Pelengkap verbal tetap memiliki POS verba dan pada Semantic Interpreter diberi jenis `pelengkap_verbal`; pelengkap nominal hanya didukung untuk tiga modal yang ditandai. Modal tanpa pelengkap, pola nominal yang belum didukung, serta token unknown tidak dinaikkan menjadi cocok penuh dan tidak menghasilkan O. Uji negasi `Aku tidak bisa membaca.` memastikan `tidak` tetap menjadi bagian predikat modal.
+
+Regresi awal mengungkap bahwa test umum untuk verba belum terklasifikasi masih memasukkan tujuh modal ini dalam daftar kandidat; test tersebut dikoreksi agar memeriksa verba yang benar-benar belum memiliki aturan khusus. Tidak ada perubahan kamus/POS. Setelah C3: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), tujuh modal dengan aturan pelengkap khusus, dan satu lema tertunda (`hirup`). CI run [46621270862](https://github.com/bronagerona/NLP-Chat/actions/runs/46621270862) lulus: 323 test, 0 gagal.
