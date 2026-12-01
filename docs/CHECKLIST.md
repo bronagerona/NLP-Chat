@@ -338,6 +338,7 @@ Pengujian ini mengukur kemampuan sistem memahami dan menanggapi percakapan baru,
 - [x] Susun korpus percakapan multi-giliran asli pada `tests/data/percakapan_bebas.json`; skema memuat teks giliran dan status parser/semantik, tanpa menyimpan teks respons atau mengambil record Knowledge Base. Struktur diuji oleh `tests/test_free_conversation.py`.
 - [x] Uji variasi susunan kalimat dalam korpus melalui `Chatbot`; seluruh status parser dan semantik pada setiap giliran cocok dengan ekspektasi korpus, termasuk pola K-S-P, pertanyaan, negasi, majemuk, permintaan, dan token unknown.
 - [ ] Uji percakapan pernyataan, pertanyaan lanjutan, tanggapan, negasi, permintaan, dan klarifikasi.
+- [ ] Pastikan penanda negasi pada frame semantik direalisasikan dalam teks klausa sederhana (misalnya `Aku tidak makan.` tetap memuat `tidak`), bukan hanya diberi label negatif; tambahkan regresi unit dan pipeline.
 - [ ] Uji penggunaan pronomina dan kesinambungan topik antar-giliran sesuai kemampuan Dialog Manager.
 - [ ] Uji bahwa sistem dapat membentuk respons dari frame semantik dan konteks, bukan mengambil jawaban dialog dari Knowledge Base.
 - [ ] Catat keberhasilan, kegagalan parser/semantik, ketepatan konteks, dan kualitas respons secara terpisah.
