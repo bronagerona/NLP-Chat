@@ -212,8 +212,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Diff audit: commit `23d7f28fbeaaae10e5d9345bcd70747d2323cda1` hanya mengubah 50 nilai `makna` pada indeks 31–80; tidak ada perubahan lemma/POS.
       - CI kode: [46692034182](https://github.com/bronagerona/NLP-Chat/actions/runs/46692034182) — completed/success; 386 tes lulus, 0 gagal.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 1 — 3.5.8.1”.
-    - [ ] 3.5.8.2 Isi makna untuk entri 81–130.
-      - Kriteria: 50 makna baru; total 130 terisi dan 420 null; tidak ada perubahan lemma/POS/order.
+    - [x] 3.5.8.2 Isi makna untuk entri 81–130.
+      - Kriteria terpenuhi: 50 makna baru; total 130 terisi dan 420 null; tidak ada perubahan lemma/POS/order.
+      - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 2 terisi serta jumlah total 130/420; CI memvalidasi 550 lemma/12 POS.
+      - CI kode: [46692486159](https://github.com/bronagerona/NLP-Chat/actions/runs/46692486159) — completed/success; 386 tes lulus, 0 gagal.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 2 — 3.5.8.2”.
     - [ ] 3.5.8.3 Isi makna untuk entri 131–180.
       - Kriteria: 50 makna baru; total 180 terisi dan 370 null; tidak ada perubahan lemma/POS/order.
     - [ ] 3.5.8.4 Isi makna untuk entri 181–230.
