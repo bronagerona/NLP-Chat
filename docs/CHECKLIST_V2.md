@@ -32,8 +32,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [x] 1.5 Putuskan strategi kompatibilitas dan migrasi frame v1 ke v2.
   - Keputusan dicatat di [STRATEGI_MIGRASI_FRAME_V1_V2.md](STRATEGI_MIGRASI_FRAME_V1_V2.md): kontrak v1 dibekukan sebagai legacy; versi v2 eksplisit; adapter v1→v2 konservatif dan loss-aware; konsumen dimigrasikan bertahap; konversi lossy tidak dipaksakan; fixture, regresi, dan rollback dipertahankan.
   - Kriteria terpenuhi: konsumen v1 (Dialog Manager, Response Generator, pipeline, dan tes) diidentifikasi; batas pemetaan yang dapat/tidak dapat dipulihkan dinyatakan; urutan migrasi, aturan unknown/ambiguous, pengujian, dan rollback ditetapkan. Ini keputusan desain saja—belum ada perubahan runtime atau kamus.
-- [ ] 1.6 Revisi dan sahkan dokumen rancangan frame serta skema leksikal-semantic sebagai spesifikasi implementasi.
-  - Kriteria: seluruh keputusan 1.1–1.5 tertulis, contoh positif/negatif/ambigu tersedia, batas yang belum diputuskan dinyatakan eksplisit. Belum ada perubahan runtime atau kamus pada pekerjaan ini.
+- [x] 1.6 Revisi dan sahkan dokumen rancangan frame serta skema leksikal-semantik sebagai spesifikasi implementasi.
+  - Spesifikasi normatif disahkan dalam [SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md](SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md). Dokumen lama [RANCANGAN_FRAME_SEMANTIK_V2.md](RANCANGAN_FRAME_SEMANTIK_V2.md) dipertahankan sebagai arsip draf, bukan acuan implementasi aktif.
+  - Kriteria terpenuhi: keputusan 1.1–1.5 disatukan; kontrak frame dan dataset leksikal memiliki field, tipe, enum, tanggung jawab modul, serta aturan validasi; contoh positif, kontrol negatif, ambigu, parsial, dan unknown tersedia; batas yang belum diputuskan/non-goals dinyatakan. Tidak ada perubahan runtime, kamus, data sense, KB, atau tes kode. Persetujuan spesifikasi tidak mengaktifkan frame v2.
 
 ### 2. Finalisasi dasar evaluasi dan anotasi gold
 - [ ] 2.1 Tinjau ulang enam record anotasi gold draf memakai kontrak semantik yang telah disepakati pada bagian 1.
