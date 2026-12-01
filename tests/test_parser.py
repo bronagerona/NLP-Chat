@@ -65,6 +65,51 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["pola"], "S-P")
                 self.assertEqual(hasil["unsur"][1]["lemma"][0] in {"tidak", "belum"}, True)
 
+    def test_negasi_tidak_pada_predikat_adjektival(self):
+        hasil = self.analisis("Buku itu tidak bagus.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P")
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["tidak", "bagus"])
+
+    def test_negasi_tak_setara_dengan_tidak(self):
+        for teks in ("Aku tak makan.", "Buku itu tak bagus."):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P")
+                self.assertEqual(hasil["unsur"][1]["lemma"][0], "tak")
+
+    def test_negasi_bukan_hanya_untuk_predikat_nominal(self):
+        hasil = self.analisis("Dia bukan guru.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P")
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["bukan", "guru"])
+
+    def test_bukan_tidak_dipertukarkan_dengan_negasi_verbal(self):
+        hasil = self.analisis("Aku bukan makan.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNone(hasil["pola"])
+
+    def test_negator_tidak_boleh_mengikuti_predikat(self):
+        hasil = self.analisis("Aku makan tidak.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNone(hasil["pola"])
+
+    def test_negasi_ganda_belum_didukung(self):
+        hasil = self.analisis("Aku tidak belum makan.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNone(hasil["pola"])
+
+    def test_belum_tanpa_predikat_tidak_cocok(self):
+        hasil = self.analisis("Aku belum.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNone(hasil["pola"])
+
+    def test_bukan_tanpa_nomina_tidak_cocok(self):
+        hasil = self.analisis("Dia bukan.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNone(hasil["pola"])
+
     def test_unknown_tidak_ditebak(self):
         hasil = self.analisis("Aku makan mayur.")
         self.assertEqual(hasil["status"], "sebagian")
