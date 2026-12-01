@@ -76,7 +76,7 @@
       "fokus": "Pernyataan awal yang diikuti tanggapan singkat dengan predikat eksplisit.",
       "giliran": [
         {
-          "teks": "Aku makan nasi.",
+          "teks": "Anak makan nasi.",
           "parser": "cocok",
           "semantik": "lengkap"
         },

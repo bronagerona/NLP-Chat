@@ -72,7 +72,8 @@ class FreeConversationCorpusTests(unittest.TestCase):
 
         klarifikasi = Chatbot().kirim("Aku makan mayur.")
         self.assertEqual(klarifikasi["status"], "perlu_klarifikasi")
-        self.assertIn("belum jelas", klarifikasi["respons"])
+        self.assertIn("jelaskan", klarifikasi["respons"])
+        self.assertIn("pelaku", klarifikasi["respons"])
 
 
 
