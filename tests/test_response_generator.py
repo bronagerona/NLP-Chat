@@ -60,6 +60,34 @@ class TestResponseGenerator(unittest.TestCase):
         hasil = buat_respons(self.hasil(), {"status": "tidak_tersedia", "makna": None})
         self.assertIn("jelaskan", hasil["respons"])
 
+    def test_generator_memakai_referen_yang_sudah_diselesaikan_dialog_manager(self):
+        makna_awal = {
+            "jenis": "pernyataan",
+            "pelaku": {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]},
+            "predikat": {"lemma": ["tidur"], "polaritas": "positif"},
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        makna_dialog = {
+            **makna_awal,
+            "pelaku": {
+                **makna_awal["pelaku"],
+                "status_rujukan": "terselesaikan_dari_konteks",
+                "rujukan": {
+                    "lemma": ["budi"], "kata": ["Budi"], "dari_giliran": 1,
+                },
+            },
+        }
+        dialog = {
+            "status": "konteks_diperbarui",
+            "makna": makna_dialog,
+            "konteks_terkait": None,
+        }
+        hasil = buat_respons(
+            self.hasil(), {"status": "lengkap", "makna": makna_awal}, dialog
+        )
+        self.assertIn("Budi tidur", hasil["respons"])
+        self.assertNotIn("Dia tidur", hasil["respons"])
+
     def test_konteks_membantu_menentukan_topik_pertanyaan(self):
         makna = {
             "jenis": "pertanyaan", "target_pertanyaan": "pelaku",
