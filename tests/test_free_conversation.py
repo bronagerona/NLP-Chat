@@ -46,7 +46,12 @@ class FreeConversationCorpusTests(unittest.TestCase):
                     hasil = bot.kirim(pesan["teks"])
                     self.assertEqual(hasil["parser"], pesan["parser"])
                     self.assertEqual(hasil["semantik"], pesan["semantik"])
-                    self.assertTrue(hasil["respons"].strip())
+                    if pesan["teks"] == "Terima kasih.":
+                        self.assertIsNone(hasil["respons"])
+                        self.assertEqual(hasil["fungsi_ujaran"], "ungkapan_terima_kasih")
+                    else:
+                        self.assertIsInstance(hasil["respons"], str)
+                        self.assertTrue(hasil["respons"].strip())
 
 
     def test_korpus_menguji_batas_rujukan_pronominal(self):
@@ -79,8 +84,10 @@ class FreeConversationCorpusTests(unittest.TestCase):
         bot_putus = Chatbot()
         bot_putus.kirim(sesi_putus["giliran"][0]["teks"])
         sela = bot_putus.kirim(sesi_putus["giliran"][1]["teks"])
-        self.assertEqual(sela["parser"], "tidak_cocok")
-        self.assertEqual(sela["semantik"], "tidak_tersedia")
+        self.assertEqual(sela["parser"], "cocok")
+        self.assertEqual(sela["semantik"], "lengkap")
+        self.assertEqual(sela["intent"], "tanggapan_sosial")
+        self.assertIsNone(sela["respons"])
         akhir = bot_putus.kirim(sesi_putus["giliran"][2]["teks"])
         self.assertIn("Dia tidur", akhir["respons"])
         self.assertNotIn("Anak tidur", akhir["respons"])
