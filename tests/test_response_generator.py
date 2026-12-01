@@ -72,7 +72,7 @@ class TestResponseGenerator(unittest.TestCase):
             "jenis_perintah": "larangan",
             "pelaku": {"jenis": "subjek_tersirat", "kata": []},
             "predikat": {
-                "lemma": ["merokok"], "polaritas": "larangan",
+                "lemma": ["makan"], "polaritas": "larangan",
                 "negasi": ["jangan"],
             },
             "objek": None, "pelengkap": None, "keterangan": [],
@@ -80,7 +80,7 @@ class TestResponseGenerator(unittest.TestCase):
         hasil = buat_respons(
             self.hasil("unknown"), {"status": "lengkap", "makna": makna}
         )
-        self.assertEqual(hasil["respons"], "jangan merokok.")
+        self.assertEqual(hasil["respons"], "jangan makan.")
         self.assertEqual(hasil["fungsi_ujaran"], "larangan")
 
     def test_fungsi_perintah_tidak_diambil_dari_label_intent(self):
@@ -138,7 +138,7 @@ class TestResponseGenerator(unittest.TestCase):
         makna = {
             "jenis": "pertanyaan", "target_pertanyaan": "pelaku",
             "pelaku": None,
-            "predikat": {"lemma": ["memimpin"], "polaritas": "positif"},
+            "predikat": {"lemma": ["makan"], "polaritas": "positif"},
             "objek": None, "pelengkap": None, "keterangan": [],
         }
         hasil = buat_respons(self.hasil("pertanyaan"), {"status": "lengkap", "makna": makna})
@@ -194,6 +194,42 @@ class TestResponseGenerator(unittest.TestCase):
         dialog = {"status": "konteks_diperbarui", "konteks_terkait": {"topik": ["makan"]}}
         hasil = buat_respons(self.hasil("unknown"), {"status": "lengkap", "makna": makna}, dialog)
         self.assertIn("terkait makan", hasil["respons"])
+
+    def test_variasi_memindahkan_keterangan_tanpa_mengubah_makna_frame(self):
+        makna = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["Aku"]},
+            "predikat": {
+                "lemma": ["makan"],
+                "polaritas": "negatif",
+                "negasi": ["tidak"],
+            },
+            "objek": {"kata": ["nasi"]},
+            "pelengkap": None,
+            "keterangan": [{"kata": ["Di", "rumah"]}],
+        }
+        semantik = {"status": "lengkap", "makna": makna}
+        akhir = buat_respons(self.hasil(), semantik, variasi_realisasi=0)
+        depan = buat_respons(self.hasil(), semantik, variasi_realisasi=1)
+
+        self.assertEqual(
+            akhir["respons"],
+            "Saya menangkap informasi negatif: Aku tidak makan nasi di rumah.",
+        )
+        self.assertEqual(
+            depan["respons"],
+            "Saya menangkap informasi negatif: Di rumah, Aku tidak makan nasi.",
+        )
+        for token in ("Aku", "tidak", "makan", "nasi", "rumah"):
+            self.assertIn(token.lower(), akhir["respons"].lower())
+            self.assertIn(token.lower(), depan["respons"].lower())
+        self.assertEqual(akhir["fungsi_ujaran"], depan["fungsi_ujaran"])
+
+    def test_variasi_realisasi_menolak_indeks_di_luar_strategi_yang_didukung(self):
+        with self.assertRaises(ValueError):
+            buat_respons(self.hasil(), variasi_realisasi=2)
+        with self.assertRaises(ValueError):
+            buat_respons(self.hasil(), variasi_realisasi=True)
 
     def test_input_tidak_valid(self):
         with self.assertRaises(TypeError):
