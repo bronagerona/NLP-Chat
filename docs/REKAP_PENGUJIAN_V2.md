@@ -912,3 +912,12 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - GitHub Actions [46696113362](https://github.com/bronagerona/NLP-Chat/actions/runs/46696113362) — completed/success pada commit `c04e4701d81f409499d04417dfaf70974b22d5e5`: **386 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
 - Tidak ada lemma/POS baru, sense kedua, field tambahan, dataset semantik terpisah, atau integrasi KB/Retrieval.
 - Dengan selesainya 3.5.8, cakupan makna kamus lengkap. Tahap ini tidak menyatakan chatbot sudah sepenuhnya mampu bercakap bebas; kemampuan tetap harus diukur lewat evaluasi pipeline dan percakapan.
+
+
+## Matriks gold Semantic Interpreter — 3.6
+
+- Ditambahkan matriks gold yang mencakup: pernyataan positif (`Aku baca buku.`), negasi (`Aku tidak makan.`), parser parsial karena lemma unknown (`Aku makan mayur.`), input tanpa struktur yang dapat dipetakan (`!!!`), dan rujukan pronominal belum terselesaikan (`Dia tidur.`).
+- Kasus positif dan negatif tetap menghasilkan status semantik lengkap; kasus lemma unknown tetap parsial; input tanpa struktur menghasilkan `tidak_tersedia`; pronomina tidak diberi referen hasil tebakan.
+- Uji tambahan memaksa record lemma `baca` menjadi `makna: null` dan memastikan Semantic Interpreter menghasilkan null, bukan mengarang makna.
+- Ambiguitas hanya diperlakukan sebagai ketidakpastian rujukan/struktur. Tidak ada pengujian atau mekanisme pemilihan antar-sense.
+- Regresi penuh GitHub Actions [46696672916](https://github.com/bronagerona/NLP-Chat/actions/runs/46696672916) — completed/success pada commit `5dc88173b5e1b54bf1f5b6b96b105b51104e98d4`: **388 tes lulus, 0 gagal**; kamus **550 lemma/12 POS**.
