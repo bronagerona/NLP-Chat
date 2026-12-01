@@ -1,19 +1,15 @@
-"""Response Generator untuk respons berbasis intent, semantik, dan konteks dialog."""
+"""Generator respons komposisional dari frame semantik dan konteks dialog."""
 
 from collections.abc import Mapping
 
 
-_TEMPLATE = {
-    "sapaan": "Halo! Ada yang bisa saya bantu?",
-    "perkenalan": "Salam kenal! Senang berkenalan denganmu.",
-    "pertanyaan": "Saya menangkap pertanyaanmu, tetapi belum memiliki informasi yang cukup untuk menjawabnya.",
-    "permintaan": "Baik, saya akan mencoba membantu.",
-    "ucapan_terima_kasih": "Sama-sama! Senang bisa membantu.",
-    "permintaan_maaf": "Tidak apa-apa.",
-    "perpisahan": "Sampai jumpa! Semoga harimu menyenangkan.",
+_SAPAAN_PEMBUKA = "Halo! Ada yang bisa saya bantu?"
+_NAMA_PERAN = {
+    "pelaku": "pelaku",
+    "predikat": "tindakan atau keadaan",
+    "objek": "objek",
+    "pelengkap": "pelengkap",
 }
-_FALLBACK = "Maaf, saya belum memahami maksud pesanmu. Bisa disampaikan dengan cara lain?"
-_KLARIFIKASI = "Saya belum memahami seluruh maksudnya. Bisa jelaskan sedikit lagi?"
 
 
 def _validasi(hasil_intent, hasil_semantik, hasil_dialog):
@@ -23,8 +19,7 @@ def _validasi(hasil_intent, hasil_semantik, hasil_dialog):
         raise TypeError("Hasil semantik harus berupa mapping atau None.")
     if hasil_dialog is not None and not isinstance(hasil_dialog, Mapping):
         raise TypeError("Hasil dialog harus berupa mapping atau None.")
-    intent = hasil_intent.get("intent")
-    if not isinstance(intent, str):
+    if not isinstance(hasil_intent.get("intent"), str):
         raise ValueError("Label intent harus berupa string.")
     if hasil_semantik is not None and hasil_semantik.get("status") not in {
         "lengkap", "sebagian", "tidak_tersedia"
@@ -37,32 +32,117 @@ def _validasi(hasil_intent, hasil_semantik, hasil_dialog):
         raise ValueError("Status dialog tidak dikenal.")
 
 
-def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
-    """Hasilkan balasan dari intent, frame semantik, dan konteks dialog.
+def _kata_peran(peran):
+    if not isinstance(peran, Mapping):
+        return []
+    kata = peran.get("kata")
+    if isinstance(kata, list) and kata:
+        return [str(item) for item in kata]
+    lemma = peran.get("lemma")
+    return [str(item) for item in lemma] if isinstance(lemma, list) else []
 
-    Modul ini tidak mengakses Knowledge Base atau melakukan retrieval.
-    Pengembangan respons komposisional dari frame semantik dan konteks
-    dilakukan bertahap; template saat ini masih menjadi perilaku dasar.
+
+def _frasa_predikat(predikat):
+    if not isinstance(predikat, Mapping):
+        return []
+    lemma = predikat.get("lemma")
+    return [str(item) for item in lemma] if isinstance(lemma, list) else []
+
+
+def _frasa_keterangan(keterangan):
+    hasil = []
+    if not isinstance(keterangan, list):
+        return hasil
+    for unsur in keterangan:
+        hasil.extend(_kata_peran(unsur))
+    return hasil
+
+
+def _klarifikasi(makna):
+    if not isinstance(makna, Mapping):
+        return "Saya belum dapat membentuk makna pesan itu. Bisa susun ulang dengan kalimat yang lebih lengkap?"
+    kurang = []
+    if not makna.get("pelaku"):
+        kurang.append(_NAMA_PERAN["pelaku"])
+    if not makna.get("predikat") or not _frasa_predikat(makna.get("predikat")):
+        kurang.append(_NAMA_PERAN["predikat"])
+    if kurang:
+        return "Saya belum mengenali " + " dan ".join(kurang) + ". Bisa lengkapi bagian itu?"
+    return "Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?"
+
+
+def _bentuk_isi(makna, konteks_terkait=None):
+    if not isinstance(makna, Mapping):
+        return None
+    jenis = makna.get("jenis")
+    predikat = _frasa_predikat(makna.get("predikat"))
+    pelaku = _kata_peran(makna.get("pelaku"))
+    objek = _kata_peran(makna.get("objek"))
+    pelengkap = _kata_peran(makna.get("pelengkap"))
+    keterangan = _frasa_keterangan(makna.get("keterangan"))
+
+    if not predikat:
+        return None
+
+    if jenis == "pertanyaan":
+        target = makna.get("target_pertanyaan", "informasi")
+        topik = " ".join(predikat)
+        if konteks_terkait and konteks_terkait.get("topik"):
+            topik = " ".join(str(x) for x in konteks_terkait["topik"])
+        return (
+            "Saya memahami bahwa pertanyaanmu meminta informasi tentang "
+            + str(target).replace("_", " ") + " terkait " + topik
+            + ", tetapi informasi untuk menjawabnya belum tersedia."
+        )
+
+    bagian = pelaku + predikat + objek + pelengkap + keterangan
+    if not bagian:
+        return None
+    kalimat = " ".join(bagian)
+    if jenis == "perintah":
+        return "Saya memahami permintaan ini: " + kalimat + "."
+    polaritas = (makna.get("predikat") or {}).get("polaritas")
+    if polaritas == "negatif":
+        return "Saya menangkap informasi negatif: " + kalimat + "."
+    if polaritas == "larangan":
+        return "Saya memahami larangan ini: " + kalimat + "."
+    return "Saya menangkap informasi berikut: " + kalimat + "."
+
+
+def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
+    """Bentuk respons dari frame semantik; intent hanya metadata fungsi ujaran.
+
+    Sapaan tetap diizinkan khusus sebagai pembuka. Selain itu, isi respons
+    ditentukan oleh makna dan konteks, bukan pemetaan label intent ke template.
+    Modul ini tidak mengakses Knowledge Base atau retrieval.
     """
     _validasi(hasil_intent, hasil_semantik, hasil_dialog)
     intent = hasil_intent["intent"]
 
-    if (
-        (hasil_semantik and hasil_semantik.get("status") == "sebagian")
-        or (hasil_dialog and hasil_dialog.get("status") == "perlu_klarifikasi")
-    ):
-        teks = _KLARIFIKASI
-        alasan = "Informasi semantik belum lengkap."
-        status = "perlu_klarifikasi"
-    elif intent in _TEMPLATE:
-        teks = _TEMPLATE[intent]
-        alasan = "Template dasar sesuai intent dikenali."
+    if intent == "sapaan":
+        teks = _SAPAAN_PEMBUKA
         status = "dihasilkan"
+        alasan = "Sapaan pembuka sesi."
     else:
-        teks = _FALLBACK
-        alasan = "Intent tidak dikenali; menggunakan fallback."
-        status = "fallback"
-
+        makna = hasil_semantik.get("makna") if hasil_semantik else None
+        status_semantik = hasil_semantik.get("status") if hasil_semantik else "tidak_tersedia"
+        konteks = hasil_dialog.get("konteks_terkait") if hasil_dialog else None
+        if (
+            status_semantik != "lengkap"
+            or (hasil_dialog and hasil_dialog.get("status") == "perlu_klarifikasi")
+        ):
+            teks = _klarifikasi(makna)
+            status = "perlu_klarifikasi"
+            alasan = "Frame semantik belum lengkap."
+        else:
+            teks = _bentuk_isi(makna, konteks)
+            if teks is None:
+                teks = _klarifikasi(makna)
+                status = "perlu_klarifikasi"
+                alasan = "Frame semantik belum dapat direalisasikan."
+            else:
+                status = "dihasilkan"
+                alasan = "Respons dibentuk dari frame semantik dan konteks."
     return {
         "status": status,
         "intent": intent,
