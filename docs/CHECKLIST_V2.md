@@ -586,8 +586,41 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kriteria: contoh input, respons aktual, konteks, hasil analisis yang tersedia, dan jenis kegagalan dicatat; pisahkan kegagalan tokenizer/morfologi, Parser, semantik, konteks, dan realisasi respons tanpa mengarang penyebab.
 - [ ] 8.5 Ubah temuan uji menjadi regresi dan perbaikan terurut di GitHub.
   - Kriteria: setiap perbaikan memiliki butir checklist dan kriteria penerimaan sebelum implementasi; perubahan dilakukan di GitHub, diverifikasi GitHub Actions, lalu diuji ulang secara interaktif di Termux.
-- [ ] 8.6 Evaluasi kesiapan percakapan untuk simulasi karakter.
-  - Kriteria: laporan memuat skenario yang berhasil/gagal/parsial, kesinambungan dialog, kesesuaian respons terhadap konteks, batas kemampuan, serta bukti CI dan uji interaktif; tidak ada klaim siap hanya berdasarkan percakapan singkat.
+- [ ] 8.6 Rancang, bangun, dan integrasikan Natural Answer Generation tanpa template.
+  - Tujuan: menambahkan kemampuan menyusun jawaban karakter secara dinamis berdasarkan hasil pemahaman NLP, konteks percakapan, dan fakta karakter yang benar-benar tersedia. Pekerjaan ini tidak boleh mengganti atau merusak pipeline NLP yang sudah ada.
+  - Batas wajib:
+    - Tidak boleh memakai template kalimat, bank dialog, skrip percakapan, daftar balasan siap pakai, atau pemetaan intent langsung ke satu ujaran karakter.
+    - Tidak boleh mengarang fakta, identitas, pengalaman, keadaan, niat, atau informasi dunia yang tidak tersedia.
+    - Klarifikasi teknis dan abstention tetap diperbolehkan, tetapi bukan pengganti kemampuan menjawab dan bukan dialog karakter siap pakai.
+    - Knowledge Base/Retrieval tetap di luar runtime percakapan.
+    - Kamus tetap 550 lemma/12 POS dengan satu POS dan satu makna utama per lemma; tidak menambah relasi atau sense.
+    - Jangan mengasumsikan penggunaan LLM, layanan eksternal, atau teknologi tertentu. Pilihan pendekatan harus diputuskan dari hasil audit dan batas proyek.
+  - [ ] 8.6.1 Audit kemampuan Response Generator dan seluruh jalur jawaban yang sudah ada.
+    - Kriteria: setiap cabang, input, output, status, dan sumber teks respons ditelusuri ke kode serta tes; dibedakan antara jawaban karakter, konfirmasi analisis, klarifikasi teknis, abstention, dan respons null; contoh uji Termux dipetakan ke jalur aktual; audit tidak mengubah runtime.
+  - [ ] 8.6.2 Tetapkan kebutuhan dan cakupan kemampuan menjawab alami.
+    - Kriteria: definisikan jenis tugas yang harus didukung berdasarkan skenario simulasi, misalnya menjawab fakta yang diketahui, menanggapi pernyataan, menanggapi pertanyaan tentang konteks bersama, dan merespons permintaan; untuk tiap jenis ditentukan prasyarat informasi, batas, dan kondisi abstention; tidak menetapkan kalimat jawaban baku.
+  - [ ] 8.6.3 Tetapkan kontrak input Answer Tool.
+    - Kriteria: kontrak menyebut frame/hasil semantik, fungsi ujaran, konteks dialog yang relevan, identitas pembicara dan lawan bicara, fakta karakter/dunia yang tersedia, status ketidakpastian, serta provenance; field yang tidak tersedia tetap unknown/null dan tidak ditebak; kontrak tidak bergantung pada akses objek internal mutable.
+  - [ ] 8.6.4 Tetapkan sumber fakta dan kebijakan grounding jawaban.
+    - Kriteria: setiap fakta yang boleh dipakai memiliki sumber eksplisit (pesan saat ini, riwayat percakapan yang sah, atau data karakter/dunia yang diberikan pemanggil); aturan konflik, kedaluwarsa, ketidakpastian, dan ketiadaan fakta ditentukan; KB/Retrieval tidak diaktifkan; tidak ada fakta rekaan.
+  - [ ] 8.6.5 Rancang arsitektur pembentukan jawaban yang komposisional.
+    - Kriteria: rancangan memisahkan pemahaman pertanyaan, pemilihan informasi relevan, perencanaan isi/proposisi, dan realisasi bahasa; pilihan kata dan struktur kalimat dibentuk dari isi serta relasi yang dipahami, bukan mengambil string respons; tidak ada tabel intent→kalimat, template, bank dialog, atau skrip; rancangan mencatat kemampuan yang belum dapat direalisasikan oleh pipeline saat ini.
+  - [ ] 8.6.6 Tetapkan perilaku untuk informasi lengkap, parsial, ambigu, unknown, dan tidak tersedia.
+    - Kriteria: aturan membedakan jawaban langsung yang didukung, jawaban parsial yang secara eksplisit membatasi cakupan, klarifikasi atas bagian yang benar-benar ambigu, dan abstention saat fakta tidak tersedia; klarifikasi tidak dipakai untuk menutupi semua jenis pertanyaan; tidak ada tebakan.
+  - [ ] 8.6.7 Buat prototipe Answer Tool terpisah dengan kontrak dan batas yang disetujui.
+    - Kriteria: prototipe menerima input terstruktur, menghasilkan isi jawaban dan status/provenance, serta tidak bergantung pada template atau bank kalimat; unit test mencakup variasi bentuk pertanyaan dan susunan informasi; prototipe tidak mengubah kamus, KB/Retrieval, atau pipeline lama.
+  - [ ] 8.6.8 Integrasikan Answer Tool ke Chatbot dan Response Generator secara bertahap.
+    - Kriteria: alur lama tetap kompatibel; jawaban karakter dibedakan dari metadata teknis; hasil semantik/konteks yang belum tersedia tidak dipalsukan; input kosong, fragmen sosial, parsial, unknown, dan error tetap mengikuti kontrak aman; tidak ada perubahan perilaku tersembunyi pada modul lain.
+  - [ ] 8.6.9 Tambahkan tes unit, kontrak, regresi, dan end-to-end untuk Answer Tool.
+    - Kriteria: tes mencakup jawaban berbasis fakta tersedia, pemanfaatan konteks lintas giliran, perubahan topik, konflik/ketiadaan fakta, pertanyaan ambigu, pertanyaan tanpa jawaban, permintaan, serta kontrol negatif; tes membuktikan isi jawaban didukung sumber dan tidak ada template/bank dialog; seluruh regresi pipeline dan validasi kamus lulus.
+  - [ ] 8.6.10 Evaluasi kualitas jawaban alami dan dokumentasikan batasnya.
+    - Kriteria: penilaian terpisah untuk ketepatan isi, grounding/provenance, relevansi, kesinambungan konteks, kelengkapan, dan kewajaran bahasa; gunakan contoh uji aktual dan anotasi/kriteria, bukan sekadar tes bahwa fungsi mengembalikan string; laporkan kasus yang belum didukung tanpa skor gabungan yang menutupi kegagalan.
+  - [ ] 8.6.11 Dokumentasikan kontrak, arsitektur, cara uji, dan keputusan implementasi.
+    - Kriteria: spesifikasi Answer Tool, diagram alur, kontrak input/output, kebijakan grounding, batas non-template, tes, dan hasil CI tersedia; checklist serta rekap diperbarui; tidak ada klaim kemampuan yang belum dibuktikan.
+  - Kriteria induk: Answer Tool mampu menyusun jawaban karakter secara dinamis dari makna dan informasi yang tersedia; jawaban tidak berasal dari template, bank dialog, skrip, atau fallback ujaran siap pakai; seluruh tes dan CI terkait lulus. Jika kriteria belum tercapai, integrasi game tidak boleh dimulai.
+
+- [ ] 8.7 Evaluasi kesiapan percakapan untuk simulasi karakter setelah Answer Tool tersedia.
+  - Kriteria: laporan memuat skenario yang berhasil/gagal/parsial, kemampuan menjawab alami, kesinambungan dialog, kesesuaian respons terhadap konteks, grounding fakta, batas kemampuan, serta bukti CI dan uji interaktif; respons teknis/klarifikasi/abstention tidak dihitung sebagai jawaban karakter; tidak ada klaim siap hanya berdasarkan percakapan singkat.
 
 ### 9. Integrasi game simulasi kehidupan suami-istri berbasis HTML
 - [ ] 9.1 Tetapkan batas integrasi dan kontrak data antara game dan NLP-Chat.
