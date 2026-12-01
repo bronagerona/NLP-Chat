@@ -1,6 +1,6 @@
-# Usulan Taksonomi Peran Semantik dan Aturan Pemetaan — v2
+# Taksonomi Peran Semantik dan Aturan Pemetaan — v2
 
-**Status:** usulan desain untuk ditinjau; belum disahkan dan belum menjadi gold annotation atau kontrak runtime.  
+**Status:** keputusan desain butir 1.2; disepakati sebagai taksonomi awal untuk spesifikasi frame v2. Belum menjadi gold annotation final atau implementasi runtime.  
 **Terkait:** checklist v2 butir 1.2; audit `AUDIT_KONTRAK_FRAME_V2.md`; rancangan `RANCANGAN_FRAME_SEMANTIK_V2.md`.
 
 ## 1. Tujuan dan prinsip
@@ -13,9 +13,9 @@ Taksonomi ini memisahkan tiga hal yang pada implementasi lama mudah tercampur:
 
 Satu unsur dapat memiliki fungsi sintaksis tertentu tanpa peran semantiknya diketahui. Peran semantik tidak boleh diturunkan hanya dari label S/O/Pel/K/A.
 
-## 2. Taksonomi awal
+## 2. Taksonomi yang disepakati
 
-Label di bawah adalah inventaris kandidat yang boleh digunakan bila bukti mencukupi. Ini bukan daftar yang harus selalu terisi.
+Label di bawah merupakan inventaris resmi awal untuk desain frame v2. Label hanya diisi bila bukti mencukupi; taksonomi ini bukan daftar yang harus selalu terisi. `theme` dan `patient` dipertahankan terpisah. `existent` dipertahankan khusus untuk konstruksi eksistensial yang teridentifikasi. `attribute`, `identity`, dan `result` dipertahankan sebagai relasi predikatif yang berbeda dari peran peserta inti.
 
 ### 2.1 Peran peserta inti (core participant roles)
 
@@ -109,11 +109,15 @@ Untuk setiap mention/argumen/adjunct:
 
 Nama field ini masih usulan untuk kontrak v2; belum mengubah output runtime.
 
-## 7. Hal yang perlu disepakati sebelum 1.2 ditutup
+## 7. Keputusan desain butir 1.2
 
-1. Apakah inventaris peran pada Bagian 2 cukup sebagai taksonomi awal, atau perlu digabung/disederhanakan?
-2. Apakah `theme` dan `patient` perlu dipertahankan terpisah sejak awal, atau sementara digabung sampai data sense cukup?
-3. Apakah `existent` dan `attribute/identity/result` disetujui sebagai label khusus, bukan dipaksa ke theme/patient?
-4. Apakah status `assigned / undetermined / ambiguous` dan daftar kandidat untuk kasus ambigu disetujui?
+Arahan pengguna untuk melanjutkan setelah draf dan rekomendasi ditampilkan ditafsirkan sebagai persetujuan atas pilihan desain yang direkomendasikan berikut. Keputusan ini menetapkan taksonomi awal, bukan klaim bahwa seluruh label sudah dapat dikenali oleh sistem.
 
-**Batas pekerjaan:** dokumen ini hanya usulan desain untuk butir 1.2. Tidak mengubah Parser, Semantic Interpreter, Dialog Manager, Response Generator, kamus, Knowledge Base, korpus, atau anotasi gold. Butir 1.2 tetap terbuka sampai taksonomi dan aturan pemetaan disepakati.
+1. `theme` dan `patient` **dipertahankan terpisah**. `theme` digunakan untuk entitas yang terlibat/berpindah/menjadi pokok keadaan tanpa entailment perubahan atau dampak; `patient` digunakan bila predikat menyatakan entitas terkena tindakan atau mengalami perubahan/dampak. Bila sense predikat tidak cukup membedakan keduanya, status tetap `undetermined` atau `ambiguous`, bukan dipilih berdasarkan intuisi.
+2. `existent` **dipertahankan** untuk entitas yang diperkenalkan/dinyatakan ada dalam konstruksi eksistensial yang dikenali. Ini bukan label default untuk semua subjek kalimat dengan verba `ada` di luar konstruksi yang sesuai.
+3. `attribute`, `identity`, dan `result` **dipertahankan sebagai relasi predikatif khusus**. `attribute` menyatakan sifat/keadaan; `identity` menyatakan identifikasi/kategori; `result` menyatakan keadaan hasil yang dipredikasikan akibat suatu peristiwa. Ketiganya tidak boleh disamakan hanya karena sama-sama muncul sebagai Pel atau predikat nonverbal.
+4. Status `assigned`, `undetermined`, dan `ambiguous` **disetujui**. Untuk `ambiguous`, kandidat hanya dicatat bila masing-masing punya bukti; `undetermined` dipakai bila bukti belum cukup untuk menyusun kandidat yang dapat dipertanggungjawabkan.
+5. Fungsi sintaksis S/P/O/Pel/K/A tetap disimpan terpisah. P adalah kepala predikasi, bukan peran peserta. Pemetaan membutuhkan bukti gabungan dari sense predikat yang terverifikasi, konstruksi, frasa, dan konteks; tidak ada pemetaan otomatis berdasarkan fungsi sintaksis, POS, atau preposisi tunggal.
+6. Taksonomi ini menjadi dasar untuk pekerjaan 1.3–1.6. Penambahan atau penggabungan label di masa depan harus disertai bukti korpus, definisi operasional, contoh pembeda, serta kontrol negatif; tidak boleh dilakukan diam-diam saat implementasi.
+
+**Batas pekerjaan:** keputusan ini hanya menyelesaikan desain butir 1.2. Tidak mengubah Parser, Semantic Interpreter, Dialog Manager, Response Generator, kamus, Knowledge Base, korpus, atau anotasi gold. Implementasi dan pemilihan sense tetap menunggu butir desain berikutnya.
