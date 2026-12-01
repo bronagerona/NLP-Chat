@@ -47,3 +47,18 @@ Kata tanya `berapa` sengaja ditunda ke pekerjaan terpisah karena memerlukan atur
 6. Seluruh regresi lama dan test baru harus lulus GitHub Actions sebelum item implementasi dicentang.
 
 Audit ini hanya menentukan ruang lingkup prioritas. Belum ada perubahan kode, kamus, aturan parser, atau test.
+
+
+## 5. Hasil implementasi batch pertama
+
+Batch pertama telah diterapkan pada `src/parser.py` dan `src/semantic_interpreter.py`:
+- `bila` dikenali sebagai pertanyaan waktu.
+- `mengapa` dan `kenapa` dikenali sebagai pertanyaan alasan.
+- `bagaimana` dikenali sebagai pertanyaan cara.
+- `di mana`, `ke mana`, dan `dari mana` dikenali sebagai pertanyaan lokasi, tujuan, dan asal.
+- Semua pola mensyaratkan klausa inti S-P yang lengkap; bentuk tanpa klausa lengkap dan kata tanya di akhir tetap tidak cocok penuh.
+- Response Generator menggunakan target semantik dan menyatakan informasi belum tersedia; tidak ada retrieval Knowledge Base atau jawaban faktual yang direka.
+
+Test parser, semantic interpreter, dan chatbot menambahkan verifikasi positif-negatif serta alur ujung ke ujung. GitHub Actions untuk commit `3cf3f58b82ff5eee9fa4b9540ea9352b590f4c1a`, workflow run [46609538768](https://github.com/bronagerona/NLP-Chat/actions/runs/46609538768), berstatus **completed / success**: validasi kamus lulus dan **289 test lulus, 0 gagal**.
+
+Pertanyaan jumlah dengan `berapa` tetap ditunda sebagai subpekerjaan tersendiri karena memerlukan analisis frasa nominal kuantitatif. Item induk Tahap 18.2 belum ditutup.
