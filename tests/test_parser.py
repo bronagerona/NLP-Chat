@@ -65,6 +65,23 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
                 self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
 
+    def test_verba_ambitransitif_nyanyi(self):
+        tanpa_objek = self.analisis("Aku nyanyi.")
+        self.assertEqual(tanpa_objek["status"], "cocok")
+        self.assertEqual(tanpa_objek["pola"], "S-P")
+        self.assertEqual(tanpa_objek["unsur"][1]["lemma"], ["nyanyi"])
+
+        dengan_objek = self.analisis("Aku nyanyi lagu.")
+        self.assertEqual(dengan_objek["status"], "cocok")
+        self.assertEqual(dengan_objek["pola"], "S-P-O")
+        self.assertEqual(dengan_objek["unsur"][1]["lemma"], ["nyanyi"])
+        self.assertEqual(dengan_objek["unsur"][2]["fungsi"], "O")
+
+        bentuk_berakhiran_kan = self.analisis("Aku nyanyikan lagu.")
+        self.assertEqual(bentuk_berakhiran_kan["status"], "cocok")
+        self.assertEqual(bentuk_berakhiran_kan["pola"], "S-P-O")
+        self.assertEqual(bentuk_berakhiran_kan["unsur"][1]["lemma"], ["nyanyi"])
+
     def test_verba_ambitransitif_percaya(self):
         tanpa_objek = self.analisis("Aku percaya.")
         self.assertEqual(tanpa_objek["status"], "cocok")
