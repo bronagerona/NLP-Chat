@@ -1,0 +1,296 @@
+"""Adapter konservatif dari keluaran Parser v1 ke frame semantik v2.
+
+Adapter ini aditif: kontrak interpretasi_semantik() v1 tidak diubah.
+Informasi yang tidak disediakan Parser atau data sense terverifikasi tetap unknown.
+"""
+
+from collections.abc import Mapping
+
+
+_JENIS_UJARAN = {
+    "pertanyaan_subjek", "pertanyaan_objek", "pertanyaan_waktu",
+    "pertanyaan_ya_tidak", "pertanyaan_alasan", "pertanyaan_cara",
+    "pertanyaan_lokasi", "pertanyaan_tujuan", "pertanyaan_asal",
+    "pertanyaan_jumlah",
+}
+_JENIS_PERINTAH = {
+    "perintah_langsung", "larangan", "permintaan", "permohonan", "ajakan",
+}
+_TARGET_PERTANYAAN = {
+    "pertanyaan_subjek": "subject",
+    "pertanyaan_objek": "object",
+    "pertanyaan_waktu": "time",
+    "pertanyaan_ya_tidak": "confirmation",
+    "pertanyaan_alasan": "reason",
+    "pertanyaan_cara": "manner",
+    "pertanyaan_lokasi": "location",
+    "pertanyaan_tujuan": "goal",
+    "pertanyaan_asal": "source",
+    "pertanyaan_jumlah": "quantity",
+}
+
+
+def _validasi(hasil):
+    if not isinstance(hasil, Mapping):
+        raise TypeError("Hasil parser harus berupa mapping.")
+    if hasil.get("status") not in {"cocok", "sebagian", "tidak_cocok"}:
+        raise ValueError("Status Parser tidak dikenal.")
+    if not isinstance(hasil.get("unsur", []), list):
+        raise TypeError("Unsur Parser harus berupa list.")
+    if "klausa" in hasil and not isinstance(hasil["klausa"], list):
+        raise TypeError("Klausa Parser harus berupa list.")
+
+
+def _surface(item):
+    kata = item.get("kata", [])
+    return " ".join(str(token) for token in kata) if kata else None
+
+
+def _lemma(item):
+    return list(item.get("lemma", [])) if item else []
+
+
+def _pos(item):
+    return list(item.get("pos", [])) if item else []
+
+
+def _find(unsur, fungsi):
+    return next((item for item in unsur if item.get("fungsi") == fungsi), None)
+
+
+def _reference(item):
+    if not item:
+        return {"status": "unresolved", "entity_id": None}
+    if "pronomina" in _pos(item):
+        return {"status": "unresolved", "entity_id": None}
+    return {"status": "explicit", "entity_id": None}
+
+
+def _mention(item, fungsi, mention_id, role=None):
+    return {
+        "mention_id": mention_id,
+        "surface": _surface(item),
+        "lemma": _lemma(item),
+        "pos": _pos(item),
+        "syntax_function": fungsi,
+        "semantic_role": role,
+        "semantic_role_status": "assigned" if role else "undetermined",
+        "semantic_role_candidates": [],
+        "reference": _reference(item),
+        "quantification": None,
+        "source": {
+            "parser_function": fungsi,
+            "span": None,
+            "token_index": None,
+        },
+    }
+
+
+def _predicate(item):
+    lemmas = _lemma(item)
+    negators = [x for x in lemmas if x in {"tidak", "tak", "belum", "bukan", "jangan"}]
+    if "jangan" in negators:
+        polarity = "prohibitive"
+    elif negators:
+        polarity = "negative"
+    elif item:
+        polarity = "positive"
+    else:
+        polarity = "unknown"
+    return {
+        "surface": _surface(item) if item else None,
+        "lemma": lemmas,
+        "pos": _pos(item),
+        "sense_id": None,
+        "sense_status": "undetermined",
+        "sense_candidates": [],
+        "polarity": polarity,
+        "negation": [
+            {
+                "operator": negator,
+                "source": "parser_predicate",
+                "scope": None,
+                "scope_status": "unknown",
+            }
+            for negator in negators
+        ],
+        "modality": [],
+        "aspect": [],
+        "temporal": [],
+        "source": {"parser_function": "P", "span": None, "token_index": None},
+    }
+
+
+def _clause_kind(jenis):
+    if jenis in _JENIS_UJARAN:
+        return "interrogative"
+    if jenis in _JENIS_PERINTAH:
+        return "imperative"
+    if jenis in {"deklaratif", "eksistensial", "majemuk_setara", "majemuk_bertingkat"}:
+        return "declarative"
+    return "unknown"
+
+
+def _build_clause(unsur, pola, suara, jenis, clause_id):
+    predicate_item = _find(unsur, "P")
+    mentions = []
+    uncertain = []
+    existential = jenis == "eksistensial"
+
+    for fungsi in ("S", "O", "Pel", "A"):
+        item = _find(unsur, fungsi)
+        if item is None:
+            continue
+        role = "existent" if existential and fungsi == "S" else None
+        mention = _mention(item, fungsi, f"{clause_id}_m{len(mentions) + 1}", role)
+        mentions.append(mention)
+        if role is None:
+            uncertain.append({
+                "scope": "mention",
+                "mention_id": mention["mention_id"],
+                "reason": "semantic_role_requires_verified_sense_or_construction_evidence",
+                "candidates": [],
+            })
+
+    adjuncts = []
+    item_k = _find(unsur, "K")
+    if item_k is not None:
+        mention = _mention(item_k, "K", f"{clause_id}_a1")
+        adjuncts.append(mention)
+        uncertain.append({
+            "scope": "mention",
+            "mention_id": mention["mention_id"],
+            "reason": "adjunct_role_not_inferred_from_preposition_or_syntax_alone",
+            "candidates": [],
+        })
+
+    if predicate_item is None:
+        uncertain.append({
+            "scope": "clause",
+            "reason": "parser_did_not_supply_predicate",
+            "candidates": [],
+        })
+
+    clause = {
+        "clause_id": clause_id,
+        "clause_kind": _clause_kind(jenis),
+        "voice": "passive" if suara == "pasif" else (
+            "active" if suara in (None, "aktif") else "unknown"
+        ),
+        "predicate": _predicate(predicate_item),
+        "arguments": mentions,
+        "adjuncts": adjuncts,
+        "features": {
+            "modality": [],
+            "aspect": [],
+            "temporal": [],
+        },
+        "source": {
+            "parser_pattern": pola,
+            "parser_status": "cocok",
+            "parser_clause_index": None,
+            "span": None,
+        },
+    }
+    return clause, uncertain
+
+
+def interpretasi_frame_v2(hasil_parser):
+    """Bentuk frame v2 tanpa memodifikasi atau menggantikan keluaran legacy."""
+    _validasi(hasil_parser)
+    status = hasil_parser["status"]
+    jenis = hasil_parser.get("jenis_kalimat")
+    utterance = {
+        "kind": (
+            "interrogative" if jenis in _JENIS_UJARAN
+            else "imperative" if jenis in _JENIS_PERINTAH
+            else "declarative" if jenis in {"deklaratif", "eksistensial"}
+            else "unknown"
+        ),
+        "question_target": _TARGET_PERTANYAAN.get(jenis),
+        "command_type": jenis if jenis in _JENIS_PERINTAH else None,
+        "intent_label": None,
+    }
+    clauses = []
+    relations = []
+    uncertainty = []
+
+    if status == "tidak_cocok":
+        semantic_status = "unavailable"
+    elif "klausa" in hasil_parser:
+        for index, source_clause in enumerate(hasil_parser["klausa"], start=1):
+            clause, clause_uncertainty = _build_clause(
+                source_clause.get("unsur", []),
+                source_clause.get("pola"),
+                "aktif",
+                "deklaratif",
+                f"c{index}",
+            )
+            clause["source"]["parser_status"] = status
+            clause["source"]["parser_clause_index"] = index - 1
+            clauses.append(clause)
+            uncertainty.extend(clause_uncertainty)
+        if len(clauses) >= 2:
+            first, second = hasil_parser["klausa"][:2]
+            relations.append({
+                "from_clause_id": "c1",
+                "to_clause_id": "c2",
+                "relation": second.get("hubungan"),
+                "conjunction": first.get("konjungsi"),
+                "status": "observed" if second.get("hubungan") else "unknown",
+                "evidence": "parser_clause_relation",
+            })
+        if status == "sebagian":
+            uncertainty.append({
+                "scope": "utterance",
+                "reason": hasil_parser.get("alasan") or "parser_partial",
+                "candidates": [],
+            })
+        semantic_status = "partial" if uncertainty or status == "sebagian" else "complete"
+    elif hasil_parser.get("unsur"):
+        clause, clause_uncertainty = _build_clause(
+            hasil_parser.get("unsur", []),
+            hasil_parser.get("pola"),
+            hasil_parser.get("suara"),
+            jenis,
+            "c1",
+        )
+        clause["source"]["parser_status"] = status
+        clauses.append(clause)
+        uncertainty.extend(clause_uncertainty)
+        if status == "sebagian":
+            uncertainty.append({
+                "scope": "utterance",
+                "reason": hasil_parser.get("alasan") or "parser_partial",
+                "candidates": [],
+            })
+        semantic_status = "partial" if uncertainty or status == "sebagian" else "complete"
+    else:
+        semantic_status = "unavailable"
+        uncertainty.append({
+            "scope": "utterance",
+            "reason": hasil_parser.get("alasan") or "no_usable_parser_structure",
+            "candidates": [],
+        })
+
+    return {
+        "schema_version": 2,
+        "parse_status": {
+            "cocok": "complete",
+            "sebagian": "partial",
+            "tidak_cocok": "unavailable",
+        }[status],
+        "semantic_status": semantic_status,
+        "utterance": utterance,
+        "clauses": clauses,
+        "clause_relations": relations,
+        # Parser v1 belum menyediakan unknown token terstruktur; jangan
+        # mengekstrak/mengarangnya dari teks alasan.
+        "unknown_tokens": [],
+        "uncertainty": uncertainty,
+        "provenance": {
+            "parser_contract": "v1",
+            "parser_status": status,
+            "parser_pattern": hasil_parser.get("pola"),
+        },
+    }
