@@ -818,3 +818,12 @@ Setelah 3.5.7 selesai, kamus memiliki 30 makna non-null dan 520 null. Pengisian 
 - Batch 11: indeks 531–550 (20 lemma).
 
 Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerjakan. Satu lemma tetap satu POS dan satu makna; tidak ada field tambahan, sumber verifikasi, atau dataset terpisah. Setelah setiap batch, CI memvalidasi 550 lemma/12 POS, jumlah gloss terisi, dan seluruh regresi.
+
+
+## Pengisian makna batch 1 — 3.5.8.1 (entri 31–80)
+
+- Diisi 50 makna utama untuk lemma: `sehingga`, `lalu`, `kemudian`, `serta`, `meskipun`, `walaupun`, `supaya`, `agar`, `bahwa`, `ketika`, `saat`, `setelah`, `sebelum`, `namun`, `sedangkan`, `padahal`, `maka`, `sementara`, `seperti`, `daripada`, `apa`, `siapa`, `kapan`, `mana`, `mengapa`, `kenapa`, `bagaimana`, `berapa`, `di`, `ke`, `dari`, `pada`, `dengan`, `oleh`, `tentang`, `untuk`, `bagi`, `dalam`, `atas`, `bawah`, `antara`, `terhadap`, `sampai`, `hingga`, `tanpa`, `sejak`, `selama`, `sekitar`, `dekat`, dan `satu`.
+- Seluruh makna berupa rumusan ringkas Bahasa Indonesia sesuai satu POS yang sudah ada. Tidak ada makna kedua, field tambahan, atau entri baru.
+- Audit diff pada commit `23d7f28fbeaaae10e5d9345bcd70747d2323cda1` memastikan perubahan hanya pada field `makna` untuk indeks 31–80; field lemma, POS, urutan, dan jumlah entri tidak berubah.
+- Setelah batch: **80/550 makna terisi, 470 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46692034182](https://github.com/bronagerona/NLP-Chat/actions/runs/46692034182) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
