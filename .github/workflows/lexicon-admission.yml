@@ -1,0 +1,35 @@
+name: Lexicon Admission
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "kamus/kandidat_lema.json"
+      - "data/kamus.json"
+      - "scripts/lexicon_admission.py"
+      - "tests/test_lexicon_admission.py"
+      - ".github/workflows/lexicon-admission.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "kamus/kandidat_lema.json"
+      - "data/kamus.json"
+      - "scripts/lexicon_admission.py"
+      - "tests/test_lexicon_admission.py"
+      - ".github/workflows/lexicon-admission.yml"
+  workflow_dispatch:
+
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Lexicon Admission
+        run: python scripts/lexicon_admission.py
+      - name: Test Lexicon Admission
+        run: python -m unittest tests.test_lexicon_admission -v
