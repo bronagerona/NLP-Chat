@@ -66,6 +66,19 @@ def _reference(item):
     return {"status": "explicit", "entity_id": None}
 
 
+def _quantification(item):
+    lemmas = _lemma(item)
+    if "berapa" not in lemmas:
+        return None
+    return {
+        "operator": "berapa",
+        "kind": "interrogative_quantity",
+        "value": None,
+        "scope": "mention",
+        "scope_status": "observed",
+    }
+
+
 def _mention(item, fungsi, mention_id, role=None):
     return {
         "mention_id": mention_id,
@@ -77,7 +90,7 @@ def _mention(item, fungsi, mention_id, role=None):
         "semantic_role_status": "assigned" if role else "undetermined",
         "semantic_role_candidates": [],
         "reference": _reference(item),
-        "quantification": None,
+        "quantification": _quantification(item),
         "source": {
             "parser_function": fungsi,
             "span": None,
@@ -86,9 +99,30 @@ def _mention(item, fungsi, mention_id, role=None):
     }
 
 
+_MODALITAS = {
+    "ingin": "volitional",
+    "mau": "volitional",
+    "hendak": "volitional",
+    "bisa": "ability",
+    "harus": "necessity",
+    "perlu": "necessity",
+    "boleh": "permission",
+}
+
+
 def _predicate(item):
     lemmas = _lemma(item)
     negators = [x for x in lemmas if x in {"tidak", "tak", "belum", "bukan", "jangan"}]
+    modalities = [
+        {
+            "operator": lemma,
+            "kind": _MODALITAS[lemma],
+            "scope": None,
+            "scope_status": "unknown",
+            "source": "parser_predicate",
+        }
+        for lemma in lemmas if lemma in _MODALITAS
+    ]
     if "jangan" in negators:
         polarity = "prohibitive"
     elif negators:
@@ -114,7 +148,7 @@ def _predicate(item):
             }
             for negator in negators
         ],
-        "modality": [],
+        "modality": modalities,
         "aspect": [],
         "temporal": [],
         "source": {"parser_function": "P", "span": None, "token_index": None},
@@ -177,17 +211,33 @@ def _build_clause(unsur, pola, suara, jenis, clause_id):
             "candidates": [],
         })
 
+    predicate = _predicate(predicate_item)
+    for operator in predicate["negation"]:
+        uncertain.append({
+            "scope": "predicate",
+            "reason": "negation_scope_not_exposed_by_parser",
+            "operator": operator["operator"],
+            "candidates": [],
+        })
+    for operator in predicate["modality"]:
+        uncertain.append({
+            "scope": "predicate",
+            "reason": "modality_scope_not_exposed_by_parser",
+            "operator": operator["operator"],
+            "candidates": [],
+        })
+
     clause = {
         "clause_id": clause_id,
         "clause_kind": _clause_kind(jenis),
         "voice": "passive" if suara == "pasif" else (
             "active" if suara in (None, "aktif") else "unknown"
         ),
-        "predicate": _predicate(predicate_item),
+        "predicate": predicate,
         "arguments": mentions,
         "adjuncts": adjuncts,
         "features": {
-            "modality": [],
+            "modality": list(predicate["modality"]),
             "aspect": [],
             "temporal": [],
         },
