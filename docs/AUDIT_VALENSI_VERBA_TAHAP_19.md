@@ -2,7 +2,7 @@
 
 ## Tujuan dan batas
 
-Audit ini memeriksa verba ber-POS `verba` dalam `data/kamus.json` yang belum tercantum dalam daftar `_VERBA_TRANSITIF_DASAR`, `_VERBA_INTRANSITIF_DASAR`, atau aturan khusus verba berpelengkap `jadi` di `src/parser.py`.
+Audit ini memeriksa verba ber-POS `verba` dalam `data/kamus.json` yang belum tercantum dalam daftar `_VERBA_TRANSITIF_DASAR`, `_VERBA_INTRANSITIF_DASAR`, atau kelompok aturan khusus konstruksi/pelengkap di `src/parser.py` (termasuk `jadi`, `ada`, dan verba modal).
 
 Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandidat analisis**, bukan perubahan valensi yang sudah diterapkan. Contoh kalimat merupakan usulan diagnostik untuk pengujian berikutnya, bukan bukti bahwa parser saat ini sudah mendukungnya.
 
