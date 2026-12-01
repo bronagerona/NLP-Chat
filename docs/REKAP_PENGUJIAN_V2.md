@@ -283,3 +283,19 @@ Keputusan desain dicatat di [STRATEGI_MIGRASI_FRAME_V1_V2.md](STRATEGI_MIGRASI_F
 - Checklist 1.6 dicentang. Checkbox kosong pertama berikutnya adalah **2.1 — tinjau ulang enam record anotasi gold draf memakai kontrak semantik yang telah disepakati**. Tidak ada pekerjaan 2.1 yang dilakukan pada perubahan ini.
 - Verifikasi GitHub Actions dicatat setelah workflow commit dokumentasi selesai.
 
+
+
+## Antrean kerja v2 — penyelesaian butir 2.1: tinjauan enam anotasi gold
+
+- Keenam record `gold_001`–`gold_006` ditinjau ulang terhadap `docs/SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md`.
+- `tests/data/anotasi_gold_v2.json` kini memuat `target_frame_v2` untuk target anotasi normatif, `parser_observation` untuk bukti Parser v1, dan `context_target_v2` terpisah dari payload frame.
+- Fungsi sintaksis Parser v1 dipertahankan terpisah dari semantic role. Semua sense dan semantic role yang belum memiliki bukti verified tetap `undetermined`; tidak ada role yang ditetapkan hanya dari S/O/P.
+- gold_003 mencatat bahwa unsur P Parser v1 berpermukaan `tidak minum`, sementara target analisis memisahkan lemma `minum` dan operator negasi `tidak`. Ini tidak mengklaim Parser v1 sudah memisahkan negasi.
+- gold_004 tetap `parse_status: partial`, `semantic_status: unavailable`, tanpa klausa, dengan `mayur` sebagai unknown.
+- gold_005 menargetkan resolusi tunggal ke `Anak` bila riwayat diputar melalui DM; gold_006 mempertahankan ambiguitas linguistik antara `Anak` dan `ibu`. DM v1 saat ini diperkirakan meninggalkan kasus kedua unresolved karena tidak menyimpan kandidat jamak setelah giliran S-O. Kedua kasus konteks belum dievaluasi lewat replay end-to-end.
+- Field `expected` lama dipertahankan sebagai proyeksi anotasi pra-kontrak untuk kompatibilitas; target normatif adalah `target_frame_v2`. Dataset berstatus `ditinjau_2_1_belum_gold_final`, bukan gold final.
+- Tes integritas anotasi bertambah 2 metode pada `tests/test_gold_annotations.py`; jumlah total menjadi **335 test methods pada 20 file test**.
+- CI awal sempat gagal pada run [46641569843](https://github.com/bronagerona/NLP-Chat/actions/runs/46641569843), [46641576621](https://github.com/bronagerona/NLP-Chat/actions/runs/46641576621), dan [46641582778](https://github.com/bronagerona/NLP-Chat/actions/runs/46641582778), karena assertion tes masih mengharapkan status draf lama setelah status dataset diperbarui. Assertion diperbaiki; run [46641659224](https://github.com/bronagerona/NLP-Chat/actions/runs/46641659224) lulus. Setelah payload frame dan anotasi konteks dipisahkan, verifikasi akhir [46641824894](https://github.com/bronagerona/NLP-Chat/actions/runs/46641824894) **completed/success**: validasi leksikon lulus dan **335 tes lulus, 0 gagal**.
+- **Tidak ada perubahan** pada runtime `src/`, kamus `data/kamus.json` (tetap 550 lema/12 POS), data semantik leksikal runtime, Knowledge Base/Retrieval, atau korpus percakapan sumber.
+- **Tidak ada skor kualitas/akurasi** yang dihitung. Tes hanya memeriksa integritas anotasi, struktur target dasar, serta konsistensi Parser yang sudah tersedia; bukan akurasi sense, semantic role, resolusi konteks end-to-end, atau kesetiaan respons.
+- Butir 2.1 dicentang setelah tinjauan dan CI akhir lulus. Checkbox kosong pertama berikutnya adalah **2.2 — perluas subset gold secara terkurasi dari korpus percakapan**. Belum ada pekerjaan 2.2 yang dimulai.
