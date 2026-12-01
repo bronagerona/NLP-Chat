@@ -1,0 +1,41 @@
+"""Validasi struktur korpus percakapan bebas multi-giliran."""
+
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+KORPUS_PATH = ROOT / "tests" / "data" / "percakapan_bebas.json"
+
+
+class FreeConversationCorpusTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with KORPUS_PATH.open("r", encoding="utf-8") as file:
+            cls.korpus = json.load(file)
+
+    def test_korpus_berisi_sesi_multi_giliran_tanpa_template_respons(self):
+        self.assertEqual(self.korpus["versi"], 1)
+        sesi = self.korpus["sesi"]
+        self.assertGreaterEqual(len(sesi), 2)
+        id_sesi = [item["id"] for item in sesi]
+        self.assertEqual(len(id_sesi), len(set(id_sesi)))
+
+        semua_teks = []
+        for percakapan in sesi:
+            giliran = percakapan["giliran"]
+            self.assertGreaterEqual(len(giliran), 2)
+            for pesan in giliran:
+                self.assertIsInstance(pesan["teks"], str)
+                self.assertTrue(pesan["teks"].strip())
+                self.assertIn(pesan["parser"], {"cocok", "sebagian"})
+                self.assertIn(pesan["semantik"], {"lengkap", "sebagian"})
+                self.assertNotIn("respons", pesan)
+                semua_teks.append(pesan["teks"])
+
+        self.assertEqual(len(semua_teks), len(set(semua_teks)))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,26 @@
+# Evaluasi Percakapan Bebas — Tahap 17
+
+## Tujuan
+
+Korpus ini berisi percakapan multi-giliran baru untuk menguji pemrosesan NLP-Chat dalam batas grammar dan parser yang telah ditetapkan. Korpus dibuat sebagai data uji, bukan sebagai sumber pengetahuan atau jawaban percakapan.
+
+## Data dan validasi
+
+- Korpus: `tests/data/percakapan_bebas.json`
+- Validasi struktur: `tests/test_free_conversation.py`
+- Setiap sesi memiliki identitas, fokus evaluasi, dan sekurang-kurangnya dua giliran pengguna.
+- Setiap giliran mencatat teks masukan serta status parser dan semantik yang diharapkan.
+- Korpus sengaja tidak menyimpan teks respons yang harus diulang. Respons harus tetap dibentuk oleh pipeline dari frame semantik dan konteks Dialog Manager.
+
+## Skenario awal
+
+1. Resolusi rujukan pelaku bersama variasi keterangan depan K-S-P.
+2. Pernyataan yang diikuti pertanyaan objek.
+3. Perubahan polaritas dan hubungan antarklausa.
+4. Permintaan yang diikuti masukan dengan token di luar kamus untuk memicu klarifikasi.
+
+Korpus ini belum membuktikan bahwa seluruh percakapan berhasil. Setiap skenario akan dijalankan melalui chatbot dan dievaluasi terpisah pada butir Tahap 17 berikutnya.
+
+## Batas
+
+Korpus hanya memakai pola dan kosakata yang memang tersedia pada cakupan saat ini, kecuali kasus batas yang sengaja menguji token tidak dikenal. Tidak ada record Knowledge Base, jawaban faktual, atau template dialog yang dijadikan sumber percakapan.

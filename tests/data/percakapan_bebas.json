@@ -1,0 +1,75 @@
+{
+  "versi": 1,
+  "tujuan": "Korpus percakapan multi-giliran yang disusun khusus untuk evaluasi pipeline rule-based NLP-Chat, bukan sebagai sumber jawaban.",
+  "sesi": [
+    {
+      "id": "rujukan_pelaku_dan_keterangan_depan",
+      "fokus": "Kesinambungan rujukan pelaku dan variasi posisi keterangan K-S-P.",
+      "giliran": [
+        {
+          "teks": "Anak makan.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Di rumah dia tidur.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
+    },
+    {
+      "id": "pernyataan_dan_pertanyaan_lanjutan",
+      "fokus": "Pernyataan awal, pertanyaan objek, konteks topik, dan perlindungan dari fakta rekaan.",
+      "giliran": [
+        {
+          "teks": "Aku baca buku.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Kamu baca apa?",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
+    },
+    {
+      "id": "negasi_dan_hubungan_antarklausa",
+      "fokus": "Pergantian polaritas dan hubungan pertentangan dalam kalimat majemuk.",
+      "giliran": [
+        {
+          "teks": "Aku makan nasi.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Aku tidak minum air.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Aku tidak makan, tetapi dia tidur.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
+    },
+    {
+      "id": "permintaan_dan_batas_kosakata",
+      "fokus": "Ujaran permintaan dan klarifikasi ketika satu token tidak dikenal.",
+      "giliran": [
+        {
+          "teks": "Tolong baca buku!",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Aku makan mayur.",
+          "parser": "sebagian",
+          "semantik": "sebagian"
+        }
+      ]
+    }
+  ]
+}
