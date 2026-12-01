@@ -165,6 +165,17 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["status"], "input_kosong")
         self.assertEqual(bot.konteks["giliran"], 0)
 
+    def test_sesi_chatbot_terisolasi_tanpa_kebocoran_rujukan(self):
+        sesi_satu = Chatbot()
+        sesi_satu.kirim("Anak makan.")
+        self.assertIsNotNone(sesi_satu.konteks["rujukan_aktif"])
+
+        sesi_dua = Chatbot()
+        hasil = sesi_dua.kirim("Dia tidur.")
+        self.assertIsNone(sesi_dua.konteks["rujukan_aktif"])
+        self.assertEqual(sesi_dua.konteks["giliran"], 1)
+        self.assertNotIn("Anak", hasil["respons"])
+
     def test_reset_mengawali_sesi_baru(self):
         bot = Chatbot()
         bot.kirim("Halo")
