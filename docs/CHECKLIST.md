@@ -145,15 +145,19 @@ Spesifikasi fungsi sintaksis, pola deklaratif dasar, negasi, pertanyaan, perinta
 
 ## Tahap 8 — Parser
 
-- [ ] Gunakan keluaran lexical analyzer dan morphological analyzer.
-- [ ] Cocokkan urutan token dengan grammar rules.
-- [ ] Bentuk struktur kalimat atau representasi sintaksis.
-- [ ] Identifikasi subjek, predikat, objek, pelengkap, dan keterangan jika tersedia.
-- [ ] Berikan status jika kalimat tidak cocok dengan aturan.
-- [ ] Tentukan cara menangani kalimat yang hanya cocok sebagian.
-- [ ] Uji setiap pola kalimat yang telah didefinisikan.
+Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `docs/PARSER.md`.
 
-**Kriteria selesai:** parser menghasilkan struktur untuk pola kalimat yang didukung dan melaporkan kegagalan dengan jelas.
+- [x] Gunakan keluaran lexical analyzer dan morphological analyzer melalui pipeline parser.
+- [x] Cocokkan urutan token dengan subset grammar rules yang telah ditetapkan.
+- [x] Bentuk struktur kalimat atau representasi sintaksis.
+- [x] Identifikasi subjek, predikat, objek, pelengkap, dan keterangan pada pola yang didukung.
+- [x] Berikan status jika kalimat tidak cocok dengan aturan.
+- [x] Tangani dan laporkan kalimat yang hanya cocok sebagian.
+- [x] Uji pola deklaratif dasar yang sudah diimplementasikan: S-P, S-P-O, S-P-K, S-P-Pel, dan S-P-O-K.
+- [ ] Implementasikan serta uji pertanyaan, perintah, kalimat majemuk, dan seluruh variasi negasi.
+- [ ] Perluas aturan valensi verba secara eksplisit dan uji pola objek yang ditambahkan.
+
+**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser dan lima pola deklaratif dasar telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
 
 ## Tahap 9 — Semantic Interpreter
 
