@@ -21,7 +21,7 @@ Hasil memiliki:
 - S berupa satu pronomina/nomina, dengan penunjuk setelah nomina.
 - P berupa verba/adjektiva; `tidak`, `tak`, dan `belum` dapat menjadi bagian P.
 - S-P.
-- S-P-O hanya untuk verba dalam daftar transitif eksplisit di `src/parser.py`, antara lain `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `ambil`, `buka`, `cari`, `buat`, `masak`, `cuci`, `kirim`, `pilih`, dan `tonton`.
+- S-P-O hanya untuk verba dalam daftar transitif eksplisit di `src/parser.py`, antara lain `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `ambil`, `buka`, `cari`, `buat`, `masak`, `makan`, `minum`, `cuci`, `kirim`, `pilih`, dan `tonton`. Verba `makan` dan `minum` tetap dapat muncul tanpa objek, tetapi juga menerima objek pada pola seperti `Aku makan nasi.` dan `Aku minum air.`.
 - S-P-K dengan adverbia atau frasa preposisional.
 - S-P-Pel untuk pola verba `jadi` + nomina.
 - Valensi verba ditetapkan secara eksplisit: daftar transitif dapat menerima O; daftar intransitif seperti `pergi`, `datang`, `pulang`, `tidur`, `bangun`, `duduk`, `lari`, `masuk`, `keluar`, dan `istirahat` tidak menerima O langsung pada cakupan ini.
