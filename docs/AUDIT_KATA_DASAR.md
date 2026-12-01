@@ -16,7 +16,6 @@ Audit ini memeriksa seluruh 500 entri pada `data/kamus.json` terhadap prinsip pr
 
 ## Entri yang jelas merupakan bentuk turunan
 
-- `amat` — POS saat ini: `adverbia`.
 - `belajar` — POS saat ini: `verba`.
 - `bekerja` — POS saat ini: `verba`.
 - `mengerti` — POS saat ini: `verba`.
