@@ -98,14 +98,14 @@ Catatan: perintah di atas menghitung definisi test method, bukan jumlah seluruh 
 
 ## Pekerjaan Tahap 8 yang masih tertunda
 
-Snapshot CI 177 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
+Snapshot CI 172 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
 
 - Audit valensi `nyanyi` ditunda karena lema objek alami `lagu` belum tersedia di kamus.
 - Audit valensi `main` ditunda karena lema objek alami `bola` belum tersedia; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar.
 - Audit valensi `parkir` masih direncanakan dan belum boleh dicatat sebagai selesai sebelum contoh yang sesuai diuji.
 
-Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi. Kelayakan lema ditinjau manusia secara batch tanpa pencarian web rutin atau vonis heuristik. Kamus utama tetap tidak berubah.
+Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi. Kelayakan lema ditinjau manusia secara batch tanpa pencarian web rutin atau vonis heuristik. Kamus utama telah diperluas dari 500 menjadi 550 entri setelah persetujuan batch.
 
-Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali oleh Lexical Analyzer dan Morphological Analyzer; 48 pola Parser lulus, sedangkan dua konjungsi dikenali tetapi pola sintaksisnya belum didukung. Pengujian menggunakan salinan kamus di memori, sehingga kamus utama tetap 500 entri. Kata yang belum ada tidak boleh disisipkan ke korpus atau contoh uji seolah-olah sudah tersedia di kamus. Penambahan lema harus melalui prosedur Lexicon Admission dan persetujuan terlebih dahulu.
+Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali oleh Lexical Analyzer dan Morphological Analyzer; 48 pola Parser lulus, sedangkan dua konjungsi dikenali tetapi pola sintaksisnya belum didukung. Pengujian awal menggunakan salinan kamus di memori. Setelah persetujuan, 50 lema telah ditambahkan ke kamus utama sehingga totalnya 550 entri. Semua 50 lema kandidat kini tersedia di kamus utama dengan satu POS per lema. Penambahan berikutnya tetap harus melalui prosedur Lexicon Admission dan persetujuan terlebih dahulu.
 
 **Status Tahap 8: masih berlangsung.** Snapshot CI di atas menunjukkan kondisi teknis pada commit yang diuji, bukan pernyataan bahwa seluruh pekerjaan Tahap 8 telah tuntas.
