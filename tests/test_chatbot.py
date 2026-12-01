@@ -176,6 +176,33 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(sesi_dua.konteks["giliran"], 1)
         self.assertNotIn("Anak", hasil["respons"])
 
+    def test_sesi_baru_tidak_mewarisi_topik_dari_objek_lain(self):
+        sesi_satu = Chatbot()
+        sesi_satu.kirim("Budi makan.")
+
+        sesi_dua = Chatbot()
+        hasil = sesi_dua.kirim("Kenapa?")
+        self.assertEqual(hasil["giliran"], 1)
+        self.assertNotIn("terkait makan", hasil["respons"])
+        self.assertIsNone(sesi_dua.konteks["topik_aktif"])
+        self.assertIsNone(sesi_dua.konteks["rujukan_aktif"])
+
+    def test_reset_setelah_konteks_terisi_menghapus_semua_konteks(self):
+        bot = Chatbot()
+        bot.kirim("Anak makan.")
+        self.assertIsNotNone(bot.konteks["rujukan_aktif"])
+        self.assertIsNotNone(bot.konteks["topik_aktif"])
+        self.assertTrue(bot.konteks["riwayat"])
+
+        bot.reset()
+        self.assertEqual(bot.konteks, {
+            "giliran": 0, "riwayat": [], "rujukan_aktif": None,
+            "topik_aktif": None, "intent_terakhir": None,
+        })
+        hasil = bot.kirim("Dia tidur.")
+        self.assertNotIn("Anak tidur", hasil["respons"])
+        self.assertEqual(hasil["giliran"], 1)
+
     def test_reset_mengawali_sesi_baru(self):
         bot = Chatbot()
         bot.kirim("Halo")
