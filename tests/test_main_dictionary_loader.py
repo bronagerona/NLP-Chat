@@ -18,8 +18,8 @@ class MainDictionaryLoaderTests(unittest.TestCase):
 
     def test_migrasi_mempertahankan_30_gloss_dan_menyisakan_520_null(self):
         records = muat_record_kamus()
-        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 280)
-        self.assertEqual(sum(record["makna"] is None for record in records.values()), 270)
+        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 330)
+        self.assertEqual(sum(record["makna"] is None for record in records.values()), 220)
         self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
         self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
         self.assertEqual(records["apabila"]["makna"], "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.")
@@ -31,6 +31,16 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertEqual(records["saja"]["makna"], "Partikel yang membatasi sesuatu pada hal yang disebutkan.")
         self.assertEqual(records["kecil"]["makna"], "Memiliki ukuran yang lebih rendah daripada ukuran umum atau pembandingnya.")
         self.assertEqual(records["makan"]["makna"], "Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga.")
+        self.assertEqual(records["ambil"]["makna"], "Mengambil sesuatu dari tempatnya atau dari pihak lain untuk dikuasai atau digunakan.")
+        self.assertEqual(records["boleh"]["makna"], "Mendapat izin atau diperkenankan melakukan sesuatu.")
+        self.assertTrue(all(records[lemma]["makna"] for lemma in (
+            "ambil", "taruh", "bawa", "buka", "tutup", "masuk", "keluar", "naik", "turun",
+            "mulai", "selesai", "tunggu", "cari", "pikir", "ingat", "lupa", "coba", "buat",
+            "masak", "cuci", "mandi", "pakai", "ganti", "tinggal", "hidup", "mati", "tumbuh",
+            "kirim", "minta", "tolak", "setuju", "bantu", "percaya", "bilang", "paham", "ajak",
+            "undang", "panggil", "pindah", "pilih", "kumpul", "menang", "kalah", "gagal",
+            "ada", "punya", "bisa", "harus", "perlu", "boleh",
+        )))
         self.assertEqual(records["beri"]["makna"], "Menyerahkan sesuatu kepada orang lain untuk dimiliki atau digunakan.")
         self.assertTrue(all(records[lemma]["makna"] for lemma in (
             "bodoh", "rajin", "malas", "kaya", "miskin", "mahal", "murah", "penuh",
