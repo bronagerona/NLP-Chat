@@ -851,3 +851,12 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Setiap lemma tetap satu POS adjektiva dan memperoleh satu makna utama; hanya field `makna` yang diubah.
 - Setelah batch: **230/550 makna terisi, 320 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46693170513](https://github.com/bronagerona/NLP-Chat/actions/runs/46693170513) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 5 — 3.5.8.5 (entri 231–280)
+
+- Diisi 50 makna untuk adjektiva `bodoh` sampai `terang`, lalu verba `makan` sampai `beri`.
+- Definisi kata kerja dirumuskan sebagai satu tindakan utama; tidak ditambahkan contoh, relasi lemma, atau field lain. POS yang sudah ada tetap dipertahankan.
+- Setelah batch: **280/550 makna terisi, 270 null**; kamus tetap **550 lemma/12 POS**.
+- Pengujian Semantic Interpreter dan Semantic Frame disesuaikan agar menguji gloss predikat `baca` yang kini tersedia, sementara kasus makna null diuji memakai record uji yang eksplisit null.
+- GitHub Actions [46693731074](https://github.com/bronagerona/NLP-Chat/actions/runs/46693731074) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
