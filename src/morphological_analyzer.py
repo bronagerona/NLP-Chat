@@ -104,16 +104,8 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
             "imbuhan": [],
         }
 
-    if token in kamus:
-        return {
-            "kata": token,
-            "lemma": token,
-            "pos": kamus[token],
-            "status": "ditemukan",
-            "jenis": "kata_dasar",
-            "imbuhan": [],
-        }
-
+    # Coba analisis imbuhan lebih dahulu. Ini juga mencegah bentuk turunan
+    # yang telanjur tercatat di kamus lama dianggap sebagai lemma utama.
     for kandidat, aturan in _kandidat_lemma(token):
         if kandidat in kamus:
             return {
@@ -124,6 +116,17 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
                 "jenis": "kata_berimbuhan",
                 "imbuhan": [aturan],
             }
+
+    # Jika tidak ada dasar yang cocok, pertahankan kecocokan langsung kamus.
+    if token in kamus:
+        return {
+            "kata": token,
+            "lemma": token,
+            "pos": kamus[token],
+            "status": "ditemukan",
+            "jenis": "kata_dasar",
+            "imbuhan": [],
+        }
 
     return {
         "kata": token,
