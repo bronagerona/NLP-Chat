@@ -270,8 +270,10 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria tambahan: POS tetap label gramatikal tunggal yang melekat pada lemma; perubahan atau perumusan makna tidak membuat POS baru dan tidak menggandakan lemma.
     - Verifikasi: dokumen kebijakan, spesifikasi frame, keputusan kontrak, checklist, dan rekap telah diselaraskan; tidak mengubah kode, data kamus, atau perilaku runtime. CI dokumentasi: [46686002041](https://github.com/bronagerona/NLP-Chat/actions/runs/46686002041) — completed/success untuk commit `647f47af423d0822a6950a8a9f3daaf565e5a8bd`.
 
-- [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
-  - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
+- [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk Semantic Interpreter.
+  - Kriteria: evaluasi gold mencakup pernyataan positif, negasi, parser parsial, lemma unknown, struktur yang tidak dapat dipetakan, dan rujukan pronominal yang belum dapat dipastikan; seluruh regresi terkait lulus.
+  - Batas ambiguitas: yang diuji hanya ketidakpastian struktur atau rujukan. Tidak boleh ada ambiguitas/pemilihan antar-makna leksikal karena satu lemma sudah memiliki satu makna utama.
+  - Batas unknown: Semantic Interpreter tidak boleh mengarang makna untuk lemma yang tidak dikenal atau record makna yang tidak tersedia; hasil tetap parsial/tidak tersedia sesuai bukti Parser.
 
 ### 4. Pengembangan Dialog Manager
 - [ ] 4.1 Audit kebijakan konteks, riwayat 10 pesan, topik aktif, dan resolusi rujukan saat ini.
