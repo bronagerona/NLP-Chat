@@ -6,6 +6,8 @@ Informasi yang tidak disediakan Parser atau data sense terverifikasi tetap unkno
 
 from collections.abc import Mapping
 
+from src.lexical_semantics_v2 import ambil_makna_utama
+
 
 _JENIS_UJARAN = {
     "pertanyaan_subjek", "pertanyaan_objek", "pertanyaan_waktu",
@@ -110,8 +112,20 @@ _MODALITAS = {
 }
 
 
-def _predicate(item):
+def _predicate(item, dataset_semantik=None):
     lemmas = _lemma(item)
+    poses = _pos(item)
+    operator_lemmas = {"tidak", "tak", "belum", "bukan", "jangan", "ingin", "mau", "hendak", "bisa", "harus", "perlu", "boleh"}
+    makna_utama = None
+    if dataset_semantik is not None:
+        for index, lemma in enumerate(lemmas):
+            if lemma in operator_lemmas:
+                continue
+            pos = poses[index] if index < len(poses) else None
+            if pos:
+                makna_utama = ambil_makna_utama(dataset_semantik, lemma, pos)
+                if makna_utama is not None:
+                    break
     negators = [x for x in lemmas if x in {"tidak", "tak", "belum", "bukan", "jangan"}]
     modalities = [
         {
@@ -135,9 +149,9 @@ def _predicate(item):
         "surface": _surface(item) if item else None,
         "lemma": lemmas,
         "pos": _pos(item),
-        "sense_id": None,
-        "sense_status": "undetermined",
-        "sense_candidates": [],
+        "sense_id": makna_utama.get("sense_id") if makna_utama else None,
+        "sense_status": "selected" if makna_utama else "undetermined",
+        "sense_gloss": makna_utama.get("gloss") if makna_utama else None,
         "polarity": polarity,
         "negation": [
             {
@@ -165,7 +179,7 @@ def _clause_kind(jenis):
     return "unknown"
 
 
-def _build_clause(unsur, pola, suara, jenis, clause_id):
+def _build_clause(unsur, pola, suara, jenis, clause_id, dataset_semantik=None):
     predicate_item = _find(unsur, "P")
     mentions = []
     uncertain = []
@@ -204,14 +218,13 @@ def _build_clause(unsur, pola, suara, jenis, clause_id):
             "reason": "parser_did_not_supply_predicate",
             "candidates": [],
         })
-    else:
+    predicate = _predicate(predicate_item, dataset_semantik)
+    if predicate_item is not None and predicate["sense_id"] is None:
         uncertain.append({
             "scope": "predicate",
-            "reason": "no_verified_lexical_sense_available",
+            "reason": "no_primary_lexical_meaning_available",
             "candidates": [],
         })
-
-    predicate = _predicate(predicate_item)
     for operator in predicate["negation"]:
         uncertain.append({
             "scope": "predicate",
@@ -251,7 +264,7 @@ def _build_clause(unsur, pola, suara, jenis, clause_id):
     return clause, uncertain
 
 
-def interpretasi_frame_v2(hasil_parser):
+def interpretasi_frame_v2(hasil_parser, dataset_semantik=None):
     """Bentuk frame v2 tanpa memodifikasi atau menggantikan keluaran legacy."""
     _validasi(hasil_parser)
     status = hasil_parser["status"]
@@ -283,6 +296,7 @@ def interpretasi_frame_v2(hasil_parser):
                 source_clause.get("suara", "unknown"),
                 source_clause.get("jenis_kalimat"),
                 f"c{index}",
+                dataset_semantik,
             )
             clause["source"]["parser_status"] = status
             clause["source"]["parser_clause_index"] = index - 1
@@ -325,6 +339,7 @@ def interpretasi_frame_v2(hasil_parser):
             hasil_parser.get("suara"),
             jenis,
             "c1",
+            dataset_semantik,
         )
         clause["source"]["parser_status"] = status
         clauses.append(clause)
