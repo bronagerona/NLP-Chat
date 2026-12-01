@@ -210,7 +210,7 @@ Cakupan awal yang disarankan:
 5. Tentukan kontrak integrasi untuk Semantic Interpreter terlebih dahulu; jangan mengubah parser, generator, kamus, atau KB sebelum spesifikasi disetujui.
 6. Siapkan kasus positif, negatif, dan ambigu untuk membuktikan bahwa lapisan baru tidak menebak.
 
-**Belum dilakukan pada audit awal:** implementasi frame semantik, penambahan data semantik, dan perubahan kamus. Audit isolasi KB yang diperbarui dilakukan terpisah dan hasilnya dicatat pada checklist/reka p v2. Semua itu memerlukan butir checklist yang rinci dan kriteria uji sebelum dikerjakan.
+**Belum dilakukan pada audit awal:** implementasi frame semantik, penambahan data semantik, dan perubahan kamus. Audit isolasi KB yang diperbarui dilakukan terpisah dan hasilnya dicatat pada checklist/rekap v2. Semua itu memerlukan butir checklist yang rinci dan kriteria uji sebelum dikerjakan.
 
 ## 5. Batas audit
 
