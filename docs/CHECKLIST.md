@@ -192,6 +192,8 @@ Bagian ini menjadi prosedur tetap sebelum kamus menerima entri baru, baik satu k
 - [x] Jalankan GitHub Actions untuk batch 50: 50/50 dikenali Lexical Analyzer, 50/50 dikenali Morphological Analyzer, 48/50 lulus pola Parser dan 2/50 dikenali sebagai konjungsi dengan pola Parser belum didukung.
 - [x] Pastikan pengujian batch tidak mengubah kamus utama; jumlah tetap 500 entri.
 - [x] Unggah laporan integrasi linguistik sebagai artifact bersama laporan Lexicon Admission.
+- [x] Tambahkan heuristik peringatan bentuk yang cocok dengan pola `me-...-kan`; uji `melainkan` sebagai dugaan turunan dari `lain` dan pastikan `sekalipun` tidak salah ditandai oleh pola khusus tersebut.
+- [x] Tampilkan jumlah dan alasan peringatan bentuk turunan dalam laporan Lexicon Admission tanpa melakukan penolakan otomatis berdasarkan heuristik.
 - [ ] Periksa bahwa setiap calon merupakan lema/kata dasar atau lema leksikal mandiri, bukan bentuk berimbuhan, infleksi, atau bentuk turunan yang seharusnya ditangani Morphological Analyzer.
 - [ ] Periksa ejaan, makna, relevansi untuk percakapan sehari-hari, dan bukti pemakaian; tandai calon yang meragukan untuk ditinjau, bukan langsung diterima.
 - [x] Pastikan calon belum ada di kamus dan bukan duplikasi atau variasi ejaan yang tidak perlu (pemeriksaan otomatis awal; 50 calon lolos pemeriksaan konflik).
