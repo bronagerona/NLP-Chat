@@ -3456,7 +3456,8 @@
         },
         "context": {
           "reference_expectation": "unresolved",
-          "entities": []
+          "entities": [],
+          "runtime_context_note": "Pesan Terima kasih memutus kandidat rujukan aktif; Dia tidak boleh otomatis dihubungkan kembali ke Anak."
         },
         "response_criteria": [
           "tidak_mewariskan_referen_melewati_pesan_perantara",
@@ -3490,8 +3491,8 @@
             "clause_kind": "declarative",
             "voice": "unknown",
             "predicate": {
-              "surface": "makan",
-              "lemma": "makan",
+              "surface": "tidur",
+              "lemma": "tidur",
               "pos": "verba",
               "sense_id": null,
               "sense_status": "undetermined",
@@ -3504,10 +3505,10 @@
               "source": {
                 "parser_function": null,
                 "parser_surface": [
-                  "makan"
+                  "tidur"
                 ],
                 "parser_lemmas": [
-                  "makan"
+                  "tidur"
                 ],
                 "parser_pos": [
                   "verba"
@@ -3517,12 +3518,12 @@
             "arguments": [
               {
                 "mention_id": "m1",
-                "surface": "Anak",
+                "surface": "Dia",
                 "lemma": [
-                  "anak"
+                  "dia"
                 ],
                 "pos": [
-                  "nomina"
+                  "pronomina"
                 ],
                 "syntax_function": "S",
                 "semantic_role": null,
@@ -3560,6 +3561,11 @@
             "scope": "clauses.c1.arguments.m1.semantic_role",
             "reason": "Peran semantik belum didukung bukti verified.",
             "candidates": []
+          },
+          {
+            "scope": "clauses.c1.arguments.m1.reference",
+            "reason": "Kandidat referen terputus oleh pesan perantara; tidak diwariskan.",
+            "candidates": []
           }
         ],
         "provenance": {
@@ -3575,9 +3581,9 @@
       "context_target_v2": {
         "reference_expectation": "unresolved",
         "entities": [],
-        "runtime_context_note": "Referen tidak diwariskan melewati pesan perantara."
+        "runtime_context_note": "Pesan Terima kasih memutus kandidat rujukan aktif; Dia tidak boleh otomatis dihubungkan kembali ke Anak."
       },
-      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
+      "annotation_note": "Keluaran Parser berstatus cocok menurut korpus; target rujukan tetap unresolved karena pesan perantara memutus konteks."
     },
     {
       "id": "gold_022",
