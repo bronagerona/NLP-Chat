@@ -1235,3 +1235,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Unknown, parsial, klarifikasi, dan fakta tidak tersedia dinilai sesuai tujuan penanganan aman; tidak dipaksa menjadi sukses penuh atau kegagalan tanpa melihat bukti.
 - Dokumen diperbarui: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md), bagian “Kondisi awal, tujuan, dan observasi lulus/gagal”.
 - Ini masih rancangan protokol. Belum ada klaim hasil uji interaktif Termux dan tidak ada perubahan runtime/kamus/KB/Retrieval.
+
+## Pemetaan lapisan pipeline untuk skenario Termux — 8.1.3 (2026-12-02)
+
+- Sepuluh skenario TERMUX-01–10 dipetakan ke Tokenizer/Normalizer, Lexical Analyzer, Morphological Analyzer, Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, dan Response Generator.
+- Kategori kegagalan didefinisikan terpisah: tokenisasi/normalisasi, leksikal, morfologi, sintaksis, semantik, intent, konteks, realisasi, dan kontrak/integrasi.
+- Pemetaan adalah panduan observasi, bukan klaim bahwa penyebab kegagalan sudah diketahui. Penyebab harus ditetapkan dari bukti aktual tiap lapisan; satu kegagalan dapat melibatkan beberapa lapisan.
+- Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md), bagian “Pemetaan skenario ke lapisan pipeline”.
+- Belum ada pengujian interaktif atau perubahan runtime/kamus/KB/Retrieval.
