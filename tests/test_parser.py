@@ -100,6 +100,40 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["status"], "sebagian")
         self.assertIsNone(hasil["pola"])
 
+    def test_pertanyaan_subjek_siapa(self):
+        hasil = self.analisis("Siapa datang?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_subjek")
+        self.assertEqual(hasil["pola"], "S-P")
+        self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["S", "P"])
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["siapa"])
+
+    def test_pertanyaan_objek_apa(self):
+        hasil = self.analisis("Kamu baca apa?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_objek")
+        self.assertEqual(hasil["pola"], "S-P-O")
+        self.assertEqual(hasil["unsur"][-1]["fungsi"], "O")
+        self.assertEqual(hasil["unsur"][-1]["lemma"], ["apa"])
+
+    def test_pertanyaan_waktu_kapan(self):
+        hasil = self.analisis("Kapan dia pergi?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_waktu")
+        self.assertEqual(hasil["pola"], "K-S-P")
+        self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["K", "S", "P"])
+
+    def test_pertanyaan_ya_tidak_dengan_tanda_tanya(self):
+        hasil = self.analisis("Kamu makan?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_ya_tidak")
+        self.assertEqual(hasil["pola"], "S-P")
+
+    def test_tanda_tanya_tidak_mengubah_kalimat_yang_tidak_lengkap_menjadi_cocok(self):
+        hasil = self.analisis("Kamu baca apa")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNone(hasil["pola"])
+
     def test_input_bukan_urutan_ditolak(self):
         with self.assertRaises(TypeError):
             parse("Aku tidur.")
