@@ -29,8 +29,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
 - [x] 1.4 Putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu.
   - Keputusan dicatat di [KEPUTUSAN_KONTRAK_FRAME_V2.md](KEPUTUSAN_KONTRAK_FRAME_V2.md): frame berbasis daftar klausa; predicate/arguments/adjuncts/features terpisah; relasi klausa terarah; status parse dan semantik independen; unknown, negasi/scope, modalitas, aspek/waktu, kuantifikasi, rujukan, dan ketidakpastian dipertahankan.
   - Kriteria terpenuhi: fungsi sintaksis, peran semantik, dan rujukan wacana terpisah; nilai null/empty/unknown/ambiguous dibedakan; field yang belum didukung Parser tidak ditebak. Implementasi dan migrasi belum dimulai.
-- [ ] 1.5 Putuskan strategi kompatibilitas dan migrasi frame v1 ke v2.
-  - Kriteria: adapter atau migrasi bertahap dijelaskan; perilaku lama yang masih dipakai tidak rusak.
+- [x] 1.5 Putuskan strategi kompatibilitas dan migrasi frame v1 ke v2.
+  - Keputusan dicatat di [STRATEGI_MIGRASI_FRAME_V1_V2.md](STRATEGI_MIGRASI_FRAME_V1_V2.md): kontrak v1 dibekukan sebagai legacy; versi v2 eksplisit; adapter v1→v2 konservatif dan loss-aware; konsumen dimigrasikan bertahap; konversi lossy tidak dipaksakan; fixture, regresi, dan rollback dipertahankan.
+  - Kriteria terpenuhi: konsumen v1 (Dialog Manager, Response Generator, pipeline, dan tes) diidentifikasi; batas pemetaan yang dapat/tidak dapat dipulihkan dinyatakan; urutan migrasi, aturan unknown/ambiguous, pengujian, dan rollback ditetapkan. Ini keputusan desain saja—belum ada perubahan runtime atau kamus.
 - [ ] 1.6 Revisi dan sahkan dokumen rancangan frame serta skema leksikal-semantic sebagai spesifikasi implementasi.
   - Kriteria: seluruh keputusan 1.1–1.5 tertulis, contoh positif/negatif/ambigu tersedia, batas yang belum diputuskan dinyatakan eksplisit. Belum ada perubahan runtime atau kamus pada pekerjaan ini.
 
