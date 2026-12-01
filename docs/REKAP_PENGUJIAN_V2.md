@@ -893,3 +893,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Satu makna utama untuk setiap lemma; tidak ada perubahan POS atau bentuk entri.
 - Setelah batch: **480/550 makna terisi, 70 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46695361872](https://github.com/bronagerona/NLP-Chat/actions/runs/46695361872) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 10 — 3.5.8.10 (entri 481–530)
+
+- Diisi 50 makna untuk verba `cukur` sampai `jilat`, nomina `kerja`, kata tanya `bila`, nomina `kala`, adverbia `amat`, interjeksi `waduh`, verba `santap`, adjektiva `sadar`, nomina `bola` sampai `kebun`, dan verba `buang` sampai `hapus`.
+- Setiap makna disimpan langsung di field `makna`; POS yang sudah ada tidak diubah.
+- Setelah batch: **530/550 makna terisi, 20 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46695678929](https://github.com/bronagerona/NLP-Chat/actions/runs/46695678929) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
