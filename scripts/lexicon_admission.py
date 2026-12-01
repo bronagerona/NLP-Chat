@@ -49,6 +49,7 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
         alasan = []
         lema = item.get("lema") if isinstance(item, dict) else None
         pos = item.get("pos") if isinstance(item, dict) else None
+        makna = item.get("makna") if isinstance(item, dict) else None
         if not isinstance(item, dict):
             alasan.append("Item harus berupa object.")
         sudah_terintegrasi = False
@@ -56,8 +57,16 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
             alasan.append("Lema harus satu token huruf kecil a-z.")
         else:
             if lema in kamus:
-                if kamus[lema] == pos:
-                    sudah_terintegrasi = True
+                existing = kamus[lema]
+                existing_pos = existing.get("pos") if isinstance(existing, dict) else existing
+                existing_makna = existing.get("makna") if isinstance(existing, dict) else None
+                if existing_pos == pos:
+                    if makna is not None and existing_makna is not None and makna != existing_makna:
+                        alasan.append("Makna calon berbeda dari makna yang sudah tersimpan untuk lemma ini.")
+                    elif makna is not None and existing_makna is None:
+                        alasan.append("Lemma sudah ada; pengisian maknanya bukan admisi lemma baru.")
+                    else:
+                        sudah_terintegrasi = True
                 else:
                     alasan.append("Lema sudah ada di kamus utama dengan POS berbeda.")
             if lema in seen:
@@ -65,6 +74,8 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
             seen.add(lema)
         if not isinstance(pos, str) or pos not in POS_VALID:
             alasan.append("POS harus tepat satu string dari 12 kategori proyek.")
+        if not sudah_terintegrasi and (not isinstance(makna, str) or not makna.strip()):
+            alasan.append("Makna utama wajib berupa string nonkosong untuk lemma baru.")
 
         status = "DITOLAK" if alasan else ("SUDAH_TERINTEGRASI" if sudah_terintegrasi else "PERLU_TINJAUAN")
         if not alasan:
@@ -125,7 +136,7 @@ def main() -> int:
     args = parser.parse_args()
     calon, error_calon = _muat_json(args.calon)
     try:
-        kamus = proyeksi_lemma_pos(muat_record_kamus(args.kamus))
+        kamus = muat_record_kamus(args.kamus)
         error_kamus = None
     except (OSError, ValueError) as error:
         kamus, error_kamus = None, str(error)
