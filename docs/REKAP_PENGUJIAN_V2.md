@@ -213,3 +213,5 @@ Perubahan:
 **Perubahan runtime/kamus:** tidak ada. **Test method baru:** 0. **Tes kualitas/akurasi baru:** 0. Audit menggunakan pembacaan implementasi dan tes perilaku yang sudah ada; tidak mengklaim skor kualitas.
 
 **Checklist:** butir 1.1 dicentang setelah artefak audit ditulis. Checkbox kosong pertama sekarang **1.2 — putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis**. Tidak ada butir di bawah 1.2 yang dikerjakan.
+
+**CI verifikasi antrean dan rekap:** [workflow 46632169357](https://github.com/bronagerona/NLP-Chat/actions/runs/46632169357) — completed/success. Validasi leksikon dan seluruh unit test pada workflow tersebut lulus. Jumlah test method tetap 333; audit ini tidak menambahkan test.
