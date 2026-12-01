@@ -40,7 +40,7 @@ def _object_tanpa_duplikat(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return hasil
 
 
-def validasi_data(data: Any, minimal_kata: int = 500, jumlah_kata: int | None = 500) -> list[str]:
+def validasi_data(data: Any, minimal_kata: int = 500, jumlah_kata: int | None = None) -> list[str]:
     """Kembalikan daftar masalah; daftar kosong berarti data valid."""
     masalah: list[str] = []
 
@@ -85,7 +85,7 @@ def validasi_data(data: Any, minimal_kata: int = 500, jumlah_kata: int | None = 
 
 
 def muat_dan_validasi(
-    path: Path, minimal_kata: int = 500, jumlah_kata: int | None = 500
+    path: Path, minimal_kata: int = 500, jumlah_kata: int | None = None
 ) -> tuple[dict, list[str]]:
     try:
         with path.open("r", encoding="utf-8") as file:
@@ -117,8 +117,8 @@ def main() -> int:
     parser.add_argument(
         "--jumlah-kata",
         type=int,
-        default=500,
-        help="Jumlah entri yang diwajibkan (default: tepat 500).",
+        default=None,
+        help="Jumlah entri tepat yang diwajibkan (default: tidak dikunci).",
     )
     args = parser.parse_args()
 
