@@ -363,7 +363,7 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - Kriteria: perilaku baru dibuktikan dengan pengujian multi-giliran; referen atau makna yang ambigu tidak dipaksakan.
   - [x] Cegah resolusi pronomina pelaku jika giliran sebelumnya memuat lebih dari satu entitas nominal eksplisit (misalnya subjek dan objek); pertahankan resolusi bila hanya ada satu kandidat yang jelas.
     - Kriteria: uji multi-giliran positif untuk satu referen, uji negatif untuk dua entitas, dan pastikan respons tidak mengganti pronomina dengan referen yang ambigu.
-  - [ ] Batasi rujukan pronominal pada konteks subjek yang masih berkesinambungan; jangan gunakan referen lama setelah giliran perantara yang tidak menyediakan subjek atau memutus kesinambungan.
+  - [x] Batasi rujukan pronominal pada konteks subjek yang masih berkesinambungan; jangan gunakan referen lama setelah giliran perantara yang tidak menyediakan subjek atau memutus kesinambungan.
     - Kriteria: uji bahwa referen tidak melompati giliran tanpa makna/subjek, serta uji bahwa rantai pronomina yang jelas tetap dapat berlanjut.
 - [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
   - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
