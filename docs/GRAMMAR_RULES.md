@@ -63,12 +63,16 @@ Negasi diperlakukan sebagai unsur yang memodifikasi predikat atau bagian predika
 | Bentuk | Aturan awal | Contoh |
 |---|---|---|
 | `tidak` | Diletakkan sebelum predikat verbal atau adjektival. | `Aku tidak makan.` / `Buku itu tidak bagus.` |
-| `bukan` | Untuk menyangkal identitas/kategori nominal dalam pola nominal sederhana. | `Dia bukan guru.` |
+| `tak` | Bentuk negasi yang berfungsi seperti `tidak` pada predikat verbal atau adjektival. | `Aku tak makan.` / `Buku itu tak bagus.` |
+| `bukan` | Untuk menyangkal identitas/kategori nominal dalam pola nominal sederhana; tidak dipertukarkan dengan `tidak`. | `Dia bukan guru.` |
 | `belum` | Diletakkan sebelum predikat untuk menyatakan tindakan/keadaan belum terjadi atau tercapai. | `Aku belum makan.` |
 | `jangan` | Penanda larangan pada konstruksi perintah. | `Jangan makan!` |
 
 Batas awal:
 - Satu negator diproses sesuai fungsi dan posisinya; negasi ganda belum didukung.
+- `tidak` dan `tak` mendahului predikat verbal/adjektival; `belum` juga harus mendahului predikat.
+- `bukan` hanya diterima pada pola predikat nominal sederhana `bukan + nomina`.
+- `jangan` hanya diterima sebagai penanda larangan sebelum predikat verbal pada konstruksi perintah bertanda seru.
 - `bukan` tidak dipertukarkan secara otomatis dengan `tidak`.
 - Negator tidak boleh dianggap sebagai subjek atau predikat mandiri.
 - Bentuk dengan negator di posisi yang tidak ditetapkan belum dinyatakan cocok.
@@ -167,4 +171,4 @@ Contoh yang belum ditargetkan:
 
 ## Status
 
-Spesifikasi Grammar Rules telah ditetapkan. Fondasi parser awal kini mendukung pola deklaratif S-P, S-P-O, S-P-K, S-P-Pel, dan S-P-O-K dengan cakupan terbatas; lihat `docs/PARSER.md`. Pertanyaan, perintah, klausa majemuk, dan perluasan negasi masih menunggu implementasi.
+Spesifikasi Grammar Rules telah ditetapkan. Fondasi parser awal kini mendukung pola deklaratif S-P, S-P-O, S-P-K, S-P-Pel, dan S-P-O-K dengan cakupan terbatas; lihat `docs/PARSER.md`. Pertanyaan, perintah, klausa majemuk, dan variasi negasi yang tercantum telah diterapkan secara bertahap.
