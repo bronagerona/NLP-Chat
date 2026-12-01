@@ -5,7 +5,8 @@ from src.response_generator import buat_respons
 
 class TestResponseGenerator(unittest.TestCase):
     def hasil(self, intent="unknown"):
-        return {"status": "unknown", "intent": intent, "bukti": [], "alasan": "test"}
+        bukti = ["halo"] if intent == "sapaan" else []
+        return {"status": "unknown", "intent": intent, "bukti": bukti, "alasan": "test"}
 
     def test_sapaan_pembuka(self):
         hasil = buat_respons(self.hasil("sapaan"))
