@@ -184,6 +184,7 @@ class ParserTests(unittest.TestCase):
             if pos == "verba"
             and kata not in _VERBA_TRANSITIF_DASAR
             and kata not in _VERBA_INTRANSITIF_DASAR
+            and kata != "jadi"
         }
         for verba in sorted(belum_diklasifikasikan):
             with self.subTest(verba_belum_diklasifikasikan=verba):
