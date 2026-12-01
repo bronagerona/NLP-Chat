@@ -47,7 +47,9 @@ class ChatbotPipelineTests(unittest.TestCase):
         kedua = bot.kirim("Terima kasih")
         self.assertEqual(pertama["giliran"], 1)
         self.assertEqual(kedua["giliran"], 2)
-        self.assertEqual(kedua["intent"], "unknown")
+        self.assertEqual(kedua["intent"], "tanggapan_sosial")
+        self.assertEqual(kedua["fungsi_ujaran"], "ungkapan_terima_kasih")
+        self.assertIsNone(kedua["respons"])
         self.assertEqual(bot.konteks["giliran"], 2)
 
     def test_variasi_realisasi_dapat_dipilih_melalui_pipeline_chatbot(self):
