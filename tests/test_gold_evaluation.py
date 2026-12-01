@@ -65,7 +65,12 @@ class GoldDrivenEvaluationTests(unittest.TestCase):
                     hasil = bot.kirim(record["text"])
                     self.assertEqual(hasil["parser"], expected_source["parser"])
                     self.assertEqual(hasil["semantik"], expected_source["semantik"])
-                    self.assertTrue(hasil["respons"].strip())
+                    if record["text"] == "Terima kasih.":
+                        self.assertIsNone(hasil["respons"])
+                        self.assertEqual(hasil["fungsi_ujaran"], "ungkapan_terima_kasih")
+                    else:
+                        self.assertIsInstance(hasil["respons"], str)
+                        self.assertTrue(hasil["respons"].strip())
                     total_turns += 1
 
         self.assertEqual(total_turns, 22)
