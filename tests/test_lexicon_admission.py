@@ -1,7 +1,7 @@
 import json
 import unittest
 from pathlib import Path
-from scripts.lexicon_admission import ROOT, buat_laporan_markdown, evaluasi_calon
+from scripts.lexicon_admission import ROOT, buat_laporan_markdown, evaluasi_calon, deteksi_bentuk_turunan_dicurigai
 
 
 class LexiconAdmissionTests(unittest.TestCase):
@@ -67,6 +67,17 @@ class LexiconAdmissionTests(unittest.TestCase):
         self.assertIn("| bola | nomina |",laporan)
         self.assertIn("| terbang | verba |",laporan)
 
+
+
+    def test_menandai_melainkan_sebagai_dugaan_bentuk_turunan_me_kan(self):
+        hasil = deteksi_bentuk_turunan_dicurigai("melainkan", self.kamus)
+        self.assertEqual(len(hasil), 1)
+        self.assertEqual(hasil[0]["pola"], "me-...-kan")
+        self.assertEqual(hasil[0]["dugaan_dasar"], "lain")
+        self.assertEqual(hasil[0]["dasar_ada_di_kamus"], "tidak")
+
+    def test_sekalipun_tidak_ditandai_dengan_heuristik_me_kan(self):
+        self.assertEqual(deteksi_bentuk_turunan_dicurigai("sekalipun", self.kamus), [])
 
 if __name__ == "__main__":
     unittest.main()
