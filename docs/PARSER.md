@@ -25,7 +25,7 @@ Hasil memiliki:
 - S-P-K dengan adverbia atau frasa preposisional.
 - S-P-Pel untuk pola verba `jadi` + nomina.
 - Valensi verba ditetapkan secara eksplisit: daftar transitif dapat menerima O; daftar intransitif seperti `pergi`, `datang`, `pulang`, `tidur`, `duduk`, `lari`, `masuk`, `keluar`, dan `istirahat` tidak menerima O langsung pada cakupan ini.
-- Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 112 lema diklasifikasikan transitif/ambitransitif, 13 intransitif, dan 38 masih belum diklasifikasikan. Ketiga puluh delapan lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
+- Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 112 lema diklasifikasikan transitif/ambitransitif, 13 intransitif, satu verba berpelengkap (`jadi`), dan 37 masih belum diklasifikasikan. Ketiga puluh tujuh lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
 - `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
 - Tanda baca di akhir kalimat diabaikan dari unsur sintaksis; tanda seru mengaktifkan pengenalan pola perintah.
