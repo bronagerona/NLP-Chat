@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `145ca2c58a43b6bf4e326b4b635ef17bb9771e34` |
-| Workflow run | [46602161845](https://github.com/bronagerona/NLP-Chat/actions/runs/46602161845) |
+| Commit yang diuji | `87539cdadf1d06c30197df645b818ef911c68255` |
+| Workflow run | [46602329791](https://github.com/bronagerona/NLP-Chat/actions/runs/46602329791) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **274 lulus** |
+| Unit test | **275 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -43,8 +43,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, dan ambang skor | `tests/test_knowledge_retrieval.py` | **14** |
 | 15 — Knowledge Base & Retrieval | Implementasi awal selesai | `tests/test_knowledge_retrieval.py` + integrasi chatbot | **15** |
 | 16 — Penguatan mesin percakapan NLP | Realisasi hubungan antarklausa, negasi klausa, dan regresi integrasi; dua uji isolasi Knowledge Base tetap dihitung pada tahap ini | `tests/test_response_generator.py` (1), `tests/test_chatbot.py` (3 integrasi Tahap 16) | **4** |
-| 17 — Pengujian Percakapan Bebas | Validasi struktur korpus multi-giliran tanpa template respons | `tests/test_free_conversation.py` | **1** |
-| | **TOTAL** | **19 file pengujian** | **274** |
+| 17 — Pengujian Percakapan Bebas | Validasi struktur korpus dan pemeriksaan status parser/semantik seluruh giliran | `tests/test_free_conversation.py` | **2** |
+| | **TOTAL** | **19 file pengujian** | **275** |
 
 ### Ringkasan per tahap
 
@@ -65,9 +65,9 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 14: 6
 - Tahap 15 — Knowledge Base & Retrieval: 14
 - Tahap 16 — Penguatan mesin percakapan NLP: 4
-- Tahap 17 — Pengujian Percakapan Bebas: 1
+- Tahap 17 — Pengujian Percakapan Bebas: 2
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 + 1 = 274 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 + 2 = 275 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -97,8 +97,8 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_chatbot.py` | 12, 13, dan 16 | 15 |
 | `tests/test_evaluation.py` | 14 | 6 |
 | `tests/test_knowledge_retrieval.py` | 15 | 14 |
-| | `tests/test_free_conversation.py` | 17 | 1 |
-| **Total** | | **274** |
+| | `tests/test_free_conversation.py` | 17 | 2 |
+| **Total** | | **275** |
 
 ## Perubahan Tahap 10 (1 Desember 2026)\n\nIntent Recognition kini hanya mengeluarkan `sapaan` pada giliran pembuka, `pertanyaan`, `permintaan`, atau `unknown`. Kategori `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak lagi menjadi label intent. Uji regresi mencakup pembatasan sapaan dan ungkapan sosial nonkategori. Seluruh **265 test method** lulus pada CI commit `a221496967471d98b4d4e354c09031c723831b62` (workflow run `46598187144`).\n\n## Cara memperbarui rekap
 
@@ -225,3 +225,10 @@ Satu unit test generator dan satu integration test chatbot ditambahkan; integrat
 Korpus awal percakapan bebas disusun pada `tests/data/percakapan_bebas.json` dengan empat sesi: resolusi rujukan bersama keterangan depan, pertanyaan lanjutan, negasi dan hubungan antarklausa, serta permintaan yang diikuti token di luar kamus. Setiap sesi berisi sedikitnya dua giliran pengguna dan ekspektasi status parser/semantik. Korpus tidak menyimpan teks respons yang harus diulang, tidak memuat record Knowledge Base, dan tidak menjadi sumber jawaban chatbot.
 
 Satu test validasi struktur korpus ditambahkan. Seluruh **274 test method** lulus dan validasi kamus lulus pada GitHub Actions **completed / success**, commit `145ca2c58a43b6bf4e326b4b635ef17bb9771e34`, workflow run [46602161845](https://github.com/bronagerona/NLP-Chat/actions/runs/46602161845). Ini membuktikan format dan struktur korpus valid; pengujian perilaku chatbot terhadap seluruh sesi masih menjadi butir Tahap 17 berikutnya.
+
+
+## Pembaruan Tahap 17 — Eksekusi korpus melalui chatbot (1 Desember 2026)
+
+Seluruh giliran pada empat sesi korpus kini dijalankan berurutan melalui satu instance `Chatbot` per sesi. Pengujian membandingkan status Parser dan Semantic Interpreter dengan ekspektasi tiap giliran serta memastikan setiap giliran menghasilkan respons nonkosong. Cakupan yang berjalan meliputi K-S-P dan rujukan, pertanyaan objek, negasi dan kalimat majemuk, permintaan, serta token di luar kamus yang harus tetap parsial.
+
+Satu test method eksekusi korpus ditambahkan; total validasi korpus Tahap 17 menjadi dua test method. Seluruh **275 test method** lulus dan validasi kamus lulus pada GitHub Actions **completed / success**, commit `87539cdadf1d06c30197df645b818ef911c68255`, workflow run [46602329791](https://github.com/bronagerona/NLP-Chat/actions/runs/46602329791). Pengujian kualitas respons, kesinambungan konteks, dan isolasi retrieval pada korpus masih menunggu butir Tahap 17 berikutnya.

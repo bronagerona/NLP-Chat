@@ -336,7 +336,7 @@ Fokus tahap ini adalah mengganti generator template dengan mesin respons komposi
 Pengujian ini mengukur kemampuan sistem memahami dan menanggapi percakapan baru, bukan kecocokan dengan dialog yang disimpan.
 
 - [x] Susun korpus percakapan multi-giliran asli pada `tests/data/percakapan_bebas.json`; skema memuat teks giliran dan status parser/semantik, tanpa menyimpan teks respons atau mengambil record Knowledge Base. Struktur diuji oleh `tests/test_free_conversation.py`.
-- [ ] Uji variasi susunan kalimat yang masih berada dalam cakupan grammar dan parser.
+- [x] Uji variasi susunan kalimat dalam korpus melalui `Chatbot`; seluruh status parser dan semantik pada setiap giliran cocok dengan ekspektasi korpus, termasuk pola K-S-P, pertanyaan, negasi, majemuk, permintaan, dan token unknown.
 - [ ] Uji percakapan pernyataan, pertanyaan lanjutan, tanggapan, negasi, permintaan, dan klarifikasi.
 - [ ] Uji penggunaan pronomina dan kesinambungan topik antar-giliran sesuai kemampuan Dialog Manager.
 - [ ] Uji bahwa sistem dapat membentuk respons dari frame semantik dan konteks, bukan mengambil jawaban dialog dari Knowledge Base.

@@ -24,3 +24,8 @@ Korpus ini belum membuktikan bahwa seluruh percakapan berhasil. Setiap skenario 
 ## Batas
 
 Korpus hanya memakai pola dan kosakata yang memang tersedia pada cakupan saat ini, kecuali kasus batas yang sengaja menguji token tidak dikenal. Tidak ada record Knowledge Base, jawaban faktual, atau template dialog yang dijadikan sumber percakapan.
+
+
+## Eksekusi korpus
+
+Setiap sesi dijalankan berurutan melalui `Chatbot` dengan satu konteks sesi. Test memeriksa status parser dan semantik per giliran sesuai korpus serta memastikan respons terbentuk. Ini belum menilai secara penuh ketepatan respons atau kesinambungan konteks; penilaian tersebut dicatat sebagai pekerjaan terpisah di Tahap 17.
