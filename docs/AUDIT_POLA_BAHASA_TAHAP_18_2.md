@@ -1,0 +1,49 @@
+# Audit Pola Bahasa Belum Didukung — Tahap 18.2
+
+Tanggal: 1 Desember 2026  
+Sifat pemeriksaan: read-only terhadap kode dan kamus.  
+Rujukan: `data/kamus.json`, `src/parser.py`, `src/semantic_interpreter.py`, `docs/GRAMMAR_RULES.md`, `docs/PARSER.md`, serta test parser dan semantik yang ada.
+
+## 1. Temuan
+
+Kamus sudah menyediakan lema tanya `apa`, `siapa`, `kapan`, `mana`, `mengapa`, `kenapa`, `bagaimana`, `berapa`, dan `bila`. Parser saat ini memiliki pola khusus untuk `siapa`, `apa`, dan `kapan`; pertanyaan dengan `mana`, `mengapa`, `kenapa`, `bagaimana`, `berapa`, serta sinonim waktu `bila` belum memiliki cakupan setara yang lengkap.
+
+Lapisan semantik saat ini juga hanya mengenali target pertanyaan subjek, objek, waktu, dan konfirmasi. Karena itu, penambahan pola tanya baru perlu memperluas label jenis/target semantik secara eksplisit agar tidak sekadar menghasilkan parse yang tampak cocok.
+
+## 2. Prioritas implementasi pertama
+
+Pola berikut dipilih karena seluruh kata yang diperlukan sudah tersedia di kamus dan dapat diuji tanpa menambah lema:
+
+| Pola | Contoh positif | Hasil yang dituju |
+|---|---|---|
+| Pertanyaan waktu dengan `bila` di awal | `Bila kamu datang?` | `bila` sebagai target waktu, setara dengan `kapan` |
+| Pertanyaan alasan dengan `mengapa` di awal | `Mengapa kamu tidur?` | Target pertanyaan alasan; klausa inti S-P |
+| Pertanyaan alasan dengan `kenapa` di awal | `Kenapa kamu tidur?` | Target pertanyaan alasan; klausa inti S-P |
+| Pertanyaan cara dengan `bagaimana` di awal | `Bagaimana kamu pergi?` | Target pertanyaan cara; klausa inti S-P |
+| Pertanyaan lokasi | `Di mana kamu tidur?` | Target lokasi; frasa tanya `di mana` menjadi K |
+| Pertanyaan tujuan | `Ke mana kamu pergi?` | Target tujuan; frasa tanya `ke mana` menjadi K |
+| Pertanyaan asal | `Dari mana kamu datang?` | Target asal; frasa tanya `dari mana` menjadi K |
+
+Cakupan ini hanya untuk bentuk awal yang diikuti klausa sederhana S-P yang dikenali. Implementasi tidak boleh menebak atau menerima klausa tanpa predikat/subjek.
+
+## 3. Kasus negatif dan batas dukungan
+
+Kasus berikut harus tetap tidak memperoleh status cocok penuh:
+- `Mengapa kamu?` — klausa inti tidak memiliki predikat.
+- `Bila kamu?` — klausa inti tidak memiliki predikat.
+- `Di mana tidur?` — subjek klausa inti tidak dinyatakan dan belum menjadi pola yang ditargetkan.
+- `Kamu tidur mengapa?` — kata tanya alasan di akhir belum termasuk cakupan pertama.
+- `Berapa buku?` — pertanyaan jumlah memerlukan analisis frasa nominal kuantitas yang belum tersedia; ditunda agar tidak disamakan dengan pertanyaan lokasi/cara.
+
+Kata tanya `berapa` sengaja ditunda ke pekerjaan terpisah karena memerlukan aturan frasa nominal kuantitatif dan pemetaan target semantik jumlah. Pertanyaan dengan beberapa klausa, elipsis, inversi, dan posisi kata tanya lain juga tetap di luar cakupan pertama.
+
+## 4. Kriteria penerimaan implementasi
+
+1. Setiap pola positif di atas diuji melalui pipeline lengkap, bukan pemanggilan parser dengan struktur buatan.
+2. Kasus negatif di atas tidak boleh berstatus `cocok` atau menghasilkan target semantik yang dipaksakan.
+3. Semantic Interpreter menyatakan target pertanyaan yang spesifik: waktu, alasan, cara, lokasi, tujuan, atau asal.
+4. Respons chatbot tidak boleh mengarang jawaban faktual ketika informasi yang diminta tidak tersedia.
+5. Kamus 550 lema tidak diubah; tidak ada dialog template atau retrieval Knowledge Base sebagai pengganti analisis NLP.
+6. Seluruh regresi lama dan test baru harus lulus GitHub Actions sebelum item implementasi dicentang.
+
+Audit ini hanya menentukan ruang lingkup prioritas. Belum ada perubahan kode, kamus, aturan parser, atau test.
