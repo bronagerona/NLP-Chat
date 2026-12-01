@@ -255,3 +255,5 @@ Perubahan:
 - **Perubahan runtime/kamus/data sense:** tidak ada. **Test method baru:** 0. **Skor kualitas:** tidak dihitung. Keputusan desain tidak mengklaim bahwa Parser/Interpreter saat ini sudah menghasilkan schema v2.
 
 **Verifikasi CI butir 1.4:** commit checklist/rekap `be6fe49e0e375ec87e98e8280e4557bf7d0154a1` diuji pada workflow [46633570951](https://github.com/bronagerona/NLP-Chat/actions/runs/46633570951) — `completed / success`. Validasi leksikon dan seluruh unit test workflow lulus; tidak ada test method baru pada pekerjaan desain ini.
+
+**Verifikasi CI butir 1.3:** commit kebijakan `0cab20439fe4acf42a9b9f165d1196d2c50513e1` diuji pada workflow [46633449598](https://github.com/bronagerona/NLP-Chat/actions/runs/46633449598), dan commit checklist/rekap `4c2eae3841bba9e626ebfaed9a3fffa292dfa82d` pada [46633481767](https://github.com/bronagerona/NLP-Chat/actions/runs/46633481767) — keduanya `completed / success`. Validasi leksikon dan unit test lulus; tidak ada test method baru.
