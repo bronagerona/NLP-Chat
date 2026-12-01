@@ -279,3 +279,10 @@ Koreksi dokumentasi berdasarkan audit Tahap 18.1:
 - Catatan rekap lama yang menyebut 22 verba dipertahankan sebagai snapshot historis pada saat catatan tersebut dibuat; angka itu bukan gambaran cakupan saat ini. Hasil audit terbaru menetapkan jumlah terkini sebanyak 36.
 
 Perubahan ini hanya menyelaraskan dokumentasi. Kamus, kode NLP, aturan parser, dan test tidak diubah. GitHub Actions **completed / success** untuk ketiga commit dokumentasi: `bda6412772e11ac4bfb7f7e315c7ff2b104d3c8d` (workflow run [46608746050](https://github.com/bronagerona/NLP-Chat/actions/runs/46608746050)), `8807ec9f833dcba036a7a8af032bd82e797d5b36` (workflow run [46608752216](https://github.com/bronagerona/NLP-Chat/actions/runs/46608752216)), dan `ed140cdc03063f6bc37d2bccb0b1eb39f686f9db` (workflow run [46608758345](https://github.com/bronagerona/NLP-Chat/actions/runs/46608758345)). Seluruh workflow menjalankan validasi kamus dan regresi; hasil ketiganya sukses.
+
+
+## Tahap 18.2 — Audit prioritas pola bahasa (1 Desember 2026)
+
+Pemeriksaan read-only menemukan bahwa kamus sudah memiliki kata tanya `bila`, `mana`, `mengapa`, `kenapa`, `bagaimana`, dan `berapa`, tetapi parser/semantik belum mendukung seluruh fungsi tanyanya. Prioritas pertama ditetapkan untuk pertanyaan waktu dengan `bila`, alasan dengan `mengapa/kenapa`, cara dengan `bagaimana`, serta lokasi/tujuan/asal dengan `di/ke/dari mana`. Pertanyaan jumlah dengan `berapa` ditunda karena memerlukan aturan frasa nominal kuantitatif tersendiri.
+
+Ruang lingkup, contoh positif-negatif, dan kriteria implementasi dicatat pada `docs/AUDIT_POLA_BAHASA_TAHAP_18_2.md`. Audit ini tidak mengubah kode, test, aturan NLP, atau kamus. Item audit pada checklist Tahap 18.2 dicentang; item induk implementasi tetap belum selesai.
