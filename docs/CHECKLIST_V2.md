@@ -371,19 +371,21 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kriteria induk terpenuhi: isi respons, relevansi, kesinambungan, dan ketidakpastian dinilai terpisah; tidak ada klaim kemampuan di luar bukti. Tidak ada perubahan runtime, kamus, atau KB/Retrieval.
 
 ### 6. Perluasan Parser dan Morphological Analyzer berbasis bukti korpus
-- [ ] 6.1 Audit kegagalan Parser pada korpus dan petakan pola yang belum didukung.
-  - [ ] 6.1.1 Inventarisasi hasil Parser untuk seluruh 22 giliran pada 9 sesi korpus.
-    - Kriteria: setiap giliran memiliki teks sumber, hasil aktual Parser (status, pola, jenis kalimat, unsur, alasan), status korpus, serta identitas sesi/giliran; hasil Parser langsung dibedakan dari status semantik/Chatbot.
-  - [ ] 6.1.2 Kelompokkan pola yang sudah didukung, parsial, dan tidak cocok.
-    - Kriteria: setiap record diklasifikasikan menurut struktur yang benar-benar diuji; record dengan label status cocok tetapi belum memiliki verifikasi struktur Parser rinci tidak dihitung sebagai bukti pola/akurasi struktur.
-  - [ ] 6.1.3 Audit cakupan kategori sintaksis prioritas.
-    - Kriteria: matriks mencakup frasa nomina kompleks dan pewatas, numeralia/kuantitas, frasa preposisional, inversi/K-S-P, klausa majemuk setara dan bertingkat, pasif, pertanyaan (subjek/objek/waktu/tempat/arah/alasan/cara/jumlah/ya-tidak), elipsis, dan fragmen/tanggapan sosial.
-    - Setiap kategori diberi status: didukung dan dibuktikan, didukung terbatas, parsial, belum didukung, atau belum dapat dinilai dari korpus; sertakan contoh yang benar-benar ada dan gap contoh bila tidak ada.
-  - [ ] 6.1.4 Pisahkan penyebab kegagalan Parser dari masalah kosakata/morfologi dan batas korpus.
-    - Kriteria: token OOV/hasil morfologi unknown tidak dicatat sebagai kegagalan aturan sintaksis murni; pola sintaksis yang tidak didukung, bukti input yang tidak cukup, dan ketiadaan contoh korpus dibedakan dengan alasan.
-  - [ ] 6.1.5 Dokumentasikan audit dan rekomendasi prioritas tanpa mengubah runtime.
-    - Kriteria: laporan memuat seluruh 22 hasil aktual, matriks kategori, contoh dan alasan per gap, keterbatasan anotasi, serta urutan rekomendasi yang tidak melompati antrean. Tidak ada perubahan Parser, Morphological Analyzer, kamus, atau KB/Retrieval pada 6.1.
-  - Kriteria induk: inventaris mencakup frasa nomina kompleks, pewatas, numeralia, preposisi, inversi, klausa bertingkat, pasif, pertanyaan, elipsis, dan fragmen.
+- [x] 6.1 Audit kegagalan Parser pada korpus dan petakan pola yang belum didukung.
+  - [x] 6.1.1 Inventarisasi hasil Parser untuk seluruh 22 giliran pada 9 sesi korpus.
+    - Kriteria terpenuhi: `parse_teks` dijalankan langsung pada 22 giliran; setiap hasil menyimpan status, pola, jenis kalimat, unsur, alasan, teks, sesi, giliran, dan provenance verifikasi gold.
+  - [x] 6.1.2 Kelompokkan pola yang sudah didukung, parsial, dan tidak cocok.
+    - Hasil: 20 `cocok`, 1 `sebagian`, 1 `tidak_cocok`; status aktual cocok dengan label status korpus pada 22/22. Enam record memiliki verifikasi struktur Parser rinci; 16 record tidak diperlakukan sebagai gold struktur.
+  - [x] 6.1.3 Audit cakupan kategori sintaksis prioritas.
+    - Kriteria terpenuhi: matriks mencakup frasa nomina kompleks/pewatas, numeralia, preposisi, inversi, klausa setara/bertingkat, pasif, pertanyaan, elipsis, dan fragmen. Status implementasi dipisahkan dari bukti korpus dan tes unit.
+  - [x] 6.1.4 Pisahkan penyebab kegagalan Parser dari masalah kosakata/morfologi dan batas korpus.
+    - Temuan: `Aku makan mayur.` parsial karena OOV (lexical/morfologi), bukan grammar; `Terima kasih.` tidak cocok karena fragmen sosial belum didukung. Tidak ada kegagalan yang terbukti pada pola yang dinyatakan cocok dalam cakupan uji.
+  - [x] 6.1.5 Dokumentasikan audit dan rekomendasi prioritas tanpa mengubah runtime.
+    - Laporan: [AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md](AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md); replay aktual: `tests/data/hasil_audit_parser_korpus_v2.json`; tes diagnostik: `tests/test_parser_corpus_audit.py`; rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md).
+    - CI kode/replay: [46754878212](https://github.com/bronagerona/NLP-Chat/actions/runs/46754878212) — sukses, 421 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
+    - CI dokumentasi: [46755136710](https://github.com/bronagerona/NLP-Chat/actions/runs/46755136710) — completed/success.
+    - Batas: hanya 6 record gold terverifikasi struktur Parser rinci; 16 record lain tidak dihitung sebagai bukti akurasi struktur. Audit tidak mengubah Parser, Morphological Analyzer, kamus, atau KB/Retrieval.
+  - Kriteria induk terpenuhi: seluruh kategori wajib dipetakan; implementasi, bukti korpus, tes unit, OOV, dan gap anotasi dibedakan.
 - [ ] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
   - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, dan alasan kegagalan.
   - [ ] 6.2.1 Perbaiki analisis bentuk `memakan` yang salah memilih lema `akan`.
