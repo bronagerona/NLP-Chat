@@ -33,9 +33,9 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **55** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
-| Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (15), `tests/test_candidate_linguistic_integration.py` (5) | **20** |
+| Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **11 file pengujian** | **177** |
+| | **TOTAL** | **11 file pengujian** | **172** |
 
 ### Ringkasan per tahap
 
@@ -50,7 +50,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Persiapan Lexicon Admission: 20
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 20 = 177 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 15 = 172 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -71,7 +71,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_parser.py` | 8 | 55 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
-| `tests/test_lexicon_admission.py` | Persiapan | 15 |
+| `tests/test_lexicon_admission.py` | Persiapan | 10 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
 | **Total** | | **172** |
 
@@ -104,7 +104,7 @@ Snapshot CI 177 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Che
 - Audit valensi `main` ditunda karena lema objek alami `bola` belum tersedia; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar.
 - Audit valensi `parkir` masih direncanakan dan belum boleh dicatat sebagai selesai sebelum contoh yang sesuai diuji.
 
-Screening linguistik terhadap seluruh 50 calon menghasilkan 1 bentuk turunan terkonfirmasi (`melainkan`, dasar `lain` + konfiks `me-/-kan`) yang direkomendasikan keluar dari daftar lema dasar; 1 bentuk leksikal serangkai (`sekalipun`, `sekali + pun`) yang memerlukan keputusan apakah bentuk padu boleh menjadi lema leksikal proyek; dan 48 calon tanpa indikasi otomatis. Hasil 48 calon bukan bukti final bahwa semuanya kata dasar. Referensi dan batas screening dicatat di `docs/LEXICON_ADMISSION.md`. Kamus utama tetap tidak berubah.
+Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi. Kelayakan lema ditinjau manusia secara batch tanpa pencarian web rutin atau vonis heuristik. Kamus utama tetap tidak berubah.
 
 Pengujian integrasi batch kandidat terpisah juga membuktikan 50/50 lema dikenali oleh Lexical Analyzer dan Morphological Analyzer; 48 pola Parser lulus, sedangkan dua konjungsi dikenali tetapi pola sintaksisnya belum didukung. Pengujian menggunakan salinan kamus di memori, sehingga kamus utama tetap 500 entri. Kata yang belum ada tidak boleh disisipkan ke korpus atau contoh uji seolah-olah sudah tersedia di kamus. Penambahan lema harus melalui prosedur Lexicon Admission dan persetujuan terlebih dahulu.
 
