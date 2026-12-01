@@ -1,0 +1,114 @@
+import json
+import unittest
+from pathlib import Path
+
+from src.parser import parse_teks
+from src.semantic_interpreter import interpretasi_semantik
+
+
+ROOT = Path(__file__).resolve().parents[1]
+with (ROOT / "data" / "kamus.json").open("r", encoding="utf-8") as file:
+    KAMUS = json.load(file)
+
+
+class SemanticInterpreterTests(unittest.TestCase):
+    def makna(self, teks):
+        return interpretasi_semantik(parse_teks(teks, KAMUS))
+
+    def test_pernyataan_transitif_menghasilkan_pelaku_tindakan_objek(self):
+        hasil = self.makna("Aku baca buku.")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(makna["predikat"]["lemma"], ["baca"])
+        self.assertEqual(makna["predikat"]["kategori"], "tindakan")
+        self.assertEqual(makna["objek"]["lemma"], ["buku"])
+
+    def test_predikat_adjektiva_diklasifikasikan_sebagai_keadaan(self):
+        hasil = self.makna("Buku itu bagus.")
+        self.assertEqual(hasil["makna"]["predikat"]["kategori"], "keadaan")
+        self.assertEqual(hasil["makna"]["pelaku"]["lemma"], ["buku", "itu"])
+
+    def test_negasi_tidak_dicatat_eksplisit(self):
+        hasil = self.makna("Aku tidak makan.")
+        predikat = hasil["makna"]["predikat"]
+        self.assertEqual(predikat["lemma"], ["makan"])
+        self.assertEqual(predikat["polaritas"], "negatif")
+        self.assertEqual(predikat["negasi"], ["tidak"])
+
+    def test_negasi_belum_dicatat_eksplisit(self):
+        predikat = self.makna("Aku belum makan.")["makna"]["predikat"]
+        self.assertEqual(predikat["polaritas"], "negatif")
+        self.assertEqual(predikat["negasi"], ["belum"])
+
+    def test_negasi_nominal_bukan(self):
+        predikat = self.makna("Dia bukan guru.")["makna"]["predikat"]
+        self.assertEqual(predikat["kategori"], "identitas")
+        self.assertEqual(predikat["negasi"], ["bukan"])
+
+    def test_keterangan_tempat(self):
+        hasil = self.makna("Aku tidur di rumah.")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "tempat")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["lemma"], ["di", "rumah"])
+
+    def test_keterangan_waktu(self):
+        hasil = self.makna("Aku pergi sekarang.")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "waktu")
+
+    def test_pronomina_tidak_ditebak_rujukannya(self):
+        hasil = self.makna("Dia tidur.")
+        pelaku = hasil["makna"]["pelaku"]
+        self.assertEqual(pelaku["jenis"], "rujukan_pronominal")
+        self.assertEqual(pelaku["status_rujukan"], "belum_ditentukan")
+
+    def test_pertanyaan_objek_menandai_target(self):
+        hasil = self.makna("Kamu baca apa?")
+        self.assertEqual(hasil["makna"]["jenis"], "pertanyaan")
+        self.assertEqual(hasil["makna"]["target_pertanyaan"], "objek")
+        self.assertEqual(hasil["makna"]["objek"]["lemma"], ["apa"])
+
+    def test_pertanyaan_waktu_menandai_target(self):
+        hasil = self.makna("Kapan dia pergi?")
+        self.assertEqual(hasil["makna"]["target_pertanyaan"], "waktu")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "waktu")
+
+    def test_larangan_dicatat_sebagai_perintah(self):
+        hasil = self.makna("Jangan makan!")
+        self.assertEqual(hasil["makna"]["jenis"], "perintah")
+        self.assertEqual(hasil["makna"]["jenis_perintah"], "larangan")
+        self.assertEqual(hasil["makna"]["predikat"]["polaritas"], "larangan")
+
+    def test_perintah_menggunakan_subjek_tersirat(self):
+        hasil = self.makna("Baca buku!")
+        self.assertEqual(hasil["makna"]["pelaku"]["jenis"], "subjek_tersirat")
+        self.assertEqual(hasil["makna"]["objek"]["lemma"], ["buku"])
+
+    def test_kalimat_majemuk_mempertahankan_hubungan(self):
+        hasil = self.makna("Aku makan, tetapi dia tidur.")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "hubungan_antarklausa")
+        self.assertEqual(makna["hubungan"][0]["hubungan"], "pertentangan")
+        self.assertEqual(makna["hubungan"][0]["makna"]["predikat"]["lemma"], ["makan"])
+        self.assertEqual(makna["hubungan"][1]["makna"]["predikat"]["lemma"], ["tidur"])
+
+    def test_parser_sebagian_tidak_dinaikkan_menjadi_lengkap(self):
+        hasil = self.makna("Aku makan mayur.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertIsNotNone(hasil["alasan"])
+
+    def test_parser_tidak_cocok_tidak_menghasilkan_makna(self):
+        hasil = interpretasi_semantik({
+            "status": "tidak_cocok", "pola": None,
+            "jenis_kalimat": "deklaratif", "unsur": [],
+            "alasan": "Tidak ada struktur.",
+        })
+        self.assertEqual(hasil["status"], "tidak_tersedia")
+        self.assertIsNone(hasil["makna"])
+
+    def test_input_invalid_ditolak(self):
+        with self.assertRaises(TypeError):
+            interpretasi_semantik("bukan mapping")
+
+
+if __name__ == "__main__":
+    unittest.main()
