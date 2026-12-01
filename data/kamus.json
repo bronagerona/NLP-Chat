@@ -116,7 +116,6 @@
   "aduh": "interjeksi",
   "hore": "interjeksi",
   "permisi": "interjeksi",
-  "silakan": "interjeksi",
   "mohon": "verba",
   "astaga": "interjeksi",
   "ayo": "interjeksi",
@@ -146,7 +145,6 @@
   "sekali": "adverbia",
   "agak": "adverbia",
   "cukup": "adverbia",
-  "terlalu": "adverbia",
   "lebih": "adverbia",
   "paling": "adverbia",
   "juga": "adverbia",
@@ -315,7 +313,6 @@
   "bantu": "verba",
   "percaya": "verba",
   "bilang": "verba",
-  "mengerti": "verba",
   "paham": "verba",
   "ajak": "verba",
   "undang": "verba",
@@ -335,7 +332,6 @@
   "dapat": "verba",
   "hendak": "verba",
   "istirahat": "verba",
-  "sarapan": "verba",
   "siang": "nomina",
   "malam": "nomina",
   "khawatir": "adjektiva",
@@ -498,5 +494,9 @@
   "jilat": "verba",
   "kerja": "nomina",
   "bila": "tanya",
-  "kala": "nomina"
+  "kala": "nomina",
+  "amat": "adverbia",
+  "waduh": "interjeksi",
+  "santap": "verba",
+  "sadar": "adjektiva"
 }
