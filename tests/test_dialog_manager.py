@@ -50,6 +50,21 @@ class TestDialogManager(unittest.TestCase):
         self.assertEqual(pelaku["rujukan"]["kata"], ["Budi"])
         self.assertEqual(kedua["rujukan_diselesaikan"], ["pelaku"])
 
+    def test_pronomina_tidak_diselesaikan_jika_subjek_dan_objek_sama_sama_eksplisit(self):
+        awal = kelola_dialog(konteks_baru(), "Budi melihat Ani.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
+            objek={"jenis": "entitas_nominal", "lemma": ["ani"], "kata": ["Ani"]},
+        ))
+        self.assertIsNone(awal["konteks"]["rujukan_aktif"])
+
+        lanjut = kelola_dialog(awal["konteks"], "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        pelaku = lanjut["makna"]["pelaku"]
+        self.assertEqual(pelaku["status_rujukan"], "belum_ditentukan")
+        self.assertNotIn("rujukan", pelaku)
+        self.assertEqual(lanjut["rujukan_diselesaikan"], [])
+
     def test_pronomina_tidak_ditebak_jika_konteks_kosong(self):
         hasil = kelola_dialog(konteks_baru(), "Dia tidur.", semantik(
             {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
