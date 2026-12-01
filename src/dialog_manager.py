@@ -118,7 +118,7 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
             objek["status_rujukan"] = "belum_ditentukan"
 
         pelaku_eksplisit = _entitas_eksplisit(makna.get("pelaku"))
-        objek_eksplisit = _entitas_eksplícito(makna.get("objek"))
+        objek_eksplisit = _entitas_eksplisit(makna.get("objek"))
         if pelaku_eksplisit:
             # Jika klausa menyebut subjek dan objek nominal, keduanya dapat
             # menjadi kandidat wacana. Tanpa informasi tambahan, "dia" tidak
