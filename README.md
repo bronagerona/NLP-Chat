@@ -7,7 +7,7 @@ Proyek **Rule-Based NLP Bahasa Indonesia** yang menggunakan kamus dan aturan eks
 - Satu kata memiliki tepat satu label POS.
 - Kata ambigu diberi satu POS utama yang ditetapkan sebagai aturan proyek.
 - Pemrosesan dilakukan dengan aturan yang dapat dibaca dan diuji.
-- Target leksikon: 500 kata umum Bahasa Indonesia.
+- Target leksikon: tepat 500 lema/kata dasar Bahasa Indonesia yang umum dipakai.
 
 ## Alur sistem
 
@@ -24,7 +24,7 @@ Gunakan Python 3.10 atau lebih baru:
 python main.py
 ```
 
-Kamus berada di `data/kamus.json` dan berisi 500 entri kata dengan 12 kategori POS. Setiap entri memiliki tepat satu label POS. Audit kamus dicatat di `docs/AUDIT_KAMUS.md`.
+Kamus berada di `data/kamus.json` dan berisi tepat 500 entri lema/kata dasar dengan 12 kategori POS. Setiap entri memiliki tepat satu label POS. Bentuk berimbuhan tidak disimpan sebagai entri; pemetaan ke lemma ditangani Morphological Analyzer. Audit kamus dicatat di `docs/AUDIT_KAMUS.md` dan `docs/AUDIT_KATA_DASAR.md`.
 
 
 ## Validasi kamus
@@ -35,7 +35,7 @@ Jalankan validator dari direktori utama repository:
 python scripts/validate_kamus.py
 ```
 
-Validator memeriksa jumlah minimal 500 entri, key JSON duplikat, format satu token per entri, huruf kecil, satu label POS yang valid, dan keterwakilan seluruh 12 kategori POS.
+Validator memeriksa jumlah tepat 500 entri, key JSON duplikat, format satu token per entri, huruf kecil, satu label POS yang valid, dan keterwakilan seluruh 12 kategori POS.
 
 Untuk menjalankan unit test:
 
@@ -105,12 +105,12 @@ python -m unittest discover -s tests -v
 Modul morphological analyzer berada di `src/morphological_analyzer.py` dan berjalan setelah lexical analyzer.
 
 Cakupan implementasi awal:
-- Memeriksa kata dasar terlebih dahulu; kata yang sudah ada di kamus tidak diubah.
+- Mencoba kandidat lemma hasil aturan imbuhan terlebih dahulu agar bentuk turunan yang telanjur ada tidak diperlakukan sebagai lemma; jika tidak cocok, menggunakan kecocokan langsung kamus.
 - Mengenali prefiks yang telah ditetapkan dalam tabel aturan, termasuk variasi prefiks nasal.
 - Mengenali sufiks `-kan`, `-i`, dan `-an`.
 - Mengenali pola konfiks awal `ke-...-an`, `pe-...-an`, `per-...-an`, dan `ber-...-an`.
 - Mencoba kombinasi prefiks dan sufiks untuk menemukan lemma.
-- Memeriksa setiap kandidat terhadap kamus; tidak menebak lemma dan tidak menambahkan bentuk turunan ke kamus.
+- Memeriksa setiap kandidat terhadap kamus; tidak menebak lemma dan tidak menambahkan bentuk turunan ke kamus. Kamus memuat tepat 500 lema.
 - Mengembalikan lemma, satu POS dari entri lemma, jenis analisis, dan aturan imbuhan yang cocok.
 - Jika tidak ada kandidat yang cocok, token tetap berstatus `unknown`.
 
