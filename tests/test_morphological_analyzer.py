@@ -283,6 +283,20 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertIsNone(hasil["lemma"])
         self.assertEqual(hasil["pos"], "unknown")
 
+    def test_memakan_dianalisis_sebagai_prefiks_mem_bukan_reduplikasi(self):
+        hasil = analisis_token_morfologi("memakan", self.kamus)
+        self.assertEqual(hasil["lemma"], "makan")
+        self.assertEqual(hasil["pos"], "verba")
+        self.assertTrue(hasil["imbuhan"])
+        self.assertIn("prefiks mem-", hasil["imbuhan"][0])
+        self.assertNotIn("reduplikasi sebagian", hasil["imbuhan"][0])
+
+    def test_meninggal_tidak_dipotong_menjadi_tinggal(self):
+        hasil = analisis_token_morfologi("meninggal", self.kamus)
+        self.assertIsNone(hasil["lemma"])
+        self.assertEqual(hasil["pos"], "unknown")
+        self.assertEqual(hasil["status"], "tidak_ditemukan")
+
     def test_reduplikasi_tidak_dipaksakan_jika_lemma_tidak_ada(self):
         item = [
             {"kata": "xyz", "token_normal": "xyz"},
