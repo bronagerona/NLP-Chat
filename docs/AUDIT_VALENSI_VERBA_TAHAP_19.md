@@ -9,10 +9,10 @@ Audit bersifat read-only terhadap kamus dan kode. Label di bawah adalah **kandid
 ## Hasil hitung ulang
 
 - Jumlah lema POS verba dalam kamus: **177**
-- Transitif/ambitransitif yang sudah tercantum: **116**
+- Transitif/ambitransitif yang sudah tercantum sebelum Batch A1: **116**
 - Intransitif yang sudah tercantum: **24**
 - Verba dengan pelengkap nominal yang ditangani khusus: **1** (`jadi`)
-- Belum terklasifikasi: **36**
+- Belum terklasifikasi sebelum Batch A1: **36**
 
 Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua set valensi Parser serta aturan `jadi`. Tidak ada perubahan pada 550 lema atau POS.
 
@@ -20,12 +20,12 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 
 | Lema | Status audit | Catatan dan contoh diagnostik |
 |---|---|---|
-| `buru` | Kandidat transitif kuat | Mengambil nomina sasaran: `Aku buru pencuri.` |
-| `buang` | Kandidat transitif kuat | Mengambil benda yang dibuang: `Aku buang sampah.` |
-| `gulung` | Kandidat transitif kuat | Mengambil benda yang digulung: `Aku gulung tikar.` |
-| `hapus` | Kandidat transitif kuat | Mengambil benda/teks yang dihapus: `Aku hapus tulisan.` |
-| `hirup` | Kandidat transitif kuat | Mengambil zat yang dihirup: `Aku hirup udara.` |
-| `hubung` | Kandidat transitif kuat | Makna mengontak pihak: `Aku hubung teman.`; perlu cek bentuk turunan yang dipakai. |
+| `buru` | Terverifikasi transitif pada cakupan parser | `Aku memburu orang.` dipetakan ke lemma `buru` dan menghasilkan S-P-O pada pipeline. |
+| `buang` | Terverifikasi transitif pada cakupan parser | `Aku membuang barang.` dipetakan ke lemma `buang` dan menghasilkan S-P-O pada pipeline. |
+| `gulung` | Terverifikasi transitif pada cakupan parser | `Aku menggulung baju.` dipetakan ke lemma `gulung` dan menghasilkan S-P-O pada pipeline. |
+| `hapus` | Terverifikasi transitif pada cakupan parser | `Aku menghapus nama.` dipetakan ke lemma `hapus` dan menghasilkan S-P-O pada pipeline. |
+| `hirup` | Ditunda — objek uji belum tersedia | Objek yang paling wajar seperti `udara` atau `asap` belum tersedia sebagai nomina di kamus; tidak dipaksakan memakai objek yang tidak sesuai makna. |
+| `hubung` | Terverifikasi transitif pada cakupan parser | `Aku menghubungi teman.` dipetakan melalui prefiks dan sufiks ke lemma `hubung`, lalu menghasilkan S-P-O. |
 | `ketik` | Kandidat transitif kuat | Mengambil teks yang diketik: `Aku ketik nama.` |
 | `kejar` | Kandidat transitif kuat | Mengambil sasaran: `Anak kejar bola.` |
 | `lipat` | Kandidat transitif kuat | Mengambil benda yang dilipat: `Aku lipat baju.` |
@@ -66,3 +66,20 @@ Jumlah diverifikasi dengan membaca kamus dan menghitung selisih terhadap kedua s
 ## Kesimpulan
 
 Dari 36 lema yang belum terklasifikasi, 17 merupakan kandidat awal transitif dengan objek nomina yang relatif jelas, dua kandidat awal intransitif, satu memerlukan pola eksistensial, dan 16 memerlukan audit pola/komplemen lebih lanjut (termasuk `bilang`). Klasifikasi ini masih berupa prioritas kerja. Tidak ada perubahan kamus, parser, grammar, semantik, atau test dalam audit ini.
+
+
+## Hasil verifikasi Batch A1
+
+Lima lema berhasil dibuktikan menerima objek melalui `parse_teks` dan bentuk berimbuhan yang dipetakan oleh Morphological Analyzer:
+
+| Lema | Contoh pipeline | Hasil |
+|---|---|---|
+| `buru` | `Aku memburu orang.` | S-P-O |
+| `buang` | `Aku membuang barang.` | S-P-O |
+| `gulung` | `Aku menggulung baju.` | S-P-O |
+| `hapus` | `Aku menghapus nama.` | S-P-O |
+| `hubung` | `Aku menghubungi teman.` | S-P-O |
+
+Setiap contoh juga diuji tanpa objek (diterima sebagai pola S-P umum) dan dengan objek `xyz` yang tidak dikenal (hasil sebagian, tanpa O). Karena parser secara umum mengizinkan predikat tanpa objek, hasil S-P tersebut **tidak cukup untuk menyebut verba ambitransitif**. Klasifikasi yang dicatat hanya bahwa kelima lema dapat menerima objek pada contoh yang diuji.
+
+CI run [46614765296](https://github.com/bronagerona/NLP-Chat/actions/runs/46614765296) lulus dengan 309 test. Jumlah daftar parser setelah Batch A1: 121 transitif/ambitransitif yang dapat menerima O, 24 intransitif, satu konstruksi khusus `jadi`, dan 31 lema belum terklasifikasi. `hirup` tetap ditunda sampai tersedia nomina objek yang cocok di kamus. Kamus tidak diubah.
