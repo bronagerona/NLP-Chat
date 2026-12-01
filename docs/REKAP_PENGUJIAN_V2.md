@@ -786,3 +786,16 @@ Audit dependensi dan hasil perubahan:
 - Dokumen kebijakan sense, spesifikasi frame, dan keputusan kontrak diberi penanda eksplisit bahwa rancangan lama merupakan arsip nonaktif. Rekap dan catatan checklist mempertahankan rujukan lama hanya untuk audit historis.
 - GitHub Actions [46690819204](https://github.com/bronagerona/NLP-Chat/actions/runs/46690819204) — completed/success pada commit `c8aa788ba76822dc8121eb5b35a0a0e2a8a9783e`: **383 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
 - Tidak ada sumber kebenaran leksikal kedua yang tersisa pada runtime atau workflow aktif. KB/Retrieval tetap tidak disentuh.
+
+
+## Uji isolasi field, invariansi makna, dan regresi penuh — 3.5.7.6
+
+- Tes loader memastikan setiap record kamus memiliki tepat tiga field: `lemma`, `pos`, `makna`; lookup lemma dan POS tetap konsisten.
+- Kata `tunggal` muncul di dalam gloss lemma `aku`, tetapi tidak ada sebagai field `lemma`; tokenizer/lexical lookup tidak menganggapnya sebagai entri kamus.
+- Uji perubahan gloss membandingkan proyeksi kamus, tokenisasi, hasil analisis leksikal/POS, dan jumlah lemma sebelum/sesudah perubahan. Semuanya tetap identik; teks gloss tidak pernah dimasukkan ke proyeksi kosakata.
+- Lexical Admission diuji dengan kandidat bermakna yang mengandung kata `tunggal`; teks makna tidak ditambahkan ke kamus atau laporan sebagai lemma.
+- Tes Semantic Interpreter/Frame memastikan makna dibaca langsung dari record dan null tidak ditebak. Tes pipeline, parser, morfologi, chatbot, dan seluruh konsumen tetap masuk suite regresi.
+- Integritas data: **550 lemma, 12 POS, 30 makna non-null, 520 makna null**. Migrasi 30 gloss telah diuji pada 3.5.7.3 sebelum artefak transisi dipensiunkan.
+- GitHub Actions [46691322618](https://github.com/bronagerona/NLP-Chat/actions/runs/46691322618) — completed/success pada commit `7772e1112740675432bd12eade88122cb759bed6`: **385 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
+- GitHub Actions [46691315211](https://github.com/bronagerona/NLP-Chat/actions/runs/46691315211) — completed/success untuk uji isolasi gloss.
+- Tidak ada perubahan isi kamus, lemma, POS, atau integrasi KB/Retrieval pada butir pengujian ini.
