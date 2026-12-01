@@ -1,10 +1,39 @@
+import ast
 import unittest
+from pathlib import Path
 
 from src.chatbot import Chatbot
 from src.chat_interface import jalankan
 
 
 class ChatbotPipelineTests(unittest.TestCase):
+
+    def test_pipeline_runtime_terisolasi_dari_knowledge_base_dan_retrieval(self):
+        modul_runtime = (
+            "main.py",
+            "src/chatbot.py",
+            "src/parser.py",
+            "src/semantic_interpreter.py",
+            "src/intent_recognition.py",
+            "src/dialog_manager.py",
+            "src/response_generator.py",
+        )
+        modul_terlarang = {"knowledge_base", "knowledge_retrieval"}
+        for nama_file in modul_runtime:
+            with self.subTest(modul=nama_file):
+                sumber = Path(nama_file).read_text(encoding="utf-8")
+                pohon = ast.parse(sumber, filename=nama_file)
+                impor = []
+                for node in ast.walk(pohon):
+                    if isinstance(node, ast.Import):
+                        impor.extend(alias.name.split(".")[-1] for alias in node.names)
+                    elif isinstance(node, ast.ImportFrom) and node.module:
+                        impor.append(node.module.split(".")[-1])
+                self.assertTrue(
+                    modul_terlarang.isdisjoint(impor),
+                    f"{nama_file} tidak boleh mengimpor Knowledge Base/Retrieval",
+                )
+
     def test_sapaan_menghasilkan_respons(self):
         bot = Chatbot()
         hasil = bot.kirim("Halo")
