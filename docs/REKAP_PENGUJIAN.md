@@ -42,7 +42,7 @@ Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Ca
 | 16 — Penguatan mesin percakapan NLP | Realisasi hubungan antarklausa, negasi klausa, dan isolasi Knowledge Base | `test_response_generator.py` (1), `test_chatbot.py` (3) | **4** |
 | 17 — Pengujian Percakapan Bebas | Validasi korpus, eksekusi giliran, respons, konteks, dan rujukan | `test_free_conversation.py` (4), `test_response_generator.py` (1 regresi negasi) | **5** |
 | 18 — Pengembangan lanjutan percakapan | Tambahan uji pola pertanyaan, semantik, konteks, korpus, generator komposisional, dan integrasi Chatbot | Tambahan lintas file: Parser (8), Semantic Interpreter (5), Dialog Manager (5), Response Generator (2), Chatbot (8), korpus percakapan bebas (2) | **30** |
-| 19 — Pendalaman valensi verba | Uji valensi dan konstruksi khusus Batch A, B, C1, C2, dan C3 pada Parser | Tambahan `test_parser.py` (14) dan `test_semantic_interpreter.py` (1) setelah baseline Tahap 18 | **15** |
+| 19 — Pendalaman valensi verba | Uji valensi dan konstruksi khusus Batch A, B, C1, C2, dan C3 pada Parser serta Semantic Interpreter | Tambahan `test_parser.py` (14) dan `test_semantic_interpreter.py` (1) setelah baseline Tahap 18 | **15** |
 | | **TOTAL** | **19 file pengujian** | **323** |
 
 ### Ringkasan per tahap
@@ -66,7 +66,7 @@ Snapshot ini menggantikan snapshot 278 test di bagian tabel utama sebelumnya. Ca
 - Tahap 16: 4
 - Tahap 17: 5
 - Tahap 18 — Pengembangan lanjutan percakapan: 30
-- Tahap 19 — Pendalaman valensi verba: 10
+- Tahap 19 — Pendalaman valensi verba: 15
 
 **Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 + 5 + 30 + 15 = 323 test method.**
 
