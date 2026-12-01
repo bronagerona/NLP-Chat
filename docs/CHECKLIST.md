@@ -399,6 +399,7 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
   - [x] Pastikan setiap klasifikasi valensi ditopang contoh positif dan kontrol negatif; jangan menyamakan S-P yang diterima parser dengan bukti ambitransitif tanpa analisis leksikal.
   - Hasil Batch A: 16 dari 17 kandidat dapat menerima objek pada contoh pipeline dan ditambahkan ke daftar parser. `hirup` ditunda karena nomina objek yang cocok belum tersedia di kamus. Penerimaan S-P tidak dipakai untuk klaim ambitransitif.
   - Kriteria: hanya lemma yang lulus pengujian positif/negatif ditambahkan ke daftar eksplisit Parser; kandidat yang tidak terbukti tetap ditunda; tidak ada perubahan kamus.
+- [ ] Koreksi ekspektasi uji morfologi Batch B agar menerima label aturan gabungan prefiks dan sufiks yang memang dikembalikan analyzer; tidak mengubah aturan morfologi.
 - [ ] **Audit Batch B kandidat `terbang` dan `jumpa`.** Uji bentuk dasar dan bentuk turunan/berimbuhan untuk membedakan valensi lema dasar dari perubahan valensi akibat derivasi.
   - Kriteria: uji S-P, frasa preposisional, objek langsung, dan bentuk turunan seperti `menerbangkan`/`berjumpa`; jangan masukkan ke daftar intransitif jika pola turunan mengubah valensi atau bukti masih ambigu. Catat batas dukungan dan pertahankan kamus.
 
