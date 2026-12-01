@@ -40,7 +40,7 @@ def _object_tanpa_duplikat(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return hasil
 
 
-def validasi_data(data: Any, minimal_kata: int = 500) -> list[str]:
+def validasi_data(data: Any, minimal_kata: int = 500, jumlah_kata: int | None = 500) -> list[str]:
     """Kembalikan daftar masalah; daftar kosong berarti data valid."""
     masalah: list[str] = []
 
@@ -50,6 +50,10 @@ def validasi_data(data: Any, minimal_kata: int = 500) -> list[str]:
     if len(data) < minimal_kata:
         masalah.append(
             f"Jumlah kata kurang: ditemukan {len(data)}, minimal {minimal_kata}."
+        )
+    if jumlah_kata is not None and len(data) != jumlah_kata:
+        masalah.append(
+            f"Jumlah kata harus tepat {jumlah_kata}: ditemukan {len(data)}."
         )
 
     for kata, pos in data.items():
@@ -80,7 +84,9 @@ def validasi_data(data: Any, minimal_kata: int = 500) -> list[str]:
     return masalah
 
 
-def muat_dan_validasi(path: Path, minimal_kata: int = 500) -> tuple[dict, list[str]]:
+def muat_dan_validasi(
+    path: Path, minimal_kata: int = 500, jumlah_kata: int | None = 500
+) -> tuple[dict, list[str]]:
     try:
         with path.open("r", encoding="utf-8") as file:
             data = json.load(file, object_pairs_hook=_object_tanpa_duplikat)
@@ -91,7 +97,7 @@ def muat_dan_validasi(path: Path, minimal_kata: int = 500) -> tuple[dict, list[s
     except DuplicateKeyError as error:
         return {}, [str(error)]
 
-    return data if isinstance(data, dict) else {}, validasi_data(data, minimal_kata)
+    return data if isinstance(data, dict) else {}, validasi_data(data, minimal_kata, jumlah_kata)
 
 
 def main() -> int:
@@ -108,9 +114,15 @@ def main() -> int:
         default=500,
         help="Jumlah minimal entri kata (default: 500).",
     )
+    parser.add_argument(
+        "--jumlah-kata",
+        type=int,
+        default=500,
+        help="Jumlah entri yang diwajibkan (default: tepat 500).",
+    )
     args = parser.parse_args()
 
-    data, masalah = muat_dan_validasi(args.file, args.min_kata)
+    data, masalah = muat_dan_validasi(args.file, args.min_kata, args.jumlah_kata)
     if masalah:
         print("VALIDASI GAGAL:")
         for nomor, pesan in enumerate(masalah, start=1):
