@@ -33,10 +33,11 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertEqual(hasil["lemma"], "baca")
         self.assertEqual(hasil["jenis"], "kata_berimbuhan")
 
-    def test_prefiks_mem_dengan_peluluhan(self):
+    def test_prefiks_mem_dengan_konsonan_dasar_tetap(self):
         hasil = analisis_token_morfologi("membaca", self.kamus)
         self.assertEqual(hasil["lemma"], "baca")
-        self.assertIn("peluluhan", hasil["imbuhan"][0])
+        self.assertIn("prefiks mem-", hasil["imbuhan"][0])
+        self.assertNotIn("peluluhan", hasil["imbuhan"][0])
 
     def test_prefiks_men_dengan_peluluhan(self):
         hasil = analisis_token_morfologi("menulis", self.kamus)
