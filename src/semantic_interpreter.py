@@ -41,7 +41,18 @@ def _pos(item):
     return item.get("pos", [])
 
 
-def _peran(item):
+def _makna_untuk_lemmas(lemmas, poses, kamus_records=None):
+    """Ambil makna langsung dari record lemma; tidak melakukan pemilihan sense."""
+    hasil = []
+    records = kamus_records if isinstance(kamus_records, Mapping) else {}
+    for lemma, pos in zip(lemmas, poses):
+        record = records.get(lemma)
+        makna = record.get("makna") if isinstance(record, Mapping) and record.get("pos") == pos else None
+        hasil.append(makna if isinstance(makna, str) and makna.strip() else None)
+    return hasil
+
+
+def _peran(item, kamus_records=None):
     if item is None:
         return None
     lemmas = _lemmas(item)
@@ -57,6 +68,7 @@ def _peran(item):
         "lemma": lemmas,
         "kata": list(item.get("kata", [])),
         "jenis": jenis,
+        "makna": _makna_untuk_lemmas(lemmas, pos, kamus_records),
     }
     if pronominal:
         hasil["status_rujukan"] = "belum_ditentukan"
@@ -67,7 +79,7 @@ def _peran(item):
     return hasil
 
 
-def _analisis_predikat(item):
+def _analisis_predikat(item, kamus_records=None):
     lemmas = _lemmas(item)
     pos = _pos(item)
     negasi = [lemma for lemma in lemmas if lemma in _NEGASI]
@@ -97,10 +109,11 @@ def _analisis_predikat(item):
         "kategori": kategori,
         "polaritas": polaritas,
         "negasi": negasi,
+        "makna": _makna_untuk_lemmas(inti, pos_inti, kamus_records),
     }
 
 
-def _keterangan(item):
+def _keterangan(item, kamus_records=None):
     if item is None:
         return []
     lemmas = _lemmas(item)
@@ -127,10 +140,11 @@ def _keterangan(item):
         "lemma": lemmas,
         "jenis": jenis,
         "kata": list(item.get("kata", [])),
+        "makna": _makna_untuk_lemmas(lemmas, pos, kamus_records),
     }]
 
 
-def interpretasi_semantik(hasil_parser):
+def interpretasi_semantik(hasil_parser, kamus_records=None):
     """Ubah struktur parser menjadi frame semantik tanpa menebak konteks."""
     _validasi_parser(hasil_parser)
     status_parser = hasil_parser["status"]
@@ -151,7 +165,7 @@ def interpretasi_semantik(hasil_parser):
                 "pola": klausa.get("pola"),
                 "jenis_kalimat": "deklaratif",
                 "unsur": klausa.get("unsur", []),
-            })
+            }, kamus_records=kamus_records)
             klausa_semantik.append({
                 "konjungsi": klausa.get("konjungsi"),
                 "hubungan": klausa.get("hubungan"),
@@ -176,7 +190,7 @@ def interpretasi_semantik(hasil_parser):
         subjek, objek = agen, subjek
     pelengkap = _unsur(hasil_parser, "Pel")
     keterangan = _unsur(hasil_parser, "K")
-    analisis_p = _analisis_predikat(predikat) if predikat else None
+    analisis_p = _analisis_predikat(predikat, kamus_records) if predikat else None
     jenis_kalimat = hasil_parser.get("jenis_kalimat")
     pertanyaan = jenis_kalimat in {
         "pertanyaan_subjek", "pertanyaan_objek",
@@ -205,11 +219,11 @@ def interpretasi_semantik(hasil_parser):
                 "permohonan", "ajakan",
             } else "pernyataan"
         ),
-        "pelaku": _peran(subjek),
+        "pelaku": _peran(subjek, kamus_records),
         "predikat": analisis_p,
-        "objek": _peran(objek),
-        "pelengkap": _peran(pelengkap),
-        "keterangan": _keterangan(keterangan),
+        "objek": _peran(objek, kamus_records),
+        "pelengkap": _peran(pelengkap, kamus_records),
+        "keterangan": _keterangan(keterangan, kamus_records),
     }
     if target:
         makna["target_pertanyaan"] = target
