@@ -252,8 +252,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 9 terisi serta jumlah total 480/70; CI memvalidasi 550 lemma/12 POS.
       - CI kode: [46695361872](https://github.com/bronagerona/NLP-Chat/actions/runs/46695361872) — completed/success; 386 tes lulus, 0 gagal.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 9 — 3.5.8.9”.
-    - [ ] 3.5.8.10 Isi makna untuk entri 481–530.
-      - Kriteria: 50 makna baru; total 530 terisi dan 20 null; tidak ada perubahan lemma/POS/order.
+    - [x] 3.5.8.10 Isi makna untuk entri 481–530.
+      - Kriteria terpenuhi: 50 makna baru; total 530 terisi dan 20 null; tidak ada perubahan lemma/POS/order.
+      - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 10 terisi serta jumlah total 530/20; CI memvalidasi 550 lemma/12 POS.
+      - CI kode: [46695678929](https://github.com/bronagerona/NLP-Chat/actions/runs/46695678929) — completed/success; 386 tes lulus, 0 gagal.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 10 — 3.5.8.10”.
     - [ ] 3.5.8.11 Isi makna untuk entri 531–550.
       - Kriteria: 20 makna terakhir; total 550 terisi dan 0 null; seluruh 550 lemma tetap unik dan 12 POS terjaga.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
