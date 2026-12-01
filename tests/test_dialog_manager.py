@@ -114,6 +114,32 @@ class TestDialogManager(unittest.TestCase):
         self.assertEqual(lanjut["konteks_terkait"]["topik"], ["makan"])
         self.assertEqual(lanjut["konteks_terkait"]["pelaku"]["kata"], ["Budi"])
 
+    def test_topik_tidak_melompati_giliran_perantara(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        sela = kelola_dialog(awal["konteks"], "Terima kasih")
+        self.assertIsNone(sela["konteks"]["topik_aktif"])
+
+        lanjut = kelola_dialog(sela["konteks"], "Kenapa?", intent="pertanyaan")
+        self.assertIsNone(lanjut["konteks_terkait"])
+
+    def test_pertanyaan_lengkap_tidak_mewarisi_topik_lama(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        lanjut = kelola_dialog(awal["konteks"], "Mengapa kamu tidur?", {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pertanyaan",
+                "pelaku": {"jenis": "entitas_nominal", "lemma": ["kamu"], "kata": ["kamu"]},
+                "predikat": {"lemma": ["tidur"]},
+                "objek": None,
+            },
+        }, "pertanyaan")
+        self.assertIsNone(lanjut["konteks_terkait"])
+        self.assertEqual(lanjut["konteks"]["topik_aktif"], ["tidur"])
+
     def test_status_semantik_sebagian_perlu_klarifikasi(self):
         hasil = kelola_dialog(konteks_baru(), "Aku ...", semantik(status="sebagian"))
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
