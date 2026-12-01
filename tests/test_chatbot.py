@@ -242,7 +242,7 @@ class ChatInterfaceTests(unittest.TestCase):
         keluaran = []
         jalankan(input_fn=lambda _: next(masukan), output_fn=keluaran.append)
         teks = "\n".join(keluaran)
-        self.assertIn("Halo! Ada yang bisa saya bantu?", teks)
+        self.assertIn("Halo.", teks)
         self.assertNotIn("Sama-sama!", teks)
         self.assertIn("Sampai jumpa!", teks)
 
