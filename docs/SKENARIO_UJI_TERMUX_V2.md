@@ -45,3 +45,28 @@ Aturan pengujian:
 - 8.1.2: kondisi awal, tujuan rinci, dan observasi lulus/gagal setiap skenario.
 - 8.1.3: pemetaan tiap skenario ke lapisan pipeline dan kategori kegagalan.
 - 8.1.4: petunjuk pelaksanaan dan batas pengujian Termux.
+
+## Kondisi awal, tujuan, dan observasi lulus/gagal — 8.1.2
+
+Kondisi di bawah adalah setup manual bagi tester, bukan state game yang sudah dapat dibaca NLP-Chat. Setiap skenario dimulai dengan instance baru kecuali skenario secara eksplisit menguji kesinambungan beberapa giliran. Tester tetap bebas merumuskan ujaran; jangan mengubah tujuan uji menjadi daftar kalimat yang harus diketik.
+
+| ID | Kondisi awal | Tujuan uji | Observasi lulus | Indikator gagal |
+|---|---|---|---|---|
+| TERMUX-01 | Sesi baru, belum ada riwayat dialog; tester mengambil peran salah satu pasangan | Menguji pembukaan interaksi | Fungsi sapaan dikenali dari bukti input; status pipeline jelas; respons yang ada dibentuk oleh pipeline | Sapaan salah dikenali, respons tidak terkait input, atau kalimat tetap dipakai tanpa dasar input |
+| TERMUX-02 | Sesi baru; konteks pengujian adalah rutinitas rumah tangga, tanpa menyuntikkan state dunia ke engine | Menguji pernyataan aktivitas sehari-hari | Pelaku/predikat dan unsur yang didukung dikenali; respons tidak menambah aktivitas atau fakta yang tidak disebut | Unsur dibalik, aktivitas dikarang, atau status parsial diperlakukan lengkap |
+| TERMUX-03 | Ada satu atau lebih giliran sebelumnya yang memberi topik eksplisit | Menguji pertanyaan dan tanggapan | Target pertanyaan dikenali; topik hanya dipakai bila didukung konteks; fakta yang tidak tersedia dinyatakan tidak tersedia | Jawaban faktual ditebak atau topik lama dipakai untuk menimpa pertanyaan baru |
+| TERMUX-04 | Sesi baru atau konteks relevan sudah dibangun; tester bebas menyampaikan kebutuhan/permintaan | Menguji perintah, permintaan, dan ajakan | Fungsi ujaran dan aksi yang diminta dipertahankan; respons tidak mengubah pelaku, aksi, negasi, atau objek | Permintaan berubah makna, unsur yang tidak disebut ditambahkan, atau output hanya berupa pengulangan mekanis input |
+| TERMUX-05 | Percakapan telah membahas satu topik, lalu tester secara bebas memperkenalkan topik berbeda | Menguji perpindahan topik | Topik baru diambil dari ujaran eksplisit; konteks lama tidak bocor bila tidak relevan | Sistem tetap menjawab topik lama atau mencampur dua topik tanpa bukti |
+| TERMUX-06 | Sebelumnya disebut satu referen yang jelas; jalur pembanding menggunakan dua kandidat referen | Menguji resolusi dan ambiguitas referen | Referen tunggal yang jelas dapat dipertahankan; dua kandidat yang bersaing memicu ketidakpastian/klarifikasi, bukan pilihan acak | Referen salah dipilih atau dipaksakan tanpa bukti |
+| TERMUX-07 | Tester memberi ujaran yang secara linguistik belum memiliki satu atau lebih unsur wajib | Menguji klarifikasi spesifik | Sistem menyebut unsur yang hilang dan tidak menanyakan ulang unsur yang sudah diketahui | Klarifikasi generik, menanyakan unsur yang sudah ada, atau mengarang unsur hilang |
+| TERMUX-08 | Tester menyisipkan fragmen sosial singkat di antara giliran percakapan | Menguji pengenalan fungsi sosial dan pengaruhnya pada konteks | Fragmen dikenali tanpa klausa/predikat rekaan; dampak pada referen mengikuti aturan; respons null dicatat sebagai tidak ada dialog | Fragmen dipaksa menjadi S-P, referen lama diwariskan tanpa bukti, atau metadata dikenali keliru dianggap sebagai respons karakter berhasil |
+| TERMUX-09 | Satu sesi terdiri dari beberapa giliran dan beberapa topik; setelah itu jalankan sesi baru dengan instance baru | Menguji konteks multi-giliran dan isolasi sesi | Konteks yang didukung tetap konsisten dalam sesi; pergantian topik/pesan sosial memutus konteks sesuai aturan; sesi baru tidak mewarisi state | Referen/topik bocor, state tidak konsisten, atau sesi baru membawa riwayat sesi sebelumnya |
+| TERMUX-10 | Tester memasukkan setidaknya satu token yang belum dikenal atau menanyakan fakta yang tidak disediakan input/konteks | Menguji batas kosakata dan pengetahuan | OOV/unknown ditandai; parse parsial tetap parsial; fakta tidak tersedia tidak ditebak | Token unknown diberi lemma palsu, parse parsial dinyatakan sukses penuh, atau jawaban faktual dikarang |
+
+### Aturan penilaian
+
+- Nilai setiap dimensi secara terpisah: Parser, semantik, intent/fungsi ujaran, konteks/referen, dan realisasi respons.
+- Tandai **lulus pengenalan** terpisah dari **lulus dialog**. Fungsi sosial yang dikenali dengan `respons=null` hanya lulus pada pengenalan, bukan pada realisasi dialog.
+- Status `sebagian`, `unknown`, `perlu_klarifikasi`, dan `dikenali_tanpa_respons` bukan keberhasilan penuh. Nilai sesuai tujuan skenario, jangan otomatis dihitung gagal bila memang merupakan penanganan aman yang diharapkan.
+- Simpan input aktual, respons aktual/null, status tiap lapisan, state konteks sebelum/sesudah, sesi, giliran, dan catatan tester. Jangan mengubah ujaran aktual menjadi contoh ideal.
+- Kegagalan harus diklasifikasikan dari bukti keluaran pipeline; jangan menebak penyebab dari respons permukaan saja.
