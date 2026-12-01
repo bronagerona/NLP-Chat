@@ -26,6 +26,44 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertEqual(hasil["pos"], "verba")
         self.assertEqual(hasil["jenis"], "kata_dasar")
 
+    def test_seluruh_lemma_kamus_dipertahankan_sebagai_kata_dasar(self):
+        for kata, pos in self.kamus.items():
+            with self.subTest(kata=kata):
+                hasil = analisis_token_morfologi(kata, self.kamus)
+                self.assertEqual(hasil["lemma"], kata)
+                self.assertEqual(hasil["pos"], pos)
+                self.assertEqual(hasil["jenis"], "kata_dasar")
+                self.assertEqual(hasil["imbuhan"], [])
+
+    def test_kata_mandiri_yang_mirip_bentuk_berimbuhan_tidak_dipotong(self):
+        kasus = {
+            "sehingga": "sehingga",
+            "sebelum": "sebelum",
+            "mengapa": "mengapa",
+            "berapa": "berapa",
+            "selama": "selama",
+            "sepuluh": "sepuluh",
+            "sebelas": "sebelas",
+            "seratus": "seratus",
+            "selalu": "selalu",
+            "perlahan": "perlahan",
+            "bersih": "bersih",
+            "tuai": "tuai",
+        }
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["jenis"], "kata_dasar")
+                self.assertEqual(hasil["imbuhan"], [])
+
+    def test_bentuk_palsu_tidak_dipaksakan_menjadi_lemma(self):
+        for bentuk in ("sexyz", "memxyz", "bukuanxyz", "berxyzkan"):
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertIsNone(hasil["lemma"])
+                self.assertEqual(hasil["pos"], "unknown")
+
     def test_bentuk_turunan_tidak_disimpan_di_kamus_dan_dikembalikan_ke_lemma(self):
         self.assertNotIn("membaca", self.kamus)
         hasil = analisis_token_morfologi("membaca", self.kamus)
