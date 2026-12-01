@@ -24,15 +24,25 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
         ids = [record["id"] for record in GOLD["records"]]
         self.assertEqual(len(ids), len(set(ids)))
 
-    def test_setiap_teks_gold_berasal_dari_korpus_percakapan(self):
-        teks_korpus = {
-            giliran["teks"]
-            for sesi in KORPUS["sesi"]
-            for giliran in sesi["giliran"]
-        }
+    def test_setiap_record_cocok_dengan_sesi_giliran_dan_riwayat_sumber(self):
+        pairs = set()
         for record in GOLD["records"]:
             with self.subTest(record=record["id"]):
-                self.assertIn(record["text"], teks_korpus)
+                sesi = next(item for item in KORPUS["sesi"] if item["id"] == record["session_id"])
+                nomor = record["turn_id"]
+                self.assertGreaterEqual(nomor, 1)
+                self.assertLessEqual(nomor, len(sesi["giliran"]))
+                self.assertEqual(record["text"], sesi["giliran"][nomor - 1]["teks"])
+                self.assertEqual(record["history"], [item["teks"] for item in sesi["giliran"][:nomor - 1]])
+                pair = (record["session_id"], nomor)
+                self.assertNotIn(pair, pairs)
+                pairs.add(pair)
+        expected_pairs = {
+            (sesi["id"], nomor)
+            for sesi in KORPUS["sesi"]
+            for nomor, _ in enumerate(sesi["giliran"], start=1)
+        }
+        self.assertEqual(pairs, expected_pairs)
 
     def test_status_dan_fungsi_sintaksis_gold_cocok_dengan_parser(self):
         for record in GOLD["records"]:
@@ -150,6 +160,23 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
         self.assertEqual(resolved, {"status": "resolved", "entity_id": "e1"})
         self.assertEqual(ambiguous, {"status": "ambiguous", "entity_id": None})
         self.assertEqual(len(by_id["gold_006"]["uncertainty"][-3]["candidates"]), 2)
+
+
+    def test_perluasan_gold_mencakup_seluruh_22_giliran_korpus(self):
+        self.assertEqual(len(KORPUS["sesi"]), 9)
+        self.assertEqual(sum(len(s["giliran"]) for s in KORPUS["sesi"]), 22)
+        self.assertEqual(len(GOLD["records"]), 22)
+        self.assertEqual(GOLD["coverage_summary"]["not_yet_annotated_pairs"], [])
+
+    def test_record_perluasan_tidak_mengklaim_struktur_parser_yang_belum_diverifikasi(self):
+        for record in GOLD["records"]:
+            observation = record["parser_observation"]
+            if not observation.get("verified_by_parser_test"):
+                self.assertIsNone(observation["functions"])
+                self.assertIsNone(record["target_frame_v2"]["provenance"]["parser_functions"])
+                self.assertIn("belum diverifikasi", observation["verification"])
+            self.assertIsInstance(record["expected"]["response_criteria"], list)
+            self.assertTrue(record["expected"]["response_criteria"])
 
 
 if __name__ == "__main__":
