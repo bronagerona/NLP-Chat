@@ -11,6 +11,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.dictionary_loader_v2 import muat_record_kamus, proyeksi_lemma_pos
 from src.lexical_analyzer import analisis_token
 from src.morphological_analyzer import analisis_token_morfologi
 from src.parser import parse_teks
@@ -149,8 +150,8 @@ def main() -> int:
     args = parser.parse_args()
     with args.calon.open(encoding="utf-8") as file:
         calon = json.load(file)
-    with args.kamus.open(encoding="utf-8") as file:
-        kamus = json.load(file)
+    kamus_records = muat_record_kamus(args.kamus)
+    kamus = proyeksi_lemma_pos(kamus_records)
     laporan = evaluasi_integrasi(calon, kamus)
     teks = json.dumps(laporan, ensure_ascii=False, indent=2)
     print(teks)
