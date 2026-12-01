@@ -545,8 +545,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 8.1.2 Definisikan kondisi awal, tujuan uji, dan observasi lulus/gagal setiap skenario.
     - Kriteria: skenario menyebut konteks karakter/dunia dan perilaku bahasa yang dievaluasi; tidak menetapkan kalimat atau balasan yang harus diucapkan.
     - Bukti: seluruh 10 skenario memiliki kondisi awal, tujuan, indikator lulus/gagal; penilaian Parser, semantik, intent, konteks, dan realisasi dipisah. Respons null tidak dinilai sebagai dialog berhasil. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.2. Masih berupa protokol, belum hasil Termux.
-  - [ ] 8.1.3 Petakan skenario ke lapisan pipeline dan jenis kegagalan.
+  - [x] 8.1.3 Petakan skenario ke lapisan pipeline dan jenis kegagalan.
     - Kriteria: tiap skenario dapat membedakan masalah tokenisasi/morfologi, Parser, semantik, konteks, dan realisasi; OOV/unknown diberi label eksplisit.
+    - Bukti: 10 skenario dipetakan ke seluruh lapisan pipeline dan 9 kategori kegagalan (termasuk kontrak/integrasi); penyebab hanya ditetapkan dari bukti aktual. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.3.
   - [ ] 8.1.4 Dokumentasikan matriks dan batas pengujian Termux.
     - Kriteria: skenario dapat dijalankan interaktif dengan input bebas; tidak ada dialog bank, skrip percakapan, template, atau fallback kalimat siap pakai.
 - [ ] 8.2 Audit dan siapkan cara menjalankan NLP-Chat secara interaktif di Termux setelah CI kode terkait lulus.
