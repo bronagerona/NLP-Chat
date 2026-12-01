@@ -465,3 +465,32 @@ Dataset tetap draf, belum ada adjudikasi dua anotator. Tes lokal tidak dijalanka
 - Tes lokal pada lingkungan kerja ini tidak dijalankan; hasil lokal tidak diklaim.
 
 **Penutupan 3.1:** subbutir 3.1.1–3.1.4 dan induk 3.1 dicentang setelah laporan audit tersedia dan CI berhasil. Runtime dan kamus tidak berubah. Checkbox kosong pertama berikutnya tetap harus diverifikasi dari checklist GitHub sebelum pekerjaan selanjutnya.
+
+
+## Implementasi pemisahan fungsi sintaksis, peran semantik, dan rujukan — butir 3.2
+
+**Tanggal:** 2026-12-01  
+**Status:** adapter frame v2 aditif tersedia; kontrak Semantic Interpreter v1 tetap dipertahankan.
+
+### Implementasi
+
+- Modul baru `src/semantic_frame_v2.py` menyediakan `interpretasi_frame_v2(hasil_parser)`; fungsi legacy `interpretasi_semantik()` tidak diubah dan tidak diganti.
+- Setiap mention argumen/adjunct menyimpan `syntax_function` asal Parser secara eksplisit dan terpisah dari `semantic_role`, `semantic_role_status`, serta `semantic_role_candidates`.
+- S dan O tidak otomatis diberi agent/theme/patient. Tanpa sense verified dan bukti konstruksi memadai, role tetap null dengan status `undetermined`.
+- S pada konstruksi eksistensial hanya diberi `existent` karena Parser secara eksplisit menandai `jenis_kalimat=eksistensial`.
+- Rujukan dipisahkan: mention non-pronominal yang tampak eksplisit mendapat status `explicit`; pronomina tetap `unresolved`; `entity_id` selalu null karena adapter tidak menjalankan resolusi lintas giliran.
+- Pasif mempertahankan fungsi S dan A serta fitur voice pasif; tidak menormalisasi S/A menjadi slot pelaku/objek.
+- Parse status dan semantic status independen. Parse dapat `complete` sementara semantic status `partial` karena sense/role belum terbukti.
+- Keluaran Parser v1 belum menyediakan unknown token terstruktur atau span/token index. Adapter tidak mengarangnya: `unknown_tokens=[]`, span/index null, dan alasan parsial dicatat sebagai uncertainty.
+- Keluaran dua klausa dipertahankan dengan ID lokal dan relasi terarah yang ditautkan ke konjungsi/hubungan Parser.
+- Tidak ada perubahan kamus (550 lema/12 POS), data sense, KB/Retrieval, Parser, Dialog Manager, Response Generator, atau runtime chatbot utama. Adapter belum dipasang sebagai pengganti output pipeline; migrasi konsumen berada pada butir berikutnya.
+
+### Tes dan CI
+
+- File tes baru: `tests/test_semantic_frame_v2.py` (9 tes).
+- Cakupan: pemisahan syntax/role, rujukan eksplisit vs pronominal, konstruksi eksistensial, pasif, parse partial dengan/tanpa struktur, unknown yang tidak dapat dipulihkan dari alasan teks, relasi klausa majemuk, unavailable, dan kompatibilitas API legacy.
+- Percobaan CI pertama [46663669374](https://github.com/bronagerona/NLP-Chat/actions/runs/46663669374) gagal pada tiga asumsi tes yang tidak sesuai cakupan Parser (nama diri belum didukung dan unknown pada contoh korpus tidak menyisakan struktur). Kasus tes dikoreksi agar memakai konstruksi yang didukung dan fixture parsial eksplisit; kegagalan awal tidak disembunyikan.
+- CI final [46663800442](https://github.com/bronagerona/NLP-Chat/actions/runs/46663800442) completed/success: **352 tes lulus, 0 gagal, 0 skip**; validasi leksikon sukses.
+- Tes lokal tidak dijalankan pada lingkungan kerja ini.
+
+**Penutupan 3.2:** subbutir 3.2.1–3.2.3 dan induk 3.2 dicentang setelah adapter, tes, dan CI final tersedia. Ini implementasi adapter konservatif, bukan klaim bahwa sense atau rujukan lintas giliran telah diselesaikan.
