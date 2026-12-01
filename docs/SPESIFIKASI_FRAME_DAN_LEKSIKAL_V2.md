@@ -4,6 +4,22 @@
 **Dasar:** keputusan checklist 1.1–1.5 dan dokumen audit/keputusan yang dirujuk di bawah.  
 **Batas:** persetujuan spesifikasi ini bukan izin untuk mengubah runtime, kamus, atau data sense sekarang. Implementasi hanya dilakukan sesuai antrean berikutnya setelah bagian evaluasi gold (bagian 2 checklist) diselesaikan.
 
+
+## Addendum koreksi kebijakan makna leksikal — 2026-12-01
+
+Bagian ini **menggantikan seluruh ketentuan terdahulu yang bertentangan tentang multi-sense dan verifikasi sense**. Ketentuan lain tentang semantic role, sintaksis, klausa, dan rujukan tetap berlaku.
+
+1. Satu lemma kanonis memiliki tepat satu POS dan tepat satu makna utama.
+2. Makna utama adalah pemakaian yang paling lazim dan berguna dalam percakapan Bahasa Indonesia. Makna sekunder, homonim paralel, dan kandidat sense tidak dimodelkan.
+3. Data leksikal memakai satu objek `sense` per record, bukan array `senses[]`.
+4. Predicate frame memakai `sense_id`, `sense_status` (`selected` atau `undetermined`), dan `sense_gloss`. Field `sense_candidates` dihapus. Status `ambiguous` tetap dapat dipakai untuk semantic role/reference bila memang ada beberapa analisis, tetapi tidak untuk persaingan antar-sense.
+5. Sense diambil langsung berdasarkan lemma dan POS kanonis. `undetermined` hanya berarti data makna utama belum tersedia atau token tidak dapat dipetakan, bukan karena beberapa sense bersaing.
+6. Gloss disusun sebagai rumusan editorial internal. Pengisian tidak mewajibkan KBBI, korpus, sumber eksternal, evidence_refs, atau status verified.
+7. `data/kamus.json` tidak berubah: tetap 550 lemma dan 12 POS. Dataset makna tetap terpisah dan bukan Knowledge Base/Retrieval.
+8. Contoh, skenario, tabel, dan aturan multi-sense di bagian lama dokumen ini dinyatakan superseded dan tidak boleh digunakan sebagai kontrak implementasi setelah addendum ini.
+
+Kontrak data normatif terbaru berada pada `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md`, schema v2 pada `schemas/semantik_leksikal_v2.schema.json`, dan validator pada `scripts/validate_lexical_semantics.py`.
+
 ## 1. Hierarki dan tujuan
 
 Dokumen ini menjadi acuan normatif tunggal untuk struktur frame v2 dan format data semantik leksikal. Draf sebelumnya `RANCANGAN_FRAME_SEMANTIK_V2.md` tetap sebagai riwayat proses desain; bila ada contoh/istilah berbeda, dokumen spesifikasi ini yang berlaku.
