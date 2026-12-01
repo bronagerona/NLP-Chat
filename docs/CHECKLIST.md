@@ -171,10 +171,11 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Audit valensi `nyanyi` sebagai verba ambitransitif; uji S-P dan S-P-O dengan `lagu`, termasuk `menyanyi` dan `menyanyikan` melalui pipeline setelah perbaikan pemetaan morfologi dasar `ny-`.
 - [x] Audit valensi `main` sebagai verba ambitransitif; uji S-P dan S-P-O dengan `bola`, bentuk `bermain`, serta `mempermainkan orang` melalui pipeline, tanpa mengubah kamus atau POS.
 - [x] Audit valensi `parkir` sebagai verba ambitransitif; uji `Dia parkir mobil.`, `Dia parkir di rumah.`, dan bentuk berimbuhan `Dia memarkir mobil.` melalui pipeline, tanpa mengubah kamus atau POS.
+- [x] Jalankan seluruh regresi setelah audit valensi `nyanyi` dan `main`; 176 test lulus pada CI.
 
 **Titik akhir Tahap 8:** Tahap ini baru dapat dinyatakan selesai setelah seluruh pola Grammar Rules yang disepakati memiliki pengujian, daftar valensi yang sudah diklasifikasikan telah diuji melalui pipeline, verba yang belum memiliki bukti tetap ditandai belum terklasifikasi atau ditunda secara eksplisit, seluruh pengujian regresi lulus, dan `docs/REKAP_PENGUJIAN.md` mencatat snapshot CI terbaru yang sama dengan status checklist.
 
-**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; audit `nyanyi`, `main`, dan `parkir` telah selesai sebagai verba ambitransitif. Tahap 8 masih berlangsung.**
+**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: Tahap 8 selesai.** Seluruh pola yang disepakati, audit valensi, korpus uji pipeline, dan regresi telah diimplementasikan serta lulus CI. Sebanyak 22 verba yang belum memiliki bukti valensi tetap ditandai belum diklasifikasikan dan tidak diberi objek secara otomatis.
 
 ## Persiapan sebelum Tahap 9 — Penerimaan Entri Kamus (Lexicon Admission)
 
