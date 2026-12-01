@@ -23,7 +23,8 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 - [x] Buat peta pengembangan v2 yang tidak bergantung pada nomor tahap.
 - [x] Pisahkan daftar pekerjaan sistem dari rekap hasil pengujian.
 - [x] Lakukan baseline ulang atas branch `main`: commit, jumlah test method aktual, jumlah test yang dieksekusi, dan status CI terbaru.
-- [ ] Cocokkan seluruh butir v2 dengan implementasi aktual sebelum mulai mengubah kode.
+- [x] Cocokkan seluruh butir v2 dengan implementasi aktual melalui audit baca-saja; temuan dan batas audit dicatat dalam `docs/AUDIT_PENGEMBANGAN_V2.md`.
+- [ ] Buat dan sinkronkan laporan audit pengembangan v2 beserta rekomendasi prioritas.
 
 ## A. Fondasi semantik leksikal
 
