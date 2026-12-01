@@ -428,6 +428,51 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(modal["status"], "sebagian")
         self.assertNotIn("O", [bagian["fungsi"] for bagian in modal["unsur"]])
 
+    def test_batch_c2_pikir_harap_mohon_bilang_dengan_isi_nominal(self):
+        contoh = {
+            "Aku pikir masalah.": "pikir",
+            "Aku memikirkan masalah.": "pikir",
+            "Aku harap bantuan.": "harap",
+            "Aku mengharapkan bantuan.": "harap",
+            "Aku mohon bantuan.": "mohon",
+            "Aku bilang nama.": "bilang",
+        }
+        for teks, lemma in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [lemma])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+
+        # Klausa isi setelah bahwa belum didukung sebagai objek klausal.
+        for teks in (
+            "Aku pikir bahwa kamu datang.",
+            "Aku harap bahwa kamu datang.",
+            "Aku bilang bahwa kamu datang.",
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
+        for teks in (
+            "Aku pikir xyz.",
+            "Aku harap xyz.",
+            "Aku mohon xyz.",
+            "Aku bilang xyz.",
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
+    def test_batch_c2_mohon_tetap_penanda_permintaan(self):
+        hasil = self.analisis("Mohon tunggu!")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "permohonan")
+        self.assertEqual(hasil["pola"], "P")
+
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
             return {"kata": kata, "lemma": kata, "pos": pos}
