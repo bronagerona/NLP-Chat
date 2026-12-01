@@ -110,14 +110,15 @@ def _cari_lemma_berantai(kata: str, kamus: Mapping[str, str], maks_lapis: int = 
         if lapis >= maks_lapis:
             continue
 
-        # Imbuhan diperiksa sebelum klitik pada setiap tingkat.
+        # Klitik terluar dilepas lebih dahulu; imbuhan pada sisa bentuk
+        # kemudian ditelusuri pada tingkat berikutnya.
         kandidat_berikutnya = [
-            (kandidat, aturan, False)
-            for kandidat, aturan in _kandidat_lemma(bentuk)
-        ]
-        kandidat_berikutnya.extend(
             (kandidat, aturan, True)
             for kandidat, aturan in _kandidat_klitik(bentuk)
+        ]
+        kandidat_berikutnya.extend(
+            (kandidat, aturan, False)
+            for kandidat, aturan in _kandidat_lemma(bentuk)
         )
 
         for kandidat, aturan, klitik in kandidat_berikutnya:
