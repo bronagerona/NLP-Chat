@@ -338,6 +338,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Batas: variasi masih terbatas pada pemindahan keterangan; tidak diklaim berlaku untuk semua pola atau semua frame. Kamus tetap 550 lemma/12 POS; KB/Retrieval tidak berubah.
 - [ ] 5.4 Kembangkan klarifikasi spesifik dan penanganan informasi yang tidak tersedia.
   - Kriteria: tidak mengarang fakta/referen; pertanyaan yang tidak dapat dijawab menyatakan batas informasi atau meminta klarifikasi yang relevan.
+  - Frame parsial harus menghasilkan klarifikasi yang menyebut unsur yang benar-benar hilang (misalnya pelaku atau predikat) dan mengaitkannya hanya dengan unsur frame yang tersedia; jangan meminta ulang informasi yang sudah ada.
+  - Pertanyaan lengkap yang menanyakan fakta di luar informasi runtime harus menyebut target pertanyaan dan topik/predikat yang teridentifikasi, menyatakan bahwa jawabannya belum tersedia, dan tidak menyimpulkan jawaban dari konteks percakapan.
+  - Pertanyaan eliptis hanya boleh memakai topik/rujukan dari konteks yang telah divalidasi Dialog Manager; tanpa konteks yang relevan, jangan mengarang topik atau referen.
+  - Uji positif, negatif, parsial, unknown, dan regresi memakai token/lemma yang diverifikasi tersedia di `data/kamus.json`; setiap bentuk berimbuhan harus dibuktikan dikenali Morphology Analyzer.
+  - Klarifikasi teknis bukan dialog karakter dan tidak boleh dipakai sebagai kalimat fallback saat integrasi game; jika data tidak cukup, sistem harus menandai kebutuhan klarifikasi secara eksplisit.
 - [ ] 5.5 Uji kesetiaan respons terhadap frame dan konteks pada dataset evaluasi.
   - Kriteria: isi respons, relevansi, kesinambungan, dan ketidakpastian dinilai terpisah; tidak ada klaim kemampuan di luar bukti.
 
