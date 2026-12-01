@@ -170,7 +170,7 @@ def interpretasi_semantik(hasil_parser):
         "pertanyaan_subjek", "pertanyaan_objek",
         "pertanyaan_waktu", "pertanyaan_ya_tidak", "pertanyaan_alasan",
         "pertanyaan_cara", "pertanyaan_lokasi", "pertanyaan_tujuan",
-        "pertanyaan_asal",
+        "pertanyaan_asal", "pertanyaan_jumlah",
     }
     target = {
         "pertanyaan_subjek": "pelaku",
@@ -182,6 +182,7 @@ def interpretasi_semantik(hasil_parser):
         "pertanyaan_lokasi": "lokasi",
         "pertanyaan_tujuan": "tujuan",
         "pertanyaan_asal": "asal",
+        "pertanyaan_jumlah": "jumlah",
     }.get(jenis_kalimat)
 
     makna = {
@@ -200,6 +201,12 @@ def interpretasi_semantik(hasil_parser):
     }
     if target:
         makna["target_pertanyaan"] = target
+    if jenis_kalimat == "pertanyaan_jumlah" and objek:
+        lemmas_objek = _lemmas(objek)
+        makna["kuantitas"] = {
+            "penanda": "berapa",
+            "nomina": lemmas_objek[1:],
+        }
     if jenis_kalimat in {
         "perintah_langsung", "larangan", "permintaan",
         "permohonan", "ajakan",
