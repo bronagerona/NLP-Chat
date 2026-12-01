@@ -1,16 +1,13 @@
-import json
 import unittest
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-KAMUS_PATH = ROOT / "data" / "kamus.json"
+from main import muat_kamus
+
 
 
 class DataKamusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with KAMUS_PATH.open("r", encoding="utf-8") as file:
-            cls.kamus = json.load(file)
+        cls.kamus = muat_kamus()
 
     def test_jumlah_entri_tepat_550(self):
         self.assertEqual(len(self.kamus), 550)
