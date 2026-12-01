@@ -32,7 +32,7 @@ Berkas memiliki `version` agar perubahan skema dapat dikelola secara eksplisit. 
 6. Jika beberapa record memiliki skor tertinggi yang sama, hasil dinyatakan `ambigu`; sistem meminta klarifikasi.
 7. Jika satu record memenuhi ambang dan menjadi hasil tertinggi tunggal, record dikembalikan bersama sumbernya.
 
-Metode ini sengaja sederhana dan dapat diaudit. Ini bukan semantic search, embedding, atau pemahaman sinonim. Kata kunci perlu dipelihara secara eksplisit.
+Metode ini sengaja sederhana dan dapat diaudit. Ini bukan semantic search, embedding, atau pemahaman sinonim. Kata kunci perlu dipelihara secara eksplisit dan sebaiknya spesifik terhadap topik; kata umum seperti nama bahasa atau negara tidak boleh menjadi satu-satunya alasan sebuah record cocok.
 
 ## Integrasi chatbot
 
