@@ -23,7 +23,7 @@ class Chatbot:
 
         hasil_parser = parse_teks(teks, self.kamus)
         hasil_semantik = interpretasi_semantik(hasil_parser)
-        hasil_intent = kenali_intent(teks, hasil_parser, hasil_semantik)
+        hasil_intent = kenali_intent(\n            teks, hasil_parser, hasil_semantik, giliran=self.konteks["giliran"]\n        )
         hasil_dialog = kelola_dialog(
             self.konteks, teks, hasil_semantik, hasil_intent["intent"]
         )
