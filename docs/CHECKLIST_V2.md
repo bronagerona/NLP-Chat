@@ -194,9 +194,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Tes migrasi tidak lagi membaca dataset transisi; sampel makna dan jumlah 30/520 diverifikasi langsung dari kamus.
       - CI final: [46690819204](https://github.com/bronagerona/NLP-Chat/actions/runs/46690819204) — completed/success; 383 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pensiun mekanisme semantik leksikal terpisah — 3.5.7.5”.
-    - [ ] 3.5.7.6 Tambahkan tes pemisahan field, kompatibilitas, dan regresi penuh.
-      - Kriteria: (a) lemma ditemukan dan POS tepat; (b) kata yang hanya muncul di dalam `makna` tidak dikenali sebagai lemma kecuali punya field `lemma` sendiri; (c) perubahan makna tidak mengubah inventaris lemma, hasil tokenisasi, POS, atau jumlah lemma; (d) Lexical Admission menyimpan makna sebagai field, bukan entri kosakata; (e) seluruh konsumen kamus dan pipeline lulus regresi; (f) integritas 550 lemma/12 POS dan migrasi 30 gloss terbukti.
-      - Verifikasi: tes kode dan validasi data berjalan di GitHub Actions; hasil CI harus menunjukkan status sukses. CI dokumentasi saja tidak cukup untuk menutup butir.
+    - [x] 3.5.7.6 Tambahkan tes pemisahan field, kompatibilitas, dan regresi penuh.
+      - Kriteria terpenuhi: (a) lookup lemma/POS diuji; (b) kata `tunggal` yang hanya muncul di gloss `aku` tidak dikenali sebagai lemma; (c) perubahan gloss tidak mengubah tokenisasi, proyeksi POS, atau jumlah lemma; (d) Lexical Admission tidak memasukkan teks makna ke inventaris kosakata; (e) suite regresi seluruh konsumen/pipeline lulus; (f) 550 lemma/12 POS dan 30 gloss/520 null tervalidasi.
+      - Tes: `tests/test_main_dictionary_loader.py`, `tests/test_dictionary_loader_v2.py`, dan `tests/test_lexicon_admission.py`, bersama seluruh suite.
+      - CI kode: [46691322618](https://github.com/bronagerona/NLP-Chat/actions/runs/46691322618) — completed/success; 385 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
+      - CI isolasi gloss: [46691315211](https://github.com/bronagerona/NLP-Chat/actions/runs/46691315211) — completed/success.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Uji isolasi field, invariansi makna, dan regresi penuh — 3.5.7.6”.
     - Batas pemisahan field: hanya field `lemma` yang menjadi inventaris kata dan boleh dipakai tokenizer, pencocokan kosakata, morphological analyzer, serta parser; `pos` hanya label gramatikal untuk lemma yang sama; `makna` adalah teks metadata untuk Semantic Interpreter saja. Kata di dalam `makna` tidak boleh didaftarkan, diindeks, ditokenisasi sebagai entri kamus, dipakai sebagai kandidat lemma/POS, atau menambah hitungan kosakata. Semua loader dan konsumen wajib membaca field secara eksplisit.
     - Batas integrasi: Knowledge Base/Retrieval tetap tidak terlibat; runtime tidak boleh mengarang makna untuk entri yang maknanya null; 3.5.8 tidak boleh dimulai sebelum seluruh subbutir 3.5.7 selesai.
   - [ ] 3.5.8 Isi satu makna utama untuk seluruh 550 lemma secara bertahap di dalam `data/kamus.json`.
