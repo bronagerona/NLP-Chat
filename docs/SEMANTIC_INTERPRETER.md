@@ -25,14 +25,14 @@ Untuk kalimat sederhana, frame `makna` memuat:
 - `objek`: unsur O jika ada.
 - `pelengkap`: unsur Pel jika ada.
 - `keterangan`: daftar K yang dikenali.
-- `target_pertanyaan`: pelaku, objek, waktu, atau konfirmasi untuk jenis pertanyaan yang didukung.
+- `target_pertanyaan`: pelaku, objek, waktu, alasan, cara, lokasi, tujuan, asal, jumlah, atau konfirmasi untuk jenis pertanyaan yang didukung. Pertanyaan jumlah juga memuat `kuantitas` berisi penanda `berapa` dan lemma nomina yang ditanyakan.
 - `jenis_perintah`: jenis perintah jika parser mengenalinya.
 
 Kategori predikat yang saat ini dibedakan adalah `tindakan` (verba), `keadaan` (adjektiva), `identitas` (konstruksi `bukan + nomina`), dan `belum_diklasifikasikan`.
 
 Negasi `tidak`, `tak`, `belum`, `bukan`, dan `jangan` dicatat terpisah dari lemma inti. `jangan` menghasilkan polaritas `larangan`.
 
-Keterangan waktu dikenali untuk daftar penanda waktu eksplisit serta pertanyaan `kapan`. Satu keterangan sederhana juga dapat mendahului subjek pada pola deklaratif K-S-P; Semantic Interpreter tetap menempatkannya pada daftar `keterangan`, sehingga frame untuk `Aku tidur di rumah.` dan `Di rumah aku tidur.` setara. Frasa preposisional dengan `di`, `ke`, dan `dari` dipetakan sebagai tempat, tujuan, dan asal. Keterangan yang belum dapat dipastikan diberi kategori umum, bukan dipaksakan menjadi waktu atau tempat.
+Pertanyaan jumlah dari pola objek `berapa + nomina` menghasilkan target `jumlah`; penanda dan nomina disimpan terpisah dalam `kuantitas`, tanpa mengisi nilai angka. Keterangan waktu dikenali untuk daftar penanda waktu eksplisit serta pertanyaan `kapan`. Satu keterangan sederhana juga dapat mendahului subjek pada pola deklaratif K-S-P; Semantic Interpreter tetap menempatkannya pada daftar `keterangan`, sehingga frame untuk `Aku tidur di rumah.` dan `Di rumah aku tidur.` setara. Frasa preposisional dengan `di`, `ke`, dan `dari` dipetakan sebagai tempat, tujuan, dan asal. Keterangan yang belum dapat dipastikan diberi kategori umum, bukan dipaksakan menjadi waktu atau tempat.
 
 Pronomina seperti `dia` dan `mereka` disimpan sebagai `rujukan_pronominal` dengan status `belum_ditentukan`. Modul ini belum memiliki konteks dialog untuk menyelesaikan siapa referennya.
 
