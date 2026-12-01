@@ -56,6 +56,9 @@ def _frasa_keterangan(items, indeks):
         return None
     item = items[indeks]
     if _pos(item) == "adverbia" and _lemma(item) is not None:
+        # Negator tidak boleh disalahartikan sebagai keterangan setelah P.
+        if _lemma(item) in (_NEGATOR_VERBAL | {"bukan", "jangan"}):
+            return None
         return indeks + 1, items[indeks:indeks + 1]
 
     if _pos(item) == "preposisi" and _lemma(item) is not None:
