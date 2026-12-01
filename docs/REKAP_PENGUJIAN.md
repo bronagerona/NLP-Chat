@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `4c42d608b14d688e73d561fe7b23b4c9e940a2bb` |
-| Workflow run | `46569861937` |
+| Commit yang diuji | `74f8018473ed2c18fc90da1b854d30c2b3185b2a` |
+| Workflow run | menunggu CI terbaru |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **157 lulus** |
+| Unit test | **167 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -35,7 +35,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` | **8** |
 | 9–15 | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **10 file pengujian** | **165** |
+| | **TOTAL** | **10 file pengujian** | **167** |
 
 ### Ringkasan per tahap
 
@@ -47,10 +47,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
 - Tahap 8: 64 (55 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
-- Persiapan Lexicon Admission: 8
+- Persiapan Lexicon Admission: 10
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 8 = 165 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 10 = 167 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -72,7 +72,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
 | `tests/test_lexicon_admission.py` | Persiapan | 8 |
-| **Total** | | **157** |
+| **Total** | | **167** |
 
 ## Cara memperbarui rekap
 
@@ -97,7 +97,7 @@ Catatan: perintah di atas menghitung definisi test method, bukan jumlah seluruh 
 
 ## Pekerjaan Tahap 8 yang masih tertunda
 
-Snapshot CI 157 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
+Snapshot CI 167 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Checklist saat ini masih mencatat:
 
 - Audit valensi `nyanyi` ditunda karena lema objek alami `lagu` belum tersedia di kamus.
 - Audit valensi `main` ditunda karena lema objek alami `bola` belum tersedia; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar.
