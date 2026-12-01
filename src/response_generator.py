@@ -92,10 +92,71 @@ def _klarifikasi(makna):
     return "Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?"
 
 
+def _bentuk_klausa(makna, kapital_pelaku=True):
+    """Realisasikan satu frame klausa dari peran semantik yang tersedia."""
+    if not isinstance(makna, Mapping):
+        return None
+    predikat = _frasa_predikat(makna.get("predikat"))
+    if not predikat:
+        return None
+    pelaku = _kapitalisasi_peran(
+        _kata_peran(makna.get("pelaku")), kapital_pelaku
+    )
+    objek = _kapitalisasi_peran(_kata_peran(makna.get("objek")), False)
+    pelengkap = _kata_peran(makna.get("pelengkap"))
+    keterangan = _frasa_keterangan(makna.get("keterangan"))
+    analisis_predikat = makna.get("predikat")
+    negasi = analisis_predikat.get("negasi", []) if isinstance(analisis_predikat, Mapping) else []
+    negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
+    bagian = pelaku + negasi + predikat + objek + pelengkap + keterangan
+    return " ".join(bagian) if bagian else None
+
+
+def _bentuk_hubungan_antarklausa(makna):
+    """Gabungkan dua klausa memakai konjungsi dan relasi dari frame semantik."""
+    hubungan = makna.get("hubungan")
+    if not isinstance(hubungan, list) or len(hubungan) != 2:
+        return None
+    konjungsi = hubungan[0].get("konjungsi")
+    relasi = {
+        "dan": "penambahan",
+        "atau": "pilihan",
+        "tetapi": "pertentangan",
+        "karena": "sebab",
+        "jika": "syarat",
+        "kalau": "syarat",
+    }
+    if not isinstance(konjungsi, str) or konjungsi not in relasi:
+        return None
+    if hubungan[0].get("hubungan") != relasi[konjungsi]:
+        return None
+    if hubungan[1].get("hubungan") != "utama" or hubungan[1].get("konjungsi") is not None:
+        return None
+
+    bersyarat = konjungsi in {"jika", "kalau"}
+    klausa_awal = _bentuk_klausa(
+        hubungan[0].get("makna"), kapital_pelaku=not bersyarat
+    )
+    klausa_akhir = _bentuk_klausa(
+        hubungan[1].get("makna"), kapital_pelaku=False
+    )
+    if not klausa_awal or not klausa_akhir:
+        return None
+    if bersyarat:
+        return konjungsi.capitalize() + " " + klausa_awal + ", " + klausa_akhir
+    return klausa_awal + " " + konjungsi + " " + klausa_akhir
+
+
 def _bentuk_isi(makna, konteks_terkait=None):
     if not isinstance(makna, Mapping):
         return None
     jenis = makna.get("jenis")
+    if jenis == "hubungan_antarklausa":
+        gabungan = _bentuk_hubungan_antarklausa(makna)
+        return (
+            "Saya menangkap informasi berikut: " + gabungan + "."
+            if gabungan else None
+        )
     predikat = _frasa_predikat(makna.get("predikat"))
     pelaku = _kapitalisasi_peran(_kata_peran(makna.get("pelaku")), True)
     objek = _kapitalisasi_peran(_kata_peran(makna.get("objek")), False)

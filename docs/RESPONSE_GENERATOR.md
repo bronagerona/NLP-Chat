@@ -16,3 +16,10 @@ Response Generator merealisasikan representasi semantik menjadi ujaran balasan. 
 ## Batas dukungan yang masih terbuka
 
 Implementasi ini merupakan tahap awal. Referen pronominal pada posisi pelaku kini digunakan jika Dialog Manager telah menyelesaikannya dari satu subjek nominal eksplisit pada giliran sebelumnya. Objek pronominal tetap tidak ditebak. Realisasi variasi sintaksis dengan pola/fungsi yang berbeda, hubungan antarklausa, resolusi rujukan yang lebih kaya, variasi ujaran alami, dan pengujian percakapan bebas masih perlu dikembangkan. Pengakuan informasi dalam kalimat bukan jawaban faktual; sistem tidak boleh mengklaim mengetahui fakta yang tidak tersedia.
+
+
+## Realisasi hubungan antarklausa
+
+Untuk frame `hubungan_antarklausa`, generator membentuk setiap klausa dari peran semantik yang tersedia (pelaku, negasi, predikat, objek, pelengkap, dan keterangan), lalu menghubungkannya memakai konjungsi serta relasi yang diberikan Semantic Interpreter. Cakupan ini mengikuti enam penghubung yang didukung Parser: `dan`, `atau`, `tetapi`, `karena`, `jika`, dan `kalau`. Pada klausa syarat, generator menempatkan klausa syarat lebih dahulu dan menambahkan koma sebelum klausa utama. Negasi yang tercatat pada frame klausa tetap direalisasikan.
+
+Generator hanya menerima dua klausa dengan hubungan yang dikenali dan konsisten. Struktur majemuk yang lebih kompleks, elipsis, dan relasi yang tidak tersedia pada frame belum direalisasikan; sistem meminta perumusan ulang alih-alih menebak.

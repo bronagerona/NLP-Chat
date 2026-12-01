@@ -124,5 +124,23 @@ class ChatInterfaceTests(unittest.TestCase):
         self.assertIn("Anak tidur di rumah", hasil["respons"])
 
 
+    def test_hubungan_antarklausa_direalisasikan_dari_semantik(self):
+        contoh = {
+            "Aku makan dan dia tidur.": "Aku makan dan dia tidur",
+            "Aku makan atau dia tidur.": "Aku makan atau dia tidur",
+            "Aku makan tetapi dia tidur.": "Aku makan tetapi dia tidur",
+            "Aku tidur karena aku sakit.": "Aku tidur karena aku sakit",
+            "Jika kamu datang, aku pergi.": "Jika kamu datang, aku pergi",
+            "Kalau kamu datang, aku pergi.": "Kalau kamu datang, aku pergi",
+            "Aku tidak makan, tetapi dia tidur.": "Aku tidak makan tetapi dia tidur",
+        }
+        for teks, isi in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = Chatbot().kirim(teks)
+                self.assertEqual(hasil["parser"], "cocok")
+                self.assertEqual(hasil["semantik"], "lengkap")
+                self.assertIn(isi, hasil["respons"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -130,5 +130,35 @@ class TestResponseGenerator(unittest.TestCase):
         )
 
 
+    def test_hubungan_antarklausa_disusun_dari_frame_semantik(self):
+        klausa_awal = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["Aku"]},
+            "predikat": {"lemma": ["makan"], "polaritas": "positif", "negasi": []},
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        klausa_akhir = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["dia"]},
+            "predikat": {"lemma": ["tidur"], "polaritas": "positif", "negasi": []},
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        makna = {
+            "jenis": "hubungan_antarklausa",
+            "hubungan": [
+                {"konjungsi": "tetapi", "hubungan": "pertentangan", "makna": klausa_awal},
+                {"konjungsi": None, "hubungan": "utama", "makna": klausa_akhir},
+            ],
+        }
+        semantik = {"status": "lengkap", "makna": makna}
+        a = buat_respons(self.hasil("pertanyaan"), semantik)
+        b = buat_respons(self.hasil("permintaan"), semantik)
+        self.assertEqual(
+            a["respons"],
+            "Saya menangkap informasi berikut: Aku makan tetapi dia tidur.",
+        )
+        self.assertEqual(a["respons"], b["respons"])
+
+
 if __name__ == "__main__":
     unittest.main()
