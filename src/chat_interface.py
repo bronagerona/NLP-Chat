@@ -29,7 +29,7 @@ def jalankan(chatbot=None, input_fn=input, output_fn=print):
                 output_fn(f"Sistem: [fungsi ujaran dikenali: {hasil['fungsi_ujaran']}]")
             else:
                 output_fn(f"Sistem: {hasil['respons']}")
-        except (TypeError, ValueError, KeyError) as error:
+        except (TypeError, ValueError) as error:
             output_fn(f"Sistem: Pesan tidak dapat diproses ({error}).")
 
 
