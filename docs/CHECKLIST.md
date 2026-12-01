@@ -168,7 +168,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Audit batch ketiga dua lema intransitif (`kembali`, `kumpul`) pada parser; uji pola S-P dan pastikan nomina setelahnya tidak otomatis menjadi objek, tanpa mengubah kamus atau POS.
 - [x] Audit batch keempat dua lema intransitif (`bicara`, `tari`) pada parser; uji bentuk `berbicara` dan `menari` melalui morfologi serta pastikan nomina setelah lemma tidak otomatis menjadi objek, tanpa mengubah kamus atau POS.
 - [x] Audit verba `percaya` sebagai transitif/ambitransitif; uji pola S-P dan S-P-O melalui pipeline, tanpa mengubah kamus atau POS.
-- [x] Audit verba `nyanyi` sebagai transitif/ambitransitif; uji pola S-P, S-P-O, serta bentuk `nyanyikan` yang dipetakan ke lemma melalui sufiks `-kan`, tanpa mengubah kamus atau POS.
+- [ ] Tunda audit valensi `nyanyi` sampai contoh objek alami dapat diuji dengan lema yang tersedia; kata `lagu` belum ada dalam kamus dan kamus tidak boleh diperluas tanpa persetujuan.
 
 **Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
 
