@@ -18,8 +18,8 @@ class MainDictionaryLoaderTests(unittest.TestCase):
 
     def test_migrasi_mempertahankan_30_gloss_dan_menyisakan_520_null(self):
         records = muat_record_kamus()
-        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 180)
-        self.assertEqual(sum(record["makna"] is None for record in records.values()), 370)
+        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 230)
+        self.assertEqual(sum(record["makna"] is None for record in records.values()), 320)
         self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
         self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
         self.assertEqual(records["apabila"]["makna"], "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.")
@@ -29,6 +29,17 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertEqual(records["kasih"]["makna"], "Perasaan sayang atau cinta kepada seseorang.")
         self.assertEqual(records["tidak"]["makna"], "Kata yang menyatakan penyangkalan atau ketiadaan suatu tindakan atau keadaan.")
         self.assertEqual(records["saja"]["makna"], "Partikel yang membatasi sesuatu pada hal yang disebutkan.")
+        self.assertEqual(records["kecil"]["makna"], "Memiliki ukuran yang lebih rendah daripada ukuran umum atau pembandingnya.")
+        self.assertEqual(records["pintar"]["makna"], "Memiliki kemampuan berpikir, memahami, atau belajar dengan baik.")
+        self.assertTrue(all(records[lemma]["makna"] for lemma in (
+            "kecil", "baik", "buruk", "bagus", "jelek", "tinggi", "rendah", "panjang",
+            "pendek", "lebar", "sempit", "tebal", "tipis", "berat", "ringan", "cepat",
+            "lambat", "mudah", "sulit", "lama", "tua", "muda", "panas", "dingin",
+            "hangat", "basah", "kering", "bersih", "kotor", "cantik", "indah", "jelas",
+            "enak", "lezat", "pahit", "manis", "asin", "pedas", "senang", "sedih",
+            "gembira", "marah", "takut", "lapar", "haus", "kenyang", "capek", "sakit",
+            "sehat", "pintar",
+        )))
         self.assertEqual(records["sudah"]["makna"], "Kata yang menyatakan bahwa suatu tindakan telah selesai atau keadaan telah tercapai.")
         self.assertTrue(all(records[lemma]["makna"] for lemma in (
             "saja", "aja", "sih", "dong", "kok", "deh", "lah", "kan", "ya", "pun",
