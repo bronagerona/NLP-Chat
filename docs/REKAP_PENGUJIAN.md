@@ -336,3 +336,12 @@ Korpus `tests/data/percakapan_bebas.json` diperluas dari lima sesi/11 giliran me
 Validasi korpus kini menerima status `tidak_cocok` dan `tidak_tersedia` untuk merepresentasikan pesan yang memang tidak dapat dianalisis, dan keunikan teks diperiksa per sesi agar ujaran yang sama dapat muncul wajar di sesi berbeda. Assertion perilaku memeriksa hasil rujukan, kesinambungan rantai pronomina, pemutusan referen, dan topik pertanyaan. Dokumentasi evaluasi diperbarui.
 
 GitHub Actions untuk commit `401908d500ea0ad16ad8049b09c9197fd0eb4a5d`, workflow run [46611965220](https://github.com/bronagerona/NLP-Chat/actions/runs/46611965220), **completed / success**: validasi kamus lulus dan **305 test lulus, 0 gagal**. Kamus tetap 550 lema. Kriteria perluasan korpus Tahap 18.4 terpenuhi; tahap ini bukan rilis.
+
+
+## Tahap 18.5 — Kontrak komposisional Response Generator (1 Desember 2026)
+
+Pengujian Response Generator diperluas untuk membuktikan dua arah kontrak: frame berbeda pada label intent yang sama menghasilkan isi yang berbeda sesuai pelaku/predikat/objek; frame yang sama pada label intent berbeda tetap menghasilkan isi yang sama. Pertanyaan eliptis yang memiliki target semantik parsial dan topik sah dari Dialog Manager kini dapat direalisasikan memakai topik konteks, sambil tetap menyatakan jawaban faktual belum tersedia. Frame tanpa makna/target yang dapat dikenali tetap meminta perumusan ulang; generator tidak menebak target hanya dari konteks.
+
+Perubahan pada `src/response_generator.py` memindahkan realisasi pertanyaan sebelum validasi predikat umum dan mengizinkan frame pertanyaan parsial hanya jika konteks menyediakan topik. Tidak ada pemetaan intent-ke-kalimat dan tidak ada akses ke Knowledge Base. Pengujian Chatbot tetap memverifikasi pertanyaan tanpa fakta tidak dijawab dengan fakta rekaan.
+
+GitHub Actions untuk commit `3c5e427afd12d438bfbcd07eef6fa224ebe4effb`, workflow run [46612274833](https://github.com/bronagerona/NLP-Chat/actions/runs/46612274833), **completed / success**: validasi kamus lulus dan **308 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan kontrak generator dicentang; verifikasi komposisional Tahap 18.5 masih terbuka untuk pengujian lanjutan pada variasi frame dan integrasi.
