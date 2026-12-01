@@ -204,15 +204,19 @@ def _bentuk_isi(makna, konteks_terkait=None, variasi_realisasi=0):
     if jenis == "pertanyaan":
         target = makna.get("target_pertanyaan", "informasi")
         topik = " ".join(predikat)
+        if target == "jumlah":
+            kuantitas = makna.get("kuantitas")
+            nomina = kuantitas.get("nomina") if isinstance(kuantitas, Mapping) else None
+            if isinstance(nomina, list) and nomina:
+                topik = " ".join(str(item) for item in nomina)
         if konteks_terkait and konteks_terkait.get("topik"):
             topik = " ".join(str(x) for x in konteks_terkait["topik"])
         if not topik:
             return None
         return (
-            "Informasi tentang " + str(target).replace("_", " ")
-            + " terkait " + topik
-            + " belum tersedia. Jawabannya tidak dapat dipastikan "
-            "dari konteks saat ini."
+            "Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan "
+            + str(target).replace("_", " ") + " terkait " + topik
+            + "; jawabannya tidak dapat dipastikan dari konteks saat ini."
         )
 
     if not predikat:
