@@ -1,16 +1,17 @@
 import unittest
 
-from main import muat_kamus
+from main import muat_kamus, muat_record_kamus
 from src.parser import parse_teks
 from src.semantic_interpreter import interpretasi_semantik
 
 
 KAMUS = muat_kamus()
+RECORD_KAMUS = muat_record_kamus()
 
 
 class SemanticInterpreterTests(unittest.TestCase):
     def makna(self, teks):
-        return interpretasi_semantik(parse_teks(teks, KAMUS))
+        return interpretasi_semantik(parse_teks(teks, KAMUS), RECORD_KAMUS)
 
     def test_pernyataan_transitif_menghasilkan_pelaku_tindakan_objek(self):
         hasil = self.makna("Aku baca buku.")
