@@ -211,11 +211,36 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertNotIn("Sumber:", hasil["respons"])
         self.assertNotIn("pengetahuan", hasil)
 
-    def test_pesan_kosong_tidak_menambah_giliran(self):
+    def test_pesan_kosong_memiliki_envelope_lengkap_dan_tidak_mengubah_konteks(self):
+        from copy import deepcopy
+
         bot = Chatbot()
+        bot.kirim("Anak makan.")
+        konteks_sebelum = deepcopy(bot.konteks)
         hasil = bot.kirim("   ")
+        self.assertEqual(
+            set(hasil),
+            {"respons", "status", "intent", "fungsi_ujaran", "parser", "semantik", "giliran"},
+        )
         self.assertEqual(hasil["status"], "input_kosong")
-        self.assertEqual(bot.konteks["giliran"], 0)
+        self.assertIsNone(hasil["intent"])
+        self.assertIsNone(hasil["fungsi_ujaran"])
+        self.assertIsNone(hasil["parser"])
+        self.assertIsNone(hasil["semantik"])
+        self.assertEqual(hasil["giliran"], konteks_sebelum["giliran"])
+        self.assertEqual(bot.konteks, konteks_sebelum)
+
+    def test_variasi_invalid_ditolak_sebelum_konteks_berubah(self):
+        from copy import deepcopy
+
+        bot = Chatbot()
+        bot.kirim("Anak makan.")
+        konteks_sebelum = deepcopy(bot.konteks)
+        for variasi in (2, -1, True, "1"):
+            with self.subTest(variasi=variasi):
+                with self.assertRaises(ValueError):
+                    bot.kirim("Dia tidur.", variasi_realisasi=variasi)
+                self.assertEqual(bot.konteks, konteks_sebelum)
 
     def test_sesi_chatbot_terisolasi_tanpa_kebocoran_rujukan(self):
         sesi_satu = Chatbot()
@@ -276,6 +301,38 @@ class ChatInterfaceTests(unittest.TestCase):
         self.assertIn("Halo.", teks)
         self.assertNotIn("Sama-sama!", teks)
         self.assertIn("Sampai jumpa!", teks)
+
+    def test_interface_menangani_kesalahan_input_yang_diharapkan(self):
+        class ChatbotInvalid:
+            def kirim(self, teks):
+                raise ValueError("variasi tidak valid")
+
+            def reset(self):
+                pass
+
+        masukan = iter(["pesan", "keluar"])
+        keluaran = []
+        jalankan(
+            chatbot=ChatbotInvalid(),
+            input_fn=lambda _: next(masukan),
+            output_fn=keluaran.append,
+        )
+        self.assertTrue(any("Pesan tidak dapat diproses" in item for item in keluaran))
+
+    def test_interface_tidak_menyembunyikan_key_error_internal(self):
+        class ChatbotRusak:
+            def kirim(self, teks):
+                raise KeyError("field internal hilang")
+
+            def reset(self):
+                pass
+
+        with self.assertRaises(KeyError):
+            jalankan(
+                chatbot=ChatbotRusak(),
+                input_fn=lambda _: "pesan",
+                output_fn=lambda _: None,
+            )
 
     def test_perintah_reset_dan_eof(self):
         masukan = iter(["Halo", "reset"])
