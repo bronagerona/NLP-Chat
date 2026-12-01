@@ -161,6 +161,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Tetapkan daftar verba transitif, intransitif, dan verba berpelengkap secara eksplisit; uji objek baru hanya dengan nomina yang tersedia di kamus.
 - [x] Siapkan korpus uji pipeline terpisah dan jalankan seluruh kasusnya melalui `parse_teks` tanpa menjadikan korpus sebagai sumber entri kamus.
 - [x] Evaluasi posisi koma pada kalimat majemuk dan tolak koma yang salah tempat serta rangkaian tanda baca penutup yang tidak didukung.
+- [x] Uji verba ambitransitif umum `makan` dan `minum`: dapat membentuk S-P tanpa objek dan S-P-O dengan objek yang tersedia di kamus.
 
 **Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
 
