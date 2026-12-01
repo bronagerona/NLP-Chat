@@ -212,6 +212,18 @@ Contoh yang belum ditargetkan:
 - `Aku baca mayur.` — `mayur` tidak ada di kamus dan tidak boleh diberi POS berdasarkan tebakan.
 - Kalimat dengan token `unknown` pada posisi wajib — tidak boleh dinyatakan cocok penuh.
 
+## 9A. Verba modal dan pelengkap
+
+Tujuh verba modal `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` tidak diperlakukan sebagai verba transitif biasa hanya karena ber-POS `verba`.
+
+- Pola pelengkap verbal: S-P-Pel, misalnya `Aku ingin tidur.`, `Aku bisa membaca.`, `Aku harus pergi.`, dan `Kamu boleh pergi.`.
+- Pola pelengkap nominal dibatasi pada `ingin`, `mau`, dan `perlu`: `Aku ingin buku.`, `Aku mau buku.`, dan `Aku perlu buku.`.
+- Pelengkap verbal tetap merupakan predikat verbal yang melengkapi modal; bukan O.
+- Modal tanpa pelengkap yang dikenali, pelengkap unknown, dan urutan yang tidak didukung tidak boleh dinyatakan cocok penuh.
+- Negasi yang mendahului modal menjadi bagian P, seperti `Aku tidak bisa membaca.`.
+
+Cakupan ini eksplisit dan terbatas; tidak menyatakan bahwa seluruh konstruksi modal Bahasa Indonesia telah didukung.
+
 ## 10. Prinsip implementasi
 
 - Grammar Rules menggunakan lemma dan POS hasil analisis sebelumnya.
