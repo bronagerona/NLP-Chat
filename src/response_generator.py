@@ -35,6 +35,17 @@ def _validasi(hasil_intent, hasil_semantik, hasil_dialog):
 def _kata_peran(peran):
     if not isinstance(peran, Mapping):
         return []
+    # Gunakan referen yang sudah dipastikan oleh Dialog Manager, bukan
+    # mengulang pronomina seolah-olah referennya belum diketahui.
+    if peran.get("status_rujukan") == "terselesaikan_dari_konteks":
+        rujukan = peran.get("rujukan")
+        if isinstance(rujukan, Mapping):
+            kata_rujukan = rujukan.get("kata")
+            if isinstance(kata_rujukan, list) and kata_rujukan:
+                return [str(item) for item in kata_rujukan]
+            lemma_rujukan = rujukan.get("lemma")
+            if isinstance(lemma_rujukan, list) and lemma_rujukan:
+                return [str(item) for item in lemma_rujukan]
     kata = peran.get("kata")
     if isinstance(kata, list) and kata:
         return [str(item) for item in kata]
@@ -124,7 +135,13 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
         status = "dihasilkan"
         alasan = "Sapaan pembuka sesi."
     else:
-        makna = hasil_semantik.get("makna") if hasil_semantik else None
+        # Dialog Manager mengembalikan frame yang sudah diperkaya dengan
+        # resolusi rujukan. Jika tidak tersedia, gunakan frame semantik awal.
+        makna = (
+            hasil_dialog.get("makna")
+            if hasil_dialog and hasil_dialog.get("makna") is not None
+            else hasil_semantik.get("makna") if hasil_semantik else None
+        )
         status_semantik = hasil_semantik.get("status") if hasil_semantik else "tidak_tersedia"
         konteks = hasil_dialog.get("konteks_terkait") if hasil_dialog else None
         if (
