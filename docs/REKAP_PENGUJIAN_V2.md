@@ -1172,3 +1172,13 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - gold_004 (OOV mayur), gold_006 (referen ambigu), gold_014 (state dua kandidat), dan gold_021 (klarifikasi setelah referen terputus) tidak berubah dan tetap menjadi gap.
 - CI: [46764805732](https://github.com/bronagerona/NLP-Chat/actions/runs/46764805732) — completed/success; 439 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
 - Batas: evaluasi ini membuktikan tidak ada regresi pada 21 record dan perubahan terarah pada satu record; bukan bukti naturalness atau percakapan bebas. Tidak ada skor gabungan.
+
+## Audit kontrak input/output antar-modul — 7.1.1–7.1.5 (2026-12-02)
+
+- Audit baca-saja menelusuri Tokenizer, Normalizer, Lexical Analyzer, Morphological Analyzer, Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, Response Generator, Chatbot, loader kamus, dan Chat Interface.
+- Alur aktual: Chatbot → parse_teks (Tokenizer → Normalizer → Lexical → Morphology → Parser) → Semantic Interpreter → Intent Recognition → Dialog Manager → Response Generator. Intent Recognition melakukan tokenisasi/normalisasi ulang secara mandiri dari teks asli.
+- Peta input/output, field yang dikonsumsi, dan status tiap lapisan didokumentasikan. Status leksikal, morfologi, Parser, semantik, intent, dialog, dan respons memiliki arti lapisan yang berbeda; tidak boleh dipaksa menjadi satu status global.
+- Temuan prioritas: (1) envelope Chatbot untuk input kosong hanya berisi respons/status, tidak konsisten dengan hasil normal; (2) frame Parser/semantik dan detail hasil Dialog Manager tidak diekspos melalui Chatbot.kirim untuk konsumsi world state game; (3) record kamus dan proyeksi lemma/POS dimuat melalui dua pembacaan terpisah, dan injeksi kamus custom tidak menyuntikkan record semantik yang sepadan.
+- Temuan tambahan: validasi nested belum seragam; zip lemma/POS dapat memotong pasangan malformed tanpa error; Dialog Manager menyalin frame secara dangkal; Intent Recognition mengulang tokenisasi/normalisasi; Chat Interface hanya menangkap TypeError, ValueError, dan KeyError.
+- Laporan lengkap: docs/AUDIT_KONTRAK_INPUT_OUTPUT_V2.md. Prioritas perbaikan dicatat sebagai rekomendasi audit, belum mengubah runtime.
+- Tidak ada perubahan kode runtime, kamus, KB/Retrieval, atau alur dialog. Kamus tetap 550 lemma/12 POS.
