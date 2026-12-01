@@ -51,7 +51,7 @@ Audit ini **tidak** menetapkan taksonomi peran semantik final dan tidak membukti
 
 ### Keputusan lintas-record
 
-1. Keenam record kini memiliki `target_frame_v2` sesuai struktur normatif: status parse/semantik, utterance, klausa, predicate, arguments, adjuncts, features, clause relations, unknown tokens, uncertainty, dan provenance.
+1. Keenam record kini memiliki `target_frame_v2` sesuai struktur normatif: status parse/semantik, utterance, klausa, predicate, arguments, adjuncts, features, clause relations, unknown tokens, uncertainty, dan provenance. Target konteks wacana disimpan terpisah pada `context_target_v2`, bukan sebagai field tambahan di payload frame normatif.
 2. Semua sense predikat tetap `undetermined`; tidak ada sense verified yang dapat mendasari pemilihan sense.
 3. Semua semantic role tetap `null` dengan status `undetermined`. Pengesahan taksonomi tidak otomatis menjadi bukti bahwa suatu predikat/sense mengizinkan label tertentu.
 4. Record dengan klausa yang dapat dianalisis diberi `semantic_status: partial` karena sense dan/atau role belum dapat ditetapkan. gold_004 diberi `semantic_status: unavailable` sesuai kontrak untuk parse parsial tanpa klausa yang dapat digunakan.
