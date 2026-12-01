@@ -150,8 +150,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Bukti: `src/lexical_semantics_v2.py` menyediakan `ambil_makna_utama(dataset, lemma, pos)`; `src/semantic_frame_v2.py` menerima dataset semantik opsional dan mengisi sense utama langsung pada predikat. Frame tidak lagi mengeluarkan `sense_candidates` atau status `ambiguous`; tanpa data makna status tetap `undetermined`.
     - Tes: lookup tunggal, duplikasi lemma ditolak, frame memilih makna utama, dan kontrol tanpa data tetap undetermined.
     - CI kode: [46674158646](https://github.com/bronagerona/NLP-Chat/actions/runs/46674158646) — sukses; validasi kamus 550 lemma/12 POS, validator semantik, dan suite unit test lulus.
-  - [ ] 3.5.5 Ganti tes multi-sense dengan tes satu-sense, POS tunggal, dan regresi.
+  - [x] 3.5.5 Ganti tes multi-sense dengan tes satu-sense, POS tunggal, dan regresi.
     - Kriteria: tes positif/negatif memastikan satu sense per lemma, satu POS kanonis, pemilihan langsung, penolakan duplikasi, dan kamus 550 lemma/12 POS tidak berubah; seluruh CI lulus.
+    - Bukti: `tests/test_lexical_semantics_v2.py` menguji schema, satu makna, penolakan multi-sense/duplikasi/POS keliru/lemma tak dikenal/gloss kosong, dan cakupan; `tests/test_semantic_frame_v2.py` menguji pemilihan langsung serta undetermined tanpa ambiguitas. Regresi parsial/unknown tetap tercakup suite frame.
+    - CI kode: [46674396007](https://github.com/bronagerona/NLP-Chat/actions/runs/46674396007) — 378 tes lulus, 0 gagal, 0 skip; kamus 550 lemma/12 POS dan validator makna utama sukses.
+    - Rekap: `docs/REKAP_PENGUJIAN_V2.md` diperbarui dengan batas bahwa dataset masih 0/550.
   - [ ] 3.5.6 Isi satu makna utama untuk seluruh 550 lemma secara bertahap dan tervalidasi otomatis.
     - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru, tidak ada sense kedua, data disimpan terpisah, dan pemeriksaan cakupan memastikan 550/550 terisi. Pekerjaan dibagi menjadi batch kecil yang tercatat agar tidak bergantung pada satu sesi chat panjang.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
