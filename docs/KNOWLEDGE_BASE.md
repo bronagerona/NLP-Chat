@@ -1,3 +1,5 @@
+> **Status arsitektur saat ini (pembaruan 2026-12-01):** Dokumen ini adalah dokumentasi historis komponen Knowledge Base/Retrieval dari Tahap 15, bukan petunjuk runtime saat ini. Keputusan proyek terbaru mengisolasi sepenuhnya KB dan Retrieval dari chatbot, termasuk sapaan awal dan percakapan lanjutan. Komponen, data, dan tes lamanya dipertahankan sebagai legacy nonaktif; tidak boleh dipanggil sebagai sumber jawaban, pencarian, fallback, atau pemilih dialog.
+
 # Knowledge Base dan Retrieval — Tahap 15
 
 ## Tujuan
