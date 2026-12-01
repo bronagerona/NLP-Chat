@@ -1,7 +1,7 @@
 import json
 import unittest
 from pathlib import Path
-from scripts.lexicon_admission import ROOT, buat_laporan_markdown, evaluasi_calon, deteksi_bentuk_turunan_dicurigai
+from scripts.lexicon_admission import ROOT, buat_laporan_markdown, evaluasi_calon, deteksi_bentuk_turunan_dicurigai, tinjau_status_lema
 
 
 class LexiconAdmissionTests(unittest.TestCase):
@@ -59,6 +59,10 @@ class LexiconAdmissionTests(unittest.TestCase):
         self.assertEqual(hasil["jumlah_ditolak"],0)
         self.assertEqual(hasil["jumlah_perlu_tinjauan"],50)
         self.assertEqual(sum(hasil["distribusi_pos"].values()),50)
+        status_screening = {x["lema"]: x["tinjauan_lema_dasar"]["status_screening"] for x in hasil["hasil"]}
+        self.assertEqual(status_screening["melainkan"], "INDIKASI_TURUNAN_TERKONFIRMASI")
+        self.assertEqual(status_screening["sekalipun"], "LEKSIKALISASI_SERANGKAI_PERLU_TINJAUAN")
+        self.assertEqual(sum(v == "TIDAK_ADA_INDIKASI_OTOMATIS" for v in status_screening.values()), 48)
 
     def test_laporan_markdown_memuat_semua_lema(self):
         hasil=evaluasi_calon(self.calon,self.kamus)
@@ -78,6 +82,23 @@ class LexiconAdmissionTests(unittest.TestCase):
 
     def test_sekalipun_tidak_ditandai_dengan_heuristik_me_kan(self):
         self.assertEqual(deteksi_bentuk_turunan_dicurigai("sekalipun", self.kamus), [])
+
+
+    def test_mendeteksi_pola_prefiks_dan_sufiks_dengan_dasar_di_kamus(self):
+        kamus = {"baca": "verba"}
+        prefiks = deteksi_bentuk_turunan_dicurigai("membaca", kamus)
+        sufiks = deteksi_bentuk_turunan_dicurigai("bacaan", kamus)
+        self.assertTrue(any(x["dugaan_dasar"] == "baca" for x in prefiks))
+        self.assertTrue(any(x["dugaan_dasar"] == "baca" for x in sufiks))
+
+    def test_melainkan_direkomendasikan_keluar_dari_calon(self):
+        hasil = tinjau_status_lema("melainkan", self.kamus)
+        self.assertEqual(hasil["status_screening"], "INDIKASI_TURUNAN_TERKONFIRMASI")
+        self.assertEqual(hasil["peringatan"][0]["rekomendasi"], "keluarkan_dari_daftar_calon_kamus")
+
+    def test_sekalipun_dipertahankan_sebagai_bentuk_leksikal_serangkai(self):
+        hasil = tinjau_status_lema("sekalipun", self.kamus)
+        self.assertEqual(hasil["status_screening"], "LEKSIKALISASI_SERANGKAI_PERLU_TINJAUAN")
 
 if __name__ == "__main__":
     unittest.main()
