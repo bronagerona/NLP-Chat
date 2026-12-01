@@ -285,7 +285,7 @@ def buat_respons(
         raise ValueError("Variasi realisasi harus berupa integer 0 atau 1.")
     intent = hasil_intent["intent"]
 
-    if intent == "tanggapan_sosial":
+    if intent == "fragmen_sosial":
         # Fragmen sosial dikenali sebagai metadata; tidak membuat ujaran balasan.
         teks = None
         status = "dikenali_tanpa_respons"
