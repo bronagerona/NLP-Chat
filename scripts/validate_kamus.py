@@ -16,22 +16,10 @@ from src.dictionary_loader_v2 import (
     KesalahanKamusKanonis,
     muat_record_kamus,
     proyeksi_lemma_pos,
+    POS_VALID as POS_KANONIS,
 )
 
-POS_VALID = {
-    "nomina",
-    "verba",
-    "adjektiva",
-    "adverbia",
-    "pronomina",
-    "penunjuk",
-    "konjungsi",
-    "preposisi",
-    "numeralia",
-    "interjeksi",
-    "partikel",
-    "tanya",
-}
+POS_VALID = set(POS_KANONIS)
 
 DEFAULT_KAMUS = ROOT / "data" / "kamus.json"
 
