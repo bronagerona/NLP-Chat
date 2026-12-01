@@ -94,7 +94,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_response_generator.py` | 12 | 17 |
 | `tests/test_chatbot.py` | 13 dan 15 | 10 |
 | `tests/test_evaluation.py` | 14 | 6 |
-| `tests/test_knowledge_retrieval.py` | 15 | 12 |
+| `tests/test_knowledge_retrieval.py` | 15 | 13 |
 | **Total** | | **268** |
 
 ## Cara memperbarui rekap
