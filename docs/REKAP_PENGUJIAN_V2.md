@@ -233,3 +233,5 @@ Perubahan:
 - Fungsi sintaksis S/P/O/Pel/K/A tetap terpisah dari peran semantik. Tidak ada pemetaan otomatis dari fungsi sintaksis, POS, atau preposisi tunggal. Penetapan memerlukan bukti sense predikat, konstruksi, frasa, dan konteks yang terverifikasi.
 - Butir 1.2 dicentang pada checklist setelah keputusan tertulis. Checkbox kosong pertama berikutnya adalah **1.3 — granularitas sense, identitas lema, ambiguitas, status verifikasi, dan sumber gloss untuk data semantik leksikal**.
 - **Perubahan runtime/kamus:** tidak ada. **Test method baru:** 0. **Skor kualitas semantik:** tidak dihitung. Pekerjaan ini adalah keputusan desain dokumentasi; validasi CI dokumentasi/regresi dicatat setelah workflow commit terkait selesai.
+
+**Verifikasi CI butir 1.2:** commit rekap `01659e6401b6329503439f2e5e78ca3153e71c41` diuji pada workflow [46633287779](https://github.com/bronagerona/NLP-Chat/actions/runs/46633287779) — `completed / success`. Workflow validasi leksikon dan unit test berhasil; tidak ada test method baru pada pekerjaan desain ini.
