@@ -2653,102 +2653,102 @@
     {
       "lemma": "unduh",
       "pos": "verba",
-      "makna": null
+      "makna": "Mengambil atau memindahkan berkas atau data dari sistem lain ke perangkat sendiri."
     },
     {
       "lemma": "unggah",
       "pos": "verba",
-      "makna": null
+      "makna": "Mengirim atau memindahkan berkas atau data dari perangkat sendiri ke sistem lain."
     },
     {
       "lemma": "periksa",
       "pos": "verba",
-      "makna": null
+      "makna": "Melihat atau meneliti sesuatu untuk memastikan keadaan atau kebenarannya."
     },
     {
       "lemma": "rancang",
       "pos": "verba",
-      "makna": null
+      "makna": "Menyusun rencana atau bentuk awal tentang sesuatu yang akan dibuat."
     },
     {
       "lemma": "susul",
       "pos": "verba",
-      "makna": null
+      "makna": "Menyusul seseorang atau sesuatu dengan bergerak ke tempat yang sama atau lebih depan."
     },
     {
       "lemma": "tukar",
       "pos": "verba",
-      "makna": null
+      "makna": "Memberikan sesuatu untuk memperoleh sesuatu yang lain sebagai gantinya."
     },
     {
       "lemma": "buru",
       "pos": "verba",
-      "makna": null
+      "makna": "Mengejar atau mencari sesuatu dengan sungguh-sungguh."
     },
     {
       "lemma": "panjat",
       "pos": "verba",
-      "makna": null
+      "makna": "Bergerak naik dengan menggunakan tangan dan kaki pada permukaan yang lebih tinggi."
     },
     {
       "lemma": "gulung",
       "pos": "verba",
-      "makna": null
+      "makna": "Melipat atau melilit sesuatu hingga membentuk gulungan."
     },
     {
       "lemma": "selam",
       "pos": "nomina",
-      "makna": null
+      "makna": "Kegiatan bergerak atau berada di bawah permukaan air."
     },
     {
       "lemma": "licin",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki permukaan halus sehingga mudah membuat sesuatu tergelincir."
     },
     {
       "lemma": "tajam",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Memiliki ujung atau sisi yang tipis sehingga mudah memotong atau menusuk."
     },
     {
       "lemma": "tumpul",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Tidak tajam sehingga sulit digunakan untuk memotong atau menusuk."
     },
     {
       "lemma": "sibuk",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Sedang memiliki banyak pekerjaan atau kegiatan yang harus dilakukan."
     },
     {
       "lemma": "ramah",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Bersikap baik, hangat, dan menyenangkan terhadap orang lain."
     },
     {
       "lemma": "kelak",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Pada waktu yang akan datang."
     },
     {
       "lemma": "barangkali",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan kemungkinan tetapi belum pasti."
     },
     {
       "lemma": "justru",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menegaskan keadaan yang berlawanan dengan dugaan atau harapan."
     },
     {
       "lemma": "melainkan",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan penggantian atau pertentangan terhadap hal yang disebut sebelumnya."
     },
     {
       "lemma": "sekalipun",
       "pos": "konjungsi",
-      "makna": null
+      "makna": "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi meskipun ada keadaan yang berlawanan."
     }
   ]
 }
