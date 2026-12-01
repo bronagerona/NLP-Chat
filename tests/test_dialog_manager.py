@@ -50,6 +50,32 @@ class TestDialogManager(unittest.TestCase):
         self.assertEqual(pelaku["rujukan"]["kata"], ["Budi"])
         self.assertEqual(kedua["rujukan_diselesaikan"], ["pelaku"])
 
+    def test_rujukan_tidak_melompati_giliran_tanpa_makna(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        sela = kelola_dialog(awal["konteks"], "Terima kasih")
+        self.assertIsNone(sela["konteks"]["rujukan_aktif"])
+
+        lanjut = kelola_dialog(sela["konteks"], "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        self.assertEqual(lanjut["makna"]["pelaku"]["status_rujukan"], "belum_ditentukan")
+        self.assertNotIn("rujukan", lanjut["makna"]["pelaku"])
+
+    def test_rantai_pronomina_jelas_dapat_berlanjut(self):
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        kedua = kelola_dialog(awal["konteks"], "Dia tidur.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        ketiga = kelola_dialog(kedua["konteks"], "Dia datang.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
+        ))
+        self.assertEqual(ketiga["makna"]["pelaku"]["status_rujukan"], "terselesaikan_dari_konteks")
+        self.assertEqual(ketiga["makna"]["pelaku"]["rujukan"]["kata"], ["Budi"])
+
     def test_pronomina_tidak_diselesaikan_jika_subjek_dan_objek_sama_sama_eksplisit(self):
         awal = kelola_dialog(konteks_baru(), "Budi melihat Ani.", semantik(
             {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
