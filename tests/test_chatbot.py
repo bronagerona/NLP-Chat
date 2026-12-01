@@ -21,6 +21,12 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(kedua["intent"], "unknown")
         self.assertEqual(bot.konteks["giliran"], 2)
 
+    def test_rujukan_pronominal_dipakai_dalam_respons_lanjutan(self):
+        bot = Chatbot()
+        bot.kirim("Anak makan.")
+        hasil = bot.kirim("Dia tidur.")
+        self.assertIn("Anak tidur", hasil["respons"])
+
     def test_pertanyaan_umum_diproses_tanpa_retrieval_pengetahuan(self):
         hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
         self.assertEqual(hasil["intent"], "pertanyaan")
