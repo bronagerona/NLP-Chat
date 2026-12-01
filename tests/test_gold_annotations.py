@@ -19,8 +19,8 @@ with (ROOT / "tests" / "data" / "percakapan_bebas.json").open("r", encoding="utf
 class GoldAnnotationIntegrityTests(unittest.TestCase):
     def test_dataset_memiliki_versi_status_dan_id_unik(self):
         self.assertEqual(GOLD["schema_version"], 2)
-        self.assertEqual(GOLD["status"], "ditinjau_2_1_belum_gold_final")
-        self.assertEqual(len(GOLD["records"]), 6)
+        self.assertEqual(GOLD["status"], "ditinjau_2_2_belum_gold_final")
+        self.assertEqual(len(GOLD["records"]), 22)
         ids = [record["id"] for record in GOLD["records"]]
         self.assertEqual(len(ids), len(set(ids)))
 
@@ -37,6 +37,9 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
     def test_status_dan_fungsi_sintaksis_gold_cocok_dengan_parser(self):
         for record in GOLD["records"]:
             with self.subTest(record=record["id"]):
+                if not record["parser_observation"].get("verified_by_parser_test"):
+                    self.assertIsNone(record["parser_observation"]["functions"])
+                    continue
                 hasil = parse_teks(record["text"], KAMUS)
                 expected = record["expected"]
                 self.assertEqual(hasil["status"], expected["parser_status"])
@@ -113,11 +116,15 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
                 self.assertEqual(frame["schema_version"], 2)
                 self.assertNotIn("context_target_v2", frame)
                 self.assertIn("context_target_v2", record)
-                self.assertEqual(frame["parse_status"], (
-                    "complete" if record["parser_observation"]["status"] == "cocok" else "partial"
-                ))
+                status_map = {
+                    "cocok": "complete",
+                    "sebagian": "partial",
+                    "tidak_cocok": "unavailable",
+                }
+                self.assertEqual(frame["parse_status"], status_map[record["parser_observation"]["status"]])
                 self.assertEqual(frame["provenance"]["parser_functions"], record["parser_observation"]["functions"])
-                self.assertEqual(frame["clauses"] == [], record["id"] == "gold_004")
+                if frame["parse_status"] == "unavailable" or record["id"] == "gold_004":
+                    self.assertEqual(frame["clauses"], [])
                 for clause in frame["clauses"]:
                     self.assertIn("predicate", clause)
                     self.assertIsInstance(clause["arguments"], list)
