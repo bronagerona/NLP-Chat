@@ -498,6 +498,15 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Audit bersifat baca-saja: tidak ada perubahan runtime, kamus, atau KB/Retrieval; kamus tetap 550 lemma/12 POS.
 - [ ] 7.2 Pastikan alur percakapan lanjutan menggunakan pipeline NLP dan konteks, bukan KB/Retrieval atau template dialog.
   - Kriteria: KB/Retrieval tetap terisolasi penuh dari runtime, termasuk sapaan; tidak ada fallback tersembunyi.
+- [ ] 7.2 Pastikan alur percakapan lanjutan menggunakan pipeline NLP dan konteks, bukan KB/Retrieval atau template dialog.
+  - [ ] 7.2.1 Telusuri import dan pemanggilan runtime dari Chatbot sampai Response Generator.
+    - Kriteria: semua jalur runtime aktif terpetakan; tidak ada import, query, atau fallback ke KB/Retrieval.
+  - [ ] 7.2.2 Audit seluruh sumber ujaran tetap dan fallback.
+    - Kriteria: sapaan, klarifikasi, pesan error, dan diagnostik dibedakan dari dialog karakter; tidak ada bank dialog atau template siap pakai yang dipilih untuk percakapan karakter.
+  - [ ] 7.2.3 Verifikasi jalur sosial, unknown, parsial, dan pertanyaan tanpa fakta.
+    - Kriteria: tidak ada KB/Retrieval tersembunyi atau kalimat karakter fallback ketika makna tidak tersedia; status metadata dan respons null dipertahankan sesuai kontrak.
+  - [ ] 7.2.4 Dokumentasikan hasil audit dan batas yang masih ada.
+    - Kriteria: bukti berupa kode dan tes; audit tidak mengubah KB/Retrieval, runtime, kamus, atau menambah dialog tetap.
 - [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
   - Kriteria: sesi tetap konsisten dan sistem tidak mengklaim pemahaman yang tidak didukung.
 - [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
