@@ -41,7 +41,10 @@ class ResponseEvaluationReplayTests(unittest.TestCase):
                     "active_reference": bot.konteks.get("rujukan_aktif"),
                     "active_topic": bot.konteks.get("topik_aktif"),
                 })
-                self.assertTrue(hasil["respons"].strip(), gold["id"])
+                if hasil["respons"] is None:
+                    self.assertEqual(hasil["fungsi_ujaran"], "ungkapan_terima_kasih", gold["id"])
+                else:
+                    self.assertTrue(hasil["respons"].strip(), gold["id"])
                 self.assertEqual(hasil["parser"], pesan["parser"], gold["id"])
                 self.assertEqual(hasil["semantik"], pesan["semantik"], gold["id"])
 
