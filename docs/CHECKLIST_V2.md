@@ -28,16 +28,16 @@ Checklist ini memiliki dua lapisan yang berbeda:
 
 ## Prinsip tetap proyek
 
-- [x] Pengembangan lanjutan dicatat dalam v2 tanpa membuat Tahap 20 atau nomor tahap pengganti.
-- [x] Repository tetap menggunakan `main` sebagai sumber kebenaran; tidak membuat branch khusus untuk peta kerja ini.
-- [ ] Percakapan lanjutan harus dibangun dari hasil pipeline NLP dan konteks, bukan pemilihan dialog template berdasarkan intent.
-- [x] Knowledge Base dan Retrieval diisolasi sepenuhnya dari runtime percakapan, termasuk sapaan/pembuka awal. Tidak ada pemanggilan, fallback, pencarian, atau pemilihan dialog dari KB. (Audit call path dan tes otomatis lulus.)
-- [ ] Modul dan data Knowledge Base/Retrieval dipertahankan sebagai komponen legacy nonaktif; jangan dihapus tanpa audit dan persetujuan eksplisit.
-- [ ] Kamus `data/kamus.json` dipertahankan tepat 550 lema dan 12 POS; perubahan hanya melalui persetujuan eksplisit dan prosedur penerimaan lema.
-- [ ] Data semantik per lema, jika dikembangkan, harus menjadi lapisan leksikal-semantik terpisah; bukan menjejalkan definisi ke kamus POS atau menjadikan Knowledge Base mesin percakapan.
-- [ ] Token, makna, relasi, dan fakta yang tidak didukung data/aturan tidak boleh ditebak. Sistem harus mempertahankan status parsial/tidak diketahui atau meminta klarifikasi.
-- [ ] Setiap perubahan kode disertai uji unit/integrasi/regresi yang relevan dan diverifikasi melalui GitHub Actions sebelum dinyatakan selesai.
-- [ ] Setiap hasil pengujian dicatat di `docs/REKAP_PENGUJIAN_V2.md`; jumlah test method, jumlah test yang dieksekusi, dan hasil CI tidak boleh dicampuradukkan.
+- Pengembangan lanjutan dicatat dalam v2 tanpa membuat Tahap 20 atau nomor tahap pengganti.
+- Repository tetap menggunakan `main` sebagai sumber kebenaran; tidak membuat branch khusus untuk peta kerja ini.
+- Percakapan lanjutan harus dibangun dari hasil pipeline NLP dan konteks, bukan pemilihan dialog template berdasarkan intent.
+- Knowledge Base dan Retrieval diisolasi sepenuhnya dari runtime percakapan, termasuk sapaan/pembuka awal. Tidak ada pemanggilan, fallback, pencarian, atau pemilihan dialog dari KB. (Audit call path dan tes otomatis lulus.)
+- Modul dan data Knowledge Base/Retrieval dipertahankan sebagai komponen legacy nonaktif; jangan dihapus tanpa audit dan persetujuan eksplisit.
+- Kamus `data/kamus.json` dipertahankan tepat 550 lema dan 12 POS; perubahan hanya melalui persetujuan eksplisit dan prosedur penerimaan lema.
+- Data semantik per lema, jika dikembangkan, harus menjadi lapisan leksikal-semantik terpisah; bukan menjejalkan definisi ke kamus POS atau menjadikan Knowledge Base mesin percakapan.
+- Token, makna, relasi, dan fakta yang tidak didukung data/aturan tidak boleh ditebak. Sistem harus mempertahankan status parsial/tidak diketahui atau meminta klarifikasi.
+- Setiap perubahan kode disertai uji unit/integrasi/regresi yang relevan dan diverifikasi melalui GitHub Actions sebelum dinyatakan selesai.
+- Setiap hasil pengujian dicatat di `docs/REKAP_PENGUJIAN_V2.md`; jumlah test method, jumlah test yang dieksekusi, dan hasil CI tidak boleh dicampuradukkan.
 
 ## Status awal peta v2
 
@@ -66,6 +66,7 @@ Checklist ini memiliki dua lapisan yang berbeda:
 - [x] Memperbaiki gold_004 agar sesuai keluaran Parser parsial; tidak mengubah Parser/runtime.
 
 Laporan audit anotasi: `docs/TINJAUAN_ANOTASI_GOLD_V2.md`.
+- [x] Merapikan struktur checklist v2: urutan prioritas diletakkan di awal; prinsip tetap dipisahkan dari item kerja; pekerjaan selesai dipindahkan ke riwayat; backlog tetap dikelompokkan per subsistem.
 
 ## A. Fondasi semantik leksikal
 
