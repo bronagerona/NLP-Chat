@@ -37,8 +37,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kriteria terpenuhi: keputusan 1.1–1.5 disatukan; kontrak frame dan dataset leksikal memiliki field, tipe, enum, tanggung jawab modul, serta aturan validasi; contoh positif, kontrol negatif, ambigu, parsial, dan unknown tersedia; batas yang belum diputuskan/non-goals dinyatakan. Tidak ada perubahan runtime, kamus, data sense, KB, atau tes kode. Persetujuan spesifikasi tidak mengaktifkan frame v2.
 
 ### 2. Finalisasi dasar evaluasi dan anotasi gold
-- [ ] 2.1 Tinjau ulang enam record anotasi gold draf memakai kontrak semantik yang telah disepakati pada bagian 1.
-  - Kriteria: setiap label ditopang teks/konteks; label peran semantik tidak diisi sebelum taksonomi disahkan; unknown, parsial, dan ambigu dibedakan.
+- [x] 2.1 Tinjau ulang enam record anotasi gold draf memakai kontrak semantik yang telah disepakati pada bagian 1.
+  - Kriteria terpenuhi: keenam record memiliki `target_frame_v2` dengan field sesuai spesifikasi normatif; bukti Parser v1 dipisahkan pada `parser_observation`; target konteks disimpan terpisah pada `context_target_v2`; sense/peran tanpa bukti tetap undetermined; unknown, partial, unavailable, resolved, dan ambiguous dibedakan.
+  - Artefak: `tests/data/anotasi_gold_v2.json` dan `docs/TINJAUAN_ANOTASI_GOLD_V2.md`.
+  - Verifikasi: 2 tes integritas tambahan; GitHub Actions [46641824894](https://github.com/bronagerona/NLP-Chat/actions/runs/46641824894) completed/success, 335 tes lulus. Tes ini tidak mengukur akurasi sense/peran, resolusi konteks end-to-end, atau kesetiaan respons.
+  - Batas: dataset tetap draf, bukan gold final; tidak ada perubahan runtime, kamus, data sense, KB/Retrieval, atau korpus sumber.
 - [ ] 2.2 Perluas subset gold secara terkurasi dari korpus percakapan menjadi contoh multi-giliran yang mewakili struktur, semantik, konteks, dan respons.
   - Kriteria: mencakup positif, negatif, parsial, unknown, ambiguitas, rujukan, perubahan topik, pertanyaan lanjutan, dan koreksi; tidak menyimpan jawaban template.
 - [ ] 2.3 Tetapkan pedoman anotasi dan lakukan pemeriksaan konsistensi antar-record.
