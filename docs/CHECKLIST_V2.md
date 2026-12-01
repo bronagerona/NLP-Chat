@@ -542,8 +542,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 8.1.1 Susun matriks skenario kehidupan sehari-hari.
     - Kriteria: ada skenario pembukaan, rutinitas/aktivitas, pertanyaan dan tanggapan, permintaan, perubahan topik, kesinambungan referen, salah paham/klarifikasi, fragmen sosial, dan multi-giliran.
     - Bukti: 10 situasi dan fokus evaluasi disusun tanpa kalimat target atau dialog skrip. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); ringkasan: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.1. Ini rancangan skenario, bukan hasil uji interaktif.
-  - [ ] 8.1.2 Definisikan kondisi awal, tujuan uji, dan observasi lulus/gagal setiap skenario.
+  - [x] 8.1.2 Definisikan kondisi awal, tujuan uji, dan observasi lulus/gagal setiap skenario.
     - Kriteria: skenario menyebut konteks karakter/dunia dan perilaku bahasa yang dievaluasi; tidak menetapkan kalimat atau balasan yang harus diucapkan.
+    - Bukti: seluruh 10 skenario memiliki kondisi awal, tujuan, indikator lulus/gagal; penilaian Parser, semantik, intent, konteks, dan realisasi dipisah. Respons null tidak dinilai sebagai dialog berhasil. Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 8.1.2. Masih berupa protokol, belum hasil Termux.
   - [ ] 8.1.3 Petakan skenario ke lapisan pipeline dan jenis kegagalan.
     - Kriteria: tiap skenario dapat membedakan masalah tokenisasi/morfologi, Parser, semantik, konteks, dan realisasi; OOV/unknown diberi label eksplisit.
   - [ ] 8.1.4 Dokumentasikan matriks dan batas pengujian Termux.
