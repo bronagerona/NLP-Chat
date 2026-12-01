@@ -1090,3 +1090,15 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Cakupan kamus diverifikasi: `tarik`, `urus`, dan `akan` tidak ada; `makan`, `masak`, dan `tinggal` ada. Kasus `menarik` dan `mengurus` tidak dipakai untuk mengubah aturan analyzer atau kamus. Usulan penambahan lema tetap menunggu antrean evaluasi kamus dan persetujuan eksplisit.
 - CI akhir [46758978259](https://github.com/bronagerona/NLP-Chat/actions/runs/46758978259) — completed/success; 423 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
 - Perubahan hanya menyentuh `src/morphological_analyzer.py` dan tes `tests/test_morphological_analyzer.py`; kamus tidak berubah. Audit ini baru mencakup kasus terpilih dan belum menutup seluruh inventaris afiksasi, alomorf, peluluhan, klitik, dan reduplikasi pada butir induk 6.2.
+
+
+## Audit cakupan morfologi — 6.2.4 (2026-12-02)
+
+- Audit baca-saja memetakan aturan aktual pada `src/morphological_analyzer.py` dan bukti tes eksplisit pada `tests/test_morphological_analyzer.py`.
+- Laporan: [AUDIT_CAKUPAN_MORFOLOGI_V2.md](AUDIT_CAKUPAN_MORFOLOGI_V2.md).
+- Cakupan teruji terbatas: prefiks nasal `mem-/men-/meng-/meny-`, beberapa alomorf peN- pada bentuk berlapis, peluluhan p/t/k/s, contoh nasal tanpa peluluhan, prefiks `ber-/di-`, sufiks `-an` dan kombinasi tertentu, konfiks `ke-...-an`, klitik `ku-/kau-` dan `-ku/-mu/-nya`, reduplikasi penuh bertanda hubung, serta reduplikasi sebagian pola C-e-C.
+- Belum terverifikasi memadai: `menge-`, prefiks tunggal `ter-/per-/ke-/se-/me-/pe-`, konfiks `pe-an/per-an/ber-an`, matriks produktivitas afiks, partikel `-lah/-kah/-tah/pun`, variasi reduplikasi tanpa tanda hubung, dan cakupan penuh klitik.
+- Korpus percakapan 9 sesi/22 giliran tidak menyediakan sampel afiksasi sistematis; tidak digunakan sebagai bukti cakupan morfologi.
+- Unknown/false positive dibedakan dari kekurangan lemma: `meninggal` tetap unknown untuk mencegah `tinggal`; `tarik` dan `urus` tidak tersedia di kamus; bentuk palsu tetap unknown. Kamus tidak diubah.
+- Audit tidak mengubah runtime, kamus, maupun KB/Retrieval. Tes unit bukan skor kualitas morfologi korpus.
+- Kriteria 6.2.4 terpenuhi sebagai inventaris cakupan dan gap; seluruh induk 6.2 dapat ditutup setelah CI dokumentasi sukses.
