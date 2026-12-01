@@ -375,3 +375,36 @@ Kegagalan tersebut tidak mengubah runtime atau korpus sumber dan tidak disamarka
 - Checklist 2.3.1–2.3.3 dan induk 2.3 ditandai selesai setelah CI akhir berhasil.
 
 **Batas dan dampak:** dataset tetap draf, belum gold final. Belum ada anotasi independen dua anotator atau skor inter-annotator agreement. Enam belas record perluasan belum diverifikasi struktur Parser secara rinci. Tidak ada skor akurasi Parser, frame semantik, konteks, atau respons. Tidak ada perubahan runtime, kamus 550 lema/12 POS, data sense runtime, Knowledge Base/Retrieval, atau korpus sumber. Tidak ada rilis/tag.
+
+
+## Baseline evaluasi empat dimensi — butir 2.4
+
+**Tanggal:** 2026-12-01  
+**Laporan:** [docs/BASELINE_EVALUASI_V2.md](BASELINE_EVALUASI_V2.md)  
+**Snapshot dataset:** schema 2, status `ditinjau_2_3_belum_gold_final`, 22 record dari 9 sesi/22 giliran.
+
+Baseline dipisahkan menjadi empat dimensi; tidak dibuat skor gabungan.
+
+| Dimensi | Hasil baseline yang dapat dipertanggungjawabkan | Batas |
+|---|---|---|
+| Parser | 6/6 record terverifikasi cocok pada status dan himpunan fungsi sintaksis melalui assertion `tests/test_gold_annotations.py` | Hanya gold_001–gold_006. Enam belas record perluasan dikecualikan dari penilaian struktur. Batas frasa, lemma/surface rinci, dan span belum dinilai. |
+| Frame semantik | Tidak dapat dihitung sebagai exact-match: 0 kasus yang kontraknya sebanding | Gold memakai target frame v2; runtime Semantic Interpreter masih v1. Distribusi target 20 partial/2 unavailable bukan skor runtime. Sense dan role masih undetermined. |
+| Konteks/rujukan | Target gold: 16 not_required, 3 resolved, 1 ambiguous, 2 unresolved | Belum ada replay-versus-gold untuk seluruh 22 record; beberapa skenario terpilih sudah diuji sebagai regresi, tetapi tidak membentuk skor per-record. |
+| Kesetiaan respons | Dataset memuat 68 kriteria; 0/68 telah dinilai dengan protokol gold terhadap respons aktual | Tes non-empty dan assertion terpilih bukan skor kesetiaan; skor belum tersedia. |
+
+### Aturan dan batas pengukuran
+
+- Unit, penyebut, perlakuan unknown/partial/unavailable/ambiguous, dan aturan kecocokan per dimensi ditetapkan dalam laporan baseline.
+- Tes integritas dataset, regresi komponen, dan skor kualitas gold dipisahkan.
+- Dataset masih draf dan belum memiliki adjudikasi independen dua anotator. Korpus 9 sesi/22 giliran bukan sampel representatif seluruh Bahasa Indonesia.
+- Tidak ada skor tunggal “akurasi chatbot”. Frame v2 belum menjadi keluaran runtime; konteks belum dinilai pada seluruh gold; respons belum dinilai per 68 kriteria.
+- Tidak ada perubahan runtime, kamus (tetap 550 lema/12 POS), data sense, KB/Retrieval, atau korpus sumber.
+
+### Pengujian dan CI
+
+- **Tes lokal pada lingkungan kerja ini:** tidak dijalankan. Checkout repository tidak tersedia di container; upaya clone lokal gagal karena resolusi jaringan GitHub tidak tersedia. Hasil lokal tidak diklaim.
+- **GitHub Actions:** commit laporan `965f330667a8536edc9f9413e1c0c2cc4f308027`, workflow [46651769955](https://github.com/bronagerona/NLP-Chat/actions/runs/46651769955) — completed/success.
+- Log CI: validasi leksikon sukses; `Ran 340 tests`, `OK`; 0 gagal, 0 skip. Tidak ada test method baru; CI menjalankan suite regresi yang sudah ada.
+- CI ini memvalidasi repository dan regresi yang ada, bukan mengubah status “belum terukur” menjadi skor kualitas.
+
+**Status antrean saat entri ini dibuat:** 2.4 masih menunggu penutupan administratif setelah verifikasi CI dan pembaruan rekap ini. Bug morfologi `memakan → akan` dicatat terpisah sebagai 6.2.1; belum dikerjakan dan tidak mengubah urutan aktif.
