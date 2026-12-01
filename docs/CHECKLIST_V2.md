@@ -508,19 +508,20 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Laporan: [AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md](AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.2.
     - Kesimpulan: KB/Retrieval tidak masuk jalur runtime; tidak ditemukan bank dialog/template balasan karakter. Awalan teknis, klarifikasi, dan pesan terminal tetap ada tetapi diklasifikasikan sebagai keluaran sistem, bukan ujaran karakter. Fragmen sosial tetap menghasilkan metadata dengan respons null.
     - Tidak ada perubahan runtime, kamus, KB/Retrieval, atau dialog tetap.
-- [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
-  - Kriteria: sesi tetap konsisten dan sistem tidak mengklaim pemahaman yang tidak didukung.
-- [ ] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
-  - [ ] 7.3.1 Samakan envelope hasil Chatbot untuk input kosong dan input yang diproses.
+- [x] 7.3 Perkuat penanganan fallback, exception, input kosong, unknown, dan hasil parsial.
+  - [x] 7.3.1 Samakan envelope hasil Chatbot untuk input kosong dan input yang diproses.
     - Kriteria: semua jalur mengembalikan key wajib yang sama; nilai yang tidak tersedia dinyatakan null, bukan dihilangkan; giliran/konteks tidak berubah pada input kosong.
-  - [ ] 7.3.2 Validasi parameter sebelum pipeline mengubah konteks.
+  - [x] 7.3.2 Validasi parameter sebelum pipeline mengubah konteks.
     - Kriteria: variasi realisasi invalid ditolak sebelum Dialog Manager dipanggil; input invalid tidak menambah giliran atau mengubah referen/topik.
-  - [ ] 7.3.3 Tetapkan batas exception yang konsisten pada Chatbot dan Chat Interface.
+  - [x] 7.3.3 Tetapkan batas exception yang konsisten pada Chatbot dan Chat Interface.
     - Kriteria: kesalahan input/kontrak yang diharapkan memiliki status/penanganan jelas; exception tidak ditelan sebagai respons sukses atau klaim pemahaman.
-  - [ ] 7.3.4 Regresikan unknown, hasil parsial, pertanyaan tanpa fakta, dan fragmen sosial.
+  - [x] 7.3.4 Regresikan unknown, hasil parsial, pertanyaan tanpa fakta, dan fragmen sosial.
     - Kriteria: unknown/parsial tetap meminta klarifikasi teknis atau menyatakan keterbatasan; tidak membuat frame, fakta, KB/Retrieval, atau dialog karakter fallback.
-  - [ ] 7.3.5 Catat perubahan kontrak dan bukti pengujian.
+  - [x] 7.3.5 Catat perubahan kontrak dan bukti pengujian.
     - Kriteria: rekap dan checklist menyebut field/status final; semua tes runtime dan validasi kamus lulus.
+    - Bukti: envelope Chatbot konsisten pada tujuh field; input kosong tidak mengubah konteks; variasi invalid ditolak sebelum pipeline; KeyError internal tidak ditelan oleh Chat Interface.
+    - Regresi unknown/OOV, parsial, pertanyaan tanpa fakta, dan fragmen sosial tetap mempertahankan status aman tanpa KB/Retrieval atau dialog karakter fallback.
+    - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 7.3. CI: [46765830457](https://github.com/bronagerona/NLP-Chat/actions/runs/46765830457) — sukses, 442 tes lulus, validasi kamus 550 lemma/12 POS.
 - [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
   - Kriteria: skenario multi-giliran lulus dan hasilnya tercatat di rekap.
 
