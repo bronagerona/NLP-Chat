@@ -105,7 +105,7 @@ Bangun aturan morfologi secara bertahap.
 - [ ] Tangani reduplikasi, misalnya bentuk ulang yang dipisahkan tanda hubung oleh tokenizer.
 - [x] Terapkan aturan peluluhan awal untuk pasangan prefiks nasal dan konsonan `p`, `t`, `k`, dan `s`, dengan verifikasi lemma di kamus.
 - [x] Kembalikan bentuk dasar/lemma, satu POS dari kamus, jenis analisis, dan informasi aturan imbuhan.
-- [x] Tetapkan prioritas: kata yang cocok langsung dengan kamus didahulukan; kandidat imbuhan diuji berurutan dan harus ada di kamus.
+- [x] Tetapkan prioritas: kandidat lemma hasil aturan imbuhan diuji lebih dahulu; jika tidak cocok, gunakan kecocokan langsung kamus sebagai fallback.
 - [x] Hindari penghapusan imbuhan tanpa validasi kamus.
 - [x] Buat unit test untuk kata dasar, prefiks, sufiks, konfiks, kombinasi imbuhan, peluluhan awal, tanda baca, dan kata yang tidak dikenal.
 
