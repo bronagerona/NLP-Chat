@@ -71,3 +71,58 @@ test -f data/kamus.json && echo "kamus ditemukan"
 Catat versi Python yang tampil. Python 3.12 adalah baseline CI; versi Python pada perangkat Termux belum diverifikasi oleh CI dan harus dicatat sebagai lingkungan uji terpisah. Jangan mengklaim versi lain sudah tervalidasi hanya karena paket berhasil dipasang.
 
 Tidak diperlukan virtual environment atau instalasi paket Python eksternal untuk dependency runtime yang saat ini terdeteksi. Jika audit kode di masa depan menambahkan dependency, panduan dan checklist harus diperbarui sebelum pengujian Termux berikutnya.
+
+## Langkah persiapan, mulai, reset, dan berhenti — 8.2.3
+
+### A. Ambil repository
+
+Jika repository belum ada di Termux:
+
+```sh
+pkg update
+pkg install git python
+git clone https://github.com/bronagerona/NLP-Chat.git
+cd NLP-Chat
+```
+
+Jika repository sudah tersedia, masuk ke direktori repository yang sudah ada. Jangan membuat salinan kedua tanpa kebutuhan.
+
+### B. Pastikan commit yang diuji
+
+```sh
+git status --short
+git pull --ff-only origin main
+git rev-parse HEAD
+python --version
+```
+
+- Pastikan working tree bersih sebelum mengambil perubahan.
+- Cocokkan hasil `git rev-parse HEAD` dengan commit yang terkait CI kode sukses di GitHub.
+- Jika commit yang akan diuji belum memiliki CI kode sukses, jangan mulai uji percakapan.
+- Jangan melakukan edit atau perbaikan file di Termux.
+
+### C. Mulai sesi percakapan
+
+Dari root repository:
+
+```sh
+python -m src.chat_interface
+```
+
+Antarmuka akan menampilkan prompt input. Masukkan ujaran bebas sesuai situasi skenario; setiap input diproses oleh satu instance Chatbot selama sesi tersebut.
+
+### D. Kontrol sesi
+
+- `reset`: hapus konteks percakapan sesi saat ini dan mulai hitungan giliran dari awal.
+- `keluar`: akhiri sesi secara normal.
+- Ctrl+C atau EOF/Ctrl+D: akhiri sesi; antarmuka menampilkan pesan penutup.
+- Input kosong tidak menambah giliran dan menghasilkan pemberitahuan input kosong.
+- Fragmen sosial yang dikenali tetapi belum memiliki respons karakter dapat ditampilkan sebagai metadata fungsi ujaran. Itu bukan balasan karakter dan tidak boleh dicatat sebagai dialog berhasil.
+
+Pesan seperti pemberitahuan reset, input kosong, dan penutup sesi adalah keluaran kontrol antarmuka terminal, bukan dialog karakter. Pesan tersebut tidak boleh dipakai sebagai fallback percakapan di game.
+
+### E. Mulai sesi baru untuk pengujian isolasi
+
+Keluar dari sesi, lalu jalankan kembali perintah `python -m src.chat_interface`. Untuk menguji reset di tengah sesi, gunakan `reset`. Catat apakah konteks lama benar-benar hilang; jangan hanya mengandalkan tampilan pesan kontrol.
+
+Tidak ada perintah untuk menjalankan percakapan melalui `python main.py`; file itu tetap jalur diagnostik morfologi.
