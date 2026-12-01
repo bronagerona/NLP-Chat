@@ -22,7 +22,7 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 
 - [x] Buat peta pengembangan v2 yang tidak bergantung pada nomor tahap.
 - [x] Pisahkan daftar pekerjaan sistem dari rekap hasil pengujian.
-- [ ] Lakukan baseline ulang atas branch `main`: commit, jumlah test method aktual, jumlah test yang dieksekusi, dan status CI terbaru.
+- [x] Lakukan baseline ulang atas branch `main`: commit, jumlah test method aktual, jumlah test yang dieksekusi, dan status CI terbaru.
 - [ ] Cocokkan seluruh butir v2 dengan implementasi aktual sebelum mulai mengubah kode.
 
 ## A. Fondasi semantik leksikal
