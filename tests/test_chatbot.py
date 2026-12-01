@@ -42,6 +42,22 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("Dia tidur.")
         self.assertIn("Anak tidur", hasil["respons"])
 
+    def test_rujukan_dia_tidak_melompati_pesan_tanpa_makna(self):
+        bot = Chatbot()
+        bot.kirim("Anak makan.")
+        bot.kirim("Terima kasih")
+        hasil = bot.kirim("Dia tidur.")
+        self.assertNotIn("Anak tidur", hasil["respons"])
+        self.assertIn("Dia tidur", hasil["respons"])
+
+    def test_rujukan_dia_tetap_berlanjut_dalam_rantai_jelas(self):
+        bot = Chatbot()
+        bot.kirim("Anak makan.")
+        kedua = bot.kirim("Dia tidur.")
+        ketiga = bot.kirim("Dia datang.")
+        self.assertIn("Anak tidur", kedua["respons"])
+        self.assertIn("Anak datang", ketiga["respons"])
+
     def test_rujukan_dia_tidak_ditebak_setelah_dua_entitas_nominal(self):
         bot = Chatbot()
         pertama = bot.kirim("Anak melihat ibu.")
