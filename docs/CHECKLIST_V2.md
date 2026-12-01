@@ -386,7 +386,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - CI dokumentasi: [46755136710](https://github.com/bronagerona/NLP-Chat/actions/runs/46755136710) — completed/success.
     - Batas: hanya 6 record gold terverifikasi struktur Parser rinci; 16 record lain tidak dihitung sebagai bukti akurasi struktur. Audit tidak mengubah Parser, Morphological Analyzer, kamus, atau KB/Retrieval.
   - Kriteria induk terpenuhi: seluruh kategori wajib dipetakan; implementasi, bukti korpus, tes unit, OOV, dan gap anotasi dibedakan.
-- [ ] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
+- [x] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
   - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, aturan yang dipilih, dan alasan kegagalan; bedakan salah lemma, salah label aturan, serta lema yang tidak tersedia di kamus.
   - [x] 6.2.1 Koreksi label analisis pada `memakan` (bukan bug lemma `memakan → akan`).
     - Koreksi diagnosis: `akan` tidak ada di kamus; keluaran lemma `memakan` sebelumnya sudah `makan`, tetapi labelnya keliru sebagai reduplikasi sebagian.
