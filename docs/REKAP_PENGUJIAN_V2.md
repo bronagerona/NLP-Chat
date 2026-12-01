@@ -257,3 +257,17 @@ Perubahan:
 **Verifikasi CI butir 1.4:** commit checklist/rekap `be6fe49e0e375ec87e98e8280e4557bf7d0154a1` diuji pada workflow [46633570951](https://github.com/bronagerona/NLP-Chat/actions/runs/46633570951) — `completed / success`. Validasi leksikon dan seluruh unit test workflow lulus; tidak ada test method baru pada pekerjaan desain ini.
 
 **Verifikasi CI butir 1.3:** commit kebijakan `0cab20439fe4acf42a9b9f165d1196d2c50513e1` diuji pada workflow [46633449598](https://github.com/bronagerona/NLP-Chat/actions/runs/46633449598), dan commit checklist/rekap `4c2eae3841bba9e626ebfaed9a3fffa292dfa82d` pada [46633481767](https://github.com/bronagerona/NLP-Chat/actions/runs/46633481767) — keduanya `completed / success`. Validasi leksikon dan unit test lulus; tidak ada test method baru.
+
+## Keputusan kompatibilitas dan migrasi frame v1→v2 — butir 1.5
+
+Keputusan desain dicatat di [STRATEGI_MIGRASI_FRAME_V1_V2.md](STRATEGI_MIGRASI_FRAME_V1_V2.md), commit 7b71ee09baee5110bcf7d39e71221988787242d5.
+
+- Kontrak v1 dibekukan sebagai kontrak legacy; frame v2 menggunakan schema_version: 2.
+- Migrasi dilakukan bertahap melalui adapter eksplisit v1→v2 yang konservatif, loss-aware, dan tidak memutasi input.
+- Konsumen yang wajib dijaga: Dialog Manager, Response Generator, Chatbot/pipeline, serta fixture dan tes yang bergantung pada bentuk v1.
+- Informasi yang tidak dapat dipulihkan dari v1 (misalnya fungsi sintaksis asal, peran semantik yang tervalidasi, sense, atau cakupan negasi) tetap unknown/belum ditentukan; tidak boleh ditebak.
+- Konversi v2→v1 yang lossy tidak dipaksakan. Konsumen lama dipertahankan pada jalur v1 sampai dimigrasikan satu per satu.
+- Urutan migrasi, cakupan regresi, dan rollback ditetapkan. Dukungan v1 baru boleh dihapus setelah audit menunjukkan tidak ada konsumen tersisa dan CI/regresi lulus.
+- **Cakupan pekerjaan:** dokumentasi keputusan saja. Tidak ada perubahan runtime, kamus, data semantik, atau tes kode. Karena itu tidak ada hasil tes kode baru yang diklaim; GitHub Actions tetap dijalankan sebagai pemeriksaan repository setelah commit dokumentasi.
+- Butir checklist 1.5 ditandai selesai. Butir kosong berikutnya adalah 1.6; tidak dikerjakan dalam perubahan ini.
+
