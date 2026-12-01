@@ -354,3 +354,12 @@ Seluruh pekerjaan utama Tahap 18 pada checklist telah dituntaskan untuk ruang li
 CI kode terakhir untuk generator: workflow run [46612274833](https://github.com/bronagerona/NLP-Chat/actions/runs/46612274833), **completed / success**, **308 test lulus, 0 gagal**. CI dokumentasi checklist dan rekap terakhir: [46612371497](https://github.com/bronagerona/NLP-Chat/actions/runs/46612371497) dan [46612380921](https://github.com/bronagerona/NLP-Chat/actions/runs/46612380921), keduanya **completed / success**. Validasi kamus tetap lulus dan jumlah kamus tetap 550 lema.
 
 Penutupan ini hanya menyatakan bahwa butir pengembangan terpilih pada Tahap 18 telah diimplementasikan dan diuji. Ini **bukan** klaim percakapan bebas tanpa batas atau kesiapan rilis. Batas yang masih berlaku antara lain cakupan morfologi/parser eksplisit, verba yang belum terklasifikasi, resolusi objek pronominal, pertanyaan eliptis tanpa frame semantik, dan pengetahuan faktual yang tidak tersedia dari pipeline.
+
+
+## Tahap 19 — Audit verba yang belum terklasifikasi valensinya (1 Desember 2026)
+
+Audit ulang terhadap `data/kamus.json` dan daftar valensi di `src/parser.py` mengonfirmasi **36 lema verba** yang belum masuk klasifikasi transitif/ambitransitif, intransitif, atau aturan khusus `jadi`. Daftar lengkap dan status kandidat dicatat dalam `docs/AUDIT_VALENSI_VERBA_TAHAP_19.md`.
+
+Hasil audit membagi kandidat menjadi 17 verba dengan kemungkinan objek nomina yang relatif jelas untuk batch awal, dua kandidat intransitif, satu pola eksistensial khusus (`ada`), serta 16 lema yang memerlukan analisis makna ganda, modalitas, atau komplemen lebih lanjut. Status tersebut masih berupa kandidat; tidak ada lemma yang otomatis ditambahkan ke daftar Parser. Tidak ada perubahan pada kamus 550 lema, parser, atau aturan NLP dalam audit ini.
+
+Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat Batch A dengan contoh positif/negatif dan hanya mengklasifikasikan lema yang terbukti oleh test pipeline.
