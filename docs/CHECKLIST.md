@@ -51,8 +51,8 @@ Checklist:
 - [x] Pastikan setiap entri memiliki satu label POS saja.
 - [x] Periksa ejaan dan duplikasi kata.
 - [x] Audit seluruh 500 entri dan dokumentasikan temuan di `docs/AUDIT_KATA_DASAR.md`.
-- [x] Hapus 90 bentuk turunan yang sudah teridentifikasi jelas dan ganti dengan 90 lema; jumlah kamus tetap tepat 500.
-- [ ] Putuskan 12 entri yang masih memerlukan penilaian leksikal/imbuhan sebelum menyatakan kamus sepenuhnya berisi kata dasar.
+- [x] Hapus 94 bentuk turunan yang sudah teridentifikasi jelas dan ganti dengan 94 lema; jumlah kamus tetap tepat 500.
+- [ ] Putuskan 8 entri yang masih memerlukan penilaian leksikal/imbuhan sebelum menyatakan kamus sepenuhnya berisi kata dasar.
 - [x] Perbarui validator agar menolak jumlah selain tepat 500 entri.
 - [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
 - [x] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
@@ -61,7 +61,7 @@ Checklist:
 - [ ] Siapkan korpus kalimat uji terpisah untuk menguji pipeline; jangan jadikan kalimat uji sebagai kamus atau sumber kosakata.
 - [x] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
 
-**Kriteria selesai:** kamus valid, konsisten, berisi tepat 500 lemma/kata dasar yang relevan, dan setiap kata memiliki tepat satu POS. **Status: 90 bentuk turunan telah dibersihkan; 12 entri masih menunggu keputusan dan verifikasi CI.**
+**Kriteria selesai:** kamus valid, konsisten, berisi tepat 500 lemma/kata dasar yang relevan, dan setiap kata memiliki tepat satu POS. **Status: 94 bentuk turunan telah dibersihkan; 8 entri masih menunggu keputusan dan verifikasi CI.**
 
 ## Tahap 3 — Tokenizer
 
