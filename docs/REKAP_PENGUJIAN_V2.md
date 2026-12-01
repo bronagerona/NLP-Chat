@@ -1,5 +1,8 @@
 # Rekap Pengujian NLP-Chat v2
 
+> **Catatan:** Rekap ini mempertahankan hasil dan rancangan historis sebagai jejak audit. Setiap bagian lama yang menyebut dataset/sense terpisah bukan kontrak aktif. Kontrak aktif adalah satu lemma = satu POS = satu makna utama pada tiga field `lemma`, `pos`, `makna` dalam `data/kamus.json`.
+
+
 ## Klarifikasi isolasi field kamus — 2026-12-01
 
 Pengguna menegaskan bahwa sistem wajib membedakan `lemma`, `pos`, dan `makna`. Hanya field `lemma` masuk inventaris kosakata dan boleh dikonsumsi tokenizer/lookup/morfologi/parser; `pos` hanya label gramatikal; `makna` hanya metadata untuk Semantic Interpreter. Kata yang muncul di dalam gloss tidak otomatis menjadi kata kamus atau token. Checklist 3.5.7 kini memuat tes bahwa perubahan makna tidak mengubah tokenisasi/inventaris lemma, serta kata di gloss tidak dikenali kecuali memiliki entri lemma tersendiri. Kebijakan leksikal dan spesifikasi frame telah diperbarui. Belum ada implementasi atau hasil tes runtime untuk aturan ini; menunggu pekerjaan 3.5.7.
