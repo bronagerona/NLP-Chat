@@ -296,7 +296,7 @@ Implementasi awal tersedia di `data/knowledge_base.json`, `src/knowledge_base.py
 
 Fokus tahap ini adalah menjadikan hasil pemrosesan linguistik sebagai dasar respons. Pertahankan kamus 550 lema dan seluruh modul yang sudah selesai; jangan mengulang atau mengubah pekerjaan tersebut tanpa temuan uji yang membenarkannya.
 
-- [ ] Audit alur `src/chatbot.py` dan `src/response_generator.py`; petakan bagaimana hasil tokenizer, normalizer, lexical analyzer, morphological analyzer, parser, semantic interpreter, intent recognition, dan dialog manager digunakan untuk membentuk respons.
+- [x] Audit alur `src/chatbot.py` dan `src/response_generator.py`; petakan bagaimana hasil tokenizer, normalizer, lexical analyzer, morphological analyzer, parser, semantic interpreter, intent recognition, dan dialog manager digunakan untuk membentuk respons. Temuan: Knowledge Retrieval masih dipanggil untuk semua pertanyaan; Response Generator masih memakai template tetap; frame semantik dan konteks dialog belum membentuk isi respons. Laporan: `docs/AUDIT_ALUR_RESPONS.md`.
 - [ ] Batasi pemanggilan Knowledge Base agar hanya menangani sapaan/pembuka awal; pertanyaan dan percakapan setelahnya tidak otomatis diarahkan ke Knowledge Retrieval.
 - [ ] Pertahankan modul Knowledge Base dan Knowledge Retrieval secara terpisah tanpa menjadikannya sumber dialog template atau mesin utama respons.
 - [ ] Rancang strategi respons komposisional dari intent, frame semantik, dan konteks dialog; jangan sekadar memilih satu template tetap untuk setiap intent.
