@@ -1192,3 +1192,13 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Laporan: docs/AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md.
 - Batas bukti: tes AST yang ada memeriksa modul runtime utama; audit melengkapi dengan inspeksi modul lain dan dependensi aktif, tetapi belum menambahkan tes otomatis untuk seluruh transitive import graph.
 - Tidak ada perubahan runtime, kamus, KB/Retrieval, atau dialog tetap. Kamus tetap 550 lemma/12 POS.
+
+## Penguatan fallback, input kosong, dan exception — 7.3.1–7.3.5 (2026-12-02)
+
+- Chatbot.kirim kini mengembalikan envelope tujuh field yang sama untuk input kosong dan jalur normal: respons, status, intent, fungsi_ujaran, parser, semantik, giliran. Pada input kosong, field analisis yang belum dijalankan bernilai null dan giliran tetap pada nomor saat ini.
+- Parameter variasi_realisasi divalidasi di awal Chatbot.kirim sebelum Parser atau Dialog Manager dijalankan. Nilai 2, -1, boolean, dan string ditolak dengan ValueError; state konteks tidak berubah.
+- Chat Interface menangani TypeError dan ValueError sebagai kesalahan input/parameter yang diharapkan. KeyError tidak lagi ditelan sebagai kesalahan pesan karena dapat menunjukkan field internal yang hilang.
+- Regresi memastikan unknown/OOV dan hasil parsial tetap meminta klarifikasi teknis, pertanyaan tanpa fakta tidak mengarang jawaban, dan fragmen sosial tetap menghasilkan metadata dengan respons null. Tidak ada fallback dialog karakter atau KB/Retrieval.
+- Tes diperbarui di tests/test_chatbot.py; seluruh suite CI [46765830457](https://github.com/bronagerona/NLP-Chat/actions/runs/46765830457) — completed/success; 442 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Batas: pesan input kosong masih berupa pesan sistem tetap untuk terminal/UI; tidak boleh dipakai sebagai dialog karakter. Audit tidak mengubah strategi klarifikasi teknis yang ada.
+- Tidak ada perubahan kamus, KB/Retrieval, bank dialog, atau template ujaran karakter.
