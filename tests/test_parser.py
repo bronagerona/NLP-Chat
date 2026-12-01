@@ -261,6 +261,51 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(objek_unknown["status"], "sebagian")
                 self.assertNotIn("O", [bagian["fungsi"] for bagian in objek_unknown["unsur"]])
 
+    def test_batch_a2_valensi_transitif_dengan_pipeline(self):
+        contoh = {
+            "Aku ketik nama.": "ketik",
+            "Anak kejar bola.": "kejar",
+            "Aku melipat baju.": "lipat",
+            "Aku memanjat pohon.": "panjat",
+            "Guru memeriksa buku.": "periksa",
+            "Aku merancang rumah.": "rancang",
+        }
+        for teks, verba in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+                tanpa_objek = self.analisis(teks.rsplit(" ", 1)[0] + ".")
+                self.assertEqual(tanpa_objek["status"], "cocok")
+                self.assertEqual(tanpa_objek["pola"], "S-P")
+                objek_unknown = self.analisis(teks.rsplit(" ", 1)[0] + " xyz.")
+                self.assertEqual(objek_unknown["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in objek_unknown["unsur"]])
+
+    def test_batch_a3_valensi_transitif_dengan_pipeline_morfologi(self):
+        contoh = {
+            "Aku menyusul teman.": "susul",
+            "Aku menukar buku.": "tukar",
+            "Aku mengucap nama.": "ucap",
+            "Aku mengunduh buku.": "unduh",
+            "Aku mengunggah surat.": "unggah",
+        }
+        for teks, verba in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+                tanpa_objek = self.analisis(teks.rsplit(" ", 1)[0] + ".")
+                self.assertEqual(tanpa_objek["status"], "cocok")
+                self.assertEqual(tanpa_objek["pola"], "S-P")
+                objek_unknown = self.analisis(teks.rsplit(" ", 1)[0] + " xyz.")
+                self.assertEqual(objek_unknown["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in objek_unknown["unsur"]])
+
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
             return {"kata": kata, "lemma": kata, "pos": pos}
