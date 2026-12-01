@@ -1,5 +1,23 @@
 # Kebijakan Makna Utama Leksikal — v2
 
+## Addendum sumber kebenaran tunggal — 2026-12-01
+
+Addendum ini menggantikan seluruh bagian dokumen yang masih menyebut dataset makna leksikal terpisah. Ketentuan lama yang menyebut `data/kamus.json` hanya menyimpan POS dan gloss disimpan sebagai riwayat desain, bukan aturan aktif.
+
+1. `data/kamus.json` adalah satu-satunya sumber kebenaran untuk setiap entri leksikal. Satu entri memuat lemma, tepat satu POS kanonis, dan tepat satu string `makna` (gloss utama).
+2. Tidak boleh ada file/dataset/schema/metadata kamus atau semantik leksikal terpisah yang perlu disinkronkan dengan `data/kamus.json`.
+3. Makna adalah rumusan editorial internal tentang pemakaian utama yang lazim. Tidak ada sense kedua, daftar kandidat, status verifikasi, kewajiban KBBI, sumber eksternal, atau evidence refs.
+4. Lexical Admission wajib menerima dan memvalidasi lemma, POS tunggal, serta `makna` dalam operasi penambahan entri yang sama. Entri tanpa makna ditolak; penambahan kata baru tidak memerlukan tahap backfill metadata terpisah.
+5. Semantic Interpreter membaca makna dari entri kamus kanonis yang sama. Tidak boleh ada fallback ke dataset semantik eksternal/terpisah.
+6. Jumlah kamus dipertahankan 550 lemma dan 12 POS selama migrasi ini. Tidak ada penambahan/penghapusan lemma atau perubahan POS.
+7. Knowledge Base/Retrieval bukan sumber makna leksikal dan tetap tidak digunakan dalam runtime percakapan.
+8. Migrasi 30 gloss yang telah dirumuskan dari dataset transisi ke `data/kamus.json`, penghapusan/pensiun modul/schema/validator terpisah, serta perubahan runtime dilakukan hanya pada butir 3.5.7 setelah audit dependensi dan tes.
+
+### Bentuk entri normatif
+
+Satu entri kamus secara konseptual berbentuk objek dengan field `lemma`, `pos`, dan `makna`. Bentuk JSON persisnya akan mengikuti migrasi yang kompatibel dengan seluruh konsumen kamus; tidak boleh mempertahankan dua sumber data.
+
+
 **Status:** keputusan koreksi atas implementasi butir 3.5.
 **Prinsip wajib:** tepat satu lemma → tepat satu POS → tepat satu makna utama.
 **Cakupan:** dataset makna leksikal terpisah untuk 550 lemma kanonis NLP-Chat.
