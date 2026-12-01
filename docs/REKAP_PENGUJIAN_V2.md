@@ -944,3 +944,15 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Jika bukti tidak cukup, status tetap `belum_ditentukan`; tidak ada tebakan atau pemilihan kandidat berbobot.
 - Tes baru mencakup objek eksplisit sebagai kandidat tunggal, objek pronominal yang merujuk pada kandidat sebelumnya, serta dua pronomina yang tetap unresolved.
 - GitHub Actions [46697757244](https://github.com/bronagerona/NLP-Chat/actions/runs/46697757244) — completed/success: **392 tes lulus, 0 gagal**; kamus 550 lemma/12 POS.
+
+
+## Evaluasi rujukan jamak, banyak entitas, pergantian topik, koreksi, dan elipsis — 4.3
+
+- Audit menemukan bahwa tes unit Dialog Manager sebelumnya telah mencakup kandidat tunggal, beberapa entitas eksplisit, beberapa pronomina, pergantian topik, koreksi dengan intent yang diberikan langsung, dan elipsis dari giliran tepat sebelumnya.
+- Tes integrasi baru membuktikan kalimat lengkap baru dengan entitas eksplisit mengganti kandidat/topik sebelumnya melalui Parser dan Semantic Interpreter.
+- Struktur banyak entitas yang tidak didukung (`Anak melihat ibu dan ayah.`) tetap berstatus parsial dan tidak menghasilkan kandidat rujukan/topik hasil tebakan.
+- Dua klausa sederhana yang didukung Parser tetap disimpan sebagai `hubungan_antarklausa`; Dialog Manager tidak meratakannya atau memilih satu entitas/topik dari klausa bersarang.
+- Batas: pengenalan penanda koreksi seperti “maksudku/ralat” belum menjadi intent/parser khusus; resolusi entitas lintas-klausa belum didukung. Tes unit koreksi hanya menguji Dialog Manager setelah intent/semantik tersedia.
+- Tes integrasi baru: `tests/test_pipeline_integration.py`; laporan: `docs/EVALUASI_RUJUKAN_JAMAK_V2.md`.
+- GitHub Actions [46706570343](https://github.com/bronagerona/NLP-Chat/actions/runs/46706570343) — completed/success: **398 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
+- Tidak ada perubahan runtime, isi kamus, jumlah lemma/POS, atau integrasi Knowledge Base/Retrieval.
