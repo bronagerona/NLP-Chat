@@ -130,6 +130,67 @@ def _parse_perintah(items, tanda_akhir):
     return _hasil("sebagian", unsur=unsur, alasan="Bentuk perintah memiliki unsur lanjutan yang belum didukung.", jenis=jenis)
 
 
+def _parse_majemuk(items, tanda_akhir):
+    """Parse dua klausa sederhana yang dihubungkan konjungsi terpilih."""
+    konjungsi = [
+        (i, _lemma(item))
+        for i, item in enumerate(items)
+        if _pos(item) == "konjungsi" and _lemma(item) is not None
+    ]
+    if len(konjungsi) != 1:
+        return None
+
+    posisi, kata_hubung = konjungsi[0]
+    koma = [
+        i for i, item in enumerate(items)
+        if _bukan_kata(item) and _token(item) == ","
+    ]
+
+    if kata_hubung in {"dan", "atau", "tetapi"}:
+        kiri = items[:posisi]
+        kanan = items[posisi + 1:]
+        kanan = [item for item in kanan if not (_bukan_kata(item) and _token(item) == ",")]
+        kiri = [item for item in kiri if not (_bukan_kata(item) and _token(item) == ",")]
+        hubungan = {"dan": "penambahan", "atau": "pilihan", "tetapi": "pertentangan"}[kata_hubung]
+        jenis = "majemuk_setara"
+    elif kata_hubung == "karena" and posisi > 0:
+        kiri = items[:posisi]
+        kanan = items[posisi + 1:]
+        kiri = [item for item in kiri if not (_bukan_kata(item) and _token(item) == ",")]
+        kanan = [item for item in kanan if not (_bukan_kata(item) and _token(item) == ",")]
+        hubungan = "sebab"
+        jenis = "majemuk_bertingkat"
+    elif kata_hubung in {"jika", "kalau"} and posisi == 0:
+        if len(koma) != 1 or koma[0] <= 1 or koma[0] >= len(items) - 1:
+            return _hasil("sebagian", alasan="Klausa syarat perlu diikuti koma dan klausa utama.")
+        kiri = items[1:koma[0]]
+        kanan = items[koma[0] + 1:]
+        hubungan = "syarat"
+        jenis = "majemuk_bertingkat"
+    else:
+        return None
+
+    if not kiri or not kanan:
+        return _hasil("sebagian", alasan="Konjungsi belum menghubungkan dua klausa lengkap.")
+
+    hasil_kiri = parse(kiri)
+    hasil_kanan = parse(kanan)
+    if hasil_kiri["status"] != "cocok" or hasil_kanan["status"] != "cocok":
+        return _hasil("sebagian", alasan="Kedua klausa harus cocok dengan pola sederhana yang didukung.", jenis=jenis)
+
+    return {
+        "status": "cocok",
+        "pola": "MAJEMUK",
+        "jenis_kalimat": jenis,
+        "unsur": [],
+        "klausa": [
+            {"konjungsi": kata_hubung, "hubungan": hubungan, "pola": hasil_kiri["pola"], "unsur": hasil_kiri["unsur"]},
+            {"konjungsi": None, "hubungan": "utama", "pola": hasil_kanan["pola"], "unsur": hasil_kanan["unsur"]},
+        ],
+        "alasan": None,
+    }
+
+
 def parse(hasil_morfologi):
     """Parse satu kalimat dari keluaran Morphological Analyzer.
 
@@ -146,6 +207,10 @@ def parse(hasil_morfologi):
         tanda_akhir = _token(items[-1])
         items.pop()
     pertanyaan = tanda_akhir == "?"
+
+    majemuk = _parse_majemuk(items, tanda_akhir)
+    if majemuk is not None:
+        return majemuk
 
     if not items:
         return _hasil("tidak_cocok", alasan="Kalimat tidak memiliki token kata.")
