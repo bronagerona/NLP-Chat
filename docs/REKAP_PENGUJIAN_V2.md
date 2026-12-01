@@ -82,7 +82,7 @@ Temuan penting: korpus saat ini berisi 9 sesi/22 giliran, tetapi label per gilir
 | Response Generator | 17 test method pada rekap historis; frame direalisasikan komposisional, tetapi banyak respons berupa parafrasa | Tanggapan dialog, klarifikasi spesifik, realisasi frame lebih kaya | Perlu pengembangan; audit selesai |
 | Evaluasi percakapan | 9 sesi / 22 giliran; belum menilai penuh kualitas respons | Korpus dan metrik frame, konteks, respons, false positive | Perlu pengembangan; audit selesai |
 | Integrasi pipeline | Alur Chatbot terhubung; call path yang diperiksa tidak memanggil KB/Retrieval | Audit kontrak antar-modul dan uji end-to-end lebih luas | Audit call path selesai; kontrak antar-modul masih perlu kerja |
-| Knowledge Base isolation | Keputusan arsitektur membatasi KB pada sapaan/pembuka awal; modul tetap disimpan | Audit call path aktual dan regresi percakapan lanjutan | Perlu audit ulang |
+| Knowledge Base isolation | KB/Retrieval diisolasi dari seluruh runtime percakapan, termasuk sapaan; modul tetap disimpan sebagai legacy nonaktif | Audit call path runtime + tes otomatis larangan impor + regresi perilaku | Lulus; commit `9dd05220bee597d76364d382a66b97cbcc432957`, workflow [46627770030](https://github.com/bronagerona/NLP-Chat/actions/runs/46627770030) |
 | Dokumentasi | Drift terkonfirmasi: README 500 vs kamus 550; evaluasi masih menyebut Tahap 17 | Sinkronisasi dokumen terhadap implementasi | Perlu perbaikan |
 | Kamus / kosakata | 550 lema, 12 POS; 177 verba telah diaudit pada pekerjaan valensi | Pertahankan jumlah; kumpulkan bukti unknown sebelum usulan ekspansi | Dipertahankan, bukan target ekspansi langsung |
 
@@ -140,3 +140,15 @@ Gunakan satu entri per perubahan yang diuji:
 | 2026-12-01 | Penambahan dataset anotasi gold draf | `dfa0684dec8cf20822aa4408d850042d8d68b658` | [46627325249](https://github.com/bronagerona/NLP-Chat/actions/runs/46627325249) | 326 | 326 | 326 | 0 | 0 | `completed / success`; validasi kamus dan seluruh test lama lulus. Dataset belum menjadi test otomatis; tidak ada perubahan kode runtime. |
 | 2026-12-01 | Pemulihan checklist lengkap dan penambahan butir anotasi | `d54612fb0839d34d877a85405bf9fd19ff7fd952` | [46627261175](https://github.com/bronagerona/NLP-Chat/actions/runs/46627261175) | 326 | 326 | 326 | 0 | 0 | `completed / success`; dokumentasi saja. |
 | 2026-12-01 | Pencatatan hasil anotasi gold draf | `9a04d5caa2562cca3d4ae8214e19e1989de6e2fa` | [46627348579](https://github.com/bronagerona/NLP-Chat/actions/runs/46627348579) | 326 | 326 | 326 | 0 | 0 | `completed / success`; dokumentasi saja. |
+
+
+## Keputusan arsitektur: isolasi penuh Knowledge Base/Retrieval
+
+- Keputusan pengguna: Knowledge Base tidak akan digunakan karena merupakan sistem dialog template. KB dan Retrieval harus tetap terisolasi sepenuhnya dari runtime percakapan, termasuk sapaan/pembuka awal.
+- Audit modul runtime: `main.py`, `src/chatbot.py`, `src/parser.py`, `src/semantic_interpreter.py`, `src/intent_recognition.py`, `src/dialog_manager.py`, dan `src/response_generator.py` tidak mengimpor modul KB/Retrieval.
+- Sapaan pembuka dibentuk langsung oleh konstanta lokal Response Generator; bukan dari KB.
+- Tes baru: `test_pipeline_runtime_terisolasi_dari_knowledge_base_dan_retrieval` memeriksa AST modul runtime inti agar tidak mengimpor KB/Retrieval. Tes perilaku sapaan dan pertanyaan tanpa retrieval tetap aktif.
+- Commit kode: `9dd05220bee597d76364d382a66b97cbcc432957`; workflow [46627770030](https://github.com/bronagerona/NLP-Chat/actions/runs/46627770030) **completed/success**.
+- CI menjalankan **327 test, 0 gagal** (326 sebelumnya + 1 tes isolasi baru); validasi kamus tetap lulus.
+- File `data/knowledge_base.json`, `src/knowledge_base.py`, `src/knowledge_retrieval.py`, dan tes khusus KB tidak dihapus atau diubah; semuanya dipertahankan sebagai komponen legacy nonaktif.
+- Tidak ada perubahan pada kamus 550 lema. Tidak ada release/tag.
