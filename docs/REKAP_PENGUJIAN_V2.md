@@ -114,10 +114,10 @@ Gunakan satu entri per perubahan yang diuji:
 
 ## Ringkasan status
 
-- Baseline v2 terverifikasi: **326 test method**, 19 file test; CI menjalankan **326 test**, 326 lulus, 0 gagal.
-- Commit baseline: `170a2121f744820291ce4ab1f2caed97a8c77701`; workflow [46624300191](https://github.com/bronagerona/NLP-Chat/actions/runs/46624300191) berstatus `completed / success`.
+- Baseline awal v2 (saat peta dibuat): **326 test method**, 19 file test; CI menjalankan 326 test dan seluruhnya lulus.
+- Setelah penambahan satu tes guard isolasi KB/Retrieval, baseline kode terbaru menjadi **327 test method**; CI pada commit `f01718f533f5c84a91e36be030f936620b9839b0` menjalankan 327 test, 327 lulus, 0 gagal ([workflow 46628460986](https://github.com/bronagerona/NLP-Chat/actions/runs/46628460986)).
 - Kamus tervalidasi: 550 lema dan 12 POS.
-- Belum ada implementasi atau test kode baru untuk v2; audit dan rancangan semantik yang dibuat sejauh ini bersifat dokumentasi saja.
+- Perubahan kode v2 sejauh ini terbatas pada satu tes guard statis untuk menjaga isolasi penuh Knowledge Base/Retrieval; tidak ada perubahan perilaku runtime. Pekerjaan rancangan dan anotasi semantik tetap dokumentasi/data evaluasi, belum implementasi.
 - Semua area pengembangan pada matriks tetap terbuka sampai pekerjaan dirinci, diimplementasikan, diuji, dan dicatat dengan bukti CI.
 - Tidak ada rilis/tag yang dibuat atau direncanakan otomatis.
 
