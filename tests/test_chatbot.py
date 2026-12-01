@@ -68,6 +68,20 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertNotIn("Ibu tidur", kedua["respons"])
         self.assertIn("Dia tidur", kedua["respons"])
 
+    def test_pertanyaan_eliptis_tidak_mewarisi_topik_lama_setelah_pesan_perantara(self):
+        bot = Chatbot()
+        bot.kirim("Budi makan.")
+        bot.kirim("Terima kasih")
+        hasil = bot.kirim("Kenapa?")
+        self.assertNotIn("terkait makan", hasil["respons"])
+
+    def test_pertanyaan_lengkap_memakai_predikatnya_sendiri(self):
+        bot = Chatbot()
+        bot.kirim("Budi makan.")
+        hasil = bot.kirim("Mengapa kamu tidur?")
+        self.assertIn("terkait tidur", hasil["respons"])
+        self.assertNotIn("terkait makan", hasil["respons"])
+
     def test_pertanyaan_umum_diproses_tanpa_retrieval_pengetahuan(self):
         hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
         self.assertEqual(hasil["intent"], "pertanyaan")
