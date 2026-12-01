@@ -43,7 +43,15 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Verifikasi: 2 tes integritas tambahan; GitHub Actions [46641824894](https://github.com/bronagerona/NLP-Chat/actions/runs/46641824894) completed/success, 335 tes lulus. Tes ini tidak mengukur akurasi sense/peran, resolusi konteks end-to-end, atau kesetiaan respons.
   - Batas: dataset tetap draf, bukan gold final; tidak ada perubahan runtime, kamus, data sense, KB/Retrieval, atau korpus sumber.
 - [ ] 2.2 Perluas subset gold secara terkurasi dari korpus percakapan menjadi contoh multi-giliran yang mewakili struktur, semantik, konteks, dan respons.
-  - Kriteria: mencakup positif, negatif, parsial, unknown, ambiguitas, rujukan, perubahan topik, pertanyaan lanjutan, dan koreksi; tidak menyimpan jawaban template.
+  - [ ] 2.2.1 Inventarisasi seluruh 9 sesi/22 giliran dan petakan cakupan anotasi yang sudah ada.
+    - Kriteria: setiap giliran sumber terdaftar dengan session/turn ID, riwayat yang benar, label status sumber, dan kategori fenomena; enam record lama tidak dihitung ganda.
+  - [ ] 2.2.2 Tetapkan subset perluasan yang mencakup rantai multi-giliran dan fenomena prioritas.
+    - Kriteria: pilihan kasus mencakup struktur positif/negatif/parsial/unknown, ambiguitas, rujukan tunggal dan rantai, pesan pemutus konteks, perubahan topik, pertanyaan lanjutan, tanggapan, permintaan, serta koreksi bila tersedia di korpus; kasus yang tidak tersedia dinyatakan sebagai gap, bukan dibuat seolah-olah berasal dari korpus.
+  - [ ] 2.2.3 Anotasikan target frame, konteks, dan kriteria respons tanpa jawaban baku.
+    - Kriteria: satu record per giliran terpilih; target frame v2 mengikuti spesifikasi; parser observation dipisahkan dari target; riwayat sesuai urutan sesi; respons dinilai dengan kriteria makna/batas, bukan string template; ketidakpastian eksplisit.
+  - [ ] 2.2.4 Validasi integritas subset perluasan dan keterlacakan sumber.
+    - Kriteria: ID unik, teks/riwayat cocok dengan korpus, urutan giliran benar, struktur frame sesuai skema, status Parser tidak diklaim melebihi bukti aktual, dan tes tidak mengklaim akurasi kualitas.
+  - Kriteria penutupan 2.2: subbutir 2.2.1–2.2.4 selesai; subset multi-giliran terdokumentasi; tes integritas dan GitHub Actions lulus; tidak ada jawaban template atau perubahan runtime/kamus/KB.
 - [ ] 2.3 Tetapkan pedoman anotasi dan lakukan pemeriksaan konsistensi antar-record.
   - Kriteria: satu pedoman yang konsisten; asal label dapat ditelusuri; kasus yang belum dapat diputuskan tetap ditandai belum ditentukan.
 - [ ] 2.4 Tetapkan baseline penilaian terpisah untuk Parser, frame semantik, konteks/rujukan, dan kesetiaan respons.
