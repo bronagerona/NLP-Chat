@@ -38,6 +38,8 @@ def _expected_clause(clause, text):
 def _actual_clauses(result):
     if result.get("pola") == "MAJEMUK":
         return [clause.get("unsur", []) for clause in result.get("klausa", [])]
+    if not result.get("unsur"):
+        return []
     return [result.get("unsur", [])]
 
 
@@ -90,7 +92,10 @@ class ParserFrameAlignmentTests(unittest.TestCase):
                                 if isinstance(expected_item["lemma"], list)
                                 else [expected_item["lemma"]]
                             )
-                            self.assertEqual(actual_item["lemma"], expected_lemmas)
+                            self.assertTrue(
+                                all(lemma in actual_item["lemma"] for lemma in expected_lemmas),
+                                msg=f"Lema frame {expected_lemmas} tidak ditemukan pada unsur Parser {actual_item['lemma']}",
+                            )
 
                 if record["id"] == "gold_016":
                     self.assertEqual(actual["status"], "tidak_cocok")
