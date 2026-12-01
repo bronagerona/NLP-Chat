@@ -860,3 +860,12 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Setelah batch: **280/550 makna terisi, 270 null**; kamus tetap **550 lemma/12 POS**.
 - Pengujian Semantic Interpreter dan Semantic Frame disesuaikan agar menguji gloss predikat `baca` yang kini tersedia, sementara kasus makna null diuji memakai record uji yang eksplisit null.
 - GitHub Actions [46693731074](https://github.com/bronagerona/NLP-Chat/actions/runs/46693731074) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 6 — 3.5.8.6 (entri 281–330)
+
+- Diisi 50 makna untuk verba `ambil` sampai `boleh`, mencakup tindakan mengambil/menempatkan, gerak, kegiatan, komunikasi, pengetahuan, relasi, dan modalitas.
+- Satu makna utama per lemma, sesuai POS verba yang sudah ada; tidak ada perubahan lemma/POS/order.
+- Setelah batch: **330/550 makna terisi, 220 null**; kamus tetap **550 lemma/12 POS**.
+- Tes frame diperbarui untuk mempertahankan status parsial ketika semantic role belum dapat ditentukan dan status lengkap ketika makna predikat `ada` tersedia.
+- GitHub Actions [46694346876](https://github.com/bronagerona/NLP-Chat/actions/runs/46694346876) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
