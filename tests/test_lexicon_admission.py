@@ -13,7 +13,7 @@ class LexiconAdmissionTests(unittest.TestCase):
 
     def test_daftar_valid_perlu_tinjauan_manusia(self):
         hasil=evaluasi_calon(self.calon,self.kamus)
-        self.assertEqual(hasil["status"],"PERLU_TINJAUAN")
+        self.assertEqual(hasil["status"],"PERLU_TINJAUAN", hasil)
         self.assertEqual(hasil["jumlah_perlu_tinjauan"],2)
         self.assertEqual(hasil["jumlah_ditolak"],0)
 
@@ -41,7 +41,7 @@ class LexiconAdmissionTests(unittest.TestCase):
         self.assertIn("POS berbeda",hasil_pos_berbeda["hasil"][0]["alasan"][0])
 
     def test_menolak_duplikasi_di_daftar(self):
-        data={"status":"calon","jumlah":2,"calon_lema":[{"lema":"bola","pos":"nomina"},{"lema":"bola","pos":"nomina"}]}
+        data={"status":"calon","jumlah":2,"calon_lema":[{"lema":"bola","pos":"nomina","makna":"Benda bulat untuk permainan."},{"lema":"bola","pos":"nomina","makna":"Benda bulat untuk permainan."}]}
         hasil=evaluasi_calon(data,self.kamus)
         self.assertEqual(hasil["jumlah_ditolak"],1)
         self.assertIn("duplikat",hasil["hasil"][1]["alasan"][0])
