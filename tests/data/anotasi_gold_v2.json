@@ -80,7 +80,8 @@
           "P"
         ],
         "verification": "Status dan himpunan fungsi dibandingkan oleh tests/test_gold_annotations.py; bentuk unsur P untuk gold_003 dikonfirmasi dari aturan Parser yang memasukkan negator ke unsur P.",
-        "parser_reason": null
+        "parser_reason": null,
+        "verified_by_parser_test": true
       },
       "target_frame_v2": {
         "schema_version": 2,
@@ -270,7 +271,8 @@
           "O"
         ],
         "verification": "Status dan himpunan fungsi dibandingkan oleh tests/test_gold_annotations.py; bentuk unsur P untuk gold_003 dikonfirmasi dari aturan Parser yang memasukkan negator ke unsur P.",
-        "parser_reason": null
+        "parser_reason": null,
+        "verified_by_parser_test": true
       },
       "target_frame_v2": {
         "schema_version": 2,
@@ -497,7 +499,8 @@
           "O"
         ],
         "verification": "Status dan himpunan fungsi dibandingkan oleh tests/test_gold_annotations.py; bentuk unsur P untuk gold_003 dikonfirmasi dari aturan Parser yang memasukkan negator ke unsur P.",
-        "parser_reason": null
+        "parser_reason": null,
+        "verified_by_parser_test": true
       },
       "target_frame_v2": {
         "schema_version": 2,
@@ -704,7 +707,8 @@
         "pattern": null,
         "functions": [],
         "verification": "Status dan himpunan fungsi dibandingkan oleh tests/test_gold_annotations.py; bentuk unsur P untuk gold_003 dikonfirmasi dari aturan Parser yang memasukkan negator ke unsur P.",
-        "parser_reason": "Token tidak dikenal: mayur."
+        "parser_reason": "Token tidak dikenal: mayur.",
+        "verified_by_parser_test": true
       },
       "target_frame_v2": {
         "schema_version": 2,
@@ -815,7 +819,8 @@
           "P"
         ],
         "verification": "Status dan himpunan fungsi dibandingkan oleh tests/test_gold_annotations.py; bentuk unsur P untuk gold_003 dikonfirmasi dari aturan Parser yang memasukkan negator ke unsur P.",
-        "parser_reason": null
+        "parser_reason": null,
+        "verified_by_parser_test": true
       },
       "target_frame_v2": {
         "schema_version": 2,
@@ -1006,7 +1011,8 @@
           "P"
         ],
         "verification": "Status dan himpunan fungsi dibandingkan oleh tests/test_gold_annotations.py; bentuk unsur P untuk gold_003 dikonfirmasi dari aturan Parser yang memasukkan negator ke unsur P.",
-        "parser_reason": null
+        "parser_reason": null,
+        "verified_by_parser_test": true
       },
       "target_frame_v2": {
         "schema_version": 2,
