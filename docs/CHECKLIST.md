@@ -73,15 +73,15 @@ Checklist:
 
 ## Tahap 4 — Normalizer
 
-- [ ] Normalisasi huruf besar/kecil.
-- [ ] Tangani spasi berlebih.
-- [ ] Tetapkan aturan normalisasi tanda baca.
-- [ ] Buat pemetaan variasi informal yang memang ingin didukung, misalnya `nggak`, `gak`, dan `enggak`.
-- [ ] Jangan mengubah kata jika perubahan dapat menghilangkan makna.
-- [ ] Simpan bentuk asli token jika dibutuhkan untuk keluaran.
-- [ ] Uji setiap aturan normalisasi dengan contoh sebelum dan sesudah.
+- [x] Normalisasi huruf besar/kecil.
+- [x] Pastikan spasi berlebih tidak menjadi token (ditangani oleh tokenizer).
+- [x] Tetapkan aturan tanda baca: token tanda baca dipertahankan tanpa perubahan.
+- [x] Buat pemetaan variasi informal yang didukung: `nggak`, `gak`, `enggak`, dan `ga` menjadi `tidak`.
+- [x] Jangan mengubah kata lain jika perubahan dapat menghilangkan makna.
+- [x] Simpan bentuk asli token pada hasil analisis.
+- [x] Uji setiap aturan normalisasi dengan unit test.
 
-**Kriteria selesai:** variasi penulisan yang ditargetkan dinormalisasi tanpa merusak informasi penting.
+**Kriteria selesai:** variasi penulisan yang ditargetkan dinormalisasi tanpa merusak informasi penting. **Status: selesai dan diuji.**
 
 ## Tahap 5 — Lexical Analyzer
 
@@ -223,7 +223,7 @@ Bangun aturan morfologi secara bertahap.
 
 - [x] Kamus memiliki minimal 500 entri yang telah diperiksa.
 - [ ] Setiap entri memiliki tepat satu POS dari 12 kategori yang ditetapkan.
-- [ ] Tokenizer dan normalizer memiliki pengujian.
+- [x] Tokenizer dan normalizer memiliki pengujian.
 - [ ] Analisis leksikal dan morfologi berjalan untuk aturan yang didukung.
 - [ ] Grammar rules dan parser menangani pola kalimat dasar.
 - [ ] Semantic interpreter menghasilkan representasi informasi.
