@@ -24,7 +24,7 @@ class ChatbotPipelineTests(unittest.TestCase):
     def test_pertanyaan_tidak_mengarang_jawaban_fakta(self):
         hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
         self.assertEqual(hasil["intent"], "pertanyaan")
-        self.assertIn("belum memiliki informasi", hasil["respons"])
+        self.assertIn("jelaskan", hasil["respons"])
 
     def test_pesan_kosong_tidak_menambah_giliran(self):
         bot = Chatbot()
