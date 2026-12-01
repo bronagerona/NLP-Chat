@@ -12,8 +12,8 @@ class DataKamusTests(unittest.TestCase):
         with KAMUS_PATH.open("r", encoding="utf-8") as file:
             cls.kamus = json.load(file)
 
-    def test_jumlah_entri_tepat_500(self):
-        self.assertEqual(len(self.kamus), 500)
+    def test_jumlah_entri_tepat_550(self):
+        self.assertEqual(len(self.kamus), 550)
 
     def test_setiap_entri_memiliki_satu_label_pos_string(self):
         self.assertTrue(all(isinstance(pos, str) for pos in self.kamus.values()))
@@ -32,7 +32,7 @@ class DataKamusTests(unittest.TestCase):
         self.assertEqual(self.kamus["malam"], "nomina")
 
     def test_kata_inti_tambahan_tersedia(self):
-        for kata in ("kamar", "pintu", "meja"):
+        for kata in ("kamar", "pintu", "meja", "bola", "lagu", "surat", "pensil", "pulpen", "tas", "sepatu", "baju", "celana", "topi", "piring", "gelas", "sendok", "garpu", "pisau", "komputer", "telepon", "mobil", "motor", "bus", "kereta", "jendela", "kursi", "dapur", "kebun", "selam"):
             self.assertEqual(self.kamus[kata], "nomina")
 
     def test_seperti_dan_daripada_diklasifikasikan_sebagai_preposisi(self):
