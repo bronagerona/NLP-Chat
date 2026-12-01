@@ -70,6 +70,17 @@ def _frasa_nominal(items, indeks):
     return akhir, items[indeks:akhir]
 
 
+def _verba_pasif(item):
+    """Kenali verba berprefiks di- dari hasil morfologi, bukan ejaan saja."""
+    imbuhan = item.get("imbuhan", [])
+    return (
+        isinstance(imbuhan, list)
+        and "prefiks di-" in imbuhan
+        and isinstance(_lemma(item), str)
+        and _lemma(item) in _VERBA_TRANSITIF_DASAR
+    )
+
+
 def _frasa_keterangan(items, indeks):
     """Kenali K sederhana berupa adverbia atau frasa preposisional."""
     if indeks >= len(items):
@@ -321,6 +332,24 @@ def parse(hasil_morfologi):
 
     indeks += 1
     unsur.append(_unsur("P", items[awal_p:indeks]))
+
+    # Konstruksi pasif beragen eksplisit: pasien + di-verba + oleh + agen.
+    # Agen dipetakan kembali ke peran pelaku pada frame semantik.
+    if _verba_pasif(predikat):
+        if indeks < len(items) and _lemma(items[indeks]) == "oleh" and _pos(items[indeks]) == "preposisi":
+            agen = _frasa_nominal(items, indeks + 1)
+            if agen is not None:
+                akhir_agen, bagian_agen = agen
+                if akhir_agen == len(items):
+                    unsur.append(_unsur("A", bagian_agen))
+                    hasil = _hasil("cocok", "S-P-A", unsur)
+                    hasil["suara"] = "pasif"
+                    return hasil
+        return _hasil(
+            "sebagian",
+            unsur=unsur,
+            alasan="Konstruksi pasif pada cakupan ini memerlukan agen eksplisit dengan penanda 'oleh'.",
+        )
 
     if indeks == len(items):
         return _hasil(
