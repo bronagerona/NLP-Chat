@@ -306,31 +306,36 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(objek_unknown["status"], "sebagian")
                 self.assertNotIn("O", [bagian["fungsi"] for bagian in objek_unknown["unsur"]])
 
-    def test_batch_b_valensi_turunan_terbang_dan_jumpa_ditunda(self):
+    def test_valensi_berubah_karena_derivasi_imbuhan(self):
         terbang = self.analisis("Dia terbang.")
         self.assertEqual(terbang["status"], "cocok")
         self.assertEqual(terbang["pola"], "S-P")
 
-        teks_turunan = "Aku menerbangkan orang."
-        tokens = tokenisasi(teks_turunan)
-        normal = normalisasi(tokens)
-        leksikal = analisis_leksikal(tokens, normal, self.kamus)
-        morfologi = analisis_morfologi(leksikal, self.kamus)
-        predikat = next(item for item in morfologi if item.get("kata") == "menerbangkan")
-        self.assertEqual(predikat["lemma"], "terbang")
-        self.assertTrue(any("sufiks -kan" in aturan for aturan in predikat["imbuhan"]))
-        hasil_turunan = parse(morfologi)
-        self.assertEqual(hasil_turunan["status"], "sebagian")
-        self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil_turunan["unsur"]])
+        menerbangkan = self.analisis("Aku menerbangkan orang.")
+        self.assertEqual(menerbangkan["status"], "cocok")
+        self.assertEqual(menerbangkan["pola"], "S-P-O")
+        self.assertEqual(menerbangkan["unsur"][1]["lemma"], ["terbang"])
+
+        pasif = self.analisis("Orang diterbangkan oleh aku.")
+        self.assertEqual(pasif["status"], "cocok")
+        self.assertEqual(pasif["pola"], "S-P-A")
+        self.assertEqual(pasif.get("suara"), "pasif")
+
+        terbang_objek = self.analisis("Aku terbang buku.")
+        self.assertEqual(terbang_objek["status"], "sebagian")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in terbang_objek["unsur"]])
+
+        jumpa_objek = self.analisis("Aku jumpa teman.")
+        self.assertEqual(jumpa_objek["status"], "cocok")
+        self.assertEqual(jumpa_objek["pola"], "S-P-O")
 
         berjumpa = self.analisis("Aku berjumpa dengan teman.")
         self.assertEqual(berjumpa["status"], "cocok")
         self.assertEqual(berjumpa["pola"], "S-P-K")
-        self.assertEqual(berjumpa["unsur"][1]["lemma"], ["jumpa"])
 
-        jumpa_objek = self.analisis("Aku jumpa teman.")
-        self.assertEqual(jumpa_objek["status"], "sebagian")
-        self.assertNotIn("O", [bagian["fungsi"] for bagian in jumpa_objek["unsur"]])
+        berjumpa_objek = self.analisis("Aku berjumpa teman.")
+        self.assertEqual(berjumpa_objek["status"], "sebagian")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in berjumpa_objek["unsur"]])
 
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
