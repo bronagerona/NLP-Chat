@@ -46,6 +46,10 @@ Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa no
 - Hasil majemuk memakai pola `MAJEMUK` dan menyimpan analisis tiap klausa pada properti `klausa`; konjungsi dan hubungan antarklausa dicatat terpisah dari fungsi S/P/O/Pel/K.
 - Token `unknown` tidak dilewati atau ditebak.
 
+## Pertanyaan jumlah
+
+Parser mendukung pertanyaan jumlah dengan pola S-P-O ketika verba transitif diikuti frasa objek `berapa + nomina`, misalnya `Kamu punya berapa buku?`. Penanda `berapa` harus langsung mendahului nomina yang dikenali dan pola ditandai sebagai `pertanyaan_jumlah`. Frasa tersebut tidak diterima setelah verba intransitif.
+
 ## Konstruksi pasif yang didukung
 
 Parser mengenali pola pasif beragen eksplisit `S-P-A`, misalnya `Surat ditulis oleh aku.`. Predikat harus dikenali Morphological Analyzer sebagai bentuk berprefiks `di-` dengan lemma verba transitif yang tersedia. Frasa `oleh + nomina/pronomina` disimpan sebagai unsur `A` (agen), dan hasil parser diberi penanda `suara: pasif`.
@@ -54,7 +58,7 @@ Pasif tanpa agen eksplisit, misalnya `Surat ditulis.`, menghasilkan status `seba
 
 ## Belum didukung
 
-Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; negasi ganda, negator di posisi yang salah, dan konstruksi di luar pola yang ditetapkan, frasa nominal kompleks, inversi selain pola K-S-P yang disebutkan, elipsis, dan penentuan objek untuk verba di luar daftar transitif eksplisit belum didukung oleh parser awal. Verba yang dapat bersifat ambitransitif dicatat dalam daftar transitif karena dapat menerima objek, tetapi tetap boleh membentuk S-P tanpa objek. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
+Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, waktu yang didukung, alasan/cara/lokasi/tujuan/asal, serta jumlah pada pola S-P-O `berapa + nomina`; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; negasi ganda, negator di posisi yang salah, dan konstruksi di luar pola yang ditetapkan, frasa nominal kompleks, inversi selain pola K-S-P yang disebutkan, elipsis, dan penentuan objek untuk verba di luar daftar transitif eksplisit belum didukung oleh parser awal. Verba yang dapat bersifat ambitransitif dicatat dalam daftar transitif karena dapat menerima objek, tetapi tetap boleh membentuk S-P tanpa objek. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
 
 Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`. `tidak` dan `tak` didukung sebelum predikat verbal/adjektival; `belum` juga didukung sebelum predikat. `jangan` hanya didukung sebagai penanda larangan dalam pola perintah bertanda seru. Negasi ganda dan posisi negator yang tidak sesuai ditolak sebagai kecocokan penuh. 
 
