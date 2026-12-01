@@ -264,5 +264,20 @@ class GoldAnnotationIntegrityTests(unittest.TestCase):
                         self.assertEqual(mention["semantic_role_status"], "undetermined")
 
 
+    def test_kriteria_respons_dipetakan_lengkap_ke_empat_dimensi(self):
+        dimensi = {"isi", "relevansi", "kesinambungan", "ketidakpastian"}
+        for record in GOLD["records"]:
+            with self.subTest(record=record["id"]):
+                pemetaan = record["response_criteria_by_dimension"]
+                self.assertTrue(set(pemetaan).issubset(dimensi))
+                dipetakan = [
+                    kriteria
+                    for daftar in pemetaan.values()
+                    for kriteria in daftar
+                ]
+                self.assertEqual(len(dipetakan), len(set(dipetakan)))
+                self.assertEqual(set(dipetakan), set(record["response_criteria"]))
+
+
 if __name__ == "__main__":
     unittest.main()
