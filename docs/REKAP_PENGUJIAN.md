@@ -48,7 +48,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 7: 0 test method khusus
 - Tahap 8: 67 (58 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
-- Tahap 9–15: 0
+- Tahap 9: 16\n- Tahap 10–15: 0
 
 **Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 = 192 test method.**
 
