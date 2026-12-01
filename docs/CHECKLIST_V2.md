@@ -232,8 +232,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 5 terisi serta jumlah total 280/270; Semantic Interpreter/Frame kini membaca makna untuk `baca` dan `makan` yang telah diisi.
       - CI kode: [46693731074](https://github.com/bronagerona/NLP-Chat/actions/runs/46693731074) — completed/success; 386 tes lulus, 0 gagal.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 5 — 3.5.8.5”.
-    - [ ] 3.5.8.6 Isi makna untuk entri 281–330.
-      - Kriteria: 50 makna baru; total 330 terisi dan 220 null; tidak ada perubahan lemma/POS/order.
+    - [x] 3.5.8.6 Isi makna untuk entri 281–330.
+      - Kriteria terpenuhi: 50 makna baru; total 330 terisi dan 220 null; tidak ada perubahan lemma/POS/order.
+      - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 6 terisi serta jumlah total 330/220; Semantic Frame menyesuaikan status eksistensial setelah makna `ada` tersedia.
+      - CI kode: [46694346876](https://github.com/bronagerona/NLP-Chat/actions/runs/46694346876) — completed/success; 386 tes lulus, 0 gagal.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 6 — 3.5.8.6”.
     - [ ] 3.5.8.7 Isi makna untuk entri 331–380.
       - Kriteria: 50 makna baru; total 380 terisi dan 170 null; tidak ada perubahan lemma/POS/order.
     - [ ] 3.5.8.8 Isi makna untuk entri 381–430.
