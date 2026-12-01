@@ -51,6 +51,35 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         hasil = analisis_token_morfologi("menulis", self.kamus)
         self.assertEqual(hasil["lemma"], "tulis")
 
+    def test_morfofonemik_peluluhan_nasal_p_t_k_s(self):
+        kasus = {
+            "memukul": "pukul",
+            "menari": "tari",
+            "mengirim": "kirim",
+            "menyiram": "siram",
+        }
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertIn("peluluhan", hasil["imbuhan"][0])
+
+    def test_morfofonemik_nasal_tanpa_peluluhan(self):
+        kasus = {
+            "mengambil": "ambil",
+            "mengukur": "ukur",
+        }
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertNotIn("peluluhan", hasil["imbuhan"][0])
+
+    def test_kandidat_peluluhan_harus_cocok_dengan_kamus(self):
+        hasil = analisis_token_morfologi("mengxabc", self.kamus)
+        self.assertEqual(hasil["pos"], "unknown")
+        self.assertIsNone(hasil["lemma"])
+
     def test_prefiks_ber(self):
         hasil = analisis_token_morfologi("berlari", self.kamus)
         self.assertEqual(hasil["lemma"], "lari")
