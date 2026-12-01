@@ -653,252 +653,252 @@
     {
       "lemma": "saja",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel yang membatasi sesuatu pada hal yang disebutkan."
     },
     {
       "lemma": "aja",
       "pos": "partikel",
-      "makna": null
+      "makna": "Bentuk percakapan dari partikel yang membatasi sesuatu pada hal yang disebutkan."
     },
     {
       "lemma": "sih",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel percakapan yang memberi penegasan pada bagian ujaran."
     },
     {
       "lemma": "dong",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel percakapan yang menegaskan permintaan atau ajakan."
     },
     {
       "lemma": "kok",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel percakapan yang menandai keheranan atau pertanyaan penegas."
     },
     {
       "lemma": "deh",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel percakapan yang melembutkan atau menegaskan akhir ujaran."
     },
     {
       "lemma": "lah",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel yang memberi penegasan pada kata atau perintah."
     },
     {
       "lemma": "kan",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel yang meminta persetujuan atau mengingatkan hal yang dianggap sudah diketahui."
     },
     {
       "lemma": "ya",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel yang meminta persetujuan atau menegaskan pernyataan."
     },
     {
       "lemma": "pun",
       "pos": "partikel",
-      "makna": null
+      "makna": "Partikel yang menegaskan bahwa sesuatu juga termasuk atau terjadi."
     },
     {
       "lemma": "sudah",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa suatu tindakan telah selesai atau keadaan telah tercapai."
     },
     {
       "lemma": "masih",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa suatu keadaan atau tindakan tetap berlangsung."
     },
     {
       "lemma": "sangat",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan tingkat atau kadar yang tinggi."
     },
     {
       "lemma": "sekali",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menguatkan sifat atau keadaan hingga tingkat yang tinggi."
     },
     {
       "lemma": "agak",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan tingkat atau kadar yang sedikit."
     },
     {
       "lemma": "cukup",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa jumlah atau tingkat sesuatu telah memadai."
     },
     {
       "lemma": "lebih",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan tingkat atau jumlah yang melampaui pembanding."
     },
     {
       "lemma": "paling",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan tingkat tertinggi dalam suatu kelompok atau perbandingan."
     },
     {
       "lemma": "juga",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan tambahan atau kesamaan dengan hal lain."
     },
     {
       "lemma": "hanya",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang membatasi sesuatu pada satu hal dan mengecualikan yang lain."
     },
     {
       "lemma": "cuma",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Bentuk percakapan dari kata yang membatasi sesuatu pada satu hal."
     },
     {
       "lemma": "selalu",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi pada setiap waktu atau kesempatan."
     },
     {
       "lemma": "sering",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi berulang kali dengan frekuensi tinggi."
     },
     {
       "lemma": "jarang",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi tidak sering."
     },
     {
       "lemma": "kadang",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi pada waktu tertentu tetapi tidak selalu."
     },
     {
       "lemma": "pernah",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa suatu tindakan atau keadaan terjadi setidaknya satu kali."
     },
     {
       "lemma": "baru",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Sifat sesuatu yang belum lama ada, dibuat, atau diperoleh."
     },
     {
       "lemma": "segera",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu harus dilakukan atau terjadi tanpa banyak penundaan."
     },
     {
       "lemma": "hampir",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu mendekati keadaan atau batas tertentu tetapi belum mencapainya."
     },
     {
       "lemma": "sekarang",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan waktu saat ini."
     },
     {
       "lemma": "nanti",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan waktu setelah saat berbicara."
     },
     {
       "lemma": "tadi",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan waktu yang baru saja berlalu."
     },
     {
       "lemma": "kemarin",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan satu hari sebelum hari ini."
     },
     {
       "lemma": "besok",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan satu hari setelah hari ini."
     },
     {
       "lemma": "lusa",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan dua hari setelah hari ini."
     },
     {
       "lemma": "dulu",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan waktu lampau atau keadaan yang terjadi sebelumnya."
     },
     {
       "lemma": "kini",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menunjukkan keadaan atau waktu saat ini."
     },
     {
       "lemma": "mungkin",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu dapat terjadi tetapi belum pasti."
     },
     {
       "lemma": "pasti",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu diyakini benar atau tidak diragukan."
     },
     {
       "lemma": "tentu",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan kepastian atau keyakinan terhadap sesuatu."
     },
     {
       "lemma": "memang",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menegaskan bahwa sesuatu sesuai dengan kenyataan atau sudah diketahui."
     },
     {
       "lemma": "benar",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Sifat sesuatu yang sesuai dengan kenyataan atau tidak keliru."
     },
     {
       "lemma": "langsung",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi tanpa perantara atau penundaan."
     },
     {
       "lemma": "perlahan",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa suatu tindakan berlangsung dengan kecepatan rendah."
     },
     {
       "lemma": "lagi",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan pengulangan suatu tindakan atau keadaan."
     },
     {
       "lemma": "pula",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan tambahan atau kesertaan suatu hal."
     },
     {
       "lemma": "terus",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa suatu tindakan atau keadaan berlangsung tanpa berhenti."
     },
     {
       "lemma": "kembali",
       "pos": "verba",
-      "makna": null
+      "makna": "Pergi atau berada lagi ke tempat atau keadaan sebelumnya."
     },
     {
       "lemma": "sungguh",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menegaskan bahwa sesuatu benar-benar terjadi atau dirasakan."
     },
     {
       "lemma": "besar",
       "pos": "adjektiva",
-      "makna": null
+      "makna": "Sifat sesuatu yang memiliki ukuran atau jumlah lebih dari ukuran atau jumlah umum."
     },
     {
       "lemma": "kecil",
