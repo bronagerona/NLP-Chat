@@ -98,3 +98,29 @@ Jalankan seluruh unit test:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+## Morphological Analyzer
+
+Modul morphological analyzer berada di `src/morphological_analyzer.py` dan berjalan setelah lexical analyzer.
+
+Cakupan implementasi awal:
+- Memeriksa kata dasar terlebih dahulu; kata yang sudah ada di kamus tidak diubah.
+- Mengenali prefiks yang telah ditetapkan dalam tabel aturan, termasuk variasi prefiks nasal.
+- Mengenali sufiks `-kan`, `-i`, dan `-an`.
+- Mengenali pola konfiks awal `ke-...-an`, `pe-...-an`, `per-...-an`, dan `ber-...-an`.
+- Mencoba kombinasi prefiks dan sufiks untuk menemukan lemma.
+- Memeriksa setiap kandidat terhadap kamus; tidak menebak lemma dan tidak menambahkan bentuk turunan ke kamus.
+- Mengembalikan lemma, satu POS dari entri lemma, jenis analisis, dan aturan imbuhan yang cocok.
+- Jika tidak ada kandidat yang cocok, token tetap berstatus `unknown`.
+
+Batasan tahap ini:
+- Reduplikasi dan variasi morfofonemik yang lebih kompleks belum didukung.
+- Aturan imbuhan merupakan cakupan awal, bukan klaim bahwa seluruh morfologi Bahasa Indonesia sudah tercakup.
+- Kamus tetap menjadi sumber validasi lemma dan tidak diubah oleh analyzer.
+
+Jalankan seluruh unit test:
+
+```bash
+python -m unittest discover -s tests -v
+```
