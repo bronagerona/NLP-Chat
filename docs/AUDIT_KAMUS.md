@@ -175,6 +175,20 @@ Batch ini meninjau seluruh 76 entri yang berlabel `nomina`. Semua entri dipertah
 
 **Status batch 8:** 76 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci semua label. Jumlah kamus tetap 500.
 
+
+## Audit batch 9 — kata tanya
+
+Batch ini meninjau seluruh 10 entri yang berlabel `tanya`. Seluruh kata dipertahankan sebagai kategori `tanya`, karena fungsi utamanya adalah membentuk pertanyaan atau meminta informasi.
+
+| Kelompok | Entri | Contoh penggunaan |
+|---|---|---|
+| Menanyakan benda, identitas, waktu, tempat, alasan, cara, dan jumlah | `apa`, `siapa`, `kapan`, `mana`, `mengapa`, `kenapa`, `bagaimana`, `berapa` | `Apa kabar?`, `Siapa namamu?`, `Kapan kamu pulang?`, `Di mana rumahmu?`, `Bagaimana caranya?` |
+| Bentuk tanya berimbuhan | `apakah`, `siapakah` | `Apakah kamu sudah makan?`, `Siapakah orang itu?` |
+
+**Keputusan POS:** semua 10 entri dipertahankan sebagai `tanya`. Bentuk `apakah` dan `siapakah` tetap masuk kategori tanya dalam skema POS tunggal proyek ini; tidak dipecah menjadi beberapa POS. Bentuk multi-kata seperti `di mana`, `ke mana`, dan `dari mana` tidak ditambahkan sebagai entri kamus karena kamus hanya menyimpan token tunggal.
+
+**Status batch 9:** 10 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci seluruh label. Jumlah kamus tetap 500.
+
 ## Langkah audit berikutnya
 
 - [ ] Tinjau seluruh 500 entri dengan contoh kalimat.
