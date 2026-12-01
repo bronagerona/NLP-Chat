@@ -31,17 +31,19 @@ def _hasil(intent, bukti, alasan, status="dikenali"):
     }
 
 
-def kenali_intent(teks, hasil_parser=None, hasil_semantik=None):
-    """Kenali intent dari ujaran dan hasil parser/semantik jika tersedia.
+def kenali_intent(teks, hasil_parser=None, hasil_semantik=None, giliran=0):
+    """Kenali fungsi ujaran dan hasil parser/semantik jika tersedia.
 
     Pencocokan ujaran menggunakan tokenisasi dan normalisasi proyek.
     Hasil parser dan semantic interpreter dipakai sebagai bukti tambahan,
-    bukan untuk mengarang intent ketika struktur tidak tersedia.
+    bukan untuk mengarang intent ketika struktur tidak tersedia. Sapaan hanya\n    dikenali pada giliran pertama sesi (giliran=0).
     """
     if not isinstance(teks, str):
         raise TypeError("Input intent recognition harus berupa string.")
     _validasi_hasil(hasil_parser, "Hasil parser")
     _validasi_hasil(hasil_semantik, "Hasil semantik")
+    if not isinstance(giliran, int) or isinstance(giliran, bool) or giliran < 0:
+        raise ValueError("Nomor giliran harus berupa bilangan bulat nonnegatif.")
 
     token = normalisasi(tokenisasi(teks))
     kata = [item for item in token if item.isalpha()]
@@ -52,27 +54,12 @@ def kenali_intent(teks, hasil_parser=None, hasil_semantik=None):
     dua_awal = kata[:2]
     tiga_awal = kata[:3]
 
-    # Prioritas 1: ungkapan maaf yang eksplisit.
-    if awal == "maaf" or dua_awal == ["minta", "maaf"]:
-        return _hasil("permintaan_maaf", kata[:2], "Ungkapan maaf eksplisit.")
-
-    # Prioritas 2: ungkapan terima kasih.
-    if dua_awal == ["terima", "kasih"]:
-        return _hasil("ucapan_terima_kasih", dua_awal, "Frasa terima kasih eksplisit.")
-
-    # Prioritas 3: ungkapan perpisahan.
-    if dua_awal == ["sampai", "jumpa"] or dua_awal == ["selamat", "tinggal"]:
-        return _hasil("perpisahan", dua_awal, "Frasa perpisahan eksplisit.")
-
-    # Prioritas 4: sapaan.
-    if awal in _PENANDA_SAPAAN:
-        return _hasil("sapaan", kata[:1], "Kata sapaan eksplisit.")
-    if awal == "selamat" and len(kata) > 1 and kata[1] in _WAKTU_SAPAAN:
-        return _hasil("sapaan", kata[:2], "Ungkapan selamat + waktu.")
-
-    # Prioritas 5: perkenalan diri dengan pola nama saya/aku.
-    if tiga_awal[:2] in (["nama", "saya"], ["nama", "aku"]):
-        return _hasil("perkenalan", kata[:2], "Pola pengenalan nama diri.")
+    # Sapaan hanya dikenali sebagai pembuka pada giliran pertama.
+    if giliran == 0:
+        if awal in _PENANDA_SAPAAN:
+            return _hasil("sapaan", kata[:1], "Kata sapaan pada pembuka awal.")
+        if awal == "selamat" and len(kata) > 1 and kata[1] in _WAKTU_SAPAAN:
+            return _hasil("sapaan", kata[:2], "Ungkapan selamat + waktu pada pembuka awal.")
 
     # Prioritas 6: permintaan. Hindari salah menganggap predikat 'tolong'
     # pada kalimat deklaratif seperti 'Aku tolong dia' sebagai intent request.
