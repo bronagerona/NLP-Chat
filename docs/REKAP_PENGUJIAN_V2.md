@@ -57,7 +57,18 @@ Checklist terkait ditandai selesai pada commit `7e254088bf3cf09501118935e24bcf0e
 
 | Tanggal | Area / pekerjaan | Commit diuji | Workflow run | Test method | Dieksekusi | Lulus | Gagal | Skip | Status / catatan |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-01 | Tinjauan dan perapian dokumen desain semantik v2 | Menunggu verifikasi Actions untuk commit dokumentasi | Belum diverifikasi | 326 (baseline) | — | — | — | — | Dokumentasi saja; tidak menjalankan atau mengklaim test kode baru. Kode dan kamus tidak berubah. |
+| 2026-12-01 | Tinjauan dan perapian dokumen desain semantik v2 | d83f832cbd6aa3ec69d8b7032ddcb34b3e8b2a79 | [46626438082](https://github.com/bronagerona/NLP-Chat/actions/runs/46626438082) | 326 (baseline) | — | — | — | — | CI dokumentasi/regresi `completed / success`; tidak ada test kode baru yang diklaim. Kode dan kamus tidak berubah. |
+
+
+## Protokol evaluasi kualitas v2
+
+Dokumen `docs/PROTOKOL_EVALUASI_KUALITAS_V2.md` dibuat pada commit `a6b7a34d3f0281191464627e7642761cedfb3e26`. Dokumen menginventarisasi bukti uji yang sudah ada, memisahkan dimensi struktur sintaksis, frame semantik, konteks/rujukan, kesetiaan respons, dan kegunaan percakapan; menetapkan format anotasi gold, metrik, kategori kesalahan, serta prosedur pembandingan sebelum/sesudah perubahan.
+
+Temuan penting: korpus saat ini berisi 9 sesi/22 giliran, tetapi label per giliran baru mencakup status parser dan semantik. Belum ada anotasi gold frame penuh dan belum ada skor agregat kualitas semantik, konteks, atau respons. Karena itu tidak ada persentase akurasi yang diklaim. Pekerjaan ini hanya dokumentasi; kode, kamus, dan Knowledge Base tidak berubah.
+
+| Tanggal | Area / pekerjaan | Commit diuji | Workflow run | Test method | Dieksekusi | Lulus | Gagal | Skip | Status / catatan |
+|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-01 | Protokol baseline evaluasi kualitas | a6b7a34d3f0281191464627e7642761cedfb3e26 | [46626667895](https://github.com/bronagerona/NLP-Chat/actions/runs/46626667895) | 326 (baseline) | — | — | — | — | Workflow masih berjalan saat rekap diperbarui; dokumentasi saja, tidak ada klaim test kode baru. |
 
 ## Matriks hasil pengujian per subsistem v2
 
