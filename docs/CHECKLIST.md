@@ -250,14 +250,16 @@ Implementasi tersedia di `src/response_generator.py`, dengan cakupan dan batas d
 
 ## Tahap 13 — Antarmuka chatbot
 
-- [ ] Buat antarmuka input dan output sederhana.
-- [ ] Hubungkan antarmuka dengan pipeline NLP.
-- [ ] Tampilkan respons dan pesan kesalahan dengan jelas.
-- [ ] Pastikan aplikasi dapat menerima beberapa pesan dalam satu sesi.
-- [ ] Pisahkan kode antarmuka dari logika NLP.
-- [ ] Sediakan cara menjalankan chatbot secara lokal.
+Implementasi tersedia di `src/chatbot.py`, `src/chat_interface.py`, dan titik masuk `run_chatbot.py`. Dokumentasi penggunaan ada di `docs/CHAT_INTERFACE.md`.
 
-**Kriteria selesai:** pengguna dapat bercakap-cakap dengan sistem melalui antarmuka sederhana.
+- [x] Buat antarmuka input dan output sederhana berbasis terminal.
+- [x] Hubungkan antarmuka dengan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, dan Response Generator.
+- [x] Tampilkan respons serta kesalahan pemrosesan dengan jelas.
+- [x] Terima beberapa pesan dalam satu sesi.
+- [x] Pisahkan antarmuka terminal dari logika pipeline percakapan.
+- [x] Sediakan perintah `python run_chatbot.py` untuk menjalankan chatbot secara lokal; `reset` memulai konteks baru dan `keluar` mengakhiri sesi.
+
+**Kriteria selesai:** pengguna dapat bercakap-cakap melalui antarmuka terminal sederhana. **Status: selesai; 8 test khusus Tahap 13 lulus dan seluruh 247 test lulus pada CI commit `e1e1ebc`.**
 
 ## Tahap 14 — Pengujian dan evaluasi
 
