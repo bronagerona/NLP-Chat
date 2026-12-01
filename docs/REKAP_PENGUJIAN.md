@@ -393,3 +393,12 @@ Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat
 - Tidak ada perubahan pada daftar valensi Parser atau kamus dalam Batch B.
 - Test diagnostik lulus: CI run [46615365929](https://github.com/bronagerona/NLP-Chat/actions/runs/46615365929), 312 test. Run awal [46615292706](https://github.com/bronagerona/NLP-Chat/actions/runs/46615292706) gagal karena ekspektasi test terlalu ketat terhadap label imbuhan gabungan; diperbaiki tanpa mengubah analyzer.
 - Pekerjaan berikutnya dicatat terpisah: audit perubahan valensi akibat derivasi imbuhan.
+
+
+## Tahap 19 — Implementasi valensi berbasis bentuk turunan
+
+- `terbang` dasar ditambahkan ke daftar intransitif; bentuk `-kan` seperti `menerbangkan` menerima O dan bentuk pasif `diterbangkan oleh ...` dikenali S-P-A.
+- `jumpa` dasar ditambahkan ke daftar yang menerima O; bentuk `berjumpa` dibatasi pada konstruksi tanpa O langsung dan dapat memakai K preposisional.
+- Uji positif/negatif mencakup bentuk dasar, bentuk turunan aktif, pasif, serta penolakan O langsung pada `berjumpa`.
+- CI run [46615718845](https://github.com/bronagerona/NLP-Chat/actions/runs/46615718845) sukses: 312 test, 0 gagal. Run parser sebelumnya [46615711476](https://github.com/bronagerona/NLP-Chat/actions/runs/46615711476) gagal sementara karena pengujian lama masih mengharapkan perilaku sebelum implementasi; commit test berikutnya memperbarui ekspektasi dan lulus.
+- Status valensi: 133 transitif/ambitransitif yang menerima O, 25 intransitif, satu pola khusus `jadi`, 18 belum terklasifikasi. Kamus 550 lema tidak berubah.
