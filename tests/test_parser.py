@@ -69,6 +69,38 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
                 self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
 
+    def test_verba_ambitransitif_nyanyi(self):
+        contoh = {
+            "Aku nyanyi.": ("S-P", "nyanyi"),
+            "Aku nyanyi lagu.": ("S-P-O", "nyanyi"),
+            "Aku menyanyi.": ("S-P", "nyanyi"),
+            "Aku menyanyi lagu.": ("S-P-O", "nyanyi"),
+            "Aku menyanyikan lagu.": ("S-P-O", "nyanyi"),
+        }
+        for teks, (pola, lemma) in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], pola)
+                self.assertEqual(hasil["unsur"][1]["lemma"], [lemma])
+                if pola == "S-P-O":
+                    self.assertEqual(hasil["unsur"][2]["lemma"], ["lagu"])
+
+    def test_verba_ambitransitif_main(self):
+        contoh = {
+            "Aku main.": "S-P",
+            "Aku main bola.": "S-P-O",
+            "Aku bermain.": "S-P",
+            "Aku bermain bola.": "S-P-O",
+            "Aku mempermainkan orang.": "S-P-O",
+        }
+        for teks, pola in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], pola)
+                self.assertEqual(hasil["unsur"][1]["lemma"], ["main"])
+
     def test_verba_ambitransitif_percaya(self):
         tanpa_objek = self.analisis("Aku percaya.")
         self.assertEqual(tanpa_objek["status"], "cocok")
