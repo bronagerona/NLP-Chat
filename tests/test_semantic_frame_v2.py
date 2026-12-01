@@ -43,6 +43,8 @@ class SemanticFrameV2Tests(unittest.TestCase):
 
     def test_konstruksi_eksistensial_memberi_role_existent_berdasarkan_bukti_parser(self):
         frame = self.frame("Ada buku.")
+        self.assertEqual(frame["parse_status"], "complete")
+        self.assertEqual(frame["semantic_status"], "partial")
         mention = frame["clauses"][0]["arguments"][0]
         self.assertEqual(frame["clauses"][0]["source"]["parser_pattern"], "P-S")
         self.assertEqual(mention["syntax_function"], "S")
