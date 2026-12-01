@@ -921,3 +921,15 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Uji tambahan memaksa record lemma `baca` menjadi `makna: null` dan memastikan Semantic Interpreter menghasilkan null, bukan mengarang makna.
 - Ambiguitas hanya diperlakukan sebagai ketidakpastian rujukan/struktur. Tidak ada pengujian atau mekanisme pemilihan antar-sense.
 - Regresi penuh GitHub Actions [46696672916](https://github.com/bronagerona/NLP-Chat/actions/runs/46696672916) — completed/success pada commit `5dc88173b5e1b54bf1f5b6b96b105b51104e98d4`: **388 tes lulus, 0 gagal**; kamus **550 lemma/12 POS**.
+
+
+## Audit Dialog Manager — 4.1
+
+- Audit runtime menunjukkan riwayat menyimpan maksimal 10 pesan terakhir, bukan 10 pasangan percakapan. Setiap item hanya berisi giliran, teks, intent, dan status semantik.
+- Topik aktif diambil dari lemma predikat terakhir; pertanyaan eliptis dapat memakai topik/rujukan dari giliran tepat sebelumnya. Pertanyaan lengkap mengganti topik lama. Giliran perantara tanpa makna memutus topik dan rujukan.
+- Rujukan hanya diselesaikan untuk subjek pronominal dari subjek nominal eksplisit pada giliran sebelumnya. Objek pronominal belum diselesaikan; konteks tidak dilompati; jika ada subjek dan objek eksplisit, kandidat aktif tidak dipilih.
+- Setiap objek `Chatbot` membuat konteks sendiri; reset mengosongkan riwayat, topik, rujukan, giliran, dan intent.
+- Batas dan skenario dicatat dalam `docs/AUDIT_DIALOG_MANAGER_V2.md`; tidak ada perubahan runtime pada audit ini.
+- Tes tambahan memeriksa bentuk item riwayat 10 pesan dan isolasi referen antar-objek Chatbot.
+- GitHub Actions [46697078088](https://github.com/bronagerona/NLP-Chat/actions/runs/46697078088) — completed/success: **389 tes lulus, 0 gagal**; kamus 550 lemma/12 POS.
+- GitHub Actions dokumentasi [46697162514](https://github.com/bronagerona/NLP-Chat/actions/runs/46697162514) — completed/success.
