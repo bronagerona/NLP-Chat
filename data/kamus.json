@@ -403,252 +403,252 @@
     {
       "lemma": "dua",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah dua."
     },
     {
       "lemma": "tiga",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah tiga."
     },
     {
       "lemma": "empat",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah empat."
     },
     {
       "lemma": "lima",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah lima."
     },
     {
       "lemma": "enam",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah enam."
     },
     {
       "lemma": "tujuh",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah tujuh."
     },
     {
       "lemma": "delapan",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah delapan."
     },
     {
       "lemma": "sembilan",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah sembilan."
     },
     {
       "lemma": "sepuluh",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah sepuluh."
     },
     {
       "lemma": "sebelas",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah sebelas."
     },
     {
       "lemma": "belas",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Unsur bilangan yang menyatakan tambahan sepuluh pada angka satu sampai sembilan."
     },
     {
       "lemma": "puluh",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Unsur bilangan yang menyatakan kelipatan sepuluh."
     },
     {
       "lemma": "seratus",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah seratus."
     },
     {
       "lemma": "seribu",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah seribu."
     },
     {
       "lemma": "sejuta",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah satu juta."
     },
     {
       "lemma": "nol",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah kosong atau tidak ada."
     },
     {
       "lemma": "pertama",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan tingkat yang menunjukkan urutan paling awal."
     },
     {
       "lemma": "banyak",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah besar atau lebih dari beberapa."
     },
     {
       "lemma": "sedikit",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah kecil."
     },
     {
       "lemma": "semua",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang mencakup seluruh anggota tanpa terkecuali."
     },
     {
       "lemma": "beberapa",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang menyatakan jumlah lebih dari satu tetapi tidak ditentukan tepatnya."
     },
     {
       "lemma": "setiap",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang merujuk pada masing-masing anggota dalam suatu kelompok."
     },
     {
       "lemma": "seluruh",
       "pos": "numeralia",
-      "makna": null
+      "makna": "Bilangan yang mencakup semua bagian atau anggota suatu kelompok."
     },
     {
       "lemma": "halo",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Ungkapan sapaan untuk memulai percakapan atau menarik perhatian."
     },
     {
       "lemma": "hai",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Ungkapan sapaan singkat kepada orang lain."
     },
     {
       "lemma": "hei",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Seruan untuk menarik perhatian seseorang."
     },
     {
       "lemma": "selamat",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Ungkapan sapaan atau harapan baik pada keadaan atau peristiwa tertentu."
     },
     {
       "lemma": "terima",
       "pos": "verba",
-      "makna": null
+      "makna": "Menerima sesuatu yang diberikan, disampaikan, atau ditujukan kepada seseorang."
     },
     {
       "lemma": "kasih",
       "pos": "nomina",
-      "makna": null
+      "makna": "Perasaan sayang atau cinta kepada seseorang."
     },
     {
       "lemma": "makasih",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Ungkapan terima kasih atas bantuan atau kebaikan yang diterima."
     },
     {
       "lemma": "maaf",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Ungkapan untuk menyatakan penyesalan atau meminta pengampunan atas kesalahan."
     },
     {
       "lemma": "tolong",
       "pos": "verba",
-      "makna": null
+      "makna": "Memberi bantuan kepada orang yang membutuhkan."
     },
     {
       "lemma": "oke",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Ungkapan untuk menyatakan persetujuan atau penerimaan."
     },
     {
       "lemma": "wah",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Seruan untuk menyatakan rasa kagum atau terkejut."
     },
     {
       "lemma": "aduh",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Seruan untuk menyatakan rasa sakit, kecewa, atau terkejut."
     },
     {
       "lemma": "hore",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Seruan untuk menyatakan kegembiraan atau kemenangan."
     },
     {
       "lemma": "permisi",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Ungkapan sopan untuk meminta izin atau menarik perhatian sebelum melakukan sesuatu."
     },
     {
       "lemma": "mohon",
       "pos": "verba",
-      "makna": null
+      "makna": "Meminta sesuatu dengan sopan dan sungguh-sungguh."
     },
     {
       "lemma": "astaga",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Seruan untuk menyatakan keterkejutan atau keheranan."
     },
     {
       "lemma": "ayo",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Seruan untuk mengajak seseorang melakukan sesuatu."
     },
     {
       "lemma": "yuk",
       "pos": "interjeksi",
-      "makna": null
+      "makna": "Seruan percakapan untuk mengajak seseorang melakukan sesuatu."
     },
     {
       "lemma": "tidak",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan penyangkalan atau ketiadaan suatu tindakan atau keadaan."
     },
     {
       "lemma": "bukan",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyangkal identitas atau penggolongan sesuatu."
     },
     {
       "lemma": "jangan",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan larangan untuk melakukan sesuatu."
     },
     {
       "lemma": "belum",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Kata yang menyatakan bahwa sesuatu belum terjadi atau tercapai sampai saat ini."
     },
     {
       "lemma": "tak",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Bentuk ringkas dari kata tidak untuk menyatakan penyangkalan."
     },
     {
       "lemma": "nggak",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Bentuk percakapan dari kata tidak untuk menyatakan penyangkalan."
     },
     {
       "lemma": "gak",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Bentuk tidak baku dalam percakapan dari kata tidak."
     },
     {
       "lemma": "enggak",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Bentuk percakapan dari kata tidak untuk menyatakan penyangkalan."
     },
     {
       "lemma": "ga",
       "pos": "adverbia",
-      "makna": null
+      "makna": "Bentuk sangat ringkas dalam percakapan dari kata tidak."
     },
     {
       "lemma": "saja",
