@@ -306,6 +306,32 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(objek_unknown["status"], "sebagian")
                 self.assertNotIn("O", [bagian["fungsi"] for bagian in objek_unknown["unsur"]])
 
+    def test_batch_b_valensi_turunan_terbang_dan_jumpa_ditunda(self):
+        terbang = self.analisis("Dia terbang.")
+        self.assertEqual(terbang["status"], "cocok")
+        self.assertEqual(terbang["pola"], "S-P")
+
+        teks_turunan = "Aku menerbangkan orang."
+        tokens = tokenisasi(teks_turunan)
+        normal = normalisasi(tokens)
+        leksikal = analisis_leksikal(tokens, normal, self.kamus)
+        morfologi = analisis_morfologi(leksikal, self.kamus)
+        predikat = next(item for item in morfologi if item.get("kata") == "menerbangkan")
+        self.assertEqual(predikat["lemma"], "terbang")
+        self.assertIn("sufiks -kan", predikat["imbuhan"])
+        hasil_turunan = parse(morfologi)
+        self.assertEqual(hasil_turunan["status"], "sebagian")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil_turunan["unsur"]])
+
+        berjumpa = self.analisis("Aku berjumpa dengan teman.")
+        self.assertEqual(berjumpa["status"], "cocok")
+        self.assertEqual(berjumpa["pola"], "S-P-K")
+        self.assertEqual(berjumpa["unsur"][1]["lemma"], ["jumpa"])
+
+        jumpa_objek = self.analisis("Aku jumpa teman.")
+        self.assertEqual(jumpa_objek["status"], "sebagian")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in jumpa_objek["unsur"]])
+
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
             return {"kata": kata, "lemma": kata, "pos": pos}
