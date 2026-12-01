@@ -31,6 +31,10 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["status"], "cocok")
         self.assertEqual(hasil["pola"], "S-P")
         self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["S", "P"])
+        hasil_bermain = self.analisis("Aku bermain.")
+        self.assertEqual(hasil_bermain["status"], "cocok")
+        self.assertEqual(hasil_bermain["pola"], "S-P")
+        self.assertEqual(hasil_bermain["unsur"][1]["lemma"], ["main"])
 
     def test_pola_sp_dengan_predikat_adjektiva_dan_penunjuk(self):
         hasil = self.analisis("Buku itu bagus.")
@@ -266,7 +270,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "S-P")
 
     def test_verba_yang_belum_diklasifikasikan_tidak_diberi_objek_otomatis(self):
-        for teks in ("Aku bicara buku.", "Aku tinggal rumah.", "Aku nyanyi buku."):
+        for teks in ("Aku bicara buku.", "Aku tinggal rumah.", "Aku nyanyi buku.", "Aku mempermainkan orang."):
             with self.subTest(teks=teks):
                 hasil = self.analisis(teks)
                 self.assertEqual(hasil["status"], "sebagian")
