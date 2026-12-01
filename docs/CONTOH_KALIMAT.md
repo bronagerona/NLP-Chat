@@ -110,3 +110,14 @@ Contoh disusun dalam konteks percakapan dan kegiatan sehari-hari.
 Contoh menggunakan konteks kegiatan dan percakapan sehari-hari.
 
 **Status batch 7B:** 30 contoh ditambahkan. Total cakupan saat ini: 300 kata unik dari 500.
+
+
+## Batch 7C — verba (kata kerja), bagian 3
+
+**Cakupan:** 30 kata berikutnya.
+
+`buat`, `masak`, `cuci`, `mandi`, `pakai`, `ganti`, `tinggal`, `hidup`, `mati`, `tumbuh`, `kirim`, `minta`, `tolak`, `setuju`, `bantu`, `percaya`, `bilang`, `mengerti`, `paham`, `ajak`, `undang`, `panggil`, `pindah`, `pilih`, `kumpul`, `bertemu`, `menang`, `kalah`, `gagal`, `berhasil`.
+
+Contoh menggunakan konteks kegiatan dan percakapan sehari-hari.
+
+**Status batch 7C:** 30 contoh ditambahkan. Total cakupan saat ini: 330 kata unik dari 500.
