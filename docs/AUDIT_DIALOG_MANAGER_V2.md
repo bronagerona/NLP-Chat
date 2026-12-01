@@ -66,3 +66,8 @@ Setiap item riwayat hanya menyimpan `giliran`, `teks`, `intent`, dan `status_sem
 ## Keputusan audit
 
 Perilaku yang ada cukup sederhana dan konsisten untuk cakupan saat ini. Belum ada perubahan runtime pada butir audit ini. Perluasan resolusi objek, rujukan jamak, banyak entitas, koreksi, dan elipsis lanjutan tetap pekerjaan butir berikutnya; jangan memperluasnya sebelum ada tes dan kriteria tersendiri.
+
+
+## Addendum setelah implementasi 4.2
+
+Aturan rujukan kini diperluas secara terbatas: satu entitas eksplisit dapat menjadi kandidat aktif baik ketika muncul sebagai subjek maupun objek. Satu pronomina (subjek atau objek) pada giliran berikutnya dapat diselesaikan dari kandidat tunggal tersebut. Dua entitas eksplisit atau dua pronomina pada satu giliran tidak dipasangkan secara otomatis. Lihat 4.2 pada checklist dan rekap untuk bukti tes/CI.
