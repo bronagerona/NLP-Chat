@@ -184,12 +184,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: setiap lemma kanonis memiliki tepat satu gloss Bahasa Indonesia yang ringkas dan lazim; tidak ada lemma/POS baru atau makna kedua; cakupan divalidasi langsung terhadap 550 entri kamus; pengisian dibagi menjadi batch kecil yang tercatat.
     - Progres sementara dari rancangan lama: 30/550 makna telah dirumuskan di dataset terpisah dan harus dimigrasikan pada 3.5.7 sebelum pengisian berikutnya.
   - Bukti dan hasil CI dicatat di docs/REKAP_PENGUJIAN_V2.md sebelum induk 3.5 dicentang.
-  - [ ] 3.5.6.1 Sederhanakan istilah dan kontrak leksikal: gunakan makna langsung, bukan mekanisme sense.
+  - [x] 3.5.6.1 Sederhanakan istilah dan kontrak leksikal: gunakan makna langsung, bukan mekanisme sense.
     - Kriteria: kebijakan, spesifikasi frame, keputusan kontrak, dan checklist secara konsisten menetapkan satu lemma = satu POS = satu makna utama; istilah sense hanya boleh disebut sebagai riwayat desain yang sudah tidak berlaku.
     - Tidak ada sense_id, sense_candidates, pemilihan/ranking sense, status ambiguous untuk makna leksikal, atau pemisahan data makna dari kamus.
     - Semantic Interpreter mengambil satu field `makna` langsung dari entri kamus berdasarkan lemma yang sudah dikenali. Ketidakpastian hanya dipertahankan untuk struktur kalimat/rujukan yang memang belum dapat ditentukan, bukan karena kompetisi makna.
     - Kriteria tambahan: POS tetap label gramatikal tunggal yang melekat pada lemma; perubahan atau perumusan makna tidak membuat POS baru dan tidak menggandakan lemma.
-    - Verifikasi: pemeriksaan konsistensi dokumen; tidak mengubah kode, data kamus, atau perilaku runtime.
+    - Verifikasi: dokumen kebijakan, spesifikasi frame, keputusan kontrak, checklist, dan rekap telah diselaraskan; tidak mengubah kode, data kamus, atau perilaku runtime. CI dokumentasi: [46686002041](https://github.com/bronagerona/NLP-Chat/actions/runs/46686002041) — completed/success untuk commit `647f47af423d0822a6950a8a9f3daaf565e5a8bd`.
 
 - [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
   - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
