@@ -134,6 +134,43 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["status"], "sebagian")
         self.assertIsNone(hasil["pola"])
 
+    def test_perintah_langsung_dengan_objek(self):
+        hasil = self.analisis("Baca buku!")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "perintah_langsung")
+        self.assertEqual(hasil["pola"], "P-O")
+        self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["P", "O"])
+
+    def test_larangan_jangan(self):
+        hasil = self.analisis("Jangan makan!")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "larangan")
+        self.assertEqual(hasil["pola"], "P")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["jangan", "makan"])
+
+    def test_permintaan_tolong(self):
+        hasil = self.analisis("Tolong baca buku!")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "permintaan")
+        self.assertEqual(hasil["pola"], "P-O")
+
+    def test_permohonan_mohon(self):
+        hasil = self.analisis("Mohon tunggu!")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "permohonan")
+        self.assertEqual(hasil["pola"], "P")
+
+    def test_ajakan_ayo(self):
+        hasil = self.analisis("Ayo pergi!")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "ajakan")
+        self.assertEqual(hasil["pola"], "P")
+
+    def test_perintah_tanpa_tanda_seru_tidak_dikenali_sebagai_perintah(self):
+        hasil = self.analisis("Baca buku.")
+        self.assertNotEqual(hasil["jenis_kalimat"], "perintah_langsung")
+        self.assertNotEqual(hasil["status"], "cocok")
+
     def test_input_bukan_urutan_ditolak(self):
         with self.assertRaises(TypeError):
             parse("Aku tidur.")
