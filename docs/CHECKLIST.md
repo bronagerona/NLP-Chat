@@ -236,14 +236,17 @@ Implementasi tersedia di `src/dialog_manager.py`, dengan aturan konteks dan bata
 
 ## Tahap 12 — Response Generator
 
-- [ ] Buat template respons untuk setiap intent.
-- [ ] Isi template menggunakan data hasil semantic interpreter dan dialog manager.
-- [ ] Variasikan respons secara terkontrol jika diperlukan.
-- [ ] Buat fallback untuk input yang tidak dikenali.
-- [ ] Pastikan respons tidak mengarang informasi yang tidak tersedia.
-- [ ] Uji kecocokan respons dengan intent dan konteks.
+Implementasi tersedia di `src/response_generator.py`, dengan cakupan dan batas dukungan di `docs/RESPONSE_GENERATOR.md`.
 
-**Kriteria selesai:** sistem menghasilkan respons yang sesuai dengan hasil analisis dan keadaan dialog.
+- [x] Buat template respons untuk tujuh intent awal.
+- [x] Terima hasil Semantic Interpreter dan Dialog Manager sebagai konteks tambahan.
+- [x] Gunakan respons deterministik; variasi template belum diperlukan untuk cakupan awal.
+- [x] Sediakan fallback untuk input dengan intent `unknown` atau label yang belum didukung.
+- [x] Dahulukan klarifikasi ketika hasil semantik parsial atau Dialog Manager meminta klarifikasi.
+- [x] Hindari jawaban faktual yang tidak didukung sumber pengetahuan; konteks percakapan tidak dianggap sebagai fakta.
+- [x] Uji kecocokan respons dengan intent, status semantik, dan konteks dialog.
+
+**Kriteria selesai:** sistem menghasilkan respons percakapan sesuai intent dan status konteks, tanpa mengarang informasi. **Status: selesai; 17 test khusus Tahap 12 lulus pada CI commit `a3802e8` (239 test keseluruhan).**
 
 ## Tahap 13 — Antarmuka chatbot
 
