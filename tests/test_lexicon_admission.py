@@ -63,6 +63,17 @@ class LexiconAdmissionTests(unittest.TestCase):
     def test_menolak_struktur_daftar_tidak_valid(self):
         self.assertEqual(evaluasi_calon({"calon_lema":{}},self.kamus)["status"],"DITOLAK")
 
+    def test_teks_makna_kandidat_tidak_masuk_ke_inventaris_kamus(self):
+        kamus = {"rumah":"nomina"}
+        calon = {"status":"calon","jumlah":1,"calon_lema":[
+            {"lema":"bola","pos":"nomina","makna":"Benda tunggal untuk permainan."}
+        ]}
+        hasil = evaluasi_calon(calon, kamus)
+        self.assertEqual(hasil["status"], "PERLU_TINJAUAN")
+        self.assertNotIn("tunggal", kamus)
+        self.assertNotIn("tunggal", hasil)
+        self.assertEqual(len(kamus), 1)
+
     def test_tidak_mengubah_data_masukan(self):
         kamus_awal=dict(self.kamus); calon_awal=json.loads(json.dumps(self.calon))
         evaluasi_calon(self.calon,self.kamus)
