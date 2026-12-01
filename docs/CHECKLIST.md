@@ -418,6 +418,11 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
     - [x] Koreksi kontrol negatif Batch C1: pola S-P diterima parser secara umum, jadi gunakan objek tidak dikenal untuk menguji bahwa O tidak terbentuk; jangan menganggap predikat tanpa objek sebagai kegagalan. CI run `46617550385` lulus.
 
   - [ ] Batch C2: audit `pikir`, `mohon`, `harap`, dan `bilang`, bedakan objek nomina dari pelengkap isi/klausa dan fungsi penanda permohonan.
+    - [ ] Uji `pikir`, `mohon`, `harap`, dan `bilang` dengan frasa nomina yang benar-benar tersedia di kamus sebagai calon isi/objek.
+    - [ ] Uji bentuk turunan berimbuhan yang dapat dipetakan ke lema, termasuk `memikirkan`, `memohon`, dan `mengharapkan`.
+    - [ ] Pastikan klausa isi setelah `bahwa` tidak salah dibaca sebagai objek nomina atau S-P-O; pertahankan status sebagian jika klausa belum didukung.
+    - [ ] Pertahankan fungsi `mohon` sebagai penanda permohonan pada konstruksi perintah `Mohon tunggu!`.
+
   - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
   - [ ] Batch C4: tinjau ulang `hirup` hanya jika tersedia nomina objek kamus yang sesuai; jika tidak, pertahankan status ditunda tanpa mengubah kamus.
   - Kriteria: setiap keputusan dibuktikan lewat pipeline dan kontrol negatif; pola eksistensial/modal/pelengkap tidak dipaksa menjadi S-P-O; kandidat tanpa bukti tetap ditunda; kamus tidak berubah.
