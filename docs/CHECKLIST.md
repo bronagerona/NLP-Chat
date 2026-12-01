@@ -57,7 +57,7 @@ Checklist:
 - [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
 - [x] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
 - [x] Pastikan 12 kategori POS terwakili.
-- [x] Tetapkan target tepat 500 entri kata dasar/lema leksikal yang berguna dalam percakapan sehari-hari.
+- [x] Tetapkan target awal 500 entri; perluas menjadi 550 setelah batch 50 lema baru disetujui.
 - [x] Siapkan korpus kalimat uji terpisah untuk menguji pipeline; jangan jadikan kalimat uji sebagai kamus atau sumber kosakata.
 - [x] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
 
@@ -278,15 +278,15 @@ Penerimaan kandidat dilakukan secara batch. Tidak ada pemeriksaan web rutin atau
 
 ## Kriteria penerimaan akhir
 
-- [ ] Kamus memiliki 550 entri kata dasar yang telah diperiksa (target awal 500 telah diperluas melalui batch yang disetujui).
-- [ ] Setiap entri memiliki tepat satu POS dari 12 kategori yang ditetapkan.
+- [x] Kamus memiliki 550 entri kata dasar yang telah diperiksa (target awal 500 telah diperluas melalui batch yang disetujui).
+- [x] Setiap entri memiliki tepat satu POS dari 12 kategori yang ditetapkan.
 - [x] Tokenizer dan normalizer memiliki pengujian.
 - [ ] Analisis leksikal dan morfologi berjalan untuk aturan yang didukung.
 - [ ] Grammar rules dan parser menangani pola kalimat dasar.
 - [ ] Semantic interpreter menghasilkan representasi informasi.
 - [ ] Intent recognition, dialog manager, dan response generator terhubung.
 - [ ] Chatbot dapat menjalankan percakapan sederhana.
-- [ ] Unit test dan integration test lulus.
+- [x] Unit test dan integration test lulus pada CI commit `fb1ba5738659cf7494f44556f2173412e3e1ea53`.
 - [ ] README dan dokumentasi penggunaan tersedia.
 
 ## Urutan pengerjaan yang disarankan
