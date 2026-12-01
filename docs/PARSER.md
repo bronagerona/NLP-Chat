@@ -87,3 +87,8 @@ Parser juga menerima pola S-P tanpa objek untuk contoh-contoh tersebut karena S-
 Setelah pengujian positif/negatif melalui `parse_teks`, 16 kandidat ditambahkan ke daftar verba yang dapat menerima O: `buru`, `buang`, `gulung`, `hapus`, `hubung`, `ketik`, `kejar`, `lipat`, `panjat`, `periksa`, `rancang`, `susul`, `tukar`, `ucap`, `unduh`, dan `unggah`. `hirup` ditunda karena nomina objek yang cocok belum tersedia di kamus.
 
 Pengujian mencakup bentuk lema dan bentuk berimbuhan yang didukung Morphological Analyzer, pola S-P-O, pola S-P tanpa objek, serta kontrol objek unknown. S-P tidak dipakai sebagai bukti ambitransitif karena pola S-P tersedia secara umum. Setelah Batch A: 132 verba tercantum sebagai transitif/ambitransitif yang dapat menerima O, 24 intransitif, satu konstruksi khusus `jadi`, dan 20 belum terklasifikasi. CI run `46615034517`: 311 test lulus.
+
+
+### Batas valensi turunan — Tahap 19 Batch B
+
+Valensi tidak selalu aman ditetapkan hanya dari lemma dasar. Uji `Dia terbang.` menghasilkan S-P, tetapi `menerbangkan` dipetakan ke lemma `terbang` dengan sufiks `-kan` dan bentuk berobjek masih berstatus sebagian. Uji `Aku berjumpa dengan teman.` menghasilkan S-P-K, sedangkan `Aku jumpa teman.` belum didukung sebagai O. Karena itu `terbang` dan `jumpa` tetap belum diklasifikasikan dalam daftar valensi sederhana sampai parser dapat membedakan valensi bentuk turunan/imbuhan dari valensi lema dasar.
