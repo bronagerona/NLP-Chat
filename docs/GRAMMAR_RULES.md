@@ -60,7 +60,7 @@ Frasa preposisional seperti `ke rumah` diperlakukan sebagai satu unsur K pada po
 
 Objek hanya dikenali setelah verba yang secara eksplisit ditetapkan transitif oleh parser. POS `verba` saja tidak cukup untuk menyimpulkan bahwa nomina sesudahnya adalah objek.
 
-Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `buka`, `tutup`, `cari`, `buat`, `masak`, `cuci`, `pakai`, `kirim`, `bantu`, `pilih`, dan `tonton`. Daftar operasional lengkap berada di `src/parser.py` dan hanya berisi lema yang tersedia dalam kamus.
+Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `buka`, `tutup`, `cari`, `buat`, `masak`, `makan`, `minum`, `cuci`, `pakai`, `kirim`, `bantu`, `pilih`, dan `tonton`. `Makan` dan `minum` dapat digunakan tanpa objek maupun dengan objek, misalnya `Aku makan nasi.` dan `Aku minum air.`. Daftar operasional lengkap berada di `src/parser.py` dan hanya berisi lema yang tersedia dalam kamus.
 
 Contoh pola yang didukung:
 - `Aku baca buku.` — S-P-O.
