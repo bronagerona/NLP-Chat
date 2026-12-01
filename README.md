@@ -1,16 +1,40 @@
 # NLP-Chat
 
-**NLP-Chat** adalah proyek pemrosesan bahasa alami (Natural Language Processing/NLP) untuk Bahasa Indonesia yang menggunakan pendekatan **rule-based**. Sistem bekerja berdasarkan kamus lema dan aturan linguistik yang eksplisit, sehingga proses analisis dapat ditelusuri dan diuji.
+**NLP-Chat adalah mesin pemahaman dan percakapan Bahasa Indonesia yang dikembangkan untuk menjadi kecerdasan percakapan karakter dalam game simulasi kehidupan.** Proyek ini bukan ditujukan sebagai chatbot umum.
 
-## Definisi Proyek
+Tujuan akhirnya adalah mendukung karakter virtual—misalnya suami dan istri—yang menjalani aktivitas secara mandiri, berinteraksi, dan membangun percakapan berdasarkan situasi serta konteks dunia simulasi. Pemain berperan sebagai pengamat kehidupan karakter.
 
-- Mengolah teks Bahasa Indonesia melalui tahapan tokenisasi, normalisasi, analisis leksikal, analisis morfologi, dan parsing.
-- Menggunakan kamus tetap berisi 500 lema dengan 12 kategori part of speech (POS).
-- Setiap lema memiliki tepat satu label POS.
-- Bentuk berimbuhan dianalisis melalui aturan morfologi dan tidak disimpan sebagai entri kamus.
-- Mengutamakan aturan yang eksplisit, konsisten, dan dapat diuji.
+## Arah dan tujuan proyek
 
-## Dokumen Proyek
+NLP-Chat dikembangkan dengan pendekatan **rule-based** dan komponen linguistik yang eksplisit. Sistem dirancang agar proses pemahaman bahasa dan keputusan percakapannya dapat ditelusuri, diuji, dan diperbaiki.
 
-- [Checklist Pengembangan](docs/CHECKLIST.md) — status dan tahapan pekerjaan proyek.
-- [Rekap Pengujian](docs/REKAP_PENGUJIAN.md) — jumlah pengujian menurut tahap serta hasil CI.
+Fokus pengembangannya meliputi:
+
+- Memahami percakapan Bahasa Indonesia sehari-hari melalui pipeline NLP.
+- Mengolah struktur kalimat, makna leksikal, dan konteks percakapan.
+- Mendukung dialog multi-giliran yang relevan dengan situasi karakter.
+- Menjadi mesin percakapan yang nantinya dapat diintegrasikan dengan game simulasi kehidupan berbasis HTML.
+- Menyediakan jejak pengujian dan log percakapan sebagai bahan evaluasi serta perbaikan sistem.
+
+## Prinsip desain
+
+- **Bukan chatbot serbaguna:** kemampuan sistem diarahkan pada kebutuhan interaksi karakter di dalam simulasi.
+- **Tanpa dialog template:** ucapan karakter harus dihasilkan secara dinamis melalui NLP-Chat. Game boleh mengelola kondisi, tujuan, aktivitas, dan peristiwa dunia, tetapi tidak boleh memasok dialog siap pakai, skrip percakapan, atau bank kalimat.
+- **Kamus eksplisit:** kamus memiliki 550 lemma dan 12 kategori POS. Setiap lemma memiliki tepat satu POS dan satu makna utama.
+- **Pemisahan tanggung jawab:** game mengelola dunia simulasi dan aktivitas karakter; NLP-Chat menangani pemahaman serta pembentukan percakapan.
+- **Dapat dievaluasi:** percakapan, hasil analisis, dan kegagalan perlu dapat ditinjau untuk membentuk pengujian regresi.
+
+## Tahapan pengembangan
+
+1. Menyelesaikan dan memperkuat fondasi pipeline NLP-Chat.
+2. Menguji percakapan secara interaktif melalui Termux setelah pemeriksaan otomatis di GitHub Actions lulus.
+3. Mengevaluasi kesinambungan dialog, konteks, dan kemampuan percakapan berdasarkan skenario kehidupan sehari-hari.
+4. Mengintegrasikan NLP-Chat dengan game simulasi kehidupan suami-istri berbasis HTML.
+5. Menggunakan log dialog dan peristiwa simulasi sebagai bahan evaluasi berkelanjutan.
+
+Integrasi game merupakan tujuan pengembangan berikutnya; README ini tidak menyatakan bahwa game atau integrasi tersebut sudah selesai.
+
+## Dokumen proyek
+
+- [Checklist Pengembangan V2](docs/CHECKLIST_V2.md) — urutan tahapan kerja, kriteria penerimaan, dan status penyelesaian.
+- [Rekap Pengujian V2](docs/REKAP_PENGUJIAN_V2.md) — catatan pengujian, hasil CI, bukti, dan batas kemampuan yang telah dievaluasi.
