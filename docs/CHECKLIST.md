@@ -286,7 +286,7 @@ Penerimaan kandidat dilakukan secara batch. Tidak ada pemeriksaan web rutin atau
 - [ ] Semantic interpreter menghasilkan representasi informasi.
 - [ ] Intent recognition, dialog manager, dan response generator terhubung.
 - [ ] Chatbot dapat menjalankan percakapan sederhana.
-- [x] Unit test dan integration test lulus pada CI commit `fb1ba5738659cf7494f44556f2173412e3e1ea53`.
+- [x] Unit test dan integration test lulus pada CI commit `3b8f7e2d16f58b2bfe63987d58c848f727f21dcc`.
 - [ ] README dan dokumentasi penggunaan tersedia.
 
 ## Urutan pengerjaan yang disarankan
