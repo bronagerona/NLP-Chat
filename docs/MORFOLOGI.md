@@ -11,13 +11,13 @@
 
 Didukung:
 - Reduplikasi penuh identik dengan tanda hubung, misalnya `buku-buku`.
-- Tokenizer menghasilkan tiga token (`buku`, `-`, `buku`); analyzer menggabungkannya menjadi satu hasil dengan lemma `buku`.
-- Penggabungan hanya dilakukan jika bentuk dasarnya tersedia di kamus.
+- Reduplikasi penuh dengan imbuhan/klitik pada salah satu atau kedua unsur, misalnya `berjalan-jalan`, `membaca-baca`, dan `buku-bukunya`.
+- Setiap unsur dianalisis secara morfologis secara terpisah; penggabungan hanya dilakukan jika keduanya menghasilkan lemma kamus yang sama.
+- POS hasil gabungan diambil dari satu entri lemma kamus.
 
 Belum didukung:
 - Reduplikasi berubah bunyi seperti `sayur-mayur`.
-- Reduplikasi sebagian dan bentuk ulang yang mendapat imbuhan.
-- Bentuk tanpa tanda hubung atau pola yang tidak sesuai tokenisasi.
+- Reduplikasi sebagian dan bentuk tanpa tanda hubung atau pola yang tidak sesuai tokenisasi.
 
 Bentuk yang belum didukung tidak boleh dipaksakan menjadi lemma.
 
@@ -35,8 +35,9 @@ Aturan kandidat pemulihan konsonan awal yang diuji:
 - `men-` dapat memulihkan `t` yang luluh.
 - `meng-` dapat memulihkan `k` yang luluh.
 - `meny-` dapat memulihkan `s` yang luluh.
+- Pola nasal yang konsonan awal dasarnya tetap dipertahankan juga diuji, misalnya bentuk dengan dasar berawalan `c`, `d`, `j`, `g`, dan `h`.
 
-Analyzer juga menguji bentuk nasal yang tidak memerlukan pemulihan konsonan, misalnya bentuk yang dasarnya diawali vokal. Semua kandidat tetap harus cocok persis dengan kamus.
+Pengujian mencakup bentuk turunan berlapis seperti `penulisan`, `pemukulan`, dan `penyusunan`. Kandidat tetap harus cocok persis dengan kamus.
 
 ## Batasan
 
