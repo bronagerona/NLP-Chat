@@ -192,7 +192,7 @@ Batch ini meninjau seluruh 10 entri yang berlabel `tanya`. Seluruh kata dipertah
 
 ## Audit batch 10 — konjungsi dan preposisi
 
-Batch ini meninjau 50 entri: 26 konjungsi dan 24 preposisi. Semua label dipertahankan; tidak ada perubahan pada kamus.
+Batch ini meninjau 50 entri: 26 konjungsi dan 24 preposisi. Dua entri (`seperti` dan `daripada`) sudah diperiksa pada batch 1; 48 entri lainnya ditinjau pada batch ini. Semua label dipertahankan; tidak ada perubahan pada kamus.
 
 ### Konjungsi (26)
 
@@ -214,6 +214,20 @@ Batch ini meninjau 50 entri: 26 konjungsi dan 24 preposisi. Semua label dipertah
 **Keputusan POS:** seluruh entri dipertahankan sesuai kategori saat ini. Kata yang bisa muncul dalam fungsi lain, seperti `saat`, `setelah`, `sebelum`, `sampai`, `hingga`, dan `selama`, diberi satu POS kanonis berdasarkan penggunaan penghubung atau pengantar frasa yang umum. Kata `atas` dan `bawah` dipertahankan sebagai preposisi kanonis dalam pola seperti `di atas` dan `di bawah`. Tidak ada entri multi-kata yang ditambahkan.
 
 **Status batch 10:** 50 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci semua label. Jumlah kamus tetap 500.
+
+
+## Audit batch 11 — numeralia
+
+Batch ini meninjau 15 entri numeralia yang belum tercakup dalam batch 2: `tiga`, `empat`, `lima`, `enam`, `tujuh`, `delapan`, `sembilan`, `sepuluh`, `seratus`, `seribu`, `sejuta`, `nol`, `ketiga`, `keempat`, `kelima`.
+
+| Kelompok | Entri | Contoh penggunaan |
+|---|---|---|
+| Bilangan pokok | `nol`, `tiga`, `empat`, `lima`, `enam`, `tujuh`, `delapan`, `sembilan`, `sepuluh`, `seratus`, `seribu`, `sejuta` | `Ada tiga buku.`, `Harganya seratus rupiah.` |
+| Bilangan tingkat | `ketiga`, `keempat`, `kelima` | `Dia mendapat juara ketiga.` |
+
+**Keputusan POS:** seluruh 15 entri dipertahankan sebagai `numeralia`. Bentuk `nol` menyatakan nilai bilangan, sedangkan `seratus`, `seribu`, dan `sejuta` menyatakan bilangan pokok. Bentuk `ketiga`, `keempat`, dan `kelima` menyatakan urutan. Semuanya tetap satu token dan satu POS sesuai rancangan kamus.
+
+**Status batch 11:** 15 entri diperiksa dan dipertahankan; unit test ditambahkan untuk mengunci semua label. Jumlah kamus tetap 500.
 
 ## Langkah audit berikutnya
 
