@@ -117,7 +117,7 @@
     "teks": "Baca buku!",
     "status": "cocok",
     "pola": "P-O",
-    "jenis": "perintah"
+    "jenis": "perintah_langsung"
   },
   {
     "id": "perintah_larangan",
@@ -125,7 +125,7 @@
     "teks": "Jangan makan!",
     "status": "cocok",
     "pola": "P",
-    "jenis": "perintah"
+    "jenis": "larangan"
   },
   {
     "id": "majemuk_setara",
