@@ -179,3 +179,10 @@ Response Generator kini menggunakan frame makna hasil Dialog Manager jika tersed
 Pengujian mencakup unit test generator atas frame yang telah diperkaya Dialog Manager serta integration test dua giliran melalui `Chatbot`. GitHub Actions **completed / success** pada commit `cab11a6c92b337228911d5d73e60b856e00bf8f6`, workflow run `46599348115`; validasi kamus berhasil dan **261 test lulus**.
 
 **Status Tahap 12:** integrasi konteks Dialog Manager untuk topik lanjutan dan resolusi rujukan pelaku yang eksplisit telah diimplementasikan dan diuji. Satu kriteria Tahap 12 masih terbuka: pengujian lebih luas atas variasi masukan bermakna setara, struktur berbeda, dan konteks multi-giliran. Tahap 12 belum selesai. Kamus tidak diubah.
+
+
+## Pembaruan Tahap 12 — Kesetaraan realisasi bentuk morfologis (1 Desember 2026)
+
+Ditambahkan integration test pipeline untuk dua pasangan masukan bermakna setara dengan bentuk predikat berbeda: `Aku nyanyi lagu.` / `Aku menyanyikan lagu.` dan `Aku main bola.` / `Aku bermain bola.`. Kedua bentuk pada setiap pasangan harus lolos Parser dan Semantic Interpreter, lalu menghasilkan respons yang sama. GitHub Actions **completed / success** pada commit `c5879c27c3be513ff4490345cda44b49f43ad9fa`, workflow run `46599541421`; validasi kamus berhasil dan **262 test lulus**.
+
+Pengujian ini membuktikan kesetaraan pada variasi morfologis yang diuji, bukan variasi pola sintaksis yang berbeda. Karena pola sintaksis alternatif untuk makna setara belum tersedia/teruji pada parser, butir terakhir checklist Tahap 12 tetap terbuka. Tahap 12 belum selesai.
