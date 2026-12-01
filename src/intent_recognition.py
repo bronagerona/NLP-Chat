@@ -69,11 +69,11 @@ def kenali_intent(teks, hasil_parser=None, hasil_semantik=None, giliran=0):
         jenis_parser == "fragmen_sosial"
         and isinstance(makna_semantik, Mapping)
         and makna_semantik.get("jenis") == "tindakan_sosial"
-        and makna_semantik.get("fungsi_sosial") == "ungkapan_terima_kasih"
+        and isinstance(makna_semantik.get("fungsi_sosial"), str)
     ):
         return _hasil(
-            "tanggapan_sosial", ["terima", "kasih"],
-            "Konstruksi fragmen sosial terima kasih dikenali.",
+            "fragmen_sosial", list(makna_semantik.get("bukti_lemma", [])),
+            "Konstruksi fragmen sosial dikenali dari bukti leksikal.",
         )
 
     predikat_semantik = []
