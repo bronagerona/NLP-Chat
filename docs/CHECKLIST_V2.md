@@ -327,6 +327,10 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Batas: larangan `Jangan merokok!` belum didukung end-to-end karena Parser hanya memberi status sebagian; realisasi larangan diuji pada tingkat frame. Modalitas eksplisit dan cakupan relasi klausa tetap menjadi gap 5.1; variasi gaya bahasa masuk 5.3.
 - [ ] 5.3 Kembangkan variasi realisasi yang mempertahankan makna.
   - Kriteria: variasi tidak mengubah pelaku, predikat, argumen, polaritas, modalitas, atau relasi.
+  - Variasi hanya memakai susunan alternatif yang sah dan didukung struktur frame; tidak menambah/mengganti lema, sinonim, fakta, atau unsur ujaran yang tidak ada pada frame.
+  - Setiap strategi variasi harus eksplisit dan dapat diuji; variasi tidak dipilih dari bank kalimat, skrip dialog, atau template ujaran.
+  - Tes membandingkan sedikitnya dua realisasi dari frame yang sama dan memastikan pelaku/referen, predikat, argumen, negasi, polaritas, modalitas, keterangan, serta relasi klausa tetap terjaga.
+  - Data uji leksikal memakai lemma yang benar-benar tersedia pada `data/kamus.json`; contoh `merokok` pada tes unit larangan diganti dengan konstruksi berbasis lemma tersedia (misalnya `jangan makan`). Bentuk berimbuhan hanya digunakan jika Morphology Analyzer terbukti mengenalinya.
 - [ ] 5.4 Kembangkan klarifikasi spesifik dan penanganan informasi yang tidak tersedia.
   - Kriteria: tidak mengarang fakta/referen; pertanyaan yang tidak dapat dijawab menyatakan batas informasi atau meminta klarifikasi yang relevan.
 - [ ] 5.5 Uji kesetiaan respons terhadap frame dan konteks pada dataset evaluasi.
