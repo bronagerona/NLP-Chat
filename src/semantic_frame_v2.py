@@ -232,12 +232,13 @@ def interpretasi_frame_v2(hasil_parser):
             uncertainty.extend(clause_uncertainty)
         if len(clauses) >= 2:
             first, second = hasil_parser["klausa"][:2]
+            relation = first.get("hubungan")
             relations.append({
                 "from_clause_id": "c1",
                 "to_clause_id": "c2",
-                "relation": second.get("hubungan"),
+                "relation": relation,
                 "conjunction": first.get("konjungsi"),
-                "status": "observed" if second.get("hubungan") else "unknown",
+                "status": "observed" if relation else "unknown",
                 "evidence": "parser_clause_relation",
             })
         if status == "sebagian":
