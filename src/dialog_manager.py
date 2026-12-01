@@ -70,8 +70,8 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     """Perbarui konteks dari satu giliran dan tautkan rujukan yang jelas.
 
     Fungsi ini tidak menghasilkan kalimat balasan dan tidak menebak referen.
-    Rujukan pronominal hanya diselesaikan bila ada satu subjek nominal eksplisit
-    dari giliran sebelumnya.
+    Rujukan pronominal hanya diselesaikan dari subjek tunggal pada giliran
+    sebelumnya; kesinambungan rantai pronomina diperbarui per giliran.
     """
     if not isinstance(teks, str):
         raise TypeError("Teks giliran harus berupa string.")
@@ -80,7 +80,8 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     baru = konteks_baru()
     baru["giliran"] = konteks["giliran"]
     baru["riwayat"] = list(konteks.get("riwayat", []))[-_BATAS_RIWAYAT:]
-    baru["rujukan_aktif"] = konteks.get("rujukan_aktif")
+    rujukan_sebelumnya = konteks.get("rujukan_aktif")
+    baru["rujukan_aktif"] = None
     baru["topik_aktif"] = konteks.get("topik_aktif")
     baru["intent_terakhir"] = konteks.get("intent_terakhir")
 
@@ -98,11 +99,16 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     status_semantik = hasil_semantik.get("status") if hasil_semantik else None
     rujukan_diselesaikan = []
 
+    if makna is None and intent == "pertanyaan":
+        # Pertanyaan eliptis seperti "Kenapa?" boleh memakai konteks tepat
+        # sebelumnya; giliran tanpa makna lainnya memutus rujukan pronominal.
+        baru["rujukan_aktif"] = rujukan_sebelumnya
+
     if isinstance(makna, dict):
         pelaku = makna.get("pelaku")
         if isinstance(pelaku, Mapping) and pelaku.get("jenis") == "rujukan_pronominal":
             pelaku.setdefault("status_rujukan", "belum_ditentukan")
-            acuan = baru.get("rujukan_aktif")
+            acuan = rujukan_sebelumnya
             if acuan and acuan.get("giliran") < nomor:
                 pelaku["rujukan"] = {
                     "lemma": list(acuan["entitas"]["lemma"]),
@@ -119,17 +125,28 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
 
         pelaku_eksplisit = _entitas_eksplisit(makna.get("pelaku"))
         objek_eksplisit = _entitas_eksplisit(makna.get("objek"))
-        if pelaku_eksplisit:
-            # Jika klausa menyebut subjek dan objek nominal, keduanya dapat
-            # menjadi kandidat wacana. Tanpa informasi tambahan, "dia" tidak
-            # boleh dipaksakan ke salah satunya.
-            if objek_eksplisit:
-                baru["rujukan_aktif"] = None
-            else:
+        if pelaku_eksplisit and not objek_eksplisit:
+            baru["rujukan_aktif"] = {
+                "entitas": pelaku_eksplisit,
+                "giliran": nomor,
+            }
+        elif (
+            isinstance(pelaku, Mapping)
+            and pelaku.get("jenis") == "rujukan_pronominal"
+            and pelaku.get("status_rujukan") == "terselesaikan_dari_konteks"
+            and not objek_eksplisit
+        ):
+            rujukan = pelaku.get("rujukan")
+            if isinstance(rujukan, Mapping):
                 baru["rujukan_aktif"] = {
-                    "entitas": pelaku_eksplisit,
+                    "entitas": {
+                        "lemma": list(rujukan.get("lemma", [])),
+                        "kata": list(rujukan.get("kata", [])),
+                    },
                     "giliran": nomor,
                 }
+        # Semua kondisi lain memutus kandidat aktif. Referen tidak boleh
+        # melompati giliran tanpa subjek yang mendukung kesinambungannya.
         predikat = makna.get("predikat")
         if isinstance(predikat, Mapping) and predikat.get("lemma"):
             baru["topik_aktif"] = list(predikat["lemma"])
