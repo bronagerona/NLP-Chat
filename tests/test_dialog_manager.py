@@ -105,6 +105,42 @@ class TestDialogManager(unittest.TestCase):
         ))
         self.assertEqual(awal["makna"]["objek"]["status_rujukan"], "belum_ditentukan")
 
+    def test_rujukan_objek_eksplisit_dapat_menjadi_kandidat_tunggal(self):
+        awal = kelola_dialog(konteks_baru(), "Baca buku!", semantik(
+            {"jenis": "subjek_tersirat", "lemma": [], "kata": []},
+            objek={"jenis": "entitas_nominal", "lemma": ["buku"], "kata": ["buku"]},
+        ))
+        self.assertEqual(awal["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["buku"])
+
+    def test_objek_pronominal_dapat_diselesaikan_dari_kandidat_tunggal(self):
+        awal = kelola_dialog(konteks_baru(), "Baca buku!", semantik(
+            {"jenis": "subjek_tersirat", "lemma": [], "kata": []},
+            objek={"jenis": "entitas_nominal", "lemma": ["buku"], "kata": ["buku"]},
+        ))
+        lanjut = kelola_dialog(awal["konteks"], "Budi melihatnya.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
+            objek={"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["-nya"]},
+        ))
+        objek = lanjut["makna"]["objek"]
+        self.assertEqual(objek["status_rujukan"], "terselesaikan_dari_konteks")
+        self.assertEqual(objek["rujukan"]["kata"], ["buku"])
+        self.assertEqual(lanjut["rujukan_diselesaikan"], ["objek"])
+        self.assertIsNone(lanjut["konteks"]["rujukan_aktif"])
+
+    def test_dua_pronomina_dalam_satu_giliran_tidak_dipasangkan_ke_satu_referen(self):
+        awal = kelola_dialog(konteks_baru(), "Budi datang.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
+        ))
+        lanjut = kelola_dialog(awal["konteks"], "Dia melihat dia.", semantik(
+            {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]},
+            objek={"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["dia"]},
+        ))
+        self.assertEqual(lanjut["makna"]["pelaku"]["status_rujukan"], "belum_ditentukan")
+        self.assertEqual(lanjut["makna"]["objek"]["status_rujukan"], "belum_ditentukan")
+        self.assertNotIn("rujukan", lanjut["makna"]["pelaku"])
+        self.assertNotIn("rujukan", lanjut["makna"]["objek"])
+        self.assertEqual(lanjut["rujukan_diselesaikan"], [])
+
     def test_pertanyaan_lanjutan_mengambil_konteks_sebelumnya(self):
         awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
             {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
