@@ -18,8 +18,9 @@ Workflow menghasilkan tiga laporan sebagai artifact bernama laporan-lexicon-admi
 4. Setiap calon memiliki tepat satu POS berupa string dari 12 kategori proyek.
 5. Calon tidak boleh sudah ada di kamus utama.
 6. Calon tidak boleh berulang di dalam daftar yang sama.
-7. Laporan menampilkan distribusi POS dan alasan status setiap lema.
-8. Pemeriksa heuristik menandai pola imbuhan produktif yang tampak, saat ini termasuk pola `me-...-kan`; peringatan bukan vonis otomatis dan tidak menggantikan penilaian linguistik.
+7. Laporan menampilkan distribusi POS, screening lema dasar, dan alasan status setiap lema.
+8. Screening lema memeriksa pola prefiks, sufiks, konfiks, pemulihan nasal, serta daftar bentuk yang sudah memiliki bukti linguistik; hasilnya sinyal pemeriksaan, bukan vonis otomatis.
+9. Kandidat yang tidak menghasilkan kecocokan dasar di kamus tetap berstatus belum terbukti sebagai kata dasar; hasil negatif heuristik bukan sertifikasi lema.
 
 ## Pengujian integrasi batch
 Script `scripts/candidate_linguistic_integration.py` menggabungkan calon ke **salinan kamus di memori**, bukan ke file kamus utama, lalu menjalankan:
@@ -37,7 +38,14 @@ Pengujian morfologi batch ini memastikan pengenalan lema persis. Bentuk berimbuh
 - **DIKENALI_POLA_BELUM_DIDUKUNG** — parser mengenali token dan POS, tetapi pola sintaksisnya belum termasuk cakupan parser.
 - **GAGAL** — alat tidak mengenali lema/POS atau hasilnya tidak sesuai harapan.
 
-Lolos pengujian teknis **bukan** persetujuan linguistik final. Heuristik bentuk turunan juga belum menyapu semua pola imbuhan atau kasus leksikalisasi; hasil negatif bukan bukti bahwa suatu calon pasti lema dasar. Contoh `melainkan` ditandai sebagai dugaan pola `me-...-kan` dengan dugaan dasar `lain` (belum ada di kamus), sehingga harus ditinjau dan tidak otomatis ditolak. `sekalipun` tidak cocok dengan heuristik khusus tersebut dan tetap memerlukan tinjauan mandiri. Pengujian ini tidak membuktikan status lema dasar, makna, frekuensi/pemakaian, atau kebenaran POS kanonis. Hal tersebut tetap memerlukan keputusan linguistik sebelum penerimaan.
+Lolos pengujian teknis **bukan** persetujuan linguistik final. Screening ini menjalankan pola prefiks, sufiks, konfiks, dan pemulihan nasal terhadap 500 lema kamus, serta aturan khusus yang didukung rujukan linguistik. Hasil negatif hanya berarti tidak ditemukan pola yang bisa dibuktikan oleh aturan saat ini; hasil itu bukan bukti bahwa kata pasti merupakan kata dasar.
+
+Hasil screening batch 50 calon:
+- **1 indikasi turunan terkonfirmasi:** `melainkan`, berasal dari dasar `lain` dengan konfiks `me-/-kan`. Rekomendasi screening: keluarkan dari daftar calon lema dasar. Dasar `lain` belum ada di kamus, tetapi asal-usul ini didukung kajian linguistik. (Mujid F. Amin, 2018, [Konjungsi yang Berasal dari Kata Berafiks dalam Bahasa Indonesia](https://ejournal.undip.ac.id/index.php/nusa/article/download/18330/12826), hlm. 131.)
+- **1 bentuk leksikal serangkai yang perlu keputusan proyek:** `sekalipun`. Dalam fungsi konjungsi konsesif, kajian tersebut menguraikan pembentukannya dari `sekali + pun`; EYD V menetapkan bentuk konjungsi ini ditulis serangkai. Jadi ini bukan kata dasar tunggal, tetapi bentuk konjungsi padu yang dapat dipertimbangkan sebagai lema leksikal mandiri hanya jika kebijakan proyek mengizinkan bentuk leksikal serangkai. ([Kajian linguistik, hlm. 133](https://ejournal.undip.ac.id/index.php/nusa/article/download/18330/12826); [EYD V — Partikel](https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/partikel/).)
+- **48 calon:** tidak ditemukan indikasi turunan oleh pola otomatis saat ini. Semua tetap perlu tinjauan ejaan, makna, relevansi, POS kanonis, dan pemakaian.
+
+Pemeriksa belum dapat membuktikan semua kemungkinan sejarah kata, komposisi, atau leksikalisasi. Ia juga tidak memutuskan POS kanonis atau frekuensi. Keputusan akhir untuk setiap calon tetap harus dicatat sebelum penerimaan.
 
 ## Menjalankan lokal
 ```bash
