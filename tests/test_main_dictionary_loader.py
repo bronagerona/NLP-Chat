@@ -18,8 +18,8 @@ class MainDictionaryLoaderTests(unittest.TestCase):
 
     def test_migrasi_mempertahankan_30_gloss_dan_menyisakan_520_null(self):
         records = muat_record_kamus()
-        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 130)
-        self.assertEqual(sum(record["makna"] is None for record in records.values()), 420)
+        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 180)
+        self.assertEqual(sum(record["makna"] is None for record in records.values()), 370)
         self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
         self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
         self.assertEqual(records["apabila"]["makna"], "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.")
@@ -28,6 +28,16 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertEqual(records["dua"]["makna"], "Bilangan yang menyatakan jumlah dua.")
         self.assertEqual(records["kasih"]["makna"], "Perasaan sayang atau cinta kepada seseorang.")
         self.assertEqual(records["tidak"]["makna"], "Kata yang menyatakan penyangkalan atau ketiadaan suatu tindakan atau keadaan.")
+        self.assertEqual(records["saja"]["makna"], "Partikel yang membatasi sesuatu pada hal yang disebutkan.")
+        self.assertEqual(records["sudah"]["makna"], "Kata yang menyatakan bahwa suatu tindakan telah selesai atau keadaan telah tercapai.")
+        self.assertTrue(all(records[lemma]["makna"] for lemma in (
+            "saja", "aja", "sih", "dong", "kok", "deh", "lah", "kan", "ya", "pun",
+            "sudah", "masih", "sangat", "sekali", "agak", "cukup", "lebih", "paling",
+            "juga", "hanya", "cuma", "selalu", "sering", "jarang", "kadang", "pernah",
+            "baru", "segera", "hampir", "sekarang", "nanti", "tadi", "kemarin", "besok",
+            "lusa", "dulu", "kini", "mungkin", "pasti", "tentu", "memang", "benar",
+            "langsung", "perlahan", "lagi", "pula", "terus", "kembali", "sungguh", "besar",
+        )))
         self.assertTrue(all(records[lemma]["makna"] for lemma in (
             "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan",
             "sepuluh", "sebelas", "belas", "puluh", "seratus", "seribu", "sejuta",
