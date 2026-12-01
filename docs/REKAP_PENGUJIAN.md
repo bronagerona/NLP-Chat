@@ -402,3 +402,15 @@ Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat
 - Uji positif/negatif mencakup bentuk dasar, bentuk turunan aktif, pasif, serta penolakan O langsung pada `berjumpa`.
 - CI run [46615718845](https://github.com/bronagerona/NLP-Chat/actions/runs/46615718845) sukses: 312 test, 0 gagal. Run parser sebelumnya [46615711476](https://github.com/bronagerona/NLP-Chat/actions/runs/46615711476) gagal sementara karena pengujian lama masih mengharapkan perilaku sebelum implementasi; commit test berikutnya memperbarui ekspektasi dan lulus.
 - Status valensi: 133 transitif/ambitransitif yang menerima O, 25 intransitif, satu pola khusus `jadi`, 18 belum terklasifikasi. Kamus 550 lema tidak berubah.
+
+
+## Tahap 19 — Batch C1 selesai
+
+- `ada`: konstruksi eksistensial `ada + FN (+ K)` menghasilkan P-S/P-S-K; tidak disamakan dengan S-P-O.
+- `naik` dan `turun`: bentuk dasar S-P dan S-P-K lulus. `naik/turun tangga` tetap sebagian; frasa jalur belum diperlakukan sebagai objek langsung.
+- `tinggal` dan `selesai`: bentuk dasar intransitif; bentuk turunan `-kan` `meninggalkan`/`menyelesaikan` menerima O; pasif `ditinggalkan`/`diselesaikan` dengan agen eksplisit lulus.
+- `dapat`: bentuk makna memperoleh menerima objek (`dapat uang`, `mendapat uang`); konstruksi modal `dapat + verba` belum didukung dan tidak salah dibaca sebagai O.
+- Koreksi kontrol negatif: S-P memang diterima parser secara umum; pengujian negatif menggunakan objek unknown dan memastikan O tidak terbentuk.
+- CI run [46617550385](https://github.com/bronagerona/NLP-Chat/actions/runs/46617550385) sukses: 316 test, 0 gagal.
+- Hitungan setelah C1: 134 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 12 belum terklasifikasi. Kamus tetap 550 lema.
+- Tahap 19 belum selesai; Batch C2, C3, dan C4 masih menunggu.
