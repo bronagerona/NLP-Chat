@@ -246,3 +246,12 @@ Dua test method ditambahkan (satu uji unit negasi dan satu uji perilaku percakap
 Uji korpus kini memverifikasi kesinambungan konteks, bukan hanya status parser/semantik. Pada sesi rujukan, `Anak makan.` diikuti `Di rumah dia tidur.` menghasilkan respons yang memakai referen `Anak` dan keterangan tempat; pronomina `dia` tidak diulang seolah-olah belum diketahui. Pada sesi pertanyaan, `Aku baca buku.` diikuti `Kamu baca apa?` mempertahankan topik `baca` dan tetap menyatakan bahwa fakta jawaban belum tersedia.
 
 Satu test method konteks ditambahkan. Seluruh **278 test method** lulus dan validasi kamus lulus pada GitHub Actions **completed / success**, commit `72a50c56c86202e03636e23fbc375d9318729384`, workflow run [46602835381](https://github.com/bronagerona/NLP-Chat/actions/runs/46602835381). Pengujian ini tetap berada dalam batas resolusi pelaku yang jelas; objek pronominal tidak ditebak.
+
+
+## Penutupan Tahap 17 — Ringkasan evaluasi percakapan bebas (1 Desember 2026)
+
+Hasil evaluasi dicatat terpisah untuk parser/semantik, variasi sintaksis, kesinambungan konteks, kualitas respons, isolasi Knowledge Base, dan regresi. Lima sesi korpus berisi 11 giliran. Seluruh status parser/semantik sesuai ekspektasi; pengujian respons mencakup pernyataan, tanggapan, pertanyaan lanjutan, negasi, permintaan, dan klarifikasi. Rujukan pelaku yang jelas diselesaikan, topik pertanyaan dipertahankan, dan pertanyaan tanpa sumber tidak diberi fakta rekaan.
+
+Kegagalan realisasi yang ditemukan selama pengembangan telah ditambahkan sebagai regresi: kapitalisasi keterangan depan, hilangnya penanda negasi pada klausa sederhana, dan pembentukan hubungan antarklausa. Isolasi Knowledge Base diverifikasi oleh test chatbot terpisah. Batas yang belum didukung—objek pronominal, pasif tanpa agen, token unknown, dan struktur majemuk lebih kompleks—dicatat pada `docs/FREE_CONVERSATION_EVALUATION.md`.
+
+**Status Tahap 17: selesai untuk lima sesi dan jenis interaksi yang diuji.** Tahap ini tidak membuktikan percakapan bebas tanpa batas; seluruh klaim tetap dibatasi grammar, parser, semantik, dan konteks yang telah diuji. Snapshot CI: **278 test lulus**, validasi kamus lulus, workflow run [46602835381](https://github.com/bronagerona/NLP-Chat/actions/runs/46602835381).

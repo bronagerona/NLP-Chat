@@ -40,3 +40,24 @@ Test perilaku percakapan memeriksa bahwa respons memuat isi semantik untuk perny
 ## Kesinambungan konteks
 
 Pengujian konteks memakai dua sesi korpus. Satu menguji penyelesaian rujukan pelaku `dia` dari subjek nominal `Anak` pada giliran sebelumnya bersama keterangan depan K-S-P. Satu lagi menguji topik pertanyaan lanjutan `baca` dan memastikan generator tidak mengarang jawaban faktual. Resolusi objek pronominal tetap di luar cakupan.
+
+
+## Ringkasan hasil evaluasi per dimensi
+
+| Dimensi | Bukti pengujian | Hasil |
+|---|---|---|
+| Parser dan semantik | Lima sesi, 11 giliran; status setiap giliran dibandingkan dengan korpus | Semua cocok dengan ekspektasi; token `mayur` tetap parsial |
+| Variasi sintaksis | S-P-K/K-S-P, pertanyaan, negasi, kalimat majemuk, perintah | Pola yang termasuk cakupan dikenali |
+| Konteks | `Anak makan.` → `Di rumah dia tidur.`; `Aku baca buku.` → `Kamu baca apa?` | Referen pelaku menjadi `Anak`; topik pertanyaan tetap `baca` |
+| Kualitas respons | Pernyataan, tanggapan, pertanyaan, negasi, permintaan, klarifikasi | Isi semantik dipertahankan; pertanyaan tanpa sumber tidak dijawab dengan fakta rekaan |
+| Isolasi Knowledge Base | Regresi pertanyaan umum dan pertanyaan tentang proyek pada chatbot | Jalur percakapan tidak mengambil jawaban dari Knowledge Base |
+| Regresi | Kapitalisasi keterangan depan, negasi sederhana, hubungan antarklausa | Kasus yang pernah gagal kini memiliki test regresi dan lulus CI |
+
+## Batas yang masih berlaku
+
+- Objek pronominal belum diselesaikan otomatis.
+- Pasif tanpa agen eksplisit tetap parsial.
+- Token di luar kamus tidak ditebak; hasilnya dapat berupa klarifikasi.
+- Kalimat majemuk lebih dari dua klausa, elipsis, dan relasi di luar konjungsi yang didukung belum diuji.
+- Pertanyaan faktual tidak memperoleh jawaban umum dari Knowledge Base dalam percakapan lanjutan.
+- Korpus ini menguji lima skenario rule-based, bukan seluruh variasi percakapan alami.

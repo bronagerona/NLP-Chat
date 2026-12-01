@@ -340,12 +340,12 @@ Pengujian ini mengukur kemampuan sistem memahami dan menanggapi percakapan baru,
 - [x] Uji respons untuk pernyataan, pertanyaan lanjutan berbasis topik, tanggapan, negasi, permintaan, dan klarifikasi melalui pipeline chatbot; respons dinilai dari isi semantik yang relevan, bukan pencocokan dialog baku.
 - [x] Pastikan penanda negasi pada frame semantik direalisasikan dalam teks klausa sederhana (misalnya `Aku tidak makan.` tetap memuat `tidak`), bukan hanya diberi label negatif; regresi unit dan pipeline lulus pada CI run `46602649818`.
 - [x] Uji rujukan pelaku pronominal pada giliran lanjutan (termasuk K-S-P) dan kesinambungan topik pada pertanyaan berikutnya; referen `dia` diselesaikan ke `Anak`, sedangkan pertanyaan tetap memakai topik `baca` tanpa mengarang fakta.
-- [ ] Uji bahwa sistem dapat membentuk respons dari frame semantik dan konteks, bukan mengambil jawaban dialog dari Knowledge Base.
-- [ ] Catat keberhasilan, kegagalan parser/semantik, ketepatan konteks, dan kualitas respons secara terpisah.
-- [ ] Tambahkan setiap kegagalan yang ditemukan sebagai kasus regresi.
-- [ ] Perbarui `docs/REKAP_PENGUJIAN.md` berdasarkan hasil CI yang benar-benar terverifikasi.
+- [x] Uji bahwa sistem membentuk respons dari frame semantik dan konteks, bukan mengambil jawaban dialog dari Knowledge Base; uji pertanyaan lanjutan di korpus serta regresi chatbot untuk pertanyaan umum/proyek memastikan jalur retrieval tidak dipanggil.
+- [x] Catat hasil parser/semantik, kesinambungan konteks, kualitas respons, isolasi Knowledge Base, dan batas dukungan secara terpisah pada `docs/FREE_CONVERSATION_EVALUATION.md`.
+- [x] Tambahkan regresi untuk kegagalan realisasi kapitalisasi K-S-P, hilangnya penanda negasi sederhana, serta kesetaraan hubungan antarklausa; seluruhnya lulus CI.
+- [x] Perbarui `docs/REKAP_PENGUJIAN.md` berdasarkan CI terverifikasi: 278 test lulus, validasi kamus lulus, workflow run `46602835381`.
 
-**Kriteria selesai:** kemampuan percakapan bebas dalam cakupan rule-based yang disepakati telah diuji lintas giliran; batas dukungan dan hasilnya terdokumentasi, serta seluruh regresi lulus CI.
+**Kriteria selesai:** kemampuan percakapan bebas dalam cakupan rule-based yang disepakati telah diuji lintas giliran; batas dukungan dan hasilnya terdokumentasi, serta seluruh regresi lulus CI. **Status: Tahap 17 selesai untuk lima sesi dan jenis interaksi yang diuji; ini bukan klaim percakapan bebas tanpa batas.**
 
 ## Tahap 18 — Optimasi dan rilis
 
