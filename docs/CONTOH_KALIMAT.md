@@ -121,3 +121,14 @@ Contoh menggunakan konteks kegiatan dan percakapan sehari-hari.
 Contoh menggunakan konteks kegiatan dan percakapan sehari-hari.
 
 **Status batch 7C:** 30 contoh ditambahkan. Total cakupan saat ini: 330 kata unik dari 500.
+
+
+## Batch 7D — verba (kata kerja), bagian 4
+
+**Cakupan:** 30 kata berikutnya.
+
+`bertanya`, `bermimpi`, `menolong`, `mengikuti`, `menjadi`, `ada`, `punya`, `memiliki`, `bisa`, `harus`, `perlu`, `boleh`, `dapat`, `hendak`, `kelihatan`, `berkata`, `menyebut`, `mencatat`, `menyimpan`, `menghubungi`, `menelepon`, `menonton`, `menyanyi`, `menari`, `berenang`, `menyapu`, `mengepel`, `mencuci`, `memasak`, `memotong`.
+
+Contoh memakai konteks sehari-hari dan tetap mengikuti POS tunggal dalam kamus.
+
+**Status batch 7D:** 30 contoh ditambahkan. Total cakupan saat ini: 360 kata unik dari 500.
