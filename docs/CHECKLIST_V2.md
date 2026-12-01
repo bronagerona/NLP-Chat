@@ -526,6 +526,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kriteria: skenario multi-giliran lulus dan hasilnya tercatat di rekap.
 
 ### 8. Pengujian interaktif percakapan melalui Termux
+- [ ] 7.4 Tambahkan uji end-to-end lintas morfologi, sintaksis, semantik, konteks, dan respons.
+  - [ ] 7.4.1 Tetapkan matriks skenario lintas lapisan dengan lemma yang diverifikasi di kamus.
+    - Kriteria: setiap skenario menyebut bentuk input, hasil morfologi/sintaksis yang diharapkan, status semantik, fungsi ujaran, dan respons/status.
+  - [ ] 7.4.2 Uji jalur end-to-end satu giliran.
+    - Kriteria: bentuk berimbuhan, negasi, frasa objek, perintah/permintaan, pertanyaan tanpa fakta, dan fragmen sosial melewati Chatbot tanpa kontrak yang hilang.
+  - [ ] 7.4.3 Uji konteks multi-giliran dan pemutusan konteks.
+    - Kriteria: rujukan tunggal yang didukung terselesaikan; pesan sosial memutus referen sesuai aturan; sesi baru tidak mewarisi konteks sesi lain.
+  - [ ] 7.4.4 Uji kontrol negatif dan isolasi.
+    - Kriteria: OOV/hasil parsial tidak dianggap sukses; tidak ada KB/Retrieval, dialog tetap, atau fakta yang dikarang.
+  - [ ] 7.4.5 Catat hasil dan bukti CI.
+    - Kriteria: semua skenario dan batasnya tercatat; tes end-to-end serta validasi kamus lulus.
 - [ ] 8.1 Tetapkan skenario uji percakapan sehari-hari untuk karakter simulasi suami-istri.
   - Kriteria: skenario mencakup pembukaan percakapan, pertanyaan/tanggapan, permintaan, perubahan topik, konteks lintas giliran, salah paham/klarifikasi, dan percakapan multi-giliran; skenario hanya menetapkan situasi serta tujuan evaluasi, bukan kalimat jawaban yang harus diucapkan.
 - [ ] 8.2 Audit dan siapkan cara menjalankan NLP-Chat secara interaktif di Termux setelah CI kode terkait lulus.
