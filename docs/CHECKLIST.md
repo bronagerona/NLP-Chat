@@ -53,7 +53,7 @@ Checklist:
 - [x] Audit seluruh 500 entri dan dokumentasikan temuan di `docs/AUDIT_KATA_DASAR.md`.
 - [x] Hapus 94 bentuk turunan yang sudah teridentifikasi jelas dan ganti dengan 94 lema; jumlah kamus tetap tepat 500.
 - [x] Tinjau dan tetapkan delapan bentuk yang dipertahankan sebagai lema leksikal; dokumentasikan alasannya di laporan audit.
-- [x] Perbarui validator agar menolak jumlah selain tepat 500 entri.
+- [x] Validator memeriksa minimal 500 entri tanpa mengunci jumlah tepat.
 - [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
 - [x] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
 - [x] Pastikan 12 kategori POS terwakili.
@@ -61,7 +61,7 @@ Checklist:
 - [x] Siapkan korpus kalimat uji terpisah untuk menguji pipeline; jangan jadikan kalimat uji sebagai kamus atau sumber kosakata.
 - [x] Buat validasi otomatis untuk struktur JSON, label POS, dan duplikasi.
 
-**Kriteria selesai:** kamus valid, konsisten, berisi tepat 500 lemma/kata dasar yang relevan, dan setiap kata memiliki tepat satu POS. **Status: 94 bentuk turunan telah dihapus, delapan lema leksikal telah ditinjau dan diputuskan, serta validator mewajibkan tepat 500 entri.**
+**Kriteria selesai:** kamus valid, konsisten, berisi lema/kata dasar yang relevan (550 entri saat ini), dan setiap kata memiliki tepat satu POS. **Status: 94 bentuk turunan telah dihapus, delapan lema leksikal telah ditinjau dan diputuskan, serta validator memeriksa minimal 500 entri tanpa mengunci jumlah tepat.**
 
 ## Tahap 3 — Tokenizer
 
@@ -184,12 +184,12 @@ Penerimaan kandidat dilakukan secara batch. Tidak ada pemeriksaan web rutin atau
 - [x] Jalankan pemeriksaan 50 kandidat sebagai satu batch dan hasilkan laporan.
 - [x] Uji 50 kandidat pada Lexical Analyzer dan Morphological Analyzer menggunakan salinan kamus di memori.
 - [x] Uji pola Parser yang didukung dan laporkan pola yang belum didukung secara terpisah.
-- [x] Pastikan seluruh proses tidak mengubah kamus utama (tetap 500 entri).
-- [ ] Tinjau 50 kandidat sekaligus: kemandirian lema, ejaan, makna, relevansi, dan satu POS yang tepat.
-- [ ] Catat keputusan batch: diterima, ditolak, atau ditunda.
-- [ ] Masukkan hanya kandidat yang disetujui ke kamus utama, lalu jalankan validator dan regression test.
+- [x] Pastikan proses uji batch tidak mengubah kamus utama sebelum persetujuan integrasi (saat itu 500 entri).
+- [x] Tinjau 50 kandidat sekaligus: kemandirian lema, ejaan, makna, relevansi, dan satu POS yang tepat.
+- [x] Catat keputusan batch: seluruh 50 kandidat diterima.
+- [x] Masukkan 50 lema yang disetujui ke kamus utama; total menjadi 550 entri.
 
-**Kriteria selesai:** kandidat telah ditinjau dan disetujui, dikenali alat linguistik, serta lolos validator dan regression test setelah integrasi.
+**Kriteria selesai:** 50 kandidat telah ditinjau, disetujui, terintegrasi, dan dikenali alat linguistik. Validator serta regression test dijalankan setelah integrasi.
 
 ## Tahap 9 — Semantic Interpreter
 
@@ -278,7 +278,7 @@ Penerimaan kandidat dilakukan secara batch. Tidak ada pemeriksaan web rutin atau
 
 ## Kriteria penerimaan akhir
 
-- [ ] Kamus memiliki tepat 500 entri kata dasar yang telah diperiksa.
+- [ ] Kamus memiliki 550 entri kata dasar yang telah diperiksa (target awal 500 telah diperluas melalui batch yang disetujui).
 - [ ] Setiap entri memiliki tepat satu POS dari 12 kategori yang ditetapkan.
 - [x] Tokenizer dan normalizer memiliki pengujian.
 - [ ] Analisis leksikal dan morfologi berjalan untuk aturan yang didukung.
