@@ -1268,3 +1268,10 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Persiapan Termux: `pkg update`, `pkg install git python`; verifikasi `python --version`, `git --version`, direktori kerja, dan keberadaan kamus.
 - Versi Python Termux harus dicatat terpisah; selain baseline CI 3.12 belum diverifikasi oleh workflow.
 - Dokumen: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.2. Tidak ada dependency/runtime/kamus yang diubah.
+
+## Langkah sesi interaktif Termux — 8.2.3 (2026-12-02)
+
+- Runbook mencakup clone atau masuk ke repository yang sudah ada, verifikasi working tree/commit/Python, sinkronisasi fast-forward, dan peluncuran runner percakapan dari root repository.
+- Perintah runner: `python -m src.chat_interface`; `reset` memulai ulang konteks, `keluar`/Ctrl+C/EOF mengakhiri sesi. Input kosong tidak menambah giliran.
+- Pemberitahuan reset/input kosong/penutup dan metadata fragmen sosial dibedakan dari dialog karakter; tidak boleh dipakai sebagai fallback game.
+- Dokumen: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.3. Ini instruksi berdasarkan kode aktual; belum dieksekusi pada perangkat Termux.
