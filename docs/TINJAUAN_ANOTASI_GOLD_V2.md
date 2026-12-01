@@ -32,3 +32,40 @@ Audit ini **tidak** menetapkan taksonomi peran semantik final dan tidak membukti
 - Tidak ada perubahan pada `data/kamus.json`; jumlah tetap 550 lema/12 POS.
 - Knowledge Base/Retrieval tetap terisolasi dan tidak disentuh.
 - Dataset hanya artefak evaluasi, bukan data runtime, sumber fakta, atau template respons.
+
+
+## Tinjauan butir 2.1 — enam record terhadap spesifikasi normatif frame v2
+
+**Status tinjauan:** keenam record sudah ditinjau; dataset tetap bukan gold set final.  
+**Acuan:** `docs/SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md`.  
+**Pemisahan bukti:** `parser_observation` mencatat kontrak Parser v1 yang diperiksa; `target_frame_v2` adalah target anotasi menurut kontrak v2, bukan keluaran runtime.
+
+| Record | Bukti Parser v1 | Target frame v2 | Keputusan tinjauan |
+|---|---|---|---|
+| gold_001 — Anak makan. | cocok; fungsi S-P | satu klausa, predikat makan, argumen Anak/S; sense dan role undetermined | Tidak menambahkan objek atau fakta; semantik partial karena sense/role belum verified |
+| gold_002 — Aku baca buku. | cocok; fungsi S-P-O | satu klausa, predikat baca, argumen Aku/S dan buku/O; role tetap undetermined | Fungsi O tidak otomatis menjadi patient/theme; referen Aku eksplisit tetapi tidak diikat ke entity ID |
+| gold_003 — Aku tidak minum air. | cocok; fungsi S-P-O; unsur P Parser berisi token `tidak minum` | predikat leksikal minum, polarity negative, operator tidak dengan scope predicate; argumen Aku/S dan air/O | Memisahkan analisis leksikal target dari permukaan unsur P aktual Parser v1; tidak mengklaim Parser sudah memisahkan negator |
+| gold_004 — Aku makan mayur. | sebagian; Parser berhenti pada unknown `mayur`, tanpa unsur/klausa | parse partial, semantic unavailable, clauses kosong, unknown_tokens memuat mayur | Tidak merekayasa S/P/O; tidak menyebut semantic partial karena tidak ada klausa yang dapat dipertahankan |
+| gold_005 — Dia tidur. | cocok; fungsi S-P | satu klausa, referen Dia ditargetkan resolved ke entity e1 (Anak) dari giliran sebelumnya | Resolusi adalah target gold bersyarat pada replay riwayat melalui DM; belum diukur oleh tes integritas yang ada |
+| gold_006 — Dia tidur. | cocok; fungsi S-P | satu klausa, referen Dia ambiguous; kandidat e1 Anak dan e2 ibu | Ambiguitas wacana dipertahankan. DM v1 tidak menyimpan kandidat jamak setelah giliran S-O, sehingga state runtime diperkirakan unresolved; bukan bukti runtime ambiguous |
+
+### Keputusan lintas-record
+
+1. Keenam record kini memiliki `target_frame_v2` sesuai struktur normatif: status parse/semantik, utterance, klausa, predicate, arguments, adjuncts, features, clause relations, unknown tokens, uncertainty, dan provenance.
+2. Semua sense predikat tetap `undetermined`; tidak ada sense verified yang dapat mendasari pemilihan sense.
+3. Semua semantic role tetap `null` dengan status `undetermined`. Pengesahan taksonomi tidak otomatis menjadi bukti bahwa suatu predikat/sense mengizinkan label tertentu.
+4. Record dengan klausa yang dapat dianalisis diberi `semantic_status: partial` karena sense dan/atau role belum dapat ditetapkan. gold_004 diberi `semantic_status: unavailable` sesuai kontrak untuk parse parsial tanpa klausa yang dapat digunakan.
+5. Span dan token index tidak tersedia pada keluaran Parser v1; nilainya tetap null, tidak dibuat-buat.
+6. Field `expected` lama dipertahankan sebagai proyeksi anotasi pra-kontrak untuk kompatibilitas historis. Acuan target normatif kini `target_frame_v2`; keduanya tidak boleh dianggap sebagai keluaran runtime yang sama.
+
+### Batas verifikasi
+
+- Tes lama membuktikan teks berasal dari korpus, status Parser sesuai, himpunan fungsi sintaksis sesuai, peran yang belum berbukti tidak dipaksakan, negasi dipisahkan dalam anotasi, serta unknown/ambigu tidak dipaksakan.
+- Tes baru memeriksa struktur dasar enam `target_frame_v2`, pemetaan status Parser, unknown, negasi, dan status referensi target.
+- Belum ada tes yang mengukur akurasi semantic role, pemilihan sense, resolusi referen end-to-end, kualitas respons, atau konsistensi antar-anotator.
+- gold_005 dan gold_006 memuat ekspektasi konteks yang ditinjau dari teks serta inspeksi logika Dialog Manager; keduanya belum dijalankan sebagai replay end-to-end dalam pekerjaan 2.1.
+- Dataset tetap draf dan tidak menghasilkan skor kualitas atau klaim akurasi.
+
+### Dampak
+
+Tidak ada perubahan pada runtime, kamus 550 lema/12 POS, data semantik leksikal, Knowledge Base/Retrieval, atau korpus percakapan sumber. Perubahan terbatas pada anotasi gold, tes integritas anotasi, dan dokumentasi tinjauan.
