@@ -116,27 +116,22 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("Kenapa?")
         self.assertNotIn("terkait makan", hasil["respons"])
 
-    def test_klarifikasi_pertanyaan_eliptis_tanpa_konteks_spesifik(self):
-        hasil = Chatbot().kirim("Kenapa?")
+    def test_pertanyaan_lengkap_menyebut_target_dan_topik_tanpa_mengarang(self):
+        hasil = Chatbot().kirim("Mengapa kamu tidur?")
         self.assertEqual(hasil["parser"], "cocok")
-        self.assertEqual(hasil["semantik"], "sebagian")
-        self.assertEqual(hasil["status"], "perlu_klarifikasi")
-        self.assertIn("tentang alasan", hasil["respons"])
-        self.assertIn("topik yang jelas", hasil["respons"])
-        self.assertNotIn("makan", hasil["respons"])
-        self.assertNotIn("tidur", hasil["respons"])
-
-    def test_konteks_membatasi_topik_pertanyaan_eliptis_tanpa_menjawabnya(self):
-        bot = Chatbot()
-        sebelumnya = bot.kirim("Aku tidur.")
-        self.assertEqual(sebelumnya["parser"], "cocok")
-        hasil = bot.kirim("Kenapa?")
-        self.assertEqual(hasil["parser"], "cocok")
-        self.assertEqual(hasil["semantik"], "sebagian")
-        self.assertEqual(hasil["status"], "dihasilkan")
-        self.assertIn("alasan terkait tidur", hasil["respons"])
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertIn("target yang ditanyakan alasan terkait tidur", hasil["respons"])
         self.assertIn("belum tersedia", hasil["respons"])
-        self.assertNotIn("karena", hasil["respons"])
+        self.assertIn("tidak dapat dipastikan", hasil["respons"])
+
+    def test_pertanyaan_lengkap_tidak_diganti_topik_konteks_lama(self):
+        bot = Chatbot()
+        bot.kirim("Aku makan.")
+        hasil = bot.kirim("Mengapa kamu tidur?")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertIn("alasan terkait tidur", hasil["respons"])
+        self.assertNotIn("terkait makan", hasil["respons"])
+        self.assertIn("belum tersedia", hasil["respons"])
 
     def test_pertanyaan_eliptis_tanpa_konteks_tidak_menebak_topik(self):
         hasil = Chatbot().kirim("Kenapa?")
@@ -200,7 +195,7 @@ class ChatbotPipelineTests(unittest.TestCase):
                 self.assertEqual(hasil["parser"], "cocok")
                 self.assertEqual(hasil["semantik"], "lengkap")
                 self.assertEqual(hasil["intent"], "pertanyaan")
-                self.assertIn("tentang " + target, hasil["respons"])
+                self.assertIn("target yang ditanyakan " + target, hasil["respons"])
                 self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
                 self.assertNotIn("Sumber:", hasil["respons"])
 
@@ -209,7 +204,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["intent"], "pertanyaan")
-        self.assertIn("tentang jumlah", hasil["respons"])
+        self.assertIn("target yang ditanyakan jumlah terkait buku", hasil["respons"])
         self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"])
         self.assertNotIn("Sumber:", hasil["respons"])
         self.assertNotIn("pengetahuan", hasil)
