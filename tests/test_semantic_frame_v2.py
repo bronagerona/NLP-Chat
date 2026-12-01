@@ -1,5 +1,6 @@
 import unittest
 
+from main import muat_record_kamus
 from src.parser import parse_teks
 from src.semantic_frame_v2 import interpretasi_frame_v2
 from src.semantic_interpreter import interpretasi_semantik
@@ -10,9 +11,10 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.kamus = None
         from main import muat_kamus
         self.kamus = muat_kamus()
+        self.record_kamus = muat_record_kamus()
 
     def frame(self, teks):
-        return interpretasi_frame_v2(parse_teks(teks, self.kamus))
+        return interpretasi_frame_v2(parse_teks(teks, self.kamus), self.record_kamus)
 
     def test_fungsi_sintaksis_tetap_terpisah_dari_peran_semantik(self):
         frame = self.frame("Aku baca buku.")
@@ -25,7 +27,7 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(klausa["arguments"][0]["semantic_role_status"], "undetermined")
         self.assertEqual(klausa["arguments"][1]["syntax_function"], "O")
         self.assertIsNone(klausa["arguments"][1]["semantic_role"])
-        self.assertEqual(klausa["predicate"]["sense_status"], "undetermined")
+        self.assertIsNone(klausa["predicate"]["makna"])
 
     def test_rujukan_eksplisit_dan_pronominal_dipisahkan_dari_role(self):
         eksplisit = self.frame("Buku itu bagus.")
@@ -263,37 +265,18 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(frame["schema_version"], 2)
         self.assertNotIn("pelaku", frame["clauses"][0])
 
-    def test_frame_mengambil_makna_utama_langsung_tanpa_kandidat(self):
-        parser_result = parse_teks("Aku makan buku.", self.kamus)
-        dataset = {
-            "schema_version": 2,
-            "lexemes": [{
-                "lexeme_id": "makan#verba#1",
-                "lemma": "makan",
-                "pos": "verba",
-                "sense": {
-                    "sense_id": "makan#verba#1:s1",
-                    "gloss": "Memasukkan makanan ke dalam tubuh.",
-                    "semantic_class": [],
-                    "argument_frames": [],
-                    "usage_constraints": [],
-                    "lexical_relations": [],
-                    "examples": [],
-                },
-            }],
-        }
-        frame = interpretasi_frame_v2(parser_result, dataset_semantik=dataset)
-        predicate = frame["clauses"][0]["predicate"]
-        self.assertEqual(predicate["sense_id"], "makan#verba#1:s1")
-        self.assertEqual(predicate["sense_status"], "selected")
-        self.assertEqual(predicate["sense_gloss"], "Memasukkan makanan ke dalam tubuh.")
-        self.assertNotIn("sense_candidates", predicate)
+    def test_frame_mengambil_makna_langsung_dari_record_kamus(self):
+        parser_result = parse_teks("Aku makan.", self.kamus)
+        frame = interpretasi_frame_v2(parser_result, self.record_kamus)
+        mention = frame["clauses"][0]["arguments"][0]
+        self.assertEqual(mention["makna"], ["Kata ganti diri orang pertama tunggal dalam percakapan akrab."])
+        self.assertNotIn("sense_id", frame["clauses"][0]["predicate"])
+        self.assertNotIn("sense_status", frame["clauses"][0]["predicate"])
 
-    def test_frame_tanpa_data_makna_tetap_undetermined_bukan_ambiguous(self):
-        frame = self.frame("Aku makan buku.")
+    def test_frame_tanpa_makna_tetap_null_bukan_ambiguous(self):
+        frame = self.frame("Aku makan.")
         predicate = frame["clauses"][0]["predicate"]
-        self.assertIsNone(predicate["sense_id"])
-        self.assertEqual(predicate["sense_status"], "undetermined")
+        self.assertIsNone(predicate["makna"])
         self.assertNotIn("sense_candidates", predicate)
 
 
