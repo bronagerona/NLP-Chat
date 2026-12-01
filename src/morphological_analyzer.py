@@ -61,6 +61,23 @@ def _kandidat_prefiks(kata: str):
                 yield huruf_luluh + sisa, label + " (peluluhan)"
 
 
+def _kandidat_reduplikasi_sebagian(kata: str):
+    """Kenali pola terbatas C-e-C... jika sisa bentuk cocok dengan lemma kamus.
+
+    Contoh pola: dedaun -> daun dan pepohon -> pohon.
+    Kandidat tetap diverifikasi oleh pencarian lemma; tidak ada daftar kata
+    turunan atau pasangan reduplikasi yang disimpan di kamus.
+    """
+    if (
+        len(kata) >= 4
+        and kata[0].isalpha()
+        and kata[0] not in "aeiou"
+        and kata[1] == "e"
+        and kata[2] == kata[0]
+    ):
+        yield kata[2:], "reduplikasi sebagian (pola C-e-C)"
+
+
 def _kandidat_lemma(kata: str):
     """Hasilkan kandidat lemma beserta aturan, tanpa mengubah kamus."""
     # Konfiks yang bentuk luarnya dapat dikenali secara langsung.
@@ -75,6 +92,9 @@ def _kandidat_lemma(kata: str):
     for sufiks, label in _SUFIKS:
         if kata.endswith(sufiks) and len(kata) > len(sufiks) + 1:
             yield kata[:-len(sufiks)], label
+
+    # Reduplikasi sebagian berpola C-e-C, misalnya dedaun -> daun.
+    yield from _kandidat_reduplikasi_sebagian(kata)
 
     # Prefiks tunggal.
     yield from _kandidat_prefiks(kata)
