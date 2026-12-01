@@ -1,12 +1,12 @@
-# Spesifikasi Awal Grammar Rules
+# Spesifikasi Grammar Rules
 
 ## Tujuan dan batas tahap
 
-Grammar Rules menentukan apakah urutan token membentuk pola kalimat yang didukung dan memberi fungsi sintaksis pada unsur kalimat. Modul ini bekerja setelah Tokenizer, Normalizer, Lexical Analyzer, dan Morphological Analyzer.
+Grammar Rules menetapkan pola sintaksis yang didukung dan fungsi unsur kalimat. Modul ini bekerja setelah Tokenizer, Normalizer, Lexical Analyzer, dan Morphological Analyzer.
 
-Grammar tidak menambah kosakata dan tidak mengubah POS di kamus. Kata berimbuhan hanya boleh dipakai jika Morphological Analyzer telah memetakannya ke lemma yang benar-benar tersedia di kamus. Token dengan POS `unknown` tidak boleh diam-diam dianggap sebagai kategori tertentu.
+Grammar tidak menambah kosakata dan tidak mengubah POS kamus. Setiap contoh di dokumen ini hanya memakai lema yang tersedia dalam `data/kamus.json`. Token yang berstatus `unknown` tidak boleh diberi fungsi sintaksis berdasarkan tebakan.
 
-Dokumen ini menetapkan fondasi pola kalimat deklaratif sederhana. Aturan pertanyaan, perintah, negasi, dan hubungan antarklausa akan ditetapkan pada bagian lanjutan sebelum implementasi parser.
+Dokumen ini adalah spesifikasi aturan. Implementasi Grammar Rules dan Parser merupakan pekerjaan tahap berikutnya.
 
 ## 1. Fungsi sintaksis
 
@@ -15,28 +15,27 @@ Dokumen ini menetapkan fondasi pola kalimat deklaratif sederhana. Aturan pertany
 | S | Subjek | Unsur yang menjadi pokok pembicaraan atau yang diterangkan predikat. |
 | P | Predikat | Unsur yang menyatakan tindakan, keadaan, atau sifat subjek. |
 | O | Objek | Unsur yang melengkapi predikat verbal transitif dan menjadi sasaran tindakan. |
-| Pel | Pelengkap | Unsur yang melengkapi predikat tetapi tidak diperlakukan sebagai objek dalam pola yang ditetapkan. |
-| K | Keterangan | Unsur tambahan yang menerangkan waktu, tempat, cara, tujuan, sebab, atau keadaan lain. |
+| Pel | Pelengkap | Unsur yang melengkapi predikat pada pola tertentu dan tidak diperlakukan sebagai objek. |
+| K | Keterangan | Unsur yang menerangkan waktu, tempat, cara, tujuan, sebab, atau keadaan lain. |
 
-Satu kalimat tidak harus memiliki kelima fungsi tersebut. S dan P merupakan inti pola kalimat yang ditargetkan; O, Pel, dan K muncul sesuai kebutuhan pola.
+S dan P merupakan inti pola dasar. O, Pel, dan K muncul sesuai kebutuhan pola.
 
-## 2. Kategori POS sebagai petunjuk, bukan keputusan sintaksis tunggal
+## 2. POS sebagai petunjuk
 
-POS dari kamus memberi petunjuk awal, tetapi tidak otomatis menentukan fungsi sintaksis. Fungsi akhir ditentukan oleh posisi unsur dan pola yang cocok.
+POS dari kamus merupakan petunjuk awal, bukan penentu tunggal fungsi sintaksis.
 
 - Kandidat S: frasa berinti `nomina` atau `pronomina`.
 - Kandidat P: pada cakupan awal, kata/frasa berinti `verba` atau `adjektiva`.
-- Kandidat O: frasa berinti `nomina` atau `pronomina` setelah predikat verbal yang dipakai secara transitif dalam pola yang didukung.
-- Kandidat Pel: frasa yang melengkapi predikat pada pola tertentu, misalnya nomina setelah verba `jadi` dalam pola S-P-Pel.
-- Kandidat K: adverbia atau frasa preposisional; penentuan jenis keterangannya mengikuti unsur yang tersedia dan pola yang telah ditetapkan.
+- Kandidat O: frasa berinti `nomina` atau `pronomina` setelah predikat verbal yang digunakan secara transitif dalam pola yang didukung.
+- Kandidat Pel: unsur pelengkap pada pola yang secara eksplisit menetapkannya, misalnya nomina setelah verba `jadi`.
+- Kandidat K: adverbia atau frasa preposisional yang polanya telah ditentukan.
+- Konjungsi, numeralia, penunjuk, partikel, interjeksi, dan kata tanya tidak otomatis menjadi S/P/O/Pel/K.
 
-Konjungsi, numeralia, penunjuk, partikel, dan kata tanya tidak otomatis menjadi S/P/O/Pel/K. Fungsinya akan diatur pada cakupan grammar berikutnya. Penunjuk yang mengikuti nomina dapat menjadi bagian dari frasa nominal, misalnya `buku itu`.
+Penunjuk yang mengikuti nomina dapat menjadi bagian frasa nominal, misalnya `buku itu`.
 
 ## 3. Pola kalimat dasar
 
-Pola awal yang ditargetkan:
-
-| Pola | Susunan | Contoh dari lema kamus |
+| Pola | Susunan | Contoh |
 |---|---|---|
 | S-P | Subjek + Predikat | `Aku tidur.` |
 | S-P-O | Subjek + Predikat + Objek | `Aku baca buku.` |
@@ -45,42 +44,127 @@ Pola awal yang ditargetkan:
 | S-P-O-K | Subjek + Predikat + Objek + Keterangan | `Aku bawa buku ke rumah.` |
 | S-P (predikat adjektiva) | Subjek + Predikat sifat | `Buku itu bagus.` |
 
-Contoh di atas menggunakan kata yang tersedia sebagai lema dalam kamus. Tanda baca akhir kalimat bukan bagian dari fungsi S/P/O/Pel/K.
+Frasa preposisional seperti `ke rumah` diperlakukan sebagai satu unsur K pada pola yang sesuai. Tanda baca akhir bukan bagian dari S/P/O/Pel/K.
 
-## 4. Urutan dan batas pengenalan awal
+## 4. Urutan dan batas pengenalan
 
-1. Pola deklaratif sederhana dibaca dari kiri ke kanan.
-2. S berada sebelum P pada pola dasar yang ditargetkan.
-3. O mengikuti P pada pola S-P-O; O tidak ditetapkan hanya karena sebuah nomina muncul setelah verba. Predikat harus digunakan dalam pola transitif yang didukung.
-4. Pel hanya diberikan pada pola yang secara eksplisit menetapkannya; jangan menyamakan semua nomina setelah verba sebagai Pel atau O.
-5. K dapat muncul setelah unsur inti dan dikenali dari adverbia atau frasa preposisional yang polanya telah ditentukan.
-6. Frasa preposisional seperti `ke rumah` terdiri dari preposisi dan frasa nominal; frasa tersebut dianalisis sebagai satu unsur K pada pola yang sesuai.
-7. Urutan lain, elipsis, inversi, klausa bertingkat, dan kalimat dengan lebih dari satu analisis yang belum dapat dibedakan berada di luar cakupan awal dan tidak boleh dipaksakan cocok.
+1. Pola deklaratif dasar dibaca dari kiri ke kanan.
+2. S mendahului P pada pola dasar yang ditargetkan.
+3. O mengikuti P pada pola transitif yang didukung; nomina setelah verba tidak otomatis menjadi O.
+4. Pel hanya diberikan pada pola yang secara eksplisit menetapkannya.
+5. K dikenali dari adverbia atau frasa preposisional yang polanya telah ditentukan.
+6. Inversi, elipsis, objek tersirat, klausa bertingkat kompleks, dan susunan ambigu belum dipaksakan cocok.
+7. Contoh yang tidak didukung dalam dokumen ini berarti di luar cakupan sistem saat ini, bukan selalu tidak gramatikal dalam bahasa Indonesia.
 
-## 5. Contoh batas awal
+## 5. Aturan negasi
 
-Contoh yang sesuai dengan pola dasar:
-- `Aku tidur.` — S-P.
-- `Aku baca buku.` — S-P-O.
-- `Dia pergi sekarang.` — S-P-K.
-- `Dia jadi guru.` — S-P-Pel.
-- `Buku itu bagus.` — S-P.
+Negasi diperlakukan sebagai unsur yang memodifikasi predikat atau bagian predikat. Negator tidak menggantikan S, P, O, Pel, atau K.
 
-Contoh yang belum menjadi target pola dasar pada tahap ini:
-- `Tidur aku.` — urutan terbalik/inversi belum ditetapkan.
-- `Aku buku.` — tidak memiliki predikat yang dikenali dalam pola awal.
-- `Aku baca.` — dapat menjadi kalimat dengan objek tersirat dalam percakapan, tetapi elipsis/objek implisit belum ditetapkan sebagai aturan.
-- `Aku baca mayur.` — `mayur` tidak ada di kamus dan tidak boleh diberi POS atau fungsi sintaksis berdasarkan tebakan.
+| Bentuk | Aturan awal | Contoh |
+|---|---|---|
+| `tidak` | Diletakkan sebelum predikat verbal atau adjektival. | `Aku tidak makan.` / `Buku itu tidak bagus.` |
+| `bukan` | Untuk menyangkal identitas/kategori nominal dalam pola nominal sederhana. | `Dia bukan guru.` |
+| `belum` | Diletakkan sebelum predikat untuk menyatakan tindakan/keadaan belum terjadi atau tercapai. | `Aku belum makan.` |
+| `jangan` | Penanda larangan pada konstruksi perintah. | `Jangan makan!` |
 
-## 6. Prinsip implementasi berikutnya
+Batas awal:
+- Satu negator diproses sesuai fungsi dan posisinya; negasi ganda belum didukung.
+- `bukan` tidak dipertukarkan secara otomatis dengan `tidak`.
+- Negator tidak boleh dianggap sebagai subjek atau predikat mandiri.
+- Bentuk dengan negator di posisi yang tidak ditetapkan belum dinyatakan cocok.
 
-- Grammar Rules tidak mengubah hasil POS dari kamus.
+## 6. Aturan pertanyaan
+
+Tanda tanya menandai bentuk pertanyaan, tetapi tanda tanya saja tidak menentukan jenis atau kelengkapan struktur.
+
+| Bentuk | Aturan awal | Contoh |
+|---|---|---|
+| Pertanyaan subjek | Kata tanya `siapa` mengisi posisi S. | `Siapa datang?` |
+| Pertanyaan objek | Kata tanya `apa` mengisi posisi O setelah predikat transitif. | `Kamu baca apa?` |
+| Pertanyaan waktu | Kata tanya `kapan` mengisi atau mendahului unsur K waktu. | `Kapan dia pergi?` |
+| Pertanyaan ya/tidak sederhana | Pola deklaratif dapat ditandai sebagai pertanyaan oleh tanda tanya. | `Kamu makan?` |
+
+Batas awal:
+- Kata tanya harus mempunyai posisi/fungsi yang dapat dijelaskan oleh pola; jangan menganggap semua kata tanya sebagai S.
+- Kata tanya yang belum tersedia dalam kamus tidak boleh dipakai sebagai contoh uji.
+- Bentuk pertanyaan kompleks, pertanyaan bertingkat, dan konstruksi dengan kata tanya yang berpindah posisi belum ditargetkan.
+- Kata `apakah` tidak digunakan dalam contoh atau aturan karena bukan entri kamus saat ini.
+
+## 7. Aturan perintah
+
+Perintah sederhana tidak wajib memiliki S yang dinyatakan. Subjek orang kedua dapat tersirat dalam cakupan ini.
+
+| Bentuk | Aturan awal | Contoh |
+|---|---|---|
+| Perintah langsung | Predikat verbal berada di awal, dapat diikuti O. | `Baca buku!` |
+| Larangan | `jangan` mendahului predikat verbal. | `Jangan makan!` |
+| Permintaan bantuan | `tolong` mendahului predikat perintah. | `Tolong baca buku!` |
+| Permohonan | `mohon` mendahului predikat perintah. | `Mohon tunggu!` |
+| Ajakan | `ayo` dapat mendahului predikat perintah/ajakan. | `Ayo pergi!` |
+
+Batas awal:
+- Tanda seru merupakan tanda baca, bukan unsur sintaksis.
+- Bentuk perintah tanpa predikat yang dikenali belum didukung.
+- Bentuk perintah kompleks, perintah dengan beberapa klausa, dan variasi kesantunan di luar penanda yang tercantum belum ditargetkan.
+- `tolong` dan `mohon` tetap memiliki POS kamus masing-masing; fungsi sebagai pembuka permintaan ditentukan oleh konstruksi, bukan perubahan POS.
+
+## 8. Aturan penghubung antarklausa
+
+Konjungsi menghubungkan unsur atau klausa. Konjungsi bukan S atau P. Untuk tahap awal, hubungan klausa dikenali jika klausa yang dihubungkan masing-masing mempunyai pola sederhana yang dapat dianalisis.
+
+| Konjungsi | Hubungan awal | Contoh |
+|---|---|---|
+| `dan` | Menghubungkan unsur/klausa setara. | `Aku makan dan dia minum.` |
+| `atau` | Menyatakan pilihan antara unsur/klausa setara. | `Kamu makan atau minum?` |
+| `tetapi` | Menghubungkan klausa setara yang berlawanan. | `Aku ingin pergi, tetapi dia tidur.` |
+| `karena` | Memperkenalkan klausa sebab. | `Aku tidur karena aku sakit.` |
+| `jika`, `kalau` | Memperkenalkan klausa syarat. | `Jika kamu datang, aku pergi.` |
+
+Batas awal:
+- Analisis klausa majemuk dilakukan setelah batas klausa dan konjungsi dikenali.
+- Koma dapat memisahkan klausa sesuai pola, tetapi tanda baca tidak menggantikan analisis konjungsi.
+- Hubungan rujukan antarklausa, elipsis, dan struktur bertingkat lebih dari satu tingkat belum ditargetkan.
+- Jangan menganggap setiap token setelah konjungsi sebagai klausa baru; harus ada pola klausa yang dapat dikenali.
+
+## 9. Contoh benar dan contoh di luar cakupan
+
+"Benar" berarti sesuai dengan aturan yang secara eksplisit didukung pada tahap ini. "Di luar cakupan" berarti sistem belum boleh menyatakan kecocokan penuh; label ini tidak selalu berarti kalimat tersebut salah secara tata bahasa.
+
+| Jenis | Contoh | Penjelasan |
+|---|---|---|
+| Sesuai S-P | `Aku tidur.` | S = Aku; P = tidur. |
+| Di luar cakupan | `Aku buku.` | Tidak ada P yang dikenali. |
+| Sesuai S-P-O | `Aku baca buku.` | S = Aku; P = baca; O = buku. |
+| Di luar cakupan | `Aku baca bagus.` | `bagus` adalah adjektiva, bukan O nominal pada pola ini. |
+| Sesuai S-P-K | `Dia pergi sekarang.` | K = sekarang. |
+| Di luar cakupan | `Dia sekarang.` | Tidak ada P yang dikenali. |
+| Sesuai S-P-Pel | `Dia jadi guru.` | Pel = guru pada pola yang ditetapkan. |
+| Sesuai S-P-O-K | `Aku bawa buku ke rumah.` | O = buku; K = ke rumah. |
+| Sesuai negasi | `Aku tidak makan.` | Negator mendahului P. |
+| Di luar cakupan | `Aku makan tidak.` | Posisi negator tidak sesuai aturan awal. |
+| Sesuai pertanyaan | `Kapan dia pergi?` | Kapan mengisi pertanyaan waktu. |
+| Sesuai pertanyaan | `Kamu baca apa?` | Apa mengisi posisi O. |
+| Sesuai perintah | `Baca buku!` | P perintah diikuti O. |
+| Di luar cakupan | `Buku baca!` | Tidak cocok dengan urutan perintah awal. |
+| Sesuai penghubung | `Aku makan dan dia minum.` | Dua klausa S-P dihubungkan oleh dan. |
+| Sesuai sebab | `Aku tidur karena aku sakit.` | Klausa sebab diperkenalkan karena. |
+
+Contoh yang belum ditargetkan:
+- `Tidur aku.` — inversi belum ditetapkan.
+- `Aku baca.` — objek tersirat/elipsis belum ditetapkan.
+- `Aku baca mayur.` — `mayur` tidak ada di kamus dan tidak boleh diberi POS berdasarkan tebakan.
+- Kalimat dengan token `unknown` pada posisi wajib — tidak boleh dinyatakan cocok penuh.
+
+## 10. Prinsip implementasi
+
 - Grammar Rules menggunakan lemma dan POS hasil analisis sebelumnya.
-- Pengenalan pola harus menjelaskan bagian yang cocok dan bagian yang gagal.
-- Jika ada token `unknown` pada posisi yang diperlukan, hasil tidak boleh dinyatakan sebagai kecocokan penuh.
-- Contoh uji harus memakai lema kamus atau bentuk berimbuhan yang sudah terbukti dikenali Morphological Analyzer.
+- Grammar tidak menambah kata, lema, atau POS ke kamus.
+- Bentuk berimbuhan hanya boleh dipakai jika Morphological Analyzer telah memetakannya ke lemma kamus.
+- Pencocokan pola harus menjelaskan unsur yang cocok dan bagian yang gagal.
+- Token `unknown` pada posisi wajib menggagalkan status kecocokan penuh.
 - Korpus kalimat uji disimpan terpisah dari `data/kamus.json`.
+- Implementasi harus mengikuti aturan yang terdokumentasi; jangan memperluas cakupan diam-diam.
 
 ## Status
 
-Dokumen ini menetapkan definisi S, P, O, Pel, K, kategori POS sebagai petunjuk, pola kalimat dasar, dan batas urutan awal. Ini adalah spesifikasi desain; belum berarti Grammar Rules atau Parser sudah diimplementasikan.
+Spesifikasi fungsi S/P/O/Pel/K, pola deklaratif dasar, negasi, pertanyaan, perintah, konjungsi, dan contoh batas dukungan telah ditetapkan. Grammar Rules dan Parser belum diimplementasikan.
