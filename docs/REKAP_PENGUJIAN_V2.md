@@ -271,3 +271,15 @@ Keputusan desain dicatat di [STRATEGI_MIGRASI_FRAME_V1_V2.md](STRATEGI_MIGRASI_F
 - **Cakupan pekerjaan:** dokumentasi keputusan saja. Tidak ada perubahan runtime, kamus, data semantik, atau tes kode. Karena itu tidak ada hasil tes kode baru yang diklaim; GitHub Actions tetap dijalankan sebagai pemeriksaan repository setelah commit dokumentasi.
 - Butir checklist 1.5 ditandai selesai. Butir kosong berikutnya adalah 1.6; tidak dikerjakan dalam perubahan ini.
 
+
+## Finalisasi spesifikasi frame dan data semantik leksikal — butir 1.6
+
+- Spesifikasi normatif dibuat di [SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md](SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md), commit a59f1309e5a55a9c7afb03379911982d6cd56e30.
+- Keputusan 1.1–1.5 disatukan: kontrak frame v2, tanggung jawab Parser/Semantic Interpreter/Dialog Manager/Response Generator, taksonomi peran, kebijakan sense, status unknown/parsial/ambigu, serta strategi migrasi v1→v2.
+- Skema data semantik leksikal ditetapkan terpisah dari kamus dan KB, dengan identitas lexeme/sense stabil, bukti, sumber, gloss editorial, status verifikasi, dan aturan bahwa hanya sense verified dapat digunakan runtime.
+- Ditambahkan contoh positif (eksistensial), kontrol negatif (S/O bukan peran otomatis), ambigu (multi-sense), serta parsial/unknown berdasarkan contoh Parser aktual. Batas dan non-goals yang belum diputuskan dicatat.
+- Draf lama `RANCANGAN_FRAME_SEMANTIK_V2.md` ditandai sebagai arsip; spesifikasi normatif menjadi acuan implementasi.
+- **Perubahan runtime/kamus/data sense/KB/test kode:** tidak ada. **Test method baru:** 0. **Skor kualitas:** tidak dihitung. Ini pengesahan spesifikasi desain saja; frame v2 belum aktif di runtime.
+- Checklist 1.6 dicentang. Checkbox kosong pertama berikutnya adalah **2.1 — tinjau ulang enam record anotasi gold draf memakai kontrak semantik yang telah disepakati**. Tidak ada pekerjaan 2.1 yang dilakukan pada perubahan ini.
+- Verifikasi GitHub Actions dicatat setelah workflow commit dokumentasi selesai.
+
