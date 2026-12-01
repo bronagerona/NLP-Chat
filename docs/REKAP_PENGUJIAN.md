@@ -269,3 +269,13 @@ Temuan utama:
 - Ditemukan dokumentasi kedaluwarsa: `docs/MORFOLOGI.md` masih menyebut 500 lema, sedangkan `docs/PARSER.md` dan catatan historis rekap menyebut 22 verba belum diklasifikasikan. Koreksi dokumentasi dicatat sebagai pekerjaan checklist terpisah dan belum dilakukan.
 
 Audit ini tidak menambah atau mengubah test method dan tidak mengubah kode maupun kamus. GitHub Actions pada commit `ee96a334cc96c8c5d371288e23b7801f891c3ba3`, workflow run [46605222084](https://github.com/bronagerona/NLP-Chat/actions/runs/46605222084), berstatus **completed / success**: validasi kamus lulus dan **278 test lulus, 0 gagal**. Ini memverifikasi regresi yang sudah ada; audit dokumentasi tidak menambah cakupan test.
+
+
+## Sinkronisasi dokumentasi cakupan (1 Desember 2026)
+
+Koreksi dokumentasi berdasarkan audit Tahap 18.1:
+- `docs/MORFOLOGI.md` kini menyatakan kamus berisi 550 lema, sesuai jumlah aktual pada `data/kamus.json`.
+- `docs/PARSER.md` kini menyatakan 36 verba belum terklasifikasi, sesuai selisih 177 verba dikurangi 116 transitif/ambitransitif, 24 intransitif, dan satu verba berpelengkap.
+- Catatan rekap lama yang menyebut 22 verba dipertahankan sebagai snapshot historis pada saat catatan tersebut dibuat; angka itu bukan gambaran cakupan saat ini. Hasil audit terbaru menetapkan jumlah terkini sebanyak 36.
+
+Perubahan ini hanya menyelaraskan dokumentasi. Kamus, kode NLP, aturan parser, dan test tidak diubah. Validasi CI untuk commit dokumentasi ini akan dicatat setelah workflow selesai.
