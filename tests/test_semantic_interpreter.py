@@ -110,5 +110,14 @@ class SemanticInterpreterTests(unittest.TestCase):
             interpretasi_semantik("bukan mapping")
 
 
+    def test_pasif_dinormalisasi_ke_peran_pelaku_dan_objek(self):
+        hasil = self.makna("Surat ditulis oleh aku.")
+        makna = hasil["makna"]
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(makna["suara"], "pasif")
+        self.assertEqual(makna["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(makna["predikat"]["lemma"], ["tulis"])
+        self.assertEqual(makna["objek"]["lemma"], ["surat"])
+
 if __name__ == "__main__":
     unittest.main()
