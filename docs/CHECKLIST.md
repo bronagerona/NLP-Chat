@@ -170,7 +170,7 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Audit verba `percaya` sebagai transitif/ambitransitif; uji pola S-P dan S-P-O melalui pipeline, tanpa mengubah kamus atau POS.
 - [ ] Tunda audit valensi `nyanyi` sampai contoh objek alami dapat diuji dengan lema yang tersedia; kata `lagu` belum ada dalam kamus dan kamus tidak boleh diperluas tanpa persetujuan.
 - [ ] Tunda audit valensi `main`: contoh objek alami seperti `bola` belum tersedia dalam kamus; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar. Jangan menambah entri kamus untuk keperluan audit ini.
-- [ ] Lakukan audit valensi `parkir` melalui contoh kalimat yang seluruh lemmanya tersedia di kamus; tetapkan status berdasarkan bukti uji, bukan asumsi.
+- [x] Audit valensi `parkir` sebagai verba ambitransitif; uji `Dia parkir mobil.`, `Dia parkir di rumah.`, dan bentuk berimbuhan `Dia memarkir mobil.` melalui pipeline, tanpa mengubah kamus atau POS.
 
 **Titik akhir Tahap 8:** Tahap ini baru dapat dinyatakan selesai setelah seluruh pola Grammar Rules yang disepakati memiliki pengujian, daftar valensi yang sudah diklasifikasikan telah diuji melalui pipeline, verba yang belum memiliki bukti tetap ditandai belum terklasifikasi atau ditunda secara eksplisit, seluruh pengujian regresi lulus, dan `docs/REKAP_PENGUJIAN.md` mencatat snapshot CI terbaru yang sama dengan status checklist.
 
