@@ -186,8 +186,14 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - CI kode: [46690068799](https://github.com/bronagerona/NLP-Chat/actions/runs/46690068799) — completed/success; 398 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
       - CI Lexical Admission: [46689794612](https://github.com/bronagerona/NLP-Chat/actions/runs/46689794612) — completed/success; batch kandidat lama 50/50 terintegrasi dan tes admission/integrasi lulus.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Integrasi Semantic Interpreter dan Lexical Admission ke kamus tunggal — 3.5.7.4”.
-    - [ ] 3.5.7.5 Pensiunkan mekanisme semantik terpisah setelah audit dependensi dan migrasi.
-      - Kriteria: tidak ada runtime, skrip, workflow, dokumentasi aktif, atau tes yang masih bergantung pada `data/semantik_leksikal_v2.json`, schema, validator, atau resolver terpisah; dependensi yang sah telah dipindahkan; artefak lama dan tes khususnya dihapus atau diarsipkan secara eksplisit tanpa menyisakan sumber kebenaran kedua.
+    - [x] 3.5.7.5 Pensiunkan mekanisme semantik terpisah setelah audit dependensi dan migrasi.
+      - Kriteria terpenuhi: Semantic Interpreter, Semantic Frame, dan Lexical Admission sudah memakai record kamus langsung; tidak ada dependency runtime pada dataset semantik terpisah.
+      - Audit workflow: validator dataset semantik dihapus dari `.github/workflows/ci.yml`; CI tetap memvalidasi kamus kanonis dan seluruh tes.
+      - Artefak yang dipensiunkan/dihapus: `data/semantik_leksikal_v2.json`, `schemas/semantik_leksikal_v2.schema.json`, `scripts/validate_lexical_semantics.py`, `src/lexical_semantics_v2.py`, dan `tests/test_lexical_semantics_v2.py`.
+      - Dokumen kebijakan/spec/keputusan yang memuat rancangan sense lama diberi penanda arsip/nonaktif; checklist dan rekap mempertahankan istilah lama hanya sebagai jejak sejarah audit, bukan kontrak aktif.
+      - Tes migrasi tidak lagi membaca dataset transisi; sampel makna dan jumlah 30/520 diverifikasi langsung dari kamus.
+      - CI final: [46690819204](https://github.com/bronagerona/NLP-Chat/actions/runs/46690819204) — completed/success; 383 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pensiun mekanisme semantik leksikal terpisah — 3.5.7.5”.
     - [ ] 3.5.7.6 Tambahkan tes pemisahan field, kompatibilitas, dan regresi penuh.
       - Kriteria: (a) lemma ditemukan dan POS tepat; (b) kata yang hanya muncul di dalam `makna` tidak dikenali sebagai lemma kecuali punya field `lemma` sendiri; (c) perubahan makna tidak mengubah inventaris lemma, hasil tokenisasi, POS, atau jumlah lemma; (d) Lexical Admission menyimpan makna sebagai field, bukan entri kosakata; (e) seluruh konsumen kamus dan pipeline lulus regresi; (f) integritas 550 lemma/12 POS dan migrasi 30 gloss terbukti.
       - Verifikasi: tes kode dan validasi data berjalan di GitHub Actions; hasil CI harus menunjukkan status sukses. CI dokumentasi saja tidak cukup untuk menutup butir.
