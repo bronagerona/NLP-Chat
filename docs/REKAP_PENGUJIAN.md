@@ -255,3 +255,17 @@ Hasil evaluasi dicatat terpisah untuk parser/semantik, variasi sintaksis, kesina
 Kegagalan realisasi yang ditemukan selama pengembangan telah ditambahkan sebagai regresi: kapitalisasi keterangan depan, hilangnya penanda negasi pada klausa sederhana, dan pembentukan hubungan antarklausa. Isolasi Knowledge Base diverifikasi oleh test chatbot terpisah. Batas yang belum didukung—objek pronominal, pasif tanpa agen, token unknown, dan struktur majemuk lebih kompleks—dicatat pada `docs/FREE_CONVERSATION_EVALUATION.md`.
 
 **Status Tahap 17: selesai untuk lima sesi dan jenis interaksi yang diuji.** Tahap ini tidak membuktikan percakapan bebas tanpa batas; seluruh klaim tetap dibatasi grammar, parser, semantik, dan konteks yang telah diuji. Snapshot CI: **278 test lulus**, validasi kamus lulus, workflow run [46602835381](https://github.com/bronagerona/NLP-Chat/actions/runs/46602835381).
+
+
+## Tahap 18.1 — Audit cakupan pipeline terhadap kamus 550 lema (1 Desember 2026)
+
+Audit read-only dicatat pada `docs/AUDIT_CAKUPAN_PIPELINE.md`. Kamus berisi tepat **550 lema unik** dengan 12 kategori POS; distribusi terbesar adalah verba 177, nomina 104, dan adjektiva 83. Kamus tidak diubah.
+
+Temuan utama:
+- Morphological Analyzer memiliki 39 test method; salah satu test memeriksa seluruh lema kamus agar tetap dikenali sebagai bentuk dasar.
+- Parser memiliki 61 test method. Dari 177 lema verba, 116 berada pada daftar transitif/ambitransitif, 24 pada daftar intransitif, satu (`jadi`) memiliki pola pelengkap, dan **36 belum masuk klasifikasi tersebut**. Verba yang belum diklasifikasikan tidak otomatis diberi objek.
+- Semantic Interpreter memiliki 18 test method; cakupannya mengikuti struktur yang berhasil dikenali Parser.
+- Korpus percakapan bebas yang ada berisi lima sesi dan sebelas giliran; hasilnya tidak membuktikan percakapan tanpa batas.
+- Ditemukan dokumentasi kedaluwarsa: `docs/MORFOLOGI.md` masih menyebut 500 lema, sedangkan `docs/PARSER.md` dan catatan historis rekap menyebut 22 verba belum diklasifikasikan. Koreksi dokumentasi dicatat sebagai pekerjaan checklist terpisah dan belum dilakukan.
+
+Audit ini tidak menambah atau mengubah test method dan tidak mengubah kode maupun kamus. Karena itu, angka **278 test lulus** tetap merupakan snapshot CI terverifikasi terakhir pada commit `72a50c56c86202e03636e23fbc375d9318729384`, workflow run [46602835381](https://github.com/bronagerona/NLP-Chat/actions/runs/46602835381). Workflow CI untuk commit dokumentasi audit dijalankan terpisah; kelulusannya tidak boleh disamakan dengan penambahan cakupan pengujian.
