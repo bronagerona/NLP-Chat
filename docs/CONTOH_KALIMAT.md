@@ -99,3 +99,14 @@ Setiap kata diberi contoh kalimat sehari-hari dan tetap menggunakan satu POS kan
 Contoh disusun dalam konteks percakapan dan kegiatan sehari-hari.
 
 **Status batch 7A:** 30 contoh ditambahkan. Total cakupan saat ini: 270 kata unik dari 500.
+
+
+## Batch 7B — verba (kata kerja), bagian 2
+
+**Cakupan:** 30 kata berikutnya.
+
+`ingin`, `mau`, `suka`, `cinta`, `benci`, `tertawa`, `menangis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `bawa`, `buka`, `tutup`, `masuk`, `keluar`, `naik`, `turun`, `mulai`, `selesai`, `berhenti`, `tunggu`, `cari`, `temukan`, `pikir`, `ingat`, `lupa`, `coba`.
+
+Contoh menggunakan konteks kegiatan dan percakapan sehari-hari.
+
+**Status batch 7B:** 30 contoh ditambahkan. Total cakupan saat ini: 300 kata unik dari 500.
