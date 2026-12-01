@@ -1292,3 +1292,21 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - CI kode terkait pipeline/antarmuka: [46766059450](https://github.com/bronagerona/NLP-Chat/actions/runs/46766059450) — sukses, 449 tes lulus, validasi kamus 550 lemma/12 POS.
 - Kesimpulan: runbook konsisten dengan kode dan tes repository; kompatibilitas perangkat Termux nyata belum diklaim.
 - Panduan lengkap: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.5.
+
+## Uji interaktif awal Termux — 8.3.1 (2026-12-02, hasil parsial)
+
+- Sesi dijalankan melalui `python -m src.chat_interface` pada repository lokal yang melaporkan `HEAD` dan `origin/main` sama-sama di commit `528103d`. `git status -sb` menunjukkan hanya direktori cache Python tak terlacak (`__pycache__/` dan `src/__pycache__/`); tidak ada perubahan file terlacak yang terlihat.
+- Urutan uji utama dan keluaran aktual:
+  1. `Halo.` → `Halo.` — sapaan dikenali dan respons sapaan dihasilkan.
+  2. `Aku makan nasi.` → `Saya menangkap informasi berikut: Aku makan nasi.` — pernyataan diterima; keluaran merupakan konfirmasi informasi, belum bukti jawaban percakapan alami.
+  3. `Kamu makan apa?` → `Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait makan; jawabannya tidak dapat dipastikan dari konteks saat ini.` — pertanyaan diproses dan sistem abstain; tidak ada jawaban faktual karena fakta yang diperlukan tidak tersedia.
+  4. `Aku duduk di rumah.` → `Saya menangkap informasi berikut: Aku duduk di rumah.` — pernyataan diterima; belum membuktikan penggunaan konteks lintas giliran.
+  5. `Ayo makan nasi.` dan pengulangan `Ayo makan nasi` → `Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?` — ajakan gagal dipahami pada kedua variasi tanda baca.
+- Uji eksploratif tambahan dalam sesi yang sama:
+  - `Kamu siapa?`, `Apa itu NLP?`, dan `Kenapa kamu tolol?` menghasilkan klarifikasi bahwa pelaku dan/atau tindakan/keadaan belum dikenali.
+  - `Aku pergi ke rumah.`, `Aku marah.`, `Aku suka kamu.`, `Kamu jelek.`, dan `Kamu harus menerima.` menghasilkan konfirmasi informasi yang ditangkap; ini belum dinilai sebagai jawaban alami.
+  - `Aku marah sama kamu.`, `Dia suka minum.`, dan `Dia suka memakan.` menghasilkan permintaan klarifikasi karena bagian makna belum jelas.
+  - `Kapan kamu datang?`, `Kapan kamu makan?`, dan `Mengapa makan enak?` dikenali sebagai pertanyaan waktu/alasan, tetapi dijawab dengan abstention karena informasi jawaban tidak tersedia.
+- Kesimpulan sementara: pipeline menunjukkan pengenalan/analisis pada sebagian input, klarifikasi pada input yang belum terurai, dan abstention pada pertanyaan tanpa fakta. Dalam sesi ini belum terlihat kemampuan menjawab alami berbasis konteks; konfirmasi analisis tidak dihitung sebagai jawaban karakter. Ajakan `Ayo makan nasi` merupakan kegagalan yang perlu dilokalisasi melalui bukti tiap lapisan, bukan langsung diasumsikan sebagai bug kamus atau Parser.
+- Status 8.3.1: **belum lulus**. Hasil ini parsial dan belum memenuhi cakupan lengkap kriteria (termasuk permintaan, pemetaan status lapisan, dan pencatatan metadata perangkat/Python/CI secara lengkap). Jangan centang checklist 8.3.1.
+- Batas bukti: transcript disalin dari keluaran yang dilaporkan pengguna; status internal tiap lapisan belum dikumpulkan dari runtime. Commit yang dilaporkan lokal adalah `528103d`; SHA penuh, versi Python/Termux/Android, dan tautan CI kode yang cocok dengan commit tersebut belum diverifikasi dalam catatan sesi ini. Tidak ada perubahan runtime, kamus (550 lemma/12 POS), KB/Retrieval, atau game.
