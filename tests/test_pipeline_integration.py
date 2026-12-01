@@ -91,7 +91,7 @@ class PipelineIntegrationTests(unittest.TestCase):
         self.assertIsNone(dialog["konteks"]["topik_aktif"])
 
     def test_klausa_majemuk_dengan_banyak_entitas_tidak_diratakan_jadi_satu_referen(self):
-        teks = "Budi melihat Ani, dan Siti tidur."
+        teks = "Anak melihat ibu, dan ayah tidur."
         parser = parse_teks(teks, self.kamus)
         self.assertEqual(parser["status"], "cocok")
         self.assertEqual(parser["pola"], "MAJEMUK")
@@ -106,15 +106,15 @@ class PipelineIntegrationTests(unittest.TestCase):
         self.assertIsNone(dialog["konteks"]["topik_aktif"])
 
     def test_kalimat_lengkap_dengan_entitas_baru_mengganti_kandidat_sebelumnya(self):
-        pertama = parse_teks("Budi makan.", self.kamus)
+        pertama = parse_teks("Anak tidur.", self.kamus)
         semantik_pertama = interpretasi_semantik(pertama, muat_record_kamus())
-        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik_pertama, intent="unknown")
+        awal = kelola_dialog(konteks_baru(), "Anak tidur.", semantik_pertama, intent="unknown")
 
-        kedua = parse_teks("Ani datang.", self.kamus)
+        kedua = parse_teks("Ibu datang.", self.kamus)
         semantik_kedua = interpretasi_semantik(kedua, muat_record_kamus())
-        lanjut = kelola_dialog(awal["konteks"], "Ani datang.", semantik_kedua, intent="unknown")
+        lanjut = kelola_dialog(awal["konteks"], "Ibu datang.", semantik_kedua, intent="unknown")
 
-        self.assertEqual(lanjut["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["Ani"])
+        self.assertEqual(lanjut["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["ibu"])
         self.assertEqual(lanjut["topik_aktif"], ["datang"])
         self.assertIsNone(lanjut["konteks_terkait"])
 
