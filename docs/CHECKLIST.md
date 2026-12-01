@@ -361,6 +361,8 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - [x] Implementasikan pertanyaan jumlah dengan `berapa` pada pola S-P-O `verba transitif + berapa + nomina`; uji kasus positif/negatif, target semantik `jumlah`, dan respons Chatbot tanpa angka rekaan atau retrieval Knowledge Base.
 - [ ] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
   - Kriteria: perilaku baru dibuktikan dengan pengujian multi-giliran; referen atau makna yang ambigu tidak dipaksakan.
+  - [ ] Cegah resolusi pronomina pelaku jika giliran sebelumnya memuat lebih dari satu entitas nominal eksplisit (misalnya subjek dan objek); pertahankan resolusi bila hanya ada satu kandidat yang jelas.
+    - Kriteria: uji multi-giliran positif untuk satu referen, uji negatif untuk dua entitas, dan pastikan respons tidak mengganti pronomina dengan referen yang ambigu.
 - [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
   - Kriteria: korpus menjalankan percakapan melalui Chatbot, memeriksa status parser/semantik, konteks, dan relevansi respons; korpus tidak menjadi sumber jawaban.
 - [ ] **Verifikasi generator respons tetap komposisional.** Uji variasi makna dan struktur baru agar respons dibangun dari frame semantik serta konteks, bukan template intent atau retrieval Knowledge Base.
