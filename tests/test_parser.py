@@ -93,6 +93,21 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["status"], "cocok")
                 self.assertEqual(hasil["pola"], "S-P")
 
+    def test_verba_intransitif_batch_pertama(self):
+        contoh = {
+            "Aku jalan.": "jalan",
+            "Dia mandi.": "mandi",
+            "Mereka hidup.": "hidup",
+            "Dia mati.": "mati",
+            "Dia belok.": "belok",
+        }
+        for teks, verba in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
+
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
             return {"kata": kata, "lemma": kata, "pos": pos}
