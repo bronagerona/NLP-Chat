@@ -113,47 +113,55 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
 
     if isinstance(makna, dict):
         pelaku = makna.get("pelaku")
-        if isinstance(pelaku, Mapping) and pelaku.get("jenis") == "rujukan_pronominal":
-            pelaku.setdefault("status_rujukan", "belum_ditentukan")
-            acuan = rujukan_sebelumnya
-            if acuan and acuan.get("giliran") < nomor:
-                pelaku["rujukan"] = {
-                    "lemma": list(acuan["entitas"]["lemma"]),
-                    "kata": list(acuan["entitas"]["kata"]),
-                    "dari_giliran": acuan["giliran"],
-                }
-                pelaku["status_rujukan"] = "terselesaikan_dari_konteks"
-                rujukan_diselesaikan.append("pelaku")
         objek = makna.get("objek")
-        if isinstance(objek, Mapping) and objek.get("jenis") == "rujukan_pronominal":
-            # Objek pronominal tidak dipetakan ke subjek sebelumnya secara otomatis:
-            # relasi tersebut belum cukup aman dalam cakupan awal.
-            objek["status_rujukan"] = "belum_ditentukan"
+        peran_pronominal = [
+            (nama, peran)
+            for nama, peran in (("pelaku", pelaku), ("objek", objek))
+            if isinstance(peran, Mapping) and peran.get("jenis") == "rujukan_pronominal"
+        ]
 
-        pelaku_eksplisit = _entitas_eksplisit(makna.get("pelaku"))
-        objek_eksplisit = _entitas_eksplisit(makna.get("objek"))
-        if pelaku_eksplisit and not objek_eksplisit:
-            baru["rujukan_aktif"] = {
-                "entitas": pelaku_eksplisit,
-                "giliran": nomor,
-            }
-        elif (
-            isinstance(pelaku, Mapping)
-            and pelaku.get("jenis") == "rujukan_pronominal"
-            and pelaku.get("status_rujukan") == "terselesaikan_dari_konteks"
-            and not objek_eksplisit
-        ):
-            rujukan = pelaku.get("rujukan")
-            if isinstance(rujukan, Mapping):
-                baru["rujukan_aktif"] = {
-                    "entitas": {
+        # Hanya satu pronomina per giliran yang boleh memakai satu kandidat
+        # aktif dari giliran tepat sebelumnya. Dua pronomina sekaligus tidak
+        # dapat dipasangkan dengan aman ke satu referen.
+        if len(peran_pronominal) == 1 and rujukan_sebelumnya:
+            nama, peran = peran_pronominal[0]
+            if rujukan_sebelumnya.get("giliran") < nomor:
+                acuan = rujukan_sebelumnya["entitas"]
+                peran["rujukan"] = {
+                    "lemma": list(acuan["lemma"]),
+                    "kata": list(acuan["kata"]),
+                    "dari_giliran": rujukan_sebelumnya["giliran"],
+                }
+                peran["status_rujukan"] = "terselesaikan_dari_konteks"
+                rujukan_diselesaikan.append(nama)
+
+        for _, peran in peran_pronominal:
+            peran.setdefault("status_rujukan", "belum_ditentukan")
+
+        # Simpan referen untuk giliran berikutnya hanya bila giliran ini
+        # memuat tepat satu mention nominal/pronominal yang dapat ditentukan.
+        mention = []
+        for peran in (pelaku, objek):
+            eksplisit = _entitas_eksplisit(peran)
+            if eksplisit is not None:
+                mention.append(eksplisit)
+            elif isinstance(peran, Mapping) and peran.get("jenis") == "rujukan_pronominal":
+                rujukan = peran.get("rujukan")
+                if peran.get("status_rujukan") == "terselesaikan_dari_konteks" and isinstance(rujukan, Mapping):
+                    mention.append({
                         "lemma": list(rujukan.get("lemma", [])),
                         "kata": list(rujukan.get("kata", [])),
-                    },
-                    "giliran": nomor,
-                }
+                    })
+                else:
+                    mention.append(None)
+
+        if len(mention) == 1 and mention[0] is not None:
+            baru["rujukan_aktif"] = {
+                "entitas": mention[0],
+                "giliran": nomor,
+            }
         # Semua kondisi lain memutus kandidat aktif. Referen tidak boleh
-        # melompati giliran tanpa subjek yang mendukung kesinambungannya.
+        # melompati giliran tanpa satu mention yang mendukung kesinambungannya.
         predikat = makna.get("predikat")
         if isinstance(predikat, Mapping) and predikat.get("lemma"):
             baru["topik_aktif"] = list(predikat["lemma"])
