@@ -345,6 +345,8 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Klarifikasi teknis bukan dialog karakter dan tidak boleh dipakai sebagai kalimat fallback saat integrasi game; jika data tidak cukup, sistem harus menandai kebutuhan klarifikasi secara eksplisit.
   - Implementasi membedakan frame parsial, pertanyaan tanpa topik, dan pertanyaan lengkap tanpa fakta jawaban; klarifikasi menyebut unsur hilang atau target/topik yang tersedia tanpa menebak jawaban.
   - Tes kode final: [46720406613](https://github.com/bronagerona/NLP-Chat/actions/runs/46720406613) — completed/success; 417 tes lulus, 0 gagal; validasi leksikon sukses.
+  - CI rekap: [46720562378](https://github.com/bronagerona/NLP-Chat/actions/runs/46720562378) — completed/success.
+  - CI checklist: [46720598126](https://github.com/bronagerona/NLP-Chat/actions/runs/46720598126) — completed/success.
   - Contoh integrasi memakai lemma yang diverifikasi tersedia pada `data/kamus.json`; `mayur` hanya digunakan sebagai kontrol negatif OOV yang disengaja.
   - Batas: Parser belum mendukung semua elipsis seperti `Kenapa?` secara end-to-end; perilaku elipsis dengan konteks diuji di tingkat unit dengan konteks eksplisit. Klarifikasi teknis belum boleh dianggap sebagai dialog alami karakter game.
   - Kamus tetap 550 lemma/12 POS; KB/Retrieval tidak diubah. Rincian dan bukti ada di `docs/REKAP_PENGUJIAN_V2.md`.
