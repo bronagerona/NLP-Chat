@@ -1,6 +1,6 @@
-import json
 import unittest
-from pathlib import Path
+
+from main import muat_kamus
 
 from src.morphological_analyzer import (
     analisis_morfologi,
@@ -11,14 +11,11 @@ from src.normalizer import normalisasi
 from src.tokenizer import tokenisasi
 
 
-KAMUS_PATH = Path(__file__).resolve().parents[1] / "data" / "kamus.json"
-
 
 class MorphologicalAnalyzerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with KAMUS_PATH.open("r", encoding="utf-8") as file:
-            cls.kamus = json.load(file)
+        cls.kamus = muat_kamus()
 
     def test_kata_dasar_tetap(self):
         hasil = analisis_token_morfologi("baca", self.kamus)
