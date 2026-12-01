@@ -345,3 +345,12 @@ Pengujian Response Generator diperluas untuk membuktikan dua arah kontrak: frame
 Perubahan pada `src/response_generator.py` memindahkan realisasi pertanyaan sebelum validasi predikat umum dan mengizinkan frame pertanyaan parsial hanya jika konteks menyediakan topik. Tidak ada pemetaan intent-ke-kalimat dan tidak ada akses ke Knowledge Base. Pengujian Chatbot tetap memverifikasi pertanyaan tanpa fakta tidak dijawab dengan fakta rekaan.
 
 GitHub Actions untuk commit `3c5e427afd12d438bfbcd07eef6fa224ebe4effb`, workflow run [46612274833](https://github.com/bronagerona/NLP-Chat/actions/runs/46612274833), **completed / success**: validasi kamus lulus dan **308 test lulus, 0 gagal**. Kamus tetap 550 lema. Subpekerjaan kontrak generator dicentang; verifikasi komposisional Tahap 18.5 masih terbuka untuk pengujian lanjutan pada variasi frame dan integrasi.
+
+
+## Penutupan ruang lingkup Tahap 18 (1 Desember 2026)
+
+Seluruh pekerjaan utama Tahap 18 pada checklist telah dituntaskan untuk ruang lingkup yang dipilih berdasarkan audit: audit pipeline 550 lema, pola pertanyaan tambahan termasuk `berapa`, penguatan resolusi pronomina dan kesinambungan topik, perluasan korpus menjadi sembilan sesi/22 giliran, verifikasi kontrak komposisional generator, serta sinkronisasi dokumentasi. Tahap 18 tidak membuat rilis atau tag versi.
+
+CI kode terakhir untuk generator: workflow run [46612274833](https://github.com/bronagerona/NLP-Chat/actions/runs/46612274833), **completed / success**, **308 test lulus, 0 gagal**. CI dokumentasi checklist dan rekap terakhir: [46612371497](https://github.com/bronagerona/NLP-Chat/actions/runs/46612371497) dan [46612380921](https://github.com/bronagerona/NLP-Chat/actions/runs/46612380921), keduanya **completed / success**. Validasi kamus tetap lulus dan jumlah kamus tetap 550 lema.
+
+Penutupan ini hanya menyatakan bahwa butir pengembangan terpilih pada Tahap 18 telah diimplementasikan dan diuji. Ini **bukan** klaim percakapan bebas tanpa batas atau kesiapan rilis. Batas yang masih berlaku antara lain cakupan morfologi/parser eksplisit, verba yang belum terklasifikasi, resolusi objek pronominal, pertanyaan eliptis tanpa frame semantik, dan pengetahuan faktual yang tidak tersedia dari pipeline.
