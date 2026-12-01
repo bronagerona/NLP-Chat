@@ -18,6 +18,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         kedua = bot.kirim("Terima kasih")
         self.assertEqual(pertama["giliran"], 1)
         self.assertEqual(kedua["giliran"], 2)
+        self.assertEqual(kedua["intent"], "unknown")
         self.assertEqual(bot.konteks["giliran"], 2)
 
     def test_pertanyaan_umum_diproses_tanpa_retrieval_pengetahuan(self):
@@ -58,7 +59,7 @@ class ChatInterfaceTests(unittest.TestCase):
         jalankan(input_fn=lambda _: next(masukan), output_fn=keluaran.append)
         teks = "\n".join(keluaran)
         self.assertIn("Halo! Ada yang bisa saya bantu?", teks)
-        self.assertIn("Sama-sama!", teks)
+        self.assertNotIn("Sama-sama!", teks)
         self.assertIn("Sampai jumpa!", teks)
 
     def test_perintah_reset_dan_eof(self):
