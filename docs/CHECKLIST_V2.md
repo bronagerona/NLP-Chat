@@ -387,10 +387,16 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Batas: hanya 6 record gold terverifikasi struktur Parser rinci; 16 record lain tidak dihitung sebagai bukti akurasi struktur. Audit tidak mengubah Parser, Morphological Analyzer, kamus, atau KB/Retrieval.
   - Kriteria induk terpenuhi: seluruh kategori wajib dipetakan; implementasi, bukti korpus, tes unit, OOV, dan gap anotasi dibedakan.
 - [ ] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
-  - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, dan alasan kegagalan.
-  - [ ] 6.2.1 Perbaiki analisis bentuk `memakan` yang salah memilih lema `akan`.
-    - Urutan wajib: tambahkan tes regresi yang gagal terlebih dahulu untuk memastikan `memakan` menghasilkan lemma `makan` (POS `verba`); verifikasi kegagalan pada CI; baru audit urutan kandidat prefiks `mem-`, implementasikan perbaikan, dan jalankan tes positif serta kontrol regresi.
-    - Kriteria: tes sebelum perbaikan membuktikan bug; setelah perbaikan lemma/POS benar; kasus morfologi terkait tetap lulus; kamus tidak berubah.
+  - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, aturan yang dipilih, dan alasan kegagalan; bedakan salah lemma, salah label aturan, serta lema yang tidak tersedia di kamus.
+  - [ ] 6.2.1 Koreksi label analisis pada `memakan` (bukan bug lemma `memakan → akan`).
+    - Koreksi diagnosis: pada kode dan kamus repository saat ini, `akan` tidak ada di kamus; `memakan` dapat menghasilkan lemma `makan` melalui kandidat pola C-e-C yang keliru dilabeli reduplikasi sebagian. Masalah yang perlu diuji adalah label jalur analisis, bukan klaim bahwa lemma akhirnya `akan`.
+    - Urutan wajib: tambahkan tes regresi yang memastikan `memakan` menghasilkan lemma `makan` (POS `verba`) dengan label prefiks `mem-`, bukan reduplikasi sebagian; buktikan tes gagal pada kode saat ini; baru lakukan perbaikan minimal.
+    - Kriteria: lemma/POS tetap benar; label aturan sesuai analisis prefiks; tes kontrol reduplikasi sebagian `dedaun → daun` dan `pepohonan → pohon` tetap lulus; kamus tidak berubah.
+  - [ ] 6.2.2 Cegah pemotongan salah pada `meninggal`.
+    - Urutan wajib: tambahkan tes yang membuktikan keluaran aktual saat ini dan menuntut `meninggal` tidak dianalisis sebagai `tinggal`; verifikasi kegagalan sebelum perbaikan; lalu perbaiki dengan aturan konservatif.
+    - Kriteria: `meninggal` tidak menghasilkan lemma `tinggal`; bentuk prefiks `men-` yang memang valid seperti `menulis → tulis` dan kontrol peluluhan lain tetap lulus; kata dasar kamus tetap dipertahankan.
+  - [ ] 6.2.3 Catat `menarik` dan `mengurus` sebagai kasus lema tidak tersedia.
+    - Kriteria: verifikasi `tarik` dan `urus` tidak ada dalam kamus; jangan menambah lema atau mengubah aturan analyzer untuk menutupi kekurangan kamus; ajukan ekspansi hanya pada antrean evaluasi kamus dan dengan persetujuan eksplisit.
 - [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
   - Kriteria: contoh positif, kontrol negatif/false positive, unknown, dan regresi tersedia; hasil parsial tetap dipertahankan bila bukti tidak cukup.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
