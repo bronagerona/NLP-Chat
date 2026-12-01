@@ -410,12 +410,12 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
   - [x] Pastikan daftar valensi dasar dan aturan valensi turunan tidak tumpang tindih secara keliru; jalankan seluruh regresi dan dokumentasikan hitungan baru.
   - Hasil: `terbang` dasar masuk daftar intransitif, bentuk berimbuhan `-kan` dapat menerima O dan dikenali pasif `di-...-kan`; `jumpa` dasar menerima O, sedangkan `berjumpa` tidak menerima O langsung dan memakai K preposisional. CI run `46615718845`: 312 test lulus.
 - [ ] **Audit 18 lema verba yang masih belum terklasifikasi setelah Batch A dan B.** Kerjakan per kelompok konstruksi agar valensi dasar, objek, pelengkap, dan modal tidak dicampur.
-  - [ ] Batch C1: audit `ada`, `naik`, `turun`, `tinggal`, `selesai`, dan `dapat`, termasuk konstruksi eksistensial, gerak, polisemis, serta bentuk turunan.
-    - [ ] Tetapkan pola eksistensial terbatas `ada + FN (+ K)` tanpa menyamakannya dengan S-P-O.
-    - [ ] Verifikasi `naik` dan `turun` pada S-P dan S-P-K; tahan klaim valensi objek untuk frasa nomina jalur yang masih ambigu.
-    - [ ] Verifikasi `tinggal` dan `selesai` sebagai bentuk dasar intransitif serta bentuk turunan `-kan` yang dapat menerima objek.
-    - [ ] Verifikasi `dapat` pada makna memperoleh dengan objek nomina; pastikan penggunaan modal diikuti verba tidak salah dibaca sebagai O.
-    - [ ] Koreksi kontrol negatif Batch C1: pola S-P diterima parser secara umum, jadi gunakan objek tidak dikenal untuk menguji bahwa O tidak terbentuk; jangan menganggap predikat tanpa objek sebagai kegagalan.
+  - [x] Batch C1: audit `ada`, `naik`, `turun`, `tinggal`, `selesai`, dan `dapat`, termasuk konstruksi eksistensial, gerak, polisemis, serta bentuk turunan.
+    - [x] Tetapkan pola eksistensial terbatas `ada + FN (+ K)` tanpa menyamakannya dengan S-P-O.
+    - [x] Verifikasi `naik` dan `turun` pada S-P dan S-P-K; tahan klaim valensi objek untuk frasa nomina jalur yang masih ambigu.
+    - [x] Verifikasi `tinggal` dan `selesai` sebagai bentuk dasar intransitif serta bentuk turunan `-kan` yang dapat menerima objek.
+    - [x] Verifikasi `dapat` pada makna memperoleh dengan objek nomina; pastikan penggunaan modal diikuti verba tidak salah dibaca sebagai O.
+    - [x] Koreksi kontrol negatif Batch C1: pola S-P diterima parser secara umum, jadi gunakan objek tidak dikenal untuk menguji bahwa O tidak terbentuk; jangan menganggap predikat tanpa objek sebagai kegagalan. CI run `46617550385` lulus.
 
   - [ ] Batch C2: audit `pikir`, `mohon`, `harap`, dan `bilang`, bedakan objek nomina dari pelengkap isi/klausa dan fungsi penanda permohonan.
   - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
