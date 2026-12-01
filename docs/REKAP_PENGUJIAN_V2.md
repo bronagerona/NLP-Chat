@@ -835,3 +835,11 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Setiap entri hanya mengubah field `makna`; lemma dan POS dipertahankan. Tidak ada makna kedua atau field tambahan.
 - Setelah batch: **130/550 makna terisi, 420 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46692486159](https://github.com/bronagerona/NLP-Chat/actions/runs/46692486159) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Pengisian makna batch 3 — 3.5.8.3 (entri 131–180)
+
+- Diisi 50 makna untuk 10 partikel (`saja` sampai `pun`), adverbia (`sudah` sampai `memang`, serta `langsung` sampai `sungguh`), dua adjektiva (`baru`, `benar`), satu verba (`kembali`), dan `besar`.
+- Makna dirumuskan satu per lemma sesuai POS yang sudah ada; hanya field `makna` berubah.
+- Setelah batch: **180/550 makna terisi, 370 null**; kamus tetap **550 lemma/12 POS**.
+- GitHub Actions [46692834090](https://github.com/bronagerona/NLP-Chat/actions/runs/46692834090) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
