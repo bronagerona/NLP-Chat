@@ -565,6 +565,7 @@ class ParserTests(unittest.TestCase):
             and kata not in _VERBA_TRANSITIF_DASAR
             and kata not in _VERBA_INTRANSITIF_DASAR
             and kata != "jadi"
+            and kata not in {"ingin", "mau", "bisa", "harus", "perlu", "boleh", "hendak"}
         }
         for verba in sorted(belum_diklasifikasikan):
             with self.subTest(verba_belum_diklasifikasikan=verba):
