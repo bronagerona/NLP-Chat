@@ -177,3 +177,10 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 ## Catatan batas
 
 Peta v2 adalah inventaris dan urutan kerja yang dapat berkembang, bukan janji bahwa semua kemampuan sudah tersedia. Kamus 550 lema dan 12 POS saat ini belum cukup untuk menjamin percakapan bebas tentang semua topik. Pengembangan sistem, data semantik, dan evaluasi harus berjalan berdasarkan bukti; ekspansi kamus bukan solusi otomatis untuk setiap kegagalan.
+
+
+## Pekerjaan tinjauan desain semantik (sebelum spesifikasi final)
+
+- [ ] Tinjau rancangan frame semantik dan skema semantik leksikal v2 untuk konsistensi lintas modul; tetapkan keputusan desain yang aman untuk dijadikan spesifikasi, serta catat keputusan yang masih membutuhkan bukti linguistik.
+  - Kriteria: fungsi sintaksis, peran semantik, dan rujukan wacana dipisahkan; struktur klausa dan relasi antarklausa tidak hilang; status unknown/ambigu/parsial eksplisit; data semantik leksikal tidak menjadi KB atau mesin jawaban; kompatibilitas frame v1 dan migrasi dijelaskan.
+  - Batas: pekerjaan ini hanya mematangkan dokumen desain. Tidak mengubah kode, kamus 550 lema, atau Knowledge Base.
