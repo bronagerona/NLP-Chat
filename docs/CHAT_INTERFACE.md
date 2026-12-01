@@ -1,8 +1,8 @@
-# Antarmuka Chatbot — Tahap 13 dan Knowledge Retrieval
+# Antarmuka Chatbot — Tahap 13
 
 ## Tujuan
 
-Antarmuka terminal menyediakan sesi percakapan. Pipeline chatbot kini juga melakukan pencarian Knowledge Base untuk intent pertanyaan.
+Antarmuka terminal menyediakan sesi percakapan yang diproses oleh pipeline NLP-Chat.
 
 ## Menjalankan secara lokal
 
@@ -20,15 +20,16 @@ Perintah sesi:
 
 ## Pipeline
 
-- `src/chatbot.py`: menghubungkan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, Knowledge Retrieval, dan Response Generator.
+- `src/chatbot.py`: menghubungkan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, dan Response Generator.
 - `src/chat_interface.py`: menangani input/output terminal.
 - `run_chatbot.py`: titik masuk aplikasi lokal.
 
-Untuk pertanyaan, chatbot mencari record pada `data/knowledge_base.json`. Jawaban yang ditemukan menyertakan path sumber. Jika tidak ada kecocokan yang memadai, chatbot tidak mengarang jawaban.
+## Kebijakan Knowledge Base
+
+Sesuai keputusan arsitektur Tahap 16, Knowledge Base tidak dipanggil untuk menjawab pertanyaan atau percakapan umum. Data dan modul Knowledge Retrieval tetap disimpan terpisah untuk penggunaan terbatas yang ditetapkan proyek; keduanya bukan jalur utama mesin percakapan.
 
 ## Batas dukungan
 
 - Antarmuka berbasis terminal.
-- Basis pengetahuan awal hanya memuat informasi proyek NLP-Chat.
-- Retrieval menggunakan kecocokan kata kunci eksplisit; sinonim dan parafrasa belum didukung.
-- Pengetahuan tidak disimpan lintas proses di luar berkas JSON.
+- Respons percakapan masih dalam tahap penguatan; Response Generator berikutnya akan dikembangkan agar menggunakan frame semantik dan konteks dialog secara komposisional.
+- Sistem tidak boleh mengarang fakta yang tidak tersedia dalam pemrosesan atau sumber pengetahuan yang diizinkan.
