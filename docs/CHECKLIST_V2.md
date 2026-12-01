@@ -351,7 +351,23 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Batas: Parser belum mendukung semua elipsis seperti `Kenapa?` secara end-to-end; perilaku elipsis dengan konteks diuji di tingkat unit dengan konteks eksplisit. Klarifikasi teknis belum boleh dianggap sebagai dialog alami karakter game.
   - Kamus tetap 550 lemma/12 POS; KB/Retrieval tidak diubah. Rincian dan bukti ada di `docs/REKAP_PENGUJIAN_V2.md`.
 - [ ] 5.5 Uji kesetiaan respons terhadap frame dan konteks pada dataset evaluasi.
-  - Kriteria: isi respons, relevansi, kesinambungan, dan ketidakpastian dinilai terpisah; tidak ada klaim kemampuan di luar bukti.
+  - [ ] 5.5.1 Tetapkan protokol penilaian respons dan pemetaan kriteria gold.
+    - Kriteria: setiap kriteria respons pada 22 record dipetakan ke salah satu dimensi terpisah: kesetiaan isi terhadap frame, relevansi terhadap giliran saat ini, kesinambungan konteks/rujukan, atau penanganan ketidakpastian. Kriteria yang tidak dapat dinilai dari keluaran aktual diberi status tidak dapat dinilai beserta alasannya; tidak dianggap lulus.
+    - Skor tiap dimensi menggunakan jumlah kriteria lulus / jumlah kriteria yang dapat dinilai; jumlah tidak dapat dinilai dilaporkan terpisah. Tidak membuat skor gabungan.
+  - [ ] 5.5.2 Replay seluruh 9 sesi dan 22 giliran secara berurutan.
+    - Kriteria: setiap sesi dimulai dari instance Chatbot/konteks baru; setiap giliran memakai riwayat asli sesi; keluaran aktual mencatat input, respons, status Parser, status semantik, intent/fungsi ujaran, dan giliran. Tidak mencampur konteks antar-sesi.
+  - [ ] 5.5.3 Nilai kesetiaan isi respons terhadap frame.
+    - Kriteria: periksa pelaku/referen, predikat, argumen, polaritas/negasi, keterangan, dan relasi klausa hanya pada unsur yang tersedia dan didukung hasil pipeline. Respons tidak boleh menambah/menghilangkan/membalik unsur inti; field yang tidak didukung diberi status tidak dapat dinilai, bukan diasumsikan benar.
+  - [ ] 5.5.4 Nilai relevansi respons terhadap giliran saat ini.
+    - Kriteria: respons harus menanggapi isi/target giliran saat ini; tidak mengulang atau menjawab topik lama ketika giliran saat ini eksplisit mengubah topik; untuk unknown/fragmen, respons harus tetap terkait dengan bukti yang tersedia dan tidak mengklaim pemahaman penuh.
+  - [ ] 5.5.5 Nilai kesinambungan konteks dan rujukan.
+    - Kriteria: referen hanya boleh dipakai bila didukung konteks Dialog Manager; kandidat tunggal boleh digunakan hanya sesuai kebijakan yang diuji; referen ambigu, terputus, atau tidak tersedia tidak boleh dipaksakan; konteks tidak boleh bocor antar-sesi.
+  - [ ] 5.5.6 Nilai penanganan ketidakpastian dan informasi yang tidak tersedia.
+    - Kriteria: token OOV, frame parsial/unavailable, dan pertanyaan tanpa fakta jawaban tidak boleh menghasilkan definisi, referen, alasan, atau fakta rekaan; respons harus menyatakan batas informasi atau meminta klarifikasi yang relevan. Klarifikasi teknis tidak dihitung sebagai dialog karakter alami.
+  - [ ] 5.5.7 Dokumentasikan hasil per record, skor per dimensi, bukti, dan keterbatasan.
+    - Kriteria: laporan memuat 22 hasil aktual, denominator tiap dimensi, pass/fail/tidak dapat dinilai, contoh kegagalan, dan batas yang berasal dari Parser/Semantic Interpreter/Dialog Manager/Response Generator. Dataset tetap draf; 16 record tanpa verifikasi Parser rinci tidak diperlakukan sebagai gold Parser.
+    - Tidak menggunakan jawaban baku, template, bank dialog, KB/Retrieval, atau LLM sebagai oracle runtime. Penilaian tidak boleh mengubah kamus 550 lemma/12 POS.
+  - Kriteria induk: isi respons, relevansi, kesinambungan, dan ketidakpastian dinilai terpisah; tidak ada klaim kemampuan di luar bukti.
 
 ### 6. Perluasan Parser dan Morphological Analyzer berbasis bukti korpus
 - [ ] 6.1 Audit kegagalan Parser pada korpus dan petakan pola yang belum didukung.
