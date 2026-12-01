@@ -1,0 +1,463 @@
+{
+  "evaluation_version": 2,
+  "source_dataset": "tests/data/anotasi_gold_v2.json",
+  "corpus": "tests/data/percakapan_bebas.json",
+  "method": "Replay all 9 sessions with a fresh Chatbot instance per session; process turns in source order.",
+  "baseline_artifact": "tests/data/hasil_evaluasi_respons_v2.json",
+  "source_workflow_run": 46764805732,
+  "source_commit": "40ee28b7746f274b5dcc2ba79937638d2f6dce2e",
+  "record_count": 22,
+  "session_count": 9,
+  "expected_changed_records": [
+    "gold_016"
+  ],
+  "records": [
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 1
+      },
+      "active_topic": [
+        "makan"
+      ],
+      "id": "gold_001",
+      "input": "Anak makan.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak makan.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rujukan_pelaku_dan_keterangan_depan",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 2
+      },
+      "active_topic": [
+        "tidur"
+      ],
+      "id": "gold_007",
+      "input": "Di rumah dia tidur.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak tidur di rumah.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rujukan_pelaku_dan_keterangan_depan",
+      "speech_function": "pernyataan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "baca"
+      ],
+      "id": "gold_002",
+      "input": "Aku baca buku.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Aku baca buku.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "pernyataan_dan_pertanyaan_lanjutan",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "baca"
+      ],
+      "id": "gold_008",
+      "input": "Kamu baca apa?",
+      "intent": "pertanyaan",
+      "parser_status": "cocok",
+      "response": "Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait baca; jawabannya tidak dapat dipastikan dari konteks saat ini.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "pernyataan_dan_pertanyaan_lanjutan",
+      "speech_function": "pertanyaan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "makan"
+      ],
+      "id": "gold_009",
+      "input": "Aku makan nasi.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Aku makan nasi.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "negasi_dan_hubungan_antarklausa",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "minum"
+      ],
+      "id": "gold_003",
+      "input": "Aku tidak minum air.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi negatif: Aku tidak minum air.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "negasi_dan_hubungan_antarklausa",
+      "speech_function": "pernyataan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": null,
+      "active_topic": null,
+      "id": "gold_010",
+      "input": "Aku tidak makan, tetapi dia tidur.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Aku tidak makan tetapi dia tidur.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "negasi_dan_hubungan_antarklausa",
+      "speech_function": "pernyataan_majemuk",
+      "turn_id": 3
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "buku"
+          ],
+          "lemma": [
+            "buku"
+          ]
+        },
+        "giliran": 1
+      },
+      "active_topic": [
+        "tolong",
+        "baca"
+      ],
+      "id": "gold_011",
+      "input": "Tolong baca buku!",
+      "intent": "permintaan",
+      "parser_status": "cocok",
+      "response": "tolong baca buku.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "permintaan_dan_batas_kosakata",
+      "speech_function": "permintaan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": null,
+      "active_topic": null,
+      "id": "gold_004",
+      "input": "Aku makan mayur.",
+      "intent": "unknown",
+      "parser_status": "sebagian",
+      "response": "Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?",
+      "response_status": "perlu_klarifikasi",
+      "semantic_status": "sebagian",
+      "session_id": "permintaan_dan_batas_kosakata",
+      "speech_function": "pernyataan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "makan"
+      ],
+      "id": "gold_012",
+      "input": "Anak makan nasi.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak makan nasi.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "pernyataan_dan_tanggapan",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "setuju"
+      ],
+      "id": "gold_013",
+      "input": "Aku setuju.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Aku setuju.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "pernyataan_dan_tanggapan",
+      "speech_function": "pernyataan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "lihat"
+      ],
+      "id": "gold_014",
+      "input": "Anak melihat ibu.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak lihat ibu.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rujukan_ambigu_subjek_objek",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "tidur"
+      ],
+      "id": "gold_006",
+      "input": "Dia tidur.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Dia tidur.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rujukan_ambigu_subjek_objek",
+      "speech_function": "pernyataan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 1
+      },
+      "active_topic": [
+        "makan"
+      ],
+      "id": "gold_019",
+      "input": "Anak makan.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak makan.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rantai_rujukan_pronominal",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 2
+      },
+      "active_topic": [
+        "tidur"
+      ],
+      "id": "gold_005",
+      "input": "Dia tidur.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak tidur.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rantai_rujukan_pronominal",
+      "speech_function": "pernyataan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 3
+      },
+      "active_topic": [
+        "datang"
+      ],
+      "id": "gold_015",
+      "input": "Dia datang.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak datang.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rantai_rujukan_pronominal",
+      "speech_function": "pernyataan",
+      "turn_id": 3
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 1
+      },
+      "active_topic": [
+        "makan"
+      ],
+      "id": "gold_020",
+      "input": "Anak makan.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak makan.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": null,
+      "active_topic": null,
+      "id": "gold_016",
+      "input": "Terima kasih.",
+      "intent": "fragmen_sosial",
+      "parser_status": "cocok",
+      "response": null,
+      "response_status": "dikenali_tanpa_respons",
+      "semantic_status": "lengkap",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "speech_function": "ungkapan_terima_kasih",
+      "turn_id": 2
+    },
+    {
+      "active_reference": null,
+      "active_topic": [
+        "tidur"
+      ],
+      "id": "gold_021",
+      "input": "Dia tidur.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Dia tidur.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "speech_function": "pernyataan",
+      "turn_id": 3
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 1
+      },
+      "active_topic": [
+        "makan"
+      ],
+      "id": "gold_022",
+      "input": "Anak makan.",
+      "intent": "unknown",
+      "parser_status": "cocok",
+      "response": "Saya menangkap informasi berikut: Anak makan.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "pertanyaan_lengkap_topik_baru",
+      "speech_function": "pernyataan",
+      "turn_id": 1
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 2
+      },
+      "active_topic": [
+        "tidur"
+      ],
+      "id": "gold_017",
+      "input": "Mengapa kamu tidur?",
+      "intent": "pertanyaan",
+      "parser_status": "cocok",
+      "response": "Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan alasan terkait tidur; jawabannya tidak dapat dipastikan dari konteks saat ini.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "pertanyaan_lengkap_topik_baru",
+      "speech_function": "pertanyaan",
+      "turn_id": 2
+    },
+    {
+      "active_reference": {
+        "entitas": {
+          "kata": [
+            "Anak"
+          ],
+          "lemma": [
+            "anak"
+          ]
+        },
+        "giliran": 3
+      },
+      "active_topic": [
+        "datang"
+      ],
+      "id": "gold_018",
+      "input": "Kenapa kamu datang?",
+      "intent": "pertanyaan",
+      "parser_status": "cocok",
+      "response": "Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan alasan terkait datang; jawabannya tidak dapat dipastikan dari konteks saat ini.",
+      "response_status": "dihasilkan",
+      "semantic_status": "lengkap",
+      "session_id": "pertanyaan_lengkap_topik_baru",
+      "speech_function": "pertanyaan",
+      "turn_id": 3
+    }
+  ]
+}
