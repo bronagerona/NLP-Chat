@@ -78,7 +78,17 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria: Parser, frame semantik, konteks/rujukan, dan respons dilaporkan terpisah; tidak ada skor gabungan; setiap angka punya kasus dinilai/penyebut dan sumber bukti.
   - Kriteria induk: metrik dan aturan penilaian dapat diulang; tidak menggabungkan semuanya menjadi satu skor yang menutupi kegagalan.
 - [ ] 2.5 Hubungkan dataset gold ke pengujian/evaluasi yang sesuai dan laporkan hasil awal.
-  - Kriteria: tes integritas data dibedakan dari skor kualitas; laporan menyebut cakupan, hasil, dan keterbatasan secara jujur.
+  - [ ] 2.5.1 Tetapkan batas pengukuran otomatis berdasarkan bukti yang tersedia.
+    - Kriteria: metrik Parser hanya memakai record terverifikasi; pipeline status dibedakan dari evaluasi kualitas; frame v1/v2, konteks, dan respons yang belum dapat dibandingkan diberi status belum terukur.
+  - [ ] 2.5.2 Hubungkan enam record Parser terverifikasi langsung ke tes regresi gold.
+    - Kriteria: tes membaca parser_observation dan provenance target frame; tidak bergantung pada proyeksi legacy expected sebagai sumber kebenaran; status dan fungsi sintaksis aktual dibandingkan.
+  - [ ] 2.5.3 Jalankan replay pipeline berbasis seluruh 22 record gold.
+    - Kriteria: setiap record direplay dari history sesi yang tepat; status parser/semantik aktual dicatat terpisah dari penilaian makna; sesi tidak tercampur.
+  - [ ] 2.5.4 Buat inventaris hasil awal empat dimensi dari dataset dan replay.
+    - Kriteria: hasil Parser, frame, konteks, dan respons tetap terpisah; hanya hasil dengan oracle yang sebanding diberi skor; kriteria respons yang masih berupa teks tidak dinilai otomatis.
+  - [ ] 2.5.5 Dokumentasikan hasil awal, bukti tes/CI, dan keterbatasan.
+    - Kriteria: jumlah kasus/penyebut, status tidak terukur, batas gold draf, dan link CI tercatat; tidak ada skor gabungan atau klaim kualitas yang tidak diuji.
+  - Kriteria induk: tes integritas data dibedakan dari skor kualitas; laporan menyebut cakupan, hasil, dan keterbatasan secara jujur.
 
 ### 3. Pengembangan Semantic Interpreter
 - [ ] 3.1 Audit dan dokumentasikan pemetaan Parser ke frame untuk pola yang telah didukung.
