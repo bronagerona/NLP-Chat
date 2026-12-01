@@ -183,3 +183,18 @@ Gunakan satu entri per perubahan yang diuji:
 - Peta subsistem A–J tetap dipertahankan lengkap sebagai rincian ruang lingkup dan kriteria penerimaan. Tidak ada butir teknis yang sengaja dihapus; tidak ada Tahap 20.
 - Commit perapian: `7e270c81a28ce62d9eace7f813187e21582652f1` (workflow [46629774295](https://github.com/bronagerona/NLP-Chat/actions/runs/46629774295), success) dan `aad7fba93a8aab965625ee97d739f79d740985a6` (workflow [46629804981](https://github.com/bronagerona/NLP-Chat/actions/runs/46629804981), hasil dicatat setelah workflow selesai).
 - Perubahan dokumentasi saja; tidak ada perubahan kode runtime, kamus, korpus, atau Knowledge Base.
+
+
+## Perombakan checklist menjadi antrean kerja tunggal
+
+Pada commit checklist `efa33978387a1203f99d3b9fe3c1b78dae92e69c`, struktur navigasi CHECKLIST_V2 dirombak karena daftar prioritas dan backlog subsistem sebelumnya memungkinkan status selesai/tidak selesai terlihat melompat-lompat.
+
+Perubahan:
+- Seluruh pekerjaan yang belum selesai dipindahkan ke satu **Antrean kerja aktif** dengan urutan dependensi dari atas ke bawah.
+- Setiap butir diberi ID berurutan dan kriteria penerimaan; butir dapat dipecah menjadi subbutir sebelum implementasi.
+- Riwayat pekerjaan selesai dipisahkan dari antrean dan tidak lagi menjadi penentu pekerjaan berikutnya.
+- Aturan eksplisit ditambahkan: checkbox kosong pertama adalah satu-satunya pekerjaan berikutnya; tidak boleh melompati butir tersebut.
+- Tidak ada status pekerjaan teknis yang baru dicentang hanya karena pemindahan struktur. Pekerjaan desain dan anotasi yang masih draf tetap terbuka.
+- Perubahan hanya dokumentasi; tidak mengubah kode runtime, kamus 550 lema, korpus, atau Knowledge Base. Jumlah test method tidak berubah dari baseline tercatat 333.
+
+**Verifikasi CI:** dokumentasi/regresi harus diperiksa pada workflow yang dipicu commit `efa33978387a1203f99d3b9fe3c1b78dae92e69c`. Hasil CI belum dicatat pada saat entri ini ditulis; jangan menganggapnya lulus sebelum workflow selesai.
