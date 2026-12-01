@@ -124,3 +124,17 @@ Tidak ada katalog sumber eksternal atau metadata verifikasi wajib. `semantic_cla
 - Jangan mewajibkan KBBI, korpus, bukti eksternal, atau proses verifikasi per lemma.
 - Jangan mengintegrasikan Knowledge Base/Retrieval ke runtime.
 - Jangan menyatakan gloss sebagai definisi resmi KBBI atau hasil verifikasi eksternal.
+
+
+## Addendum penyederhanaan final: makna langsung, tanpa mekanisme sense — 2026-12-01
+
+Addendum ini menggantikan istilah dan rancangan sense pada bagian lama dokumen. Bagian lama yang memakai istilah sense/lexeme/ID sense dipertahankan hanya sebagai riwayat desain dan bukan kontrak implementasi.
+
+- Kamus hanya memiliki tiga field per entri: `lemma`, `pos`, dan `makna`.
+- Setiap lemma memiliki tepat satu POS dan tepat satu makna utama. POS adalah label gramatikal; makna tidak menciptakan POS baru atau entri lemma tambahan.
+- Tidak ada konsep operasional multi-sense, sense ID, sense candidates, sense ranking, sense disambiguation, homonim paralel, atau status ambiguous untuk makna leksikal.
+- Semantic Interpreter mengambil satu teks `makna` langsung dari entri kamus setelah lemma dikenali. Ia menggabungkan makna kata dengan struktur kalimat; ia tidak memilih di antara beberapa makna kamus.
+- Ambiguitas struktur sintaksis atau rujukan wacana, bila benar-benar muncul dan belum dapat diselesaikan, adalah persoalan berbeda dari makna leksikal. Jangan membuat mekanisme baru untuk mengatasinya tanpa bukti kebutuhan.
+- Tidak ada field tambahan seperti contoh, relasi lemma, kelas semantik, fitur gramatikal, atau metadata sumber/verifikasi dalam entri kamus.
+
+Bentuk kanonis satu-satunya: `lemma`, `pos`, `makna`. Makna disusun internal tanpa kewajiban KBBI atau sumber eksternal.
