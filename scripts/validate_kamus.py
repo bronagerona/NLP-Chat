@@ -9,6 +9,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from src.dictionary_loader_v2 import (
     KesalahanKamusKanonis,
     muat_record_kamus,
@@ -30,7 +33,7 @@ POS_VALID = {
     "tanya",
 }
 
-DEFAULT_KAMUS = Path(__file__).resolve().parents[1] / "data" / "kamus.json"
+DEFAULT_KAMUS = ROOT / "data" / "kamus.json"
 
 
 class DuplicateKeyError(ValueError):
