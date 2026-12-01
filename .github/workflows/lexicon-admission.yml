@@ -7,7 +7,9 @@ on:
       - "kamus/kandidat_lema.json"
       - "data/kamus.json"
       - "scripts/lexicon_admission.py"
+      - "scripts/candidate_linguistic_integration.py"
       - "tests/test_lexicon_admission.py"
+      - "tests/test_candidate_linguistic_integration.py"
       - ".github/workflows/lexicon-admission.yml"
   pull_request:
     branches: [main]
@@ -15,7 +17,9 @@ on:
       - "kamus/kandidat_lema.json"
       - "data/kamus.json"
       - "scripts/lexicon_admission.py"
+      - "scripts/candidate_linguistic_integration.py"
       - "tests/test_lexicon_admission.py"
+      - "tests/test_candidate_linguistic_integration.py"
       - ".github/workflows/lexicon-admission.yml"
   workflow_dispatch:
 
@@ -34,12 +38,18 @@ jobs:
           python-version: "3.12"
       - name: Run batch Lexicon Admission
         run: |
-          python scripts/lexicon_admission.py \
-            --output artifacts/laporan_admisi.json \
+          python scripts/lexicon_admission.py \\
+            --output artifacts/laporan_admisi.json \\
             --markdown-output artifacts/laporan_admisi.md
-      - name: Test Lexicon Admission
-        run: python -m unittest tests.test_lexicon_admission -v
-      - name: Upload batch report
+      - name: Run batch linguistic integration
+        run: |
+          python scripts/candidate_linguistic_integration.py \\
+            --output artifacts/laporan_integrasi_linguistik.json
+      - name: Test Lexicon Admission and linguistic integration
+        run: |
+          python -m unittest tests.test_lexicon_admission -v
+          python -m unittest tests.test_candidate_linguistic_integration -v
+      - name: Upload batch reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
