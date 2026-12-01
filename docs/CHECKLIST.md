@@ -176,39 +176,20 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 
 **Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, variasi negasi, aturan valensi verba eksplisit, korpus uji pipeline terpisah, dan validasi posisi koma telah diimplementasikan serta lulus CI; audit `nyanyi` dan `main` masih tertunda karena lema objek alami belum tersedia, sedangkan audit `parkir` masih direncanakan. Tahap 8 masih berlangsung.**
 
-## Persiapan sebelum Tahap 9 — Prosedur Penerimaan Entri Kamus (Lexicon Admission)
+## Persiapan sebelum Tahap 9 — Penerimaan Entri Kamus (Lexicon Admission)
 
-Bagian ini menjadi prosedur tetap sebelum kamus menerima entri baru, baik satu kata maupun satu batch (misalnya 50 entri). Tujuannya menjaga kamus tetap berisi lema yang layak dan mencegah bentuk turunan, duplikasi, atau klasifikasi POS yang keliru masuk ke data utama.
+Penerimaan kandidat dilakukan secara batch. Tidak ada pemeriksaan web rutin atau screening morfologi tambahan. Kamus utama tidak berubah tanpa persetujuan.
 
-- [ ] Tetapkan daftar calon entri dan alasan kebutuhan setiap kata.
-- [x] Buat pemeriksa awal Lexicon Admission di scripts/lexicon_admission.py; pemeriksaan otomatis tidak pernah menulis ke kamus utama.
-- [x] Buat unit test Lexicon Admission untuk struktur, POS, duplikasi, dan perlindungan data masukan (8 test method).
-- [x] Tambahkan workflow CI khusus Lexicon Admission dan dokumentasi penggunaan di docs/LEXICON_ADMISSION.md.
-- [x] Jalankan seluruh calon sebagai satu batch dan hasilkan laporan JSON serta Markdown yang diunggah sebagai artifact GitHub Actions.
-- [x] Tambahkan uji otomatis untuk memastikan batch 50 calon diproses sekaligus dan jumlah/distribusi POS tercatat.
-- [x] Jalankan 50 calon awal: 0 ditolak secara struktural/duplikasi dan 50 berstatus PERLU_TINJAUAN; belum ada yang otomatis diterima.
-- [x] Buat penguji integrasi batch yang menggabungkan calon hanya ke salinan kamus di memori, lalu menguji pengenalan lemma/POS pada Lexical Analyzer dan Morphological Analyzer.
-- [x] Uji kandidat pada pola dasar Parser yang didukung; bedakan kata yang dikenali tetapi pola sintaksisnya belum didukung.
-- [x] Jalankan GitHub Actions untuk batch 50: 50/50 dikenali Lexical Analyzer, 50/50 dikenali Morphological Analyzer, 48/50 lulus pola Parser dan 2/50 dikenali sebagai konjungsi dengan pola Parser belum didukung.
-- [x] Pastikan pengujian batch tidak mengubah kamus utama; jumlah tetap 500 entri.
-- [x] Unggah laporan integrasi linguistik sebagai artifact bersama laporan Lexicon Admission.
-- [x] Tambahkan heuristik peringatan bentuk yang cocok dengan pola `me-...-kan`; uji `melainkan` sebagai dugaan turunan dari `lain` dan pastikan `sekalipun` tidak salah ditandai oleh pola khusus tersebut.
-- [x] Tampilkan jumlah dan alasan peringatan bentuk turunan dalam laporan Lexicon Admission tanpa melakukan penolakan otomatis berdasarkan heuristik.
-- [x] Jalankan screening pola prefiks, sufiks, konfiks, dan pemulihan nasal terhadap seluruh 50 calon; hasil: 1 turunan terkonfirmasi (`melainkan`), 1 bentuk leksikal serangkai yang perlu keputusan (`sekalipun`), dan 48 tanpa indikasi otomatis.
-- [x] Dokumentasikan dasar linguistik dan batas screening; jangan menganggap 48 hasil negatif sebagai bukti final bahwa semua calon adalah kata dasar.
-- [ ] Periksa bahwa setiap calon merupakan lema/kata dasar atau lema leksikal mandiri, bukan bentuk berimbuhan, infleksi, atau bentuk turunan yang seharusnya ditangani Morphological Analyzer.
-- [ ] Periksa ejaan, makna, relevansi untuk percakapan sehari-hari, dan bukti pemakaian; tandai calon yang meragukan untuk ditinjau, bukan langsung diterima.
-- [x] Pastikan calon belum ada di kamus dan bukan duplikasi atau variasi ejaan yang tidak perlu (pemeriksaan otomatis awal; 50 calon lolos pemeriksaan konflik).
-- [x] Tetapkan tepat satu POS berupa string valid untuk setiap calon pada format data; kelayakan klasifikasi linguistik tetap memerlukan tinjauan manusia.
-- [ ] Tetapkan tepat satu POS dari 12 kategori proyek untuk setiap calon; jangan memberi satu kata lebih dari satu POS.
-- [ ] Tinjau dampak terhadap aturan morfologi, grammar, parser, dan modul yang sudah ada tanpa menambahkan bentuk turunan ke kamus.
-- [ ] Jalankan validator kamus dan seluruh regression test yang relevan setelah perubahan yang disetujui.
-- [ ] Perbarui dokumentasi, jumlah entri, dan aturan validator secara konsisten hanya jika perubahan target jumlah kamus telah disetujui secara eksplisit.
-- [ ] Masukkan entri ke `data/kamus.json` hanya setelah seluruh pemeriksaan dan persetujuan selesai; calon yang belum lolos tetap berada di daftar usulan terpisah.
+- [x] Buat pemeriksa otomatis untuk format, jumlah, POS, dan duplikasi kandidat.
+- [x] Jalankan pemeriksaan 50 kandidat sebagai satu batch dan hasilkan laporan.
+- [x] Uji 50 kandidat pada Lexical Analyzer dan Morphological Analyzer menggunakan salinan kamus di memori.
+- [x] Uji pola Parser yang didukung dan laporkan pola yang belum didukung secara terpisah.
+- [x] Pastikan seluruh proses tidak mengubah kamus utama (tetap 500 entri).
+- [ ] Tinjau 50 kandidat sekaligus: kemandirian lema, ejaan, makna, relevansi, dan satu POS yang tepat.
+- [ ] Catat keputusan batch: diterima, ditolak, atau ditunda.
+- [ ] Masukkan hanya kandidat yang disetujui ke kamus utama, lalu jalankan validator dan regression test.
 
-**Kriteria selesai:** setiap entri baru memiliki dasar penerimaan yang jelas, satu POS, lolos validasi dan regression test, serta tidak melanggar prinsip kamus lema. **Catatan:** prosedur ini belum dijalankan dan tidak mengubah 500 entri kamus yang ada. Perubahan jumlah target kamus tidak terjadi otomatis; harus diputuskan terlebih dahulu.
-
----
+**Kriteria selesai:** kandidat telah ditinjau dan disetujui, dikenali alat linguistik, serta lolos validator dan regression test setelah integrasi.
 
 ## Tahap 9 — Semantic Interpreter
 
