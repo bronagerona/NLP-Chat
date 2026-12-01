@@ -2,6 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
+from main import muat_kamus
 from scripts.validate_lexical_semantics import validasi_dataset
 from src.lexical_semantics_v2 import ambil_makna_utama
 
@@ -36,7 +37,7 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
 
     def test_dataset_repository_schema_v2_batch_pertama_valid(self):
         data = json.loads((ROOT / "data" / "semantik_leksikal_v2.json").read_text(encoding="utf-8"))
-        kamus = json.loads((ROOT / "data" / "kamus.json").read_text(encoding="utf-8"))
+        kamus = muat_kamus()
         self.assertEqual(data["schema_version"], 2)
         self.assertEqual(len(data["lexemes"]), 30)
         self.assertEqual(validasi_dataset(data, kamus), [])
@@ -82,7 +83,7 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
                                              self.kamus, require_complete=True)))
 
     def test_kamus_proyek_tetap_550_lemma_dan_12_pos(self):
-        kamus = json.loads((ROOT / "data" / "kamus.json").read_text(encoding="utf-8"))
+        kamus = muat_kamus()
         self.assertEqual(len(kamus), 550)
         self.assertEqual(len(set(kamus.values())), 12)
     def test_lookup_mengembalikan_satu_makna_utama(self):
