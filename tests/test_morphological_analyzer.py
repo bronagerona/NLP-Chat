@@ -209,6 +209,58 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertEqual(hasil[0]["pos"], self.kamus["buku"])
         self.assertEqual(hasil[0]["jenis_morfologi"], "reduplikasi_penuh")
 
+    def test_reduplikasi_penuh_dengan_imbuhan(self):
+        kasus = {
+            "berjalan-jalan": "jalan",
+            "membaca-baca": "baca",
+            "buku-bukunya": "buku",
+        }
+        for kalimat, lemma in kasus.items():
+            with self.subTest(kalimat=kalimat):
+                asli = tokenisasi(kalimat)
+                normal = normalisasi(asli)
+                leksikal = analisis_leksikal(asli, normal, self.kamus)
+                hasil = analisis_morfologi(leksikal, self.kamus)
+                self.assertEqual(len(hasil), 1)
+                self.assertEqual(hasil[0]["lemma"], lemma)
+                self.assertEqual(hasil[0]["jenis_morfologi"], "reduplikasi_penuh_berimbuhan")
+                self.assertEqual(hasil[0]["pos"], self.kamus[lemma])
+
+    def test_reduplikasi_berimbuhan_tidak_menggabungkan_lemma_berbeda(self):
+        asli = tokenisasi("berjalan-membaca")
+        normal = normalisasi(asli)
+        leksikal = analisis_leksikal(asli, normal, self.kamus)
+        hasil = analisis_morfologi(leksikal, self.kamus)
+        self.assertEqual(len(hasil), 3)
+        self.assertNotEqual(hasil[0]["lemma"], hasil[2]["lemma"])
+
+    def test_variasi_prefiks_nasal_tanpa_peluluhan(self):
+        kasus = {
+            "mencari": "cari",
+            "menjadi": "jadi",
+            "mendengar": "dengar",
+            "menggali": "gali",
+            "menggoreng": "goreng",
+            "menghitung": "hitung",
+            "mengangkat": "angkat",
+        }
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+
+    def test_prefiks_nasal_peluluhan_di_dalam_bentuk_bertingkat(self):
+        kasus = {
+            "penulisan": "tulis",
+            "pemukulan": "pukul",
+            "penyusunan": "susun",
+        }
+        for bentuk, lemma in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["status"], "ditemukan")
+
     def test_reduplikasi_tidak_dipaksakan_jika_lemma_tidak_ada(self):
         item = [
             {"kata": "xyz", "token_normal": "xyz"},
