@@ -5,7 +5,7 @@
       "id": "nlpchat-001",
       "title": "Pendekatan NLP-Chat",
       "category": "tentang_proyek",
-      "keywords": ["nlp", "chat", "rule", "based", "bahasa", "indonesia"],
+      "keywords": ["nlp", "chat", "rule", "based", "bahasa"],
       "answer": "NLP-Chat adalah proyek pemrosesan bahasa alami Bahasa Indonesia yang menggunakan pendekatan rule-based, yaitu aturan linguistik dan kamus lema yang eksplisit.",
       "source": {
         "type": "repository",
