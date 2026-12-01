@@ -61,3 +61,27 @@ Skor hanya menggambarkan kriteria yang ditetapkan pada 22 record ini. Tidak ada 
 ## Kesimpulan
 
 Pada subset ini, realisasi isi dan relevansi mendapat hasil penuh menurut kriteria yang dinilai. Kelemahan paling jelas berada pada penanganan referen ambigu/terputus dan pengenalan ujaran sosial atau token unknown secara spesifik. Hasil ini cukup untuk menetapkan baseline dan mengarahkan pekerjaan berikutnya, tetapi belum cukup untuk menyatakan sistem siap menghasilkan percakapan alami dalam simulasi karakter.
+
+## Adendum evaluasi setelah perbaikan 6.3 — 2026-12-02
+
+### Replay dan perbandingan baseline
+
+- Replay baru mencakup seluruh 9 sesi/22 giliran dengan instance Chatbot baru per sesi.
+- CI replay dan perbandingan: [46764805732](https://github.com/bronagerona/NLP-Chat/actions/runs/46764805732) — completed/success; 439 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Status Parser dan Semantic Interpreter cocok dengan label korpus yang diperbarui pada 22/22 giliran.
+- Perbandingan otomatis terhadap artefak baseline 5.5 menunjukkan 21 record tidak berubah. Satu perubahan yang diharapkan adalah gold_016 ("Terima kasih."): Parser kini cocok sebagai fragmen_sosial, semantik lengkap sebagai tindakan sosial, intent fragmen_sosial, fungsi ujaran ungkapan_terima_kasih, dan status dikenali_tanpa_respons dengan response=null.
+- State konteks pada gold_016 tetap tidak membawa referen/topik lama. Tidak ada perubahan tak terduga pada respons atau state 21 record lain.
+- Artefak replay baru: tests/data/hasil_evaluasi_respons_v2_setelah_6_3.json. Artefak lama tests/data/hasil_evaluasi_respons_v2.json dipertahankan sebagai baseline historis 5.5.
+
+### Tinjauan kriteria gold_016
+
+- Kriteria tidak_mengarang_klausa_atau_predikat tetap terpenuhi: fragmen tidak diberi klausa atau predikat rekaan.
+- Kriteria mengakui_ujaran_tanggapan_jika_tidak_dianalisis tidak lagi berada pada kondisi "tidak dianalisis": fungsi sosial kini dikenali melalui metadata Parser/Semantic/Intent. Namun, Chatbot sengaja tidak menghasilkan respons karakter (response=null), sehingga ini tidak dinilai sebagai keberhasilan dialog lisan.
+- Kriteria tidak_mewariskan_rujukan_lama_tanpa_bukti tetap terpenuhi; referen dan topik aktif tidak diwariskan.
+- Seluruh 68 kriteria tetap dipertahankan dalam anotasi draf; penilaian ulang numerik tidak dilakukan karena perubahan gold/rubrik memerlukan peninjauan anotasi, dan respons null tidak boleh dihitung sebagai dialog berhasil. Skor 5.5 di atas tetap baseline historis, bukan skor pasca-6.3.
+
+### Batas yang masih berlaku
+
+- gold_004 (token OOV mayur), gold_006 (referen ambigu), gold_014 (state dua kandidat referen), dan gold_021 (klarifikasi setelah referen terputus) tidak berubah dalam replay; masalahnya tetap terbuka.
+- Replay ini menguji regresi dan perubahan yang disengaja, bukan naturalness, kepuasan pengguna, atau kemampuan percakapan bebas.
+- Dataset anotasi tetap draf. Tidak ada skor gabungan atau klaim kesiapan dialog karakter.
