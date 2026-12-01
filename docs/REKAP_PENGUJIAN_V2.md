@@ -698,3 +698,12 @@ Untuk menjaga kompatibilitas pipeline, loader utama akan menyediakan proyeksi ek
 ### Batas audit
 
 Audit ini belum mengubah kode, kamus, data makna, atau runtime. Migrasi 30 makna belum dilakukan. Jumlah 550 lemma/12 POS tetap menjadi invariant yang harus diuji ulang setelah implementasi. Hasil CI dokumentasi sebelumnya tidak dihitung sebagai bukti migrasi atau regresi runtime.
+
+
+## Penajaman antrean migrasi kamus tunggal — 2026-12-01
+
+Checklist 3.5.7 dipecah menjadi enam subbutir berurutan agar migrasi tidak melompati dependensi: (1) loader kanonis dan proyeksi kompatibilitas, (2) migrasi seluruh konsumen, (3) perubahan format kamus dan pemindahan 30 gloss, (4) integrasi Semantic Interpreter serta Lexical Admission, (5) pensiun mekanisme semantik terpisah setelah audit dependensi, dan (6) tes pemisahan field serta regresi penuh.
+
+Kriteria eksplisit mempertahankan 550 lemma/12 POS, melarang pemakaian teks `makna` sebagai kosakata, mewajibkan makna nonkosong untuk admission entri baru, mempertahankan duplikasi kandidat lama sebagai status sudah terintegrasi, dan melarang Knowledge Base/Retrieval masuk runtime. Entri lama yang belum memiliki gloss boleh bernilai null hanya selama migrasi 3.5.7; runtime tidak boleh mengarang maknanya.
+
+**Status:** perubahan ini hanya memperjelas urutan dan kriteria kerja. Belum ada perubahan kode, data kamus, 30 gloss, Semantic Interpreter, atau Lexical Admission. 3.5.7 dan seluruh subbutirnya tetap terbuka; 3.5.8 belum dimulai. CI dokumentasi, bila sukses, hanya memvalidasi dokumen dan tidak menjadi bukti implementasi atau regresi runtime.
