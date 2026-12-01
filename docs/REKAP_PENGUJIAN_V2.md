@@ -235,3 +235,12 @@ Perubahan:
 - **Perubahan runtime/kamus:** tidak ada. **Test method baru:** 0. **Skor kualitas semantik:** tidak dihitung. Pekerjaan ini adalah keputusan desain dokumentasi; validasi CI dokumentasi/regresi dicatat setelah workflow commit terkait selesai.
 
 **Verifikasi CI butir 1.2:** commit rekap `01659e6401b6329503439f2e5e78ca3153e71c41` diuji pada workflow [46633287779](https://github.com/bronagerona/NLP-Chat/actions/runs/46633287779) — `completed / success`. Workflow validasi leksikon dan unit test berhasil; tidak ada test method baru pada pekerjaan desain ini.
+
+
+## Antrean kerja v2 — penyelesaian butir 1.3
+
+- Kebijakan identitas lema, granularitas sense, ambiguitas, gloss, hierarki sumber, dan status verifikasi ditetapkan dalam `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md` (commit `0cab20439fe4acf42a9b9f165d1196d2c50513e1`).
+- Lema/POS tetap merujuk persis ke `data/kamus.json`; lexeme dan sense memiliki ID stabil; satu lema boleh memiliki beberapa sense; homonim dapat dipisahkan bila ada bukti. Perbedaan sense didasarkan pada makna stabil yang relevan bagi interpretasi, bukan variasi konteks semata.
+- Gloss ditulis sebagai parafrasa editorial proyek. KBBI Daring resmi ditetapkan sebagai rujukan leksikografis utama, sedangkan Koin/korpus terkurasi menjadi bukti pemakaian; sumber dan tanggal/identitas bukti wajib dapat ditelusuri. Hanya status `verified` boleh digunakan runtime.
+- Butir 1.3 dicentang setelah kebijakan tertulis. Checkbox kosong pertama berikutnya adalah **1.4 — putuskan field final frame v2, struktur klausa/relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, rujukan, dan status unknown/parsial/ambigu**.
+- **Perubahan runtime/kamus/data sense:** tidak ada. **Test method baru:** 0. **Skor kualitas:** tidak dihitung. Ini pekerjaan desain dokumentasi; validasi CI dicatat setelah workflow terkait selesai.
