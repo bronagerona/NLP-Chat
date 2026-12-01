@@ -3,8 +3,12 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.dictionary_loader_v2 import muat_record_kamus, proyeksi_lemma_pos
 DEFAULT_DATA = ROOT / "data" / "semantik_leksikal_v2.json"
 DEFAULT_KAMUS = ROOT / "data" / "kamus.json"
 
@@ -93,7 +97,7 @@ def main():
     args = parser.parse_args()
     try:
         data = json.loads(args.data.read_text(encoding="utf-8"))
-        kamus = json.loads(args.kamus.read_text(encoding="utf-8"))
+        kamus = proyeksi_lemma_pos(muat_record_kamus(args.kamus))
     except (OSError, json.JSONDecodeError) as error:
         print(f"VALIDASI GAGAL: {error}")
         return 1
