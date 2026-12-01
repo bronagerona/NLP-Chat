@@ -56,7 +56,7 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None, hasil_pen
         status_pengetahuan = hasil_pengetahuan["status"]
         if status_pengetahuan == "ditemukan":
             record = hasil_pengetahuan["hasil"]
-            teks = record["answer"] + "\\nSumber: " + record["source"]["path"]
+            teks = record["answer"] + "\nSumber: " + record["source"]["path"]
             return {
                 "status": "terjawab_dari_pengetahuan",
                 "intent": intent,
