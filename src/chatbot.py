@@ -38,6 +38,7 @@ class Chatbot:
             "respons": hasil_respons["respons"],
             "status": hasil_respons["status"],
             "intent": hasil_intent["intent"],
+            "fungsi_ujaran": hasil_respons["fungsi_ujaran"],
             "parser": hasil_parser["status"],
             "semantik": hasil_semantik["status"],
             "giliran": hasil_dialog["giliran"],
