@@ -28,7 +28,7 @@ Hasil memiliki:
 - `nyanyi` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku menyanyi.`) dan S-P-O (`Aku menyanyikan lagu.`). Morphological Analyzer memetakan `menyanyi` dan `menyanyikan` ke lemma `nyanyi`; untuk dasar berawalan `ny-`, kandidat pemulihan `ny` diuji sebelum peluluhan `s` dan tetap wajib cocok dengan kamus.
 - `main` diklasifikasikan sebagai verba ambitransitif: dapat membentuk S-P (`Aku bermain.`) dan S-P-O (`Aku bermain bola.`); bentuk `mempermainkan orang` juga diuji melalui pipeline dan dipetakan ke lemma `main`.
 
-Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 132 lema diklasifikasikan transitif/ambitransitif, 24 intransitif, satu verba berpelengkap (`jadi`), dan 20 masih belum diklasifikasikan setelah verifikasi Batch A. Seluruh 36 lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
+Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 133 lema diklasifikasikan transitif/ambitransitif, 25 intransitif, satu verba berpelengkap (`jadi`), dan 18 masih belum diklasifikasikan setelah verifikasi Batch A dan valensi turunan. Seluruh 36 lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
 - `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
 - K-S-P deklaratif dengan satu keterangan sederhana di depan, misalnya `Di rumah aku tidur.`; hanya jika diikuti S dan P yang dikenali dan tidak ada unsur tambahan setelah P.
@@ -92,3 +92,13 @@ Pengujian mencakup bentuk lema dan bentuk berimbuhan yang didukung Morphological
 ### Batas valensi turunan — Tahap 19 Batch B
 
 Valensi tidak selalu aman ditetapkan hanya dari lemma dasar. Uji `Dia terbang.` menghasilkan S-P, tetapi `menerbangkan` dipetakan ke lemma `terbang` dengan sufiks `-kan` dan bentuk berobjek masih berstatus sebagian. Uji `Aku berjumpa dengan teman.` menghasilkan S-P-K, sedangkan `Aku jumpa teman.` belum didukung sebagai O. Karena itu `terbang` dan `jumpa` tetap belum diklasifikasikan dalam daftar valensi sederhana sampai parser dapat membedakan valensi bentuk turunan/imbuhan dari valensi lema dasar.
+
+
+### Valensi berbasis bentuk turunan
+
+Parser tidak hanya melihat lemma untuk dua pola yang telah diuji:
+
+- `terbang` dasar adalah intransitif. Jika hasil morfologi memuat sufiks `-kan`, bentuknya dapat mengambil O (`menerbangkan orang`); bentuk pasif `diterbangkan oleh aku` juga dikenali.
+- `jumpa` dasar dapat mengambil O (`Aku jumpa teman.`), tetapi bentuk dengan prefiks `ber-` (`Aku berjumpa dengan teman.`) memakai konstruksi intransitif dengan K preposisional dan tidak menerima O langsung.
+
+Aturan ini eksplisit dan terbatas pada dua lema tersebut. Tidak ada generalisasi otomatis untuk verba lain. Jumlah terbaru: 133 transitif/ambitransitif, 25 intransitif, satu pola khusus `jadi`, 18 belum terklasifikasi; kamus tetap 550 lema.
