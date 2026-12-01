@@ -967,3 +967,16 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - GitHub Actions [46715726984](https://github.com/bronagerona/NLP-Chat/actions/runs/46715726984) — completed/success: **402 tes lulus, 0 gagal**; validasi kamus berhasil dengan **550 lemma** dan 12 kategori POS.
 - GitHub Actions [46715720488](https://github.com/bronagerona/NLP-Chat/actions/runs/46715720488) — completed/success pada commit pengujian Dialog Manager: **400 tes lulus, 0 gagal**; validasi kamus berhasil dengan 550 lemma.
 - Batas: kesinambungan yang diuji adalah aturan konteks sederhana berbasis giliran langsung dan satu kandidat referen; ini tidak membuktikan pemahaman wacana bebas atau resolusi rujukan kompleks/lintas-klausa. Tidak ada perubahan `data/kamus.json`, KB/Retrieval, atau arsitektur runtime.
+
+
+## Audit realisasi frame oleh Response Generator — 5.1
+
+- Audit jalur aktual `Chatbot.kirim()` menunjukkan Response Generator menerima frame dari Semantic Interpreter v1, bukan adapter frame v2.
+- Pernyataan sederhana diuji dengan membandingkan isi frame dan respons aktual; frame berbeda menghasilkan isi berbeda, sedangkan perubahan label intent tidak mengubah realisasi frame yang sama.
+- Pertanyaan yang diuji mempertahankan target informasi dan menyatakan jawaban belum tersedia; tidak mengarang fakta atau memakai KB/Retrieval.
+- Perintah/permintaan dikenali sebagai fungsi ujaran umum, tetapi subjenis perintah belum dibedakan pada realisasi respons.
+- Negasi teramati dipertahankan dalam teks respons pada contoh uji; scope negasi belum tersedia dan tidak boleh ditebak.
+- Modalitas belum menjadi fitur eksplisit end-to-end: adapter frame v2 memiliki representasi modalitas, tetapi jalur runtime memakai Semantic Interpreter v1 dan Response Generator tidak membaca field modality.
+- Relasi dua klausa terbukti untuk konjungsi `dan`, `atau`, `tetapi`, `karena`, `jika`, dan `kalau`; cakupan relasi lainnya belum didukung.
+- Laporan: `docs/AUDIT_REALISASI_FRAME_RESPONSE_GENERATOR_V2.md`.
+- Tidak ada perubahan runtime, Parser, kamus (550 lemma/12 POS), KB/Retrieval, atau arsitektur konteks. Butir audit selesai; gap yang ditemukan menjadi input pengembangan 5.2 dan evaluasi 5.5.
