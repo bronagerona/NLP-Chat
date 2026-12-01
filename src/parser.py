@@ -273,8 +273,22 @@ def _parse_majemuk(items, tanda_akhir):
         "jenis_kalimat": jenis,
         "unsur": [],
         "klausa": [
-            {"konjungsi": kata_hubung, "hubungan": hubungan, "pola": hasil_kiri["pola"], "unsur": hasil_kiri["unsur"]},
-            {"konjungsi": None, "hubungan": "utama", "pola": hasil_kanan["pola"], "unsur": hasil_kanan["unsur"]},
+            {
+                "konjungsi": kata_hubung,
+                "hubungan": hubungan,
+                "pola": hasil_kiri["pola"],
+                "jenis_kalimat": hasil_kiri.get("jenis_kalimat", "deklaratif"),
+                "suara": hasil_kiri.get("suara", "aktif"),
+                "unsur": hasil_kiri["unsur"],
+            },
+            {
+                "konjungsi": None,
+                "hubungan": "utama",
+                "pola": hasil_kanan["pola"],
+                "jenis_kalimat": hasil_kanan.get("jenis_kalimat", "deklaratif"),
+                "suara": hasil_kanan.get("suara", "aktif"),
+                "unsur": hasil_kanan["unsur"],
+            },
         ],
         "alasan": None,
     }
