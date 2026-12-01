@@ -34,10 +34,11 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
             }]
         }
 
-    def test_dataset_repository_schema_v2_kosong_valid(self):
+    def test_dataset_repository_schema_v2_batch_pertama_valid(self):
         data = json.loads((ROOT / "data" / "semantik_leksikal_v2.json").read_text(encoding="utf-8"))
         kamus = json.loads((ROOT / "data" / "kamus.json").read_text(encoding="utf-8"))
-        self.assertEqual(data, {"schema_version": 2, "lexemes": []})
+        self.assertEqual(data["schema_version"], 2)
+        self.assertEqual(len(data["lexemes"]), 30)
         self.assertEqual(validasi_dataset(data, kamus), [])
 
     def test_dataset_satu_sense_utama_valid(self):
