@@ -1,10 +1,12 @@
 import unittest
 
-from main import muat_kamus
+from main import muat_kamus, muat_record_kamus
 from src.lexical_analyzer import analisis_leksikal
 from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
 from src.parser import parse, parse_teks
+from src.dialog_manager import konteks_baru, kelola_dialog
+from src.semantic_interpreter import interpretasi_semantik
 from src.tokenizer import tokenisasi
 
 
@@ -77,6 +79,44 @@ class PipelineIntegrationTests(unittest.TestCase):
         self.assertEqual(hasil["klausa"][0]["pola"], "S-P")
         self.assertEqual(hasil["klausa"][1]["pola"], "S-P")
         self.assertEqual(hasil["klausa"][0]["hubungan"], "pertentangan")
+
+    def test_banyak_entitas_di_luar_pola_didukung_tetap_parsial_dan_tidak_memilih_referen(self):
+        teks = "Budi melihat Ani dan Siti."
+        parser = parse_teks(teks, self.kamus)
+        self.assertEqual(parser["status"], "sebagian")
+
+        semantik = interpretasi_semantik(parser, muat_record_kamus())
+        dialog = kelola_dialog(konteks_baru(), teks, semantik, intent="unknown")
+        self.assertIsNone(dialog["konteks"]["rujukan_aktif"])
+        self.assertIsNone(dialog["konteks"]["topik_aktif"])
+
+    def test_klausa_majemuk_dengan_banyak_entitas_tidak_diratakan_jadi_satu_referen(self):
+        teks = "Budi melihat Ani, dan Siti tidur."
+        parser = parse_teks(teks, self.kamus)
+        self.assertEqual(parser["status"], "cocok")
+        self.assertEqual(parser["pola"], "MAJEMUK")
+        self.assertEqual(len(parser["klausa"]), 2)
+
+        semantik = interpretasi_semantik(parser, muat_record_kamus())
+        self.assertEqual(semantik["makna"]["jenis"], "hubungan_antarklausa")
+        self.assertEqual(len(semantik["makna"]["hubungan"]), 2)
+
+        dialog = kelola_dialog(konteks_baru(), teks, semantik, intent="unknown")
+        self.assertIsNone(dialog["konteks"]["rujukan_aktif"])
+        self.assertIsNone(dialog["konteks"]["topik_aktif"])
+
+    def test_kalimat_lengkap_dengan_entitas_baru_mengganti_kandidat_sebelumnya(self):
+        pertama = parse_teks("Budi makan.", self.kamus)
+        semantik_pertama = interpretasi_semantik(pertama, muat_record_kamus())
+        awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik_pertama, intent="unknown")
+
+        kedua = parse_teks("Ani datang.", self.kamus)
+        semantik_kedua = interpretasi_semantik(kedua, muat_record_kamus())
+        lanjut = kelola_dialog(awal["konteks"], "Ani datang.", semantik_kedua, intent="unknown")
+
+        self.assertEqual(lanjut["konteks"]["rujukan_aktif"]["entitas"]["kata"], ["Ani"])
+        self.assertEqual(lanjut["topik_aktif"], ["datang"])
+        self.assertIsNone(lanjut["konteks_terkait"])
 
     def test_input_kosong_dan_tanda_baca_saja_tidak_cocok(self):
         for teks in ("", "   \n\t", "!!!"):
