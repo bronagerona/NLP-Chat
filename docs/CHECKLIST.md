@@ -106,14 +106,16 @@ Bangun aturan morfologi secara bertahap.
 - [x] Tetapkan prefiks awal: `me-`, variasi nasal `mem-`, `men-`, `meng-`, `meny-`, `menge-`, serta `ber-`, `ter-`, `di-`, `ke-`, `se-`, `pe-`, variasi nasal `pem-`, `pen-`, `peng-`, `peny-`, `penge-`, dan `per-`.
 - [x] Tetapkan sufiks awal: `-kan`, `-i`, dan `-an`.
 - [x] Tetapkan pola konfiks awal: `ke-...-an`, `pe-...-an`, `per-...-an`, dan `ber-...-an`.
-- [ ] Tangani reduplikasi, misalnya bentuk ulang yang dipisahkan tanda hubung oleh tokenizer.
+- [x] Tangani reduplikasi penuh berformat kata-kata jika kedua unsur identik dan lemma tersedia di kamus; bentuk ulang berbeda (misalnya sayur-mayur) tidak ditebak.
 - [x] Terapkan aturan peluluhan awal untuk pasangan prefiks nasal dan konsonan `p`, `t`, `k`, dan `s`, dengan verifikasi lemma di kamus.
+- [x] Uji alomorf prefiks nasal yang mengalami peluluhan dan yang mempertahankan konsonan awal, termasuk bentuk sebelum vokal.
+- [x] Pastikan kandidat hasil pemulihan morfofonemik hanya diterima jika cocok persis dengan lemma di kamus.
 - [x] Kembalikan bentuk dasar/lemma, satu POS dari kamus, jenis analisis, dan informasi aturan imbuhan.
 - [x] Tetapkan prioritas: kandidat lemma hasil aturan imbuhan diuji lebih dahulu; jika tidak cocok, gunakan kecocokan langsung kamus sebagai fallback.
 - [x] Hindari penghapusan imbuhan tanpa validasi kamus.
 - [x] Buat unit test untuk kata dasar, prefiks, sufiks, konfiks, kombinasi imbuhan, peluluhan awal, tanda baca, dan kata yang tidak dikenal.
 
-**Kriteria selesai:** cakupan imbuhan awal dapat memetakan bentuk yang didukung ke lemma kamus secara teruji. **Status: implementasi awal selesai; reduplikasi dan aturan morfofonemik lanjutan masih terbuka.**
+**Kriteria selesai:** cakupan imbuhan awal dapat memetakan bentuk yang didukung ke lemma kamus secara teruji. **Status: reduplikasi penuh identik dan pola morfofonemik nasal yang diuji telah diimplementasikan. Bentuk ulang berbeda, perubahan bunyi di luar cakupan aturan, serta pola yang memerlukan konteks leksikal tetap dinyatakan belum didukung; tidak ditebak.**
 
 ## Tahap 7 — Grammar Rules
 
