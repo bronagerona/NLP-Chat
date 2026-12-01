@@ -154,7 +154,8 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Berikan status jika kalimat tidak cocok dengan aturan.
 - [x] Tangani dan laporkan kalimat yang hanya cocok sebagian.
 - [x] Uji pola deklaratif dasar yang sudah diimplementasikan: S-P, S-P-O, S-P-K, S-P-Pel, dan S-P-O-K.
-- [ ] Implementasikan serta uji pertanyaan, perintah, kalimat majemuk, dan seluruh variasi negasi.
+- [x] Implementasikan serta uji pertanyaan subjek `siapa`, objek `apa`, waktu `kapan` di awal, dan pertanyaan ya/tidak sederhana.
+- [ ] Implementasikan serta uji perintah, kalimat majemuk, dan seluruh variasi negasi.
 - [ ] Perluas aturan valensi verba secara eksplisit dan uji pola objek yang ditambahkan.
 
 **Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser dan lima pola deklaratif dasar telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
