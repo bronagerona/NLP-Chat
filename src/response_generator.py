@@ -3,7 +3,6 @@
 from collections.abc import Mapping
 
 
-_SAPAAN_PEMBUKA = "Halo! Ada yang bisa saya bantu?"
 _NAMA_PERAN = {
     "pelaku": "pelaku",
     "predikat": "tindakan atau keadaan",
@@ -236,9 +235,19 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
     intent = hasil_intent["intent"]
 
     if intent == "sapaan":
-        teks = _SAPAAN_PEMBUKA
-        status = "dihasilkan"
-        alasan = "Sapaan pembuka sesi."
+        # Ulangi bukti sapaan yang benar-benar ditemukan; jangan memilih
+        # kalimat pembuka siap pakai dari intent.
+        bukti = hasil_intent.get("bukti", [])
+        bagian_sapaan = [str(item) for item in bukti if str(item).strip()]
+        if bagian_sapaan:
+            teks = " ".join(bagian_sapaan)
+            teks = teks[:1].upper() + teks[1:] + "."
+            status = "dihasilkan"
+            alasan = "Sapaan dibentuk dari token yang dikenali."
+        else:
+            teks = _klarifikasi(None)
+            status = "perlu_klarifikasi"
+            alasan = "Bukti sapaan tidak tersedia."
     else:
         # Dialog Manager mengembalikan frame yang sudah diperkaya dengan
         # resolusi rujukan. Jika tidak tersedia, gunakan frame semantik awal.
