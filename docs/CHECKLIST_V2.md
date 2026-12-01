@@ -562,8 +562,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 8.2.3 Dokumentasikan langkah persiapan, mulai, reset, dan berhenti.
     - Kriteria: perintah Termux dapat diikuti tanpa mengedit kode; perilaku reset/keluar dan penanganan EOF/interrupt dijelaskan.
     - Bukti: runbook memuat clone/update fast-forward, verifikasi commit, runner `python -m src.chat_interface`, reset/keluar/Ctrl+C/EOF, input kosong, serta pembedaan pesan kontrol dan dialog karakter. Panduan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.3; rekap bagian 8.2.3. Belum dieksekusi pada perangkat Termux.
-  - [ ] 8.2.4 Dokumentasikan gerbang CI, pencatatan sesi, dan batas perangkat.
+  - [x] 8.2.4 Dokumentasikan gerbang CI, pencatatan sesi, dan batas perangkat.
     - Kriteria: hanya commit dengan CI kode sukses yang diuji; versi commit/perangkat/Python dan hasil aktual dicatat; Termux tidak digunakan untuk perbaikan.
+    - Bukti: runbook mewajibkan workflow NLP-Chat checks sukses dan pencocokan SHA; mencatat metadata perangkat/sesi/input/output/status; batas perangkat tidak diberi angka tanpa pengukuran. Panduan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.4; rekap bagian 8.2.4. Belum ada pengujian perangkat nyata.
   - [ ] 8.2.5 Verifikasi runbook terhadap antarmuka dan tes yang tersedia.
     - Kriteria: perintah sesuai entry point aktual; kontrol reset/keluar dan input kosong/fragmen konsisten dengan implementasi; keterbatasan uji perangkat nyata dinyatakan.
 
