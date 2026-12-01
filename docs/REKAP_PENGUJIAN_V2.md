@@ -756,3 +756,16 @@ Verifikasi final: GitHub Actions [46687877549](https://github.com/bronagerona/NL
 - Tes: `tests/test_main_dictionary_loader.py` menguji 550 record/tiga field, tepat 30 makna dan 520 null, kesetaraan POS/gloss seluruh 30 migrasi, serta proyeksi lemma/POS.
 - GitHub Actions [46688658579](https://github.com/bronagerona/NLP-Chat/actions/runs/46688658579) — completed/success pada commit `e47afa093728c7b62278ce6a02eb0ed9f2d13077`: **396 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**; validasi data transisi sukses.
 - Tidak ada perubahan KB/Retrieval, penambahan lemma, perubahan POS, atau rilis/tag.
+
+
+## Integrasi Semantic Interpreter dan Lexical Admission ke kamus tunggal — 3.5.7.4
+
+- Runtime `Chatbot` kini memuat record kamus melalui `muat_record_kamus()` dan meneruskannya ke Semantic Interpreter. Proyeksi lemma/POS tetap dipakai Parser; record makna tidak dicampur ke inventaris token.
+- `src/semantic_interpreter.py` mengambil makna berdasarkan pasangan lemma/POS dari record kamus. Makna ditambahkan pada unsur semantik yang relevan; jika field `makna` kosong/null atau POS tidak cocok, hasilnya null, bukan tebakan.
+- `src/semantic_frame_v2.py` juga mengambil makna langsung dari record kamus. Output frame menggunakan field `makna`, bukan `sense_id`, `sense_status`, atau `sense_gloss`; tidak ada pemilihan antar-sense.
+- Lexical Admission kini memerlukan makna utama nonkosong untuk lemma baru. Kandidat yang sudah ada dengan POS sama tetap dapat dikenali sebagai sudah terintegrasi meskipun catatan batch historisnya belum memiliki makna. Kandidat yang memberikan makna berbeda dari record yang sudah terisi ditolak; pengisian makna pada lemma yang sudah ada bukan admisi lemma baru.
+- CLI Lexical Admission membaca record kamus kanonis langsung. Batch historis 50 kandidat yang sudah terintegrasi tetap lolos dan tidak mengubah kamus.
+- Tes: Semantic Interpreter menguji lookup makna langsung pada lemma `aku`; Semantic Frame menguji lookup makna langsung dari record dan ketiadaan field sense; Lexical Admission menguji makna wajib untuk lemma baru, kecocokan/konflik makna, dan duplikasi.
+- GitHub Actions [46690068799](https://github.com/bronagerona/NLP-Chat/actions/runs/46690068799) — completed/success pada commit `1882d6b73f29cde0e80f3c659e641d2ae03d4a3b`: **398 tes lulus, 0 gagal**; kamus **550 lemma/12 POS**.
+- GitHub Actions Lexical Admission [46689794612](https://github.com/bronagerona/NLP-Chat/actions/runs/46689794612) — completed/success; laporan batch historis 50 kandidat seluruhnya terintegrasi dan tes admission/integrasi lulus.
+- Tidak ada perubahan jumlah lemma/POS, Knowledge Base/Retrieval, atau rilis/tag. Dataset semantik transisi masih ada untuk dibersihkan pada 3.5.7.5.
