@@ -129,6 +129,34 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertNotIn("rule-based", hasil["respons"])
         self.assertNotIn("Sumber: README.md", hasil["respons"])
 
+    def test_perintah_langsung_direalisasikan_dari_frame(self):
+        hasil = Chatbot().kirim("Ambil buku!")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["fungsi_ujaran"], "perintah_langsung")
+        self.assertEqual(hasil["respons"], "ambil buku.")
+
+    def test_permintaan_mempertahankan_penanda_dan_fungsi_ujaran(self):
+        hasil = Chatbot().kirim("Tolong ambil buku!")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["fungsi_ujaran"], "permintaan")
+        self.assertEqual(hasil["respons"], "tolong ambil buku.")
+
+    def test_larangan_mempertahankan_negasi_dan_fungsi_ujaran(self):
+        hasil = Chatbot().kirim("Jangan merokok!")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["fungsi_ujaran"], "larangan")
+        self.assertEqual(hasil["respons"], "jangan merokok.")
+
+    def test_ajakan_mempertahankan_penanda_dan_fungsi_ujaran(self):
+        hasil = Chatbot().kirim("Ayo makan!")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["fungsi_ujaran"], "ajakan")
+        self.assertEqual(hasil["respons"], "ayo makan.")
+
     def test_pertanyaan_baru_direspons_tanpa_mengarang_fakta(self):
         contoh = (
             ("Bila kamu datang?", "waktu"),
