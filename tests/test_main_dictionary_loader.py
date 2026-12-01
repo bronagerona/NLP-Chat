@@ -16,7 +16,7 @@ class MainDictionaryLoaderTests(unittest.TestCase):
                 self.assertEqual(record["lemma"], lemma)
                 self.assertTrue(record["makna"] is None or (isinstance(record["makna"], str) and record["makna"].strip()))
 
-    def test_migrasi_mempertahankan_30_gloss_dan_menyisakan_520_null(self):
+    def test_seluruh_550_lemma_memiliki_satu_makna_non_kosong(self):
         records = muat_record_kamus()
         self.assertEqual(sum(record["makna"] is not None for record in records.values()), 550)
         self.assertEqual(sum(record["makna"] is None for record in records.values()), 0)
