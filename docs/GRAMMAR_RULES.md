@@ -60,7 +60,7 @@ Frasa preposisional seperti `ke rumah` diperlakukan sebagai satu unsur K pada po
 
 Objek hanya dikenali setelah verba yang secara eksplisit ditetapkan transitif oleh parser. POS `verba` saja tidak cukup untuk menyimpulkan bahwa nomina sesudahnya adalah objek.
 
-Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `buka`, `tutup`, `cari`, `buat`, `masak`, `makan`, `minum`, `terima`, `jawab`, `tunggu`, `kenal`, `ingat`, `lupa`, `coba`, `ganti`, `minta`, `tolak`, `punya`, `suka`, `cinta`, `benci`, `ajak`, `undang`, `panggil`, `tanya`, `ikut`, `sebut`, `catat`, `simpan`, `gosok`, `cicip`, `kunyah`, `telan`, `korek`, dan `bangun`. Beberapa verba bersifat ambitransitif: dapat muncul tanpa objek dan juga menerima objek, misalnya `makan`, `minum`, dan `bangun` (`Aku bangun.` / `Aku bangun rumah.`). Daftar operasional lengkap berada di `src/parser.py` dan hanya berisi lema yang tersedia dalam kamus.
+Daftar transitif awal mencakup lema kamus seperti `baca`, `bawa`, `lihat`, `dengar`, `tulis`, `beli`, `jual`, `bayar`, `beri`, `ambil`, `taruh`, `buka`, `tutup`, `cari`, `buat`, `masak`, `makan`, `minum`, `terima`, `jawab`, `tunggu`, `kenal`, `ingat`, `lupa`, `coba`, `ganti`, `minta`, `tolak`, `punya`, `suka`, `cinta`, `benci`, `ajak`, `undang`, `panggil`, `tanya`, `ikut`, `sebut`, `catat`, `simpan`, `gosok`, `cicip`, `kunyah`, `telan`, `korek`, `bangun`, dan `nyanyi`. Beberapa verba bersifat ambitransitif: dapat muncul tanpa objek dan juga menerima objek, misalnya `makan`, `minum`, dan `bangun` (`Aku bangun.` / `Aku bangun rumah.`). Daftar operasional lengkap berada di `src/parser.py` dan hanya berisi lema yang tersedia dalam kamus.
 
 Contoh pola yang didukung:
 - `Aku baca buku.` — S-P-O.
@@ -74,7 +74,7 @@ Verba intransitif yang secara eksplisit dikenali pada tahap ini antara lain `per
 
 Verba yang belum diklasifikasikan valensinya tidak diberi objek berdasarkan tebakan. Jika ada nomina tersisa setelah verba semacam itu, parser melaporkan kecocokan sebagian. Pelengkap juga terpisah dari objek: pola `jadi + nomina` tetap dianalisis sebagai S-P-Pel, bukan S-P-O.
 
-Verba `percaya` dapat digunakan tanpa objek (`Aku percaya.`) maupun dengan objek nominal (`Aku percaya dia.`); pada cakupan parser ini, lemma tersebut ditandai transitif/ambitransitif.
+Verba `percaya` dapat digunakan tanpa objek (`Aku percaya.`) maupun dengan objek nominal (`Aku percaya dia.`); pada cakupan parser ini, lemma tersebut ditandai transitif/ambitransitif. Verba `nyanyi` juga dapat digunakan tanpa objek (`Aku nyanyi.`) maupun dengan objek (`Aku nyanyi lagu.`); bentuk `nyanyikan` pada `Aku nyanyikan lagu.` dipetakan ke lemma `nyanyi` melalui sufiks `-kan`.
 
 Daftar valensi merupakan aturan sintaksis, bukan penambahan entri kamus atau daftar bentuk turunan. Penambahan verba ke daftar harus disertai contoh dan pengujian; kamus tetap menjadi sumber lema dan POS. Verba yang belum diklasifikasikan tetap tidak boleh menerima O otomatis. Pengujian otomatis memeriksa seluruh anggota daftar, memastikan semua lemma ada dalam kamus dengan POS verba, dan memastikan daftar transitif/intransitif tidak tumpang tindih.
 
