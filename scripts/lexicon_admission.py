@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Pemeriksaan awal calon lema; tidak pernah mengubah kamus utama."""
+from __future__ import annotations
+import argparse, json, re, sys
+from pathlib import Path
+from typing import Any
+
+POS_VALID = {"nomina","verba","adjektiva","adverbia","pronomina","penunjuk","konjungsi","preposisi","numeralia","interjeksi","partikel","tanya"}
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CALON = ROOT / "kamus" / "kandidat_lema.json"
+DEFAULT_KAMUS = ROOT / "data" / "kamus.json"
+LEMA_VALID = re.compile(r"^[a-z]+$")
+
+def _muat_json(path: Path) -> tuple[Any | None, str | None]:
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            return json.load(file), None
+    except (OSError, json.JSONDecodeError) as error:
+        return None, str(error)
+
+def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
+    """Evaluasi struktur dan konflik; kelayakan linguistik tetap perlu tinjauan manusia."""
+    if not isinstance(kamus, dict):
+        return {"status":"DITOLAK","ringkasan":["Struktur kamus utama harus berupa object JSON."],"hasil":[]}
+    if not isinstance(data_calon, dict):
+        return {"status":"DITOLAK","ringkasan":["Struktur file calon harus berupa object JSON."],"hasil":[]}
+    daftar = data_calon.get("calon_lema")
+    if not isinstance(daftar, list):
+        return {"status":"DITOLAK","ringkasan":["Field calon_lema harus berupa array."],"hasil":[]}
+    masalah_umum = []
+    if data_calon.get("jumlah") != len(daftar):
+        masalah_umum.append("Nilai jumlah tidak sama dengan banyaknya item calon_lema.")
+    if data_calon.get("status") != "calon":
+        masalah_umum.append("Field status harus bernilai calon.")
+    hasil, seen = [], set()
+    for nomor, item in enumerate(daftar, start=1):
+        alasan = []
+        lema = item.get("lema") if isinstance(item, dict) else None
+        pos = item.get("pos") if isinstance(item, dict) else None
+        if not isinstance(item, dict):
+            alasan.append("Item harus berupa object.")
+        if not isinstance(lema, str) or not LEMA_VALID.fullmatch(lema):
+            alasan.append("Lema harus satu token huruf kecil a-z.")
+        else:
+            if lema in kamus:
+                alasan.append("Lema sudah ada di kamus utama.")
+            if lema in seen:
+                alasan.append("Lema duplikat di dalam daftar calon.")
+            seen.add(lema)
+        if not isinstance(pos, str) or pos not in POS_VALID:
+            alasan.append("POS harus tepat satu string dari 12 kategori proyek.")
+        status = "DITOLAK" if alasan else "PERLU_TINJAUAN"
+        if not alasan:
+            alasan.append("Pemeriksaan struktur lolos; status lema dasar, makna, frekuensi, kebutuhan uji, dan dampak modul wajib ditinjau manusia.")
+        hasil.append({"nomor":nomor,"lema":lema,"pos":pos,"status":status,"alasan":alasan})
+    if masalah_umum:
+        for item in hasil:
+            if item["status"] == "PERLU_TINJAUAN":
+                item["alasan"].extend(masalah_umum)
+    ditolak = sum(x["status"] == "DITOLAK" for x in hasil)
+    perlu = sum(x["status"] == "PERLU_TINJAUAN" for x in hasil)
+    status_total = "DITOLAK" if ditolak or masalah_umum else ("PERLU_TINJAUAN" if perlu else "KOSONG")
+    return {"status":status_total,"jumlah_diperiksa":len(hasil),"jumlah_ditolak":ditolak,
+            "jumlah_perlu_tinjauan":perlu,"ringkasan":masalah_umum or ["Tidak ada konflik struktural/duplikasi yang ditemukan."],
+            "hasil":hasil,"catatan":"Tidak ada entri yang otomatis diterima atau ditulis ke data/kamus.json."}
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Evaluasi calon lema tanpa mengubah kamus utama.")
+    parser.add_argument("--calon", type=Path, default=DEFAULT_CALON)
+    parser.add_argument("--kamus", type=Path, default=DEFAULT_KAMUS)
+    parser.add_argument("--output", type=Path, help="Simpan laporan JSON ke file.")
+    args = parser.parse_args()
+    calon, error_calon = _muat_json(args.calon)
+    kamus, error_kamus = _muat_json(args.kamus)
+    if error_calon or error_kamus:
+        print(json.dumps({"status":"DITOLAK","kesalahan":{"calon":error_calon,"kamus":error_kamus}},ensure_ascii=False,indent=2))
+        return 1
+    laporan = evaluasi_calon(calon, kamus)
+    teks = json.dumps(laporan,ensure_ascii=False,indent=2)
+    print(teks)
+    if args.output:
+        args.output.write_text(teks + "\n",encoding="utf-8")
+    return 1 if laporan["status"] == "DITOLAK" else 0
+
+if __name__ == "__main__":
+    sys.exit(main())
