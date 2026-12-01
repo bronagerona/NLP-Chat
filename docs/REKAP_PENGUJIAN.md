@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `548163eae2e9cdcc8717fd585b66141c3683f6cd` |
-| Workflow run | [46601243608](https://github.com/bronagerona/NLP-Chat/actions/runs/46601243608) |
+| Commit yang diuji | `619074296dac74b88dc2439f7c506882eba44371` |
+| Workflow run | [46601807593](https://github.com/bronagerona/NLP-Chat/actions/runs/46601807593) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **271 lulus** |
+| Unit test | **273 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -42,8 +42,8 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 14 — Pengujian dan evaluasi | Korpus lintas pipeline, variasi informal, typo, kata unknown, dan batas cakupan | `tests/test_evaluation.py` | **6** |
 | 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, dan ambang skor | `tests/test_knowledge_retrieval.py` | **14** |
 | 15 — Knowledge Base & Retrieval | Implementasi awal selesai | `tests/test_knowledge_retrieval.py` + integrasi chatbot | **15** |
-| 16 — Optimasi dan rilis | Belum dikerjakan; dua uji regresi memastikan chatbot tidak memakai retrieval KB | `tests/test_chatbot.py` (2 integrasi Tahap 16) | **2** |
-| | **TOTAL** | **18 file pengujian** | **271** |
+| 16 — Penguatan mesin percakapan NLP | Realisasi hubungan antarklausa, negasi klausa, dan regresi integrasi; dua uji isolasi Knowledge Base tetap dihitung pada tahap ini | `tests/test_response_generator.py` (1), `tests/test_chatbot.py` (3 integrasi Tahap 16) | **4** |
+| | **TOTAL** | **18 file pengujian** | **273** |
 
 ### Ringkasan per tahap
 
@@ -63,9 +63,9 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 13: 7
 - Tahap 14: 6
 - Tahap 15 — Knowledge Base & Retrieval: 14
-- Tahap 16 — Optimasi dan rilis: 2
+- Tahap 16 — Penguatan mesin percakapan NLP: 4
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 2 = 271 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 70 + 15 + 18 + 15 + 12 + 18 + 7 + 6 + 14 + 4 = 273 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -91,11 +91,11 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_semantic_interpreter.py` | 9 | 18 |
 | `tests/test_intent_recognition.py` | 10 | 15 |
 | `tests/test_dialog_manager.py` | 11 | 12 |
-| `tests/test_response_generator.py` | 12 | 13 |
-| `tests/test_chatbot.py` | 12, 13, dan 16 | 14 |
+| `tests/test_response_generator.py` | 12 dan 16 | 14 |
+| `tests/test_chatbot.py` | 12, 13, dan 16 | 15 |
 | `tests/test_evaluation.py` | 14 | 6 |
 | `tests/test_knowledge_retrieval.py` | 15 | 14 |
-| **Total** | | **271** |
+| **Total** | | **273** |
 
 ## Perubahan Tahap 10 (1 Desember 2026)\n\nIntent Recognition kini hanya mengeluarkan `sapaan` pada giliran pembuka, `pertanyaan`, `permintaan`, atau `unknown`. Kategori `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak lagi menjadi label intent. Uji regresi mencakup pembatasan sapaan dan ungkapan sosial nonkategori. Seluruh **265 test method** lulus pada CI commit `a221496967471d98b4d4e354c09031c723831b62` (workflow run `46598187144`).\n\n## Cara memperbarui rekap
 
@@ -206,3 +206,12 @@ Parser kini mendukung pola deklaratif K-S-P dengan satu keterangan sederhana di 
 Empat test baru ditambahkan pada parser, Semantic Interpreter, dan integrasi chatbot, serta satu regresi unit generator untuk kapitalisasi keterangan. Seluruh **271 test method** lulus; validasi kamus lulus. GitHub Actions **completed / success** pada commit `548163eae2e9cdcc8717fd585b66141c3683f6cd`, workflow run [46601243608](https://github.com/bronagerona/NLP-Chat/actions/runs/46601243608). Kamus 550 lema tidak diubah.
 
 **Status Tahap 12: selesai untuk cakupan komposisional yang ditetapkan dan variasi sintaksis yang diuji.** Pasif tanpa agen, inversi lain, variasi sintaksis yang belum didukung, serta percakapan bebas tanpa batas tetap berada di luar klaim dukungan.
+
+
+## Pembaruan Tahap 16 — Realisasi hubungan antarklausa (1 Desember 2026)
+
+Response Generator kini membentuk isi setiap klausa dari frame semantik dan menggabungkannya memakai konjungsi serta relasi yang diberikan Semantic Interpreter. Cakupan yang diuji meliputi `dan`, `atau`, `tetapi`, `karena`, `jika`, dan `kalau`; klausa syarat direalisasikan dengan urutan dan koma yang sesuai. Negasi yang tercatat pada frame klausa juga dipertahankan. Generator menolak struktur majemuk yang tidak sesuai bentuk dua klausa yang didukung, bukan menebak susunannya.
+
+Satu unit test generator dan satu integration test chatbot ditambahkan; integration test mencakup keenam konjungsi serta klausa negatif. Seluruh **273 test method** lulus dan validasi kamus lulus pada GitHub Actions **completed / success**, commit `619074296dac74b88dc2439f7c506882eba44371`, workflow run [46601807593](https://github.com/bronagerona/NLP-Chat/actions/runs/46601807593). Kamus tetap 550 lema.
+
+**Status Tahap 16: selesai untuk cakupan rule-based yang diuji.** Struktur majemuk yang lebih kompleks, elipsis, dan relasi di luar enam konjungsi tersebut belum diklaim didukung; pengujian percakapan multi-giliran yang lebih luas menjadi fokus Tahap 17.

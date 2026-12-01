@@ -319,17 +319,17 @@ Fokus tahap ini adalah mengganti generator template dengan mesin respons komposi
 - [x] Pisahkan Knowledge Retrieval dari jalur percakapan utama; chatbot tidak mengambil jawaban pertanyaan dari Knowledge Base.
 - [x] Pertahankan Knowledge Base dan Knowledge Retrieval sebagai modul terpisah, tidak dipakai sebagai mesin jawaban percakapan.
 - [x] Audit Tahap 10: pastikan intent hanya menjadi sinyal fungsi ujaran dan bukan kunci pemilihan kalimat balasan; kategori sosial lama telah dihapus dari keluaran Intent Recognition dan sapaan dibatasi pada pembuka sesi.
-- [ ] Hapus seluruh pemetaan intent-ke-template dan fallback dialog tetap dari `src/response_generator.py`.
-- [ ] Bangun generator respons komposisional berdasarkan frame semantik: pelaku, predikat, objek, pelengkap, keterangan, polaritas, jenis ujaran, serta hubungan antarklausa yang tersedia.
-- [ ] Integrasikan konteks Dialog Manager untuk kesinambungan topik, rujukan pronominal, dan giliran lanjutan yang dapat dipastikan.
-- [ ] Buat klarifikasi spesifik dari unsur yang belum terurai, bukan dari satu template klarifikasi untuk semua kondisi.
-- [ ] Pastikan sistem membedakan penyusunan bahasa dari pengetahuan faktual; jangan menghasilkan fakta yang tidak didukung.
-- [ ] Perbarui `docs/RESPONSE_GENERATOR.md` agar menjelaskan arsitektur baru dan menghapus dokumentasi template sebagai perilaku yang diharapkan.
-- [ ] Perbarui unit dan integration test untuk menguji komposisi respons, ketergantungan konteks, variasi bentuk ujaran, klarifikasi spesifik, dan ketiadaan pemilihan template.
+- [x] Hapus seluruh pemetaan intent-ke-template dan fallback dialog tetap dari `src/response_generator.py`; sapaan pembuka tetap menjadi satu-satunya pengecualian.
+- [x] Bangun generator respons komposisional berdasarkan frame semantik: pelaku, predikat, objek, pelengkap, keterangan, polaritas, jenis ujaran, serta hubungan antarklausa yang tersedia. Hubungan dua klausa direalisasikan melalui konjungsi dan relasi yang diberikan Semantic Interpreter.
+- [x] Integrasikan konteks Dialog Manager untuk kesinambungan topik, rujukan pronominal, dan giliran lanjutan yang dapat dipastikan.
+- [x] Buat klarifikasi spesifik dari unsur yang belum terurai, bukan dari satu template klarifikasi untuk semua kondisi.
+- [x] Pastikan sistem membedakan penyusunan bahasa dari pengetahuan faktual; jangan menghasilkan fakta yang tidak didukung.
+- [x] Perbarui `docs/RESPONSE_GENERATOR.md` agar menjelaskan arsitektur baru dan menghapus dokumentasi template sebagai perilaku yang diharapkan.
+- [x] Perbarui unit dan integration test untuk menguji komposisi respons, ketergantungan konteks, variasi bentuk ujaran, hubungan antarklausa, klarifikasi spesifik, dan ketiadaan pemilihan template.
 - [x] Integration test memastikan chatbot tidak mengambil jawaban percakapan dari Knowledge Base; 268 test lulus pada CI commit `94b0245` (workflow run `46594184412`).
 - [x] Pastikan perubahan pemisahan Knowledge Base tidak mengubah kamus 550 lema atau POS; 268 test regresi lulus pada CI commit `94b0245` (workflow run `46594184412`).
 
-**Kriteria selesai:** tidak ada dialog template per intent pada jalur percakapan; respons disusun dari pemahaman semantik dan konteks yang tersedia; klarifikasi terarah; fakta tidak dikarang; kamus 550 lema tetap utuh; dan seluruh regresi lulus CI.
+**Kriteria selesai:** tidak ada dialog template per intent pada jalur percakapan; respons disusun dari pemahaman semantik dan konteks yang tersedia; klarifikasi terarah; fakta tidak dikarang; kamus 550 lema tetap utuh; dan seluruh regresi lulus CI. **Status: Tahap 16 selesai untuk cakupan rule-based yang telah diuji; pengujian percakapan bebas dilanjutkan pada Tahap 17.**
 
 ## Tahap 17 — Pengujian Percakapan Bebas
 
