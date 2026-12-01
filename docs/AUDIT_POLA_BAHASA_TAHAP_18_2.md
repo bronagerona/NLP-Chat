@@ -49,7 +49,24 @@ Kata tanya `berapa` sengaja ditunda ke pekerjaan terpisah karena memerlukan atur
 Audit ini hanya menentukan ruang lingkup prioritas. Belum ada perubahan kode, kamus, aturan parser, atau test.
 
 
-## 5. Hasil implementasi batch pertama
+## 5. Spesifikasi pertanyaan jumlah dengan "berapa"
+
+Ruang lingkup batch berikutnya dibatasi pada pertanyaan jumlah dengan pola **S-P-O?**, ketika verba transitif diikuti frasa objek kuantitatif:
+- Positif: `Kamu punya berapa buku?`, `Dia membeli berapa roti?`
+- Frasa kuantitatif memiliki bentuk `berapa + nomina`; penanda `berapa` harus langsung mendahului nomina yang dikenal.
+- Target semantik ditetapkan sebagai `jumlah`; nomina tetap disimpan sebagai objek yang ditanyakan.
+- Respons hanya menyatakan bahwa pertanyaan meminta informasi jumlah terkait predikat; sistem tidak menghitung atau mengarang angka.
+
+Kasus negatif/batas:
+- `Kamu punya berapa?` — nomina yang dihitung tidak disebutkan.
+- `Berapa buku?` — frasa tanpa klausa/predikat belum termasuk pola ini.
+- `Kamu tidur berapa buku?` — verba intransitif tidak menerima objek.
+- `Kamu punya berapa bagus?` — kata setelah `berapa` bukan nomina.
+- Kata tanya di awal, inversi, kuantitas dengan satuan/frasa kompleks, dan pertanyaan jumlah pada predikat nontransitif tetap di luar cakupan.
+
+Kriteria: parser hanya menerima pola tersebut melalui pipeline lengkap; semantik mengembalikan target `jumlah` dan penanda/nomina kuantitas secara eksplisit; Chatbot menyatakan angka belum tersedia tanpa retrieval Knowledge Base atau fakta rekaan. Kamus tidak berubah.
+
+## 6. Hasil implementasi batch pertama
 
 Batch pertama telah diterapkan pada `src/parser.py` dan `src/semantic_interpreter.py`:
 - `bila` dikenali sebagai pertanyaan waktu.
