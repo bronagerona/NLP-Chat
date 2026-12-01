@@ -157,10 +157,10 @@ Implementasi awal tersedia di `src/parser.py`, dengan dokumentasi cakupan di `do
 - [x] Implementasikan serta uji pertanyaan subjek `siapa`, objek `apa`, waktu `kapan` di awal, dan pertanyaan ya/tidak sederhana.
 - [x] Implementasikan serta uji lima pola perintah: langsung, larangan, permintaan, permohonan, dan ajakan.
 - [x] Implementasikan serta uji kalimat majemuk dua klausa dengan `dan`, `atau`, `tetapi`, `karena`, `jika`, dan `kalau` pada pola yang didukung.
-- [ ] Implementasikan serta uji seluruh variasi negasi.
+- [x] Implementasikan serta uji variasi negasi yang ditetapkan: `tidak`, `tak`, `belum`, `bukan`, dan `jangan`, termasuk penolakan negasi ganda dan posisi yang salah.
 - [ ] Perluas aturan valensi verba secara eksplisit dan uji pola objek yang ditambahkan.
 
-**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser dan lima pola deklaratif dasar telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
+**Kriteria selesai:** parser menangani seluruh pola yang disepakati dalam Grammar Rules, menghasilkan struktur yang benar, dan melaporkan kegagalan dengan jelas. **Status: fondasi parser, pola deklaratif, pertanyaan, perintah, kalimat majemuk terbatas, dan variasi negasi yang ditetapkan telah diimplementasikan serta lulus CI; Tahap 8 masih berlangsung.**
 
 ## Tahap 9 — Semantic Interpreter
 
