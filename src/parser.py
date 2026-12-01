@@ -18,12 +18,12 @@ _VERBA_TRANSITIF_DASAR = {
     "cetak", "cukur", "sikat", "rakit", "bongkar", "pasang",
     "cabut", "ikat", "pahat", "tusuk", "ketuk", "olah",
     "jilat", "santap", "makan", "minum",
-    "terima", "tolong", "parkir", "nyanyi", "main", "jawab", "tunggu", "tahu", "kenal", "suka", "cinta", "benci", "percaya", "mulai", "ingat", "lupa", "coba", "ganti", "minta", "tolak", "punya", "paham", "ajak", "undang", "panggil", "tanya", "ikut", "sebut", "catat", "simpan", "ajar", "gosok", "cicip", "kunyah", "telan", "korek", "bangun", "buru", "buang", "gulung", "hapus", "hubung", "ketik", "kejar", "lipat", "panjat", "periksa", "rancang", "susul", "tukar", "ucap", "unduh", "unggah", "jumpa",
+    "terima", "tolong", "parkir", "nyanyi", "main", "jawab", "tunggu", "tahu", "kenal", "suka", "cinta", "benci", "percaya", "mulai", "ingat", "lupa", "coba", "ganti", "minta", "tolak", "punya", "paham", "ajak", "undang", "panggil", "tanya", "ikut", "sebut", "catat", "simpan", "ajar", "gosok", "cicip", "kunyah", "telan", "korek", "bangun", "buru", "buang", "gulung", "hapus", "hubung", "ketik", "kejar", "lipat", "panjat", "periksa", "rancang", "susul", "tukar", "ucap", "unduh", "unggah", "jumpa", "dapat",
 }
 _VERBA_INTRANSITIF_DASAR = {
     "pergi", "datang", "pulang", "tidur", "duduk",
     "lari", "masuk", "keluar", "istirahat", "tumbuh", "menang",
-    "kalah", "gagal", "jalan", "mandi", "hidup", "mati", "belok", "pindah", "setuju", "kembali", "kumpul", "bicara", "tari", "terbang",
+    "kalah", "gagal", "jalan", "mandi", "hidup", "mati", "belok", "pindah", "setuju", "kembali", "kumpul", "bicara", "tari", "terbang", "naik", "turun", "tinggal", "selesai",
 }
 
 
@@ -92,8 +92,8 @@ def _verba_transitif(item):
     if not isinstance(imbuhan, list):
         imbuhan = []
 
-    # Terbang dasar intransitif; sufiks -kan membentuk verba kausatif transitif.
-    if lemma == "terbang":
+    # Beberapa sufiks -kan mengubah valensi bentuk dasar intransitif.
+    if lemma in {"terbang", "tinggal", "selesai"}:
         return any(isinstance(aturan, str) and "sufiks -kan" in aturan for aturan in imbuhan)
 
     # Jumpa dasar dapat mengambil objek; bentuk ber- memakai konstruksi
@@ -265,6 +265,31 @@ def _parse_majemuk(items, tanda_akhir):
     }
 
 
+def _parse_eksistensial(items):
+    """Kenali konstruksi eksistensial terbatas 'ada + frasa nominal (+ K)'."""
+    if not items or _lemma(items[0]) != "ada" or _pos(items[0]) != "verba":
+        return None
+
+    nominal = _frasa_nominal(items, 1)
+    unsur = [_unsur("P", items[:1])]
+    if nominal is None:
+        return _hasil("sebagian", unsur=unsur, alasan="Predikat eksistensial 'ada' harus diikuti frasa nominal.")
+
+    akhir, bagian = nominal
+    unsur.append(_unsur("S", bagian))
+    if akhir == len(items):
+        return _hasil("cocok", "P-S", unsur, jenis="eksistensial")
+
+    keterangan = _frasa_keterangan(items, akhir)
+    if keterangan is not None:
+        akhir_k, bagian_k = keterangan
+        if akhir_k == len(items):
+            unsur.append(_unsur("K", bagian_k))
+            return _hasil("cocok", "P-S-K", unsur, jenis="eksistensial")
+
+    return _hasil("sebagian", unsur=unsur, alasan="Unsur setelah frasa nominal eksistensial belum didukung.", jenis="eksistensial")
+
+
 def _parse_pertanyaan_depan(items):
     """Kenali kata/frasa tanya awal yang diikuti klausa sederhana S-P."""
     if len(items) < 2:
@@ -352,6 +377,11 @@ def parse(hasil_morfologi):
             return _hasil("sebagian", alasan="Tanda baca di tengah kalimat belum didukung.")
         if _lemma(item) is None or _pos(item) == "unknown":
             return _hasil("sebagian", alasan=f"Token tidak dikenal: {_token(item)}.")
+
+    # Konstruksi eksistensial 'ada + FN (+ K)' berbeda dari S-P-O.
+    eksistensial = _parse_eksistensial(items)
+    if eksistensial is not None:
+        return eksistensial
 
     # Perintah dikenali dari tanda seru dan pola awal yang ditetapkan.
     perintah = _parse_perintah(items, tanda_akhir)
