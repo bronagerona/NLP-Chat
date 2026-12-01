@@ -559,8 +559,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 8.2.2 Audit prasyarat runtime dan dependensi.
     - Kriteria: versi Python, dependensi eksternal, struktur repository, dan file kamus yang dibutuhkan dicatat berdasarkan CI/kode; jangan mengarang kebutuhan paket.
     - Bukti: CI menggunakan Python 3.12; import runtime hanya standard library dan modul internal; `data/kamus.json` wajib; tidak ada requirements.txt/pyproject.toml. Panduan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.2; rekap bagian 8.2.2. Versi Python perangkat Termux belum diverifikasi.
-  - [ ] 8.2.3 Dokumentasikan langkah persiapan, mulai, reset, dan berhenti.
+  - [x] 8.2.3 Dokumentasikan langkah persiapan, mulai, reset, dan berhenti.
     - Kriteria: perintah Termux dapat diikuti tanpa mengedit kode; perilaku reset/keluar dan penanganan EOF/interrupt dijelaskan.
+    - Bukti: runbook memuat clone/update fast-forward, verifikasi commit, runner `python -m src.chat_interface`, reset/keluar/Ctrl+C/EOF, input kosong, serta pembedaan pesan kontrol dan dialog karakter. Panduan: [PANDUAN_UJI_TERMUX_V2.md](PANDUAN_UJI_TERMUX_V2.md), bagian 8.2.3; rekap bagian 8.2.3. Belum dieksekusi pada perangkat Termux.
   - [ ] 8.2.4 Dokumentasikan gerbang CI, pencatatan sesi, dan batas perangkat.
     - Kriteria: hanya commit dengan CI kode sukses yang diuji; versi commit/perangkat/Python dan hasil aktual dicatat; Termux tidak digunakan untuk perbaikan.
   - [ ] 8.2.5 Verifikasi runbook terhadap antarmuka dan tes yang tersedia.
