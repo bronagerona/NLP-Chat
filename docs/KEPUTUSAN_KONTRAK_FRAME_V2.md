@@ -1,5 +1,10 @@
 # Keputusan Kontrak Frame Semantik v2
 
+## Addendum sumber makna leksikal — 2026-12-01
+
+Makna utama predikat tidak lagi berasal dari dataset semantik terpisah. `data/kamus.json` adalah sumber tunggal yang memuat lemma, satu POS, dan satu string `makna` untuk setiap entri. Semantic Interpreter membaca gloss dari entri kamus yang sama; tidak ada resolver atau fallback dataset leksikal terpisah. Predicate tetap boleh menyimpan `sense_status=selected|undetermined` dan `sense_gloss` sebagai hasil frame, tetapi `sense_id` berbasis dataset terpisah tidak diperlukan dan harus ditinjau/dihapus pada migrasi 3.5.7. Satu lemma tidak memiliki sense kedua atau ambiguitas antar-sense. Lexical Admission wajib mengisi makna dalam entri yang sama. Tidak ada kewajiban verifikasi KBBI/sumber eksternal. KB/Retrieval tetap terisolasi.
+
+
 ## Addendum kontrak makna utama — 2026-12-01
 
 Koreksi ini mengesampingkan field dan contoh sense lama yang mengizinkan multi-sense:
