@@ -38,8 +38,8 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
     masalah_umum = []
     if data_calon.get("jumlah") != len(daftar):
         masalah_umum.append("Nilai jumlah tidak sama dengan banyaknya item calon_lema.")
-    if data_calon.get("status") != "calon":
-        masalah_umum.append("Field status harus bernilai calon.")
+    if data_calon.get("status") not in {"calon", "diterima_terintegrasi"}:
+        masalah_umum.append("Field status harus bernilai calon atau diterima_terintegrasi.")
 
     hasil, seen = [], set()
     for nomor, item in enumerate(daftar, start=1):
@@ -48,20 +48,24 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
         pos = item.get("pos") if isinstance(item, dict) else None
         if not isinstance(item, dict):
             alasan.append("Item harus berupa object.")
+        sudah_terintegrasi = False
         if not isinstance(lema, str) or not LEMA_VALID.fullmatch(lema):
             alasan.append("Lema harus satu token huruf kecil a-z.")
         else:
             if lema in kamus:
-                alasan.append("Lema sudah ada di kamus utama.")
+                if kamus[lema] == pos:
+                    sudah_terintegrasi = True
+                else:
+                    alasan.append("Lema sudah ada di kamus utama dengan POS berbeda.")
             if lema in seen:
                 alasan.append("Lema duplikat di dalam daftar calon.")
             seen.add(lema)
         if not isinstance(pos, str) or pos not in POS_VALID:
             alasan.append("POS harus tepat satu string dari 12 kategori proyek.")
 
-        status = "DITOLAK" if alasan else "PERLU_TINJAUAN"
+        status = "DITOLAK" if alasan else ("SUDAH_TERINTEGRASI" if sudah_terintegrasi else "PERLU_TINJAUAN")
         if not alasan:
-            alasan.append("Lolos pemeriksaan format dan konflik otomatis; status lema dasar, makna, POS kanonis, frekuensi, kebutuhan uji, dan dampak modul perlu penilaian linguistik.")
+            alasan.append("Sudah ada di kamus utama dengan POS yang sama." if sudah_terintegrasi else "Lolos pemeriksaan format dan konflik otomatis; menunggu tinjauan linguistik batch.")
         hasil.append({"nomor":nomor,"lema":lema,"pos":pos,"status":status,"alasan":alasan})
 
     if masalah_umum:
@@ -71,13 +75,15 @@ def evaluasi_calon(data_calon: Any, kamus: Any) -> dict[str, Any]:
 
     ditolak = sum(x["status"] == "DITOLAK" for x in hasil)
     perlu = sum(x["status"] == "PERLU_TINJAUAN" for x in hasil)
+    terintegrasi = sum(x["status"] == "SUDAH_TERINTEGRASI" for x in hasil)
     distribusi = dict(sorted(Counter(x["pos"] for x in hasil if x["pos"] in POS_VALID).items()))
-    status_total = "DITOLAK" if ditolak or masalah_umum else ("PERLU_TINJAUAN" if perlu else "KOSONG")
+    status_total = "DITOLAK" if ditolak or masalah_umum else ("TERINTEGRASI" if terintegrasi == len(hasil) and hasil else ("PERLU_TINJAUAN" if perlu else "KOSONG"))
     return {
         "status":status_total,
         "jumlah_diperiksa":len(hasil),
         "jumlah_ditolak":ditolak,
         "jumlah_perlu_tinjauan":perlu,
+        "jumlah_sudah_terintegrasi":terintegrasi,
         "distribusi_pos":distribusi,
         "ringkasan":masalah_umum or ["Tidak ada konflik struktural/duplikasi yang ditemukan."],
         "hasil":hasil,
@@ -92,6 +98,7 @@ def buat_laporan_markdown(laporan: dict[str, Any]) -> str:
         f"- **Diperiksa:** {laporan.get('jumlah_diperiksa',0)}",
         f"- **Ditolak otomatis:** {laporan.get('jumlah_ditolak',0)}",
         f"- **Perlu tinjauan manusia:** {laporan.get('jumlah_perlu_tinjauan',0)}",
+        f"- **Sudah terintegrasi:** {laporan.get('jumlah_sudah_terintegrasi',0)}",
         "", "## Distribusi POS", "",
         "| POS | Jumlah |", "|---|---:|"
     ]
