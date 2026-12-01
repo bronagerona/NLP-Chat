@@ -4,6 +4,8 @@ import json
 import unittest
 from pathlib import Path
 
+from src.chatbot import Chatbot
+
 
 ROOT = Path(__file__).resolve().parents[1]
 KORPUS_PATH = ROOT / "tests" / "data" / "percakapan_bebas.json"
@@ -35,6 +37,17 @@ class FreeConversationCorpusTests(unittest.TestCase):
                 semua_teks.append(pesan["teks"])
 
         self.assertEqual(len(semua_teks), len(set(semua_teks)))
+
+    def test_variasi_kalimat_dalam_korpus_diproses_pipeline(self):
+        for percakapan in self.korpus["sesi"]:
+            bot = Chatbot()
+            for nomor, pesan in enumerate(percakapan["giliran"], start=1):
+                with self.subTest(sesi=percakapan["id"], giliran=nomor):
+                    hasil = bot.kirim(pesan["teks"])
+                    self.assertEqual(hasil["parser"], pesan["parser"])
+                    self.assertEqual(hasil["semantik"], pesan["semantik"])
+                    self.assertTrue(hasil["respons"].strip())
+
 
 
 if __name__ == "__main__":
