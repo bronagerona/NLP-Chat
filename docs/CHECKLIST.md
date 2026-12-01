@@ -131,15 +131,15 @@ Bangun aturan morfologi secara bertahap.
 
 ## Tahap 7 — Grammar Rules
 
-Fondasi fungsi sintaksis, pola deklaratif dasar, petunjuk POS, urutan unsur, dan batas awal telah didokumentasikan di `docs/GRAMMAR_RULES.md`. Ini belum merupakan implementasi grammar/parser.
+Spesifikasi fungsi sintaksis, pola deklaratif dasar, negasi, pertanyaan, perintah, konjungsi, dan contoh batas dukungan telah didokumentasikan di `docs/GRAMMAR_RULES.md`. Ini belum merupakan implementasi grammar/parser.
 
 - [x] Tetapkan simbol atau label untuk fungsi sintaksis: S (Subjek), P (Predikat), O (Objek), Pel (Pelengkap), dan K (Keterangan).
 - [x] Definisikan pola kalimat dasar yang akan didukung.
 - [x] Mulai dari pola sederhana seperti S-P, S-P-O, dan S-P-K.
 - [x] Tetapkan aturan urutan kata dan kecocokan kategori.
-- [ ] Tentukan aturan untuk negasi, pertanyaan, perintah, dan penghubung antarklausa.
+- [x] Tentukan aturan untuk negasi, pertanyaan, perintah, dan penghubung antarklausa.
 - [x] Catat batasan aturan dan contoh yang tidak didukung.
-- [ ] Buat contoh kalimat benar dan salah untuk setiap pola.
+- [x] Buat contoh kalimat yang sesuai dan di luar cakupan untuk setiap pola.
 
 **Kriteria selesai:** kumpulan aturan tata bahasa terdokumentasi dan memiliki contoh uji.
 
