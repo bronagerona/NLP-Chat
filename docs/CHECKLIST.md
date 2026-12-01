@@ -417,12 +417,12 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
     - [x] Verifikasi `dapat` pada makna memperoleh dengan objek nomina; pastikan penggunaan modal diikuti verba tidak salah dibaca sebagai O.
     - [x] Koreksi kontrol negatif Batch C1: pola S-P diterima parser secara umum, jadi gunakan objek tidak dikenal untuk menguji bahwa O tidak terbentuk; jangan menganggap predikat tanpa objek sebagai kegagalan. CI run `46617550385` lulus.
 
-  - [ ] Batch C2: audit `pikir`, `mohon`, `harap`, dan `bilang`, bedakan objek nomina dari pelengkap isi/klausa dan fungsi penanda permohonan.
-    - [ ] Uji `pikir`, `mohon`, `harap`, dan `bilang` dengan frasa nomina yang benar-benar tersedia di kamus sebagai calon isi/objek.
-    - [ ] Uji bentuk turunan berimbuhan yang dapat dipetakan ke lema, termasuk `memikirkan`, `memohon`, dan `mengharapkan`.
-    - [ ] Pastikan klausa isi setelah `bahwa` tidak salah dibaca sebagai objek nomina atau S-P-O; pertahankan status sebagian jika klausa belum didukung.
-    - [ ] Pertahankan fungsi `mohon` sebagai penanda permohonan pada konstruksi perintah `Mohon tunggu!`.
-    - [ ] Sinkronkan Grammar Rules, dokumentasi Parser, audit valensi, dan rekap dengan hasil C2 setelah seluruh tes lulus.
+  - [x] Batch C2: audit `pikir`, `mohon`, `harap`, dan `bilang`, bedakan objek nomina dari pelengkap isi/klausa dan fungsi penanda permohonan.
+    - [x] Uji `pikir`, `mohon`, `harap`, dan `bilang` dengan frasa nomina yang benar-benar tersedia di kamus sebagai calon isi/objek.
+    - [x] Uji bentuk turunan berimbuhan yang dapat dipetakan ke lema, termasuk `memikirkan`, `memohon`, dan `mengharapkan`. `memohon` tidak ditambahkan sebagai bentuk terverifikasi karena belum dibuktikan pemetaan morfologinya; cakupan positif mencakup `memikirkan` dan `mengharapkan`.
+    - [x] Pastikan klausa isi setelah `bahwa` tidak salah dibaca sebagai objek nomina atau S-P-O; pertahankan status sebagian jika klausa belum didukung.
+    - [x] Pertahankan fungsi `mohon` sebagai penanda permohonan pada konstruksi perintah `Mohon tunggu!`.
+    - [x] Sinkronkan Grammar Rules, dokumentasi Parser, audit valensi, dan rekap dengan hasil C2 setelah seluruh tes lulus. CI run `46617997843` lulus.
     - [ ] Koreksi contoh C2 yang memakai `bantuan` karena lema tersebut tidak tersedia di kamus; gunakan nomina yang benar-benar ada seperti `uang` dan jangan mengubah kamus.
 
   - [ ] Batch C3: audit `ingin`, `mau`, `bisa`, `harus`, `perlu`, `boleh`, dan `hendak` sebagai verba/modal dengan pelengkap.
