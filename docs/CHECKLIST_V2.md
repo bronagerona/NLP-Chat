@@ -303,12 +303,12 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 4.3.3 Dokumentasikan hasil evaluasi, batas runtime, dan bukti CI.
     - Kriteria terpenuhi: laporan membedakan hasil unit Dialog Manager, Parser/Semantic Interpreter, dan pipeline; seluruh skenario 4.3 memiliki hasil aktual atau dinyatakan belum didukung; kamus tetap 550 lemma/12 POS. Laporan: `docs/EVALUASI_RUJUKAN_JAMAK_V2.md`; rekap: `docs/REKAP_PENGUJIAN_V2.md`. CI dokumentasi: [46706706708](https://github.com/bronagerona/NLP-Chat/actions/runs/46706706708) dan [46706744315](https://github.com/bronagerona/NLP-Chat/actions/runs/46706744315) — completed/success.
   - Kriteria induk: konteks lama tidak menimpa pertanyaan/kalimat lengkap atau topik baru; koreksi dengan entitas eksplisit memperbarui kandidat; pertanyaan eliptis hanya mewarisi konteks yang jelas dari giliran sebelumnya. Jika ada lebih dari satu entitas eksplisit atau beberapa kemungkinan referen, jangan memilih satu secara otomatis; status tetap belum ditentukan. Struktur banyak entitas di luar dukungan Parser dicatat sebagai batas, bukan diatasi dengan tebakan.
-- [ ] 4.4 Uji kesinambungan dan isolasi konteks antar-giliran/antar-sesi.
-  - [ ] 4.4.1 Audit perilaku aktual dan petakan celah uji untuk reset, sesi baru, pesan unknown/parsial, dan referen ambigu.
+- [x] 4.4 Uji kesinambungan dan isolasi konteks antar-giliran/antar-sesi.
+  - [x] 4.4.1 Audit perilaku aktual dan petakan celah uji untuk reset, sesi baru, pesan unknown/parsial, dan referen ambigu.
     - Kriteria: setiap kondisi ditelusuri pada alur Dialog Manager dan Chatbot; pisahkan perilaku yang sudah terbukti dari yang belum diuji; jangan mengubah aturan konteks atau menambah mekanisme kandidat.
-  - [ ] 4.4.2 Tambahkan regresi integrasi untuk kesinambungan dan isolasi konteks.
+  - [x] 4.4.2 Tambahkan regresi integrasi untuk kesinambungan dan isolasi konteks.
     - Kriteria: konteks yang valid berlanjut hanya pada giliran yang didukung; reset dan objek sesi baru tidak mewarisi riwayat/topik/referen; pesan unknown/parsial dan referen ambigu tidak mempertahankan referen/topik lama secara keliru; tidak ada referen yang ditebak.
-  - [ ] 4.4.3 Jalankan regresi penuh, audit perubahan, dan dokumentasikan hasil serta batasnya.
+  - [x] 4.4.3 Jalankan regresi penuh, audit perubahan, dan dokumentasikan hasil serta batasnya.
     - Kriteria: tes terkait dan seluruh suite lulus di GitHub Actions; kamus tetap 550 lemma/12 POS; laporan menyertakan skenario, hasil aktual, commit, dan link CI.
   - Kriteria induk: reset, sesi baru, pesan unknown/parsial, dan referen ambigu tidak menyebabkan kebocoran konteks.
 
