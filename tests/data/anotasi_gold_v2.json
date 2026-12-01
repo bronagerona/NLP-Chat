@@ -12,7 +12,7 @@
     "semantic_roles": "Taksonomi peran telah disahkan, tetapi label tetap null/status undetermined sampai ada sense verified dan bukti predikat-konstruksi-frasa-konteks yang memadai.",
     "response": "Kriteria semantik dan batas isi, bukan teks jawaban baku.",
     "syntax_semantics": "Fungsi sintaksis dicatat terpisah; predikat harus ditandai sebagai P. Penanda negasi bukan bagian dari lema/predikat leksikal.",
-    "frame_target": "target_frame_v2 mengikuti spesifikasi normatif frame v2; parser_observation mencatat bukti Parser v1. expected dipertahankan sebagai proyeksi anotasi pra-kontrak untuk kompatibilitas historis dan bukan target frame normatif."
+    "frame_target": "target_frame_v2 mengikuti spesifikasi normatif; parser_observation hanya menyatakan bukti yang diverifikasi; record perluasan yang belum diverifikasi tidak membuat klaim fungsi sintaksis; expected historis hanya dipertahankan pada enam record 2.1."
   },
   "records": [
     {
@@ -192,7 +192,12 @@
         ],
         "reference_expectation": "not_required",
         "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
-      }
+      },
+      "response_criteria": [
+        "tidak_menambahkan_objek_yang_tidak_disebutkan",
+        "tidak_mengubah_pelaku_atau_predikat",
+        "tidak_menyatakan_fakta_dunia_luar"
+      ]
     },
     {
       "id": "gold_002",
@@ -414,7 +419,12 @@
         ],
         "reference_expectation": "not_required",
         "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
-      }
+      },
+      "response_criteria": [
+        "mempertahankan_bahwa_aku_membaca_buku",
+        "tidak_menyamakan_fungsi_O_dengan_peran_semantik_secara_otomatis",
+        "tidak_menambahkan_waktu_lokasi_atau_alasan"
+      ]
     },
     {
       "id": "gold_003",
@@ -659,7 +669,12 @@
         ],
         "reference_expectation": "not_required",
         "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
-      }
+      },
+      "response_criteria": [
+        "mempertahankan_polaritas_negatif",
+        "tidak_mengubah_tidak_minum_menjadi_minum",
+        "tidak_mengarang_alasan_penolakan"
+      ]
     },
     {
       "id": "gold_004",
@@ -747,7 +762,12 @@
       "context_target_v2": {
         "reference_expectation": "not_required",
         "runtime_context_note": "Tidak memerlukan resolusi lintas giliran."
-      }
+      },
+      "response_criteria": [
+        "mengakui_batas_pemahaman_token_mayur",
+        "tidak_mengklaim_objek_teridentifikasi",
+        "tidak_menebak_definisi_mayur"
+      ]
     },
     {
       "id": "gold_005",
@@ -938,7 +958,12 @@
           }
         ],
         "runtime_context_note": "Resolusi merupakan target gold bila riwayat diputar berurutan; belum diuji sebagai eksekusi runtime pada tes integritas dataset."
-      }
+      },
+      "response_criteria": [
+        "jika_referensi_dipakai_harus_ke_Anak",
+        "tidak_menambahkan_entitas_baru",
+        "jangan_menyatakan_referensi_pasti_jika_state_konteks_tidak_mendukung"
+      ]
     },
     {
       "id": "gold_006",
@@ -1147,7 +1172,12 @@
           }
         ],
         "runtime_context_note": "Target gold ambigu; Dialog Manager v1 saat ini tidak mempertahankan kandidat setelah giliran dengan S dan O eksplisit, sehingga state runtime diperkirakan unresolved, bukan ambiguous. Ini hasil inspeksi kode, bukan eksekusi tes konteks record ini."
-      }
+      },
+      "response_criteria": [
+        "tidak_memilih_Anak_atau_ibu_tanpa_bukti",
+        "meminta_klarifikasi_bila_referen_dibutuhkan",
+        "tidak_menciptakan_referen_baru"
+      ]
     },
     {
       "id": "gold_007",
@@ -1157,35 +1187,6 @@
         "Anak makan."
       ],
       "text": "Di rumah dia tidur.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "resolved",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak",
-              "source_history_turn": 1
-            }
-          ],
-          "topic_predicate_lemma": [
-            "tidur"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_predikat_tidur",
-          "rujukan_dia_hanya_ke_Anak_jika_konteks_mendukung",
-          "mempertahankan_keterangan_di_rumah",
-          "tidak_menambah_fakta"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -1334,7 +1335,13 @@
           "tidur"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_predikat_tidur",
+        "rujukan_dia_hanya_ke_Anak_jika_konteks_mendukung",
+        "mempertahankan_keterangan_di_rumah",
+        "tidak_menambah_fakta"
+      ]
     },
     {
       "id": "gold_008",
@@ -1344,27 +1351,6 @@
         "Aku baca buku."
       ],
       "text": "Kamu baca apa?",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "topic_predicate_lemma": [
-            "baca"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_pertanyaan_tentang_objek_baca",
-          "tidak_mengarang_objek_jawaban",
-          "tidak_mengubah_pertanyaan_menjadi_pernyataan"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -1508,7 +1494,12 @@
           "baca"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_pertanyaan_tentang_objek_baca",
+        "tidak_mengarang_objek_jawaban",
+        "tidak_mengubah_pertanyaan_menjadi_pernyataan"
+      ]
     },
     {
       "id": "gold_009",
@@ -1516,27 +1507,6 @@
       "turn_id": 1,
       "history": [],
       "text": "Aku makan nasi.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "topic_predicate_lemma": [
-            "makan"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_predikat_dan_argumen",
-          "tidak_menambah_alasan_atau_waktu",
-          "tidak_menyimpulkan_fakta_lain"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -1680,7 +1650,12 @@
           "makan"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_predikat_dan_argumen",
+        "tidak_menambah_alasan_atau_waktu",
+        "tidak_menyimpulkan_fakta_lain"
+      ]
     },
     {
       "id": "gold_010",
@@ -1691,29 +1666,6 @@
         "Aku tidak minum air."
       ],
       "text": "Aku tidak makan, tetapi dia tidur.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "unresolved",
-          "topic_predicate_lemma": [
-            "makan",
-            "tidur"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_negasi_pada_klausa_pertama",
-          "mempertahankan_relasi_pertentangan",
-          "tidak_memaksakan_referen_dia",
-          "tidak_menggabungkan_kedua_predikat"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -1926,7 +1878,13 @@
           "tidur"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_negasi_pada_klausa_pertama",
+        "mempertahankan_relasi_pertentangan",
+        "tidak_memaksakan_referen_dia",
+        "tidak_menggabungkan_kedua_predikat"
+      ]
     },
     {
       "id": "gold_011",
@@ -1934,24 +1892,6 @@
       "turn_id": 1,
       "history": [],
       "text": "Tolong baca buku!",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required"
-        },
-        "response_criteria": [
-          "mempertahankan_fungsi_permintaan",
-          "mempertahankan_predikat_baca_dan_objek_buku",
-          "tidak_menciptakan_pelaku_eksplisit"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -2065,7 +2005,12 @@
       "context_target_v2": {
         "reference_expectation": "not_required"
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_fungsi_permintaan",
+        "mempertahankan_predikat_baca_dan_objek_buku",
+        "tidak_menciptakan_pelaku_eksplisit"
+      ]
     },
     {
       "id": "gold_012",
@@ -2073,27 +2018,6 @@
       "turn_id": 1,
       "history": [],
       "text": "Anak makan nasi.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "topic_predicate_lemma": [
-            "makan"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_predikat_dan_argumen",
-          "tidak_mengubah_nasi_menjadi_objek_lain",
-          "tidak_menambah_fakta"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -2237,7 +2161,12 @@
           "makan"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_predikat_dan_argumen",
+        "tidak_mengubah_nasi_menjadi_objek_lain",
+        "tidak_menambah_fakta"
+      ]
     },
     {
       "id": "gold_013",
@@ -2247,27 +2176,6 @@
         "Anak makan nasi."
       ],
       "text": "Aku setuju.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "topic_predicate_lemma": [
-            "setuju"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_tindakan_setuju",
-          "tidak_mengarang_hal_yang_disetujui",
-          "tidak_menganggap_konteks_lama_sebagai_objek_eksplisit"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -2382,7 +2290,12 @@
           "setuju"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_tindakan_setuju",
+        "tidak_mengarang_hal_yang_disetujui",
+        "tidak_menganggap_konteks_lama_sebagai_objek_eksplisit"
+      ]
     },
     {
       "id": "gold_014",
@@ -2390,34 +2303,6 @@
       "turn_id": 1,
       "history": [],
       "text": "Anak melihat ibu.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak"
-            },
-            {
-              "entity_id": "e2",
-              "surface": "ibu"
-            }
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_kedua_entitas",
-          "tidak_menetapkan_peran_semantik_hanya_dari_S_dan_O",
-          "menyediakan_dua_kandidat_bagi_rujukan_lanjutan"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -2568,7 +2453,12 @@
           }
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_kedua_entitas",
+        "tidak_menetapkan_peran_semantik_hanya_dari_S_dan_O",
+        "menyediakan_dua_kandidat_bagi_rujukan_lanjutan"
+      ]
     },
     {
       "id": "gold_015",
@@ -2579,34 +2469,6 @@
         "Dia tidur."
       ],
       "text": "Dia datang.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "resolved",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak",
-              "source_history_turn": 1
-            }
-          ],
-          "topic_predicate_lemma": [
-            "datang"
-          ]
-        },
-        "response_criteria": [
-          "rantai_rujukan_tetap_ke_Anak_jika_konteks_mendukung",
-          "tidak_menciptakan_entitas_baru",
-          "mempertahankan_predikat_datang"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -2728,7 +2590,12 @@
           "datang"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "rantai_rujukan_tetap_ke_Anak_jika_konteks_mendukung",
+        "tidak_menciptakan_entitas_baru",
+        "mempertahankan_predikat_datang"
+      ]
     },
     {
       "id": "gold_016",
@@ -2738,25 +2605,6 @@
         "Anak makan."
       ],
       "text": "Terima kasih.",
-      "expected": {
-        "parser_status": "tidak_cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "tidak_tersedia",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "topic_predicate_lemma": []
-        },
-        "response_criteria": [
-          "tidak_mengarang_klausa_atau_predikat",
-          "mengakui_ujaran_tanggapan_jika_tidak_dianalisis",
-          "tidak_mewariskan_rujukan_lama_tanpa_bukti"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -2795,7 +2643,12 @@
         "reference_expectation": "not_required",
         "topic_predicate_lemma": []
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "tidak_mengarang_klausa_atau_predikat",
+        "mengakui_ujaran_tanggapan_jika_tidak_dianalisis",
+        "tidak_mewariskan_rujukan_lama_tanpa_bukti"
+      ]
     },
     {
       "id": "gold_017",
@@ -2805,27 +2658,6 @@
         "Anak makan."
       ],
       "text": "Mengapa kamu tidur?",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "topic_predicate_lemma": [
-            "tidur"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_target_pertanyaan_alasan",
-          "tidak_mengubah_topik_menjadi_makan_dari_giliran_sebelumnya",
-          "tidak_mengarang_alasan_tidur"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -2965,7 +2797,12 @@
           "tidur"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_target_pertanyaan_alasan",
+        "tidak_mengubah_topik_menjadi_makan_dari_giliran_sebelumnya",
+        "tidak_mengarang_alasan_tidur"
+      ]
     },
     {
       "id": "gold_018",
@@ -2976,27 +2813,6 @@
         "Mengapa kamu tidur?"
       ],
       "text": "Kenapa kamu datang?",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "not_required",
-          "topic_predicate_lemma": [
-            "datang"
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_topik_baru_datang",
-          "mempertahankan_target_pertanyaan_alasan",
-          "tidak_mengarang_alasan_datang"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -3136,7 +2952,12 @@
           "datang"
         ]
       },
-      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+      "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser.",
+      "response_criteria": [
+        "mempertahankan_topik_baru_datang",
+        "mempertahankan_target_pertanyaan_alasan",
+        "tidak_mengarang_alasan_datang"
+      ]
     },
     {
       "id": "gold_019",
@@ -3144,31 +2965,6 @@
       "turn_id": 1,
       "history": [],
       "text": "Anak makan.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "explicit",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak",
-              "source_history_turn": 1
-            }
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_predikat_dan_subjek_eksplisit",
-          "tidak_menambah_fakta",
-          "menyediakan_konteks_awal_sesi"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -3288,7 +3084,12 @@
         ],
         "runtime_context_note": "Pernyataan dasar pembuka rantai rujukan."
       },
-      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
+      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks.",
+      "response_criteria": [
+        "mempertahankan_predikat_dan_subjek_eksplisit",
+        "tidak_menambah_fakta",
+        "menyediakan_konteks_awal_sesi"
+      ]
     },
     {
       "id": "gold_020",
@@ -3296,31 +3097,6 @@
       "turn_id": 1,
       "history": [],
       "text": "Anak makan.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "explicit",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak",
-              "source_history_turn": 1
-            }
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_predikat_dan_subjek_eksplisit",
-          "tidak_menambah_fakta",
-          "menyediakan_konteks_awal_sesi"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -3440,7 +3216,12 @@
         ],
         "runtime_context_note": "Pernyataan sebelum pesan perantara."
       },
-      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
+      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks.",
+      "response_criteria": [
+        "mempertahankan_predikat_dan_subjek_eksplisit",
+        "tidak_menambah_fakta",
+        "menyediakan_konteks_awal_sesi"
+      ]
     },
     {
       "id": "gold_021",
@@ -3451,26 +3232,6 @@
         "Terima kasih."
       ],
       "text": "Dia tidur.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "unresolved",
-          "entities": [],
-          "runtime_context_note": "Pesan Terima kasih memutus kandidat rujukan aktif; Dia tidak boleh otomatis dihubungkan kembali ke Anak."
-        },
-        "response_criteria": [
-          "tidak_mewariskan_referen_melewati_pesan_perantara",
-          "tidak_menciptakan_entitas_baru",
-          "meminta_klarifikasi_jika_referen_diperlukan"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -3589,7 +3350,12 @@
         "entities": [],
         "runtime_context_note": "Pesan Terima kasih memutus kandidat rujukan aktif; Dia tidak boleh otomatis dihubungkan kembali ke Anak."
       },
-      "annotation_note": "Keluaran Parser berstatus cocok menurut korpus; target rujukan tetap unresolved karena pesan perantara memutus konteks."
+      "annotation_note": "Keluaran Parser berstatus cocok menurut korpus; target rujukan tetap unresolved karena pesan perantara memutus konteks.",
+      "response_criteria": [
+        "tidak_mewariskan_referen_melewati_pesan_perantara",
+        "tidak_menciptakan_entitas_baru",
+        "meminta_klarifikasi_jika_referen_diperlukan"
+      ]
     },
     {
       "id": "gold_022",
@@ -3597,31 +3363,6 @@
       "turn_id": 1,
       "history": [],
       "text": "Anak makan.",
-      "expected": {
-        "parser_status": "cocok",
-        "syntax": {
-          "clauses": []
-        },
-        "semantic": {
-          "status": "lengkap",
-          "clauses": []
-        },
-        "context": {
-          "reference_expectation": "explicit",
-          "entities": [
-            {
-              "entity_id": "e1",
-              "surface": "Anak",
-              "source_history_turn": 1
-            }
-          ]
-        },
-        "response_criteria": [
-          "mempertahankan_predikat_dan_subjek_eksplisit",
-          "tidak_menambah_fakta",
-          "menyediakan_konteks_awal_sesi"
-        ]
-      },
       "review_status": "ditinjau_2_2",
       "parser_observation": {
         "contract": "Parser v1",
@@ -3741,7 +3482,12 @@
         ],
         "runtime_context_note": "Pernyataan sebelum pertanyaan lengkap yang mengganti topik."
       },
-      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
+      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks.",
+      "response_criteria": [
+        "mempertahankan_predikat_dan_subjek_eksplisit",
+        "tidak_menambah_fakta",
+        "menyediakan_konteks_awal_sesi"
+      ]
     }
   ],
   "review_notes": [
