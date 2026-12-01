@@ -91,7 +91,7 @@ def _klarifikasi(makna):
     return "Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?"
 
 
-def _bentuk_klausa(makna, kapital_pelaku=True):
+def _bentuk_klausa(makna, kapital_pelaku=True, variasi_realisasi=0):
     """Realisasikan satu frame klausa dari peran semantik yang tersedia."""
     if not isinstance(makna, Mapping):
         return None
@@ -107,11 +107,15 @@ def _bentuk_klausa(makna, kapital_pelaku=True):
     analisis_predikat = makna.get("predikat")
     negasi = analisis_predikat.get("negasi", []) if isinstance(analisis_predikat, Mapping) else []
     negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
-    bagian = pelaku + negasi + predikat + objek + pelengkap + keterangan
+    bagian_utama = pelaku + negasi + predikat + objek + pelengkap
+    if variasi_realisasi == 1 and keterangan:
+        keterangan_depan = _kapitalisasi_peran(keterangan, True)
+        return " ".join(keterangan_depan) + ", " + " ".join(bagian_utama)
+    bagian = bagian_utama + keterangan
     return " ".join(bagian) if bagian else None
 
 
-def _bentuk_hubungan_antarklausa(makna):
+def _bentuk_hubungan_antarklausa(makna, variasi_realisasi=0):
     """Gabungkan dua klausa memakai konjungsi dan relasi dari frame semantik."""
     hubungan = makna.get("hubungan")
     if not isinstance(hubungan, list) or len(hubungan) != 2:
@@ -134,10 +138,12 @@ def _bentuk_hubungan_antarklausa(makna):
 
     bersyarat = konjungsi in {"jika", "kalau"}
     klausa_awal = _bentuk_klausa(
-        hubungan[0].get("makna"), kapital_pelaku=not bersyarat
+        hubungan[0].get("makna"), kapital_pelaku=not bersyarat,
+        variasi_realisasi=variasi_realisasi,
     )
     klausa_akhir = _bentuk_klausa(
-        hubungan[1].get("makna"), kapital_pelaku=False
+        hubungan[1].get("makna"), kapital_pelaku=False,
+        variasi_realisasi=variasi_realisasi,
     )
     if not klausa_awal or not klausa_akhir:
         return None
@@ -146,12 +152,12 @@ def _bentuk_hubungan_antarklausa(makna):
     return klausa_awal + " " + konjungsi + " " + klausa_akhir
 
 
-def _bentuk_isi(makna, konteks_terkait=None):
+def _bentuk_isi(makna, konteks_terkait=None, variasi_realisasi=0):
     if not isinstance(makna, Mapping):
         return None
     jenis = makna.get("jenis")
     if jenis == "hubungan_antarklausa":
-        gabungan = _bentuk_hubungan_antarklausa(makna)
+        gabungan = _bentuk_hubungan_antarklausa(makna, variasi_realisasi)
         return (
             "Saya menangkap informasi berikut: " + gabungan + "."
             if gabungan else None
@@ -184,15 +190,16 @@ def _bentuk_isi(makna, konteks_terkait=None):
         if isinstance(analisis_predikat, Mapping) else []
     )
     negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
-    bagian = pelaku + negasi + predikat + objek + pelengkap + keterangan
-    if not bagian:
+    kalimat = _bentuk_klausa(makna, variasi_realisasi=variasi_realisasi)
+    if not kalimat:
         return None
-    kalimat = " ".join(bagian)
     if jenis == "perintah":
         # Fungsi perintah berasal dari frame semantik, bukan label intent.
         # Ujaran dibentuk dari unsur yang benar-benar tersedia; tidak memilih
         # kalimat siap pakai berdasarkan jenis perintah.
-        klausa = _bentuk_klausa(makna, kapital_pelaku=False)
+        klausa = _bentuk_klausa(
+            makna, kapital_pelaku=False, variasi_realisasi=variasi_realisasi
+        )
         return klausa + "." if klausa else None
     polaritas = (makna.get("predikat") or {}).get("polaritas")
     if polaritas == "negatif":
@@ -224,7 +231,9 @@ def _fungsi_ujaran(makna):
     return None
 
 
-def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
+def buat_respons(
+    hasil_intent, hasil_semantik=None, hasil_dialog=None, variasi_realisasi=0
+):
     """Bentuk respons dari frame semantik; intent hanya metadata fungsi ujaran.
 
     Sapaan tetap diizinkan khusus sebagai pembuka. Selain itu, isi respons
@@ -232,6 +241,8 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
     Modul ini tidak mengakses Knowledge Base atau retrieval.
     """
     _validasi(hasil_intent, hasil_semantik, hasil_dialog)
+    if type(variasi_realisasi) is not int or variasi_realisasi not in (0, 1):
+        raise ValueError("Variasi realisasi harus berupa integer 0 atau 1.")
     intent = hasil_intent["intent"]
 
     if intent == "sapaan":
@@ -276,7 +287,7 @@ def buat_respons(hasil_intent, hasil_semantik=None, hasil_dialog=None):
             status = "perlu_klarifikasi"
             alasan = "Frame semantik belum lengkap."
         else:
-            teks = _bentuk_isi(makna, konteks)
+            teks = _bentuk_isi(makna, konteks, variasi_realisasi)
             if teks is None:
                 teks = _klarifikasi(makna)
                 status = "perlu_klarifikasi"
