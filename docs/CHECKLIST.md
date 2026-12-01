@@ -435,6 +435,11 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
     - [x] Koreksi regresi test umum verba belum terklasifikasi agar tujuh verba modal yang kini ditangani melalui aturan pelengkap khusus tidak lagi dianggap kandidat tanpa klasifikasi; pertahankan pemeriksaan bahwa verba lain tetap tidak otomatis menerima O.
     - Kriteria penerimaan: ketujuh lema diuji; dukungan parsial dinyatakan jujur; unknown tidak dilewati; tidak ada O palsu; kamus tetap 550 lema dan POS tidak berubah.
   - [ ] Batch C4: tinjau ulang `hirup` hanya jika tersedia nomina objek kamus yang sesuai; jika tidak, pertahankan status ditunda tanpa mengubah kamus.
+    - [ ] Audit seluruh nomina kamus untuk kandidat objek yang wajar; prioritaskan `angin` dan `air`, dan jelaskan batas makna/contoh.
+    - [ ] Uji pemetaan morfologi `menghirup` ke lemma `hirup` melalui pipeline, tanpa menambah lema atau aturan morfologi khusus yang belum terbukti.
+    - [ ] Uji kalimat positif dengan objek nomina kamus dan kontrol negatif dengan objek unknown serta pola tanpa objek; jangan menyamakan S-P dengan bukti transitif.
+    - [ ] Tambahkan `hirup` ke daftar transitif hanya jika morfologi dan S-P-O terbukti pada contoh yang wajar; jika tidak, dokumentasikan alasan penundaan.
+    - Kriteria penerimaan: keputusan didukung hasil CI; tidak ada O palsu; kamus tetap 550 lema dan POS tidak berubah.
   - Kriteria: setiap keputusan dibuktikan lewat pipeline dan kontrol negatif; pola eksistensial/modal/pelengkap tidak dipaksa menjadi S-P-O; kandidat tanpa bukti tetap ditunda; kamus tidak berubah.
 
 
