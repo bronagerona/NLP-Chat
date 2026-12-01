@@ -1102,3 +1102,13 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Unknown/false positive dibedakan dari kekurangan lemma: `meninggal` tetap unknown untuk mencegah `tinggal`; `tarik` dan `urus` tidak tersedia di kamus; bentuk palsu tetap unknown. Kamus tidak diubah.
 - Audit tidak mengubah runtime, kamus, maupun KB/Retrieval. Tes unit bukan skor kualitas morfologi korpus.
 - Kriteria 6.2.4 terpenuhi sebagai inventaris cakupan dan gap; seluruh induk 6.2 dapat ditutup setelah CI dokumentasi sukses.
+
+
+## Verifikasi struktur Parser pada 16 record perluasan — 6.3.1 (2026-12-02)
+
+- Audit 6.1 menemukan 16 record korpus belum memiliki assertion struktur Parser rinci. Frame sintaksis V2 pada record tersebut ditinjau terhadap teks dan dibandingkan dengan keluaran aktual Parser.
+- Tes baru: `tests/test_parser_frame_alignment.py`. Tes memeriksa 16 record yang sebelumnya belum diverifikasi, termasuk jumlah klausa, fungsi sintaksis, rentang permukaan unsur, dan keberadaan lemma predikat dalam unsur Parser.
+- Kasus negasi dan penanda ujaran seperti `tidak` dan `tolong` dipertahankan sebagai bagian rentang P di Parser; lemma predikat tetap diverifikasi sebagai komponen di dalam rentang itu. Fragmen `Terima kasih.` dipertahankan sebagai `tidak_cocok` tanpa klausa rekaan.
+- Satu percobaan awal tes menemukan tiga ketidaksesuaian pada cara assertion membandingkan penanda/lemma predikat dan representasi klausa kosong; assertion diperbaiki agar mengikuti kontrak Parser tanpa mengubah runtime atau anotasi target.
+- CI final: [46762202424](https://github.com/bronagerona/NLP-Chat/actions/runs/46762202424) — completed/success. Validasi kamus tetap 550 lemma/12 POS.
+- Batas: tes ini memverifikasi keselarasan sintaksis target frame dengan Parser pada 16 record tersebut; bukan pengukuran akurasi sintaksis independen atau gold final. Status dataset tetap draf. Tidak ada perubahan Parser, Morphological Analyzer, kamus, KB, atau Retrieval.
