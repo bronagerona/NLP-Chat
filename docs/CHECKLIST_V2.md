@@ -135,7 +135,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI kode: [46666665163](https://github.com/bronagerona/NLP-Chat/actions/runs/46666665163) — 362 tes lulus, 0 gagal, 0 skip; validasi leksikon 550 lema/12 POS sukses.
   - Kriteria induk terpenuhi: klausa tidak diratakan; relasi tetap terarah dan dapat ditelusuri; metadata yang hilang tidak direka; kontrak Parser top-level tetap kompatibel.
 - [ ] 3.5 Implementasikan penanganan multi-sense dan data semantik leksikal setelah skema disetujui.
-  - Kriteria: sense dipilih hanya dengan bukti; lebih dari satu kandidat atau data kosong tetap ambigu/tidak diketahui.
+  - [ ] 3.5.1 Audit struktur repository, sumber POS kanonis, kontrak skema normatif, dan batas integrasi multi-sense.
+    - Kriteria: audit memeriksa kamus, validator, modul frame, tes, dan workflow aktual; lokasi data/schema ditetapkan tanpa mengubah runtime atau kamus; aturan pemilihan sense dibatasi pada bukti yang tersedia.
+  - [ ] 3.5.2 Implementasikan dataset semantik leksikal terpisah beserta validator skema dan integritas.
+    - Kriteria: dataset memakai schema_version 1, lexeme/sense/source IDs stabil, status verifikasi resmi, dan referensi lemma/POS yang harus cocok persis dengan kamus; verified wajib memiliki gloss dan evidence valid; referensi rusak, duplikasi, enum salah, dan struktur invalid ditolak; dataset awal tidak mengarang sense.
+  - [ ] 3.5.3 Implementasikan keputusan multi-sense yang konservatif dan terisolasi dari runtime.
+    - Kriteria: hanya sense verified yang dapat menjadi kandidat; satu kandidat kompatibel dapat dipilih hanya bila bukti eksplisit cukup; beberapa kandidat tetap ambiguous; tidak ada kandidat verified tetap undetermined; kandidat yang tidak cocok lemma/POS atau tidak punya bukti ditolak; tidak menambah argumen, fakta, atau fallback KB.
+  - Kriteria induk: data semantik leksikal terpisah dari data/kamus.json dan Knowledge Base; tidak ada lema/POS baru; tidak ada perubahan runtime percakapan; seluruh keputusan sense dapat ditelusuri ke sumber/bukti dan tidak ada makna yang dikarang.
 - [ ] 3.6 Tambahkan uji positif, negatif, parsial, unknown, ambigu, dan regresi untuk perubahan Semantic Interpreter.
   - Kriteria: evaluasi gold dan seluruh regresi terkait lulus.
 
