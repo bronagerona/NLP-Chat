@@ -116,6 +116,9 @@ Bangun aturan morfologi secara bertahap.
 - [x] Buat unit test untuk kata dasar, prefiks, sufiks, konfiks, kombinasi imbuhan, peluluhan awal, tanda baca, dan kata yang tidak dikenal.
 - [x] Uji seluruh 500 entri kamus agar tidak salah dipotong sebagai bentuk berimbuhan.
 - [x] Uji kata mandiri yang bentuknya menyerupai kata berimbuhan dan bentuk palsu yang tidak boleh ditebak.
+- [x] Kenali proklitik `ku-` dan `kau-` jika sisa bentuk dapat diverifikasi ke kamus.
+- [x] Kenali enklitik `-ku`, `-mu`, dan `-nya` pada kata dasar maupun bentuk berimbuhan yang didukung.
+- [x] Uji bentuk klitik palsu agar tidak dipaksakan menjadi lemma.
 
 **Kriteria selesai:** cakupan imbuhan awal dapat memetakan bentuk yang didukung ke lemma kamus secara teruji. **Status: reduplikasi penuh identik dan pola morfofonemik nasal yang diuji telah diimplementasikan. Bentuk ulang berbeda, perubahan bunyi di luar cakupan aturan, serta pola yang memerlukan konteks leksikal tetap dinyatakan belum didukung; tidak ditebak.**
 
