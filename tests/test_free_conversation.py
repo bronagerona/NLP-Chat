@@ -86,7 +86,7 @@ class FreeConversationCorpusTests(unittest.TestCase):
         sela = bot_putus.kirim(sesi_putus["giliran"][1]["teks"])
         self.assertEqual(sela["parser"], "cocok")
         self.assertEqual(sela["semantik"], "lengkap")
-        self.assertEqual(sela["intent"], "tanggapan_sosial")
+        self.assertEqual(sela["intent"], "fragmen_sosial")
         self.assertIsNone(sela["respons"])
         akhir = bot_putus.kirim(sesi_putus["giliran"][2]["teks"])
         self.assertIn("Dia tidur", akhir["respons"])
