@@ -972,5 +972,27 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["unsur"][2]["lemma"], ["baca"])
 
 
+    def test_hirup_transitif_dengan_objek_nomina_kamus(self):
+        for teks in ("Aku hirup angin.", "Aku menghirup angin."):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], ["hirup"])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+                self.assertEqual(hasil["unsur"][2]["lemma"], ["angin"])
+
+    def test_hirup_tidak_menerima_objek_unknown(self):
+        hasil = self.analisis("Aku menghirup xyz.")
+        self.assertEqual(hasil["status"], "sebagian")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
+    def test_hirup_tanpa_objek_tetap_hanya_pola_sp(self):
+        hasil = self.analisis("Aku menghirup.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
+
 if __name__ == "__main__":
     unittest.main()
