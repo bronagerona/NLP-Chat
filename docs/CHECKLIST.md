@@ -399,9 +399,12 @@ Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yan
   - [x] Pastikan setiap klasifikasi valensi ditopang contoh positif dan kontrol negatif; jangan menyamakan S-P yang diterima parser dengan bukti ambitransitif tanpa analisis leksikal.
   - Hasil Batch A: 16 dari 17 kandidat dapat menerima objek pada contoh pipeline dan ditambahkan ke daftar parser. `hirup` ditunda karena nomina objek yang cocok belum tersedia di kamus. Penerimaan S-P tidak dipakai untuk klaim ambitransitif.
   - Kriteria: hanya lemma yang lulus pengujian positif/negatif ditambahkan ke daftar eksplisit Parser; kandidat yang tidak terbukti tetap ditunda; tidak ada perubahan kamus.
-- [ ] Koreksi ekspektasi uji morfologi Batch B agar menerima label aturan gabungan prefiks dan sufiks yang memang dikembalikan analyzer; tidak mengubah aturan morfologi.
-- [ ] **Audit Batch B kandidat `terbang` dan `jumpa`.** Uji bentuk dasar dan bentuk turunan/berimbuhan untuk membedakan valensi lema dasar dari perubahan valensi akibat derivasi.
+- [x] Koreksi ekspektasi uji morfologi Batch B agar menerima label aturan gabungan prefiks dan sufiks yang memang dikembalikan analyzer; tidak mengubah aturan morfologi. CI ulang run `46615365929` lulus.
+- [x] **Audit Batch B kandidat `terbang` dan `jumpa`.** Uji bentuk dasar dan bentuk turunan/berimbuhan untuk membedakan valensi lema dasar dari perubahan valensi akibat derivasi.
+  - Hasil: `terbang` membentuk S-P pada bentuk dasar, tetapi `menerbangkan` dipetakan ke lemma `terbang` dan belum dapat membentuk O karena parser belum menangani perubahan valensi oleh `-kan`. `berjumpa dengan teman` membentuk S-P-K, sedangkan `jumpa teman` belum didukung sebagai O. Keduanya ditunda dari daftar valensi sederhana; perlu audit khusus valensi turunan dan variasi leksikal.
   - Kriteria: uji S-P, frasa preposisional, objek langsung, dan bentuk turunan seperti `menerbangkan`/`berjumpa`; jangan masukkan ke daftar intransitif jika pola turunan mengubah valensi atau bukti masih ambigu. Catat batas dukungan dan pertahankan kamus.
+- [ ] **Audit perubahan valensi akibat derivasi imbuhan.** Telaah pola yang mengubah valensi lema dasar, termasuk `terbang` → `menerbangkan` dan `jumpa`/`berjumpa`; tentukan representasi valensi berbasis bentuk turunan agar satu lema tidak dipaksa memiliki satu valensi untuk semua bentuk.
+  - Kriteria: uji positif/negatif pada Morphological Analyzer dan Parser, bedakan valensi lema dasar dari valensi hasil derivasi, dan jangan mengubah kamus.
 
   
 **Kriteria selesai tahap audit:** laporan audit memuat daftar verba, alasan klasifikasi sementara, kekurangan bukti, serta usulan urutan implementasi. Audit tidak mengubah kamus, parser, atau aturan NLP.
