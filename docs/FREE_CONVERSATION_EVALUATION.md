@@ -30,3 +30,8 @@ Korpus hanya memakai pola dan kosakata yang memang tersedia pada cakupan saat in
 ## Eksekusi korpus
 
 Setiap sesi dijalankan berurutan melalui `Chatbot` dengan satu konteks sesi. Test memeriksa status parser dan semantik per giliran sesuai korpus serta memastikan respons terbentuk. Ini belum menilai secara penuh ketepatan respons atau kesinambungan konteks; penilaian tersebut dicatat sebagai pekerjaan terpisah di Tahap 17.
+
+
+## Pengujian isi respons
+
+Test perilaku percakapan memeriksa bahwa respons memuat isi semantik untuk pernyataan dan tanggapan, mempertahankan topik pada pertanyaan lanjutan tanpa mengarang fakta, mempertahankan penanda negasi, merealisasikan permintaan, serta meminta klarifikasi untuk masukan parsial. Penanda negasi sederhana dipertahankan secara eksplisit pada teks hasil generator.
