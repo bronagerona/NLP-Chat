@@ -94,6 +94,7 @@ def _unsur(fungsi, items):
         "fungsi": fungsi,
         "kata": [_token(item) for item in items],
         "lemma": [_lemma(item) for item in items],
+        "pos": [_pos(item) for item in items],
     }
 
 
