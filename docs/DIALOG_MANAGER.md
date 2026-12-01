@@ -15,20 +15,21 @@ Konteks menyimpan nomor giliran, maksimal 10 pesan terakhir, rujukan nominal akt
 ## Aturan konteks
 
 1. Giliran bertambah satu untuk setiap pesan yang diproses, termasuk pesan tanpa hasil semantik.
-2. Subjek nominal eksplisit menjadi kandidat rujukan aktif untuk giliran berikutnya.
+2. Subjek nominal eksplisit menjadi kandidat rujukan aktif untuk giliran berikutnya. Kandidat diperbarui pada setiap giliran, bukan disimpan tanpa batas.
 3. Subjek pronominal seperti `dia` hanya dihubungkan ke subjek nominal eksplisit dari giliran sebelumnya jika tidak ada entitas nominal lain yang juga disebut sebagai objek. Jika subjek dan objek sama-sama eksplisit, kandidat rujukan dianggap ambigu dan tidak diselesaikan. Tanpa acuan tunggal yang jelas, status tetap belum ditentukan.
 4. Objek pronominal tidak dipetakan otomatis ke subjek sebelumnya karena hubungan itu belum cukup aman.
 5. Pertanyaan lanjutan dengan intent `pertanyaan` menerima `konteks_terkait` berisi topik predikat dan pelaku nominal yang tersedia dari giliran sebelumnya; ini hanya konteks rujukan, bukan jawaban otomatis.
 6. Status semantik `sebagian` ditandai `perlu_klarifikasi`; modul tidak membuat pertanyaan klarifikasi dalam bentuk teks.
 7. Hasil semantik yang tidak tersedia tidak diubah menjadi makna tebakan.
-8. Riwayat dibatasi 10 giliran untuk mencegah konteks tumbuh tanpa batas. Reset memulai sesi baru.
+8. Referen pronominal tidak melompati giliran tanpa subjek pendukung. Jika subjek pronominal berhasil diselesaikan, referennya diperbarui sebagai konteks giliran saat ini sehingga rantai pronomina yang jelas dapat berlanjut. Pertanyaan eliptis seperti `Kenapa?` boleh memakai konteks tepat sebelumnya; pesan tanpa makna lain memutus rujukan aktif.
+9. Riwayat dibatasi 10 giliran untuk mencegah konteks tumbuh tanpa batas. Reset memulai sesi baru.
 
 ## Batas dukungan
 
 - Konteks bersifat lokal pada sesi dan hanya bertahan selama pemanggil mempertahankan objek konteks.
 - Belum ada penyimpanan permanen, multi-pengguna, resolusi pronomina jamak, atau penalaran referen kompleks.
 - Jika subjek dan objek nominal sama-sama eksplisit pada giliran sebelumnya, modul mengosongkan rujukan aktif; pronomina pada giliran berikutnya dibiarkan belum ditentukan. Jika dua kandidat acuan atau hubungan semantiknya ambigu, modul tidak menebak.
-- Pertanyaan lanjutan belum diubah menjadi jawaban; modul hanya melampirkan topik dan pelaku sebelumnya sebagai konteks terkait.
+- Pertanyaan lanjutan belum diubah menjadi jawaban; modul hanya melampirkan topik dan pelaku sebelumnya sebagai konteks terkait. Pertanyaan eliptis satu giliran dapat mempertahankan referen untuk konteks pertanyaan, tetapi pesan tanpa makna yang bukan pertanyaan memutus rujukan aktif.
 - Response Generator belum diimplementasikan.
 
 ## Pengujian
