@@ -294,7 +294,8 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI kode: [46697757244](https://github.com/bronagerona/NLP-Chat/actions/runs/46697757244) — completed/success; 392 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
   - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Resolusi rujukan subjek dan objek dengan kandidat tunggal — 4.2”.
 - [ ] 4.3 Evaluasi rujukan jamak, banyak entitas, pergantian topik, koreksi, dan elipsis.
-  - Kriteria: konteks lama tidak menimpa pertanyaan lengkap atau topik baru; tidak ada referen yang dikarang.
+  - Kriteria: konteks lama tidak menimpa pertanyaan/kalimat lengkap atau topik baru; koreksi dengan entitas eksplisit memperbarui kandidat; pertanyaan eliptis hanya mewarisi konteks yang jelas dari giliran sebelumnya.
+  - Jika ada lebih dari satu entitas eksplisit atau beberapa kemungkinan referen, jangan memilih satu secara otomatis; status tetap belum ditentukan. Struktur banyak entitas di luar dukungan Parser dicatat sebagai batas, bukan diatasi dengan tebakan.
 - [ ] 4.4 Uji kesinambungan dan isolasi konteks antar-giliran/antar-sesi.
   - Kriteria: reset, sesi baru, pesan unknown/parsial, dan referen ambigu tidak menyebabkan kebocoran konteks.
 
