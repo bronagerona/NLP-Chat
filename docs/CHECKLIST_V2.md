@@ -64,7 +64,19 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - CI kode: [46649087994](https://github.com/bronagerona/NLP-Chat/actions/runs/46649087994) — 340 tes lulus, 0 gagal, 0 skip; validasi leksikon lulus.
   - Batas: belum ada anotasi independen dua anotator/inter-annotator agreement; dataset tetap draf, belum gold final; 16 record perluasan belum diverifikasi struktur Parser secara rinci; tidak ada skor kualitas.
 - [ ] 2.4 Tetapkan baseline penilaian terpisah untuk Parser, frame semantik, konteks/rujukan, dan kesetiaan respons.
-  - Kriteria: metrik dan aturan penilaian dapat diulang; tidak menggabungkan semuanya menjadi satu skor yang menutupi kegagalan.
+  - [ ] 2.4.1 Tetapkan unit evaluasi, penyebut, status dapat dinilai/tidak dapat dinilai, dan identitas snapshot baseline.
+    - Kriteria: setiap metrik memiliki unit, denominator, aturan pencocokan, perlakuan unknown/parsial/ambigu, dan bukti sumber yang dapat diulang.
+  - [ ] 2.4.2 Tetapkan baseline Parser dari record yang benar-benar diverifikasi.
+    - Kriteria: struktur dan status dibandingkan hanya pada record dengan bukti Parser; record yang belum diverifikasi dikecualikan secara eksplisit, bukan dianggap lulus/gagal.
+  - [ ] 2.4.3 Tetapkan baseline frame semantik dengan batas kompatibilitas v1/v2.
+    - Kriteria: akurasi hanya dihitung bila keluaran aktual dan target memakai kontrak sebanding; gap field v1 terhadap v2 dilaporkan sebagai coverage/gap, bukan akurasi semantik.
+  - [ ] 2.4.4 Tetapkan baseline konteks dan rujukan.
+    - Kriteria: kasus resolved, ambiguous, unresolved, dan not_required memiliki aturan skor terpisah; hanya replay/hasil runtime yang benar-benar tersedia boleh dihitung.
+  - [ ] 2.4.5 Tetapkan baseline kesetiaan respons.
+    - Kriteria: kriteria isi didukung frame/konteks, tidak menambah fakta/referen, mempertahankan negasi/modalitas/relasi; respons yang belum dievaluasi ditandai belum terukur.
+  - [ ] 2.4.6 Susun laporan baseline empat dimensi dan batas evaluasi.
+    - Kriteria: Parser, frame semantik, konteks/rujukan, dan respons dilaporkan terpisah; tidak ada skor gabungan; setiap angka punya kasus dinilai/penyebut dan sumber bukti.
+  - Kriteria induk: metrik dan aturan penilaian dapat diulang; tidak menggabungkan semuanya menjadi satu skor yang menutupi kegagalan.
 - [ ] 2.5 Hubungkan dataset gold ke pengujian/evaluasi yang sesuai dan laporkan hasil awal.
   - Kriteria: tes integritas data dibedakan dari skor kualitas; laporan menyebut cakupan, hasil, dan keterbatasan secara jujur.
 
@@ -109,6 +121,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kriteria: inventaris mencakup frasa nomina kompleks, pewatas, numeralia, preposisi, inversi, klausa bertingkat, pasif, pertanyaan, elipsis, dan fragmen.
 - [ ] 6.2 Audit kegagalan morfologi dan pisahkan masalah afiksasi/alomorf/peluluhan/klitik/reduplikasi dari lema yang benar-benar tidak ada.
   - Kriteria: setiap kasus memiliki bentuk permukaan, kandidat lema/POS, keluaran aktual, dan alasan kegagalan.
+  - [ ] 6.2.1 Perbaiki analisis bentuk `memakan` yang salah memilih lema `akan`.
+    - Urutan wajib: tambahkan tes regresi yang gagal terlebih dahulu untuk memastikan `memakan` menghasilkan lemma `makan` (POS `verba`); verifikasi kegagalan pada CI; baru audit urutan kandidat prefiks `mem-`, implementasikan perbaikan, dan jalankan tes positif serta kontrol regresi.
+    - Kriteria: tes sebelum perbaikan membuktikan bug; setelah perbaikan lemma/POS benar; kasus morfologi terkait tetap lulus; kamus tidak berubah.
 - [ ] 6.3 Prioritaskan dan implementasikan perbaikan Parser/Morfologi satu kelompok kasus pada satu waktu.
   - Kriteria: contoh positif, kontrol negatif/false positive, unknown, dan regresi tersedia; hasil parsial tetap dipertahankan bila bukti tidak cukup.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
