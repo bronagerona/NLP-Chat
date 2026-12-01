@@ -143,3 +143,14 @@ Contoh memakai konteks sehari-hari dan tetap mengikuti POS tunggal dalam kamus.
 Contoh menggambarkan kegiatan rumah, sekolah, pekerjaan, dan interaksi sehari-hari.
 
 **Status batch 7E:** 30 contoh ditambahkan. Total cakupan saat ini: 390 kata unik dari 500.
+
+
+## Batch 7F — verba (kata kerja), bagian 6
+
+**Cakupan:** 15 kata terakhir dari kelompok verba.
+
+`menjaga`, `mengingatkan`, `menjelaskan`, `berbicara`, `menjawab`, `membaca`, `menulis`, `menggambar`, `menghitung`, `memilih`, `memutuskan`, `berharap`, `merasa`, `tertarik`, dan `tersenyum`.
+
+Contoh memakai situasi sehari-hari di rumah, sekolah, dan lingkungan sekitar.
+
+**Status batch 7F:** 15 contoh ditambahkan. Total cakupan saat ini: 405 kata unik dari 500.
