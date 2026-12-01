@@ -19,6 +19,7 @@ Workflow menghasilkan tiga laporan sebagai artifact bernama laporan-lexicon-admi
 5. Calon tidak boleh sudah ada di kamus utama.
 6. Calon tidak boleh berulang di dalam daftar yang sama.
 7. Laporan menampilkan distribusi POS dan alasan status setiap lema.
+8. Pemeriksa heuristik menandai pola imbuhan produktif yang tampak, saat ini termasuk pola `me-...-kan`; peringatan bukan vonis otomatis dan tidak menggantikan penilaian linguistik.
 
 ## Pengujian integrasi batch
 Script `scripts/candidate_linguistic_integration.py` menggabungkan calon ke **salinan kamus di memori**, bukan ke file kamus utama, lalu menjalankan:
@@ -36,7 +37,7 @@ Pengujian morfologi batch ini memastikan pengenalan lema persis. Bentuk berimbuh
 - **DIKENALI_POLA_BELUM_DIDUKUNG** — parser mengenali token dan POS, tetapi pola sintaksisnya belum termasuk cakupan parser.
 - **GAGAL** — alat tidak mengenali lema/POS atau hasilnya tidak sesuai harapan.
 
-Lolos pengujian teknis **bukan** persetujuan linguistik final. Pengujian ini tidak membuktikan status lema dasar, makna, frekuensi/pemakaian, atau kebenaran POS kanonis. Hal tersebut tetap memerlukan keputusan linguistik sebelum penerimaan.
+Lolos pengujian teknis **bukan** persetujuan linguistik final. Heuristik bentuk turunan juga belum menyapu semua pola imbuhan atau kasus leksikalisasi; hasil negatif bukan bukti bahwa suatu calon pasti lema dasar. Contoh `melainkan` ditandai sebagai dugaan pola `me-...-kan` dengan dugaan dasar `lain` (belum ada di kamus), sehingga harus ditinjau dan tidak otomatis ditolak. `sekalipun` tidak cocok dengan heuristik khusus tersebut dan tetap memerlukan tinjauan mandiri. Pengujian ini tidak membuktikan status lema dasar, makna, frekuensi/pemakaian, atau kebenaran POS kanonis. Hal tersebut tetap memerlukan keputusan linguistik sebelum penerimaan.
 
 ## Menjalankan lokal
 ```bash
