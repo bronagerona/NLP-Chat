@@ -10,7 +10,7 @@ Keputusan pengguna terbaru mengesampingkan rancangan 3.5 yang menyimpan gloss di
 - Modul/schema/validator/dataset semantik terpisah belum dipensiunkan pada catatan ini; hal itu menjadi pekerjaan implementasi 3.5.7 setelah audit dependensi.
 - Checklist 3.5.6 kini khusus untuk finalisasi dokumentasi keputusan ini; 3.5.7 untuk migrasi dan perubahan Lexical Admission/runtime; 3.5.8 untuk melengkapi 550 makna di kamus.
 - Tidak ada perubahan runtime atau isi kamus pada tahap dokumentasi ini. Jumlah kamus tetap 550 lemma/12 POS. KB/Retrieval tetap di luar runtime.
-- Belum ada CI baru yang memverifikasi keputusan ini pada saat catatan ditulis.
+- GitHub Actions [46677242178](https://github.com/bronagerona/NLP-Chat/actions/runs/46677242178) — completed/success untuk commit `776ec16c4d7621835d606b6796ae99958b748dd7`; workflow pemeriksaan repo lulus. Ini verifikasi dokumentasi/checklist, bukan uji migrasi runtime atau validator kamus inline.
 
 ## Baseline dan hasil verifikasi pengembangan lanjutan
 
