@@ -99,6 +99,17 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ambil_makna_utama(data, "makan", "verba")
 
+    def test_schema_mengunci_satu_objek_sense_tanpa_array_atau_verifikasi(self):
+        schema = json.loads((ROOT / "schemas" / "semantik_leksikal_v2.schema.json").read_text(encoding="utf-8"))
+        lexeme = schema["$defs"]["lexeme"]
+        self.assertIn("sense", lexeme["required"])
+        self.assertNotIn("senses", lexeme["properties"])
+        self.assertNotIn("sources", schema["properties"])
+        self.assertEqual(schema["properties"]["schema_version"]["const"], 2)
+
+    def test_lookup_pos_tidak_kanonis_tidak_memilih_makna(self):
+        self.assertIsNone(ambil_makna_utama(self.valid, "makan", "nomina"))
+
 
 if __name__ == "__main__":
     unittest.main()
