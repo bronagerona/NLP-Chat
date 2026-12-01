@@ -134,6 +134,12 @@ Pertanyaan dengan kata/frasa tanya di awal dapat diikuti satu klausa sederhana S
 
 Kata tanya/frasa tanya awal direpresentasikan sebagai K, sedangkan unsur klausa inti tetap S dan P. Semantic Interpreter harus mempertahankan target pertanyaan yang spesifik. Klausa inti tanpa S atau P tidak boleh dinyatakan cocok penuh. Pertanyaan `berapa`, kata tanya di akhir, inversi, elipsis, dan bentuk bertingkat tetap di luar cakupan ini.
 
+### Pertanyaan jumlah dengan "berapa"
+
+Cakupan awal menerima kata tanya `berapa` sebagai penanda kuantitas pada frasa objek `berapa + nomina`, setelah predikat verba transitif, misalnya `Kamu punya berapa buku?`. Unsur kuantitatif mengisi posisi O pada pola S-P-O dan jenis kalimat ditandai `pertanyaan_jumlah`.
+
+Batas: nomina setelah `berapa` wajib dikenali; pola tanpa nomina (`Kamu punya berapa?`), frasa tanya tanpa klausa (`Berapa buku?`), kata tanya di awal, inversi, frasa satuan/nominal kompleks, serta verba yang tidak mendukung objek belum termasuk cakupan.
+
 ## 7. Aturan perintah
 
 Perintah sederhana tidak wajib memiliki S yang dinyatakan. Subjek orang kedua dapat tersirat dalam cakupan ini.
