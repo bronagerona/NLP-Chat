@@ -901,3 +901,14 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Setiap makna disimpan langsung di field `makna`; POS yang sudah ada tidak diubah.
 - Setelah batch: **530/550 makna terisi, 20 null**; kamus tetap **550 lemma/12 POS**.
 - GitHub Actions [46695678929](https://github.com/bronagerona/NLP-Chat/actions/runs/46695678929) — completed/success: **386 tes lulus, 0 gagal**; validasi kamus 550 lemma/12 POS.
+
+
+## Cakupan makna lengkap 550/550 — 3.5.8
+
+- Seluruh 550 lemma kini memiliki tepat satu makna utama nonkosong langsung pada field `makna` di `data/kamus.json`. Tidak ada `null` yang tersisa.
+- Seluruh 550 lemma, nilai POS, dan urutan entri dipertahankan; tepat tiga field per record tetap `lemma`, `pos`, dan `makna`; 12 kategori POS tetap terwakili.
+- Batch 11 mengisi 20 lemma terakhir: `unduh`, `unggah`, `periksa`, `rancang`, `susul`, `tukar`, `buru`, `panjat`, `gulung`, `selam`, `licin`, `tajam`, `tumpul`, `sibuk`, `ramah`, `kelak`, `barangkali`, `justru`, `melainkan`, dan `sekalipun`.
+- Tes cakupan penuh: `tests/test_main_dictionary_loader.py` memeriksa 550 makna nonkosong dan 0 null; seluruh batch terverifikasi berdasarkan indeks dan lemma masing-masing.
+- GitHub Actions [46696113362](https://github.com/bronagerona/NLP-Chat/actions/runs/46696113362) — completed/success pada commit `c04e4701d81f409499d04417dfaf70974b22d5e5`: **386 tes lulus, 0 gagal**; validasi kamus **550 lemma/12 POS**.
+- Tidak ada lemma/POS baru, sense kedua, field tambahan, dataset semantik terpisah, atau integrasi KB/Retrieval.
+- Dengan selesainya 3.5.8, cakupan makna kamus lengkap. Tahap ini tidak menyatakan chatbot sudah sepenuhnya mampu bercakap bebas; kemampuan tetap harus diukur lewat evaluasi pipeline dan percakapan.
