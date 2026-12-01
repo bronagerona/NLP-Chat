@@ -13,7 +13,7 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Workflow run | [46575260843](https://github.com/bronagerona/NLP-Chat/actions/runs/46575260843) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **172 lulus** |
+| Unit test | **173 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -30,7 +30,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 5 — Lexical Analyzer | Pencarian lemma/POS, kata tidak dikenal, dan tanda baca | `tests/test_lexical_analyzer.py` | **9** |
 | 6 — Morphological Analyzer | Imbuhan, morfofonemik, klitik, reduplikasi yang didukung, dan perlindungan lema kamus | `tests/test_morphological_analyzer.py` | **38** |
 | 7 — Grammar Rules | Belum memiliki file unit test mandiri; aturan grammar diuji saat parser diimplementasikan pada Tahap 8 | Dicakup oleh `tests/test_parser.py` (tidak dihitung dua kali) | **0 khusus** |
-| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **55** |
+| 8 — Parser | Pola sintaksis, fungsi S/P/O/Pel/K, negasi, pertanyaan, perintah, kalimat majemuk, valensi verba, posisi koma, dan audit seluruh daftar valensi | `tests/test_parser.py` | **56** |
 | 8 — Parser (uji pipeline) | Korpus kalimat yang dijalankan dari teks melalui pipeline lengkap hingga parser | `tests/test_pipeline_corpus.py` | **3** |
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
@@ -46,11 +46,11 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 5: 9
 - Tahap 6: 38
 - Tahap 7: 0 test method khusus
-- Tahap 8: 64 (55 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
+- Tahap 8: 65 (56 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
 - Tahap 9–15: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 15 = 172 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 38 + 64 + 15 = 173 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -68,7 +68,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_normalizer.py` | 4 | 10 |
 | `tests/test_lexical_analyzer.py` | 5 | 9 |
 | `tests/test_morphological_analyzer.py` | 6 | 38 |
-| `tests/test_parser.py` | 8 | 55 |
+| `tests/test_parser.py` | 8 | 56 |
 | `tests/test_pipeline_corpus.py` | 8 | 3 |
 | `tests/test_pipeline_integration.py` | 8 | 6 |
 | `tests/test_lexicon_admission.py` | Persiapan | 10 |
@@ -102,7 +102,7 @@ Snapshot CI 172 test yang lulus tidak berarti seluruh audit Tahap 8 selesai. Che
 
 - Audit valensi `nyanyi` ditunda karena lema objek alami `lagu` belum tersedia di kamus.
 - Audit valensi `main` ditunda karena lema objek alami `bola` belum tersedia; bentuk turunan `mempermainkan orang` belum cukup untuk menetapkan valensi lema dasar.
-- Audit valensi `parkir` masih direncanakan dan belum boleh dicatat sebagai selesai sebelum contoh yang sesuai diuji.
+- Audit valensi `parkir` telah selesai sebagai verba ambitransitif; tiga contoh pipeline mencakup pola S-P-O, S-P-K, dan bentuk berimbuhan `memarkir`.
 
 Pemeriksaan admission disederhanakan menjadi format, jumlah, POS, dan duplikasi. Kelayakan lema ditinjau manusia secara batch tanpa pencarian web rutin atau vonis heuristik. Kamus utama telah diperluas dari 500 menjadi 550 entri setelah persetujuan batch.
 
