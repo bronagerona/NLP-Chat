@@ -138,8 +138,9 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [x] 3.5.1 Audit implementasi multi-sense yang bertentangan dengan keputusan pengguna.
     - Kriteria terpenuhi: audit menemukan bahwa schema/data/validator/resolver/tes mengizinkan banyak sense per lexeme dan menguji status ambiguous; audit memastikan kamus sudah menetapkan tepat satu POS per lemma.
     - Bukti: commit implementasi 3.5 sebelumnya dan tes multi-sense yang sekarang akan diganti.
-  - [ ] 3.5.2 Revisi kebijakan dan kontrak data menjadi tepat satu sense utama per lemma.
+  - [x] 3.5.2 Revisi kebijakan dan kontrak data menjadi tepat satu sense utama per lemma.
     - Kriteria: dokumen kebijakan menyatakan satu record per lemma, satu POS dari kamus, tepat satu sense utama; pemilihan makna mengutamakan pemakaian umum dalam percakapan; tidak ada multi-sense/homonim per lemma; tidak mensyaratkan verifikasi KBBI; gloss merupakan rumusan internal yang jujur terhadap keterbatasannya.
+    - Bukti: `docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md` diperbarui; CI kode [46673529709](https://github.com/bronagerona/NLP-Chat/actions/runs/46673529709) — validator kamus, validator dataset lama, dan seluruh tes lulus. Ini memverifikasi regresi kode lama, belum mengesahkan schema baru.
   - [ ] 3.5.3 Ubah schema, dataset, dan validator untuk menegakkan satu sense per lemma.
     - Kriteria: setiap record lexeme memiliki satu objek sense tunggal (bukan array kandidat); validator menolak lemma duplikat, POS yang berbeda dari kamus, dan struktur dengan sense lebih dari satu; dataset tetap terpisah dari data/kamus.json.
   - [ ] 3.5.4 Sederhanakan pemilihan sense dan Semantic Interpreter agar tidak menghasilkan ambiguitas antar-sense.
