@@ -263,6 +263,39 @@ class SemanticFrameV2Tests(unittest.TestCase):
         self.assertEqual(frame["schema_version"], 2)
         self.assertNotIn("pelaku", frame["clauses"][0])
 
+    def test_frame_mengambil_makna_utama_langsung_tanpa_kandidat(self):
+        parser_result = parse_teks("Aku makan buku.", self.kamus)
+        dataset = {
+            "schema_version": 2,
+            "lexemes": [{
+                "lexeme_id": "makan#verba#1",
+                "lemma": "makan",
+                "pos": "verba",
+                "sense": {
+                    "sense_id": "makan#verba#1:s1",
+                    "gloss": "Memasukkan makanan ke dalam tubuh.",
+                    "semantic_class": [],
+                    "argument_frames": [],
+                    "usage_constraints": [],
+                    "lexical_relations": [],
+                    "examples": [],
+                },
+            }],
+        }
+        frame = interpretasi_frame_v2(parser_result, dataset_semantik=dataset)
+        predicate = frame["clauses"][0]["predicate"]
+        self.assertEqual(predicate["sense_id"], "makan#verba#1:s1")
+        self.assertEqual(predicate["sense_status"], "selected")
+        self.assertEqual(predicate["sense_gloss"], "Memasukkan makanan ke dalam tubuh.")
+        self.assertNotIn("sense_candidates", predicate)
+
+    def test_frame_tanpa_data_makna_tetap_undetermined_bukan_ambiguous(self):
+        frame = self.frame("Aku makan buku.")
+        predicate = frame["clauses"][0]["predicate"]
+        self.assertIsNone(predicate["sense_id"])
+        self.assertEqual(predicate["sense_status"], "undetermined")
+        self.assertNotIn("sense_candidates", predicate)
+
 
 if __name__ == "__main__":
     unittest.main()
