@@ -198,3 +198,18 @@ Perubahan:
 - Perubahan hanya dokumentasi; tidak mengubah kode runtime, kamus 550 lema, korpus, atau Knowledge Base. Jumlah test method tidak berubah dari baseline tercatat 333.
 
 **Verifikasi CI:** dokumentasi/regresi harus diperiksa pada workflow yang dipicu commit `efa33978387a1203f99d3b9fe3c1b78dae92e69c`. Hasil CI belum dicatat pada saat entri ini ditulis; jangan menganggapnya lulus sebelum workflow selesai.
+
+
+## Antrean kerja v2 — penyelesaian butir 1.1
+
+**Butir:** Audit ulang keluaran Parser dan Semantic Interpreter aktual serta inventaris field, transformasi, dan informasi yang hilang.
+
+**Artefak:** `docs/AUDIT_KONTRAK_FRAME_V2.md`.
+
+**Hasil:** audit baca-saja mencatat kontrak keluaran Parser (status, pola, jenis kalimat, unsur, alasan, suara opsional, struktur klausa majemuk), bentuk unsur sintaksis, frame Semantic Interpreter, pemetaan antar-modul, contoh perilaku yang sudah memiliki tes, serta 17 kelompok kehilangan/pencampuran/batas representasi.
+
+**Temuan utama:** fungsi sintaksis S/P/O/Pel/K/A tidak dipertahankan secara eksplisit dalam frame; S dipetakan menjadi pelaku dan O menjadi objek; pasif menukar S/A; sense leksikal, modalitas, aspek/waktu terstruktur, cakupan negasi, source span, identitas klausa, dan unresolved token belum tersedia secara memadai. Rujukan pronominal dan kategori mention berada pada objek yang sama. Klausa majemuk diinterpretasi ulang sebagai deklaratif.
+
+**Perubahan runtime/kamus:** tidak ada. **Test method baru:** 0. **Tes kualitas/akurasi baru:** 0. Audit menggunakan pembacaan implementasi dan tes perilaku yang sudah ada; tidak mengklaim skor kualitas.
+
+**Checklist:** butir 1.1 dicentang setelah artefak audit ditulis. Checkbox kosong pertama sekarang **1.2 — putuskan taksonomi peran semantik dan aturan pemetaan dari fungsi sintaksis**. Tidak ada butir di bawah 1.2 yang dikerjakan.
