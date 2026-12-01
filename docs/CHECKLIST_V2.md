@@ -217,8 +217,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 2 terisi serta jumlah total 130/420; CI memvalidasi 550 lemma/12 POS.
       - CI kode: [46692486159](https://github.com/bronagerona/NLP-Chat/actions/runs/46692486159) — completed/success; 386 tes lulus, 0 gagal.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 2 — 3.5.8.2”.
-    - [ ] 3.5.8.3 Isi makna untuk entri 131–180.
-      - Kriteria: 50 makna baru; total 180 terisi dan 370 null; tidak ada perubahan lemma/POS/order.
+    - [x] 3.5.8.3 Isi makna untuk entri 131–180.
+      - Kriteria terpenuhi: 50 makna baru; total 180 terisi dan 370 null; tidak ada perubahan lemma/POS/order.
+      - Tes: `tests/test_main_dictionary_loader.py` memastikan seluruh 50 lemma batch 3 terisi serta jumlah total 180/370; CI memvalidasi 550 lemma/12 POS.
+      - CI kode: [46692834090](https://github.com/bronagerona/NLP-Chat/actions/runs/46692834090) — completed/success; 386 tes lulus, 0 gagal.
+      - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pengisian makna batch 3 — 3.5.8.3”.
     - [ ] 3.5.8.4 Isi makna untuk entri 181–230.
       - Kriteria: 50 makna baru; total 230 terisi dan 320 null; tidak ada perubahan lemma/POS/order.
     - [ ] 3.5.8.5 Isi makna untuk entri 231–280.
