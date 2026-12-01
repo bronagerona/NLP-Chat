@@ -9,6 +9,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from src.dictionary_loader_v2 import (
+    KesalahanKamusKanonis,
+    muat_record_kamus,
+    proyeksi_lemma_pos,
+)
+
 POS_VALID = {
     "nomina",
     "verba",
@@ -88,16 +94,12 @@ def muat_dan_validasi(
     path: Path, minimal_kata: int = 500, jumlah_kata: int | None = None
 ) -> tuple[dict, list[str]]:
     try:
-        with path.open("r", encoding="utf-8") as file:
-            data = json.load(file, object_pairs_hook=_object_tanpa_duplikat)
-    except FileNotFoundError:
-        return {}, [f"File kamus tidak ditemukan: {path}"]
-    except json.JSONDecodeError as error:
-        return {}, [f"JSON tidak valid: {error}"]
-    except DuplicateKeyError as error:
+        records = muat_record_kamus(path)
+        data = proyeksi_lemma_pos(records)
+    except KesalahanKamusKanonis as error:
         return {}, [str(error)]
 
-    return data if isinstance(data, dict) else {}, validasi_data(data, minimal_kata, jumlah_kata)
+    return data, validasi_data(data, minimal_kata, jumlah_kata)
 
 
 def main() -> int:
