@@ -1149,3 +1149,14 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Tes: tests/test_social_fragment.py.
 - CI akhir: [46764138510](https://github.com/bronagerona/NLP-Chat/actions/runs/46764138510) — completed/success; 431 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
 - Batas: hanya dua konstruksi perpisahan tersebut yang dikenali; belum ada generalisasi ke semua ungkapan perpisahan dan tidak ada respons karakter yang dihasilkan.
+
+## Pewatas adjektiva terbatas pada frasa objek — 6.3.5 (2026-12-02)
+
+- Parser menambahkan helper khusus objek: satu adjektiva boleh mengikuti kepala nomina pada posisi O setelah verba transitif yang didukung. Cakupan tidak digeneralisasi ke semua frasa nominal atau posisi subjek.
+- Pola positif: "Aku beli buku baru." menghasilkan S-P-O dengan objek berisi lemma buku + baru; "Beli buku baru!" menghasilkan P-O dengan objek yang sama.
+- Semantic Interpreter mempertahankan kedua lemma dalam satu peran objek nominal; Response Generator merealisasikan seluruh frasa sebagai "buku baru".
+- Kontrol negatif: "Buku bagus." tetap S-P dengan bagus sebagai P; "Aku tidur baru." tetap parsial tanpa O; "Aku beli buku mayur." tetap parsial karena mayur unknown dan tidak dilewati.
+- Tes baru: tests/test_nominal_object_modifier.py. Regresi Parser dan pipeline lain tetap lulus.
+- CI akhir: [46764421382](https://github.com/bronagerona/NLP-Chat/actions/runs/46764421382) — completed/success; 438 tes lulus, 0 gagal; validasi kamus 550 lemma/12 POS lulus.
+- Tidak ada perubahan kamus, KB/Retrieval, bank dialog, atau template ujaran.
+- Batas: hanya satu adjektiva setelah nomina pada posisi objek/perintah transitif; pewatas bertingkat, lebih dari satu adjektiva, dan frasa nominal subjek belum didukung oleh perubahan ini.
