@@ -85,15 +85,15 @@ Checklist:
 
 ## Tahap 5 — Lexical Analyzer
 
-- [ ] Cari setiap token di kamus.
-- [ ] Kembalikan kata, lemma, dan satu POS yang ditetapkan.
-- [ ] Tandai token yang tidak ditemukan sebagai `unknown` atau status setara.
-- [ ] Bedakan tanda baca dari kata biasa.
-- [ ] Tentukan cara menangani kata asing dan nama diri.
-- [ ] Buat hasil analisis yang mudah dibaca modul selanjutnya.
-- [ ] Uji token yang ditemukan dan tidak ditemukan.
+- [x] Cari setiap token di kamus.
+- [x] Kembalikan kata, lemma, dan satu POS yang ditetapkan.
+- [x] Tandai token yang tidak ditemukan sebagai `unknown` atau status setara.
+- [x] Bedakan tanda baca dari kata biasa.
+- [x] Tentukan cara menangani kata asing dan nama diri: berstatus `unknown` kecuali tercatat di kamus.
+- [x] Buat hasil analisis yang mudah dibaca modul selanjutnya.
+- [x] Uji token yang ditemukan dan tidak ditemukan.
 
-**Kriteria selesai:** setiap token memperoleh hasil pencarian leksikal yang konsisten.
+**Kriteria selesai:** setiap token memperoleh hasil pencarian leksikal yang konsisten. **Status: implementasi dan unit test selesai; menunggu verifikasi CI.**
 
 ## Tahap 6 — Morphological Analyzer
 
