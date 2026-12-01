@@ -221,11 +221,13 @@ Implementasi awal tersedia di `src/intent_recognition.py`, dengan dokumentasi po
 - [x] Sediakan status `unknown` jika fungsi ujaran belum dapat dikenali.
 - [x] Uji contoh positif, negatif, prioritas pola, dan input tidak valid.
 - [x] Audit kategori intent sosial: `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak memberi informasi tambahan yang diperlukan untuk analisis semantik/konteks dan terutama melayani pemilihan template; putuskan untuk menghapusnya sebagai kategori intent tersendiri. `sapaan` dipertahankan khusus pembuka awal, sedangkan `pertanyaan`, `permintaan`, dan `unknown` dipertahankan sementara sebagai sinyal analisis. Implementasi penghapusan label lama dilakukan bersama refaktor Response Generator di Tahap 16.
-- [ ] Pastikan Response Generator tidak memilih respons berdasarkan pemetaan satu intent ke satu kalimat.
+- [x] Hapus kategori sosial `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` dari keluaran Intent Recognition; ungkapan tersebut tidak menjadi kategori intent tersendiri.
+- [x] Batasi intent `sapaan` pada pembuka sesi (giliran pertama); giliran berikutnya tidak diklasifikasikan sebagai sapaan pembuka.
+- [x] Uji kategori yang dipertahankan, pembatasan sapaan, fallback, prioritas pola, dan validasi input.
 
-**Hasil audit kategori (1 Desember 2026):** empat label sosial `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` diputuskan tidak dipertahankan sebagai kategori intent tersendiri karena saat ini terutama memicu template balasan. `sapaan` hanya dipertahankan untuk pembuka awal. `pertanyaan` dan `permintaan` dipertahankan sementara sebagai sinyal fungsi ujaran; `unknown` tetap menjadi status saat pola belum dikenali. Penghapusan label lama dari implementasi akan dilakukan bersama refaktor generator pada Tahap 16.
+**Hasil audit dan implementasi (1 Desember 2026):** kategori yang dipertahankan adalah `sapaan` (hanya giliran pembuka), `pertanyaan`, `permintaan`, dan `unknown`. Kategori sosial lain dihapus dari keluaran Intent Recognition. Pembuktian bahwa Response Generator tidak memilih balasan berdasarkan label intent merupakan tanggung jawab Tahap 12, sehingga tidak dijadikan prasyarat penyelesaian modul Intent Recognition.
 
-**Kriteria selesai:** pengenalan fungsi ujaran membantu analisis struktur dan tujuan pesan, tetapi tidak mengendalikan pemilihan dialog template. Audit kategori selesai; pembuktian bahwa intent tidak lagi menjadi kunci pemilihan respons tetap menunggu refaktor dan pengujian Tahap 16.
+**Kriteria selesai:** Intent Recognition menghasilkan sinyal fungsi ujaran yang terbatas dan teruji; sapaan hanya dikenali pada pembuka sesi; kategori sosial tidak menjadi label intent tersendiri; dan label intent tidak memuat teks atau aturan pemilihan balasan. Pengujian hubungan generator dengan intent menjadi kriteria Tahap 12.
 
 ## Tahap 11 — Dialog Manager
 
@@ -249,6 +251,7 @@ Implementasi awal tersedia di `src/response_generator.py`; dokumentasi cakupan a
 **Keputusan arsitektur:** pendekatan template respons per intent, pemilihan satu kalimat tetap, dan fallback dialog yang hanya bergantung pada label intent bukan target proyek. Implementasi lama boleh menjadi catatan historis, tetapi harus digantikan oleh generator yang menyusun ujaran baru dari representasi makna dan konteks yang tersedia.
 
 - [ ] Hapus pemetaan satu intent ke satu kalimat respons sebagai jalur utama.
+- [ ] Pastikan variasi masukan dengan label intent yang sama dapat menghasilkan respons berbeda berdasarkan frame semantik dan konteks, serta perubahan label intent saja tidak menentukan isi respons.
 - [ ] Hapus kumpulan template dialog untuk tujuh intent awal dan fallback berbentuk dialog baku.
 - [ ] Rancang representasi internal respons yang berangkat dari frame semantik, jenis ujaran, polaritas, peran, dan informasi yang benar-benar tersedia.
 - [ ] Susun respons secara komposisional dari unsur makna; jangan sekadar mengulang kalimat pengguna atau mengganti kata berdasarkan template.
