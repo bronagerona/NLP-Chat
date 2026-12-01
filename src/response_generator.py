@@ -78,15 +78,48 @@ def _frasa_keterangan(keterangan):
     return hasil
 
 
-def _klarifikasi(makna):
+def _klarifikasi(makna, konteks=None):
     if not isinstance(makna, Mapping):
         return "Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?"
+
+    if makna.get("jenis") == "pertanyaan":
+        target = str(makna.get("target_pertanyaan") or "informasi").replace("_", " ")
+        predikat = _frasa_predikat(makna.get("predikat"))
+        topik = " ".join(predikat)
+        if not topik and isinstance(konteks, Mapping):
+            topik_konteks = konteks.get("topik")
+            if isinstance(topik_konteks, list):
+                topik = " ".join(str(item) for item in topik_konteks)
+        if topik:
+            return (
+                "Informasi tentang " + target + " terkait " + topik
+                + " belum tersedia. Jawabannya tidak dapat dipastikan "
+                "dari konteks saat ini."
+            )
+        return (
+            "Pertanyaan tentang " + target
+            + " belum memiliki topik yang jelas. Sebutkan tindakan atau "
+            "keadaan yang dimaksud."
+        )
+
     kurang = []
     if not makna.get("pelaku"):
         kurang.append(_NAMA_PERAN["pelaku"])
     if not makna.get("predikat") or not _frasa_predikat(makna.get("predikat")):
         kurang.append(_NAMA_PERAN["predikat"])
     if kurang:
+        predikat = _frasa_predikat(makna.get("predikat"))
+        pelaku = _kata_peran(makna.get("pelaku"))
+        if "pelaku" in kurang and predikat:
+            return (
+                "Saya belum mengenali pelaku untuk tindakan "
+                + " ".join(predikat) + ". Siapa pelakunya?"
+            )
+        if "tindakan atau keadaan" in kurang and pelaku:
+            return (
+                "Saya belum mengenali tindakan atau keadaan untuk pelaku "
+                + " ".join(pelaku) + ". Tindakan atau keadaan apa yang dimaksud?"
+            )
         return "Saya belum mengenali " + " dan ".join(kurang) + ". Bisa jelaskan bagian itu?"
     return "Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?"
 
@@ -176,9 +209,10 @@ def _bentuk_isi(makna, konteks_terkait=None, variasi_realisasi=0):
         if not topik:
             return None
         return (
-            "Saya memahami bahwa pertanyaanmu meminta informasi tentang "
-            + str(target).replace("_", " ") + " terkait " + topik
-            + ", tetapi informasi untuk menjawabnya belum tersedia."
+            "Informasi tentang " + str(target).replace("_", " ")
+            + " terkait " + topik
+            + " belum tersedia. Jawabannya tidak dapat dipastikan "
+            "dari konteks saat ini."
         )
 
     if not predikat:
@@ -283,13 +317,13 @@ def buat_respons(
             )
             and not pertanyaan_eliptis_terkonteks
         ):
-            teks = _klarifikasi(makna)
+            teks = _klarifikasi(makna, konteks)
             status = "perlu_klarifikasi"
             alasan = "Frame semantik belum lengkap."
         else:
             teks = _bentuk_isi(makna, konteks, variasi_realisasi)
             if teks is None:
-                teks = _klarifikasi(makna)
+                teks = _klarifikasi(makna, konteks)
                 status = "perlu_klarifikasi"
                 alasan = "Frame semantik belum dapat direalisasikan."
             else:
