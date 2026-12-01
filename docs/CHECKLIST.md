@@ -465,3 +465,13 @@ Jangan langsung membuat chatbot lengkap. Kerjakan fondasinya lebih dulu:
 9. Uji percakapan bebas lintas giliran, audit keterbatasan, lalu tingkatkan kemampuan NLP berdasarkan temuan uji. Rilis bukan sasaran Tahap 18.
 
 > **Catatan:** Checklist ini adalah target pengembangan. Centang setiap pekerjaan hanya setelah implementasi dan pengujiannya benar-benar selesai.
+
+
+## Koreksi rekap pengujian setelah Tahap 19 Batch C2
+
+- [ ] Perbarui snapshot CI, tabel jumlah test per tahap, daftar jumlah test per file, dan total pada `docs/REKAP_PENGUJIAN.md` berdasarkan seluruh definisi `test_*` aktual di repository.
+- [ ] Pisahkan penambahan test Tahap 18 dan Tahap 19 dari jumlah historis tahap pemilik agar tidak terjadi hitung ganda; pertahankan catatan historis CI sebagai riwayat, bukan snapshot terkini.
+- [ ] Verifikasi jumlah test method hasil hitung ulang sama dengan jumlah test yang benar-benar lulus pada GitHub Actions; catat commit, workflow run, dan status CI terbaru.
+- [ ] Pastikan perubahan hanya menyentuh dokumentasi; kamus, kode NLP, dan test tidak berubah.
+
+**Kriteria selesai:** snapshot, tabel per tahap, tabel per file, penjumlahan total, dan catatan CI konsisten dengan repository serta workflow terbaru. Checklist hanya dicentang setelah CI dokumentasi berstatus `completed / success`.
