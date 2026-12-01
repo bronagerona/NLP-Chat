@@ -88,3 +88,14 @@ Contoh menggunakan pemakaian sehari-hari dan mengikuti satu POS kanonis setiap k
 Setiap kata diberi contoh kalimat sehari-hari dan tetap menggunakan satu POS kanonis sesuai kamus.
 
 **Status batch 6:** 77 contoh ditambahkan. Total cakupan saat ini: 240 kata unik dari 500.
+
+
+## Batch 7A — verba (kata kerja), bagian 1
+
+**Cakupan:** 30 kata pertama dari kelompok verba.
+
+`terima`, `tolong`, `mohon`, `kembali`, `makan`, `minum`, `pergi`, `datang`, `pulang`, `tidur`, `bangun`, `duduk`, `berdiri`, `jalan`, `lari`, `melihat`, `lihat`, `dengar`, `bicara`, `katakan`, `jawab`, `baca`, `tulis`, `belajar`, `mengajar`, `bekerja`, `main`, `bermain`, `tahu`, `kenal`.
+
+Contoh disusun dalam konteks percakapan dan kegiatan sehari-hari.
+
+**Status batch 7A:** 30 contoh ditambahkan. Total cakupan saat ini: 270 kata unik dari 500.
