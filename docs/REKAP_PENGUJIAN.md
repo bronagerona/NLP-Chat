@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `aa527888860337fafe740ffea2e46cb467a2f443` |
-| Workflow run | [46588582724](https://github.com/bronagerona/NLP-Chat/actions/runs/46588582724) |
+| Commit yang diuji | `a221496967471d98b4d4e354c09031c723831b62` |
+| Workflow run | [46598187144](https://github.com/bronagerona/NLP-Chat/actions/runs/46598187144) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **268 lulus** |
+| Unit test | **265 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -35,7 +35,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 8 — Parser (uji integrasi) | Pemeriksaan lintas modul dari tokenisasi sampai parser, termasuk lemma, unknown, tanda baca, klausa, dan kestabilan kamus | `tests/test_pipeline_integration.py` | **6** |
 | Persiapan Lexicon Admission | Pemeriksaan awal calon lema dan perlindungan kamus utama | `tests/test_lexicon_admission.py` (10), `tests/test_candidate_linguistic_integration.py` (5) | **15** |
 | 9 — Semantic Interpreter | Representasi pelaku, predikat, objek, keterangan, negasi, pertanyaan, perintah, rujukan pronominal, dan hubungan antarklausa | `tests/test_semantic_interpreter.py` | **16** |
-| 10 — Intent Recognition | Tujuh intent awal, fallback, prioritas pola, integrasi bukti parser/semantik, dan validasi input | `tests/test_intent_recognition.py` | **18** |
+| 10 — Intent Recognition | Empat status/kategori terbatas, sapaan pembuka, pertanyaan, permintaan, ungkapan sosial nonkategori, fallback, prioritas, dan validasi input | `tests/test_intent_recognition.py` | **15** |
 | 11 — Dialog Manager | Konteks sesi, giliran, riwayat terbatas, resolusi rujukan, pengaitan pertanyaan lanjutan, klarifikasi, dan reset | `tests/test_dialog_manager.py` | **12** |
 | 12 — Response Generator | Template tujuh intent, fallback, klarifikasi, dan perlindungan dari jawaban tanpa sumber | `tests/test_response_generator.py` | **17** |
 | 13 — Antarmuka chatbot | Pipeline percakapan, antarmuka terminal, sesi multi-pesan, reset, dan penanganan input | `tests/test_chatbot.py` (8 test tahap 13; 2 integrasi tahap 15) | **8** |
@@ -43,7 +43,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, ambang skor, dan integrasi chatbot | `tests/test_knowledge_retrieval.py` (13), `tests/test_chatbot.py` (2 integrasi) | **15** |
 | 15 — Knowledge Base & Retrieval | Implementasi awal selesai | `tests/test_knowledge_retrieval.py` + integrasi chatbot | **15** |
 | 16 — Optimasi dan rilis | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **18 file pengujian** | **268** |
+| | **TOTAL** | **18 file pengujian** | **265** |
 
 ### Ringkasan per tahap
 
@@ -57,7 +57,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 8: 67 (58 unit test parser + 3 test korpus pipeline + 6 test integrasi pipeline)
 - Persiapan Lexicon Admission: 15
 - Tahap 9: 16
-- Tahap 10: 18
+- Tahap 10: 15
 - Tahap 11: 12
 - Tahap 12: 17
 - Tahap 13: 8
@@ -65,7 +65,7 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 15 — Knowledge Base & Retrieval: 15
 - Tahap 16 — Optimasi dan rilis: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 18 + 12 + 17 + 8 + 6 + 15 = 268 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 15 + 12 + 17 + 8 + 6 + 15 = 265 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -89,7 +89,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_lexicon_admission.py` | Persiapan | 10 |
 | `tests/test_candidate_linguistic_integration.py` | Persiapan | 5 |
 | `tests/test_semantic_interpreter.py` | 9 | 16 |
-| `tests/test_intent_recognition.py` | 10 | 18 |
+| `tests/test_intent_recognition.py` | 10 | 15 |
 | `tests/test_dialog_manager.py` | 11 | 12 |
 | `tests/test_response_generator.py` | 12 | 17 |
 | `tests/test_chatbot.py` | 13 dan 15 | 10 |
@@ -97,7 +97,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_knowledge_retrieval.py` | 15 | 13 |
 | **Total** | | **268** |
 
-## Cara memperbarui rekap
+## Perubahan Tahap 10 (1 Desember 2026)\n\nIntent Recognition kini hanya mengeluarkan `sapaan` pada giliran pembuka, `pertanyaan`, `permintaan`, atau `unknown`. Kategori `perkenalan`, `ucapan_terima_kasih`, `permintaan_maaf`, dan `perpisahan` tidak lagi menjadi label intent. Uji regresi mencakup pembatasan sapaan dan ungkapan sosial nonkategori. Seluruh **265 test method** lulus pada CI commit `a221496967471d98b4d4e354c09031c723831b62` (workflow run `46598187144`).\n\n## Cara memperbarui rekap
 
 Setiap kali test ditambah, dihapus, atau dipindahkan, perbarui hanya dokumen ini dan `docs/CHECKLIST.md` jika status pekerjaan ikut berubah. README tidak termasuk catatan rutin pengujian.
 
