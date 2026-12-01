@@ -161,3 +161,12 @@ Keputusan arsitektur terbaru menetapkan Knowledge Base hanya boleh digunakan unt
 Test integrasi chatbot telah diubah: pertanyaan tentang informasi proyek tidak lagi dijawab dengan mengambil record Knowledge Base, dan pertanyaan umum tidak memanggil jalur retrieval. Perilaku lama yang mengharapkan jawaban bersumber dari Knowledge Base tidak lagi menjadi bagian dari pipeline percakapan.
 
 **Verifikasi:** 268 test lulus pada CI commit `94b0245f7d7fc1434a48a9fdc8415533b9269c8d`, workflow run `46594184412` (`completed / success`). Kamus tidak diubah. Response Generator masih menggunakan template dasar untuk intent; pembentukan respons komposisional dari frame semantik dan konteks dialog masih menjadi pekerjaan Tahap 16 yang belum selesai.
+
+
+## Pembaruan Tahap 12 — Generator komposisional awal (1 Desember 2026)
+
+Template respons untuk tujuh intent, pemetaan intent-ke-kalimat, dan fallback dialog berbasis intent telah dihapus dari `src/response_generator.py`. Sapaan pembuka tetap dipertahankan sebagai pengecualian yang diizinkan. Generator kini membentuk realisasi awal dari frame semantik: pelaku, predikat, objek, pelengkap, keterangan, jenis ujaran, dan polaritas. Label intent tetap dicatat sebagai metadata dan tidak menentukan isi respons. Pertanyaan yang tidak memiliki sumber jawaban tidak diberi fakta rekaan; klarifikasi awal menyebut peran yang belum dikenali bila tersedia.
+
+Test baru mencakup realisasi pernyataan dari frame, ketidakbergantungan pada label intent, pertanyaan tanpa fakta rekaan, klarifikasi spesifik, serta penggunaan topik konteks. GitHub Actions **completed / success** pada commit `def6e85`, workflow run `46598593439`; sebanyak **259 test lulus** dan validasi kamus berhasil.
+
+**Status Tahap 12: masih berlangsung.** Variasi realisasi yang lebih luas, integrasi konteks lintas giliran yang lebih lengkap, dukungan hubungan antarklausa, serta pengujian percakapan multi-topik belum selesai. Kelulusan CI ini membuktikan regresi saat ini lulus, bukan bahwa seluruh kriteria Tahap 12 telah terpenuhi. Kamus tidak diubah.
