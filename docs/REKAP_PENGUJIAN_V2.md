@@ -560,3 +560,50 @@ Tiga tes baru memastikan:
 GitHub Actions [46666665163](https://github.com/bronagerona/NLP-Chat/actions/runs/46666665163) — **362 tes lulus, 0 gagal, 0 skip**; validasi leksikon sukses (550 lema, 12 kategori POS). Tes lokal tidak dijalankan pada lingkungan kerja ini.
 
 **Batas dan dampak:** perubahan memperkaya metadata majemuk secara aditif; tidak mengubah jumlah lema/POS, data sense, KB/Retrieval, Dialog Manager, Response Generator, atau runtime chatbot utama. Tidak ada klaim bahwa seluruh jenis relasi bahasa Indonesia atau struktur majemuk bertingkat dalam kedalaman arbitrer sudah didukung.
+
+## Implementasi data semantik leksikal dan penanganan multi-sense — butir 3.5
+
+**Tanggal:** 2026-12-01  
+**Status:** implementasi dataset, skema, validator, dan operasi keputusan sense konservatif tersedia; belum diintegrasikan ke runtime percakapan.
+
+### Audit dan batas arsitektur (3.5.1)
+
+- Spesifikasi normatif docs/SPESIFIKASI_FRAME_DAN_LEKSIKAL_V2.md berstatus DISETUJUI untuk implementasi bertahap; kebijakan docs/KEBIJAKAN_SENSE_LEKSIKAL_V2.md menetapkan ID stabil, status verifikasi, sumber bukti, dan aturan gloss.
+- Audit repository mengonfirmasi data/kamus.json adalah mapping lema → satu POS; scripts/validate_kamus.py menetapkan 12 POS; tes integritas mengunci 550 lema.
+- src/semantic_frame_v2.py sebelumnya selalu menghasilkan sense_id=null, sense_status=undetermined; tidak ada dataset sense terpisah.
+- Workflow .github/workflows/ci.yml menjalankan validasi kamus dan unittest discovery. Tidak ada modul data sense terpisah, validator sense, atau resolver sense sebelum pekerjaan ini.
+- Batas implementasi ditetapkan: dataset terpisah, tidak mengubah kamus/Parser/adapter frame v2/KB, dan belum dipanggil oleh runtime.
+
+### Implementasi dataset dan validator (3.5.2)
+
+- Dataset baru: data/semantik_leksikal_v2.json, schema version 1, saat ini sengaja kosong (lexemes=[] dan sources=[]). Tidak ada gloss atau sense yang dikarang.
+- Skema JSON baru: schemas/semantik_leksikal_v2.schema.json; mendefinisikan struktur lexeme, sense, argument frame, role, example, source, dan verification.
+- Validator baru: scripts/validate_lexical_semantics.py. Pemeriksaan mencakup versi skema, format/keunikan ID lexeme dan sense, kecocokan lemma/POS dengan kamus, status verifikasi, gloss dan evidence wajib untuk verified, taksonomi role, serta keterlacakan source/example.
+- Dataset kosong lolos validasi tanpa menyimpulkan bahwa lema apa pun sudah memiliki sense.
+- Validator melaporkan integritas struktur/referensi; ia **tidak** menilai kebenaran gloss, kelayakan pemisahan sense, atau validitas linguistik bukti secara otomatis.
+- Workflow CI utama kini menjalankan validator dataset leksikal sebelum unit tests.
+
+### Penanganan multi-sense konservatif (3.5.3)
+
+- Modul baru src/lexical_semantics_v2.py menyediakan pilih_sense(). Modul ini hanya menerima kandidat yang sudah disaring oleh analisis konteks/konstruksi eksternal; ia tidak melakukan pencocokan makna otomatis.
+- Hanya sense dengan status verified yang dapat dipilih. Satu kandidat memerlukan bukti terdaftar dan penanda eksplisit bahwa bukti membedakan kandidat; lebih dari satu kandidat verified tetap ambiguous; tidak ada bukti pembeda atau tidak ada kandidat verified menghasilkan undetermined.
+- Kandidat dari lexeme lain dan referensi bukti yang tidak terdaftar ditolak. Operasi tidak memutasi dataset.
+- Fungsi ini belum dipanggil oleh Semantic Interpreter, pipeline, Dialog Manager, atau Response Generator. Tidak ada perubahan runtime percakapan dan tidak ada fallback Knowledge Base/Retrieval.
+
+### Pengujian dan CI
+
+- Tes baru: tests/test_lexical_semantics_v2.py — 16 test method untuk dataset kosong/valid, lema dan POS tidak cocok, ID duplikat, gloss/evidence verified, taksonomi role, source_ref, pemilihan tunggal, ambiguitas multi-sense, status draft, bukti kosong/tidak terdaftar, kandidat lintas-lexeme, dan non-mutasi.
+- Commit kode/CI final: 2e8a477922fb5ad9ff4757d392c8cc074279673e.
+- GitHub Actions [46671018422](https://github.com/bronagerona/NLP-Chat/actions/runs/46671018422) — completed/success.
+- Log CI: validasi kamus **550 lema / 12 POS** sukses; validasi dataset semantik sukses; Ran 378 tests, OK; **378 lulus, 0 gagal, 0 skip**.
+- Tes lokal pada lingkungan kerja ini tidak dijalankan; hasil lokal tidak diklaim.
+
+### Batas dan dampak
+
+- Dataset belum berisi sense aktual. Tidak ada lema yang diklaim memiliki gloss, kelas semantik, kerangka argumen, atau contoh terverifikasi.
+- Fixture multi-sense pada unit tests adalah data sintetis khusus pengujian, bukan entri dataset proyek atau klaim makna Bahasa Indonesia.
+- Fungsi keputusan sense mengonsumsi kandidat/evidence dari pemanggil; pencocokan kandidat berdasarkan konteks, konstruksi, valensi, dan wacana belum diimplementasikan.
+- JSON Schema mendokumentasikan bentuk data; validasi lintas-referensi dilakukan validator Python. Validator belum menjadi penilai linguistik atau mekanisme persetujuan sumber.
+- Tidak ada perubahan data/kamus.json (tetap 550 lema/12 POS), Parser, src/semantic_frame_v2.py, runtime chatbot, Knowledge Base/Retrieval, Dialog Manager, Response Generator, atau korpus gold. Tidak ada rilis/tag.
+
+**Penutupan teknis 3.5:** subbutir 3.5.1–3.5.3 memenuhi kriteria implementasi dan regresi pada CI. Status penutupan checklist menunggu CI dokumentasi/rekap dan checklist itu sendiri.
