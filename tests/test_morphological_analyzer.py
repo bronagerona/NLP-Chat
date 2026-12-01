@@ -1,0 +1,92 @@
+import json
+import unittest
+from pathlib import Path
+
+from src.morphological_analyzer import (
+    analisis_morfologi,
+    analisis_token_morfologi,
+)
+from src.lexical_analyzer import analisis_leksikal
+from src.normalizer import normalisasi
+from src.tokenizer import tokenisasi
+
+
+KAMUS_PATH = Path(__file__).resolve().parents[1] / "data" / "kamus.json"
+
+
+class MorphologicalAnalyzerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with KAMUS_PATH.open("r", encoding="utf-8") as file:
+            cls.kamus = json.load(file)
+
+    def test_kata_dasar_tetap(self):
+        hasil = analisis_token_morfologi("baca", self.kamus)
+        self.assertEqual(hasil["lemma"], "baca")
+        self.assertEqual(hasil["pos"], "verba")
+        self.assertEqual(hasil["jenis"], "kata_dasar")
+
+    def test_prefiks_mem_dengan_peluluhan(self):
+        hasil = analisis_token_morfologi("membaca", self.kamus)
+        self.assertEqual(hasil["lemma"], "baca")
+        self.assertIn("peluluhan", hasil["imbuhan"][0])
+
+    def test_prefiks_men_dengan_peluluhan(self):
+        hasil = analisis_token_morfologi("menulis", self.kamus)
+        self.assertEqual(hasil["lemma"], "tulis")
+
+    def test_prefiks_ber(self):
+        hasil = analisis_token_morfologi("berlari", self.kamus)
+        self.assertEqual(hasil["lemma"], "lari")
+
+    def test_prefiks_di(self):
+        hasil = analisis_token_morfologi("dibaca", self.kamus)
+        self.assertEqual(hasil["lemma"], "baca")
+
+    def test_sufiks_an(self):
+        hasil = analisis_token_morfologi("bacaan", self.kamus)
+        self.assertEqual(hasil["lemma"], "baca")
+
+    def test_konfiks_ke_an(self):
+        hasil = analisis_token_morfologi("kebaikan", self.kamus)
+        self.assertEqual(hasil["lemma"], "baik")
+        self.assertEqual(hasil["pos"], "adjektiva")
+
+    def test_kombinasi_prefiks_dan_sufiks(self):
+        hasil = analisis_token_morfologi("pembacaan", self.kamus)
+        self.assertEqual(hasil["lemma"], "baca")
+
+    def test_kata_tidak_dikenali_tetap_unknown(self):
+        hasil = analisis_token_morfologi("xyzabc", self.kamus)
+        self.assertIsNone(hasil["lemma"])
+        self.assertEqual(hasil["pos"], "unknown")
+
+    def test_tanda_baca_tidak_diperlakukan_sebagai_kata(self):
+        hasil = analisis_token_morfologi("?", self.kamus)
+        self.assertEqual(hasil["jenis"], "tanda_baca")
+
+    def test_pipeline_terima_hasil_lexical_analyzer(self):
+        asli = tokenisasi("Aku membaca buku.")
+        normal = normalisasi(asli)
+        leksikal = analisis_leksikal(asli, normal, self.kamus)
+        hasil = analisis_morfologi(leksikal, self.kamus)
+        membaca = next(item for item in hasil if item["kata"].lower() == "membaca")
+        self.assertEqual(membaca["lemma"], "baca")
+        self.assertEqual(membaca["pos"], "verba")
+
+    def test_input_token_bukan_string_ditolak(self):
+        with self.assertRaises(TypeError):
+            analisis_token_morfologi(None, self.kamus)
+
+    def test_kamus_bukan_mapping_ditolak(self):
+        with self.assertRaises(TypeError):
+            analisis_token_morfologi("membaca", [])
+
+    def test_kamus_tidak_diubah(self):
+        salinan = dict(self.kamus)
+        analisis_token_morfologi("membaca", self.kamus)
+        self.assertEqual(self.kamus, salinan)
+
+
+if __name__ == "__main__":
+    unittest.main()
