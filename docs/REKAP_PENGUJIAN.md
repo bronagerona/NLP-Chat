@@ -454,3 +454,10 @@ Checklist audit Tahap 19 dicentang. Pekerjaan berikutnya adalah menguji kandidat
 - Contoh awal dengan `bantuan` tidak valid untuk uji kamus karena lema itu tidak tersedia; diganti `uang` tanpa mengubah kamus.
 - CI run [46617997843](https://github.com/bronagerona/NLP-Chat/actions/runs/46617997843) sukses: 318 test, 0 gagal.
 - Hitungan setelah C2: 138 verba dapat menerima O, 29 intransitif, dua konstruksi khusus (`jadi`, `ada`), dan 8 belum terklasifikasi. Kamus tetap 550 lema.
+
+
+## Koreksi tabel rekap setelah Tahap 19 Batch C2 (1 Desember 2026)
+
+Tabel utama sebelumnya tertinggal pada snapshot 278 test dan hanya merinci tahap sampai Tahap 17, meskipun catatan naratif Tahap 18 dan Tahap 19 telah ditambahkan. Koreksi ini memperbarui snapshot, pembagian per tahap, daftar seluruh 19 file pengujian, dan penjumlahan total. Hitungan ulang definisi `def test_*` menghasilkan 318 test method. Tambahan Tahap 18 (30 method) dan Tahap 19 (10 method) dipisahkan dari alokasi historis agar tidak ada penghitungan ganda.
+
+Verifikasi GitHub Actions pada commit koreksi rekap `f2ec5bfe2221febfaf4f9154f84167860cef486b`, workflow run [46619464944](https://github.com/bronagerona/NLP-Chat/actions/runs/46619464944), berstatus **completed / success**: validasi kamus lulus, **318 test lulus, 0 gagal**. Perubahan koreksi hanya menyentuh dokumentasi; kamus, kode NLP, dan file test tidak diubah.
