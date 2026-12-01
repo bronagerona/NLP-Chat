@@ -358,7 +358,7 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - [x] Audit prioritas pola tanya yang dapat dibangun dari lema kamus yang sudah ada; ruang lingkup dan kasus negatif dicatat di `docs/AUDIT_POLA_BAHASA_TAHAP_18_2.md`. Audit ini belum mengubah implementasi.
   - [x] Implementasikan dan uji pertanyaan waktu `bila`, alasan `mengapa/kenapa`, cara `bagaimana`, serta lokasi/tujuan/asal `di/ke/dari mana` melalui pipeline parser dan semantik. Pertanyaan jumlah `berapa` tetap ditunda.
   - [x] Uji alur Chatbot untuk pertanyaan baru: respons harus menyebut target yang dipahami dan menyatakan informasi belum tersedia tanpa mengarang jawaban atau mengambilnya dari Knowledge Base.
-  - [ ] Implementasikan pertanyaan jumlah dengan `berapa` setelah aturan frasa nominal kuantitatif ditetapkan; sertakan kasus positif, negatif, dan validasi target semantik jumlah.
+  - [x] Implementasikan pertanyaan jumlah dengan `berapa` pada pola S-P-O `verba transitif + berapa + nomina`; uji kasus positif/negatif, target semantik `jumlah`, dan respons Chatbot tanpa angka rekaan atau retrieval Knowledge Base.
 - [ ] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
   - Kriteria: perilaku baru dibuktikan dengan pengujian multi-giliran; referen atau makna yang ambigu tidak dipaksakan.
 - [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
