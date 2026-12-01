@@ -80,6 +80,12 @@ def _kandidat_reduplikasi_sebagian(kata: str):
 
 def _kandidat_lemma(kata: str):
     """Hasilkan kandidat lemma beserta aturan, tanpa mengubah kamus."""
+    # Reduplikasi sebagian yang diikuti sufiks -an, misalnya pepohonan.
+    if kata.endswith("an") and len(kata) > 4:
+        bentuk_sementara = kata[:-2]
+        for kandidat, label in _kandidat_reduplikasi_sebagian(bentuk_sementara):
+            yield kandidat, label + " + sufiks -an"
+
     # Konfiks yang bentuk luarnya dapat dikenali secara langsung.
     for awal, akhir, label in _KONFIKS:
         if kata.startswith(awal) and kata.endswith(akhir):
