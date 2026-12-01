@@ -319,7 +319,13 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kesimpulan terbatas: pernyataan sederhana, subset pertanyaan, negasi teramati, dan enam relasi dua-klausa memiliki bukti realisasi; modalitas belum eksplisit end-to-end, jenis perintah belum dibedakan, dan relasi klausa terbatas. Gap menjadi input 5.2/5.5, bukan klaim dukungan penuh.
   - Tidak ada perubahan runtime, kamus 550 lemma/12 POS, atau KB/Retrieval.
 - [ ] 5.2 Kembangkan tanggapan dialog dan realisasi komposisional dari frame serta konteks.
-  - Kriteria: tidak memilih dialog template berdasarkan intent; intent hanya metadata/sinyal fungsi ujaran.
+  - Kriteria:
+    1. Intent tidak memilih kalimat/dialog template; intent tetap metadata/sinyal fungsi ujaran.
+    2. Fungsi ujaran dibaca dari frame semantik (jenis kalimat/jenis perintah), bukan disimpulkan dari label intent saja.
+    3. Isi respons dibentuk dari pelaku/referen yang telah dipastikan, predikat, argumen, negasi, keterangan, relasi klausa, dan konteks yang benar-benar tersedia.
+    4. Pertanyaan yang meminta fakta yang tidak tersedia tidak dijawab dengan tebakan; konteks hanya boleh memperjelas topik/referen yang didukung.
+    5. Respons tidak memakai bank dialog, skrip percakapan, atau fallback ujaran siap pakai sebagai ucapan karakter; klarifikasi teknis hanya menyebut bagian informasi yang kurang.
+    6. Tes membuktikan perubahan frame/konteks mengubah isi secara tepat, sedangkan perubahan label intent saja tidak mengubah realisasi frame yang sama.
 - [ ] 5.3 Kembangkan variasi realisasi yang mempertahankan makna.
   - Kriteria: variasi tidak mengubah pelaku, predikat, argumen, polaritas, modalitas, atau relasi.
 - [ ] 5.4 Kembangkan klarifikasi spesifik dan penanganan informasi yang tidak tersedia.
