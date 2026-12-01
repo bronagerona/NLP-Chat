@@ -49,7 +49,7 @@ Checklist:
 
 - [x] Tetapkan format data kamus yang konsisten.
 - [x] Pastikan setiap entri memiliki satu label POS saja.
-- [ ] Periksa ejaan dan duplikasi kata.
+- [x] Periksa ejaan dan duplikasi kata.
 - [x] Periksa kata yang sebenarnya berupa frasa, misalnya entri yang mengandung spasi.
 - [x] Pastikan tokenizer dan format kamus sepakat tentang cara menangani frasa.
 - [x] Pastikan 12 kategori POS terwakili.
@@ -221,7 +221,7 @@ Bangun aturan morfologi secara bertahap.
 
 ## Kriteria penerimaan akhir
 
-- [ ] Kamus memiliki minimal 500 entri yang telah diperiksa.
+- [x] Kamus memiliki minimal 500 entri yang telah diperiksa.
 - [ ] Setiap entri memiliki tepat satu POS dari 12 kategori yang ditetapkan.
 - [ ] Tokenizer dan normalizer memiliki pengujian.
 - [ ] Analisis leksikal dan morfologi berjalan untuk aturan yang didukung.
