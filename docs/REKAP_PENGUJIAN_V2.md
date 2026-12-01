@@ -131,3 +131,12 @@ Gunakan satu entri per perubahan yang diuji:
 - Perubahan hanya menambah data evaluasi. Kode runtime, `data/kamus.json` (550 lema), Knowledge Base, dan korpus sumber tidak diubah.
 - Status: **draf untuk tinjauan**, belum digunakan untuk mengklaim skor kualitas dan belum menjadi test otomatis.
 - CI yang perlu diverifikasi: workflow pada commit data anotasi dan commit dokumentasi rekap.
+
+
+### Bukti CI anotasi gold awal
+
+| Tanggal | Area / pekerjaan | Commit diuji | Workflow run | Test method | Dieksekusi | Lulus | Gagal | Skip | Status / catatan |
+|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-01 | Penambahan dataset anotasi gold draf | `dfa0684dec8cf20822aa4408d850042d8d68b658` | [46627325249](https://github.com/bronagerona/NLP-Chat/actions/runs/46627325249) | 326 | 326 | 326 | 0 | 0 | `completed / success`; validasi kamus dan seluruh test lama lulus. Dataset belum menjadi test otomatis; tidak ada perubahan kode runtime. |
+| 2026-12-01 | Pemulihan checklist lengkap dan penambahan butir anotasi | `d54612fb0839d34d877a85405bf9fd19ff7fd952` | [46627261175](https://github.com/bronagerona/NLP-Chat/actions/runs/46627261175) | 326 | 326 | 326 | 0 | 0 | `completed / success`; dokumentasi saja. |
+| 2026-12-01 | Pencatatan hasil anotasi gold draf | `9a04d5caa2562cca3d4ae8214e19e1989de6e2fa` | [46627348579](https://github.com/bronagerona/NLP-Chat/actions/runs/46627348579) | 326 | 326 | 326 | 0 | 0 | `completed / success`; dokumentasi saja. |
