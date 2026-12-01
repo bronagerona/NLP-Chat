@@ -494,3 +494,10 @@ Dataset tetap draf, belum ada adjudikasi dua anotator. Tes lokal tidak dijalanka
 - Tes lokal tidak dijalankan pada lingkungan kerja ini.
 
 **Penutupan 3.2:** subbutir 3.2.1–3.2.3 dan induk 3.2 dicentang setelah adapter, tes, dan CI final tersedia. Ini implementasi adapter konservatif, bukan klaim bahwa sense atau rujukan lintas giliran telah diselesaikan.
+
+
+### Verifikasi akhir setelah penajaman status sense
+
+- Pemeriksaan akhir menegaskan bahwa predikat tanpa sense leksikal berstatus verified selalu menambahkan uncertainty pada tingkat predikat. Karena itu frame tidak boleh berstatus semantic `complete` hanya karena semua mention (misalnya existent pada pola eksistensial) telah memiliki role.
+- Tes eksistensial kini secara eksplisit memastikan `parse_status=complete` tetapi `semantic_status=partial` ketika sense predikat belum tersedia.
+- CI final setelah perubahan tersebut: [46664072686](https://github.com/bronagerona/NLP-Chat/actions/runs/46664072686) completed/success — 352 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
