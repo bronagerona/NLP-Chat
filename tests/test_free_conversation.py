@@ -49,6 +49,32 @@ class FreeConversationCorpusTests(unittest.TestCase):
                     self.assertTrue(hasil["respons"].strip())
 
 
+    def test_pernyataan_tanggapan_pertanyaan_negasi_permintaan_dan_klarifikasi(self):
+        pernyataan = Chatbot().kirim("Aku baca buku.")
+        self.assertIn("Aku baca buku", pernyataan["respons"])
+
+        bot_tanggapan = Chatbot()
+        bot_tanggapan.kirim("Aku makan nasi.")
+        tanggapan = bot_tanggapan.kirim("Aku setuju.")
+        self.assertIn("Aku setuju", tanggapan["respons"])
+
+        bot_pertanyaan = Chatbot()
+        bot_pertanyaan.kirim("Aku baca buku.")
+        pertanyaan = bot_pertanyaan.kirim("Kamu baca apa?")
+        self.assertIn("terkait baca", pertanyaan["respons"])
+        self.assertIn("informasi untuk menjawabnya belum tersedia", pertanyaan["respons"])
+
+        negasi = Chatbot().kirim("Aku tidak makan.")
+        self.assertIn("Aku tidak makan", negasi["respons"])
+
+        permintaan = Chatbot().kirim("Tolong baca buku!")
+        self.assertIn("tolong baca buku", permintaan["respons"])
+
+        klarifikasi = Chatbot().kirim("Aku makan mayur.")
+        self.assertEqual(klarifikasi["status"], "perlu_klarifikasi")
+        self.assertIn("belum jelas", klarifikasi["respons"])
+
+
 
 if __name__ == "__main__":
     unittest.main()

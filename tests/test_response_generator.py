@@ -160,5 +160,21 @@ class TestResponseGenerator(unittest.TestCase):
         self.assertEqual(a["respons"], b["respons"])
 
 
+    def test_realisasi_negasi_mempertahankan_penanda_dalam_kalimat(self):
+        makna = {
+            "jenis": "pernyataan",
+            "pelaku": {"kata": ["Aku"]},
+            "predikat": {
+                "lemma": ["makan"],
+                "polaritas": "negatif",
+                "negasi": ["tidak"],
+            },
+            "objek": None, "pelengkap": None, "keterangan": [],
+        }
+        hasil = buat_respons(self.hasil(), {"status": "lengkap", "makna": makna})
+        self.assertIn("informasi negatif", hasil["respons"])
+        self.assertIn("Aku tidak makan", hasil["respons"])
+
+
 if __name__ == "__main__":
     unittest.main()

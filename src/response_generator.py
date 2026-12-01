@@ -177,7 +177,13 @@ def _bentuk_isi(makna, konteks_terkait=None):
             + ", tetapi informasi untuk menjawabnya belum tersedia."
         )
 
-    bagian = pelaku + predikat + objek + pelengkap + keterangan
+    analisis_predikat = makna.get("predikat")
+    negasi = (
+        analisis_predikat.get("negasi", [])
+        if isinstance(analisis_predikat, Mapping) else []
+    )
+    negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
+    bagian = pelaku + negasi + predikat + objek + pelengkap + keterangan
     if not bagian:
         return None
     kalimat = " ".join(bagian)

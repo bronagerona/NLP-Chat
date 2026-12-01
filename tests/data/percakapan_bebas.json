@@ -70,6 +70,22 @@
           "semantik": "sebagian"
         }
       ]
+    },
+    {
+      "id": "pernyataan_dan_tanggapan",
+      "fokus": "Pernyataan awal yang diikuti tanggapan singkat dengan predikat eksplisit.",
+      "giliran": [
+        {
+          "teks": "Aku makan nasi.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        },
+        {
+          "teks": "Aku setuju.",
+          "parser": "cocok",
+          "semantik": "lengkap"
+        }
+      ]
     }
   ]
 }

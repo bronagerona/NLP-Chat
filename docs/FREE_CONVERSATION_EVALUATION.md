@@ -18,6 +18,7 @@ Korpus ini berisi percakapan multi-giliran baru untuk menguji pemrosesan NLP-Cha
 2. Pernyataan yang diikuti pertanyaan objek.
 3. Perubahan polaritas dan hubungan antarklausa.
 4. Permintaan yang diikuti masukan dengan token di luar kamus untuk memicu klarifikasi.
+5. Pernyataan yang diikuti tanggapan singkat.
 
 Korpus ini belum membuktikan bahwa seluruh percakapan berhasil. Setiap skenario akan dijalankan melalui chatbot dan dievaluasi terpisah pada butir Tahap 17 berikutnya.
 
