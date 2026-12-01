@@ -1,5 +1,7 @@
 # Rekap Pengujian NLP-Chat
 
+Dokumen ini bersama `docs/CHECKLIST.md` menjadi dua catatan kerja yang diperbarui selama pengembangan: checklist untuk status pekerjaan, dan dokumen ini untuk jumlah serta hasil pengujian. **README tidak perlu diperbarui untuk pencatatan rutin tersebut.**
+
 Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dikelompokkan menurut tahap pengembangan yang memiliki tanggung jawab atas pengujian tersebut. Tujuannya agar setiap pengujian jelas berasal dari tahap mana, bukan sekadar menampilkan satu angka total.
 
 ## Snapshot hasil CI
@@ -69,7 +71,9 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 
 ## Cara memperbarui rekap
 
-Setiap kali test ditambah, dihapus, atau dipindahkan:
+Setiap kali test ditambah, dihapus, atau dipindahkan, perbarui hanya dokumen ini dan `docs/CHECKLIST.md` jika status pekerjaan ikut berubah. README tidak termasuk catatan rutin pengujian.
+
+Langkah pembaruan:
 
 1. Jalankan seluruh test suite dengan `python -m unittest discover -s tests`.
 2. Hitung kembali test method `test_*` di setiap file.
