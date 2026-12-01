@@ -313,8 +313,11 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kriteria induk: reset, sesi baru, pesan unknown/parsial, dan referen ambigu tidak menyebabkan kebocoran konteks.
 
 ### 5. Pengembangan Response Generator
-- [ ] 5.1 Audit realisasi frame untuk pernyataan, pertanyaan, perintah/permintaan, negasi, modalitas, dan relasi klausa.
-  - Kriteria: respons aktual dibandingkan dengan isi frame, bukan hanya diperiksa agar tidak error.
+- [x] 5.1 Audit realisasi frame untuk pernyataan, pertanyaan, perintah/permintaan, negasi, modalitas, dan relasi klausa.
+  - Kriteria terpenuhi: respons aktual dibandingkan dengan isi frame melalui tes yang tersedia dan audit jalur runtime; kemampuan yang didukung serta gap per kategori dipisahkan secara eksplisit.
+  - Bukti: [AUDIT_REALISASI_FRAME_RESPONSE_GENERATOR_V2.md](AUDIT_REALISASI_FRAME_RESPONSE_GENERATOR_V2.md).
+  - Kesimpulan terbatas: pernyataan sederhana, subset pertanyaan, negasi teramati, dan enam relasi dua-klausa memiliki bukti realisasi; modalitas belum eksplisit end-to-end, jenis perintah belum dibedakan, dan relasi klausa terbatas. Gap menjadi input 5.2/5.5, bukan klaim dukungan penuh.
+  - Tidak ada perubahan runtime, kamus 550 lemma/12 POS, atau KB/Retrieval.
 - [ ] 5.2 Kembangkan tanggapan dialog dan realisasi komposisional dari frame serta konteks.
   - Kriteria: tidak memilih dialog template berdasarkan intent; intent hanya metadata/sinyal fungsi ujaran.
 - [ ] 5.3 Kembangkan variasi realisasi yang mempertahankan makna.
