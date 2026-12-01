@@ -114,7 +114,7 @@ class LexicalSemanticsV2Tests(unittest.TestCase):
 
     def test_batch_pertama_memuat_30_lemma_kanonis_dengan_satu_makna(self):
         data = json.loads((ROOT / "data" / "semantik_leksikal_v2.json").read_text(encoding="utf-8"))
-        kamus = json.loads((ROOT / "data" / "kamus.json").read_text(encoding="utf-8"))
+        kamus = muat_kamus()
         self.assertEqual(len(data["lexemes"]), 30)
         self.assertEqual([item["lemma"] for item in data["lexemes"]], list(kamus)[:30])
         self.assertEqual(validasi_dataset(data, kamus), [])
