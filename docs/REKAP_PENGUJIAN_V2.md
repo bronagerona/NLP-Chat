@@ -501,3 +501,35 @@ Dataset tetap draf, belum ada adjudikasi dua anotator. Tes lokal tidak dijalanka
 - Pemeriksaan akhir menegaskan bahwa predikat tanpa sense leksikal berstatus verified selalu menambahkan uncertainty pada tingkat predikat. Karena itu frame tidak boleh berstatus semantic `complete` hanya karena semua mention (misalnya existent pada pola eksistensial) telah memiliki role.
 - Tes eksistensial kini secara eksplisit memastikan `parse_status=complete` tetapi `semantic_status=partial` ketika sense predikat belum tersedia.
 - CI final setelah perubahan tersebut: [46664072686](https://github.com/bronagerona/NLP-Chat/actions/runs/46664072686) completed/success — 352 tes lulus, 0 gagal, 0 skip; validasi leksikon sukses.
+
+
+## Representasi fitur negasi, modalitas, aspek/waktu, dan kuantifikasi — butir 3.3
+
+**Implementasi:** `src/semantic_frame_v2.py`  
+**Tes:** `tests/test_semantic_frame_v2.py`
+
+### Hasil implementasi
+
+- Negasi menyimpan operator yang benar-benar muncul pada unsur P (`tidak`, `tak`, `belum`, `bukan`, `jangan`) dan ringkasan polaritas. `jangan` tetap dibedakan sebagai `prohibitive`; operator lain ditandai `negative`.
+- Scope negasi tetap `null` dengan `scope_status=unknown`; ketidakpastian eksplisit ditambahkan. Adapter tidak menganggap setiap negator pasti mencakup seluruh klausa.
+- Modalitas dicatat hanya untuk operator yang memang muncul pada P dan termasuk verba modal yang dikenali Parser: `ingin/mau/hendak` (volitional), `bisa` (ability), `harus/perlu` (necessity), dan `boleh` (permission). Scope modal tetap unknown dan sumber dicatat sebagai unsur P Parser.
+- Modalitas tersedia pada predikat dan fitur klausa. Ini salinan fitur teramati untuk akses tingkat klausa, bukan analisis scope baru.
+- Penanda pertanyaan waktu tetap dicatat pada `utterance.question_target=time`; tidak disalahartikan sebagai tense atau ekspresi waktu aktual.
+- Penanda `berapa` pada mention objek pertanyaan jumlah menghasilkan `quantification` bertipe `interrogative_quantity`, nilai jawaban tetap null, dan scope terbatas pada mention yang memuat frasa tersebut. Target pertanyaan tetap `quantity`.
+- Parser belum menyediakan penanda aspek atau tense deklaratif yang dapat dipastikan. Karena itu `aspect` dan `temporal` tetap daftar kosong; adapter tidak menyimpulkan lampau/kini/akan datang atau aspek dari intuisi.
+- Kontrak Parser v1, kamus (550 lema/12 POS), runtime utama, KB/Retrieval, Dialog Manager, dan Response Generator tidak diubah.
+
+### Pengujian
+
+Tujuh tes baru meliputi:
+1. negasi dengan scope unknown dan uncertainty;
+2. larangan `jangan` berbeda dari negasi biasa;
+3. modalitas `bisa` bersama negasi, tanpa scope rekaan;
+4. kontrol negatif tanpa operator modal;
+5. pertanyaan waktu tidak diperlakukan sebagai tense/aspek;
+6. kuantifikasi `berapa` melekat pada mention objek;
+7. kontrol negatif objek tanpa penanda kuantifikasi.
+
+GitHub Actions [46665683735](https://github.com/bronagerona/NLP-Chat/actions/runs/46665683735) — **359 tes lulus, 0 gagal, 0 skip**; validasi leksikon sukses. Tes lokal tidak dijalankan pada lingkungan kerja ini.
+
+**Batas:** fitur yang belum disediakan Parser (aspek, tense, ekspresi waktu aktual, scope negasi/modal) belum dapat diputuskan. Pekerjaan ini memperkaya representasi atas bukti yang tersedia, bukan memperluas kemampuan grammar Parser atau menyatakan akurasi semantik penuh.
