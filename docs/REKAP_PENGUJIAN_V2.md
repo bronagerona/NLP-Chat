@@ -29,20 +29,35 @@ Dokumen ini mendampingi `docs/CHECKLIST_V2.md`. Berbeda dari rekap historis `doc
 
 **Verifikasi baseline v2:** GitHub Actions pada commit `170a2121f744820291ce4ab1f2caed97a8c77701` menyelesaikan validasi kamus dan menjalankan 326 test; hasil `OK`, 0 gagal. Jumlah test method aktual yang tercatat tetap 326 pada 19 file test. Dengan demikian baseline sudah diverifikasi ulang pada commit dokumen v2.
 
+## Hasil audit implementasi v2
+
+Audit baca-saja dicatat di [`docs/AUDIT_PENGEMBANGAN_V2.md`](AUDIT_PENGEMBANGAN_V2.md), commit `6fa3d8773d741ca6ff966a0a3ab66b92a37f5bc0`. Temuan utama:
+
+- Pipeline runtime sudah menghubungkan Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → Response Generator.
+- Call path `Chatbot` yang diperiksa tidak memanggil Knowledge Base/Retrieval; kedua modul tetap terpisah dan tidak dihapus.
+- Frame semantik masih mencampur fungsi sintaksis dengan label peran umum; lapisan semantik leksikal terpisah belum tersedia.
+- Dialog Manager baru menyelesaikan rujukan pelaku secara terbatas; objek pronominal belum diselesaikan.
+- Response Generator sudah komposisional, tetapi banyak respons masih berupa parafrasa/pengulangan frame; kemampuan tanggapan dialog dan jawaban faktual berbasis bukti belum tersedia.
+- Parser, morfologi, dan evaluasi percakapan masih terbatas pada pola yang diuji; korpus percakapan berisi 9 sesi/22 giliran.
+- Dokumentasi drift terkonfirmasi: README menyebut 500 lema sedangkan kamus aktual berisi 550; dokumen evaluasi masih memakai judul Tahap 17.
+- Audit tidak menemukan dasar untuk menambah lema sekarang. Kamus tetap 550 lema/12 POS.
+
+**Prioritas teknis yang direkomendasikan:** spesifikasi kontrak frame semantik dan rancangan lapisan semantik leksikal terpisah; setelah itu siapkan baseline evaluasi kualitas frame/respons sebelum implementasi yang mengubah perilaku.
+
 ## Matriks hasil pengujian per subsistem v2
 
 | Subsistem / area | Baseline bukti yang tersedia | Pekerjaan v2 | Status |
 |---|---|---|---|
-| Fondasi semantik leksikal | Belum ada lapisan semantik leksikal khusus yang disetujui; kamus saat ini berisi lema+POS | Rancang skema terpisah dan uji prototipe terkurasi | Belum dimulai |
-| Semantic Interpreter | 24 test method pada rekap historis; cakupan awal frame dan negasi | Audit frame, peran semantik, modalitas, relasi klausa, ambiguitas | Perlu pengembangan |
+| Fondasi semantik leksikal | Belum ada lapisan semantik leksikal khusus; kamus berisi lema+POS | Spesifikasi skema terpisah dan prototipe terkurasi | Belum dimulai; prioritas desain |
+| Semantic Interpreter | 24 test method pada rekap historis; frame saat ini memetakan S/O ke peran umum secara langsung | Pisahkan fungsi sintaksis/peran semantik; perluas aspek, modalitas, kuantifikasi, ambiguitas | Perlu pengembangan; audit selesai |
 | Parser / tata bahasa | 86 test method pada file parser menurut rekap historis; banyak pola dasar dan valensi telah diuji | Perluasan frasa, inversi, klausa kompleks, pasif, pertanyaan, elipsis | Perlu pengembangan |
 | Morphological Analyzer | 39 test method pada rekap historis | Perluasan hanya berdasarkan kegagalan bentuk nyata dan kontrol false positive | Perlu pengembangan |
-| Dialog Manager | 17 test method pada rekap historis; konteks terbatas dan resolusi subjek sederhana | Rujukan objek/jamak, multi-entitas, perubahan topik, elipsis | Perlu pengembangan |
-| Response Generator | 17 test method pada rekap historis; generator komposisional awal | Realisasi frame lebih kaya, variasi setia makna, konteks dan ketidakpastian | Perlu pengembangan |
-| Evaluasi percakapan | 9 sesi / 22 giliran pada korpus yang tercatat | Korpus lebih representatif dan penilaian kualitas respons/konteks | Perlu pengembangan |
-| Integrasi pipeline | Uji integrasi historis tersedia | Audit kontrak antar-modul dan call path KB | Perlu audit |
+| Dialog Manager | 17 test method pada rekap historis; rujukan pelaku tunggal dari giliran sebelumnya | Rujukan objek/jamak, multi-entitas, perubahan topik, elipsis | Perlu pengembangan; audit selesai |
+| Response Generator | 17 test method pada rekap historis; frame direalisasikan komposisional, tetapi banyak respons berupa parafrasa | Tanggapan dialog, klarifikasi spesifik, realisasi frame lebih kaya | Perlu pengembangan; audit selesai |
+| Evaluasi percakapan | 9 sesi / 22 giliran; belum menilai penuh kualitas respons | Korpus dan metrik frame, konteks, respons, false positive | Perlu pengembangan; audit selesai |
+| Integrasi pipeline | Alur Chatbot terhubung; call path yang diperiksa tidak memanggil KB/Retrieval | Audit kontrak antar-modul dan uji end-to-end lebih luas | Audit call path selesai; kontrak antar-modul masih perlu kerja |
 | Knowledge Base isolation | Keputusan arsitektur membatasi KB pada sapaan/pembuka awal; modul tetap disimpan | Audit call path aktual dan regresi percakapan lanjutan | Perlu audit ulang |
-| Dokumentasi | Ditemukan ketidaksinkronan: README menyebut 500 lema; dokumen evaluasi menyebut Tahap 17 | Sinkronisasi dokumen terhadap implementasi | Perlu perbaikan |
+| Dokumentasi | Drift terkonfirmasi: README 500 vs kamus 550; evaluasi masih menyebut Tahap 17 | Sinkronisasi dokumen terhadap implementasi | Perlu perbaikan |
 | Kamus / kosakata | 550 lema, 12 POS; 177 verba telah diaudit pada pekerjaan valensi | Pertahankan jumlah; kumpulkan bukti unknown sebelum usulan ekspansi | Dipertahankan, bukan target ekspansi langsung |
 
 ## Log verifikasi v2
