@@ -120,3 +120,14 @@ Gunakan satu entri per perubahan yang diuji:
 - Belum ada implementasi atau test kode baru untuk v2; audit dan rancangan semantik yang dibuat sejauh ini bersifat dokumentasi saja.
 - Semua area pengembangan pada matriks tetap terbuka sampai pekerjaan dirinci, diimplementasikan, diuji, dan dicatat dengan bukti CI.
 - Tidak ada rilis/tag yang dibuat atau direncanakan otomatis.
+
+
+## Anotasi gold awal — draf
+
+- Menambahkan `tests/data/anotasi_gold_v2.json` pada commit `dfa0684dec8cf20822aa4408d850042d8d68b658`.
+- Dataset berisi 6 record dari pola korpus yang sudah ada: pernyataan dasar, objek, negasi, token unknown/parsial, rujukan tunggal, dan rujukan ambigu.
+- Setiap record memisahkan target sintaksis, frame semantik, konteks/rujukan, serta kriteria kesetiaan respons. Tidak ada teks jawaban baku.
+- Label peran semantik ditandai sebagai kandidat/perlu tinjauan; ini belum menjadi taksonomi resmi atau gold set final.
+- Perubahan hanya menambah data evaluasi. Kode runtime, `data/kamus.json` (550 lema), Knowledge Base, dan korpus sumber tidak diubah.
+- Status: **draf untuk tinjauan**, belum digunakan untuk mengklaim skor kualitas dan belum menjadi test otomatis.
+- CI yang perlu diverifikasi: workflow pada commit data anotasi dan commit dokumentasi rekap.
