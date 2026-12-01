@@ -232,7 +232,7 @@ Implementasi tersedia di `src/dialog_manager.py`, dengan aturan konteks dan bata
 - [x] Sediakan reset konteks untuk memulai sesi baru.
 - [x] Uji percakapan multi-giliran, riwayat terbatas, rujukan yang jelas/tidak jelas, pertanyaan lanjutan, reset, dan input tidak valid.
 
-**Kriteria selesai:** sistem dapat mengelola konteks sesi sederhana, mempertahankan informasi relevan, dan tidak menebak rujukan yang tidak jelas. **Status: implementasi dan 12 test khusus Tahap 11 selesai; seluruh 222 test lulus pada CI commit commit CI terbaru setelah pengujian selesai.**
+**Kriteria selesai:** sistem dapat mengelola konteks sesi sederhana, mempertahankan informasi relevan, dan tidak menebak rujukan yang tidak jelas. **Status: implementasi dan 12 test khusus Tahap 11 selesai; seluruh 222 test lulus pada CI commit `12232f3`.**
 
 ## Tahap 12 — Response Generator
 
