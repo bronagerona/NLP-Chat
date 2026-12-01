@@ -208,14 +208,16 @@ Implementasi tersedia di `src/semantic_interpreter.py`, dengan dokumentasi repre
 
 ## Tahap 10 — Intent Recognition
 
-- [ ] Tentukan daftar intent awal yang benar-benar diperlukan.
-- [ ] Buat aturan/pola untuk sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, dan perpisahan.
-- [ ] Hubungkan pola intent dengan hasil analisis sintaksis dan semantik.
-- [ ] Tentukan prioritas jika beberapa aturan cocok.
-- [ ] Sediakan intent `unknown` atau fallback.
-- [ ] Buat contoh positif dan negatif untuk setiap intent.
+Implementasi awal tersedia di `src/intent_recognition.py`, dengan dokumentasi pola dan prioritas di `docs/INTENT_RECOGNITION.md`.
 
-**Kriteria selesai:** input yang didukung dapat dipetakan ke intent secara konsisten.
+- [x] Tentukan daftar intent awal: sapaan, perkenalan, pertanyaan, permintaan, ucapan terima kasih, permintaan maaf, perpisahan, dan fallback.
+- [x] Buat aturan/pola eksplisit untuk tujuh intent awal.
+- [x] Hubungkan pengenalan pertanyaan dan perintah permintaan dengan hasil Parser serta predikat `minta` dari Semantic Interpreter.
+- [x] Tentukan prioritas aturan untuk frasa yang berpotensi tumpang tindih.
+- [x] Sediakan intent `unknown` sebagai fallback.
+- [x] Uji contoh positif, negatif, prioritas pola, dan input tidak valid.
+
+**Kriteria selesai:** input yang didukung dapat dipetakan ke intent secara konsisten. **Status: Tahap 10 selesai untuk tujuh intent awal dan fallback. Variasi ungkapan di luar pola yang terdokumentasi tetap menghasilkan `unknown`.**
 
 ## Tahap 11 — Dialog Manager
 
