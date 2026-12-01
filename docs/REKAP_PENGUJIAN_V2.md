@@ -1,4 +1,17 @@
 # Rekap Pengujian NLP-Chat v2
+
+## Koreksi arsitektur sumber leksikal — keputusan baru 2026-12-01
+
+Keputusan pengguna terbaru mengesampingkan rancangan 3.5 yang menyimpan gloss di `data/semantik_leksikal_v2.json`: **lemma, POS, dan makna utama wajib berada langsung dalam satu-satunya `data/kamus.json`**. Dataset metadata kamus/semantik terpisah tidak diperbolehkan karena setiap penambahan lemma harus langsung lengkap dan tidak boleh memerlukan sinkronisasi/backfill terpisah.
+
+- Struktur normatif: satu entri = lemma + satu POS kanonis + satu string `makna` utama.
+- Lexical Admission wajib menerima dan memvalidasi makna bersama lemma/POS; entri tanpa makna ditolak.
+- 30 gloss yang sudah dirumuskan dalam dataset transisi perlu dipertahankan saat migrasi ke kamus tunggal; belum diklaim telah dimigrasikan.
+- Modul/schema/validator/dataset semantik terpisah belum dipensiunkan pada catatan ini; hal itu menjadi pekerjaan implementasi 3.5.7 setelah audit dependensi.
+- Checklist 3.5.6 kini khusus untuk finalisasi dokumentasi keputusan ini; 3.5.7 untuk migrasi dan perubahan Lexical Admission/runtime; 3.5.8 untuk melengkapi 550 makna di kamus.
+- Tidak ada perubahan runtime atau isi kamus pada tahap dokumentasi ini. Jumlah kamus tetap 550 lemma/12 POS. KB/Retrieval tetap di luar runtime.
+- Belum ada CI baru yang memverifikasi keputusan ini pada saat catatan ditulis.
+
 ## Baseline dan hasil verifikasi pengembangan lanjutan
 
 Dokumen ini mendampingi `docs/CHECKLIST_V2.md`. Berbeda dari rekap historis `docs/REKAP_PENGUJIAN.md`, dokumen v2 mencatat baseline baru, hasil uji untuk setiap pekerjaan lanjutan, dan bukti CI yang terkait. **Tidak ada nomor Tahap 20 atau penomoran tahap pengganti.**
