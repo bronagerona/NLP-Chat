@@ -355,6 +355,7 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
   - Hasil: laporan docs/AUDIT_CAKUPAN_PIPELINE.md mencatat distribusi 12 POS, cakupan tiap lapisan, aturan morfologi, pola parser, batas semantik/konteks, serta ketidaksesuaian dokumentasi. Kamus tidak diubah.
 - [ ] **Identifikasi dan lengkapi pola bahasa yang belum didukung.** Prioritaskan pola morfologi dan sintaksis yang dapat dibangun dari lema yang sudah ada; setiap pola baru harus memiliki contoh positif, negatif, dan batas dukungan.
   - Kriteria: aturan yang dipilih terdokumentasi dan memiliki unit test pipeline; sistem menolak atau menandai pola di luar cakupan tanpa menebak.
+  - [x] Audit prioritas pola tanya yang dapat dibangun dari lema kamus yang sudah ada; ruang lingkup dan kasus negatif dicatat di `docs/AUDIT_POLA_BAHASA_TAHAP_18_2.md`. Audit ini belum mengubah implementasi.
 - [ ] **Tingkatkan pemahaman semantik dan konteks antargiliran.** Gunakan temuan audit untuk memperbaiki peran semantik, rujukan, topik, atau kesinambungan konteks yang memang belum tertangani.
   - Kriteria: perilaku baru dibuktikan dengan pengujian multi-giliran; referen atau makna yang ambigu tidak dipaksakan.
 - [ ] **Perluas korpus pengujian percakapan bebas.** Tambahkan sesi dan variasi struktur ujaran yang tidak bergantung pada teks respons baku maupun Knowledge Base.
