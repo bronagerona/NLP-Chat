@@ -9,6 +9,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from src.dictionary_loader_v2 import muat_record_kamus, proyeksi_lemma_pos
+
 POS_VALID = {"nomina","verba","adjektiva","adverbia","pronomina","penunjuk","konjungsi","preposisi","numeralia","interjeksi","partikel","tanya"}
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CALON = ROOT / "kamus" / "kandidat_lema.json"
@@ -121,7 +123,11 @@ def main() -> int:
     parser.add_argument("--markdown-output", type=Path, help="Simpan laporan Markdown.")
     args = parser.parse_args()
     calon, error_calon = _muat_json(args.calon)
-    kamus, error_kamus = _muat_json(args.kamus)
+    try:
+        kamus = proyeksi_lemma_pos(muat_record_kamus(args.kamus))
+        error_kamus = None
+    except (OSError, ValueError) as error:
+        kamus, error_kamus = None, str(error)
     if error_calon or error_kamus:
         laporan = {"status":"DITOLAK","kesalahan":{"calon":error_calon,"kamus":error_kamus}}
         print(json.dumps(laporan,ensure_ascii=False,indent=2))
