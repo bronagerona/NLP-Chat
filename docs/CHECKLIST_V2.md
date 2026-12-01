@@ -31,7 +31,7 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 **Tujuan:** membuat sistem memiliki representasi makna kata yang dapat dipakai secara komposisional oleh pipeline, tanpa mengubah kamus lema+POS yang sekarang.
 
 - [ ] Audit kebutuhan makna leksikal pada 550 lema berdasarkan contoh percakapan dan kegagalan nyata; jangan mengisi makna secara massal tanpa spesifikasi.
-- [ ] Rancang skema data semantik leksikal terpisah dari `data/kamus.json` dan Knowledge Base.
+- [ ] Buat dokumen rancangan skema data semantik leksikal terpisah dari `data/kamus.json` dan Knowledge Base; tetapkan struktur sense, identitas, kelas semantik, dan status verifikasi.
 - [ ] Tetapkan jenis informasi yang boleh disimpan: sense/makna, kelas semantik, pola valensi atau kerangka argumen, pembatasan pemakaian, dan relasi leksikal bila memang diperlukan.
 - [ ] Tetapkan aturan identitas lema, kemungkinan banyak sense, ambiguitas, dan status data yang belum diverifikasi.
 - [ ] Tetapkan kontrak akses data semantik untuk Morphological Analyzer, Parser, Semantic Interpreter, dan Response Generator; setiap modul hanya menerima informasi yang dibutuhkannya.
@@ -47,7 +47,7 @@ Dokumen ini tidak menggantikan checklist historis. Status pekerjaan baru dicatat
 
 - [ ] Audit frame semantik saat ini: aktor, predikat, objek, pelengkap, keterangan, polaritas, modalitas, jenis ujaran, dan relasi antarklausa.
 - [ ] Identifikasi informasi sintaksis yang hilang atau berubah ketika parser mengirim hasil ke Semantic Interpreter.
-- [ ] Susun spesifikasi kontrak frame semantik: inventaris field saat ini, asal informasi, dan pemisahan fungsi sintaksis dari peran semantik.
+- [ ] Buat dokumen spesifikasi kontrak frame semantik: inventaris field saat ini, asal informasi, pemisahan fungsi sintaksis dari peran semantik, dan aturan kompatibilitas.
 - [ ] Definisikan representasi peran semantik yang konsisten dan bedakan fungsi sintaksis dari peran semantik.
 - [ ] Perluas penanganan negasi, modalitas, aspek/waktu, kuantifikasi, dan cakupan negasi berdasarkan pola yang benar-benar didukung.
 - [ ] Perluas interpretasi relasi antarklausa dan pertahankan hubungan antarperistiwa tanpa meratakannya menjadi satu predikat.
