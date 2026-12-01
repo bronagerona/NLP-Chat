@@ -70,7 +70,7 @@ Kriteria: parser hanya menerima pola tersebut melalui pipeline lengkap; semantik
 
 Parser kini menerima pola S-P-O berupa verba transitif diikuti `berapa + nomina`, misalnya `Kamu punya berapa buku?`. Semantic Interpreter menetapkan target `jumlah` dan menyimpan penanda serta nomina pada struktur `kuantitas`; Response Generator menyampaikan target tanpa membuat angka. Kasus tanpa nomina, tanpa klausa, nomina yang tidak sesuai POS, dan verba intransitif ditolak dari kecocokan penuh.
 
-Pengujian unit parser, semantik, dan chatbot telah ditambahkan. Hasil GitHub Actions akan dicatat setelah workflow regresi selesai. Kamus tidak diubah.
+Pengujian unit parser, semantik, dan chatbot telah ditambahkan. GitHub Actions pada commit `62e706163aa267104798715446345fb14040f1b3`, workflow run [46610133481](https://github.com/bronagerona/NLP-Chat/actions/runs/46610133481), berstatus **completed / success**: validasi kamus lulus dan **293 test lulus, 0 gagal**. Kamus tetap 550 lema.
 
 ## 7. Hasil implementasi batch pertama
 
