@@ -213,20 +213,36 @@ def analisis_morfologi(hasil_leksikal: Sequence[dict], kamus: Mapping[str, str])
             token_awal = item.get("token_normal", item.get("kata"))
             token_ulang = pengulangan.get("token_normal", pengulangan.get("kata"))
             token_tengah = tanda_hubung.get("token_normal", tanda_hubung.get("kata"))
-            if token_awal in kamus and token_awal == token_ulang and token_tengah == "-":
-                gabungan = dict(item)
-                gabungan.update({
-                    "kata": f'{item.get("kata", token_awal)}-{pengulangan.get("kata", token_ulang)}',
-                    "token_normal": f"{token_awal}-{token_ulang}",
-                    "lemma": token_awal,
-                    "pos": kamus[token_awal],
-                    "status_morfologi": "ditemukan",
-                    "jenis_morfologi": "reduplikasi_penuh",
-                    "imbuhan": ["reduplikasi penuh"],
-                })
-                hasil.append(gabungan)
-                indeks += 3
-                continue
+            if (
+                isinstance(token_awal, str)
+                and isinstance(token_ulang, str)
+                and token_tengah == "-"
+            ):
+                analisis_awal = analisis_token_morfologi(token_awal, kamus)
+                analisis_ulang = analisis_token_morfologi(token_ulang, kamus)
+                lemma_awal = analisis_awal["lemma"]
+                lemma_ulang = analisis_ulang["lemma"]
+                if lemma_awal is not None and lemma_awal == lemma_ulang:
+                    bentuk_berimbuhan = token_awal != lemma_awal or token_ulang != lemma_ulang
+                    gabungan = dict(item)
+                    gabungan.update({
+                        "kata": f'{item.get("kata", token_awal)}-{pengulangan.get("kata", token_ulang)}',
+                        "token_normal": f"{token_awal}-{token_ulang}",
+                        "lemma": lemma_awal,
+                        "pos": kamus[lemma_awal],
+                        "status_morfologi": "ditemukan",
+                        "jenis_morfologi": (
+                            "reduplikasi_penuh_berimbuhan"
+                            if bentuk_berimbuhan else "reduplikasi_penuh"
+                        ),
+                        "imbuhan": (
+                            analisis_awal["imbuhan"] + analisis_ulang["imbuhan"]
+                            + ["reduplikasi penuh"]
+                        ),
+                    })
+                    hasil.append(gabungan)
+                    indeks += 3
+                    continue
 
         token = item.get("token_normal", item.get("kata"))
         morfologi = analisis_token_morfologi(token, kamus)
