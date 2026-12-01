@@ -53,8 +53,16 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kriteria terpenuhi: tes memeriksa ID unik, teks/riwayat dan urutan sesi, cakupan 22 giliran, struktur dasar frame, relasi klausa, dan status bukti Parser. Hanya enam record lama yang mengklaim verifikasi struktur Parser rinci; 16 record tambahan tidak mengklaim fungsi/pola Parser yang belum diuji.
   - Bukti: dataset `tests/data/anotasi_gold_v2.json`; tinjauan `docs/TINJAUAN_ANOTASI_GOLD_V2.md`; CI kode [46644439444](https://github.com/bronagerona/NLP-Chat/actions/runs/46644439444) — 338 tes lulus, 0 gagal; CI dokumentasi [46644610717](https://github.com/bronagerona/NLP-Chat/actions/runs/46644610717) — completed/success.
   - Batas: dataset tetap draf, bukan gold final. Koreksi eksplisit tidak ada di korpus; belum ada skor akurasi semantik, konteks, atau respons. Tidak ada perubahan runtime, kamus, data sense runtime, atau KB.
-- [ ] 2.3 Tetapkan pedoman anotasi dan lakukan pemeriksaan konsistensi antar-record.
-  - Kriteria: satu pedoman yang konsisten; asal label dapat ditelusuri; kasus yang belum dapat diputuskan tetap ditandai belum ditentukan.
+- [x] 2.3 Tetapkan pedoman anotasi dan lakukan pemeriksaan konsistensi antar-record.
+  - [x] 2.3.1 Tetapkan pedoman anotasi yang operasional berdasarkan spesifikasi normatif.
+    - Kriteria terpenuhi: pedoman mengatur sumber/session/turn/history, pemisahan target frame dan bukti Parser, sintaksis vs semantic role, sense, reference, unknown/null/empty, status parsial, dan kriteria respons non-template.
+  - [x] 2.3.2 Audit konsistensi seluruh record dan koreksi inkonsistensi yang dapat diputuskan dari aturan.
+    - Kriteria terpenuhi: 22 record diperiksa. Tiga nilai reference_expectation yang keliru memakai explicit dinormalisasi menjadi not_required; mention explicit dan entitas wacananya tetap dipertahankan. Aturan resolved/ambiguous/unresolved dan entity ID dikunci.
+  - [x] 2.3.3 Tambahkan pemeriksaan otomatis untuk konsistensi lintas-record.
+    - Kriteria terpenuhi: tes memeriksa ekspektasi resolusi terhadap status anafora, entity ID terhadap entitas konteks, kandidat ambigu, konsistensi role/sense undetermined, dan kebijakan anotasi versi 2.3.
+  - Bukti: docs/PEDOMAN_ANOTASI_GOLD_V2.md; docs/AUDIT_KONSISTENSI_ANOTASI_GOLD_V2.md; tests/data/anotasi_gold_v2.json; tests/test_gold_annotations.py.
+  - CI kode: [46649087994](https://github.com/bronagerona/NLP-Chat/actions/runs/46649087994) — 340 tes lulus, 0 gagal, 0 skip; validasi leksikon lulus.
+  - Batas: belum ada anotasi independen dua anotator/inter-annotator agreement; dataset tetap draf, belum gold final; 16 record perluasan belum diverifikasi struktur Parser secara rinci; tidak ada skor kualitas.
 - [ ] 2.4 Tetapkan baseline penilaian terpisah untuk Parser, frame semantik, konteks/rujukan, dan kesetiaan respons.
   - Kriteria: metrik dan aturan penilaian dapat diulang; tidak menggabungkan semuanya menjadi satu skor yang menutupi kegagalan.
 - [ ] 2.5 Hubungkan dataset gold ke pengujian/evaluasi yang sesuai dan laporkan hasil awal.
