@@ -160,7 +160,7 @@ Keputusan arsitektur terbaru menetapkan Knowledge Base hanya boleh digunakan unt
 
 Test integrasi chatbot telah diubah: pertanyaan tentang informasi proyek tidak lagi dijawab dengan mengambil record Knowledge Base, dan pertanyaan umum tidak memanggil jalur retrieval. Perilaku lama yang mengharapkan jawaban bersumber dari Knowledge Base tidak lagi menjadi bagian dari pipeline percakapan.
 
-**Verifikasi:** 268 test lulus pada CI commit `94b0245f7d7fc1434a48a9fdc8415533b9269c8d`, workflow run `46594184412` (`completed / success`). Kamus tidak diubah. Response Generator masih menggunakan template dasar untuk intent; pembentukan respons komposisional dari frame semantik dan konteks dialog masih menjadi pekerjaan Tahap 16 yang belum selesai.
+**Verifikasi:** 268 test lulus pada CI commit `94b0245f7d7fc1434a48a9fdc8415533b9269c8d`, workflow run `46594184412` (`completed / success`). Kamus tidak diubah. Pada saat catatan historis ini dibuat, Response Generator masih menggunakan template dasar. Status tersebut telah diperbarui melalui Pembaruan Tahap 12 di bagian akhir dokumen: template intent telah dihapus dan generator komposisional awal telah diterapkan; pengembangan lanjutannya masih berlangsung di Tahap 12.
 
 
 ## Pembaruan Tahap 12 — Generator komposisional awal (1 Desember 2026)
