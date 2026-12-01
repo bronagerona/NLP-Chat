@@ -440,6 +440,15 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - Kontrol negatif dan regresi pola lama lulus. Tidak ada perubahan kamus (550 lemma/12 POS), KB/Retrieval, bank dialog, atau template.
   - Rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.3.3; adendum [AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md](AUDIT_KEGAGALAN_PARSER_KORPUS_V2.md). CI: [46763696318](https://github.com/bronagerona/NLP-Chat/actions/runs/46763696318) — sukses, 431 tes lulus, validasi kamus 550 lemma/12 POS.
   - Batas: hanya Maaf, Permisi, dan Terima kasih yang dikenali; tidak ada respons karakter atau generalisasi semua fragmen sosial. Induk 6.3 tetap terbuka.
+- [ ] 6.3.4 Kenali fragmen sosial perpisahan Sampai jumpa dan Selamat tinggal.
+  - Kriteria penerimaan:
+    1. Parser mengenali hanya urutan lemma/POS tepat sampai/preposisi + jumpa/verba dan selamat/interjeksi + tinggal/verba sebagai fragmen sosial; tidak membuat klausa atau unsur S/P/O/K.
+    2. Semantic Interpreter memetakan kedua konstruksi ke fungsi ungkapan_perpisahan dan menyimpan bukti leksikal tanpa menambahkan pelaku atau tujuan yang tidak dinyatakan.
+    3. Intent Recognition menggunakan kelas fragmen_sosial; pipeline tidak menghasilkan balasan karakter atau klarifikasi generik.
+    4. Kontrol negatif memastikan perubahan urutan, token tambahan, tanda tanya, atau token unknown tidak diterima sebagai ungkapan perpisahan.
+    5. Regresi memastikan Terima kasih, Maaf, Permisi, klausa, pertanyaan, perintah, dan permintaan yang telah didukung tetap lulus.
+    6. Tidak ada penambahan lemma/POS/makna, bank dialog, template ujaran, perubahan KB/Retrieval, atau fallback kalimat.
+  - Setelah implementasi: tes unit Parser/Semantic/Intent dan integrasi pipeline lulus; rekap mencatat batas dua konstruksi perpisahan.
 - [ ] 6.4 Jalankan evaluasi ulang seluruh korpus untuk setiap kelompok perubahan.
   - Kriteria: hasil sebelum/sesudah dicatat; tidak ada penurunan tersembunyi pada pola yang sudah lulus.
 
