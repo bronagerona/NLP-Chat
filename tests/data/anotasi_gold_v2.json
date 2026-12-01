@@ -3131,6 +3131,605 @@
         ]
       },
       "annotation_note": "Target terkurasi untuk cakupan multi-giliran; fungsi sintaksis rinci yang belum diverifikasi tidak diklaim sebagai hasil Parser."
+    },
+    {
+      "id": "gold_019",
+      "session_id": "rantai_rujukan_pronominal",
+      "turn_id": 1,
+      "history": [],
+      "text": "Anak makan.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": []
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": []
+        },
+        "context": {
+          "reference_expectation": "explicit",
+          "entities": [
+            {
+              "entity_id": "e1",
+              "surface": "Anak",
+              "source_history_turn": 1
+            }
+          ]
+        },
+        "response_criteria": [
+          "mempertahankan_predikat_dan_subjek_eksplisit",
+          "tidak_menambah_fakta",
+          "menyediakan_konteks_awal_sesi"
+        ]
+      },
+      "review_status": "ditinjau_2_2",
+      "parser_observation": {
+        "contract": "Parser v1",
+        "status": "cocok",
+        "pattern": null,
+        "functions": null,
+        "verification": "Label status dari korpus; struktur Parser belum diverifikasi sebagai assertion gold.",
+        "verified_by_parser_test": false,
+        "parser_reason": null
+      },
+      "target_frame_v2": {
+        "schema_version": 2,
+        "parse_status": "complete",
+        "semantic_status": "partial",
+        "utterance": {
+          "kind": "declarative",
+          "question_target": null,
+          "command_type": null,
+          "intent_label": null
+        },
+        "clauses": [
+          {
+            "clause_id": "c1",
+            "clause_kind": "declarative",
+            "voice": "unknown",
+            "predicate": {
+              "surface": "makan",
+              "lemma": "makan",
+              "pos": "verba",
+              "sense_id": null,
+              "sense_status": "undetermined",
+              "sense_candidates": [],
+              "polarity": "positive",
+              "negation": [],
+              "modality": [],
+              "aspect": [],
+              "temporal": [],
+              "source": {
+                "parser_function": null,
+                "parser_surface": [
+                  "makan"
+                ],
+                "parser_lemmas": [
+                  "makan"
+                ],
+                "parser_pos": [
+                  "verba"
+                ]
+              }
+            },
+            "arguments": [
+              {
+                "mention_id": "m1",
+                "surface": "Anak",
+                "lemma": [
+                  "anak"
+                ],
+                "pos": [
+                  "nomina"
+                ],
+                "syntax_function": "S",
+                "semantic_role": null,
+                "semantic_role_status": "undetermined",
+                "semantic_role_candidates": [],
+                "reference": {
+                  "status": "explicit",
+                  "entity_id": null
+                },
+                "quantification": null,
+                "source": {
+                  "parser_function": "S",
+                  "span": null,
+                  "token_indices": null
+                }
+              }
+            ],
+            "adjuncts": [],
+            "features": {},
+            "source": {
+              "parser_pattern": null,
+              "parser_functions": null
+            }
+          }
+        ],
+        "clause_relations": [],
+        "unknown_tokens": [],
+        "uncertainty": [
+          {
+            "scope": "clauses.c1.predicate.sense",
+            "reason": "Sense verified belum tersedia.",
+            "candidates": []
+          },
+          {
+            "scope": "clauses.c1.arguments.m1.semantic_role",
+            "reason": "Peran semantik belum didukung bukti verified.",
+            "candidates": []
+          }
+        ],
+        "provenance": {
+          "parser_contract": "v1",
+          "parser_status": "cocok",
+          "parser_pattern": null,
+          "parser_functions": null,
+          "parser_function_set_verified_by_existing_test": false,
+          "token_spans_available": false,
+          "note": "Status sumber dari korpus; struktur Parser belum diverifikasi sebagai gold."
+        }
+      },
+      "context_target_v2": {
+        "reference_expectation": "explicit",
+        "entities": [
+          {
+            "entity_id": "e1",
+            "surface": "Anak",
+            "source_history_turn": 1
+          }
+        ],
+        "runtime_context_note": "Pernyataan dasar pembuka rantai rujukan."
+      },
+      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
+    },
+    {
+      "id": "gold_020",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "turn_id": 1,
+      "history": [],
+      "text": "Anak makan.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": []
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": []
+        },
+        "context": {
+          "reference_expectation": "explicit",
+          "entities": [
+            {
+              "entity_id": "e1",
+              "surface": "Anak",
+              "source_history_turn": 1
+            }
+          ]
+        },
+        "response_criteria": [
+          "mempertahankan_predikat_dan_subjek_eksplisit",
+          "tidak_menambah_fakta",
+          "menyediakan_konteks_awal_sesi"
+        ]
+      },
+      "review_status": "ditinjau_2_2",
+      "parser_observation": {
+        "contract": "Parser v1",
+        "status": "cocok",
+        "pattern": null,
+        "functions": null,
+        "verification": "Label status dari korpus; struktur Parser belum diverifikasi sebagai assertion gold.",
+        "verified_by_parser_test": false,
+        "parser_reason": null
+      },
+      "target_frame_v2": {
+        "schema_version": 2,
+        "parse_status": "complete",
+        "semantic_status": "partial",
+        "utterance": {
+          "kind": "declarative",
+          "question_target": null,
+          "command_type": null,
+          "intent_label": null
+        },
+        "clauses": [
+          {
+            "clause_id": "c1",
+            "clause_kind": "declarative",
+            "voice": "unknown",
+            "predicate": {
+              "surface": "makan",
+              "lemma": "makan",
+              "pos": "verba",
+              "sense_id": null,
+              "sense_status": "undetermined",
+              "sense_candidates": [],
+              "polarity": "positive",
+              "negation": [],
+              "modality": [],
+              "aspect": [],
+              "temporal": [],
+              "source": {
+                "parser_function": null,
+                "parser_surface": [
+                  "makan"
+                ],
+                "parser_lemmas": [
+                  "makan"
+                ],
+                "parser_pos": [
+                  "verba"
+                ]
+              }
+            },
+            "arguments": [
+              {
+                "mention_id": "m1",
+                "surface": "Anak",
+                "lemma": [
+                  "anak"
+                ],
+                "pos": [
+                  "nomina"
+                ],
+                "syntax_function": "S",
+                "semantic_role": null,
+                "semantic_role_status": "undetermined",
+                "semantic_role_candidates": [],
+                "reference": {
+                  "status": "explicit",
+                  "entity_id": null
+                },
+                "quantification": null,
+                "source": {
+                  "parser_function": "S",
+                  "span": null,
+                  "token_indices": null
+                }
+              }
+            ],
+            "adjuncts": [],
+            "features": {},
+            "source": {
+              "parser_pattern": null,
+              "parser_functions": null
+            }
+          }
+        ],
+        "clause_relations": [],
+        "unknown_tokens": [],
+        "uncertainty": [
+          {
+            "scope": "clauses.c1.predicate.sense",
+            "reason": "Sense verified belum tersedia.",
+            "candidates": []
+          },
+          {
+            "scope": "clauses.c1.arguments.m1.semantic_role",
+            "reason": "Peran semantik belum didukung bukti verified.",
+            "candidates": []
+          }
+        ],
+        "provenance": {
+          "parser_contract": "v1",
+          "parser_status": "cocok",
+          "parser_pattern": null,
+          "parser_functions": null,
+          "parser_function_set_verified_by_existing_test": false,
+          "token_spans_available": false,
+          "note": "Status sumber dari korpus; struktur Parser belum diverifikasi sebagai gold."
+        }
+      },
+      "context_target_v2": {
+        "reference_expectation": "explicit",
+        "entities": [
+          {
+            "entity_id": "e1",
+            "surface": "Anak",
+            "source_history_turn": 1
+          }
+        ],
+        "runtime_context_note": "Pernyataan sebelum pesan perantara."
+      },
+      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
+    },
+    {
+      "id": "gold_021",
+      "session_id": "rujukan_terputus_pesan_perantara",
+      "turn_id": 3,
+      "history": [
+        "Anak makan.",
+        "Terima kasih."
+      ],
+      "text": "Dia tidur.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": []
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": []
+        },
+        "context": {
+          "reference_expectation": "unresolved",
+          "entities": []
+        },
+        "response_criteria": [
+          "tidak_mewariskan_referen_melewati_pesan_perantara",
+          "tidak_menciptakan_entitas_baru",
+          "meminta_klarifikasi_jika_referen_diperlukan"
+        ]
+      },
+      "review_status": "ditinjau_2_2",
+      "parser_observation": {
+        "contract": "Parser v1",
+        "status": "cocok",
+        "pattern": null,
+        "functions": null,
+        "verification": "Label status dari korpus; struktur Parser belum diverifikasi sebagai assertion gold.",
+        "verified_by_parser_test": false,
+        "parser_reason": null
+      },
+      "target_frame_v2": {
+        "schema_version": 2,
+        "parse_status": "complete",
+        "semantic_status": "partial",
+        "utterance": {
+          "kind": "declarative",
+          "question_target": null,
+          "command_type": null,
+          "intent_label": null
+        },
+        "clauses": [
+          {
+            "clause_id": "c1",
+            "clause_kind": "declarative",
+            "voice": "unknown",
+            "predicate": {
+              "surface": "makan",
+              "lemma": "makan",
+              "pos": "verba",
+              "sense_id": null,
+              "sense_status": "undetermined",
+              "sense_candidates": [],
+              "polarity": "positive",
+              "negation": [],
+              "modality": [],
+              "aspect": [],
+              "temporal": [],
+              "source": {
+                "parser_function": null,
+                "parser_surface": [
+                  "makan"
+                ],
+                "parser_lemmas": [
+                  "makan"
+                ],
+                "parser_pos": [
+                  "verba"
+                ]
+              }
+            },
+            "arguments": [
+              {
+                "mention_id": "m1",
+                "surface": "Anak",
+                "lemma": [
+                  "anak"
+                ],
+                "pos": [
+                  "nomina"
+                ],
+                "syntax_function": "S",
+                "semantic_role": null,
+                "semantic_role_status": "undetermined",
+                "semantic_role_candidates": [],
+                "reference": {
+                  "status": "unresolved",
+                  "entity_id": null
+                },
+                "quantification": null,
+                "source": {
+                  "parser_function": "S",
+                  "span": null,
+                  "token_indices": null
+                }
+              }
+            ],
+            "adjuncts": [],
+            "features": {},
+            "source": {
+              "parser_pattern": null,
+              "parser_functions": null
+            }
+          }
+        ],
+        "clause_relations": [],
+        "unknown_tokens": [],
+        "uncertainty": [
+          {
+            "scope": "clauses.c1.predicate.sense",
+            "reason": "Sense verified belum tersedia.",
+            "candidates": []
+          },
+          {
+            "scope": "clauses.c1.arguments.m1.semantic_role",
+            "reason": "Peran semantik belum didukung bukti verified.",
+            "candidates": []
+          }
+        ],
+        "provenance": {
+          "parser_contract": "v1",
+          "parser_status": "cocok",
+          "parser_pattern": null,
+          "parser_functions": null,
+          "parser_function_set_verified_by_existing_test": false,
+          "token_spans_available": false,
+          "note": "Status sumber dari korpus; struktur Parser belum diverifikasi sebagai gold."
+        }
+      },
+      "context_target_v2": {
+        "reference_expectation": "unresolved",
+        "entities": [],
+        "runtime_context_note": "Referen tidak diwariskan melewati pesan perantara."
+      },
+      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
+    },
+    {
+      "id": "gold_022",
+      "session_id": "pertanyaan_lengkap_topik_baru",
+      "turn_id": 1,
+      "history": [],
+      "text": "Anak makan.",
+      "expected": {
+        "parser_status": "cocok",
+        "syntax": {
+          "clauses": []
+        },
+        "semantic": {
+          "status": "lengkap",
+          "clauses": []
+        },
+        "context": {
+          "reference_expectation": "explicit",
+          "entities": [
+            {
+              "entity_id": "e1",
+              "surface": "Anak",
+              "source_history_turn": 1
+            }
+          ]
+        },
+        "response_criteria": [
+          "mempertahankan_predikat_dan_subjek_eksplisit",
+          "tidak_menambah_fakta",
+          "menyediakan_konteks_awal_sesi"
+        ]
+      },
+      "review_status": "ditinjau_2_2",
+      "parser_observation": {
+        "contract": "Parser v1",
+        "status": "cocok",
+        "pattern": null,
+        "functions": null,
+        "verification": "Label status dari korpus; struktur Parser belum diverifikasi sebagai assertion gold.",
+        "verified_by_parser_test": false,
+        "parser_reason": null
+      },
+      "target_frame_v2": {
+        "schema_version": 2,
+        "parse_status": "complete",
+        "semantic_status": "partial",
+        "utterance": {
+          "kind": "declarative",
+          "question_target": null,
+          "command_type": null,
+          "intent_label": null
+        },
+        "clauses": [
+          {
+            "clause_id": "c1",
+            "clause_kind": "declarative",
+            "voice": "unknown",
+            "predicate": {
+              "surface": "makan",
+              "lemma": "makan",
+              "pos": "verba",
+              "sense_id": null,
+              "sense_status": "undetermined",
+              "sense_candidates": [],
+              "polarity": "positive",
+              "negation": [],
+              "modality": [],
+              "aspect": [],
+              "temporal": [],
+              "source": {
+                "parser_function": null,
+                "parser_surface": [
+                  "makan"
+                ],
+                "parser_lemmas": [
+                  "makan"
+                ],
+                "parser_pos": [
+                  "verba"
+                ]
+              }
+            },
+            "arguments": [
+              {
+                "mention_id": "m1",
+                "surface": "Anak",
+                "lemma": [
+                  "anak"
+                ],
+                "pos": [
+                  "nomina"
+                ],
+                "syntax_function": "S",
+                "semantic_role": null,
+                "semantic_role_status": "undetermined",
+                "semantic_role_candidates": [],
+                "reference": {
+                  "status": "explicit",
+                  "entity_id": null
+                },
+                "quantification": null,
+                "source": {
+                  "parser_function": "S",
+                  "span": null,
+                  "token_indices": null
+                }
+              }
+            ],
+            "adjuncts": [],
+            "features": {},
+            "source": {
+              "parser_pattern": null,
+              "parser_functions": null
+            }
+          }
+        ],
+        "clause_relations": [],
+        "unknown_tokens": [],
+        "uncertainty": [
+          {
+            "scope": "clauses.c1.predicate.sense",
+            "reason": "Sense verified belum tersedia.",
+            "candidates": []
+          },
+          {
+            "scope": "clauses.c1.arguments.m1.semantic_role",
+            "reason": "Peran semantik belum didukung bukti verified.",
+            "candidates": []
+          }
+        ],
+        "provenance": {
+          "parser_contract": "v1",
+          "parser_status": "cocok",
+          "parser_pattern": null,
+          "parser_functions": null,
+          "parser_function_set_verified_by_existing_test": false,
+          "token_spans_available": false,
+          "note": "Status sumber dari korpus; struktur Parser belum diverifikasi sebagai gold."
+        }
+      },
+      "context_target_v2": {
+        "reference_expectation": "explicit",
+        "entities": [
+          {
+            "entity_id": "e1",
+            "surface": "Anak",
+            "source_history_turn": 1
+          }
+        ],
+        "runtime_context_note": "Pernyataan sebelum pertanyaan lengkap yang mengganti topik."
+      },
+      "annotation_note": "Record dipertahankan sebagai giliran berbeda karena riwayat sesi menentukan evaluasi konteks."
     }
   ],
   "review_notes": [
@@ -3151,8 +3750,8 @@
   "coverage_summary": {
     "source_sessions": 9,
     "source_turns": 22,
-    "annotated_records": 18,
-    "annotated_turns": 18,
+    "annotated_records": 22,
+    "annotated_turns": 22,
     "source_pairs_covered": [
       "rujukan_pelaku_dan_keterangan_depan:1",
       "pernyataan_dan_pertanyaan_lanjutan:1",
@@ -3171,18 +3770,17 @@
       "rantai_rujukan_pronominal:3",
       "rujukan_terputus_pesan_perantara:2",
       "pertanyaan_lengkap_topik_baru:2",
-      "pertanyaan_lengkap_topik_baru:3"
-    ],
-    "not_yet_annotated_pairs": [
+      "pertanyaan_lengkap_topik_baru:3",
       "rantai_rujukan_pronominal:1",
       "rujukan_terputus_pesan_perantara:1",
       "rujukan_terputus_pesan_perantara:3",
       "pertanyaan_lengkap_topik_baru:1"
     ],
+    "not_yet_annotated_pairs": [],
     "notes": [
-      "Record yang memiliki teks sama pada sesi berbeda tetap dipertahankan sebagai konteks berbeda.",
-      "Label parser/semantik dari korpus dicatat sebagai label sumber, bukan klaim akurasi frame.",
-      "Perluasan ini tidak menyediakan skenario koreksi eksplisit karena korpus sumber tidak memilikinya."
+      "Setiap giliran korpus memiliki satu record, termasuk teks identik pada sesi berbeda.",
+      "Koreksi eksplisit tidak tersedia pada korpus sumber; dicatat sebagai gap cakupan.",
+      "Label status korpus tidak diperlakukan sebagai akurasi frame."
     ]
   }
 }
