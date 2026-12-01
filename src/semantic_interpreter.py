@@ -154,6 +154,10 @@ def interpretasi_semantik(hasil_parser):
     subjek = _unsur(hasil_parser, "S")
     predikat = _unsur(hasil_parser, "P")
     objek = _unsur(hasil_parser, "O")
+    agen = _unsur(hasil_parser, "A") if hasil_parser.get("suara") == "pasif" else None
+    if hasil_parser.get("suara") == "pasif":
+        # Pada pasif beragen, S adalah pasien dan frasa "oleh" adalah pelaku.
+        subjek, objek = agen, subjek
     pelengkap = _unsur(hasil_parser, "Pel")
     keterangan = _unsur(hasil_parser, "K")
     analisis_p = _analisis_predikat(predikat) if predikat else None
@@ -170,6 +174,7 @@ def interpretasi_semantik(hasil_parser):
     }.get(jenis_kalimat)
 
     makna = {
+        "suara": hasil_parser.get("suara", "aktif"),
         "jenis": "pertanyaan" if pertanyaan else (
             "perintah" if jenis_kalimat in {
                 "perintah_langsung", "larangan", "permintaan",
