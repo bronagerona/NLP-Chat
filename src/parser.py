@@ -233,7 +233,7 @@ def parse(hasil_morfologi):
         items.pop()
     pertanyaan = tanda_akhir == "?"
 
-    if not items:
+    if not items or not any(not _bukan_kata(item) for item in items):
         return _hasil("tidak_cocok", alasan="Kalimat tidak memiliki token kata.")
 
     # Hanya satu tanda baca penutup yang didukung. Jangan diam-diam
