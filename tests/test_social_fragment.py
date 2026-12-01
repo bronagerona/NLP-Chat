@@ -1,4 +1,4 @@
-"""Regresi pengenalan fragmen sosial tanpa klausa atau dialog tetap."""
+"""Regresi fragmen sosial tanpa klausa atau dialog tetap."""
 
 import unittest
 
@@ -13,8 +13,15 @@ KAMUS = muat_kamus()
 
 
 class SocialFragmentTests(unittest.TestCase):
-    def test_parser_mengenali_terima_kasih_sebagai_fragmen_tanpa_klausa(self):
-        for teks in ("Terima kasih.", "Terima kasih", "Terima kasih!"):
+    def test_parser_mengenali_fragmen_sosial_tanpa_klausa(self):
+        cases = (
+            ("Terima kasih.", ["terima", "kasih"]),
+            ("Terima kasih", ["terima", "kasih"]),
+            ("Terima kasih!", ["terima", "kasih"]),
+            ("Maaf.", ["maaf"]),
+            ("Permisi.", ["permisi"]),
+        )
+        for teks, lemmas in cases:
             with self.subTest(teks=teks):
                 hasil = parse_teks(teks, KAMUS)
                 self.assertEqual(hasil["status"], "cocok")
@@ -22,39 +29,55 @@ class SocialFragmentTests(unittest.TestCase):
                 self.assertEqual(hasil["jenis_kalimat"], "fragmen_sosial")
                 self.assertEqual(hasil["unsur"], [])
                 self.assertNotIn("klausa", hasil)
+                self.assertEqual([item["lemma"] for item in hasil["bukti_leksikal"]], lemmas)
 
-    def test_parser_tidak_menggeneralisasi_konstruksi_lain(self):
-        for teks in ("Terima kasih buku.", "Terima kasih?", "Terima x kasih."):
+    def test_parser_menolak_susunan_yang_tidak_cocok(self):
+        for teks in ("Terima kasih buku.", "Terima kasih?", "Terima x kasih.", "Maaf buku.", "Permisi rumah."):
             with self.subTest(teks=teks):
                 hasil = parse_teks(teks, KAMUS)
                 self.assertNotEqual(hasil.get("jenis_kalimat"), "fragmen_sosial")
 
-    def test_semantik_meneruskan_fungsi_sosial_tanpa_peran_rekaan(self):
-        parser = parse_teks("Terima kasih.", KAMUS)
-        hasil = interpretasi_semantik(parser)
-        self.assertEqual(hasil["status"], "lengkap")
-        self.assertEqual(hasil["jenis_kalimat"], "fragmen_sosial")
-        self.assertEqual(hasil["makna"]["jenis"], "tindakan_sosial")
-        self.assertEqual(hasil["makna"]["fungsi_sosial"], "ungkapan_terima_kasih")
-        self.assertEqual(hasil["makna"]["bukti_lemma"], ["terima", "kasih"])
-        self.assertIsNone(hasil["makna"]["pelaku"])
-        self.assertIsNone(hasil["makna"]["objek"])
+    def test_semantik_membedakan_fungsi_sosial_dari_bukti_leksikal(self):
+        cases = (
+            ("Terima kasih.", "ungkapan_terima_kasih", ["terima", "kasih"]),
+            ("Maaf.", "ungkapan_permintaan_maaf", ["maaf"]),
+            ("Permisi.", "ungkapan_permisi", ["permisi"]),
+        )
+        for teks, fungsi, lemmas in cases:
+            with self.subTest(teks=teks):
+                parser = parse_teks(teks, KAMUS)
+                hasil = interpretasi_semantik(parser)
+                self.assertEqual(hasil["status"], "lengkap")
+                self.assertEqual(hasil["jenis_kalimat"], "fragmen_sosial")
+                self.assertEqual(hasil["makna"]["jenis"], "tindakan_sosial")
+                self.assertEqual(hasil["makna"]["fungsi_sosial"], fungsi)
+                self.assertEqual(hasil["makna"]["bukti_lemma"], lemmas)
+                self.assertIsNone(hasil["makna"]["pelaku"])
+                self.assertIsNone(hasil["makna"]["objek"])
 
-    def test_intent_dikenali_dari_parser_dan_semantik(self):
-        parser = parse_teks("Terima kasih.", KAMUS)
-        semantik = interpretasi_semantik(parser)
-        hasil = kenali_intent("Terima kasih.", parser, semantik)
-        self.assertEqual(hasil["intent"], "tanggapan_sosial")
-        self.assertEqual(hasil["bukti"], ["terima", "kasih"])
+    def test_intent_menggunakan_kelas_fragmen_sosial_generik(self):
+        for teks in ("Terima kasih.", "Maaf.", "Permisi."):
+            with self.subTest(teks=teks):
+                parser = parse_teks(teks, KAMUS)
+                semantik = interpretasi_semantik(parser)
+                hasil = kenali_intent(teks, parser, semantik)
+                self.assertEqual(hasil["intent"], "fragmen_sosial")
 
     def test_pipeline_mengenali_tanpa_menghasilkan_dialog_tetap(self):
-        hasil = Chatbot().kirim("Terima kasih.")
-        self.assertEqual(hasil["parser"], "cocok")
-        self.assertEqual(hasil["semantik"], "lengkap")
-        self.assertEqual(hasil["intent"], "tanggapan_sosial")
-        self.assertEqual(hasil["fungsi_ujaran"], "ungkapan_terima_kasih")
-        self.assertEqual(hasil["status"], "dikenali_tanpa_respons")
-        self.assertIsNone(hasil["respons"])
+        cases = (
+            ("Terima kasih.", "ungkapan_terima_kasih"),
+            ("Maaf.", "ungkapan_permintaan_maaf"),
+            ("Permisi.", "ungkapan_permisi"),
+        )
+        for teks, fungsi in cases:
+            with self.subTest(teks=teks):
+                hasil = Chatbot().kirim(teks)
+                self.assertEqual(hasil["parser"], "cocok")
+                self.assertEqual(hasil["semantik"], "lengkap")
+                self.assertEqual(hasil["intent"], "fragmen_sosial")
+                self.assertEqual(hasil["fungsi_ujaran"], fungsi)
+                self.assertEqual(hasil["status"], "dikenali_tanpa_respons")
+                self.assertIsNone(hasil["respons"])
 
     def test_regresi_klausa_pertanyaan_perintah_dan_permintaan(self):
         cases = (
