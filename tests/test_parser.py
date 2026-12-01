@@ -235,6 +235,32 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["pola"], pola)
                 self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
 
+    def test_batch_a1_valensi_transitif_dengan_pipeline_morfologi(self):
+        contoh = {
+            "Aku memburu orang.": "buru",
+            "Aku membuang barang.": "buang",
+            "Aku menggulung baju.": "gulung",
+            "Aku menghapus nama.": "hapus",
+            "Aku menghubungi teman.": "hubung",
+        }
+        for teks, verba in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(hasil["unsur"][1]["lemma"], [verba])
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "O")
+
+                # S-P tetap merupakan pola umum yang didukung; penerimaan
+                # pola ini sendiri bukan bukti bahwa verba bersifat ambitransitif.
+                tanpa_objek = self.analisis(teks.rsplit(" ", 1)[0] + ".")
+                self.assertEqual(tanpa_objek["status"], "cocok")
+                self.assertEqual(tanpa_objek["pola"], "S-P")
+
+                objek_unknown = self.analisis(teks.rsplit(" ", 1)[0] + " xyz.")
+                self.assertEqual(objek_unknown["status"], "sebagian")
+                self.assertNotIn("O", [bagian["fungsi"] for bagian in objek_unknown["unsur"]])
+
     def test_valensi_seluruh_daftar_transitif_dan_intransitif(self):
         def token(kata, pos):
             return {"kata": kata, "lemma": kata, "pos": pos}
