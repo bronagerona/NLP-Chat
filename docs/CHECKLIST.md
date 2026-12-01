@@ -386,8 +386,11 @@ Tahap ini berfokus pada peningkatan kemampuan memahami dan merespons variasi per
 
 Tahap ini melanjutkan peningkatan kemampuan percakapan dengan meninjau verba yang belum memiliki klasifikasi valensi eksplisit pada Parser. Kamus tetap 550 lema dan tidak boleh diubah tanpa persetujuan eksplisit. Tidak ada sasaran rilis.
 
-- [ ] **Audit verba yang belum terklasifikasi valensinya.** Periksa daftar verba yang belum masuk klasifikasi transitif/ambitransitif, intransitif, atau verba berpelengkap; tentukan bukti penggunaan dari aturan linguistik dan korpus uji yang tersedia.
+- [x] **Audit verba yang belum terklasifikasi valensinya.** Periksa daftar verba yang belum masuk klasifikasi transitif/ambitransitif, intransitif, atau verba berpelengkap; tentukan bukti penggunaan dari aturan linguistik dan korpus uji yang tersedia.
   - Kriteria: daftar lema diverifikasi terhadap kamus dan daftar valensi Parser; tiap lema diberi status audit (cukup bukti, perlu contoh tambahan, atau belum dapat diputuskan); tidak ada klasifikasi atau perubahan kode yang ditebak.
+  - Hasil: `docs/AUDIT_VALENSI_VERBA_TAHAP_19.md` mencatat 36 lema yang belum terklasifikasi, status audit, contoh diagnostik, dan prioritas implementasi. Audit read-only; kamus dan kode tidak berubah.
+- [ ] **Verifikasi kandidat Batch A valensi transitif.** Uji kandidat dengan frasa objek nomina yang tersedia di kamus; bedakan transitif dan ambitransitif berdasarkan bukti pola S-P-O serta kemungkinan S-P.
+  - Kriteria: hanya lemma yang lulus pengujian positif/negatif ditambahkan ke daftar eksplisit Parser; kandidat yang tidak terbukti tetap ditunda; tidak ada perubahan kamus.
   
 **Kriteria selesai tahap audit:** laporan audit memuat daftar verba, alasan klasifikasi sementara, kekurangan bukti, serta usulan urutan implementasi. Audit tidak mengubah kamus, parser, atau aturan NLP.
 
