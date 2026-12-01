@@ -598,5 +598,18 @@ class ParserTests(unittest.TestCase):
         self.assertIsNone(hasil["pola"])
         self.assertIn("agen eksplisit", hasil["alasan"])
 
+    def test_pola_ksp_dengan_keterangan_depan(self):
+        hasil = self.analisis("Di rumah aku tidur.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "K-S-P")
+        self.assertEqual([bagian["fungsi"] for bagian in hasil["unsur"]], ["K", "S", "P"])
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["di", "rumah"])
+
+        batas = self.analisis("Di rumah aku tidur buku.")
+        self.assertEqual(batas["status"], "sebagian")
+        self.assertEqual(batas["pola"], "K-S-P")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in batas["unsur"]])
+
+
 if __name__ == "__main__":
     unittest.main()

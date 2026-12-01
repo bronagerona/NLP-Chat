@@ -142,6 +142,12 @@ Batas awal:
 - Bentuk perintah kompleks, perintah dengan beberapa klausa, dan variasi kesantunan di luar penanda yang tercantum belum ditargetkan.
 - `tolong` dan `mohon` tetap memiliki POS kamus masing-masing; fungsi sebagai pembuka permintaan ditentukan oleh konstruksi, bukan perubahan POS.
 
+## Variasi posisi keterangan pada deklaratif
+
+Selain pola S-P-K, cakupan awal menerima satu keterangan sederhana di depan dengan pola K-S-P, misalnya `Di rumah aku tidur.`. Keterangan depan dapat berupa frasa preposisional yang dikenali atau adverbia yang didukung. Peran semantik tetap dinormalisasi sebagai pelaku, predikat, dan keterangan; urutan kata tidak mengubah peran tersebut.
+
+Batas: hanya satu K sederhana di awal, diikuti S dan P yang dikenali, tanpa unsur tambahan setelah P. Koma setelah K, beberapa keterangan depan, inversi S-P, serta konstruksi lain belum termasuk cakupan ini. Token yang tidak dikenal tidak boleh dilewati.
+
 ## 8. Aturan penghubung antarklausa
 
 Konjungsi menghubungkan unsur atau klausa. Konjungsi bukan S atau P. Untuk tahap awal, hubungan klausa dikenali jika klausa yang dihubungkan masing-masing mempunyai pola sederhana yang dapat dianalisis.

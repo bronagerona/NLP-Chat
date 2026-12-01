@@ -31,6 +31,7 @@ Hasil memiliki:
 Verba yang belum tercantum dalam daftar valensi tidak otomatis diberi O; sisa nomina dilaporkan sebagai kecocokan sebagian. Pada audit saat ini, 116 lema diklasifikasikan transitif/ambitransitif, 24 intransitif, satu verba berpelengkap (`jadi`), dan 22 masih belum diklasifikasikan. Seluruh 22 lema tersebut sengaja tidak diberi valensi berdasarkan tebakan; pengujian memastikan tidak satu pun otomatis menerima O. Uji otomatis memeriksa seluruh anggota kedua daftar, memastikan semua lemma ber-POS verba dalam kamus, dan memastikan kedua daftar tidak tumpang tindih.
 - `jadi` tetap memiliki pola pelengkap nominal, bukan pola objek.
 - S-P-O-K.
+- K-S-P deklaratif dengan satu keterangan sederhana di depan, misalnya `Di rumah aku tidur.`; hanya jika diikuti S dan P yang dikenali dan tidak ada unsur tambahan setelah P.
 - Tanda baca di akhir kalimat diabaikan dari unsur sintaksis; tanda seru mengaktifkan pengenalan pola perintah.
 - Perintah langsung di awal: `Baca buku!` (P-O); subjek orang kedua dianggap tersirat.
 - Larangan: `Jangan makan!` (P).
@@ -53,7 +54,7 @@ Pasif tanpa agen eksplisit, misalnya `Surat ditulis.`, menghasilkan status `seba
 
 ## Belum didukung
 
-Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; negasi ganda, negator di posisi yang salah, dan konstruksi di luar pola yang ditetapkan, frasa nominal kompleks, inversi, elipsis, dan penentuan objek untuk verba di luar daftar transitif eksplisit belum didukung oleh parser awal. Verba yang dapat bersifat ambitransitif dicatat dalam daftar transitif karena dapat menerima objek, tetapi tetap boleh membentuk S-P tanpa objek. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
+Pertanyaan dengan kata tanya selain pola subjek `siapa`, objek `apa`, dan waktu `kapan` di awal; perintah di luar lima pola di atas; kalimat majemuk dengan lebih dari satu konjungsi, klausa eliptis, dan bentuk di luar pola yang didukung; negasi ganda, negator di posisi yang salah, dan konstruksi di luar pola yang ditetapkan, frasa nominal kompleks, inversi selain pola K-S-P yang disebutkan, elipsis, dan penentuan objek untuk verba di luar daftar transitif eksplisit belum didukung oleh parser awal. Verba yang dapat bersifat ambitransitif dicatat dalam daftar transitif karena dapat menerima objek, tetapi tetap boleh membentuk S-P tanpa objek. Kecocokan parsial dilaporkan sebagai `sebagian`, bukan dipaksakan menjadi cocok penuh.
 
 Negasi nominal sederhana `bukan + nomina` didukung hanya sebagai predikat akhir, misalnya `Dia bukan guru.`. `tidak` dan `tak` didukung sebelum predikat verbal/adjektival; `belum` juga didukung sebelum predikat. `jangan` hanya didukung sebagai penanda larangan dalam pola perintah bertanda seru. Negasi ganda dan posisi negator yang tidak sesuai ditolak sebagai kecocokan penuh. 
 

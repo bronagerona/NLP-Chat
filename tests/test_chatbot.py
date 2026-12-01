@@ -106,5 +106,23 @@ class ChatInterfaceTests(unittest.TestCase):
         self.assertEqual(pasif["semantik"], "lengkap")
         self.assertEqual(aktif["respons"], pasif["respons"])
 
+    def test_keterangan_depan_dan_belakang_menghasilkan_respons_setara(self):
+        belakang = Chatbot().kirim("Aku tidur di rumah.")
+        depan = Chatbot().kirim("Di rumah aku tidur.")
+        self.assertEqual(belakang["parser"], "cocok")
+        self.assertEqual(depan["parser"], "cocok")
+        self.assertEqual(belakang["semantik"], "lengkap")
+        self.assertEqual(depan["semantik"], "lengkap")
+        self.assertEqual(belakang["respons"], depan["respons"])
+
+    def test_keterangan_depan_dan_rujukan_multi_giliran(self):
+        bot = Chatbot()
+        bot.kirim("Anak makan.")
+        hasil = bot.kirim("Di rumah dia tidur.")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertIn("Anak tidur di rumah", hasil["respons"])
+
+
 if __name__ == "__main__":
     unittest.main()

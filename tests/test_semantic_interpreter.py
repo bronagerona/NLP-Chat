@@ -119,5 +119,18 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["predikat"]["lemma"], ["tulis"])
         self.assertEqual(makna["objek"]["lemma"], ["surat"])
 
+    def test_keterangan_depan_menghasilkan_frame_semantik_setara(self):
+        awal = self.makna("Aku tidur di rumah.")
+        depan = self.makna("Di rumah aku tidur.")
+        self.assertEqual(awal["status"], "lengkap")
+        self.assertEqual(depan["status"], "lengkap")
+        self.assertEqual(depan["makna"]["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(depan["makna"]["predikat"]["lemma"], ["tidur"])
+        self.assertEqual(depan["makna"]["keterangan"][0]["jenis"], "tempat")
+        self.assertEqual(awal["makna"]["pelaku"]["lemma"], depan["makna"]["pelaku"]["lemma"])
+        self.assertEqual(awal["makna"]["predikat"]["lemma"], depan["makna"]["predikat"]["lemma"])
+        self.assertEqual(awal["makna"]["keterangan"], depan["makna"]["keterangan"])
+
+
 if __name__ == "__main__":
     unittest.main()

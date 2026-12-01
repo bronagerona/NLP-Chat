@@ -298,6 +298,26 @@ def parse(hasil_morfologi):
                     ]
                     return _hasil("cocok", "K-S-P", unsur, jenis="pertanyaan_waktu")
 
+    # Variasi deklaratif dengan keterangan di depan: K-S-P.
+    # Cakupan awal hanya menerima satu K sederhana di awal dan S-P sesudahnya.
+    keterangan_depan = _frasa_keterangan(items, 0)
+    if keterangan_depan is not None:
+        akhir_k, bagian_k = keterangan_depan
+        unsur_depan = [_unsur("K", bagian_k)]
+        subjek_depan = _frasa_nominal(items, akhir_k)
+        if subjek_depan is None:
+            return _hasil("sebagian", unsur=unsur_depan, alasan="Keterangan depan belum diikuti subjek yang dikenali.")
+        akhir_s, bagian_s = subjek_depan
+        unsur_depan.append(_unsur("S", bagian_s))
+        if akhir_s >= len(items):
+            return _hasil("sebagian", unsur=unsur_depan, alasan="Predikat setelah subjek belum ditemukan.")
+        predikat_depan = items[akhir_s]
+        if _pos(predikat_depan) not in {"verba", "adjektiva"} or _lemma(predikat_depan) is None:
+            return _hasil("sebagian", unsur=unsur_depan, alasan="Predikat setelah keterangan depan dan subjek belum sesuai pola.")
+        unsur_depan.append(_unsur("P", items[akhir_s:akhir_s + 1]))
+        if akhir_s + 1 == len(items):
+            return _hasil("cocok", "K-S-P", unsur_depan)
+        return _hasil("sebagian", unsur=unsur_depan, alasan="Token setelah pola K-S-P belum didukung.")
     subjek = _frasa_nominal(items, 0)
     if subjek is None:
         return _hasil("tidak_cocok", alasan="Subjek awal bukan frasa nomina/pronomina yang didukung.")

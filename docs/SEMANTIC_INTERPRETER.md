@@ -32,7 +32,7 @@ Kategori predikat yang saat ini dibedakan adalah `tindakan` (verba), `keadaan` (
 
 Negasi `tidak`, `tak`, `belum`, `bukan`, dan `jangan` dicatat terpisah dari lemma inti. `jangan` menghasilkan polaritas `larangan`.
 
-Keterangan waktu dikenali untuk daftar penanda waktu eksplisit serta pertanyaan `kapan`. Frasa preposisional dengan `di`, `ke`, dan `dari` dipetakan sebagai tempat, tujuan, dan asal. Keterangan yang belum dapat dipastikan diberi kategori umum, bukan dipaksakan menjadi waktu atau tempat.
+Keterangan waktu dikenali untuk daftar penanda waktu eksplisit serta pertanyaan `kapan`. Satu keterangan sederhana juga dapat mendahului subjek pada pola deklaratif K-S-P; Semantic Interpreter tetap menempatkannya pada daftar `keterangan`, sehingga frame untuk `Aku tidur di rumah.` dan `Di rumah aku tidur.` setara. Frasa preposisional dengan `di`, `ke`, dan `dari` dipetakan sebagai tempat, tujuan, dan asal. Keterangan yang belum dapat dipastikan diberi kategori umum, bukan dipaksakan menjadi waktu atau tempat.
 
 Pronomina seperti `dia` dan `mereka` disimpan sebagai `rujukan_pronominal` dengan status `belum_ditentukan`. Modul ini belum memiliki konteks dialog untuk menyelesaikan siapa referennya.
 
