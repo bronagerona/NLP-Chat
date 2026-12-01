@@ -408,3 +408,28 @@ Baseline dipisahkan menjadi empat dimensi; tidak dibuat skor gabungan.
 - CI ini memvalidasi repository dan regresi yang ada, bukan mengubah status “belum terukur” menjadi skor kualitas.
 
 **Penutupan butir 2.4:** seluruh subbutir 2.4.1–2.4.6 dan induk 2.4 dicentang setelah laporan baseline tersedia, rekap diperbarui, serta CI laporan dan CI checklist berhasil. Verifikasi checklist pada commit `c90d27dbdfbfc0f14157101a0e59e868b3a2b086`: workflow [46651975160](https://github.com/bronagerona/NLP-Chat/actions/runs/46651975160) — completed/success; validasi leksikon dan 340 tes lulus, 0 gagal, 0 skip. Checkbox kosong pertama berikutnya adalah **2.5**. Bug morfologi `memakan → akan` tercatat terpisah sebagai 6.2.1 di bawah 6.2; belum dikerjakan dan tidak boleh mendahului butir 2.5.
+
+
+## Integrasi dataset gold ke evaluasi awal — butir 2.5
+
+**Artefak:** `tests/test_gold_evaluation.py` dan [docs/HASIL_AWAL_EVALUASI_GOLD_V2.md](HASIL_AWAL_EVALUASI_GOLD_V2.md).  
+**Commit kode:** `aef89a56f959cd9d8eb2228abb512c2b387b6b12`.  
+**Workflow kode:** [46656103307](https://github.com/bronagerona/NLP-Chat/actions/runs/46656103307) — completed/success; validasi leksikon lulus; `Ran 343 tests`, `OK`; 343 lulus, 0 gagal, 0 skip. Test method bertambah dari 340 menjadi 343.
+
+### Evaluasi yang terhubung
+
+- Parser: enam record `verified_by_parser_test=true` dibandingkan langsung dengan `parser_observation` dan provenance target frame; status, pola, dan urutan fungsi cocok **6/6**. Enam belas record lain dikecualikan dari skor Parser.
+- Replay pipeline: seluruh 22 record diputar ulang sesuai urutan dan konteks masing-masing dari sembilan sesi Chatbot terpisah. Status Parser dan Semantic Interpreter cocok dengan label korpus sumber **22/22**. Ini adalah regresi status pipeline, bukan skor akurasi semantik/frame.
+- Inventaris: 22 record, target rujukan 16 `not_required`, 3 `resolved`, 1 `ambiguous`, 2 `unresolved`; tersedia 68 kriteria respons.
+- Respons aktual 22/22 tidak kosong hanya sebagai smoke check. **0/68 kriteria** dinilai pass/fail; skor kesetiaan respons belum tersedia.
+- Frame v2 exact-match belum dapat dinilai karena runtime masih memakai frame v1. Skor kualitas resolusi konteks penuh juga belum tersedia karena belum ada prediksi-versus-target per record.
+
+### Batas dan perubahan
+
+Dataset tetap draf, belum ada adjudikasi dua anotator. Tes lokal tidak dijalankan; tidak ada klaim hasil lokal. Tidak ada perubahan runtime, kamus (tetap 550 lema/12 POS), data gold, korpus sumber, atau KB/Retrieval. Tidak ada skor gabungan.
+
+### File dan bukti
+
+- Baru: `tests/test_gold_evaluation.py` — tiga tes untuk subset Parser terverifikasi, replay 22 record, dan inventaris cakupan.
+- Baru: `docs/HASIL_AWAL_EVALUASI_GOLD_V2.md` — hasil per dimensi dan batas evaluasi.
+- Checklist 2.5 dipecah menjadi subbutir 2.5.1–2.5.5; belum dicentang sebelum CI dokumentasi dan pembaruan rekap diverifikasi.
