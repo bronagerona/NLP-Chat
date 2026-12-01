@@ -9,11 +9,11 @@ Dokumen ini mencatat jumlah **test method** yang ditemukan oleh `unittest`, dike
 | Informasi | Hasil |
 |---|---|
 | Tanggal verifikasi | 1 Desember 2026 |
-| Commit yang diuji | `3125a29c0bc02a04c95b9d228b16dc2687d61502` |
-| Workflow run | [46588309121](https://github.com/bronagerona/NLP-Chat/actions/runs/46588309121) |
+| Commit yang diuji | `aa527888860337fafe740ffea2e46cb467a2f443` |
+| Workflow run | [46588582724](https://github.com/bronagerona/NLP-Chat/actions/runs/46588582724) |
 | Job | `validate` |
 | Validasi kamus | Lulus |
-| Unit test | **267 lulus** |
+| Unit test | **268 lulus** |
 | Gagal | **0** |
 | Status CI | **completed / success** |
 
@@ -40,10 +40,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 | 12 — Response Generator | Template tujuh intent, fallback, klarifikasi, dan perlindungan dari jawaban tanpa sumber | `tests/test_response_generator.py` | **17** |
 | 13 — Antarmuka chatbot | Pipeline percakapan, antarmuka terminal, sesi multi-pesan, reset, dan penanganan input | `tests/test_chatbot.py` (8 test tahap 13; 2 integrasi tahap 15) | **8** |
 | 14 — Pengujian dan evaluasi | Korpus lintas pipeline, variasi informal, typo, kata unknown, dan batas cakupan | `tests/test_evaluation.py` | **6** |
-| 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, pencarian, sumber, ambiguitas, ambang skor, dan integrasi chatbot | `tests/test_knowledge_retrieval.py` (12), `tests/test_chatbot.py` (2 integrasi) | **14** |
-| 15 — Knowledge Base & Retrieval | Implementasi awal selesai | `tests/test_knowledge_retrieval.py` + integrasi chatbot | **14** |
+| 15 — Knowledge Base & Retrieval | Validasi basis pengetahuan, kategori, pencarian, sumber, ambiguitas, ambang skor, dan integrasi chatbot | `tests/test_knowledge_retrieval.py` (13), `tests/test_chatbot.py` (2 integrasi) | **15** |
+| 15 — Knowledge Base & Retrieval | Implementasi awal selesai | `tests/test_knowledge_retrieval.py` + integrasi chatbot | **15** |
 | 16 — Optimasi dan rilis | Belum dikerjakan / belum memiliki test suite | — | 0 |
-| | **TOTAL** | **18 file pengujian** | **267** |
+| | **TOTAL** | **18 file pengujian** | **268** |
 
 ### Ringkasan per tahap
 
@@ -62,10 +62,10 @@ Angka ini adalah jumlah test method dalam satu rangkaian test suite pada commit 
 - Tahap 12: 17
 - Tahap 13: 8
 - Tahap 14: 6
-- Tahap 15 — Knowledge Base & Retrieval: 14
+- Tahap 15 — Knowledge Base & Retrieval: 15
 - Tahap 16 — Optimasi dan rilis: 0
 
-**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 18 + 12 + 17 + 8 + 6 + 14 = 267 test method.**
+**Jumlah: 27 + 9 + 10 + 9 + 39 + 67 + 15 + 16 + 18 + 12 + 17 + 8 + 6 + 15 = 268 test method.**
 
 ## Hubungan Tahap 7 dan Tahap 8
 
@@ -95,7 +95,7 @@ Jika kelak grammar rules dibuat menjadi modul mandiri, test khususnya dapat dita
 | `tests/test_chatbot.py` | 13 dan 15 | 10 |
 | `tests/test_evaluation.py` | 14 | 6 |
 | `tests/test_knowledge_retrieval.py` | 15 | 12 |
-| **Total** | | **267** |
+| **Total** | | **268** |
 
 ## Cara memperbarui rekap
 
@@ -152,4 +152,4 @@ Tahap 15 telah ditambahkan ke checklist sebagai pekerjaan berikutnya, tetapi imp
 Tahap Optimasi dan Rilis yang sebelumnya bernomor 15 digeser menjadi **Tahap 16**. Tidak ada perubahan pada implementasi atau jumlah test Tahap 1–14 dalam revisi penomoran ini.
 
 
-**Status Tahap 15: selesai untuk implementasi awal.** Knowledge Base terpisah dari kamus menyimpan tiga record bersumber tentang proyek. Retrieval menggunakan tokenisasi, normalisasi, overlap kata kunci, ambang skor, dan penanganan hasil ambigu. Chatbot menyampaikan jawaban bersama path sumber, meminta klarifikasi untuk hasil ambigu, dan tidak mengarang jawaban saat pengetahuan tidak ditemukan. Sebanyak 12 test khusus Knowledge Base/Retrieval dan dua test integrasi chatbot termasuk dalam total 267 test yang lulus pada CI commit `3125a29` (workflow run `46588309121`). Pencarian sinonim, parafrasa, dan pengetahuan umum masih di luar cakupan awal.
+**Status Tahap 15: selesai untuk implementasi awal.** Knowledge Base terpisah dari kamus menyimpan tiga record bersumber tentang proyek. Retrieval menggunakan tokenisasi, normalisasi, overlap kata kunci, ambang skor, dan penanganan hasil ambigu. Chatbot menyampaikan jawaban bersama path sumber, meminta klarifikasi untuk hasil ambigu, dan tidak mengarang jawaban saat pengetahuan tidak ditemukan. Sebanyak 13 test khusus Knowledge Base/Retrieval dan dua test integrasi chatbot termasuk dalam total 268 test yang lulus pada CI commit `aa52788` (workflow run `46588582724`). Pencarian sinonim, parafrasa, dan pengetahuan umum masih di luar cakupan awal.
