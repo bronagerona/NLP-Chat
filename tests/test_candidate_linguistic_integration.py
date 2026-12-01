@@ -1,6 +1,8 @@
 import json
 import unittest
 
+from main import muat_kamus
+
 from scripts.candidate_linguistic_integration import (
     DEFAULT_CALON, DEFAULT_KAMUS, evaluasi_integrasi,
 )
@@ -10,7 +12,7 @@ class CandidateLinguisticIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.calon = json.loads(DEFAULT_CALON.read_text(encoding="utf-8"))
-        cls.kamus = json.loads(DEFAULT_KAMUS.read_text(encoding="utf-8"))
+        cls.kamus = muat_kamus()
         cls.kamus_awal = dict(cls.kamus)
         cls.laporan = evaluasi_integrasi(cls.calon, cls.kamus)
 
