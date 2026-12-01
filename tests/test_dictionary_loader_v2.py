@@ -1,5 +1,8 @@
 import unittest
 
+from src.lexical_analyzer import analisis_leksikal
+from src.normalizer import normalisasi
+from src.tokenizer import tokenisasi
 from src.dictionary_loader_v2 import (
     KesalahanKamusKanonis,
     ambil_record_lemma,
@@ -58,6 +61,29 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
             proyeksi_lemma_pos(records_awal),
             proyeksi_lemma_pos(records_ubah),
         )
+
+    def test_perubahan_makna_tidak_mengubah_tokenisasi_pos_atau_jumlah_lemma(self):
+        records_awal = validasi_data_kamus(self.data)
+        data_ubah = {
+            "entries": [
+                {**self.data["entries"][0], "makna": "Keterangan baru yang memuat tunggal."},
+                self.data["entries"][1],
+            ]
+        }
+        records_ubah = validasi_data_kamus(data_ubah)
+        kamus_awal = proyeksi_lemma_pos(records_awal)
+        kamus_ubah = proyeksi_lemma_pos(records_ubah)
+        teks = "makan tunggal"
+        tokens_awal = tokenisasi(teks)
+        tokens_ubah = tokenisasi(teks)
+        self.assertEqual(tokens_awal, tokens_ubah)
+        self.assertEqual(kamus_awal, kamus_ubah)
+        self.assertEqual(len(kamus_awal), len(kamus_ubah))
+        self.assertEqual(
+            analisis_leksikal(tokens_awal, normalisasi(tokens_awal), kamus_awal),
+            analisis_leksikal(tokens_ubah, normalisasi(tokens_ubah), kamus_ubah),
+        )
+        self.assertNotIn("tunggal", kamus_ubah)
 
     def test_record_dapat_diambil_berdasarkan_lemma(self):
         records = validasi_data_kamus(self.data)
