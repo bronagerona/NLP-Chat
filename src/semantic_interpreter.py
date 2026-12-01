@@ -7,7 +7,7 @@ _NEGASI = {"tidak", "tak", "belum", "bukan", "jangan"}
 _NEGASI_NON_LARANGAN = {"tidak", "tak", "belum", "bukan"}
 _KATA_WAKTU = {
     "sekarang", "kemarin", "besok", "nanti", "tadi", "dulu", "kapan",
-    "kemudian", "segera", "selalu", "sering", "jarang",
+    "kemudian", "segera", "selalu", "sering", "jarang", "bila",
 }
 
 
@@ -97,6 +97,10 @@ def _keterangan(item):
         return []
     if any(lemma in _KATA_WAKTU for lemma in lemmas):
         jenis = "waktu"
+    elif any(lemma in {"mengapa", "kenapa"} for lemma in lemmas):
+        jenis = "alasan"
+    elif "bagaimana" in lemmas:
+        jenis = "cara"
     elif "preposisi" in pos:
         preposisi = lemmas[0]
         jenis = {
@@ -164,13 +168,20 @@ def interpretasi_semantik(hasil_parser):
     jenis_kalimat = hasil_parser.get("jenis_kalimat")
     pertanyaan = jenis_kalimat in {
         "pertanyaan_subjek", "pertanyaan_objek",
-        "pertanyaan_waktu", "pertanyaan_ya_tidak",
+        "pertanyaan_waktu", "pertanyaan_ya_tidak", "pertanyaan_alasan",
+        "pertanyaan_cara", "pertanyaan_lokasi", "pertanyaan_tujuan",
+        "pertanyaan_asal",
     }
     target = {
         "pertanyaan_subjek": "pelaku",
         "pertanyaan_objek": "objek",
         "pertanyaan_waktu": "waktu",
         "pertanyaan_ya_tidak": "konfirmasi",
+        "pertanyaan_alasan": "alasan",
+        "pertanyaan_cara": "cara",
+        "pertanyaan_lokasi": "lokasi",
+        "pertanyaan_tujuan": "tujuan",
+        "pertanyaan_asal": "asal",
     }.get(jenis_kalimat)
 
     makna = {
