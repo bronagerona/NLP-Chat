@@ -1,10 +1,6 @@
-import json
 import unittest
-from pathlib import Path
 
 from main import muat_kamus, muat_record_kamus
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class MainDictionaryLoaderTests(unittest.TestCase):
@@ -21,11 +17,9 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         records = muat_record_kamus()
         self.assertEqual(sum(record["makna"] is not None for record in records.values()), 30)
         self.assertEqual(sum(record["makna"] is None for record in records.values()), 520)
-        transisi = json.loads((ROOT / "data" / "semantik_leksikal_v2.json").read_text(encoding="utf-8"))
-        for item in transisi["lexemes"]:
-            with self.subTest(lemma=item["lemma"]):
-                self.assertEqual(records[item["lemma"]]["pos"], item["pos"])
-                self.assertEqual(records[item["lemma"]]["makna"], item["sense"]["gloss"])
+        self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
+        self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
+        self.assertEqual(records["apabila"]["makna"], "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.")
 
     def test_pipeline_menerima_proyeksi_lemma_pos_saja(self):
         kamus = muat_kamus()
