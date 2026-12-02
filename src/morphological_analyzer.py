@@ -241,71 +241,78 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
     }
 
 
-def analisis_morfologi(hasil_leksikal: Sequence[dict], kamus: Mapping[str, str]) -> list[dict]:
-    """Perkaya hasil lexical analyzer dengan pencarian lemma morfologis."""
-    if isinstance(hasil_leksikal, (str, bytes)) or not isinstance(hasil_leksikal, Sequence):
-        raise TypeError("Hasil leksikal harus berupa urutan hasil analisis.")
+def analisis_morfologi(
+    tokens_asli: Sequence[str],
+    tokens_normal: Sequence[str],
+    kamus: Mapping[str, str],
+) -> list[dict]:
+    """Analisis token asli dan normal secara leksikal sekaligus morfologis.
+
+    Pencocokan persis ke kamus dilakukan di sini satu kali sebelum analisis
+    imbuhan/klitik. Token asli tetap disimpan untuk keluaran dan token normal
+    menjadi dasar pencarian lemma.
+    """
+    if (
+        isinstance(tokens_asli, (str, bytes))
+        or not isinstance(tokens_asli, Sequence)
+        or isinstance(tokens_normal, (str, bytes))
+        or not isinstance(tokens_normal, Sequence)
+    ):
+        raise TypeError("Token asli dan token normal harus berupa urutan token.")
+    if len(tokens_asli) != len(tokens_normal):
+        raise ValueError("Jumlah token asli dan token normal harus sama.")
     if not isinstance(kamus, Mapping):
         raise TypeError("Kamus harus berupa mapping kata ke POS.")
+    if any(not isinstance(token, str) for token in tokens_asli):
+        raise TypeError("Setiap token asli harus berupa string.")
+    if any(not isinstance(token, str) for token in tokens_normal):
+        raise TypeError("Setiap token normal harus berupa string.")
 
     hasil = []
     indeks = 0
-    while indeks < len(hasil_leksikal):
-        item = hasil_leksikal[indeks]
-        if not isinstance(item, Mapping):
-            raise TypeError("Setiap hasil leksikal harus berupa mapping.")
+    while indeks < len(tokens_asli):
+        asli = tokens_asli[indeks]
+        normal = tokens_normal[indeks]
 
-        # Reduplikasi penuh dikenali dari tiga token berurutan: lema, tanda
-        # hubung, lalu pengulangan lema yang sama. Lemanya wajib ada di kamus.
-        if indeks + 2 < len(hasil_leksikal):
-            tanda_hubung = hasil_leksikal[indeks + 1]
-            pengulangan = hasil_leksikal[indeks + 2]
-            if not isinstance(tanda_hubung, Mapping) or not isinstance(pengulangan, Mapping):
-                raise TypeError("Setiap hasil leksikal harus berupa mapping.")
-            token_awal = item.get("token_normal", item.get("kata"))
-            token_ulang = pengulangan.get("token_normal", pengulangan.get("kata"))
-            token_tengah = tanda_hubung.get("token_normal", tanda_hubung.get("kata"))
-            if (
-                isinstance(token_awal, str)
-                and isinstance(token_ulang, str)
-                and token_tengah == "-"
-            ):
-                analisis_awal = analisis_token_morfologi(token_awal, kamus)
-                analisis_ulang = analisis_token_morfologi(token_ulang, kamus)
-                lemma_awal = analisis_awal["lemma"]
-                lemma_ulang = analisis_ulang["lemma"]
-                if lemma_awal is not None and lemma_awal == lemma_ulang:
-                    bentuk_berimbuhan = token_awal != lemma_awal or token_ulang != lemma_ulang
-                    gabungan = dict(item)
-                    gabungan.update({
-                        "kata": f'{item.get("kata", token_awal)}-{pengulangan.get("kata", token_ulang)}',
-                        "token_normal": f"{token_awal}-{token_ulang}",
-                        "lemma": lemma_awal,
-                        "pos": kamus[lemma_awal],
-                        "status_morfologi": "ditemukan",
-                        "jenis_morfologi": (
-                            "reduplikasi_penuh_berimbuhan"
-                            if bentuk_berimbuhan else "reduplikasi_penuh"
-                        ),
-                        "imbuhan": (
-                            analisis_awal["imbuhan"] + analisis_ulang["imbuhan"]
-                            + ["reduplikasi penuh"]
-                        ),
-                    })
-                    hasil.append(gabungan)
-                    indeks += 3
-                    continue
+        # Reduplikasi penuh dikenali dari tiga token berurutan: lemma,
+        # tanda hubung, lalu pengulangan lemma yang sama.
+        if indeks + 2 < len(tokens_asli) and tokens_normal[indeks + 1] == "-":
+            ulang_normal = tokens_normal[indeks + 2]
+            analisis_awal = analisis_token_morfologi(normal, kamus)
+            analisis_ulang = analisis_token_morfologi(ulang_normal, kamus)
+            lemma_awal = analisis_awal["lemma"]
+            lemma_ulang = analisis_ulang["lemma"]
+            if lemma_awal is not None and lemma_awal == lemma_ulang:
+                bentuk_berimbuhan = (
+                    normal != lemma_awal or ulang_normal != lemma_ulang
+                )
+                hasil.append({
+                    "kata": f"{asli}-{tokens_asli[indeks + 2]}",
+                    "token_normal": f"{normal}-{ulang_normal}",
+                    "lemma": lemma_awal,
+                    "pos": kamus[lemma_awal],
+                    "status_morfologi": "ditemukan",
+                    "jenis_morfologi": (
+                        "reduplikasi_penuh_berimbuhan"
+                        if bentuk_berimbuhan else "reduplikasi_penuh"
+                    ),
+                    "imbuhan": (
+                        analisis_awal["imbuhan"] + analisis_ulang["imbuhan"]
+                        + ["reduplikasi penuh"]
+                    ),
+                })
+                indeks += 3
+                continue
 
-        token = item.get("token_normal", item.get("kata"))
-        morfologi = analisis_token_morfologi(token, kamus)
-        gabungan = dict(item)
-        gabungan.update({
+        morfologi = analisis_token_morfologi(normal, kamus)
+        hasil.append({
+            "kata": asli,
+            "token_normal": normal,
             "lemma": morfologi["lemma"],
             "pos": morfologi["pos"],
             "status_morfologi": morfologi["status"],
             "jenis_morfologi": morfologi["jenis"],
             "imbuhan": morfologi["imbuhan"],
         })
-        hasil.append(gabungan)
         indeks += 1
     return hasil
