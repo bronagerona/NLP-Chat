@@ -608,6 +608,22 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["unsur"][-1]["lemma"], [kata])
                 self.assertEqual(hasil["unsur"][-1]["pos"], ["numeralia"])
 
+    def test_frasa_objek_dengan_pewatas_numeralia(self):
+        for teks, lemmas in (
+            ("Mereka makan sedikit nasi.", ["sedikit", "nasi"]),
+            ("Mereka makan dua buku.", ["dua", "buku"]),
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-O")
+                self.assertEqual(
+                    [bagian["fungsi"] for bagian in hasil["unsur"]],
+                    ["S", "P", "O"],
+                )
+                self.assertEqual(hasil["unsur"][-1]["lemma"], lemmas)
+                self.assertEqual(hasil["unsur"][-1]["pos"], ["numeralia", "nomina"])
+
     def test_pola_spk(self):
         hasil = self.analisis("Dia pergi sekarang.")
         self.assertEqual(hasil["status"], "cocok")
@@ -799,6 +815,17 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_cara")
         self.assertEqual(hasil["pola"], "K-S-P")
         self.assertEqual(hasil["unsur"][0]["lemma"], ["bagaimana"])
+
+    def test_pertanyaan_cara_bagaimana_di_akhir(self):
+        hasil = self.analisis("Mereka makan bagaimana?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_cara")
+        self.assertEqual(hasil["pola"], "S-P-K")
+        self.assertEqual(
+            [bagian["fungsi"] for bagian in hasil["unsur"]],
+            ["S", "P", "K"],
+        )
+        self.assertEqual(hasil["unsur"][-1]["lemma"], ["bagaimana"])
 
     def test_pertanyaan_lokasi_tujuan_dan_asal_dengan_mana(self):
         contoh = (
