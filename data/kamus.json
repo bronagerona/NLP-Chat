@@ -3,2757 +3,4025 @@
     {
       "lemma": "saya",
       "pos": "pronomina",
-      "makna": "Kata ganti untuk menyebut diri orang yang sedang berbicara."
+      "makna": "Kata ganti untuk menyebut diri orang yang sedang berbicara.",
+      "turunan": {}
     },
     {
       "lemma": "aku",
       "pos": "pronomina",
-      "makna": "Kata ganti diri orang pertama tunggal dalam percakapan akrab."
+      "makna": "Kata ganti diri orang pertama tunggal dalam percakapan akrab.",
+      "turunan": {}
     },
     {
       "lemma": "kamu",
       "pos": "pronomina",
-      "makna": "Kata ganti untuk orang yang diajak berbicara."
+      "makna": "Kata ganti untuk orang yang diajak berbicara.",
+      "turunan": {}
     },
     {
       "lemma": "engkau",
       "pos": "pronomina",
-      "makna": "Kata ganti orang kedua tunggal untuk orang yang diajak berbicara."
+      "makna": "Kata ganti orang kedua tunggal untuk orang yang diajak berbicara.",
+      "turunan": {}
     },
     {
       "lemma": "anda",
       "pos": "pronomina",
-      "makna": "Kata ganti orang kedua yang digunakan sebagai sapaan sopan."
+      "makna": "Kata ganti orang kedua yang digunakan sebagai sapaan sopan.",
+      "turunan": {}
     },
     {
       "lemma": "dia",
       "pos": "pronomina",
-      "makna": "Kata ganti untuk orang yang sedang dibicarakan."
+      "makna": "Kata ganti untuk orang yang sedang dibicarakan.",
+      "turunan": {}
     },
     {
       "lemma": "ia",
       "pos": "pronomina",
-      "makna": "Kata ganti orang ketiga tunggal untuk orang yang sedang dibicarakan."
+      "makna": "Kata ganti orang ketiga tunggal untuk orang yang sedang dibicarakan.",
+      "turunan": {}
     },
     {
       "lemma": "beliau",
       "pos": "pronomina",
-      "makna": "Kata ganti orang ketiga untuk orang yang dihormati."
+      "makna": "Kata ganti orang ketiga untuk orang yang dihormati.",
+      "turunan": {}
     },
     {
       "lemma": "kami",
       "pos": "pronomina",
-      "makna": "Kata ganti kelompok yang mencakup pembicara tetapi tidak mencakup lawan bicara."
+      "makna": "Kata ganti kelompok yang mencakup pembicara tetapi tidak mencakup lawan bicara.",
+      "turunan": {}
     },
     {
       "lemma": "kita",
       "pos": "pronomina",
-      "makna": "Kata ganti kelompok yang mencakup pembicara dan lawan bicara."
+      "makna": "Kata ganti kelompok yang mencakup pembicara dan lawan bicara.",
+      "turunan": {}
     },
     {
       "lemma": "mereka",
       "pos": "pronomina",
-      "makna": "Kata ganti untuk beberapa orang yang sedang dibicarakan."
+      "makna": "Kata ganti untuk beberapa orang yang sedang dibicarakan.",
+      "turunan": {}
     },
     {
       "lemma": "kalian",
       "pos": "pronomina",
-      "makna": "Kata ganti untuk beberapa orang yang diajak berbicara."
+      "makna": "Kata ganti untuk beberapa orang yang diajak berbicara.",
+      "turunan": {}
     },
     {
       "lemma": "ku",
       "pos": "pronomina",
-      "makna": "Bentuk ringkas kata ganti orang pertama tunggal yang melekat pada kata lain."
+      "makna": "Bentuk ringkas kata ganti orang pertama tunggal yang melekat pada kata lain.",
+      "turunan": {}
     },
     {
       "lemma": "kau",
       "pos": "pronomina",
-      "makna": "Bentuk ringkas kata ganti orang kedua tunggal untuk lawan bicara."
+      "makna": "Bentuk ringkas kata ganti orang kedua tunggal untuk lawan bicara.",
+      "turunan": {}
     },
     {
       "lemma": "mu",
       "pos": "pronomina",
-      "makna": "Bentuk terikat kata ganti orang kedua tunggal yang melekat pada kata lain."
+      "makna": "Bentuk terikat kata ganti orang kedua tunggal yang melekat pada kata lain.",
+      "turunan": {}
     },
     {
       "lemma": "ini",
       "pos": "penunjuk",
-      "makna": "Kata penunjuk untuk sesuatu yang dekat dengan pembicara atau sedang ditunjukkan."
+      "makna": "Kata penunjuk untuk sesuatu yang dekat dengan pembicara atau sedang ditunjukkan.",
+      "turunan": {}
     },
     {
       "lemma": "itu",
       "pos": "penunjuk",
-      "makna": "Kata penunjuk untuk sesuatu yang tidak dekat dengan pembicara atau sudah disebutkan."
+      "makna": "Kata penunjuk untuk sesuatu yang tidak dekat dengan pembicara atau sudah disebutkan.",
+      "turunan": {}
     },
     {
       "lemma": "sini",
       "pos": "penunjuk",
-      "makna": "Penunjuk tempat yang dekat dengan pembicara."
+      "makna": "Penunjuk tempat yang dekat dengan pembicara.",
+      "turunan": {}
     },
     {
       "lemma": "situ",
       "pos": "penunjuk",
-      "makna": "Penunjuk tempat yang dekat dengan lawan bicara atau berada di tempat yang dituju."
+      "makna": "Penunjuk tempat yang dekat dengan lawan bicara atau berada di tempat yang dituju.",
+      "turunan": {}
     },
     {
       "lemma": "sana",
       "pos": "penunjuk",
-      "makna": "Penunjuk tempat yang jauh dari pembicara dan lawan bicara."
+      "makna": "Penunjuk tempat yang jauh dari pembicara dan lawan bicara.",
+      "turunan": {}
     },
     {
       "lemma": "begini",
       "pos": "penunjuk",
-      "makna": "Penunjuk cara atau keadaan seperti yang sedang diperlihatkan atau dijelaskan."
+      "makna": "Penunjuk cara atau keadaan seperti yang sedang diperlihatkan atau dijelaskan.",
+      "turunan": {}
     },
     {
       "lemma": "begitu",
       "pos": "penunjuk",
-      "makna": "Penunjuk cara atau keadaan seperti yang telah disebutkan atau ditunjukkan."
+      "makna": "Penunjuk cara atau keadaan seperti yang telah disebutkan atau ditunjukkan.",
+      "turunan": {}
     },
     {
       "lemma": "dan",
       "pos": "konjungsi",
-      "makna": "Kata penghubung untuk menggabungkan unsur atau pernyataan yang setara."
+      "makna": "Kata penghubung untuk menggabungkan unsur atau pernyataan yang setara.",
+      "turunan": {}
     },
     {
       "lemma": "atau",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan pilihan antara unsur atau pernyataan."
+      "makna": "Kata penghubung yang menyatakan pilihan antara unsur atau pernyataan.",
+      "turunan": {}
     },
     {
       "lemma": "tetapi",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan pertentangan antara dua unsur atau pernyataan."
+      "makna": "Kata penghubung yang menyatakan pertentangan antara dua unsur atau pernyataan.",
+      "turunan": {}
     },
     {
       "lemma": "tapi",
       "pos": "konjungsi",
-      "makna": "Bentuk percakapan dari kata penghubung yang menyatakan pertentangan."
+      "makna": "Bentuk percakapan dari kata penghubung yang menyatakan pertentangan.",
+      "turunan": {}
     },
     {
       "lemma": "karena",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan sebab dari suatu keadaan atau peristiwa."
+      "makna": "Kata penghubung yang menyatakan sebab dari suatu keadaan atau peristiwa.",
+      "turunan": {}
     },
     {
       "lemma": "jika",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan syarat bagi terjadinya sesuatu."
+      "makna": "Kata penghubung yang menyatakan syarat bagi terjadinya sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "kalau",
       "pos": "konjungsi",
-      "makna": "Kata penghubung percakapan yang menyatakan syarat atau keadaan tertentu."
+      "makna": "Kata penghubung percakapan yang menyatakan syarat atau keadaan tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "apabila",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu."
+      "makna": "Kata penghubung yang menyatakan syarat atau kemungkinan terjadinya sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "sehingga",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan akibat atau hasil dari keadaan atau peristiwa sebelumnya."
+      "makna": "Kata penghubung yang menyatakan akibat atau hasil dari keadaan atau peristiwa sebelumnya.",
+      "turunan": {}
     },
     {
       "lemma": "lalu",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menunjukkan urutan kejadian atau tindakan sesudah yang lain."
+      "makna": "Kata penghubung yang menunjukkan urutan kejadian atau tindakan sesudah yang lain.",
+      "turunan": {}
     },
     {
       "lemma": "kemudian",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menandai peristiwa atau tindakan yang terjadi setelah sebelumnya."
+      "makna": "Kata penghubung yang menandai peristiwa atau tindakan yang terjadi setelah sebelumnya.",
+      "turunan": {}
     },
     {
       "lemma": "serta",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menambahkan unsur lain yang setara."
+      "makna": "Kata penghubung yang menambahkan unsur lain yang setara.",
+      "turunan": {}
     },
     {
       "lemma": "meskipun",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi walau ada keadaan yang berlawanan."
+      "makna": "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi walau ada keadaan yang berlawanan.",
+      "turunan": {}
     },
     {
       "lemma": "walaupun",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan pertentangan antara suatu keadaan dan hasil yang tetap terjadi."
+      "makna": "Kata penghubung yang menyatakan pertentangan antara suatu keadaan dan hasil yang tetap terjadi.",
+      "turunan": {}
     },
     {
       "lemma": "supaya",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan tujuan atau maksud suatu tindakan."
+      "makna": "Kata penghubung yang menyatakan tujuan atau maksud suatu tindakan.",
+      "turunan": {}
     },
     {
       "lemma": "agar",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan tujuan atau hasil yang diharapkan."
+      "makna": "Kata penghubung yang menyatakan tujuan atau hasil yang diharapkan.",
+      "turunan": {}
     },
     {
       "lemma": "bahwa",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang memperkenalkan isi pernyataan, pikiran, atau informasi."
+      "makna": "Kata penghubung yang memperkenalkan isi pernyataan, pikiran, atau informasi.",
+      "turunan": {}
     },
     {
       "lemma": "ketika",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menandai waktu berlangsungnya suatu peristiwa."
+      "makna": "Kata penghubung yang menandai waktu berlangsungnya suatu peristiwa.",
+      "turunan": {}
     },
     {
       "lemma": "saat",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menghubungkan peristiwa dengan waktu terjadinya."
+      "makna": "Kata penghubung yang menghubungkan peristiwa dengan waktu terjadinya.",
+      "turunan": {}
     },
     {
       "lemma": "setelah",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi sesudah peristiwa lain."
+      "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi sesudah peristiwa lain.",
+      "turunan": {}
     },
     {
       "lemma": "sebelum",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi lebih awal daripada peristiwa lain."
+      "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi lebih awal daripada peristiwa lain.",
+      "turunan": {}
     },
     {
       "lemma": "namun",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan pertentangan dengan hal yang disebut sebelumnya."
+      "makna": "Kata penghubung yang menyatakan pertentangan dengan hal yang disebut sebelumnya.",
+      "turunan": {}
     },
     {
       "lemma": "sedangkan",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang membandingkan atau mempertentangkan dua keadaan atau peristiwa."
+      "makna": "Kata penghubung yang membandingkan atau mempertentangkan dua keadaan atau peristiwa.",
+      "turunan": {}
     },
     {
       "lemma": "padahal",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan pertentangan antara kenyataan dan hal yang diduga atau diharapkan."
+      "makna": "Kata penghubung yang menyatakan pertentangan antara kenyataan dan hal yang diduga atau diharapkan.",
+      "turunan": {}
     },
     {
       "lemma": "maka",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menandai akibat atau kesimpulan dari keadaan sebelumnya."
+      "makna": "Kata penghubung yang menandai akibat atau kesimpulan dari keadaan sebelumnya.",
+      "turunan": {}
     },
     {
       "lemma": "sementara",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menghubungkan dua keadaan yang berlangsung bersamaan atau dibandingkan."
+      "makna": "Kata penghubung yang menghubungkan dua keadaan yang berlangsung bersamaan atau dibandingkan.",
+      "turunan": {}
     },
     {
       "lemma": "seperti",
       "pos": "preposisi",
-      "makna": "Kata depan yang menyatakan kemiripan atau perbandingan dengan sesuatu."
+      "makna": "Kata depan yang menyatakan kemiripan atau perbandingan dengan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "daripada",
       "pos": "preposisi",
-      "makna": "Kata depan yang digunakan untuk membandingkan dua hal."
+      "makna": "Kata depan yang digunakan untuk membandingkan dua hal.",
+      "turunan": {}
     },
     {
       "lemma": "apa",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan benda, hal, atau sesuatu yang belum diketahui."
+      "makna": "Kata tanya untuk menanyakan benda, hal, atau sesuatu yang belum diketahui.",
+      "turunan": {}
     },
     {
       "lemma": "siapa",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan orang atau pihak."
+      "makna": "Kata tanya untuk menanyakan orang atau pihak.",
+      "turunan": {}
     },
     {
       "lemma": "kapan",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan waktu terjadinya suatu peristiwa."
+      "makna": "Kata tanya untuk menanyakan waktu terjadinya suatu peristiwa.",
+      "turunan": {}
     },
     {
       "lemma": "mana",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan pilihan atau tempat di antara beberapa kemungkinan."
+      "makna": "Kata tanya untuk menanyakan pilihan atau tempat di antara beberapa kemungkinan.",
+      "turunan": {}
     },
     {
       "lemma": "mengapa",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan alasan atau sebab suatu keadaan atau peristiwa."
+      "makna": "Kata tanya untuk menanyakan alasan atau sebab suatu keadaan atau peristiwa.",
+      "turunan": {}
     },
     {
       "lemma": "kenapa",
       "pos": "tanya",
-      "makna": "Kata tanya percakapan untuk menanyakan alasan atau sebab."
+      "makna": "Kata tanya percakapan untuk menanyakan alasan atau sebab.",
+      "turunan": {}
     },
     {
       "lemma": "bagaimana",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan cara atau keadaan sesuatu."
+      "makna": "Kata tanya untuk menanyakan cara atau keadaan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "berapa",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan jumlah, ukuran, atau nilai."
+      "makna": "Kata tanya untuk menanyakan jumlah, ukuran, atau nilai.",
+      "turunan": {}
     },
     {
       "lemma": "di",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai lokasi atau tempat sesuatu berada atau berlangsung."
+      "makna": "Kata depan yang menandai lokasi atau tempat sesuatu berada atau berlangsung.",
+      "turunan": {}
     },
     {
       "lemma": "ke",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai arah atau tujuan perpindahan."
+      "makna": "Kata depan yang menandai arah atau tujuan perpindahan.",
+      "turunan": {}
     },
     {
       "lemma": "dari",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai asal, sumber, atau titik awal."
+      "makna": "Kata depan yang menandai asal, sumber, atau titik awal.",
+      "turunan": {}
     },
     {
       "lemma": "pada",
       "pos": "preposisi",
-      "makna": "Kata depan yang menghubungkan keterangan dengan waktu, tempat, atau sasaran tertentu."
+      "makna": "Kata depan yang menghubungkan keterangan dengan waktu, tempat, atau sasaran tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "dengan",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai penyertaan atau alat yang digunakan."
+      "makna": "Kata depan yang menandai penyertaan atau alat yang digunakan.",
+      "turunan": {}
     },
     {
       "lemma": "oleh",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai pelaku dalam kalimat pasif."
+      "makna": "Kata depan yang menandai pelaku dalam kalimat pasif.",
+      "turunan": {}
     },
     {
       "lemma": "tentang",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan pokok bahasan atau hal yang dibicarakan."
+      "makna": "Kata depan yang menunjukkan pokok bahasan atau hal yang dibicarakan.",
+      "turunan": {}
     },
     {
       "lemma": "untuk",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai tujuan atau peruntukan sesuatu."
+      "makna": "Kata depan yang menandai tujuan atau peruntukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "bagi",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai pihak yang menerima manfaat atau menjadi sasaran."
+      "makna": "Kata depan yang menandai pihak yang menerima manfaat atau menjadi sasaran.",
+      "turunan": {}
     },
     {
       "lemma": "dalam",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan posisi di bagian dalam atau lingkup tertentu."
+      "makna": "Kata depan yang menunjukkan posisi di bagian dalam atau lingkup tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "atas",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan posisi lebih tinggi daripada sesuatu."
+      "makna": "Kata depan yang menunjukkan posisi lebih tinggi daripada sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "bawah",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan posisi lebih rendah daripada sesuatu."
+      "makna": "Kata depan yang menunjukkan posisi lebih rendah daripada sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "antara",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai posisi atau hubungan di tengah dua pihak atau lebih."
+      "makna": "Kata depan yang menandai posisi atau hubungan di tengah dua pihak atau lebih.",
+      "turunan": {}
     },
     {
       "lemma": "terhadap",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan arah sikap, tindakan, atau hubungan kepada sesuatu."
+      "makna": "Kata depan yang menunjukkan arah sikap, tindakan, atau hubungan kepada sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "sampai",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai batas akhir tempat atau waktu."
+      "makna": "Kata depan yang menandai batas akhir tempat atau waktu.",
+      "turunan": {}
     },
     {
       "lemma": "hingga",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai batas akhir waktu, tempat, atau jumlah."
+      "makna": "Kata depan yang menandai batas akhir waktu, tempat, atau jumlah.",
+      "turunan": {}
     },
     {
       "lemma": "tanpa",
       "pos": "preposisi",
-      "makna": "Kata depan yang menyatakan ketiadaan sesuatu yang biasanya menyertai."
+      "makna": "Kata depan yang menyatakan ketiadaan sesuatu yang biasanya menyertai.",
+      "turunan": {}
     },
     {
       "lemma": "sejak",
       "pos": "preposisi",
-      "makna": "Kata depan yang menandai titik awal waktu dan keberlanjutan sesudahnya."
+      "makna": "Kata depan yang menandai titik awal waktu dan keberlanjutan sesudahnya.",
+      "turunan": {}
     },
     {
       "lemma": "selama",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan rentang waktu berlangsungnya suatu keadaan atau peristiwa."
+      "makna": "Kata depan yang menunjukkan rentang waktu berlangsungnya suatu keadaan atau peristiwa.",
+      "turunan": {}
     },
     {
       "lemma": "sekitar",
       "pos": "preposisi",
-      "makna": "Kata depan yang menyatakan perkiraan jumlah atau letak di sekeliling sesuatu."
+      "makna": "Kata depan yang menyatakan perkiraan jumlah atau letak di sekeliling sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "dekat",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan jarak yang tidak jauh dari sesuatu."
+      "makna": "Kata depan yang menunjukkan jarak yang tidak jauh dari sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "satu",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah tepat satu."
+      "makna": "Bilangan yang menyatakan jumlah tepat satu.",
+      "turunan": {}
     },
     {
       "lemma": "dua",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah dua."
+      "makna": "Bilangan yang menyatakan jumlah dua.",
+      "turunan": {}
     },
     {
       "lemma": "tiga",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah tiga."
+      "makna": "Bilangan yang menyatakan jumlah tiga.",
+      "turunan": {}
     },
     {
       "lemma": "empat",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah empat."
+      "makna": "Bilangan yang menyatakan jumlah empat.",
+      "turunan": {}
     },
     {
       "lemma": "lima",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah lima."
+      "makna": "Bilangan yang menyatakan jumlah lima.",
+      "turunan": {}
     },
     {
       "lemma": "enam",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah enam."
+      "makna": "Bilangan yang menyatakan jumlah enam.",
+      "turunan": {}
     },
     {
       "lemma": "tujuh",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah tujuh."
+      "makna": "Bilangan yang menyatakan jumlah tujuh.",
+      "turunan": {}
     },
     {
       "lemma": "delapan",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah delapan."
+      "makna": "Bilangan yang menyatakan jumlah delapan.",
+      "turunan": {}
     },
     {
       "lemma": "sembilan",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah sembilan."
+      "makna": "Bilangan yang menyatakan jumlah sembilan.",
+      "turunan": {}
     },
     {
       "lemma": "sepuluh",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah sepuluh."
+      "makna": "Bilangan yang menyatakan jumlah sepuluh.",
+      "turunan": {}
     },
     {
       "lemma": "sebelas",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah sebelas."
+      "makna": "Bilangan yang menyatakan jumlah sebelas.",
+      "turunan": {}
     },
     {
       "lemma": "belas",
       "pos": "numeralia",
-      "makna": "Unsur bilangan yang menyatakan tambahan sepuluh pada angka satu sampai sembilan."
+      "makna": "Unsur bilangan yang menyatakan tambahan sepuluh pada angka satu sampai sembilan.",
+      "turunan": {}
     },
     {
       "lemma": "puluh",
       "pos": "numeralia",
-      "makna": "Unsur bilangan yang menyatakan kelipatan sepuluh."
+      "makna": "Unsur bilangan yang menyatakan kelipatan sepuluh.",
+      "turunan": {}
     },
     {
       "lemma": "seratus",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah seratus."
+      "makna": "Bilangan yang menyatakan jumlah seratus.",
+      "turunan": {}
     },
     {
       "lemma": "seribu",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah seribu."
+      "makna": "Bilangan yang menyatakan jumlah seribu.",
+      "turunan": {}
     },
     {
       "lemma": "sejuta",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah satu juta."
+      "makna": "Bilangan yang menyatakan jumlah satu juta.",
+      "turunan": {}
     },
     {
       "lemma": "nol",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah kosong atau tidak ada."
+      "makna": "Bilangan yang menyatakan jumlah kosong atau tidak ada.",
+      "turunan": {}
     },
     {
       "lemma": "pertama",
       "pos": "numeralia",
-      "makna": "Bilangan tingkat yang menunjukkan urutan paling awal."
+      "makna": "Bilangan tingkat yang menunjukkan urutan paling awal.",
+      "turunan": {}
     },
     {
       "lemma": "banyak",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah besar atau lebih dari beberapa."
+      "makna": "Bilangan yang menyatakan jumlah besar atau lebih dari beberapa.",
+      "turunan": {}
     },
     {
       "lemma": "sedikit",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah kecil."
+      "makna": "Bilangan yang menyatakan jumlah kecil.",
+      "turunan": {}
     },
     {
       "lemma": "semua",
       "pos": "numeralia",
-      "makna": "Bilangan yang mencakup seluruh anggota tanpa terkecuali."
+      "makna": "Bilangan yang mencakup seluruh anggota tanpa terkecuali.",
+      "turunan": {}
     },
     {
       "lemma": "beberapa",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah lebih dari satu tetapi tidak ditentukan tepatnya."
+      "makna": "Bilangan yang menyatakan jumlah lebih dari satu tetapi tidak ditentukan tepatnya.",
+      "turunan": {}
     },
     {
       "lemma": "setiap",
       "pos": "numeralia",
-      "makna": "Bilangan yang merujuk pada masing-masing anggota dalam suatu kelompok."
+      "makna": "Bilangan yang merujuk pada masing-masing anggota dalam suatu kelompok.",
+      "turunan": {}
     },
     {
       "lemma": "seluruh",
       "pos": "numeralia",
-      "makna": "Bilangan yang mencakup semua bagian atau anggota suatu kelompok."
+      "makna": "Bilangan yang mencakup semua bagian atau anggota suatu kelompok.",
+      "turunan": {}
     },
     {
       "lemma": "halo",
       "pos": "interjeksi",
-      "makna": "Ungkapan sapaan untuk memulai percakapan atau menarik perhatian."
+      "makna": "Ungkapan sapaan untuk memulai percakapan atau menarik perhatian.",
+      "turunan": {}
     },
     {
       "lemma": "hai",
       "pos": "interjeksi",
-      "makna": "Ungkapan sapaan singkat kepada orang lain."
+      "makna": "Ungkapan sapaan singkat kepada orang lain.",
+      "turunan": {}
     },
     {
       "lemma": "hei",
       "pos": "interjeksi",
-      "makna": "Seruan untuk menarik perhatian seseorang."
+      "makna": "Seruan untuk menarik perhatian seseorang.",
+      "turunan": {}
     },
     {
       "lemma": "selamat",
       "pos": "interjeksi",
-      "makna": "Ungkapan sapaan atau harapan baik pada keadaan atau peristiwa tertentu."
+      "makna": "Ungkapan sapaan atau harapan baik pada keadaan atau peristiwa tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "terima",
       "pos": "verba",
-      "makna": "Menerima sesuatu yang diberikan, disampaikan, atau ditujukan kepada seseorang."
+      "makna": "Menerima sesuatu yang diberikan, disampaikan, atau ditujukan kepada seseorang.",
+      "turunan": {
+        "menerima": "verba",
+        "diterima": "verba",
+        "penerima": "nomina",
+        "penerimaan": "nomina"
+      }
     },
     {
       "lemma": "kasih",
       "pos": "nomina",
-      "makna": "Perasaan sayang atau cinta kepada seseorang."
+      "makna": "Perasaan sayang atau cinta kepada seseorang.",
+      "turunan": {}
     },
     {
       "lemma": "makasih",
       "pos": "interjeksi",
-      "makna": "Ungkapan terima kasih atas bantuan atau kebaikan yang diterima."
+      "makna": "Ungkapan terima kasih atas bantuan atau kebaikan yang diterima.",
+      "turunan": {}
     },
     {
       "lemma": "maaf",
       "pos": "interjeksi",
-      "makna": "Ungkapan untuk menyatakan penyesalan atau meminta pengampunan atas kesalahan."
+      "makna": "Ungkapan untuk menyatakan penyesalan atau meminta pengampunan atas kesalahan.",
+      "turunan": {}
     },
     {
       "lemma": "tolong",
       "pos": "verba",
-      "makna": "Memberi bantuan kepada orang yang membutuhkan."
+      "makna": "Memberi bantuan kepada orang yang membutuhkan.",
+      "turunan": {
+        "menolong": "verba",
+        "ditolong": "verba",
+        "penolong": "nomina",
+        "pertolongan": "nomina"
+      }
     },
     {
       "lemma": "oke",
       "pos": "interjeksi",
-      "makna": "Ungkapan untuk menyatakan persetujuan atau penerimaan."
+      "makna": "Ungkapan untuk menyatakan persetujuan atau penerimaan.",
+      "turunan": {}
     },
     {
       "lemma": "wah",
       "pos": "interjeksi",
-      "makna": "Seruan untuk menyatakan rasa kagum atau terkejut."
+      "makna": "Seruan untuk menyatakan rasa kagum atau terkejut.",
+      "turunan": {}
     },
     {
       "lemma": "aduh",
       "pos": "interjeksi",
-      "makna": "Seruan untuk menyatakan rasa sakit, kecewa, atau terkejut."
+      "makna": "Seruan untuk menyatakan rasa sakit, kecewa, atau terkejut.",
+      "turunan": {}
     },
     {
       "lemma": "hore",
       "pos": "interjeksi",
-      "makna": "Seruan untuk menyatakan kegembiraan atau kemenangan."
+      "makna": "Seruan untuk menyatakan kegembiraan atau kemenangan.",
+      "turunan": {}
     },
     {
       "lemma": "permisi",
       "pos": "interjeksi",
-      "makna": "Ungkapan sopan untuk meminta izin atau menarik perhatian sebelum melakukan sesuatu."
+      "makna": "Ungkapan sopan untuk meminta izin atau menarik perhatian sebelum melakukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "mohon",
       "pos": "verba",
-      "makna": "Meminta sesuatu dengan sopan dan sungguh-sungguh."
+      "makna": "Meminta sesuatu dengan sopan dan sungguh-sungguh.",
+      "turunan": {
+        "memohon": "verba",
+        "dimohon": "verba",
+        "pemohon": "nomina",
+        "permohonan": "nomina"
+      }
     },
     {
       "lemma": "astaga",
       "pos": "interjeksi",
-      "makna": "Seruan untuk menyatakan keterkejutan atau keheranan."
+      "makna": "Seruan untuk menyatakan keterkejutan atau keheranan.",
+      "turunan": {}
     },
     {
       "lemma": "ayo",
       "pos": "interjeksi",
-      "makna": "Seruan untuk mengajak seseorang melakukan sesuatu."
+      "makna": "Seruan untuk mengajak seseorang melakukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "yuk",
       "pos": "interjeksi",
-      "makna": "Seruan percakapan untuk mengajak seseorang melakukan sesuatu."
+      "makna": "Seruan percakapan untuk mengajak seseorang melakukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "tidak",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan penyangkalan atau ketiadaan suatu tindakan atau keadaan."
+      "makna": "Kata yang menyatakan penyangkalan atau ketiadaan suatu tindakan atau keadaan.",
+      "turunan": {}
     },
     {
       "lemma": "bukan",
       "pos": "adverbia",
-      "makna": "Kata yang menyangkal identitas atau penggolongan sesuatu."
+      "makna": "Kata yang menyangkal identitas atau penggolongan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "jangan",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan larangan untuk melakukan sesuatu."
+      "makna": "Kata yang menyatakan larangan untuk melakukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "belum",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu belum terjadi atau tercapai sampai saat ini."
+      "makna": "Kata yang menyatakan bahwa sesuatu belum terjadi atau tercapai sampai saat ini.",
+      "turunan": {}
     },
     {
       "lemma": "tak",
       "pos": "adverbia",
-      "makna": "Bentuk ringkas dari kata tidak untuk menyatakan penyangkalan."
+      "makna": "Bentuk ringkas dari kata tidak untuk menyatakan penyangkalan.",
+      "turunan": {}
     },
     {
       "lemma": "nggak",
       "pos": "adverbia",
-      "makna": "Bentuk percakapan dari kata tidak untuk menyatakan penyangkalan."
+      "makna": "Bentuk percakapan dari kata tidak untuk menyatakan penyangkalan.",
+      "turunan": {}
     },
     {
       "lemma": "gak",
       "pos": "adverbia",
-      "makna": "Bentuk tidak baku dalam percakapan dari kata tidak."
+      "makna": "Bentuk tidak baku dalam percakapan dari kata tidak.",
+      "turunan": {}
     },
     {
       "lemma": "enggak",
       "pos": "adverbia",
-      "makna": "Bentuk percakapan dari kata tidak untuk menyatakan penyangkalan."
+      "makna": "Bentuk percakapan dari kata tidak untuk menyatakan penyangkalan.",
+      "turunan": {}
     },
     {
       "lemma": "ga",
       "pos": "adverbia",
-      "makna": "Bentuk sangat ringkas dalam percakapan dari kata tidak."
+      "makna": "Bentuk sangat ringkas dalam percakapan dari kata tidak.",
+      "turunan": {}
     },
     {
       "lemma": "saja",
       "pos": "partikel",
-      "makna": "Partikel yang membatasi sesuatu pada hal yang disebutkan."
+      "makna": "Partikel yang membatasi sesuatu pada hal yang disebutkan.",
+      "turunan": {}
     },
     {
       "lemma": "aja",
       "pos": "partikel",
-      "makna": "Bentuk percakapan dari partikel yang membatasi sesuatu pada hal yang disebutkan."
+      "makna": "Bentuk percakapan dari partikel yang membatasi sesuatu pada hal yang disebutkan.",
+      "turunan": {}
     },
     {
       "lemma": "sih",
       "pos": "partikel",
-      "makna": "Partikel percakapan yang memberi penegasan pada bagian ujaran."
+      "makna": "Partikel percakapan yang memberi penegasan pada bagian ujaran.",
+      "turunan": {}
     },
     {
       "lemma": "dong",
       "pos": "partikel",
-      "makna": "Partikel percakapan yang menegaskan permintaan atau ajakan."
+      "makna": "Partikel percakapan yang menegaskan permintaan atau ajakan.",
+      "turunan": {}
     },
     {
       "lemma": "kok",
       "pos": "partikel",
-      "makna": "Partikel percakapan yang menandai keheranan atau pertanyaan penegas."
+      "makna": "Partikel percakapan yang menandai keheranan atau pertanyaan penegas.",
+      "turunan": {}
     },
     {
       "lemma": "deh",
       "pos": "partikel",
-      "makna": "Partikel percakapan yang melembutkan atau menegaskan akhir ujaran."
+      "makna": "Partikel percakapan yang melembutkan atau menegaskan akhir ujaran.",
+      "turunan": {}
     },
     {
       "lemma": "lah",
       "pos": "partikel",
-      "makna": "Partikel yang memberi penegasan pada kata atau perintah."
+      "makna": "Partikel yang memberi penegasan pada kata atau perintah.",
+      "turunan": {}
     },
     {
       "lemma": "kan",
       "pos": "partikel",
-      "makna": "Partikel yang meminta persetujuan atau mengingatkan hal yang dianggap sudah diketahui."
+      "makna": "Partikel yang meminta persetujuan atau mengingatkan hal yang dianggap sudah diketahui.",
+      "turunan": {}
     },
     {
       "lemma": "ya",
       "pos": "partikel",
-      "makna": "Partikel yang meminta persetujuan atau menegaskan pernyataan."
+      "makna": "Partikel yang meminta persetujuan atau menegaskan pernyataan.",
+      "turunan": {}
     },
     {
       "lemma": "pun",
       "pos": "partikel",
-      "makna": "Partikel yang menegaskan bahwa sesuatu juga termasuk atau terjadi."
+      "makna": "Partikel yang menegaskan bahwa sesuatu juga termasuk atau terjadi.",
+      "turunan": {}
     },
     {
       "lemma": "sudah",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa suatu tindakan telah selesai atau keadaan telah tercapai."
+      "makna": "Kata yang menyatakan bahwa suatu tindakan telah selesai atau keadaan telah tercapai.",
+      "turunan": {}
     },
     {
       "lemma": "masih",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa suatu keadaan atau tindakan tetap berlangsung."
+      "makna": "Kata yang menyatakan bahwa suatu keadaan atau tindakan tetap berlangsung.",
+      "turunan": {}
     },
     {
       "lemma": "sedang",
       "pos": "adverbia",
-      "makna": "Kata yang menandai bahwa suatu tindakan atau proses sedang berlangsung pada waktu yang dirujuk."
+      "makna": "Kata yang menandai bahwa suatu tindakan atau proses sedang berlangsung pada waktu yang dirujuk.",
+      "turunan": {}
     },
     {
       "lemma": "sangat",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan tingkat atau kadar yang tinggi."
+      "makna": "Kata yang menyatakan tingkat atau kadar yang tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "sekali",
       "pos": "adverbia",
-      "makna": "Kata yang menguatkan sifat atau keadaan hingga tingkat yang tinggi."
+      "makna": "Kata yang menguatkan sifat atau keadaan hingga tingkat yang tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "agak",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan tingkat atau kadar yang sedikit."
+      "makna": "Kata yang menyatakan tingkat atau kadar yang sedikit.",
+      "turunan": {}
     },
     {
       "lemma": "cukup",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa jumlah atau tingkat sesuatu telah memadai."
+      "makna": "Kata yang menyatakan bahwa jumlah atau tingkat sesuatu telah memadai.",
+      "turunan": {}
     },
     {
       "lemma": "lebih",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan tingkat atau jumlah yang melampaui pembanding."
+      "makna": "Kata yang menyatakan tingkat atau jumlah yang melampaui pembanding.",
+      "turunan": {}
     },
     {
       "lemma": "paling",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan tingkat tertinggi dalam suatu kelompok atau perbandingan."
+      "makna": "Kata yang menyatakan tingkat tertinggi dalam suatu kelompok atau perbandingan.",
+      "turunan": {}
     },
     {
       "lemma": "juga",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan tambahan atau kesamaan dengan hal lain."
+      "makna": "Kata yang menyatakan tambahan atau kesamaan dengan hal lain.",
+      "turunan": {}
     },
     {
       "lemma": "hanya",
       "pos": "adverbia",
-      "makna": "Kata yang membatasi sesuatu pada satu hal dan mengecualikan yang lain."
+      "makna": "Kata yang membatasi sesuatu pada satu hal dan mengecualikan yang lain.",
+      "turunan": {}
     },
     {
       "lemma": "cuma",
       "pos": "adverbia",
-      "makna": "Bentuk percakapan dari kata yang membatasi sesuatu pada satu hal."
+      "makna": "Bentuk percakapan dari kata yang membatasi sesuatu pada satu hal.",
+      "turunan": {}
     },
     {
       "lemma": "selalu",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu terjadi pada setiap waktu atau kesempatan."
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi pada setiap waktu atau kesempatan.",
+      "turunan": {}
     },
     {
       "lemma": "sering",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu terjadi berulang kali dengan frekuensi tinggi."
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi berulang kali dengan frekuensi tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "jarang",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu terjadi tidak sering."
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi tidak sering.",
+      "turunan": {}
     },
     {
       "lemma": "kadang",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu terjadi pada waktu tertentu tetapi tidak selalu."
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi pada waktu tertentu tetapi tidak selalu.",
+      "turunan": {}
     },
     {
       "lemma": "pernah",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa suatu tindakan atau keadaan terjadi setidaknya satu kali."
+      "makna": "Kata yang menyatakan bahwa suatu tindakan atau keadaan terjadi setidaknya satu kali.",
+      "turunan": {}
     },
     {
       "lemma": "baru",
       "pos": "adjektiva",
-      "makna": "Sifat sesuatu yang belum lama ada, dibuat, atau diperoleh."
+      "makna": "Sifat sesuatu yang belum lama ada, dibuat, atau diperoleh.",
+      "turunan": {}
     },
     {
       "lemma": "segera",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu harus dilakukan atau terjadi tanpa banyak penundaan."
+      "makna": "Kata yang menyatakan bahwa sesuatu harus dilakukan atau terjadi tanpa banyak penundaan.",
+      "turunan": {}
     },
     {
       "lemma": "hampir",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu mendekati keadaan atau batas tertentu tetapi belum mencapainya."
+      "makna": "Kata yang menyatakan bahwa sesuatu mendekati keadaan atau batas tertentu tetapi belum mencapainya.",
+      "turunan": {}
     },
     {
       "lemma": "sekarang",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan waktu saat ini."
+      "makna": "Kata yang menunjukkan waktu saat ini.",
+      "turunan": {}
     },
     {
       "lemma": "nanti",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan waktu setelah saat berbicara."
+      "makna": "Kata yang menunjukkan waktu setelah saat berbicara.",
+      "turunan": {}
     },
     {
       "lemma": "tadi",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan waktu yang baru saja berlalu."
+      "makna": "Kata yang menunjukkan waktu yang baru saja berlalu.",
+      "turunan": {}
     },
     {
       "lemma": "kemarin",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan satu hari sebelum hari ini."
+      "makna": "Kata yang menunjukkan satu hari sebelum hari ini.",
+      "turunan": {}
     },
     {
       "lemma": "besok",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan satu hari setelah hari ini."
+      "makna": "Kata yang menunjukkan satu hari setelah hari ini.",
+      "turunan": {}
     },
     {
       "lemma": "lusa",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan dua hari setelah hari ini."
+      "makna": "Kata yang menunjukkan dua hari setelah hari ini.",
+      "turunan": {}
     },
     {
       "lemma": "dulu",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan waktu lampau atau keadaan yang terjadi sebelumnya."
+      "makna": "Kata yang menunjukkan waktu lampau atau keadaan yang terjadi sebelumnya.",
+      "turunan": {}
     },
     {
       "lemma": "kini",
       "pos": "adverbia",
-      "makna": "Kata yang menunjukkan keadaan atau waktu saat ini."
+      "makna": "Kata yang menunjukkan keadaan atau waktu saat ini.",
+      "turunan": {}
     },
     {
       "lemma": "mungkin",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu dapat terjadi tetapi belum pasti."
+      "makna": "Kata yang menyatakan bahwa sesuatu dapat terjadi tetapi belum pasti.",
+      "turunan": {}
     },
     {
       "lemma": "pasti",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu diyakini benar atau tidak diragukan."
+      "makna": "Kata yang menyatakan bahwa sesuatu diyakini benar atau tidak diragukan.",
+      "turunan": {}
     },
     {
       "lemma": "tentu",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan kepastian atau keyakinan terhadap sesuatu."
+      "makna": "Kata yang menyatakan kepastian atau keyakinan terhadap sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "memang",
       "pos": "adverbia",
-      "makna": "Kata yang menegaskan bahwa sesuatu sesuai dengan kenyataan atau sudah diketahui."
+      "makna": "Kata yang menegaskan bahwa sesuatu sesuai dengan kenyataan atau sudah diketahui.",
+      "turunan": {}
     },
     {
       "lemma": "benar",
       "pos": "adjektiva",
-      "makna": "Sifat sesuatu yang sesuai dengan kenyataan atau tidak keliru."
+      "makna": "Sifat sesuatu yang sesuai dengan kenyataan atau tidak keliru.",
+      "turunan": {}
     },
     {
       "lemma": "langsung",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa sesuatu terjadi tanpa perantara atau penundaan."
+      "makna": "Kata yang menyatakan bahwa sesuatu terjadi tanpa perantara atau penundaan.",
+      "turunan": {}
     },
     {
       "lemma": "perlahan",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa suatu tindakan berlangsung dengan kecepatan rendah."
+      "makna": "Kata yang menyatakan bahwa suatu tindakan berlangsung dengan kecepatan rendah.",
+      "turunan": {}
     },
     {
       "lemma": "lagi",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan pengulangan suatu tindakan atau keadaan."
+      "makna": "Kata yang menyatakan pengulangan suatu tindakan atau keadaan.",
+      "turunan": {}
     },
     {
       "lemma": "pula",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan tambahan atau kesertaan suatu hal."
+      "makna": "Kata yang menyatakan tambahan atau kesertaan suatu hal.",
+      "turunan": {}
     },
     {
       "lemma": "terus",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan bahwa suatu tindakan atau keadaan berlangsung tanpa berhenti."
+      "makna": "Kata yang menyatakan bahwa suatu tindakan atau keadaan berlangsung tanpa berhenti.",
+      "turunan": {}
     },
     {
       "lemma": "kembali",
       "pos": "verba",
-      "makna": "Pergi atau berada lagi ke tempat atau keadaan sebelumnya."
+      "makna": "Pergi atau berada lagi ke tempat atau keadaan sebelumnya.",
+      "turunan": {
+        "mengembalikan": "verba",
+        "dikembalikan": "verba",
+        "pengembalian": "nomina",
+        "kembalian": "nomina"
+      }
     },
     {
       "lemma": "sungguh",
       "pos": "adverbia",
-      "makna": "Kata yang menegaskan bahwa sesuatu benar-benar terjadi atau dirasakan."
+      "makna": "Kata yang menegaskan bahwa sesuatu benar-benar terjadi atau dirasakan.",
+      "turunan": {}
     },
     {
       "lemma": "besar",
       "pos": "adjektiva",
-      "makna": "Sifat sesuatu yang memiliki ukuran atau jumlah lebih dari ukuran atau jumlah umum."
+      "makna": "Sifat sesuatu yang memiliki ukuran atau jumlah lebih dari ukuran atau jumlah umum.",
+      "turunan": {}
     },
     {
       "lemma": "kecil",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran yang lebih rendah daripada ukuran umum atau pembandingnya."
+      "makna": "Memiliki ukuran yang lebih rendah daripada ukuran umum atau pembandingnya.",
+      "turunan": {}
     },
     {
       "lemma": "baik",
       "pos": "adjektiva",
-      "makna": "Memiliki sifat, mutu, atau keadaan yang dinilai positif."
+      "makna": "Memiliki sifat, mutu, atau keadaan yang dinilai positif.",
+      "turunan": {}
     },
     {
       "lemma": "buruk",
       "pos": "adjektiva",
-      "makna": "Memiliki sifat, mutu, atau keadaan yang dinilai tidak baik."
+      "makna": "Memiliki sifat, mutu, atau keadaan yang dinilai tidak baik.",
+      "turunan": {}
     },
     {
       "lemma": "bagus",
       "pos": "adjektiva",
-      "makna": "Memiliki mutu atau penampilan yang baik dan menyenangkan."
+      "makna": "Memiliki mutu atau penampilan yang baik dan menyenangkan.",
+      "turunan": {}
     },
     {
       "lemma": "jelek",
       "pos": "adjektiva",
-      "makna": "Memiliki penampilan atau mutu yang tidak baik."
+      "makna": "Memiliki penampilan atau mutu yang tidak baik.",
+      "turunan": {}
     },
     {
       "lemma": "tinggi",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran dari bawah ke atas yang besar."
+      "makna": "Memiliki ukuran dari bawah ke atas yang besar.",
+      "turunan": {}
     },
     {
       "lemma": "rendah",
       "pos": "adjektiva",
-      "makna": "Memiliki posisi atau ukuran dari bawah ke atas yang kecil."
+      "makna": "Memiliki posisi atau ukuran dari bawah ke atas yang kecil.",
+      "turunan": {}
     },
     {
       "lemma": "panjang",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran dari satu ujung ke ujung lain yang besar."
+      "makna": "Memiliki ukuran dari satu ujung ke ujung lain yang besar.",
+      "turunan": {}
     },
     {
       "lemma": "pendek",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran dari satu ujung ke ujung lain yang kecil."
+      "makna": "Memiliki ukuran dari satu ujung ke ujung lain yang kecil.",
+      "turunan": {}
     },
     {
       "lemma": "lebar",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran melintang yang besar."
+      "makna": "Memiliki ukuran melintang yang besar.",
+      "turunan": {}
     },
     {
       "lemma": "sempit",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran melintang yang kecil atau terbatas."
+      "makna": "Memiliki ukuran melintang yang kecil atau terbatas.",
+      "turunan": {}
     },
     {
       "lemma": "tebal",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran dari satu permukaan ke permukaan lain yang besar."
+      "makna": "Memiliki ukuran dari satu permukaan ke permukaan lain yang besar.",
+      "turunan": {}
     },
     {
       "lemma": "tipis",
       "pos": "adjektiva",
-      "makna": "Memiliki ukuran dari satu permukaan ke permukaan lain yang kecil."
+      "makna": "Memiliki ukuran dari satu permukaan ke permukaan lain yang kecil.",
+      "turunan": {}
     },
     {
       "lemma": "berat",
       "pos": "adjektiva",
-      "makna": "Memiliki bobot yang besar sehingga sulit diangkat atau dibawa."
+      "makna": "Memiliki bobot yang besar sehingga sulit diangkat atau dibawa.",
+      "turunan": {}
     },
     {
       "lemma": "ringan",
       "pos": "adjektiva",
-      "makna": "Memiliki bobot yang kecil sehingga mudah diangkat atau dibawa."
+      "makna": "Memiliki bobot yang kecil sehingga mudah diangkat atau dibawa.",
+      "turunan": {}
     },
     {
       "lemma": "cepat",
       "pos": "adjektiva",
-      "makna": "Berlangsung atau bergerak dengan kecepatan tinggi."
+      "makna": "Berlangsung atau bergerak dengan kecepatan tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "lambat",
       "pos": "adjektiva",
-      "makna": "Berlangsung atau bergerak dengan kecepatan rendah."
+      "makna": "Berlangsung atau bergerak dengan kecepatan rendah.",
+      "turunan": {}
     },
     {
       "lemma": "mudah",
       "pos": "adjektiva",
-      "makna": "Dapat dilakukan atau dipahami tanpa banyak kesulitan."
+      "makna": "Dapat dilakukan atau dipahami tanpa banyak kesulitan.",
+      "turunan": {}
     },
     {
       "lemma": "sulit",
       "pos": "adjektiva",
-      "makna": "Memerlukan usaha besar untuk dilakukan atau dipahami."
+      "makna": "Memerlukan usaha besar untuk dilakukan atau dipahami.",
+      "turunan": {}
     },
     {
       "lemma": "lama",
       "pos": "adjektiva",
-      "makna": "Berlangsung dalam waktu yang panjang."
+      "makna": "Berlangsung dalam waktu yang panjang.",
+      "turunan": {}
     },
     {
       "lemma": "tua",
       "pos": "adjektiva",
-      "makna": "Telah berumur panjang atau berusia lanjut."
+      "makna": "Telah berumur panjang atau berusia lanjut.",
+      "turunan": {}
     },
     {
       "lemma": "muda",
       "pos": "adjektiva",
-      "makna": "Belum berusia lanjut atau masih pada tahap awal usia."
+      "makna": "Belum berusia lanjut atau masih pada tahap awal usia.",
+      "turunan": {}
     },
     {
       "lemma": "panas",
       "pos": "adjektiva",
-      "makna": "Memiliki suhu yang tinggi."
+      "makna": "Memiliki suhu yang tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "dingin",
       "pos": "adjektiva",
-      "makna": "Memiliki suhu yang rendah."
+      "makna": "Memiliki suhu yang rendah.",
+      "turunan": {}
     },
     {
       "lemma": "hangat",
       "pos": "adjektiva",
-      "makna": "Memiliki suhu agak panas dan nyaman."
+      "makna": "Memiliki suhu agak panas dan nyaman.",
+      "turunan": {}
     },
     {
       "lemma": "basah",
       "pos": "adjektiva",
-      "makna": "Mengandung atau tertutup air atau cairan."
+      "makna": "Mengandung atau tertutup air atau cairan.",
+      "turunan": {}
     },
     {
       "lemma": "kering",
       "pos": "adjektiva",
-      "makna": "Tidak mengandung atau tidak tertutup kelembapan."
+      "makna": "Tidak mengandung atau tidak tertutup kelembapan.",
+      "turunan": {}
     },
     {
       "lemma": "bersih",
       "pos": "adjektiva",
-      "makna": "Tidak kotor atau bebas dari noda dan kotoran."
+      "makna": "Tidak kotor atau bebas dari noda dan kotoran.",
+      "turunan": {}
     },
     {
       "lemma": "kotor",
       "pos": "adjektiva",
-      "makna": "Mengandung atau tertutup noda dan kotoran."
+      "makna": "Mengandung atau tertutup noda dan kotoran.",
+      "turunan": {}
     },
     {
       "lemma": "cantik",
       "pos": "adjektiva",
-      "makna": "Memiliki penampilan yang menarik dan menyenangkan untuk dilihat."
+      "makna": "Memiliki penampilan yang menarik dan menyenangkan untuk dilihat.",
+      "turunan": {}
     },
     {
       "lemma": "indah",
       "pos": "adjektiva",
-      "makna": "Memiliki bentuk atau keadaan yang menyenangkan untuk dilihat atau dirasakan."
+      "makna": "Memiliki bentuk atau keadaan yang menyenangkan untuk dilihat atau dirasakan.",
+      "turunan": {}
     },
     {
       "lemma": "jelas",
       "pos": "adjektiva",
-      "makna": "Mudah dilihat, didengar, atau dipahami tanpa keraguan."
+      "makna": "Mudah dilihat, didengar, atau dipahami tanpa keraguan.",
+      "turunan": {}
     },
     {
       "lemma": "enak",
       "pos": "adjektiva",
-      "makna": "Memiliki rasa yang menyenangkan saat dimakan atau diminum."
+      "makna": "Memiliki rasa yang menyenangkan saat dimakan atau diminum.",
+      "turunan": {}
     },
     {
       "lemma": "lezat",
       "pos": "adjektiva",
-      "makna": "Memiliki rasa makanan yang sangat menyenangkan."
+      "makna": "Memiliki rasa makanan yang sangat menyenangkan.",
+      "turunan": {}
     },
     {
       "lemma": "pahit",
       "pos": "adjektiva",
-      "makna": "Memiliki rasa seperti rasa obat tertentu yang tidak manis."
+      "makna": "Memiliki rasa seperti rasa obat tertentu yang tidak manis.",
+      "turunan": {}
     },
     {
       "lemma": "manis",
       "pos": "adjektiva",
-      "makna": "Memiliki rasa seperti gula."
+      "makna": "Memiliki rasa seperti gula.",
+      "turunan": {}
     },
     {
       "lemma": "asin",
       "pos": "adjektiva",
-      "makna": "Memiliki rasa seperti garam."
+      "makna": "Memiliki rasa seperti garam.",
+      "turunan": {}
     },
     {
       "lemma": "pedas",
       "pos": "adjektiva",
-      "makna": "Memiliki rasa panas atau menyengat seperti cabai."
+      "makna": "Memiliki rasa panas atau menyengat seperti cabai.",
+      "turunan": {}
     },
     {
       "lemma": "senang",
       "pos": "adjektiva",
-      "makna": "Merasakan keadaan hati yang gembira atau puas."
+      "makna": "Merasakan keadaan hati yang gembira atau puas.",
+      "turunan": {}
     },
     {
       "lemma": "sedih",
       "pos": "adjektiva",
-      "makna": "Merasakan duka atau ketidakbahagiaan."
+      "makna": "Merasakan duka atau ketidakbahagiaan.",
+      "turunan": {}
     },
     {
       "lemma": "gembira",
       "pos": "adjektiva",
-      "makna": "Merasakan kebahagiaan dan kegirangan."
+      "makna": "Merasakan kebahagiaan dan kegirangan.",
+      "turunan": {}
     },
     {
       "lemma": "marah",
       "pos": "adjektiva",
-      "makna": "Merasakan ketidaksenangan yang kuat karena sesuatu dianggap salah atau mengganggu."
+      "makna": "Merasakan ketidaksenangan yang kuat karena sesuatu dianggap salah atau mengganggu.",
+      "turunan": {}
     },
     {
       "lemma": "takut",
       "pos": "adjektiva",
-      "makna": "Merasakan ancaman atau bahaya yang menimbulkan keinginan menghindar."
+      "makna": "Merasakan ancaman atau bahaya yang menimbulkan keinginan menghindar.",
+      "turunan": {}
     },
     {
       "lemma": "lapar",
       "pos": "adjektiva",
-      "makna": "Merasakan kebutuhan untuk makan."
+      "makna": "Merasakan kebutuhan untuk makan.",
+      "turunan": {}
     },
     {
       "lemma": "haus",
       "pos": "adjektiva",
-      "makna": "Merasakan kebutuhan untuk minum."
+      "makna": "Merasakan kebutuhan untuk minum.",
+      "turunan": {}
     },
     {
       "lemma": "kenyang",
       "pos": "adjektiva",
-      "makna": "Tidak merasa lapar lagi setelah makan."
+      "makna": "Tidak merasa lapar lagi setelah makan.",
+      "turunan": {}
     },
     {
       "lemma": "capek",
       "pos": "adjektiva",
-      "makna": "Merasakan lelah setelah melakukan kegiatan atau mengeluarkan tenaga."
+      "makna": "Merasakan lelah setelah melakukan kegiatan atau mengeluarkan tenaga.",
+      "turunan": {}
     },
     {
       "lemma": "sakit",
       "pos": "adjektiva",
-      "makna": "Mengalami gangguan kesehatan atau rasa nyeri pada tubuh."
+      "makna": "Mengalami gangguan kesehatan atau rasa nyeri pada tubuh.",
+      "turunan": {}
     },
     {
       "lemma": "sehat",
       "pos": "adjektiva",
-      "makna": "Berada dalam keadaan tubuh atau pikiran yang baik dan tidak terganggu penyakit."
+      "makna": "Berada dalam keadaan tubuh atau pikiran yang baik dan tidak terganggu penyakit.",
+      "turunan": {}
     },
     {
       "lemma": "pintar",
       "pos": "adjektiva",
-      "makna": "Memiliki kemampuan berpikir, memahami, atau belajar dengan baik."
+      "makna": "Memiliki kemampuan berpikir, memahami, atau belajar dengan baik.",
+      "turunan": {}
     },
     {
       "lemma": "bodoh",
       "pos": "adjektiva",
-      "makna": "Memiliki kemampuan memahami atau berpikir yang rendah."
+      "makna": "Memiliki kemampuan memahami atau berpikir yang rendah.",
+      "turunan": {}
     },
     {
       "lemma": "rajin",
       "pos": "adjektiva",
-      "makna": "Tekun dan bersungguh-sungguh dalam melakukan pekerjaan atau kegiatan."
+      "makna": "Tekun dan bersungguh-sungguh dalam melakukan pekerjaan atau kegiatan.",
+      "turunan": {}
     },
     {
       "lemma": "malas",
       "pos": "adjektiva",
-      "makna": "Tidak bersemangat atau enggan melakukan pekerjaan atau kegiatan."
+      "makna": "Tidak bersemangat atau enggan melakukan pekerjaan atau kegiatan.",
+      "turunan": {}
     },
     {
       "lemma": "kaya",
       "pos": "adjektiva",
-      "makna": "Memiliki harta atau sumber daya dalam jumlah banyak."
+      "makna": "Memiliki harta atau sumber daya dalam jumlah banyak.",
+      "turunan": {}
     },
     {
       "lemma": "miskin",
       "pos": "adjektiva",
-      "makna": "Memiliki harta atau sumber daya yang sangat terbatas."
+      "makna": "Memiliki harta atau sumber daya yang sangat terbatas.",
+      "turunan": {}
     },
     {
       "lemma": "mahal",
       "pos": "adjektiva",
-      "makna": "Memiliki harga yang tinggi."
+      "makna": "Memiliki harga yang tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "murah",
       "pos": "adjektiva",
-      "makna": "Memiliki harga yang rendah."
+      "makna": "Memiliki harga yang rendah.",
+      "turunan": {}
     },
     {
       "lemma": "penuh",
       "pos": "adjektiva",
-      "makna": "Terisi seluruhnya sehingga tidak ada ruang yang tersisa."
+      "makna": "Terisi seluruhnya sehingga tidak ada ruang yang tersisa.",
+      "turunan": {}
     },
     {
       "lemma": "kosong",
       "pos": "adjektiva",
-      "makna": "Tidak berisi atau tidak ditempati sesuatu."
+      "makna": "Tidak berisi atau tidak ditempati sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "sama",
       "pos": "adjektiva",
-      "makna": "Tidak berbeda dalam hal yang dibandingkan."
+      "makna": "Tidak berbeda dalam hal yang dibandingkan.",
+      "turunan": {}
     },
     {
       "lemma": "beda",
       "pos": "adjektiva",
-      "makna": "Tidak sama dengan sesuatu yang menjadi pembanding."
+      "makna": "Tidak sama dengan sesuatu yang menjadi pembanding.",
+      "turunan": {}
     },
     {
       "lemma": "jauh",
       "pos": "adjektiva",
-      "makna": "Berada pada jarak yang besar dari suatu tempat atau titik."
+      "makna": "Berada pada jarak yang besar dari suatu tempat atau titik.",
+      "turunan": {}
     },
     {
       "lemma": "bahagia",
       "pos": "adjektiva",
-      "makna": "Merasakan keadaan hati yang penuh kebahagiaan."
+      "makna": "Merasakan keadaan hati yang penuh kebahagiaan.",
+      "turunan": {}
     },
     {
       "lemma": "kesal",
       "pos": "adjektiva",
-      "makna": "Merasakan jengkel karena sesuatu yang mengganggu atau tidak sesuai harapan."
+      "makna": "Merasakan jengkel karena sesuatu yang mengganggu atau tidak sesuai harapan.",
+      "turunan": {}
     },
     {
       "lemma": "bosan",
       "pos": "adjektiva",
-      "makna": "Merasakan jenuh karena sesuatu berlangsung berulang atau tidak menarik."
+      "makna": "Merasakan jenuh karena sesuatu berlangsung berulang atau tidak menarik.",
+      "turunan": {}
     },
     {
       "lemma": "ramai",
       "pos": "adjektiva",
-      "makna": "Memiliki banyak orang atau kegiatan di suatu tempat."
+      "makna": "Memiliki banyak orang atau kegiatan di suatu tempat.",
+      "turunan": {}
     },
     {
       "lemma": "sepi",
       "pos": "adjektiva",
-      "makna": "Memiliki sedikit orang atau kegiatan sehingga terasa sunyi."
+      "makna": "Memiliki sedikit orang atau kegiatan sehingga terasa sunyi.",
+      "turunan": {}
     },
     {
       "lemma": "aman",
       "pos": "adjektiva",
-      "makna": "Bebas dari bahaya atau ancaman."
+      "makna": "Bebas dari bahaya atau ancaman.",
+      "turunan": {}
     },
     {
       "lemma": "kuat",
       "pos": "adjektiva",
-      "makna": "Memiliki tenaga atau daya yang besar."
+      "makna": "Memiliki tenaga atau daya yang besar.",
+      "turunan": {}
     },
     {
       "lemma": "lemah",
       "pos": "adjektiva",
-      "makna": "Memiliki tenaga atau daya yang kecil."
+      "makna": "Memiliki tenaga atau daya yang kecil.",
+      "turunan": {}
     },
     {
       "lemma": "gelap",
       "pos": "adjektiva",
-      "makna": "Tidak cukup mendapat cahaya sehingga sulit dilihat."
+      "makna": "Tidak cukup mendapat cahaya sehingga sulit dilihat.",
+      "turunan": {}
     },
     {
       "lemma": "terang",
       "pos": "adjektiva",
-      "makna": "Mendapat banyak cahaya sehingga mudah dilihat."
+      "makna": "Mendapat banyak cahaya sehingga mudah dilihat.",
+      "turunan": {}
     },
     {
       "lemma": "makan",
       "pos": "verba",
-      "makna": "Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga."
+      "makna": "Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga.",
+      "turunan": {
+        "memakan": "verba",
+        "dimakan": "verba",
+        "makanan": "nomina",
+        "makannya": "nomina",
+        "pemakan": "nomina",
+        "termakan": "verba"
+      }
     },
     {
       "lemma": "minum",
       "pos": "verba",
-      "makna": "Memasukkan cairan ke dalam tubuh melalui mulut."
+      "makna": "Memasukkan cairan ke dalam tubuh melalui mulut.",
+      "turunan": {
+        "meminum": "verba",
+        "diminum": "verba",
+        "minuman": "nomina",
+        "peminum": "nomina"
+      }
     },
     {
       "lemma": "pergi",
       "pos": "verba",
-      "makna": "Berpindah dari tempat sekarang ke tempat lain."
+      "makna": "Berpindah dari tempat sekarang ke tempat lain.",
+      "turunan": {
+        "bepergian": "verba",
+        "kepergian": "nomina"
+      }
     },
     {
       "lemma": "datang",
       "pos": "verba",
-      "makna": "Tiba di tempat yang dituju atau tempat seseorang berada."
+      "makna": "Tiba di tempat yang dituju atau tempat seseorang berada.",
+      "turunan": {
+        "mendatangi": "verba",
+        "didatangi": "verba",
+        "mendatangkan": "verba",
+        "didatangkan": "verba",
+        "kedatangan": "nomina",
+        "pendatang": "nomina",
+        "berdatangan": "verba"
+      }
     },
     {
       "lemma": "pulang",
       "pos": "verba",
-      "makna": "Kembali ke rumah atau tempat asal seseorang."
+      "makna": "Kembali ke rumah atau tempat asal seseorang.",
+      "turunan": {
+        "memulangkan": "verba",
+        "dipulangkan": "verba",
+        "berpulang": "verba",
+        "kepulangan": "nomina",
+        "pemulangan": "nomina"
+      }
     },
     {
       "lemma": "tidur",
       "pos": "verba",
-      "makna": "Beristirahat dalam keadaan tidak sadar penuh dengan mata terpejam."
+      "makna": "Beristirahat dalam keadaan tidak sadar penuh dengan mata terpejam.",
+      "turunan": {
+        "tertidur": "verba",
+        "ketiduran": "verba",
+        "menidurkan": "verba",
+        "ditidurkan": "verba"
+      }
     },
     {
       "lemma": "bangun",
       "pos": "verba",
-      "makna": "Berhenti tidur dan kembali sadar."
+      "makna": "Berhenti tidur dan kembali sadar.",
+      "turunan": {
+        "membangun": "verba",
+        "dibangun": "verba",
+        "bangunan": "nomina",
+        "pembangun": "nomina",
+        "pembangunan": "nomina",
+        "terbangun": "verba",
+        "membangunkan": "verba",
+        "dibangunkan": "verba"
+      }
     },
     {
       "lemma": "duduk",
       "pos": "verba",
-      "makna": "Menempatkan tubuh dengan bertumpu pada bagian pantat."
+      "makna": "Menempatkan tubuh dengan bertumpu pada bagian pantat.",
+      "turunan": {
+        "menduduki": "verba",
+        "diduduki": "verba",
+        "mendudukkan": "verba",
+        "didudukkan": "verba",
+        "kedudukan": "nomina",
+        "penduduk": "nomina"
+      }
     },
     {
       "lemma": "jalan",
       "pos": "verba",
-      "makna": "Bergerak dengan melangkahkan kaki secara bergantian."
+      "makna": "Bergerak dengan melangkahkan kaki secara bergantian.",
+      "turunan": {
+        "berjalan": "verba",
+        "menjalani": "verba",
+        "dijalani": "verba",
+        "menjalankan": "verba",
+        "dijalankan": "verba",
+        "perjalanan": "nomina",
+        "pejalan": "nomina"
+      }
     },
     {
       "lemma": "lari",
       "pos": "verba",
-      "makna": "Bergerak cepat dengan langkah kaki yang lebih cepat daripada berjalan."
+      "makna": "Bergerak cepat dengan langkah kaki yang lebih cepat daripada berjalan.",
+      "turunan": {
+        "berlari": "verba",
+        "melarikan": "verba",
+        "dilarikan": "verba",
+        "pelari": "nomina",
+        "pelarian": "nomina",
+        "berlarian": "verba"
+      }
     },
     {
       "lemma": "lihat",
       "pos": "verba",
-      "makna": "Menangkap sesuatu dengan indra penglihatan."
+      "makna": "Menangkap sesuatu dengan indra penglihatan.",
+      "turunan": {
+        "melihat": "verba",
+        "dilihat": "verba",
+        "terlihat": "verba",
+        "penglihatan": "nomina",
+        "memperlihatkan": "verba",
+        "diperlihatkan": "verba"
+      }
     },
     {
       "lemma": "dengar",
       "pos": "verba",
-      "makna": "Menangkap bunyi dengan indra pendengaran."
+      "makna": "Menangkap bunyi dengan indra pendengaran.",
+      "turunan": {
+        "mendengar": "verba",
+        "didengar": "verba",
+        "terdengar": "verba",
+        "pendengar": "nomina",
+        "pendengaran": "nomina",
+        "mendengarkan": "verba",
+        "didengarkan": "verba"
+      }
     },
     {
       "lemma": "bicara",
       "pos": "verba",
-      "makna": "Mengucapkan kata-kata untuk menyampaikan pikiran atau informasi."
+      "makna": "Mengucapkan kata-kata untuk menyampaikan pikiran atau informasi.",
+      "turunan": {
+        "berbicara": "verba",
+        "membicarakan": "verba",
+        "dibicarakan": "verba",
+        "pembicara": "nomina",
+        "pembicaraan": "nomina"
+      }
     },
     {
       "lemma": "jawab",
       "pos": "verba",
-      "makna": "Memberikan tanggapan terhadap pertanyaan atau pernyataan."
+      "makna": "Memberikan tanggapan terhadap pertanyaan atau pernyataan.",
+      "turunan": {
+        "menjawab": "verba",
+        "dijawab": "verba",
+        "jawaban": "nomina",
+        "terjawab": "verba"
+      }
     },
     {
       "lemma": "baca",
       "pos": "verba",
-      "makna": "Melihat dan memahami tulisan atau teks."
+      "makna": "Melihat dan memahami tulisan atau teks.",
+      "turunan": {
+        "dibaca": "verba",
+        "bacaan": "nomina",
+        "pembaca": "nomina",
+        "terbaca": "verba",
+        "pembacaan": "nomina",
+        "dibacakan": "verba"
+      }
     },
     {
       "lemma": "tulis",
       "pos": "verba",
-      "makna": "Membentuk huruf atau tanda untuk menyampaikan kata dan informasi."
+      "makna": "Membentuk huruf atau tanda untuk menyampaikan kata dan informasi.",
+      "turunan": {
+        "ditulis": "verba",
+        "tulisan": "nomina",
+        "penulisan": "nomina",
+        "menuliskan": "verba",
+        "dituliskan": "verba",
+        "tertulis": "verba",
+        "tertuliskan": "verba"
+      }
     },
     {
       "lemma": "main",
       "pos": "verba",
-      "makna": "Melakukan kegiatan untuk hiburan atau kesenangan."
+      "makna": "Melakukan kegiatan untuk hiburan atau kesenangan.",
+      "turunan": {
+        "dimainkan": "verba",
+        "memainkan": "verba",
+        "mainan": "nomina",
+        "permainan": "nomina",
+        "bermain": "verba"
+      }
     },
     {
       "lemma": "tahu",
       "pos": "verba",
-      "makna": "Memiliki pengetahuan atau informasi tentang sesuatu."
+      "makna": "Memiliki pengetahuan atau informasi tentang sesuatu.",
+      "turunan": {
+        "mengetahui": "verba",
+        "diketahui": "verba",
+        "ketahuan": "verba",
+        "pengetahuan": "nomina"
+      }
     },
     {
       "lemma": "kenal",
       "pos": "verba",
-      "makna": "Mengenali seseorang atau sesuatu karena pernah mengetahui atau berhubungan dengannya."
+      "makna": "Mengenali seseorang atau sesuatu karena pernah mengetahui atau berhubungan dengannya.",
+      "turunan": {
+        "mengenal": "verba",
+        "dikenal": "verba",
+        "kenalan": "nomina",
+        "perkenalan": "nomina",
+        "pengenal": "nomina",
+        "mengenalkan": "verba",
+        "dikenalkan": "verba"
+      }
     },
     {
       "lemma": "ingin",
       "pos": "verba",
-      "makna": "Memiliki keinginan untuk memperoleh atau melakukan sesuatu."
+      "makna": "Memiliki keinginan untuk memperoleh atau melakukan sesuatu.",
+      "turunan": {
+        "menginginkan": "verba",
+        "diinginkan": "verba",
+        "keinginan": "nomina",
+        "berkeinginan": "verba",
+        "mengingini": "verba",
+        "diingini": "verba"
+      }
     },
     {
       "lemma": "mau",
       "pos": "verba",
-      "makna": "Bersedia atau berkeinginan melakukan atau memperoleh sesuatu."
+      "makna": "Bersedia atau berkeinginan melakukan atau memperoleh sesuatu.",
+      "turunan": {
+        "kemauan": "nomina",
+        "berkemauan": "verba",
+        "semaunya": "adverbia",
+        "semau": "adverbia",
+        "dimaui": "verba"
+      }
     },
     {
       "lemma": "suka",
       "pos": "verba",
-      "makna": "Memiliki rasa senang atau tertarik terhadap sesuatu."
+      "makna": "Memiliki rasa senang atau tertarik terhadap sesuatu.",
+      "turunan": {
+        "menyukai": "verba",
+        "disukai": "verba",
+        "kesukaan": "nomina",
+        "penyuka": "nomina"
+      }
     },
     {
       "lemma": "cinta",
       "pos": "verba",
-      "makna": "Memiliki rasa kasih dan sayang yang mendalam terhadap seseorang atau sesuatu."
+      "makna": "Memiliki rasa kasih dan sayang yang mendalam terhadap seseorang atau sesuatu.",
+      "turunan": {
+        "mencintai": "verba",
+        "dicintai": "verba",
+        "pencinta": "nomina",
+        "kecintaan": "nomina",
+        "percintaan": "nomina"
+      }
     },
     {
       "lemma": "benci",
       "pos": "verba",
-      "makna": "Memiliki rasa tidak suka yang sangat kuat terhadap seseorang atau sesuatu."
+      "makna": "Memiliki rasa tidak suka yang sangat kuat terhadap seseorang atau sesuatu.",
+      "turunan": {
+        "membenci": "verba",
+        "dibenci": "verba",
+        "kebencian": "nomina",
+        "pembenci": "nomina"
+      }
     },
     {
       "lemma": "beli",
       "pos": "verba",
-      "makna": "Memperoleh barang atau jasa dengan memberikan uang sebagai pembayaran."
+      "makna": "Memperoleh barang atau jasa dengan memberikan uang sebagai pembayaran.",
+      "turunan": {
+        "membeli": "verba",
+        "dibeli": "verba",
+        "pembeli": "nomina",
+        "pembelian": "nomina",
+        "terbeli": "verba",
+        "membelikan": "verba",
+        "dibelikan": "verba"
+      }
     },
     {
       "lemma": "jual",
       "pos": "verba",
-      "makna": "Menyerahkan barang atau jasa kepada pihak lain dengan menerima pembayaran."
+      "makna": "Menyerahkan barang atau jasa kepada pihak lain dengan menerima pembayaran.",
+      "turunan": {
+        "menjual": "verba",
+        "dijual": "verba",
+        "penjual": "nomina",
+        "penjualan": "nomina",
+        "terjual": "verba",
+        "menjualkan": "verba",
+        "dijualkan": "verba"
+      }
     },
     {
       "lemma": "bayar",
       "pos": "verba",
-      "makna": "Menyerahkan uang untuk melunasi harga, biaya, atau kewajiban."
+      "makna": "Menyerahkan uang untuk melunasi harga, biaya, atau kewajiban.",
+      "turunan": {
+        "membayar": "verba",
+        "dibayar": "verba",
+        "pembayar": "nomina",
+        "pembayaran": "nomina",
+        "terbayar": "verba",
+        "membayarkan": "verba",
+        "dibayarkan": "verba"
+      }
     },
     {
       "lemma": "beri",
       "pos": "verba",
-      "makna": "Menyerahkan sesuatu kepada orang lain untuk dimiliki atau digunakan."
+      "makna": "Menyerahkan sesuatu kepada orang lain untuk dimiliki atau digunakan.",
+      "turunan": {
+        "memberi": "verba",
+        "diberi": "verba",
+        "pemberi": "nomina",
+        "pemberian": "nomina",
+        "memberikan": "verba",
+        "diberikan": "verba"
+      }
     },
     {
       "lemma": "ambil",
       "pos": "verba",
-      "makna": "Mengambil sesuatu dari tempatnya atau dari pihak lain untuk dikuasai atau digunakan."
+      "makna": "Mengambil sesuatu dari tempatnya atau dari pihak lain untuk dikuasai atau digunakan.",
+      "turunan": {
+        "mengambil": "verba",
+        "diambil": "verba",
+        "pengambil": "nomina",
+        "pengambilan": "nomina",
+        "terambil": "verba",
+        "mengambilkan": "verba",
+        "diambilkan": "verba"
+      }
     },
     {
       "lemma": "taruh",
       "pos": "verba",
-      "makna": "Menempatkan sesuatu pada posisi atau tempat tertentu."
+      "makna": "Menempatkan sesuatu pada posisi atau tempat tertentu.",
+      "turunan": {
+        "menaruh": "verba",
+        "ditaruh": "verba",
+        "tertaruh": "verba",
+        "taruhan": "nomina"
+      }
     },
     {
       "lemma": "bawa",
       "pos": "verba",
-      "makna": "Memindahkan sesuatu dengan menyertakannya saat pergi ke tempat lain."
+      "makna": "Memindahkan sesuatu dengan menyertakannya saat pergi ke tempat lain.",
+      "turunan": {
+        "membawa": "verba",
+        "dibawa": "verba",
+        "pembawa": "nomina",
+        "bawaan": "nomina",
+        "terbawa": "verba",
+        "membawakan": "verba",
+        "dibawakan": "verba"
+      }
     },
     {
       "lemma": "buka",
       "pos": "verba",
-      "makna": "Membuat sesuatu yang tertutup menjadi terbuka."
+      "makna": "Membuat sesuatu yang tertutup menjadi terbuka.",
+      "turunan": {
+        "membuka": "verba",
+        "dibuka": "verba",
+        "pembuka": "nomina",
+        "pembukaan": "nomina",
+        "terbuka": "verba",
+        "membukakan": "verba",
+        "dibukakan": "verba"
+      }
     },
     {
       "lemma": "tutup",
       "pos": "verba",
-      "makna": "Membuat sesuatu yang terbuka menjadi tertutup."
+      "makna": "Membuat sesuatu yang terbuka menjadi tertutup.",
+      "turunan": {
+        "menutup": "verba",
+        "ditutup": "verba",
+        "penutup": "nomina",
+        "penutupan": "nomina",
+        "tertutup": "verba",
+        "menutupi": "verba",
+        "ditutupi": "verba"
+      }
     },
     {
       "lemma": "masuk",
       "pos": "verba",
-      "makna": "Bergerak dari luar ke bagian dalam suatu tempat."
+      "makna": "Bergerak dari luar ke bagian dalam suatu tempat.",
+      "turunan": {
+        "memasuki": "verba",
+        "dimasuki": "verba",
+        "memasukkan": "verba",
+        "dimasukkan": "verba",
+        "kemasukan": "verba",
+        "pemasukan": "nomina",
+        "masukan": "nomina"
+      }
     },
     {
       "lemma": "keluar",
       "pos": "verba",
-      "makna": "Bergerak dari bagian dalam ke luar suatu tempat."
+      "makna": "Bergerak dari bagian dalam ke luar suatu tempat.",
+      "turunan": {
+        "mengeluarkan": "verba",
+        "dikeluarkan": "verba",
+        "keluaran": "nomina",
+        "pengeluaran": "nomina"
+      }
     },
     {
       "lemma": "naik",
       "pos": "verba",
-      "makna": "Bergerak menuju tempat atau tingkat yang lebih tinggi."
+      "makna": "Bergerak menuju tempat atau tingkat yang lebih tinggi.",
+      "turunan": {
+        "menaiki": "verba",
+        "dinaiki": "verba",
+        "menaikkan": "verba",
+        "dinaikkan": "verba",
+        "kenaikan": "nomina",
+        "penaikan": "nomina"
+      }
     },
     {
       "lemma": "turun",
       "pos": "verba",
-      "makna": "Bergerak menuju tempat atau tingkat yang lebih rendah."
+      "makna": "Bergerak menuju tempat atau tingkat yang lebih rendah.",
+      "turunan": {
+        "menurun": "verba",
+        "menuruni": "verba",
+        "dituruni": "verba",
+        "menurunkan": "verba",
+        "diturunkan": "verba",
+        "penurunan": "nomina",
+        "turunan": "nomina",
+        "keturunan": "nomina"
+      }
     },
     {
       "lemma": "mulai",
       "pos": "verba",
-      "makna": "Melakukan atau menyebabkan sesuatu berlangsung dari awal."
+      "makna": "Melakukan atau menyebabkan sesuatu berlangsung dari awal.",
+      "turunan": {
+        "memulai": "verba",
+        "dimulai": "verba",
+        "bermula": "verba",
+        "permulaan": "nomina"
+      }
     },
     {
       "lemma": "selesai",
       "pos": "verba",
-      "makna": "Mengakhiri suatu pekerjaan atau kegiatan hingga tuntas."
+      "makna": "Mengakhiri suatu pekerjaan atau kegiatan hingga tuntas.",
+      "turunan": {
+        "menyelesaikan": "verba",
+        "diselesaikan": "verba",
+        "penyelesaian": "nomina",
+        "terselesaikan": "verba"
+      }
     },
     {
       "lemma": "tunggu",
       "pos": "verba",
-      "makna": "Tetap berada atau tidak bertindak sampai sesuatu terjadi."
+      "makna": "Tetap berada atau tidak bertindak sampai sesuatu terjadi.",
+      "turunan": {
+        "menunggu": "verba",
+        "ditunggu": "verba",
+        "menunggui": "verba",
+        "ditunggui": "verba",
+        "penunggu": "nomina"
+      }
     },
     {
       "lemma": "cari",
       "pos": "verba",
-      "makna": "Berusaha menemukan sesuatu yang belum diketahui tempat atau keberadaannya."
+      "makna": "Berusaha menemukan sesuatu yang belum diketahui tempat atau keberadaannya.",
+      "turunan": {
+        "mencari": "verba",
+        "dicari": "verba",
+        "pencari": "nomina",
+        "pencarian": "nomina",
+        "mencarikan": "verba",
+        "dicarikan": "verba"
+      }
     },
     {
       "lemma": "pikir",
       "pos": "verba",
-      "makna": "Menggunakan akal untuk mempertimbangkan atau memahami sesuatu."
+      "makna": "Menggunakan akal untuk mempertimbangkan atau memahami sesuatu.",
+      "turunan": {
+        "berpikir": "verba",
+        "memikirkan": "verba",
+        "dipikirkan": "verba",
+        "pemikir": "nomina",
+        "pemikiran": "nomina",
+        "terpikir": "verba"
+      }
     },
     {
       "lemma": "ingat",
       "pos": "verba",
-      "makna": "Menyimpan atau memanggil kembali sesuatu dalam ingatan."
+      "makna": "Menyimpan atau memanggil kembali sesuatu dalam ingatan.",
+      "turunan": {
+        "mengingat": "verba",
+        "diingat": "verba",
+        "mengingatkan": "verba",
+        "diingatkan": "verba",
+        "ingatan": "nomina",
+        "teringat": "verba",
+        "pengingat": "nomina",
+        "peringatan": "nomina"
+      }
     },
     {
       "lemma": "lupa",
       "pos": "verba",
-      "makna": "Tidak dapat mengingat sesuatu yang pernah diketahui atau dialami."
+      "makna": "Tidak dapat mengingat sesuatu yang pernah diketahui atau dialami.",
+      "turunan": {
+        "melupakan": "verba",
+        "dilupakan": "verba",
+        "terlupa": "verba",
+        "kelupaan": "nomina",
+        "pelupa": "nomina"
+      }
     },
     {
       "lemma": "coba",
       "pos": "verba",
-      "makna": "Melakukan sesuatu untuk mengetahui hasil atau kemungkinannya."
+      "makna": "Melakukan sesuatu untuk mengetahui hasil atau kemungkinannya.",
+      "turunan": {
+        "mencoba": "verba",
+        "dicoba": "verba",
+        "percobaan": "nomina",
+        "mencobakan": "verba",
+        "dicobakan": "verba",
+        "tercoba": "verba"
+      }
     },
     {
       "lemma": "buat",
       "pos": "verba",
-      "makna": "Menghasilkan atau menciptakan sesuatu melalui tindakan atau pekerjaan."
+      "makna": "Menghasilkan atau menciptakan sesuatu melalui tindakan atau pekerjaan.",
+      "turunan": {
+        "membuat": "verba",
+        "dibuat": "verba",
+        "buatan": "nomina",
+        "pembuat": "nomina",
+        "pembuatan": "nomina",
+        "membuatkan": "verba",
+        "dibuatkan": "verba"
+      }
     },
     {
       "lemma": "masak",
       "pos": "verba",
-      "makna": "Mengolah bahan makanan dengan cara dipanaskan hingga siap dimakan."
+      "makna": "Mengolah bahan makanan dengan cara dipanaskan hingga siap dimakan.",
+      "turunan": {
+        "memasak": "verba",
+        "dimasak": "verba",
+        "masakan": "nomina",
+        "pemasak": "nomina",
+        "pemasakan": "nomina",
+        "memasakkan": "verba",
+        "dimasakkan": "verba",
+        "termasak": "verba"
+      }
     },
     {
       "lemma": "cuci",
       "pos": "verba",
-      "makna": "Membersihkan sesuatu dengan air atau bahan pembersih."
+      "makna": "Membersihkan sesuatu dengan air atau bahan pembersih.",
+      "turunan": {
+        "mencuci": "verba",
+        "dicuci": "verba",
+        "cucian": "nomina",
+        "pencuci": "nomina",
+        "pencucian": "nomina",
+        "mencucikan": "verba",
+        "dicucikan": "verba",
+        "tercuci": "verba"
+      }
     },
     {
       "lemma": "mandi",
       "pos": "verba",
-      "makna": "Membersihkan tubuh dengan air."
+      "makna": "Membersihkan tubuh dengan air.",
+      "turunan": {
+        "memandikan": "verba",
+        "dimandikan": "verba",
+        "pemandian": "nomina",
+        "bermandikan": "verba"
+      }
     },
     {
       "lemma": "pakai",
       "pos": "verba",
-      "makna": "Menggunakan sesuatu untuk keperluan tertentu."
+      "makna": "Menggunakan sesuatu untuk keperluan tertentu.",
+      "turunan": {
+        "memakai": "verba",
+        "dipakai": "verba",
+        "pakaian": "nomina",
+        "pemakai": "nomina",
+        "pemakaian": "nomina",
+        "terpakai": "verba",
+        "memakaikan": "verba",
+        "dipakaikan": "verba"
+      }
     },
     {
       "lemma": "ganti",
       "pos": "verba",
-      "makna": "Menjadikan sesuatu sebagai pengganti hal lain."
+      "makna": "Menjadikan sesuatu sebagai pengganti hal lain.",
+      "turunan": {
+        "mengganti": "verba",
+        "diganti": "verba",
+        "gantian": "nomina",
+        "pengganti": "nomina",
+        "penggantian": "nomina",
+        "berganti": "verba",
+        "bergantian": "verba",
+        "menggantikan": "verba",
+        "digantikan": "verba"
+      }
     },
     {
       "lemma": "tinggal",
       "pos": "verba",
-      "makna": "Berada atau menetap di suatu tempat."
+      "makna": "Berada atau menetap di suatu tempat.",
+      "turunan": {
+        "meninggalkan": "verba",
+        "ditinggalkan": "verba",
+        "tertinggal": "verba",
+        "tinggalan": "nomina",
+        "peninggalan": "nomina",
+        "ditinggali": "verba",
+        "meninggali": "verba"
+      }
     },
     {
       "lemma": "hidup",
       "pos": "verba",
-      "makna": "Berada dalam keadaan bernyawa."
+      "makna": "Berada dalam keadaan bernyawa.",
+      "turunan": {
+        "menghidupi": "verba",
+        "dihidupi": "verba",
+        "menghidupkan": "verba",
+        "dihidupkan": "verba",
+        "kehidupan": "nomina",
+        "penghidupan": "nomina"
+      }
     },
     {
       "lemma": "mati",
       "pos": "verba",
-      "makna": "Berhenti hidup atau tidak lagi bernyawa."
+      "makna": "Berhenti hidup atau tidak lagi bernyawa.",
+      "turunan": {
+        "mematikan": "verba",
+        "dimatikan": "verba",
+        "kematian": "nomina",
+        "mati-matian": "adverbia"
+      }
     },
     {
       "lemma": "tumbuh",
       "pos": "verba",
-      "makna": "Menjadi lebih besar atau berkembang secara alami."
+      "makna": "Menjadi lebih besar atau berkembang secara alami.",
+      "turunan": {
+        "bertumbuh": "verba",
+        "menumbuhkan": "verba",
+        "ditumbuhkan": "verba",
+        "pertumbuhan": "nomina",
+        "penumbuhan": "nomina",
+        "tumbuhan": "nomina"
+      }
     },
     {
       "lemma": "kirim",
       "pos": "verba",
-      "makna": "Menyampaikan atau mengantarkan sesuatu kepada pihak atau tempat tujuan."
+      "makna": "Menyampaikan atau mengantarkan sesuatu kepada pihak atau tempat tujuan.",
+      "turunan": {
+        "mengirim": "verba",
+        "dikirim": "verba",
+        "kiriman": "nomina",
+        "pengirim": "nomina",
+        "pengiriman": "nomina",
+        "mengirimkan": "verba",
+        "dikirimkan": "verba",
+        "terkirim": "verba"
+      }
     },
     {
       "lemma": "minta",
       "pos": "verba",
-      "makna": "Memohon agar seseorang memberikan atau melakukan sesuatu."
+      "makna": "Memohon agar seseorang memberikan atau melakukan sesuatu.",
+      "turunan": {
+        "meminta": "verba",
+        "diminta": "verba",
+        "permintaan": "nomina",
+        "peminta": "nomina",
+        "dimintakan": "verba",
+        "memintakan": "verba"
+      }
     },
     {
       "lemma": "tolak",
       "pos": "verba",
-      "makna": "Tidak menerima atau tidak menyetujui sesuatu yang ditawarkan atau diajukan."
+      "makna": "Tidak menerima atau tidak menyetujui sesuatu yang ditawarkan atau diajukan.",
+      "turunan": {
+        "menolak": "verba",
+        "ditolak": "verba",
+        "penolakan": "nomina",
+        "penolak": "nomina",
+        "tertolak": "verba",
+        "menolakkan": "verba"
+      }
     },
     {
       "lemma": "setuju",
       "pos": "verba",
-      "makna": "Menyatakan menerima atau sependapat dengan suatu usulan atau pendapat."
+      "makna": "Menyatakan menerima atau sependapat dengan suatu usulan atau pendapat.",
+      "turunan": {
+        "menyetujui": "verba",
+        "disetujui": "verba",
+        "persetujuan": "nomina",
+        "ketidaksetujuan": "nomina"
+      }
     },
     {
       "lemma": "bantu",
       "pos": "verba",
-      "makna": "Memberikan pertolongan agar pekerjaan atau kesulitan orang lain menjadi lebih ringan."
+      "makna": "Memberikan pertolongan agar pekerjaan atau kesulitan orang lain menjadi lebih ringan.",
+      "turunan": {
+        "membantu": "verba",
+        "dibantu": "verba",
+        "bantuan": "nomina",
+        "pembantu": "nomina",
+        "terbantu": "verba",
+        "membantukan": "verba",
+        "dibantukan": "verba"
+      }
     },
     {
       "lemma": "percaya",
       "pos": "verba",
-      "makna": "Menganggap sesuatu benar atau seseorang dapat diandalkan."
+      "makna": "Menganggap sesuatu benar atau seseorang dapat diandalkan.",
+      "turunan": {
+        "mempercayai": "verba",
+        "dipercayai": "verba",
+        "kepercayaan": "nomina",
+        "terpercaya": "adjektiva",
+        "mempercayakan": "verba",
+        "dipercayakan": "verba"
+      }
     },
     {
       "lemma": "bilang",
       "pos": "verba",
-      "makna": "Mengucapkan sesuatu untuk menyampaikan informasi atau pendapat."
+      "makna": "Mengucapkan sesuatu untuk menyampaikan informasi atau pendapat.",
+      "turunan": {
+        "membilang": "verba",
+        "dibilang": "verba",
+        "bilangan": "nomina",
+        "pembilang": "nomina",
+        "perbilangan": "nomina"
+      }
     },
     {
       "lemma": "paham",
       "pos": "verba",
-      "makna": "Mengerti maksud atau isi sesuatu."
+      "makna": "Mengerti maksud atau isi sesuatu.",
+      "turunan": {
+        "memahami": "verba",
+        "dipahami": "verba",
+        "pemahaman": "nomina",
+        "terpahami": "verba",
+        "sepaham": "adjektiva"
+      }
     },
     {
       "lemma": "ajak",
       "pos": "verba",
-      "makna": "Mengundang seseorang untuk ikut melakukan suatu kegiatan."
+      "makna": "Mengundang seseorang untuk ikut melakukan suatu kegiatan.",
+      "turunan": {
+        "mengajak": "verba",
+        "diajak": "verba",
+        "ajakan": "nomina",
+        "pengajak": "nomina",
+        "mengajaki": "verba",
+        "diajakkan": "verba"
+      }
     },
     {
       "lemma": "undang",
       "pos": "verba",
-      "makna": "Meminta seseorang datang atau hadir pada suatu acara atau kegiatan."
+      "makna": "Meminta seseorang datang atau hadir pada suatu acara atau kegiatan.",
+      "turunan": {
+        "mengundang": "verba",
+        "diundang": "verba",
+        "undangan": "nomina",
+        "pengundang": "nomina",
+        "pengundangan": "nomina",
+        "mengundangkan": "verba",
+        "diundangkan": "verba"
+      }
     },
     {
       "lemma": "panggil",
       "pos": "verba",
-      "makna": "Menyebut nama atau menyerukan seseorang agar datang atau memperhatikan."
+      "makna": "Menyebut nama atau menyerukan seseorang agar datang atau memperhatikan.",
+      "turunan": {
+        "memanggil": "verba",
+        "dipanggil": "verba",
+        "panggilan": "nomina",
+        "pemanggil": "nomina",
+        "pemanggilan": "nomina",
+        "terpanggil": "verba",
+        "memanggilkan": "verba",
+        "dipanggilkan": "verba"
+      }
     },
     {
       "lemma": "pindah",
       "pos": "verba",
-      "makna": "Bergerak atau beralih dari satu tempat ke tempat lain."
+      "makna": "Bergerak atau beralih dari satu tempat ke tempat lain.",
+      "turunan": {
+        "berpindah": "verba",
+        "memindahkan": "verba",
+        "dipindahkan": "verba",
+        "perpindahan": "nomina",
+        "pemindahan": "nomina",
+        "kepindahan": "nomina",
+        "terpindah": "verba"
+      }
     },
     {
       "lemma": "pilih",
       "pos": "verba",
-      "makna": "Menentukan satu atau beberapa hal dari sejumlah pilihan."
+      "makna": "Menentukan satu atau beberapa hal dari sejumlah pilihan.",
+      "turunan": {
+        "memilih": "verba",
+        "dipilih": "verba",
+        "pilihan": "nomina",
+        "pemilih": "nomina",
+        "pemilihan": "nomina",
+        "terpilih": "verba",
+        "memilihkan": "verba",
+        "dipilihkan": "verba"
+      }
     },
     {
       "lemma": "kumpul",
       "pos": "verba",
-      "makna": "Datang atau membawa beberapa orang atau benda menjadi satu kelompok."
+      "makna": "Datang atau membawa beberapa orang atau benda menjadi satu kelompok.",
+      "turunan": {
+        "berkumpul": "verba",
+        "mengumpulkan": "verba",
+        "dikumpulkan": "verba",
+        "kumpulan": "nomina",
+        "perkumpulan": "nomina",
+        "pengumpulan": "nomina",
+        "terkumpul": "verba"
+      }
     },
     {
       "lemma": "menang",
       "pos": "verba",
-      "makna": "Berhasil mengungguli lawan dalam perlombaan atau persaingan."
+      "makna": "Berhasil mengungguli lawan dalam perlombaan atau persaingan.",
+      "turunan": {
+        "memenangkan": "verba",
+        "dimenangkan": "verba",
+        "kemenangan": "nomina",
+        "pemenang": "nomina",
+        "menangi": "verba",
+        "dimenangi": "verba"
+      }
     },
     {
       "lemma": "kalah",
       "pos": "verba",
-      "makna": "Tidak berhasil mengungguli lawan dalam perlombaan atau persaingan."
+      "makna": "Tidak berhasil mengungguli lawan dalam perlombaan atau persaingan.",
+      "turunan": {
+        "mengalahkan": "verba",
+        "dikalahkan": "verba",
+        "kekalahan": "nomina",
+        "terkalahkan": "verba",
+        "mengalah": "verba",
+        "dikalah": "verba"
+      }
     },
     {
       "lemma": "gagal",
       "pos": "verba",
-      "makna": "Tidak berhasil mencapai tujuan atau hasil yang diharapkan."
+      "makna": "Tidak berhasil mencapai tujuan atau hasil yang diharapkan.",
+      "turunan": {
+        "kegagalan": "nomina",
+        "menggagalkan": "verba",
+        "digagalkan": "verba",
+        "penggagal": "nomina",
+        "tergagal": "verba"
+      }
     },
     {
       "lemma": "ada",
       "pos": "verba",
-      "makna": "Berada atau hadir di suatu tempat atau keadaan."
+      "makna": "Berada atau hadir di suatu tempat atau keadaan.",
+      "turunan": {
+        "berada": "verba",
+        "mengadakan": "verba",
+        "diadakan": "verba",
+        "keadaan": "nomina",
+        "keberadaan": "nomina",
+        "adanya": "nomina",
+        "seadanya": "adverbia"
+      }
     },
     {
       "lemma": "punya",
       "pos": "verba",
-      "makna": "Memiliki sesuatu sebagai kepunyaan."
+      "makna": "Memiliki sesuatu sebagai kepunyaan.",
+      "turunan": {
+        "mempunyai": "verba",
+        "dipunyai": "verba",
+        "kepunyaan": "nomina",
+        "kepunyaannya": "nomina",
+        "mempunyakan": "verba"
+      }
     },
     {
       "lemma": "bisa",
       "pos": "verba",
-      "makna": "Memiliki kemampuan untuk melakukan sesuatu."
+      "makna": "Memiliki kemampuan untuk melakukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "harus",
       "pos": "verba",
-      "makna": "Wajib melakukan sesuatu karena tuntutan atau keharusan."
+      "makna": "Wajib melakukan sesuatu karena tuntutan atau keharusan.",
+      "turunan": {}
     },
     {
       "lemma": "perlu",
       "pos": "verba",
-      "makna": "Membutuhkan sesuatu agar tujuan atau keperluan tertentu terpenuhi."
+      "makna": "Membutuhkan sesuatu agar tujuan atau keperluan tertentu terpenuhi.",
+      "turunan": {}
     },
     {
       "lemma": "boleh",
       "pos": "verba",
-      "makna": "Mendapat izin atau diperkenankan melakukan sesuatu."
+      "makna": "Mendapat izin atau diperkenankan melakukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "dapat",
       "pos": "verba",
-      "makna": "Memperoleh atau menerima sesuatu dari pihak lain."
+      "makna": "Memperoleh atau menerima sesuatu dari pihak lain.",
+      "turunan": {}
     },
     {
       "lemma": "hendak",
       "pos": "verba",
-      "makna": "Berniat atau berkeinginan melakukan sesuatu."
+      "makna": "Berniat atau berkeinginan melakukan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "istirahat",
       "pos": "verba",
-      "makna": "Berhenti sejenak dari kegiatan untuk memulihkan tenaga."
+      "makna": "Berhenti sejenak dari kegiatan untuk memulihkan tenaga.",
+      "turunan": {}
     },
     {
       "lemma": "siang",
       "pos": "nomina",
-      "makna": "Waktu dalam sehari ketika matahari telah terbit tinggi dan belum terbenam."
+      "makna": "Waktu dalam sehari ketika matahari telah terbit tinggi dan belum terbenam.",
+      "turunan": {}
     },
     {
       "lemma": "malam",
       "pos": "nomina",
-      "makna": "Waktu dalam sehari sejak matahari terbenam hingga terbit kembali."
+      "makna": "Waktu dalam sehari sejak matahari terbenam hingga terbit kembali.",
+      "turunan": {}
     },
     {
       "lemma": "khawatir",
       "pos": "adjektiva",
-      "makna": "Merasa cemas terhadap kemungkinan buruk yang dapat terjadi."
+      "makna": "Merasa cemas terhadap kemungkinan buruk yang dapat terjadi.",
+      "turunan": {}
     },
     {
       "lemma": "rumah",
       "pos": "nomina",
-      "makna": "Bangunan yang digunakan sebagai tempat tinggal."
+      "makna": "Bangunan yang digunakan sebagai tempat tinggal.",
+      "turunan": {}
     },
     {
       "lemma": "buku",
       "pos": "nomina",
-      "makna": "Kumpulan lembaran berisi tulisan atau gambar yang dijilid menjadi satu."
+      "makna": "Kumpulan lembaran berisi tulisan atau gambar yang dijilid menjadi satu.",
+      "turunan": {}
     },
     {
       "lemma": "nasi",
       "pos": "nomina",
-      "makna": "Beras yang telah dimasak dengan air hingga menjadi makanan."
+      "makna": "Beras yang telah dimasak dengan air hingga menjadi makanan.",
+      "turunan": {}
     },
     {
       "lemma": "nama",
       "pos": "nomina",
-      "makna": "Kata atau sebutan yang digunakan untuk mengenali seseorang atau sesuatu."
+      "makna": "Kata atau sebutan yang digunakan untuk mengenali seseorang atau sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "orang",
       "pos": "nomina",
-      "makna": "Manusia sebagai individu atau anggota masyarakat."
+      "makna": "Manusia sebagai individu atau anggota masyarakat.",
+      "turunan": {}
     },
     {
       "lemma": "anak",
       "pos": "nomina",
-      "makna": "Manusia yang masih muda atau belum dewasa."
+      "makna": "Manusia yang masih muda atau belum dewasa.",
+      "turunan": {}
     },
     {
       "lemma": "ibu",
       "pos": "nomina",
-      "makna": "Perempuan yang melahirkan atau menjadi orang tua bagi seorang anak."
+      "makna": "Perempuan yang melahirkan atau menjadi orang tua bagi seorang anak.",
+      "turunan": {}
     },
     {
       "lemma": "bapak",
       "pos": "nomina",
-      "makna": "Laki-laki yang menjadi orang tua bagi seorang anak."
+      "makna": "Laki-laki yang menjadi orang tua bagi seorang anak.",
+      "turunan": {}
     },
     {
       "lemma": "ayah",
       "pos": "nomina",
-      "makna": "Laki-laki yang menjadi orang tua bagi seorang anak."
+      "makna": "Laki-laki yang menjadi orang tua bagi seorang anak.",
+      "turunan": {}
     },
     {
       "lemma": "mama",
       "pos": "nomina",
-      "makna": "Sebutan akrab untuk ibu."
+      "makna": "Sebutan akrab untuk ibu.",
+      "turunan": {}
     },
     {
       "lemma": "papa",
       "pos": "nomina",
-      "makna": "Sebutan akrab untuk ayah."
+      "makna": "Sebutan akrab untuk ayah.",
+      "turunan": {}
     },
     {
       "lemma": "adik",
       "pos": "nomina",
-      "makna": "Saudara yang lebih muda daripada saudara lainnya."
+      "makna": "Saudara yang lebih muda daripada saudara lainnya.",
+      "turunan": {}
     },
     {
       "lemma": "kakak",
       "pos": "nomina",
-      "makna": "Saudara yang lebih tua daripada saudara lainnya."
+      "makna": "Saudara yang lebih tua daripada saudara lainnya.",
+      "turunan": {}
     },
     {
       "lemma": "teman",
       "pos": "nomina",
-      "makna": "Orang yang memiliki hubungan akrab atau bersahabat dengan orang lain."
+      "makna": "Orang yang memiliki hubungan akrab atau bersahabat dengan orang lain.",
+      "turunan": {}
     },
     {
       "lemma": "guru",
       "pos": "nomina",
-      "makna": "Orang yang pekerjaan atau tugasnya mengajar dan membimbing murid."
+      "makna": "Orang yang pekerjaan atau tugasnya mengajar dan membimbing murid.",
+      "turunan": {}
     },
     {
       "lemma": "murid",
       "pos": "nomina",
-      "makna": "Orang yang sedang belajar kepada guru atau di lembaga pendidikan."
+      "makna": "Orang yang sedang belajar kepada guru atau di lembaga pendidikan.",
+      "turunan": {}
     },
     {
       "lemma": "sekolah",
       "pos": "nomina",
-      "makna": "Lembaga pendidikan tempat murid belajar dan guru mengajar."
+      "makna": "Lembaga pendidikan tempat murid belajar dan guru mengajar.",
+      "turunan": {}
     },
     {
       "lemma": "kampus",
       "pos": "nomina",
-      "makna": "Kawasan tempat gedung dan kegiatan suatu perguruan tinggi berada."
+      "makna": "Kawasan tempat gedung dan kegiatan suatu perguruan tinggi berada.",
+      "turunan": {}
     },
     {
       "lemma": "kantor",
       "pos": "nomina",
-      "makna": "Tempat orang bekerja atau mengurus kegiatan administrasi."
+      "makna": "Tempat orang bekerja atau mengurus kegiatan administrasi.",
+      "turunan": {}
     },
     {
       "lemma": "pasar",
       "pos": "nomina",
-      "makna": "Tempat bertemunya penjual dan pembeli untuk melakukan jual beli."
+      "makna": "Tempat bertemunya penjual dan pembeli untuk melakukan jual beli.",
+      "turunan": {}
     },
     {
       "lemma": "toko",
       "pos": "nomina",
-      "makna": "Tempat usaha yang menjual barang kepada pembeli."
+      "makna": "Tempat usaha yang menjual barang kepada pembeli.",
+      "turunan": {}
     },
     {
       "lemma": "kota",
       "pos": "nomina",
-      "makna": "Kawasan permukiman yang padat dengan penduduk dan kegiatan perkotaan."
+      "makna": "Kawasan permukiman yang padat dengan penduduk dan kegiatan perkotaan.",
+      "turunan": {}
     },
     {
       "lemma": "desa",
       "pos": "nomina",
-      "makna": "Wilayah permukiman yang lebih kecil dan berciri kehidupan perdesaan."
+      "makna": "Wilayah permukiman yang lebih kecil dan berciri kehidupan perdesaan.",
+      "turunan": {}
     },
     {
       "lemma": "negara",
       "pos": "nomina",
-      "makna": "Wilayah yang memiliki pemerintahan dan kedaulatan sendiri."
+      "makna": "Wilayah yang memiliki pemerintahan dan kedaulatan sendiri.",
+      "turunan": {}
     },
     {
       "lemma": "dunia",
       "pos": "nomina",
-      "makna": "Tempat kehidupan manusia dan makhluk hidup berlangsung."
+      "makna": "Tempat kehidupan manusia dan makhluk hidup berlangsung.",
+      "turunan": {}
     },
     {
       "lemma": "bumi",
       "pos": "nomina",
-      "makna": "Planet tempat manusia dan makhluk hidup tinggal."
+      "makna": "Planet tempat manusia dan makhluk hidup tinggal.",
+      "turunan": {}
     },
     {
       "lemma": "langit",
       "pos": "nomina",
-      "makna": "Ruang yang tampak membentang di atas permukaan bumi."
+      "makna": "Ruang yang tampak membentang di atas permukaan bumi.",
+      "turunan": {}
     },
     {
       "lemma": "laut",
       "pos": "nomina",
-      "makna": "Perairan luas yang berisi air asin dan menghubungkan wilayah daratan."
+      "makna": "Perairan luas yang berisi air asin dan menghubungkan wilayah daratan.",
+      "turunan": {}
     },
     {
       "lemma": "sungai",
       "pos": "nomina",
-      "makna": "Aliran air alami yang mengalir dari hulu menuju hilir."
+      "makna": "Aliran air alami yang mengalir dari hulu menuju hilir.",
+      "turunan": {}
     },
     {
       "lemma": "gunung",
       "pos": "nomina",
-      "makna": "Bentuk permukaan bumi yang menjulang tinggi dibanding daerah sekitarnya."
+      "makna": "Bentuk permukaan bumi yang menjulang tinggi dibanding daerah sekitarnya.",
+      "turunan": {}
     },
     {
       "lemma": "hutan",
       "pos": "nomina",
-      "makna": "Kawasan luas yang ditumbuhi banyak pohon dan tumbuhan liar."
+      "makna": "Kawasan luas yang ditumbuhi banyak pohon dan tumbuhan liar.",
+      "turunan": {}
     },
     {
       "lemma": "pohon",
       "pos": "nomina",
-      "makna": "Tumbuhan berkayu yang memiliki batang dan cabang."
+      "makna": "Tumbuhan berkayu yang memiliki batang dan cabang.",
+      "turunan": {}
     },
     {
       "lemma": "bunga",
       "pos": "nomina",
-      "makna": "Bagian tumbuhan yang menjadi alat perkembangbiakan dan sering memiliki warna menarik."
+      "makna": "Bagian tumbuhan yang menjadi alat perkembangbiakan dan sering memiliki warna menarik.",
+      "turunan": {}
     },
     {
       "lemma": "daun",
       "pos": "nomina",
-      "makna": "Bagian tumbuhan yang biasanya pipih dan menjadi tempat utama fotosintesis."
+      "makna": "Bagian tumbuhan yang biasanya pipih dan menjadi tempat utama fotosintesis.",
+      "turunan": {}
     },
     {
       "lemma": "air",
       "pos": "nomina",
-      "makna": "Cairan bening yang dibutuhkan makhluk hidup untuk bertahan hidup."
+      "makna": "Cairan bening yang dibutuhkan makhluk hidup untuk bertahan hidup.",
+      "turunan": {}
     },
     {
       "lemma": "api",
       "pos": "nomina",
-      "makna": "Panas dan cahaya yang dihasilkan oleh proses pembakaran."
+      "makna": "Panas dan cahaya yang dihasilkan oleh proses pembakaran.",
+      "turunan": {}
     },
     {
       "lemma": "tanah",
       "pos": "nomina",
-      "makna": "Lapisan permukaan bumi tempat tumbuhan tumbuh dan manusia berpijak."
+      "makna": "Lapisan permukaan bumi tempat tumbuhan tumbuh dan manusia berpijak.",
+      "turunan": {}
     },
     {
       "lemma": "batu",
       "pos": "nomina",
-      "makna": "Benda padat keras yang terbentuk secara alami dari mineral."
+      "makna": "Benda padat keras yang terbentuk secara alami dari mineral.",
+      "turunan": {}
     },
     {
       "lemma": "hujan",
       "pos": "nomina",
-      "makna": "Air yang jatuh dari awan ke permukaan bumi."
+      "makna": "Air yang jatuh dari awan ke permukaan bumi.",
+      "turunan": {}
     },
     {
       "lemma": "angin",
       "pos": "nomina",
-      "makna": "Udara yang bergerak dari satu tempat ke tempat lain."
+      "makna": "Udara yang bergerak dari satu tempat ke tempat lain.",
+      "turunan": {}
     },
     {
       "lemma": "matahari",
       "pos": "nomina",
-      "makna": "Bintang yang menjadi pusat tata surya dan sumber cahaya serta panas bagi bumi."
+      "makna": "Bintang yang menjadi pusat tata surya dan sumber cahaya serta panas bagi bumi.",
+      "turunan": {}
     },
     {
       "lemma": "bulan",
       "pos": "nomina",
-      "makna": "Satelit alami bumi yang tampak berubah bentuk selama peredarannya."
+      "makna": "Satelit alami bumi yang tampak berubah bentuk selama peredarannya.",
+      "turunan": {}
     },
     {
       "lemma": "bintang",
       "pos": "nomina",
-      "makna": "Benda langit yang memancarkan cahaya sendiri."
+      "makna": "Benda langit yang memancarkan cahaya sendiri.",
+      "turunan": {}
     },
     {
       "lemma": "hari",
       "pos": "nomina",
-      "makna": "Jangka waktu sekitar dua puluh empat jam."
+      "makna": "Jangka waktu sekitar dua puluh empat jam.",
+      "turunan": {}
     },
     {
       "lemma": "minggu",
       "pos": "nomina",
-      "makna": "Jangka waktu tujuh hari berturut-turut."
+      "makna": "Jangka waktu tujuh hari berturut-turut.",
+      "turunan": {}
     },
     {
       "lemma": "tahun",
       "pos": "nomina",
-      "makna": "Jangka waktu sekitar dua belas bulan atau tiga ratus enam puluh lima hari."
+      "makna": "Jangka waktu sekitar dua belas bulan atau tiga ratus enam puluh lima hari.",
+      "turunan": {}
     },
     {
       "lemma": "waktu",
       "pos": "nomina",
-      "makna": "Rangkaian saat atau durasi terjadinya suatu peristiwa."
+      "makna": "Rangkaian saat atau durasi terjadinya suatu peristiwa.",
+      "turunan": {}
     },
     {
       "lemma": "jam",
       "pos": "nomina",
-      "makna": "Satuan waktu yang lamanya enam puluh menit."
+      "makna": "Satuan waktu yang lamanya enam puluh menit.",
+      "turunan": {}
     },
     {
       "lemma": "menit",
       "pos": "nomina",
-      "makna": "Satuan waktu yang lamanya enam puluh detik."
+      "makna": "Satuan waktu yang lamanya enam puluh detik.",
+      "turunan": {}
     },
     {
       "lemma": "detik",
       "pos": "nomina",
-      "makna": "Satuan waktu yang lamanya seperenam puluh menit."
+      "makna": "Satuan waktu yang lamanya seperenam puluh menit.",
+      "turunan": {}
     },
     {
       "lemma": "pagi",
       "pos": "nomina",
-      "makna": "Waktu sejak matahari terbit hingga menjelang tengah hari."
+      "makna": "Waktu sejak matahari terbit hingga menjelang tengah hari.",
+      "turunan": {}
     },
     {
       "lemma": "sore",
       "pos": "nomina",
-      "makna": "Waktu pada akhir siang sebelum malam."
+      "makna": "Waktu pada akhir siang sebelum malam.",
+      "turunan": {}
     },
     {
       "lemma": "kopi",
       "pos": "nomina",
-      "makna": "Minuman yang dibuat dari biji kopi yang disangrai dan diseduh."
+      "makna": "Minuman yang dibuat dari biji kopi yang disangrai dan diseduh.",
+      "turunan": {}
     },
     {
       "lemma": "teh",
       "pos": "nomina",
-      "makna": "Minuman yang dibuat dengan menyeduh daun teh."
+      "makna": "Minuman yang dibuat dengan menyeduh daun teh.",
+      "turunan": {}
     },
     {
       "lemma": "roti",
       "pos": "nomina",
-      "makna": "Makanan yang dibuat dari adonan tepung dan biasanya dipanggang."
+      "makna": "Makanan yang dibuat dari adonan tepung dan biasanya dipanggang.",
+      "turunan": {}
     },
     {
       "lemma": "ikan",
       "pos": "nomina",
-      "makna": "Hewan air yang bernapas dengan insang dan umumnya memiliki sirip."
+      "makna": "Hewan air yang bernapas dengan insang dan umumnya memiliki sirip.",
+      "turunan": {}
     },
     {
       "lemma": "ayam",
       "pos": "nomina",
-      "makna": "Unggas peliharaan yang dimanfaatkan daging dan telurnya."
+      "makna": "Unggas peliharaan yang dimanfaatkan daging dan telurnya.",
+      "turunan": {}
     },
     {
       "lemma": "daging",
       "pos": "nomina",
-      "makna": "Bagian tubuh hewan yang dimakan sebagai bahan pangan."
+      "makna": "Bagian tubuh hewan yang dimakan sebagai bahan pangan.",
+      "turunan": {}
     },
     {
       "lemma": "sayur",
       "pos": "nomina",
-      "makna": "Bahan makanan yang berasal dari bagian tumbuhan."
+      "makna": "Bahan makanan yang berasal dari bagian tumbuhan.",
+      "turunan": {}
     },
     {
       "lemma": "buah",
       "pos": "nomina",
-      "makna": "Bagian tumbuhan yang biasanya mengandung biji dan dapat dimakan."
+      "makna": "Bagian tumbuhan yang biasanya mengandung biji dan dapat dimakan.",
+      "turunan": {}
     },
     {
       "lemma": "telur",
       "pos": "nomina",
-      "makna": "Hasil reproduksi hewan tertentu yang dapat menjadi bahan makanan."
+      "makna": "Hasil reproduksi hewan tertentu yang dapat menjadi bahan makanan.",
+      "turunan": {}
     },
     {
       "lemma": "susu",
       "pos": "nomina",
-      "makna": "Cairan bergizi yang dihasilkan kelenjar susu mamalia."
+      "makna": "Cairan bergizi yang dihasilkan kelenjar susu mamalia.",
+      "turunan": {}
     },
     {
       "lemma": "gula",
       "pos": "nomina",
-      "makna": "Bahan berasa manis yang digunakan untuk pemanis makanan atau minuman."
+      "makna": "Bahan berasa manis yang digunakan untuk pemanis makanan atau minuman.",
+      "turunan": {}
     },
     {
       "lemma": "garam",
       "pos": "nomina",
-      "makna": "Bahan mineral berasa asin yang digunakan sebagai bumbu makanan."
+      "makna": "Bahan mineral berasa asin yang digunakan sebagai bumbu makanan.",
+      "turunan": {}
     },
     {
       "lemma": "uang",
       "pos": "nomina",
-      "makna": "Alat tukar yang digunakan untuk membayar barang atau jasa."
+      "makna": "Alat tukar yang digunakan untuk membayar barang atau jasa.",
+      "turunan": {}
     },
     {
       "lemma": "harga",
       "pos": "nomina",
-      "makna": "Nilai suatu barang atau jasa yang dinyatakan dalam uang."
+      "makna": "Nilai suatu barang atau jasa yang dinyatakan dalam uang.",
+      "turunan": {}
     },
     {
       "lemma": "barang",
       "pos": "nomina",
-      "makna": "Benda yang dapat dimiliki, digunakan, atau diperdagangkan."
+      "makna": "Benda yang dapat dimiliki, digunakan, atau diperdagangkan.",
+      "turunan": {}
     },
     {
       "lemma": "kamar",
       "pos": "nomina",
-      "makna": "Ruang di dalam bangunan yang digunakan untuk keperluan tertentu."
+      "makna": "Ruang di dalam bangunan yang digunakan untuk keperluan tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "pintu",
       "pos": "nomina",
-      "makna": "Bagian bangunan yang dapat dibuka dan ditutup sebagai jalan masuk atau keluar."
+      "makna": "Bagian bangunan yang dapat dibuka dan ditutup sebagai jalan masuk atau keluar.",
+      "turunan": {}
     },
     {
       "lemma": "meja",
       "pos": "nomina",
-      "makna": "Perabot dengan permukaan datar yang digunakan untuk meletakkan benda atau bekerja."
+      "makna": "Perabot dengan permukaan datar yang digunakan untuk meletakkan benda atau bekerja.",
+      "turunan": {}
     },
     {
       "lemma": "demikian",
       "pos": "penunjuk",
-      "makna": "Kata penunjuk untuk cara atau keadaan seperti yang telah disebutkan."
+      "makna": "Kata penunjuk untuk cara atau keadaan seperti yang telah disebutkan.",
+      "turunan": {}
     },
     {
       "lemma": "lewat",
       "pos": "preposisi",
-      "makna": "Kata depan yang menunjukkan lintasan melalui suatu tempat."
+      "makna": "Kata depan yang menunjukkan lintasan melalui suatu tempat.",
+      "turunan": {}
     },
     {
       "lemma": "lusin",
       "pos": "numeralia",
-      "makna": "Satuan jumlah yang terdiri atas dua belas buah."
+      "makna": "Satuan jumlah yang terdiri atas dua belas buah.",
+      "turunan": {}
     },
     {
       "lemma": "ratus",
       "pos": "numeralia",
-      "makna": "Satuan bilangan yang menyatakan jumlah seratus."
+      "makna": "Satuan bilangan yang menyatakan jumlah seratus.",
+      "turunan": {}
     },
     {
       "lemma": "miliar",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah seribu juta."
+      "makna": "Bilangan yang menyatakan jumlah seribu juta.",
+      "turunan": {}
     },
     {
       "lemma": "triliun",
       "pos": "numeralia",
-      "makna": "Bilangan yang menyatakan jumlah seribu miliar."
+      "makna": "Bilangan yang menyatakan jumlah seribu miliar.",
+      "turunan": {}
     },
     {
       "lemma": "rawan",
       "pos": "adjektiva",
-      "makna": "Mudah mengalami bahaya, gangguan, atau kejadian yang tidak diinginkan."
+      "makna": "Mudah mengalami bahaya, gangguan, atau kejadian yang tidak diinginkan.",
+      "turunan": {}
     },
     {
       "lemma": "alat",
       "pos": "nomina",
-      "makna": "Benda yang digunakan untuk melakukan pekerjaan atau mencapai tujuan tertentu."
+      "makna": "Benda yang digunakan untuk melakukan pekerjaan atau mencapai tujuan tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "benda",
       "pos": "nomina",
-      "makna": "Segala sesuatu yang berwujud dan dapat dikenali sebagai objek."
+      "makna": "Segala sesuatu yang berwujud dan dapat dikenali sebagai objek.",
+      "turunan": {}
     },
     {
       "lemma": "masalah",
       "pos": "nomina",
-      "makna": "Hal atau keadaan yang memerlukan penyelesaian."
+      "makna": "Hal atau keadaan yang memerlukan penyelesaian.",
+      "turunan": {}
     },
     {
       "lemma": "ajar",
       "pos": "verba",
-      "makna": "Memberikan pengetahuan atau keterampilan kepada orang lain."
+      "makna": "Memberikan pengetahuan atau keterampilan kepada orang lain.",
+      "turunan": {
+        "mengajar": "verba",
+        "diajar": "verba",
+        "mengajarkan": "verba",
+        "diajarkan": "verba",
+        "belajar": "verba",
+        "pelajar": "nomina",
+        "pelajaran": "nomina",
+        "pengajar": "nomina",
+        "pengajaran": "nomina"
+      }
     },
     {
       "lemma": "jumpa",
       "pos": "verba",
-      "makna": "Bertemu dengan seseorang atau sesuatu."
+      "makna": "Bertemu dengan seseorang atau sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "tanya",
       "pos": "verba",
-      "makna": "Meminta keterangan atau jawaban tentang sesuatu."
+      "makna": "Meminta keterangan atau jawaban tentang sesuatu.",
+      "turunan": {
+        "bertanya": "verba",
+        "menanyakan": "verba",
+        "ditanyakan": "verba",
+        "pertanyaan": "nomina",
+        "penanya": "nomina",
+        "ditanyai": "verba",
+        "menanyai": "verba"
+      }
     },
     {
       "lemma": "ikut",
       "pos": "verba",
-      "makna": "Turut serta dalam kegiatan atau mengikuti seseorang."
+      "makna": "Turut serta dalam kegiatan atau mengikuti seseorang.",
+      "turunan": {
+        "mengikuti": "verba",
+        "diikuti": "verba",
+        "pengikut": "nomina",
+        "ikutan": "nomina",
+        "keikutsertaan": "nomina",
+        "mengikutsertakan": "verba",
+        "diikutsertakan": "verba"
+      }
     },
     {
       "lemma": "jadi",
       "pos": "verba",
-      "makna": "Berubah atau berkembang menjadi sesuatu."
+      "makna": "Berubah atau berkembang menjadi sesuatu.",
+      "turunan": {
+        "menjadi": "verba",
+        "dijadikan": "verba",
+        "menjadikan": "verba",
+        "kejadian": "nomina",
+        "terjadi": "verba",
+        "terjadinya": "nomina",
+        "jadinya": "nomina"
+      }
     },
     {
       "lemma": "sebut",
       "pos": "verba",
-      "makna": "Mengucapkan nama atau menyampaikan sesuatu secara lisan."
+      "makna": "Mengucapkan nama atau menyampaikan sesuatu secara lisan.",
+      "turunan": {
+        "menyebut": "verba",
+        "disebut": "verba",
+        "sebutan": "nomina",
+        "penyebutan": "nomina",
+        "penyebut": "nomina",
+        "menyebutkan": "verba",
+        "disebutkan": "verba"
+      }
     },
     {
       "lemma": "catat",
       "pos": "verba",
-      "makna": "Menuliskan informasi agar dapat diingat atau digunakan kembali."
+      "makna": "Menuliskan informasi agar dapat diingat atau digunakan kembali.",
+      "turunan": {
+        "mencatat": "verba",
+        "dicatat": "verba",
+        "catatan": "nomina",
+        "pencatat": "nomina",
+        "pencatatan": "nomina",
+        "mencatatkan": "verba",
+        "dicatatkan": "verba"
+      }
     },
     {
       "lemma": "simpan",
       "pos": "verba",
-      "makna": "Meletakkan atau menjaga sesuatu agar tetap tersedia dan tidak hilang."
+      "makna": "Meletakkan atau menjaga sesuatu agar tetap tersedia dan tidak hilang.",
+      "turunan": {
+        "menyimpan": "verba",
+        "disimpan": "verba",
+        "simpanan": "nomina",
+        "penyimpan": "nomina",
+        "penyimpanan": "nomina",
+        "tersimpan": "verba",
+        "menyimpankan": "verba"
+      }
     },
     {
       "lemma": "hubung",
       "pos": "verba",
-      "makna": "Membuat atau menjalin hubungan antara dua pihak atau hal."
+      "makna": "Membuat atau menjalin hubungan antara dua pihak atau hal.",
+      "turunan": {
+        "menghubungkan": "verba",
+        "dihubungkan": "verba",
+        "hubungan": "nomina",
+        "berhubungan": "verba",
+        "penghubung": "nomina",
+        "penghubungan": "nomina",
+        "terhubung": "verba"
+      }
     },
     {
       "lemma": "tonton",
       "pos": "verba",
-      "makna": "Melihat suatu pertunjukan atau tayangan dengan saksama."
+      "makna": "Melihat suatu pertunjukan atau tayangan dengan saksama.",
+      "turunan": {
+        "menonton": "verba",
+        "ditonton": "verba",
+        "tontonan": "nomina",
+        "penonton": "nomina",
+        "menontoni": "verba",
+        "ditontonkan": "verba",
+        "menontonkan": "verba"
+      }
     },
     {
       "lemma": "nyanyi",
       "pos": "verba",
-      "makna": "Mengeluarkan suara bernada untuk membawakan lagu."
+      "makna": "Mengeluarkan suara bernada untuk membawakan lagu.",
+      "turunan": {
+        "bernyanyi": "verba",
+        "menyanyi": "verba",
+        "dinyanyikan": "verba",
+        "nyanyian": "nomina",
+        "penyanyi": "nomina",
+        "menyanyikan": "verba",
+        "nyanyiannya": "nomina"
+      }
     },
     {
       "lemma": "tari",
       "pos": "verba",
-      "makna": "Menggerakkan tubuh mengikuti irama sebagai suatu pertunjukan atau ekspresi."
+      "makna": "Menggerakkan tubuh mengikuti irama sebagai suatu pertunjukan atau ekspresi.",
+      "turunan": {
+        "menari": "verba",
+        "ditari": "verba",
+        "tarian": "nomina",
+        "penari": "nomina",
+        "menarikan": "verba",
+        "ditarikan": "verba",
+        "bertari": "verba"
+      }
     },
     {
       "lemma": "potong",
       "pos": "verba",
-      "makna": "Memisahkan atau membagi sesuatu dengan alat tajam."
+      "makna": "Memisahkan atau membagi sesuatu dengan alat tajam.",
+      "turunan": {
+        "memotong": "verba",
+        "dipotong": "verba",
+        "potongan": "nomina",
+        "pemotong": "nomina",
+        "pemotongan": "nomina",
+        "terpotong": "verba",
+        "memotongkan": "verba"
+      }
     },
     {
       "lemma": "pinjam",
       "pos": "verba",
-      "makna": "Menggunakan sesuatu milik pihak lain untuk sementara dengan izin dan akan mengembalikannya."
+      "makna": "Menggunakan sesuatu milik pihak lain untuk sementara dengan izin dan akan mengembalikannya.",
+      "turunan": {
+        "meminjam": "verba",
+        "dipinjam": "verba",
+        "pinjaman": "nomina",
+        "peminjam": "nomina",
+        "peminjaman": "nomina",
+        "meminjami": "verba",
+        "dipinjami": "verba"
+      }
     },
     {
       "lemma": "antar",
       "pos": "verba",
-      "makna": "Membawa atau mengirim seseorang atau sesuatu ke tempat tujuan."
+      "makna": "Membawa atau mengirim seseorang atau sesuatu ke tempat tujuan.",
+      "turunan": {
+        "mengantar": "verba",
+        "diantar": "verba",
+        "antaran": "nomina",
+        "pengantar": "nomina",
+        "pengantaran": "nomina",
+        "mengantarkan": "verba",
+        "diantarkan": "verba"
+      }
     },
     {
       "lemma": "jemput",
       "pos": "verba",
-      "makna": "Datang ke suatu tempat untuk membawa seseorang atau sesuatu pergi."
+      "makna": "Datang ke suatu tempat untuk membawa seseorang atau sesuatu pergi.",
+      "turunan": {
+        "menjemput": "verba",
+        "dijemput": "verba",
+        "jemputan": "nomina",
+        "penjemput": "nomina",
+        "penjemputan": "nomina",
+        "menjemputkan": "verba",
+        "dijemputkan": "verba"
+      }
     },
     {
       "lemma": "kunjung",
       "pos": "verba",
-      "makna": "Datang ke tempat seseorang atau suatu tempat untuk bertemu atau melihat."
+      "makna": "Datang ke tempat seseorang atau suatu tempat untuk bertemu atau melihat.",
+      "turunan": {
+        "berkunjung": "verba",
+        "mengunjungi": "verba",
+        "dikunjungi": "verba",
+        "kunjungan": "nomina",
+        "pengunjung": "nomina",
+        "pengunjungan": "nomina",
+        "mengunjunginya": "verba"
+      }
     },
     {
       "lemma": "rawat",
       "pos": "verba",
-      "makna": "Memelihara atau menjaga seseorang atau sesuatu agar tetap baik."
+      "makna": "Memelihara atau menjaga seseorang atau sesuatu agar tetap baik.",
+      "turunan": {
+        "merawat": "verba",
+        "dirawat": "verba",
+        "perawatan": "nomina",
+        "perawat": "nomina",
+        "terawat": "verba",
+        "merawati": "verba",
+        "dirawati": "verba"
+      }
     },
     {
       "lemma": "jaga",
       "pos": "verba",
-      "makna": "Melindungi atau mengawasi seseorang atau sesuatu agar tetap aman."
+      "makna": "Melindungi atau mengawasi seseorang atau sesuatu agar tetap aman.",
+      "turunan": {
+        "menjaga": "verba",
+        "dijaga": "verba",
+        "penjaga": "nomina",
+        "penjagaan": "nomina",
+        "terjaga": "verba",
+        "menjagai": "verba",
+        "dijagai": "verba"
+      }
     },
     {
       "lemma": "hitung",
       "pos": "verba",
-      "makna": "Menentukan jumlah dengan menyebut atau menjumlahkan satu per satu."
+      "makna": "Menentukan jumlah dengan menyebut atau menjumlahkan satu per satu.",
+      "turunan": {
+        "menghitung": "verba",
+        "dihitung": "verba",
+        "hitungan": "nomina",
+        "penghitung": "nomina",
+        "penghitungan": "nomina",
+        "perhitungan": "nomina",
+        "terhitung": "verba"
+      }
     },
     {
       "lemma": "harap",
       "pos": "verba",
-      "makna": "Menginginkan sesuatu terjadi atau tercapai."
+      "makna": "Menginginkan sesuatu terjadi atau tercapai.",
+      "turunan": {
+        "berharap": "verba",
+        "mengharapkan": "verba",
+        "diharapkan": "verba",
+        "harapan": "nomina",
+        "pengharapan": "nomina",
+        "pengharap": "nomina",
+        "harapannya": "nomina"
+      }
     },
     {
       "lemma": "gosok",
       "pos": "verba",
-      "makna": "Menggerakkan sesuatu berulang kali pada permukaan untuk membersihkan atau menghaluskan."
+      "makna": "Menggerakkan sesuatu berulang kali pada permukaan untuk membersihkan atau menghaluskan.",
+      "turunan": {
+        "menggosok": "verba",
+        "digosok": "verba",
+        "gosokan": "nomina",
+        "penggosok": "nomina",
+        "penggosokan": "nomina",
+        "tergosok": "verba",
+        "menggosokkan": "verba"
+      }
     },
     {
       "lemma": "lipat",
       "pos": "verba",
-      "makna": "Membengkokkan bagian sesuatu hingga bertumpuk pada bagian lainnya."
+      "makna": "Membengkokkan bagian sesuatu hingga bertumpuk pada bagian lainnya.",
+      "turunan": {}
     },
     {
       "lemma": "iris",
       "pos": "verba",
-      "makna": "Memotong sesuatu menjadi bagian-bagian tipis."
+      "makna": "Memotong sesuatu menjadi bagian-bagian tipis.",
+      "turunan": {}
     },
     {
       "lemma": "rebus",
       "pos": "verba",
-      "makna": "Memasak sesuatu dengan merendamnya dalam air mendidih."
+      "makna": "Memasak sesuatu dengan merendamnya dalam air mendidih.",
+      "turunan": {}
     },
     {
       "lemma": "panggang",
       "pos": "verba",
-      "makna": "Memasak makanan dengan panas langsung atau panas kering."
+      "makna": "Memasak makanan dengan panas langsung atau panas kering.",
+      "turunan": {}
     },
     {
       "lemma": "jahit",
       "pos": "verba",
-      "makna": "Menyambungkan kain atau bahan lain menggunakan benang dan jarum."
+      "makna": "Menyambungkan kain atau bahan lain menggunakan benang dan jarum.",
+      "turunan": {}
     },
     {
       "lemma": "cicip",
       "pos": "verba",
-      "makna": "Mencoba sedikit makanan atau minuman untuk mengetahui rasanya."
+      "makna": "Mencoba sedikit makanan atau minuman untuk mengetahui rasanya.",
+      "turunan": {}
     },
     {
       "lemma": "hirup",
       "pos": "verba",
-      "makna": "Mengambil udara atau aroma ke dalam saluran pernapasan."
+      "makna": "Mengambil udara atau aroma ke dalam saluran pernapasan.",
+      "turunan": {}
     },
     {
       "lemma": "kunyah",
       "pos": "verba",
-      "makna": "Menghaluskan makanan di dalam mulut dengan gigi sebelum ditelan."
+      "makna": "Menghaluskan makanan di dalam mulut dengan gigi sebelum ditelan.",
+      "turunan": {}
     },
     {
       "lemma": "telan",
       "pos": "verba",
-      "makna": "Memasukkan makanan atau minuman dari mulut ke kerongkongan."
+      "makna": "Memasukkan makanan atau minuman dari mulut ke kerongkongan.",
+      "turunan": {}
     },
     {
       "lemma": "aduk",
       "pos": "verba",
-      "makna": "Mencampur sesuatu dengan menggerakkannya berulang kali menggunakan alat."
+      "makna": "Mencampur sesuatu dengan menggerakkannya berulang kali menggunakan alat.",
+      "turunan": {}
     },
     {
       "lemma": "tuang",
       "pos": "verba",
-      "makna": "Memindahkan cairan atau bahan dari wadah dengan mengalirkannya keluar."
+      "makna": "Memindahkan cairan atau bahan dari wadah dengan mengalirkannya keluar.",
+      "turunan": {}
     },
     {
       "lemma": "angkat",
       "pos": "verba",
-      "makna": "Memindahkan sesuatu ke posisi yang lebih tinggi."
+      "makna": "Memindahkan sesuatu ke posisi yang lebih tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "dorong",
       "pos": "verba",
-      "makna": "Menggerakkan sesuatu menjauh dengan memberikan tekanan."
+      "makna": "Menggerakkan sesuatu menjauh dengan memberikan tekanan.",
+      "turunan": {}
     },
     {
       "lemma": "lempar",
       "pos": "verba",
-      "makna": "Melontarkan sesuatu melalui gerakan tangan atau alat."
+      "makna": "Melontarkan sesuatu melalui gerakan tangan atau alat.",
+      "turunan": {}
     },
     {
       "lemma": "tangkap",
       "pos": "verba",
-      "makna": "Menahan atau menerima sesuatu yang bergerak agar tidak jatuh atau lewat."
+      "makna": "Menahan atau menerima sesuatu yang bergerak agar tidak jatuh atau lewat.",
+      "turunan": {}
     },
     {
       "lemma": "pukul",
       "pos": "verba",
-      "makna": "Mengenakan benturan pada sesuatu dengan tangan atau alat."
+      "makna": "Mengenakan benturan pada sesuatu dengan tangan atau alat.",
+      "turunan": {}
     },
     {
       "lemma": "tendang",
       "pos": "verba",
-      "makna": "Mengenakan benturan pada sesuatu menggunakan kaki."
+      "makna": "Mengenakan benturan pada sesuatu menggunakan kaki.",
+      "turunan": {}
     },
     {
       "lemma": "peluk",
       "pos": "verba",
-      "makna": "Merangkul seseorang atau sesuatu dengan kedua lengan."
+      "makna": "Merangkul seseorang atau sesuatu dengan kedua lengan.",
+      "turunan": {}
     },
     {
       "lemma": "cium",
       "pos": "verba",
-      "makna": "Menyentuhkan bibir pada seseorang atau sesuatu sebagai ungkapan kasih atau sapaan."
+      "makna": "Menyentuhkan bibir pada seseorang atau sesuatu sebagai ungkapan kasih atau sapaan.",
+      "turunan": {}
     },
     {
       "lemma": "sentuh",
       "pos": "verba",
-      "makna": "Mengenakan bagian tubuh atau benda pada permukaan sesuatu."
+      "makna": "Mengenakan bagian tubuh atau benda pada permukaan sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "pegang",
       "pos": "verba",
-      "makna": "Menahan atau menggenggam sesuatu dengan tangan."
+      "makna": "Menahan atau menggenggam sesuatu dengan tangan.",
+      "turunan": {}
     },
     {
       "lemma": "tekan",
       "pos": "verba",
-      "makna": "Memberikan gaya pada sesuatu dengan menekannya."
+      "makna": "Memberikan gaya pada sesuatu dengan menekannya.",
+      "turunan": {}
     },
     {
       "lemma": "geser",
       "pos": "verba",
-      "makna": "Memindahkan sesuatu dengan menggerakkannya ke samping atau sepanjang permukaan."
+      "makna": "Memindahkan sesuatu dengan menggerakkannya ke samping atau sepanjang permukaan.",
+      "turunan": {}
     },
     {
       "lemma": "putar",
       "pos": "verba",
-      "makna": "Menggerakkan sesuatu mengelilingi titik atau porosnya."
+      "makna": "Menggerakkan sesuatu mengelilingi titik atau porosnya.",
+      "turunan": {}
     },
     {
       "lemma": "belok",
       "pos": "verba",
-      "makna": "Mengubah arah gerak ke sisi lain."
+      "makna": "Mengubah arah gerak ke sisi lain.",
+      "turunan": {}
     },
     {
       "lemma": "parkir",
       "pos": "verba",
-      "makna": "Menempatkan kendaraan di tempat berhenti yang telah ditentukan."
+      "makna": "Menempatkan kendaraan di tempat berhenti yang telah ditentukan.",
+      "turunan": {}
     },
     {
       "lemma": "sewa",
       "pos": "verba",
-      "makna": "Menggunakan barang atau tempat milik pihak lain dengan membayar dalam jangka waktu tertentu."
+      "makna": "Menggunakan barang atau tempat milik pihak lain dengan membayar dalam jangka waktu tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "sebar",
       "pos": "verba",
-      "makna": "Menyebarkan sesuatu ke beberapa tempat atau kepada banyak pihak."
+      "makna": "Menyebarkan sesuatu ke beberapa tempat atau kepada banyak pihak.",
+      "turunan": {}
     },
     {
       "lemma": "susun",
       "pos": "verba",
-      "makna": "Menempatkan beberapa benda atau bagian dalam urutan atau tatanan tertentu."
+      "makna": "Menempatkan beberapa benda atau bagian dalam urutan atau tatanan tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "tata",
       "pos": "verba",
-      "makna": "Mengatur letak atau susunan sesuatu agar teratur."
+      "makna": "Mengatur letak atau susunan sesuatu agar teratur.",
+      "turunan": {}
     },
     {
       "lemma": "atur",
       "pos": "verba",
-      "makna": "Menentukan atau menata sesuatu agar berjalan sesuai ketentuan."
+      "makna": "Menentukan atau menata sesuatu agar berjalan sesuai ketentuan.",
+      "turunan": {}
     },
     {
       "lemma": "ukur",
       "pos": "verba",
-      "makna": "Menentukan ukuran, panjang, berat, atau jumlah dengan alat atau satuan tertentu."
+      "makna": "Menentukan ukuran, panjang, berat, atau jumlah dengan alat atau satuan tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "timbang",
       "pos": "verba",
-      "makna": "Menentukan berat suatu benda dengan alat timbang."
+      "makna": "Menentukan berat suatu benda dengan alat timbang.",
+      "turunan": {}
     },
     {
       "lemma": "simak",
       "pos": "verba",
-      "makna": "Mendengarkan atau memperhatikan sesuatu dengan saksama."
+      "makna": "Mendengarkan atau memperhatikan sesuatu dengan saksama.",
+      "turunan": {}
     },
     {
       "lemma": "ucap",
       "pos": "verba",
-      "makna": "Mengeluarkan kata-kata melalui suara."
+      "makna": "Mengeluarkan kata-kata melalui suara.",
+      "turunan": {}
     },
     {
       "lemma": "siram",
       "pos": "verba",
-      "makna": "Mengalirkan atau menuangkan air ke sesuatu."
+      "makna": "Mengalirkan atau menuangkan air ke sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "tanam",
       "pos": "verba",
-      "makna": "Menempatkan benih atau tumbuhan ke dalam tanah agar tumbuh."
+      "makna": "Menempatkan benih atau tumbuhan ke dalam tanah agar tumbuh.",
+      "turunan": {}
     },
     {
       "lemma": "tuai",
       "pos": "verba",
-      "makna": "Mengambil hasil tanaman yang sudah matang atau siap dipanen."
+      "makna": "Mengambil hasil tanaman yang sudah matang atau siap dipanen.",
+      "turunan": {}
     },
     {
       "lemma": "gali",
       "pos": "verba",
-      "makna": "Mengangkat atau memindahkan tanah dengan alat untuk membuat lubang atau cekungan."
+      "makna": "Mengangkat atau memindahkan tanah dengan alat untuk membuat lubang atau cekungan.",
+      "turunan": {}
     },
     {
       "lemma": "bakar",
       "pos": "verba",
-      "makna": "Memanaskan sesuatu hingga terbakar atau matang dengan api."
+      "makna": "Memanaskan sesuatu hingga terbakar atau matang dengan api.",
+      "turunan": {}
     },
     {
       "lemma": "goreng",
       "pos": "verba",
-      "makna": "Memasak makanan dalam minyak atau lemak panas."
+      "makna": "Memasak makanan dalam minyak atau lemak panas.",
+      "turunan": {}
     },
     {
       "lemma": "cetak",
       "pos": "verba",
-      "makna": "Menghasilkan tulisan, gambar, atau bentuk dengan alat atau proses pencetakan."
+      "makna": "Menghasilkan tulisan, gambar, atau bentuk dengan alat atau proses pencetakan.",
+      "turunan": {}
     },
     {
       "lemma": "cukur",
       "pos": "verba",
-      "makna": "Memotong rambut atau bulu dengan alat tajam hingga lebih pendek atau habis."
+      "makna": "Memotong rambut atau bulu dengan alat tajam hingga lebih pendek atau habis.",
+      "turunan": {}
     },
     {
       "lemma": "sikat",
       "pos": "verba",
-      "makna": "Membersihkan atau menggosok sesuatu menggunakan sikat."
+      "makna": "Membersihkan atau menggosok sesuatu menggunakan sikat.",
+      "turunan": {}
     },
     {
       "lemma": "rakit",
       "pos": "verba",
-      "makna": "Menyatukan beberapa bagian menjadi satu benda yang utuh."
+      "makna": "Menyatukan beberapa bagian menjadi satu benda yang utuh.",
+      "turunan": {}
     },
     {
       "lemma": "bongkar",
       "pos": "verba",
-      "makna": "Melepaskan atau memisahkan bagian-bagian dari sesuatu yang telah tersusun."
+      "makna": "Melepaskan atau memisahkan bagian-bagian dari sesuatu yang telah tersusun.",
+      "turunan": {}
     },
     {
       "lemma": "pasang",
       "pos": "verba",
-      "makna": "Menempatkan atau melekatkan sesuatu pada posisi yang semestinya."
+      "makna": "Menempatkan atau melekatkan sesuatu pada posisi yang semestinya.",
+      "turunan": {}
     },
     {
       "lemma": "cabut",
       "pos": "verba",
-      "makna": "Menarik sesuatu hingga terlepas dari tempatnya."
+      "makna": "Menarik sesuatu hingga terlepas dari tempatnya.",
+      "turunan": {}
     },
     {
       "lemma": "ikat",
       "pos": "verba",
-      "makna": "Menyatukan atau menahan sesuatu dengan tali atau pengikat."
+      "makna": "Menyatukan atau menahan sesuatu dengan tali atau pengikat.",
+      "turunan": {}
     },
     {
       "lemma": "korek",
       "pos": "verba",
-      "makna": "Mengeluarkan atau memindahkan sesuatu dengan mengungkit atau mengaisnya."
+      "makna": "Mengeluarkan atau memindahkan sesuatu dengan mengungkit atau mengaisnya.",
+      "turunan": {}
     },
     {
       "lemma": "pahat",
       "pos": "verba",
-      "makna": "Membentuk atau mengukir bahan keras dengan alat pahat."
+      "makna": "Membentuk atau mengukir bahan keras dengan alat pahat.",
+      "turunan": {}
     },
     {
       "lemma": "tusuk",
       "pos": "verba",
-      "makna": "Menembus atau memasukkan benda runcing ke dalam sesuatu."
+      "makna": "Menembus atau memasukkan benda runcing ke dalam sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "ketuk",
       "pos": "verba",
-      "makna": "Memukul permukaan dengan ringan untuk menghasilkan bunyi atau menarik perhatian."
+      "makna": "Memukul permukaan dengan ringan untuk menghasilkan bunyi atau menarik perhatian.",
+      "turunan": {}
     },
     {
       "lemma": "olah",
       "pos": "verba",
-      "makna": "Mengubah atau memproses bahan menjadi bentuk atau hasil tertentu."
+      "makna": "Mengubah atau memproses bahan menjadi bentuk atau hasil tertentu.",
+      "turunan": {}
     },
     {
       "lemma": "jilat",
       "pos": "verba",
-      "makna": "Menyentuh atau mengambil sesuatu dengan gerakan lidah."
+      "makna": "Menyentuh atau mengambil sesuatu dengan gerakan lidah.",
+      "turunan": {}
     },
     {
       "lemma": "kerja",
       "pos": "nomina",
-      "makna": "Kegiatan yang dilakukan untuk menghasilkan sesuatu atau memperoleh penghasilan."
+      "makna": "Kegiatan yang dilakukan untuk menghasilkan sesuatu atau memperoleh penghasilan.",
+      "turunan": {
+        "bekerja": "verba",
+        "mengerjakan": "verba",
+        "dikerjakan": "verba",
+        "pekerja": "nomina",
+        "pekerjaan": "nomina",
+        "mempekerjakan": "verba",
+        "dipekerjakan": "verba",
+        "pengerjaan": "nomina"
+      }
     },
     {
       "lemma": "bila",
       "pos": "tanya",
-      "makna": "Kata tanya untuk menanyakan waktu terjadinya sesuatu."
+      "makna": "Kata tanya untuk menanyakan waktu terjadinya sesuatu.",
+      "turunan": {}
     },
     {
       "lemma": "kala",
       "pos": "nomina",
-      "makna": "Waktu atau masa ketika suatu peristiwa berlangsung."
+      "makna": "Waktu atau masa ketika suatu peristiwa berlangsung.",
+      "turunan": {}
     },
     {
       "lemma": "amat",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan tingkat atau kadar yang sangat tinggi."
+      "makna": "Kata yang menyatakan tingkat atau kadar yang sangat tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "waduh",
       "pos": "interjeksi",
-      "makna": "Seruan untuk menyatakan keterkejutan, kekhawatiran, atau rasa tidak nyaman."
+      "makna": "Seruan untuk menyatakan keterkejutan, kekhawatiran, atau rasa tidak nyaman.",
+      "turunan": {}
     },
     {
       "lemma": "santap",
       "pos": "verba",
-      "makna": "Makan atau menikmati makanan."
+      "makna": "Makan atau menikmati makanan.",
+      "turunan": {}
     },
     {
       "lemma": "sadar",
       "pos": "adjektiva",
-      "makna": "Mengetahui dan memahami keadaan diri atau keadaan yang sedang terjadi."
+      "makna": "Mengetahui dan memahami keadaan diri atau keadaan yang sedang terjadi.",
+      "turunan": {}
     },
     {
       "lemma": "bola",
       "pos": "nomina",
-      "makna": "Benda berbentuk bulat yang digunakan dalam berbagai permainan."
+      "makna": "Benda berbentuk bulat yang digunakan dalam berbagai permainan.",
+      "turunan": {}
     },
     {
       "lemma": "lagu",
       "pos": "nomina",
-      "makna": "Susunan nada dan irama yang dinyanyikan atau dimainkan sebagai musik."
+      "makna": "Susunan nada dan irama yang dinyanyikan atau dimainkan sebagai musik.",
+      "turunan": {}
     },
     {
       "lemma": "surat",
       "pos": "nomina",
-      "makna": "Pesan tertulis yang dikirimkan kepada seseorang atau suatu pihak."
+      "makna": "Pesan tertulis yang dikirimkan kepada seseorang atau suatu pihak.",
+      "turunan": {}
     },
     {
       "lemma": "pensil",
       "pos": "nomina",
-      "makna": "Alat tulis dengan batang berisi grafit yang meninggalkan garis pada permukaan."
+      "makna": "Alat tulis dengan batang berisi grafit yang meninggalkan garis pada permukaan.",
+      "turunan": {}
     },
     {
       "lemma": "pulpen",
       "pos": "nomina",
-      "makna": "Alat tulis yang menggunakan tinta untuk membuat tulisan."
+      "makna": "Alat tulis yang menggunakan tinta untuk membuat tulisan.",
+      "turunan": {}
     },
     {
       "lemma": "tas",
       "pos": "nomina",
-      "makna": "Wadah yang digunakan untuk membawa atau menyimpan barang."
+      "makna": "Wadah yang digunakan untuk membawa atau menyimpan barang.",
+      "turunan": {}
     },
     {
       "lemma": "sepatu",
       "pos": "nomina",
-      "makna": "Alas kaki yang menutupi sebagian besar telapak dan punggung kaki."
+      "makna": "Alas kaki yang menutupi sebagian besar telapak dan punggung kaki.",
+      "turunan": {}
     },
     {
       "lemma": "baju",
       "pos": "nomina",
-      "makna": "Pakaian yang dikenakan untuk menutupi tubuh bagian atas."
+      "makna": "Pakaian yang dikenakan untuk menutupi tubuh bagian atas.",
+      "turunan": {}
     },
     {
       "lemma": "celana",
       "pos": "nomina",
-      "makna": "Pakaian yang menutupi bagian bawah tubuh dan kedua kaki secara terpisah."
+      "makna": "Pakaian yang menutupi bagian bawah tubuh dan kedua kaki secara terpisah.",
+      "turunan": {}
     },
     {
       "lemma": "topi",
       "pos": "nomina",
-      "makna": "Penutup kepala yang dikenakan sebagai pelindung atau pelengkap pakaian."
+      "makna": "Penutup kepala yang dikenakan sebagai pelindung atau pelengkap pakaian.",
+      "turunan": {}
     },
     {
       "lemma": "piring",
       "pos": "nomina",
-      "makna": "Peralatan makan berbentuk datar atau cekung dangkal untuk menyajikan makanan."
+      "makna": "Peralatan makan berbentuk datar atau cekung dangkal untuk menyajikan makanan.",
+      "turunan": {}
     },
     {
       "lemma": "gelas",
       "pos": "nomina",
-      "makna": "Wadah untuk menampung dan meminum cairan."
+      "makna": "Wadah untuk menampung dan meminum cairan.",
+      "turunan": {}
     },
     {
       "lemma": "sendok",
       "pos": "nomina",
-      "makna": "Alat makan dengan cekungan pada ujungnya untuk mengambil makanan atau cairan."
+      "makna": "Alat makan dengan cekungan pada ujungnya untuk mengambil makanan atau cairan.",
+      "turunan": {}
     },
     {
       "lemma": "garpu",
       "pos": "nomina",
-      "makna": "Alat makan dengan beberapa gigi pada ujungnya untuk menusuk atau mengambil makanan."
+      "makna": "Alat makan dengan beberapa gigi pada ujungnya untuk menusuk atau mengambil makanan.",
+      "turunan": {}
     },
     {
       "lemma": "pisau",
       "pos": "nomina",
-      "makna": "Alat pemotong yang memiliki bilah tajam."
+      "makna": "Alat pemotong yang memiliki bilah tajam.",
+      "turunan": {}
     },
     {
       "lemma": "komputer",
       "pos": "nomina",
-      "makna": "Perangkat elektronik yang menerima, mengolah, menyimpan, dan menghasilkan informasi."
+      "makna": "Perangkat elektronik yang menerima, mengolah, menyimpan, dan menghasilkan informasi.",
+      "turunan": {}
     },
     {
       "lemma": "telepon",
       "pos": "nomina",
-      "makna": "Alat untuk berkomunikasi dengan suara dari jarak jauh."
+      "makna": "Alat untuk berkomunikasi dengan suara dari jarak jauh.",
+      "turunan": {}
     },
     {
       "lemma": "mobil",
       "pos": "nomina",
-      "makna": "Kendaraan bermotor beroda empat yang digunakan untuk mengangkut orang atau barang."
+      "makna": "Kendaraan bermotor beroda empat yang digunakan untuk mengangkut orang atau barang.",
+      "turunan": {}
     },
     {
       "lemma": "motor",
       "pos": "nomina",
-      "makna": "Kendaraan bermotor beroda dua yang digunakan untuk perjalanan di jalan."
+      "makna": "Kendaraan bermotor beroda dua yang digunakan untuk perjalanan di jalan.",
+      "turunan": {}
     },
     {
       "lemma": "bus",
       "pos": "nomina",
-      "makna": "Kendaraan bermotor besar yang mengangkut banyak penumpang."
+      "makna": "Kendaraan bermotor besar yang mengangkut banyak penumpang.",
+      "turunan": {}
     },
     {
       "lemma": "kereta",
       "pos": "nomina",
-      "makna": "Kendaraan yang berjalan di atas rel untuk mengangkut penumpang atau barang."
+      "makna": "Kendaraan yang berjalan di atas rel untuk mengangkut penumpang atau barang.",
+      "turunan": {}
     },
     {
       "lemma": "jendela",
       "pos": "nomina",
-      "makna": "Bagian bangunan yang dapat dibuka atau ditutup untuk memasukkan cahaya dan udara."
+      "makna": "Bagian bangunan yang dapat dibuka atau ditutup untuk memasukkan cahaya dan udara.",
+      "turunan": {}
     },
     {
       "lemma": "kursi",
       "pos": "nomina",
-      "makna": "Perabot untuk duduk yang biasanya memiliki tempat duduk dan sandaran."
+      "makna": "Perabot untuk duduk yang biasanya memiliki tempat duduk dan sandaran.",
+      "turunan": {}
     },
     {
       "lemma": "dapur",
       "pos": "nomina",
-      "makna": "Ruang atau tempat yang digunakan untuk menyiapkan dan memasak makanan."
+      "makna": "Ruang atau tempat yang digunakan untuk menyiapkan dan memasak makanan.",
+      "turunan": {}
     },
     {
       "lemma": "kebun",
       "pos": "nomina",
-      "makna": "Lahan yang ditanami dan dirawat untuk menghasilkan tanaman."
+      "makna": "Lahan yang ditanami dan dirawat untuk menghasilkan tanaman.",
+      "turunan": {}
     },
     {
       "lemma": "buang",
       "pos": "verba",
-      "makna": "Melepaskan atau menyingkirkan sesuatu karena tidak lagi diperlukan."
+      "makna": "Melepaskan atau menyingkirkan sesuatu karena tidak lagi diperlukan.",
+      "turunan": {}
     },
     {
       "lemma": "kejar",
       "pos": "verba",
-      "makna": "Berusaha menyusul seseorang atau sesuatu yang bergerak menjauh."
+      "makna": "Berusaha menyusul seseorang atau sesuatu yang bergerak menjauh.",
+      "turunan": {}
     },
     {
       "lemma": "terbang",
       "pos": "verba",
-      "makna": "Bergerak di udara dengan sayap atau alat penerbang."
+      "makna": "Bergerak di udara dengan sayap atau alat penerbang.",
+      "turunan": {}
     },
     {
       "lemma": "ketik",
       "pos": "verba",
-      "makna": "Memasukkan huruf atau tanda menggunakan papan ketik."
+      "makna": "Memasukkan huruf atau tanda menggunakan papan ketik.",
+      "turunan": {}
     },
     {
       "lemma": "hapus",
       "pos": "verba",
-      "makna": "Menghilangkan tulisan, tanda, atau data dari suatu permukaan atau media."
+      "makna": "Menghilangkan tulisan, tanda, atau data dari suatu permukaan atau media.",
+      "turunan": {}
     },
     {
       "lemma": "unduh",
       "pos": "verba",
-      "makna": "Mengambil atau memindahkan berkas atau data dari sistem lain ke perangkat sendiri."
+      "makna": "Mengambil atau memindahkan berkas atau data dari sistem lain ke perangkat sendiri.",
+      "turunan": {}
     },
     {
       "lemma": "unggah",
       "pos": "verba",
-      "makna": "Mengirim atau memindahkan berkas atau data dari perangkat sendiri ke sistem lain."
+      "makna": "Mengirim atau memindahkan berkas atau data dari perangkat sendiri ke sistem lain.",
+      "turunan": {}
     },
     {
       "lemma": "periksa",
       "pos": "verba",
-      "makna": "Melihat atau meneliti sesuatu untuk memastikan keadaan atau kebenarannya."
+      "makna": "Melihat atau meneliti sesuatu untuk memastikan keadaan atau kebenarannya.",
+      "turunan": {}
     },
     {
       "lemma": "rancang",
       "pos": "verba",
-      "makna": "Menyusun rencana atau bentuk awal tentang sesuatu yang akan dibuat."
+      "makna": "Menyusun rencana atau bentuk awal tentang sesuatu yang akan dibuat.",
+      "turunan": {}
     },
     {
       "lemma": "susul",
       "pos": "verba",
-      "makna": "Menyusul seseorang atau sesuatu dengan bergerak ke tempat yang sama atau lebih depan."
+      "makna": "Menyusul seseorang atau sesuatu dengan bergerak ke tempat yang sama atau lebih depan.",
+      "turunan": {}
     },
     {
       "lemma": "tukar",
       "pos": "verba",
-      "makna": "Memberikan sesuatu untuk memperoleh sesuatu yang lain sebagai gantinya."
+      "makna": "Memberikan sesuatu untuk memperoleh sesuatu yang lain sebagai gantinya.",
+      "turunan": {}
     },
     {
       "lemma": "buru",
       "pos": "verba",
-      "makna": "Mengejar atau mencari sesuatu dengan sungguh-sungguh."
+      "makna": "Mengejar atau mencari sesuatu dengan sungguh-sungguh.",
+      "turunan": {}
     },
     {
       "lemma": "panjat",
       "pos": "verba",
-      "makna": "Bergerak naik dengan menggunakan tangan dan kaki pada permukaan yang lebih tinggi."
+      "makna": "Bergerak naik dengan menggunakan tangan dan kaki pada permukaan yang lebih tinggi.",
+      "turunan": {}
     },
     {
       "lemma": "gulung",
       "pos": "verba",
-      "makna": "Melipat atau melilit sesuatu hingga membentuk gulungan."
+      "makna": "Melipat atau melilit sesuatu hingga membentuk gulungan.",
+      "turunan": {}
     },
     {
       "lemma": "selam",
       "pos": "nomina",
-      "makna": "Kegiatan bergerak atau berada di bawah permukaan air."
+      "makna": "Kegiatan bergerak atau berada di bawah permukaan air.",
+      "turunan": {}
     },
     {
       "lemma": "licin",
       "pos": "adjektiva",
-      "makna": "Memiliki permukaan halus sehingga mudah membuat sesuatu tergelincir."
+      "makna": "Memiliki permukaan halus sehingga mudah membuat sesuatu tergelincir.",
+      "turunan": {}
     },
     {
       "lemma": "tajam",
       "pos": "adjektiva",
-      "makna": "Memiliki ujung atau sisi yang tipis sehingga mudah memotong atau menusuk."
+      "makna": "Memiliki ujung atau sisi yang tipis sehingga mudah memotong atau menusuk.",
+      "turunan": {}
     },
     {
       "lemma": "tumpul",
       "pos": "adjektiva",
-      "makna": "Tidak tajam sehingga sulit digunakan untuk memotong atau menusuk."
+      "makna": "Tidak tajam sehingga sulit digunakan untuk memotong atau menusuk.",
+      "turunan": {}
     },
     {
       "lemma": "sibuk",
       "pos": "adjektiva",
-      "makna": "Sedang memiliki banyak pekerjaan atau kegiatan yang harus dilakukan."
+      "makna": "Sedang memiliki banyak pekerjaan atau kegiatan yang harus dilakukan.",
+      "turunan": {}
     },
     {
       "lemma": "ramah",
       "pos": "adjektiva",
-      "makna": "Bersikap baik, hangat, dan menyenangkan terhadap orang lain."
+      "makna": "Bersikap baik, hangat, dan menyenangkan terhadap orang lain.",
+      "turunan": {}
     },
     {
       "lemma": "kelak",
       "pos": "adverbia",
-      "makna": "Pada waktu yang akan datang."
+      "makna": "Pada waktu yang akan datang.",
+      "turunan": {}
     },
     {
       "lemma": "barangkali",
       "pos": "adverbia",
-      "makna": "Kata yang menyatakan kemungkinan tetapi belum pasti."
+      "makna": "Kata yang menyatakan kemungkinan tetapi belum pasti.",
+      "turunan": {}
     },
     {
       "lemma": "justru",
       "pos": "adverbia",
-      "makna": "Kata yang menegaskan keadaan yang berlawanan dengan dugaan atau harapan."
+      "makna": "Kata yang menegaskan keadaan yang berlawanan dengan dugaan atau harapan.",
+      "turunan": {}
     },
     {
       "lemma": "melainkan",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan penggantian atau pertentangan terhadap hal yang disebut sebelumnya."
+      "makna": "Kata penghubung yang menyatakan penggantian atau pertentangan terhadap hal yang disebut sebelumnya.",
+      "turunan": {}
     },
     {
       "lemma": "sekalipun",
       "pos": "konjungsi",
-      "makna": "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi meskipun ada keadaan yang berlawanan."
+      "makna": "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi meskipun ada keadaan yang berlawanan.",
+      "turunan": {}
     }
   ]
 }
