@@ -1056,5 +1056,17 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "S-P-O")
         self.assertEqual(hasil["unsur"][-1]["lemma"], ["apa"])
 
+    def test_pertanyaan_pelengkap_verba_modal(self):
+        hasil = self.analisis("Aku ingin apa?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_pelengkap")
+        self.assertEqual(hasil["pola"], "S-P-Pel")
+        self.assertEqual(
+            [bagian["fungsi"] for bagian in hasil["unsur"]],
+            ["S", "P", "Pel"],
+        )
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["ingin"])
+        self.assertEqual(hasil["unsur"][2]["lemma"], ["apa"])
+
 if __name__ == "__main__":
     unittest.main()
