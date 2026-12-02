@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Validasi struktur kamus NLP-Chat."""
+"""Pemeriksaan kebijakan dataset kamus untuk CI.
+
+Validasi struktur dan skema sepenuhnya dimiliki Dictionary Loader v2.
+Skrip ini hanya memeriksa kebijakan jumlah entri dan cakupan 12 kategori POS.
+"""
 
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
-from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -24,25 +26,11 @@ POS_VALID = set(POS_KANONIS)
 DEFAULT_KAMUS = ROOT / "data" / "kamus.json"
 
 
-class DuplicateKeyError(ValueError):
-    """Dilempar ketika JSON memiliki key yang sama lebih dari sekali."""
-
-
-def _object_tanpa_duplikat(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    hasil: dict[str, Any] = {}
-    for key, value in pairs:
-        if key in hasil:
-            raise DuplicateKeyError(f"Key duplikat ditemukan: {key!r}")
-        hasil[key] = value
-    return hasil
-
-
-def validasi_data(data: Any, minimal_kata: int = 500, jumlah_kata: int | None = None) -> list[str]:
-    """Kembalikan daftar masalah; daftar kosong berarti data valid."""
+def validasi_data(
+    data: dict[str, str], minimal_kata: int = 500, jumlah_kata: int | None = None
+) -> list[str]:
+    """Periksa kebijakan jumlah entri dan keterwakilan seluruh kategori POS."""
     masalah: list[str] = []
-
-    if not isinstance(data, dict):
-        return ["Struktur utama kamus harus berupa object JSON."]
 
     if len(data) < minimal_kata:
         masalah.append(
@@ -53,25 +41,7 @@ def validasi_data(data: Any, minimal_kata: int = 500, jumlah_kata: int | None = 
             f"Jumlah kata harus tepat {jumlah_kata}: ditemukan {len(data)}."
         )
 
-    for kata, pos in data.items():
-        if not isinstance(kata, str) or not kata:
-            masalah.append(f"Key kata harus berupa string yang tidak kosong: {kata!r}.")
-            continue
-
-        if kata != kata.strip() or any(char.isspace() for char in kata):
-            masalah.append(
-                f"Entri {kata!r} bukan satu token (mengandung spasi atau whitespace)."
-            )
-
-        if kata != kata.lower():
-            masalah.append(f"Entri {kata!r} harus menggunakan huruf kecil.")
-
-        if not isinstance(pos, str):
-            masalah.append(f"POS untuk {kata!r} harus berupa satu string.")
-        elif pos not in POS_VALID:
-            masalah.append(f"POS {pos!r} untuk {kata!r} tidak dikenal.")
-
-    pos_ditemukan = {pos for pos in data.values() if isinstance(pos, str)} & POS_VALID
+    pos_ditemukan = set(data.values()) & POS_VALID
     pos_tidak_ada = POS_VALID - pos_ditemukan
     if pos_tidak_ada:
         masalah.append(
@@ -83,7 +53,7 @@ def validasi_data(data: Any, minimal_kata: int = 500, jumlah_kata: int | None = 
 
 def muat_dan_validasi(
     path: Path, minimal_kata: int = 500, jumlah_kata: int | None = None
-) -> tuple[dict, list[str]]:
+) -> tuple[dict[str, str], list[str]]:
     try:
         records = muat_record_kamus(path)
         data = proyeksi_lemma_pos(records)
@@ -94,7 +64,7 @@ def muat_dan_validasi(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validasi kamus NLP-Chat.")
+    parser = argparse.ArgumentParser(description="Validasi kebijakan dataset kamus NLP-Chat.")
     parser.add_argument(
         "--file",
         type=Path,
