@@ -102,13 +102,24 @@ def _matches(frame, fact):
     if not requested_predicate or requested_predicate != fact_predicate:
         return False
 
-    requested_subject = _terms(frame.get("pelaku"))
-    if requested_subject:
-        fact_subject = _fact_terms(proposition, "subject") or _terms(proposition.get("pelaku"))
-        # Rujukan yang belum terselesaikan tidak boleh dipakai untuk menolak
-        # atau memilih fakta.
-        if fact_subject and requested_subject != fact_subject:
+    requested_subject_value = frame.get("pelaku")
+    fact_subject_value = proposition.get("subject", proposition.get("pelaku"))
+    requested_participant = (
+        requested_subject_value.get("participant_id")
+        if isinstance(requested_subject_value, Mapping) else None
+    )
+    fact_participant = (
+        fact_subject_value.get("participant_id")
+        if isinstance(fact_subject_value, Mapping) else None
+    )
+    requested_subject = _terms(requested_subject_value)
+    fact_subject = _terms(fact_subject_value)
+    if requested_participant or fact_participant:
+        if not requested_participant or requested_participant != fact_participant:
             return False
+    elif requested_subject and fact_subject and requested_subject != fact_subject:
+        # Rujukan yang belum terselesaikan tidak boleh dipakai untuk memilih fakta.
+        return False
     return True
 
 
