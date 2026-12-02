@@ -163,7 +163,16 @@ def _cari_lemma_berantai(kata: str, kamus: Mapping[str, str], maks_lapis: int = 
 
         for kandidat, aturan, klitik in kandidat_berikutnya:
             if kandidat in kamus:
-                return kandidat, aturan_terpakai + [aturan], memakai_klitik or klitik
+                return kandidat, kamus[kandidat], aturan_terpakai + [aturan], memakai_klitik or klitik
+            turunan = getattr(kamus, "turunan", {})
+            if kandidat in turunan:
+                data_turunan = turunan[kandidat]
+                return (
+                    data_turunan["lemma"],
+                    data_turunan["pos"],
+                    aturan_terpakai + [aturan],
+                    memakai_klitik or klitik,
+                )
             if kandidat not in sudah_dikunjungi and len(kandidat) < len(bentuk):
                 sudah_dikunjungi.add(kandidat)
                 antrean.append((
@@ -217,6 +226,20 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
             "imbuhan": [],
         }
 
+    # Bentuk turunan eksplisit diperiksa sebelum heuristik imbuhan. POS
+    # berasal dari bentuk permukaan, bukan diwariskan dari lemma induk.
+    turunan = getattr(kamus, "turunan", {})
+    if token in turunan:
+        data_turunan = turunan[token]
+        return {
+            "kata": token,
+            "lemma": data_turunan["lemma"],
+            "pos": data_turunan["pos"],
+            "status": "ditemukan",
+            "jenis": "kata_berimbuhan",
+            "imbuhan": ["bentuk turunan terdaftar"],
+        }
+
     # Jangan mengembalikan bentuk leksikal yang belum ada di kamus ke
     # lemma lain hanya karena kebetulan cocok dengan pola peluluhan.
     if token in _BENTUK_JANGAN_DITURUNKAN:
@@ -233,11 +256,11 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
     # mengurangi bentuk dan hasil akhir wajib cocok persis dengan kamus.
     hasil_berantai = _cari_lemma_berantai(token, kamus)
     if hasil_berantai is not None:
-        kandidat, aturan, memakai_klitik = hasil_berantai
+        kandidat, pos_hasil, aturan, memakai_klitik = hasil_berantai
         return {
             "kata": token,
             "lemma": kandidat,
-            "pos": kamus[kandidat],
+            "pos": pos_hasil,
             "status": "ditemukan",
             "jenis": "kata_berklitik" if memakai_klitik else "kata_berimbuhan",
             "imbuhan": aturan,
