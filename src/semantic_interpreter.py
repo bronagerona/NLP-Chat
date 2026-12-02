@@ -207,6 +207,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             klausa_semantik.append({
                 "konjungsi": klausa.get("konjungsi"),
                 "hubungan": klausa.get("hubungan"),
+                "subjek_tersirat": klausa.get("subjek_tersirat", False),
                 "makna": hasil_klausa["makna"],
             })
         return {
