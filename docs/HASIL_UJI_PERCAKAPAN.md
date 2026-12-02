@@ -979,3 +979,26 @@ Kamu:
 
 **Status uji interaktif:** Lulus untuk contoh yang diuji. Kalimat dengan klausa syarat di belakang berhasil dipahami dan direalisasikan menjadi bentuk kanonis dengan klausa syarat di depan. Cakupan tetap terbatas pada contoh ini; variasi lain belum otomatis terbukti.
 
+## Uji percakapan — Subjek tersirat pada klausa kedua dengan konjungsi "dan"
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Memahami dua tindakan dengan satu subjek yang tidak diulang pada klausa kedua.  
+**Status uji interaktif awal:** Gagal; menunggu retest setelah perbaikan.  
+**Transkrip aktual sebelum perbaikan:**
+
+```text
+Kamu: aku naik ke gunung dan makan daging
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+Kamu:
+```
+
+### Diagnosis
+
+- Parser sudah mendukung subjek tersirat pada klausa kedua untuk hubungan urutan waktu (`lalu` dan `kemudian`), tetapi belum menerapkan pola yang sama pada hubungan penambahan dengan konjungsi `dan`.
+- Klausa kedua `makan daging` tidak memiliki subjek eksplisit, sehingga gagal diparse secara mandiri.
+- Perbaikan memperluas pewarisan subjek secara struktural untuk hubungan `penambahan`, dengan syarat klausa pertama cocok dan memiliki subjek eksplisit di awal serta klausa kedua dimulai dengan verba yang dikenali.
+- Tidak ada dialog template atau cabang jawaban khusus. Parser membentuk struktur, Semantic Interpreter mempertahankan peran, dan Answer Tool merealisasikan makna yang terbentuk.
+
+### Validasi
+
+Tes regresi ditambahkan pada Parser, Semantic Interpreter, dan integrasi Chatbot untuk kalimat yang sama. Retest interaktif Termux masih diperlukan sebelum kemampuan ini dinyatakan lulus.
