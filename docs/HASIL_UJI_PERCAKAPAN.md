@@ -340,3 +340,53 @@ Kamu:
 - Tidak ada template dialog, bank jawaban, atau jalur jawaban khusus yang ditambahkan.
 
 **Kesimpulan:** AT-06 dinyatakan **lulus** untuk pola dan kondisi yang diuji. Pengujian berikutnya adalah AT-07 — penerima dan pelengkap.
+
+## AT-07 — Pertanyaan pelengkap pada verba modal
+
+**Tanggal:** 2026-12-02  
+**Status:** Perbaikan kode selesai; menunggu retest interaktif.
+
+**Transkrip aktual Termux sebelum perbaikan:**
+
+```text
+Kamu: aku ingin makan
+Sistem: Aku ingin makan.
+Kamu: aku ingin apa?
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu:
+```
+
+**Diagnosis berdasarkan penelusuran kode:**
+
+- Parser sudah mengenali verba modal seperti `ingin` dan memisahkan pelengkap verbal sebagai unsur `Pel` dalam pola deklaratif `S-P-Pel`.
+- Semantic Interpreter sudah menyimpan peran `pelengkap` dan jenis pelengkap verbal.
+- Dialog Manager sudah menyimpan nilai tersebut dalam fakta percakapan pada slot `complement`.
+- Celah pertama: Parser belum memiliki pola pertanyaan `S-P-apa` untuk menanyakan pelengkap verba modal.
+- Celah kedua: Answer Tool belum memetakan target `pelengkap` ke relasi fakta dan belum mengambil nilai dari slot `complement`.
+
+**Perbaikan yang diterapkan:**
+
+- Parser kini mengenali `aku ingin apa?` sebagai `pertanyaan_pelengkap`, dengan unsur S, P, dan Pel.
+- Semantic Interpreter memetakan jenis pertanyaan tersebut ke target `pelengkap`.
+- Answer Tool memetakan target ke relasi `pelengkap` dan mengambil nilai dari `complement` pada fakta yang cocok.
+- Ditambahkan regression test pada Parser, Semantic Interpreter, Answer Tool, dan integrasi Chatbot.
+- Uji integrasi memastikan nilai pelengkap dapat dijawab dari fakta percakapan dan setelah reset sistem menyatakan informasi tidak tersedia.
+- Tidak ada perubahan kamus, template dialog, bank jawaban, atau cabang jawaban khusus.
+
+**Bukti CI:** workflow run [46855792373](https://github.com/bronagerona/NLP-Chat/actions/runs/46855792373), commit `9d38c1e96d4a0e3e069668b988ba4d9872585e07`. Validasi kamus, unit test, dan replay korpus Answer Tool seluruh langkah job berhasil. Status akhir workflow masih dalam proses finalisasi saat catatan ini dibuat.
+
+**Retest interaktif berikutnya:**
+
+```text
+Kamu: aku ingin makan
+Sistem: Aku ingin makan.
+Kamu: aku ingin apa?
+Sistem: Makan.
+Kamu: reset
+Sistem: Konteks percakapan sudah direset.
+Kamu: aku ingin apa?
+Sistem: [informasi pelengkap belum tersedia; sistem harus abstain]
+```
+
+Transkrip di atas adalah target pengujian, bukan hasil aktual. AT-07 belum dinyatakan lulus sampai retest Termux berhasil.
+
