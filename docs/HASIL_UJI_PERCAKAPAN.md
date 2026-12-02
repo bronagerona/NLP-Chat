@@ -282,3 +282,31 @@ Perbandingan kode mengonfirmasi penyebab pada Tokenizer:
 ### Langkah berikutnya
 
 Setelah CI final sukses, lakukan uji interaktif untuk “dimana aku tidur?” setelah fakta lokasi disampaikan, lalu reset konteks dan tanyakan lokasi tanpa fakta untuk memastikan sistem abstain. Jangan mengulang AT-01 sampai AT-04 tanpa alasan teknis yang spesifik.
+
+
+### Retest interaktif setelah perbaikan — lulus
+
+**Tanggal:** 2026-12-02  
+**Transkrip aktual Termux:**
+
+```text
+Kamu: aku tidur di rumah
+Sistem: Aku tidur di rumah.
+Kamu: dimana aku tidur?
+Sistem: Di rumah.
+Kamu: reset
+Sistem: Konteks percakapan sudah direset.
+Kamu: dimana aku tidur?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan lokasi terkait tidur; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu:
+```
+
+**Evaluasi:**
+
+- Dengan fakta lokasi tersedia, bentuk gabung “dimana” menghasilkan jawaban “Di rumah.” yang sesuai dengan fakta.
+- Setelah konteks direset, pertanyaan yang sama menghasilkan abstention dan tidak mengarang lokasi.
+- Kedua kriteria yang sebelumnya belum diuji kini terbukti pada antarmuka interaktif.
+
+**CI final:** sukses pada commit `d6bb83c52cc635264b00c99cac9cd24caf9bcf0d`, workflow run [46852947094](https://github.com/bronagerona/NLP-Chat/actions/runs/46852947094). Validasi kamus, 460 unit test, dan replay korpus Answer Tool seluruhnya sukses.
+
+**Kesimpulan:** AT-05 dinyatakan **lulus** untuk skenario dan variasi yang diuji. Checklist diperbarui ke [x]. Pengujian berikutnya adalah AT-06 — pertanyaan waktu dari fakta percakapan.
