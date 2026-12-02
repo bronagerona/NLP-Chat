@@ -653,6 +653,7 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
 - [ ] 8.3 Jalankan pengujian percakapan multi-giliran secara interaktif.
   - [ ] 8.3.1 Jalankan sesi interaktif awal dengan input bebas.
     - Kriteria: sesi dijalankan pada commit yang memiliki CI kode sukses; input aktual mencakup pembukaan, pernyataan aktivitas, pertanyaan, dan permintaan tanpa menyalin kalimat target.
+    - Catatan uji awal: transcript Termux `TERMUX-AT-001` pada revisi `c07a9d3` telah direkam di `docs/REKAP_PENGUJIAN_V2.md`. Sesi ini baru mencakup sapaan, pernyataan, pertanyaan, unknown, dan fragmen sosial; belum mencakup permintaan yang diuji, sehingga butir tetap belum dicentang.
   - [ ] 8.3.2 Uji perubahan topik dan kesinambungan referen dalam satu sesi.
     - Kriteria: topik/referen yang jelas dipertahankan; topik baru tidak tercampur dengan topik lama; ambiguitas tidak diselesaikan secara acak.
   - [ ] 8.3.3 Uji klarifikasi, fragmen sosial, unknown, dan fakta tidak tersedia.
