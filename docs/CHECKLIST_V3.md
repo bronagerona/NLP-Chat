@@ -73,6 +73,16 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 
 **Status:** penelusuran dependensi Response Generator sudah memiliki bukti awal, tetapi sub-tahap 1.2 tetap terbuka sampai titik pemanggilan dan dependensi seluruh komponen selesai ditelusuri. Pencarian kode GitHub tidak menghasilkan hasil, sehingga kesimpulan ini dibatasi pada file yang diperiksa langsung.
 
+**Catatan penelusuran sub-tahap 1.2 — Answer Tool, Dialog Manager, Intent Recognition, dan Semantic Interpreter (branch `main`):**
+
+- `src/dialog_manager.py::kelola_dialog()` memperbarui riwayat (maksimal 10 giliran), mengelola rujukan pronominal dari giliran sebelumnya, mempertahankan topik aktif untuk pertanyaan eliptis, dan menyimpan klaim deklaratif positif lengkap sebagai fakta dengan provenance pembicara/giliran/teks serta certainty `dinyatakan_pembicara`.
+- Dialog Manager mengembalikan `fakta_tersedia`, `makna` yang diperkaya resolusi rujukan, `konteks_terkait`, dan status dialog. Implementasinya tidak membentuk kalimat balasan. Tanggung jawab konteks/fakta ini berbeda dari pembentukan jawaban; pertahankan sementara sebagai pemilik konteks.
+- `src/answer_tool.py::bentuk_jawaban()` menerima interpretasi semantik dan fakta tersedia, mencocokkan predikat/subjek/relasi, menolak fakta tanpa provenance, mengembalikan informasi_tidak_tersedia bila tidak ada fakta, dan perlu_klarifikasi bila nilai fakta yang cocok bertentangan. Ia membentuk proposisi jawaban, tetapi belum menghasilkan bahasa alami.
+- `src/semantic_interpreter.py::interpretasi_semantik()` membentuk frame makna dari hasil Parser, termasuk jenis ujaran, peran, predikat, polaritas, target pertanyaan, serta struktur klausa majemuk. Ini merupakan pemilik representasi makna.
+- `src/intent_recognition.py::kenali_intent()` mengklasifikasikan sapaan, fragmen sosial, permintaan, dan pertanyaan berdasarkan pola/token serta bukti parser/semantik. Ada potensi duplikasi: Semantic Interpreter sudah menyediakan `makna.jenis` dan `jenis_kalimat`, sementara Intent Recognition mengklasifikasikan kembali pertanyaan/permintaan dan Chatbot memakai label intent untuk mengendalikan jalur Answer Tool.
+- Keputusan sementara: Dialog Manager dipertahankan sebagai pengelola konteks/fakta; Answer Tool dipertahankan dan kelak mengambil alih seluruh pembentukan bahasa dari Response Generator; Semantic Interpreter dipertahankan sebagai pembentuk frame makna; Intent Recognition belum diputuskan sampai pemetaan pemakaiannya di seluruh runtime dan tes selesai.
+- Belum ada perubahan kode runtime dan belum ada penghapusan. Catatan ini adalah bukti parsial untuk 1.2, bukan tanda bahwa 1.2 selesai.
+
 **Bukti sub-tahap 1.1 — inventarisasi struktur repository (branch `main`):**
 
 - Entry point/runtime: `run_chatbot.py`, `main.py`, `src/chat_interface.py`, `src/chatbot.py`.
