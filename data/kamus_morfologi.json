@@ -1159,11 +1159,6 @@
           "bentuk": "penerimaan",
           "pos": "nomina",
           "pola": "pe-an"
-        },
-        {
-          "bentuk": "terterima",
-          "pos": "verba",
-          "pola": "ter-"
         }
       ]
     },
