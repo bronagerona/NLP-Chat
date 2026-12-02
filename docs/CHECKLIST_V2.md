@@ -665,6 +665,7 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
     - Kriteria: hasil parsial/unknown tetap ditandai; klarifikasi spesifik; metadata sosial dengan respons null tidak dihitung sebagai dialog berhasil; tidak ada fakta rekaan.
   - [ ] 8.3.4 Uji reset dan isolasi beberapa sesi.
     - Kriteria: reset menghapus konteks sesi; proses baru tidak mewarisi referen/topik sesi sebelumnya; gangguan perangkat dicatat terpisah.
+    - Bukti aktual: setelah proses Termux ditutup dan `python -m src.chat_interface` dijalankan kembali, pertanyaan `Di mana aku tidur?` menghasilkan informasi belum tersedia; fakta `aku tidur di rumah` dari proses lama tidak bocor. Isolasi antarproses lulus untuk skenario ini; rincian transcript ada di rekap. Cakupan butir tetap terbuka untuk pengujian beberapa sesi/referen lain.
   - [ ] 8.3.5 Rekam transcript aktual dan hasil penilaian.
     - Kriteria: input, respons/null, status lapisan, konteks, ID skenario, giliran, commit, CI, dan metadata perangkat dicatat; hasil tidak dipoles menjadi dialog ideal.
   - Kriteria induk: uji mencakup beberapa sesi dan pergantian konteks; dialog yang dihasilkan berasal dari pipeline NLP-Chat; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
