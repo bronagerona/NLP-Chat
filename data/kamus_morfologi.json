@@ -405,6 +405,356 @@
           "pola": "peng-an"
         }
       ]
+    },
+    {
+      "lemma": "pergi",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "bepergian",
+          "pos": "verba",
+          "pola": "ber-an"
+        },
+        {
+          "bentuk": "kepergian",
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      ]
+    },
+    {
+      "lemma": "datang",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mendatangi",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "didatangi",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "mendatangkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "didatangkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kedatangan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "pendatang",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "berdatangan",
+          "pos": "verba",
+          "pola": "ber-an"
+        }
+      ]
+    },
+    {
+      "lemma": "pulang",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memulangkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dipulangkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "berpulang",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "kepulangan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "pemulangan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      ]
+    },
+    {
+      "lemma": "tidur",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "tertidur",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "ketiduran",
+          "pos": "verba",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "menidurkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "ditidurkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "bangun",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membangun",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibangun",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "bangunan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pembangun",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pembangunan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terbangun",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "membangunkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibangunkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "duduk",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menduduki",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "diduduki",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "mendudukkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "didudukkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kedudukan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "penduduk",
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      ]
+    },
+    {
+      "lemma": "jalan",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berjalan",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "menjalani",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dijalani",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "menjalankan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dijalankan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "perjalanan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "pejalan",
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      ]
+    },
+    {
+      "lemma": "lari",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berlari",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "melarikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dilarikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "pelari",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pelarian",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "berlarian",
+          "pos": "verba",
+          "pola": "ber-an"
+        }
+      ]
+    },
+    {
+      "lemma": "lihat",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "melihat",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dilihat",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "terlihat",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "penglihatan",
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        {
+          "bentuk": "memperlihatkan",
+          "pos": "verba",
+          "pola": "memper--kan"
+        },
+        {
+          "bentuk": "diperlihatkan",
+          "pos": "verba",
+          "pola": "diper--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "dengar",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mendengar",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "didengar",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "terdengar",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "pendengar",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pendengaran",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "mendengarkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "didengarkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
     }
   ]
 }
