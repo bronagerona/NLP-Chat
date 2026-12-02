@@ -1938,3 +1938,26 @@ Komponen yang sudah diketahui dari pekerjaan sebelumnya dan wajib diperiksa terh
 
 ### Status
 Tahap 0 dicentang di `docs/CHECKLIST_V3.md` berdasarkan baseline dan CI yang diverifikasi. Tahap berikutnya adalah Tahap 1.1: inventarisasi seluruh modul dan jalur runtime yang benar-benar ada.
+
+
+## Implementasi kontrak identitas peserta dan fakta eksternal — 8.6.8.3.1.2 (2026-12-02)
+
+### Perubahan runtime
+- `Chatbot.kirim()` menerima `speaker_id`, `addressee_id`, dan `fakta_karakter` per giliran. Pemanggilan lama `Chatbot.kirim(teks)` dan identitas default pada konstruktor tetap kompatibel.
+- Riwayat Dialog Manager menyimpan identitas speaker dan addressee pada setiap giliran. Identitas kosong atau pasangan speaker/addressee yang sama ditolak; addressee yang tidak diberikan tetap tidak diketahui.
+- Pronomina `aku/saya` diikat ke speaker dan `kamu/anda` diikat ke addressee hanya jika ID tersedia. Ikatan memakai `participant_id` kanonis; Answer Tool membandingkan identitas peserta, bukan menyamakan lemma `aku` dan `kamu`. Pronomina orang ketiga tetap mengikuti resolusi konteks yang sudah ada.
+- Fakta eksternal divalidasi untuk `fact_id` unik, `proposition`, `provenance.source` eksplisit, dan `certainty`. Fakta tersebut hanya ditambahkan ke snapshot giliran aktif, tidak disimpan ke koleksi klaim percakapan, tidak bertahan otomatis pada giliran berikutnya, dan tidak diambil dari KB/Retrieval.
+- Chatbot mengirim frame yang telah diperkaya Dialog Manager ke Answer Tool, sehingga identitas peserta yang sudah diikat benar-benar dipakai saat pencocokan fakta.
+- Kamus `data/kamus.json` tidak diubah. Tidak ada Response Generator, template dialog, atau generator jawaban kedua.
+
+### Tes kontrak dan hasil CI
+- Tes Dialog Manager membuktikan pengikatan identitas lintas giliran, pemisahan fakta eksternal dari klaim percakapan, validasi provenance, dan penolakan identitas yang sama.
+- Tes Chatbot end-to-end membuktikan pasangan alami: “Aku tidur di rumah.” disampaikan oleh pemain A kepada pemain B, lalu pemain B bertanya “Di mana kamu tidur?” kepada pemain A; Answer Tool menjawab “Di rumah.” dengan evidence `turn-1`.
+- Tes Chatbot juga membuktikan fakta karakter eksternal dengan provenance dapat digunakan pada giliran saat ini, tidak tersimpan ke konteks percakapan, dan fakta/identitas yang tidak tersedia tidak ditebak.
+- Commit kode: Dialog Manager `1e0a400983170e98e8ee1204221e4eab46e3c642`, Answer Tool `4e44d7e5abeeb5bb4edd8b209274eefbfbd78901`, Chatbot `3cb426c0054771fc9b880b2db8a554df112e9498`.
+- Commit tes: `4925c53b80296d9f5199cd293ef19dd6200bdec6`.
+- GitHub Actions **NLP-Chat checks**, run [46805951448](https://github.com/bronagerona/NLP-Chat/actions/runs/46805951448), commit tes di atas: **SUCCESS**. Validasi kamus 550 lema/12 POS dan seluruh 433 tes lulus.
+
+### Batas yang belum diklaim
+- Fakta eksternal harus disuplai ulang oleh pemanggil pada setiap giliran yang memerlukannya. Field validitas/otoritas dapat disertakan oleh pemanggil, tetapi penyaringan temporal dan kebijakan otoritas yang lebih rinci belum diimplementasikan.
+- Kontrak ini belum membuktikan seluruh skenario integrasi alami, konflik sumber, dan kualitas realisasi lintas semua relasi. Butir 8.6.8.3.2 dan evaluasi 8.6.9–8.6.10 tetap terbuka.
