@@ -1213,5 +1213,13 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["unsur"][1]["lemma"], ["ke", "hutan"])
 
 
+    def test_perbandingan_pilihan_daripada_lebih_baik(self):
+        hasil = self.analisis("daripada makan, lebih baik minum")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "PERBANDINGAN-PILIHAN")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "perbandingan")
+        self.assertEqual(hasil["klausa"][0]["unsur"][0]["lemma"], ["makan"])
+        self.assertEqual(hasil["klausa"][1]["unsur"][0]["lemma"], ["lebih", "baik", "minum"])
+
 if __name__ == "__main__":
     unittest.main()
