@@ -657,7 +657,7 @@ def hasilkan_respons(
                 respons["status"] = jawaban["status"]
             respons["jawaban"] = jawaban
             return respons
-    respons = _bentuk_respons_umum(
+    respons = bentuk_respons(
         hasil_intent, hasil_semantik, hasil_dialog,
         variasi_realisasi=variasi_realisasi,
     )
