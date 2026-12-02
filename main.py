@@ -27,7 +27,11 @@ def muat_kamus():
     indeks_turunan = {}
     for lemma, record in records.items():
         for bentuk, pos in record.get("turunan", {}).items():
-            indeks_turunan[bentuk] = {"lemma": lemma, "pos": pos}
+            indeks_turunan[bentuk] = {
+                "lemma": lemma,
+                "pos": pos["pos"],
+                "pola": pos["pola"],
+            }
     return KamusLeksikal(proyeksi_lemma_pos(records), indeks_turunan)
 
 
