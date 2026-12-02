@@ -1445,6 +1445,326 @@
           "pola": "pe-an"
         }
       ]
+    },
+    {
+      "lemma": "tahu",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengetahui",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diketahui",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "ketahuan",
+          "pos": "verba",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "pengetahuan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      ]
+    },
+    {
+      "lemma": "suka",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menyukai",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "disukai",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "kesukaan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "penyuka",
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      ]
+    },
+    {
+      "lemma": "cinta",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mencintai",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dicintai",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "pencinta",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "kecintaan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "percintaan",
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      ]
+    },
+    {
+      "lemma": "benci",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membenci",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibenci",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "kebencian",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "pembenci",
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      ]
+    },
+    {
+      "lemma": "turun",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menurun",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "menuruni",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dituruni",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "menurunkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diturunkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "penurunan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "turunan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "keturunan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      ]
+    },
+    {
+      "lemma": "mulai",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memulai",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dimulai",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "bermula",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "permulaan",
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      ]
+    },
+    {
+      "lemma": "selesai",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menyelesaikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diselesaikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "penyelesaian",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terselesaikan",
+          "pos": "verba",
+          "pola": "ter--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "tunggu",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menunggu",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "ditunggu",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "menunggui",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "ditunggui",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "penunggu",
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      ]
+    },
+    {
+      "lemma": "pikir",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berpikir",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "memikirkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dipikirkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "pemikir",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pemikiran",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terpikir",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "ingat",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengingat",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diingat",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "mengingatkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diingatkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "ingatan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "teringat",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "pengingat",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "peringatan",
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      ]
     }
   ]
 }
