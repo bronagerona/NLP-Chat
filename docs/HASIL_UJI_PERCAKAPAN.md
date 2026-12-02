@@ -742,7 +742,7 @@ Kamu:
 ## AT-12 — Penyelesaian pronomina dan rujukan peserta
 
 **Tanggal:** 2026-12-02  
-**Status:** Investigasi menemukan celah pengikatan pronomina orang kedua tunggal. Perbaikan kode dan regression test sudah dikirim; CI dan retest interaktif menunggu. Kemampuan pronomina jamak/orang ketiga masih terbuka.
+**Status:** Investigasi menemukan celah pengikatan pronomina orang kedua tunggal. Perbaikan kode, regression test, dan CI sukses; retest interaktif menunggu. Kemampuan pronomina jamak/orang ketiga masih terbuka.
 
 ### Temuan percakapan awal
 
@@ -781,7 +781,7 @@ Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek
 - Perubahan Dialog Manager: commit `deeab1c132ffb8a4e8b65bc8b824e06b0dc21ab4`.
 - Regression test Dialog Manager: commit `26b1c9287f46cb7b0b4e89dacacf9c284d5a91af`.
 - Regression test end-to-end: commit `398cc9d4d0c11ac465ef0e22a07966b9b990d377`.
-- CI untuk commit terakhir `398cc9d4d0c11ac465ef0e22a07966b9b990d377` sedang berjalan: [workflow run 46867249639](https://github.com/bronagerona/NLP-Chat/actions/runs/46867249639). Belum dinyatakan lulus.
+- CI untuk commit terakhir `398cc9d4d0c11ac465ef0e22a07966b9b990d377` selesai dengan status `completed/success`: [workflow run 46867249639](https://github.com/bronagerona/NLP-Chat/actions/runs/46867249639). Validasi kamus, unit tests, dan replay korpus Answer Tool sukses.
 - Retest interaktif Termux untuk `engkau` masih menunggu.
 
 ### Cakupan yang masih terbuka
