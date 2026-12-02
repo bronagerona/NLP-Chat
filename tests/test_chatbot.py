@@ -128,6 +128,16 @@ class ChatbotPipelineTests(unittest.TestCase):
             "Mereka minum air kemudian makan nasi.",
         )
 
+    def test_klausa_kedua_dengan_subjek_tersirat_setelah_dan_direalisasikan(self):
+        hasil = Chatbot().kirim("Aku naik ke gunung dan makan daging.")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(
+            hasil["respons"],
+            "Aku naik ke gunung dan makan daging.",
+        )
+
     def test_rujukan_pronominal_dipakai_dalam_respons_lanjutan(self):
         bot = Chatbot()
         bot.kirim("Anak makan.")
