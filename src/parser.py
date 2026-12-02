@@ -669,6 +669,15 @@ def parse(hasil_morfologi):
         and _lemma(items[indeks]) in (_NEGATOR_VERBAL | _PENANDA_ASPEK)
     ):
         indeks += 1
+    jumlah_negasi = sum(
+        1 for item in items[awal_p:indeks]
+        if _lemma(item) in _NEGATOR_VERBAL
+    )
+    if jumlah_negasi > 1:
+        return _hasil(
+            "sebagian", unsur=unsur,
+            alasan="Lebih dari satu penanda negasi dalam satu predikat belum didukung.",
+        )
     if indeks >= len(items):
         return _hasil("sebagian", unsur=unsur, alasan="Predikat setelah penanda negasi/aspek tidak ditemukan.")
 
