@@ -1014,3 +1014,45 @@ Kamu:
 **Hasil:** Lulus untuk contoh ini. Sistem mempertahankan satu subjek yang sama pada dua klausa yang dihubungkan oleh `dan`, tanpa mengulang subjek pada klausa kedua.
 
 **Batas kesimpulan:** Ini membuktikan pola yang diuji, bukan seluruh variasi kalimat majemuk dengan subjek tersirat.
+
+
+## Uji percakapan — Larangan dengan interjeksi pembuka dan keterangan tujuan
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Memahami konstruksi larangan tanpa tanda seru, interjeksi pembuka, dan frasa preposisional tujuan.  
+**Status uji interaktif:** Gagal pada transkrip awal; menunggu retest setelah perbaikan.  
+**Status CI:** Menunggu hasil workflow pada commit akhir.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: hei jangan main ke hutan
+Sistem: Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?
+Kamu:
+```
+
+### Diagnosis
+
+- Seluruh lema yang digunakan sudah tersedia di kamus dengan POS yang sesuai: `hei` (interjeksi), `jangan` (adverbia), `main` (verba), `ke` (preposisi), dan `hutan` (nomina). Tidak diperlukan penambahan lema.
+- Parser hanya mengaktifkan pengenalan perintah jika tanda baca akhir berupa tanda seru. Bentuk larangan yang jelas dengan penanda `jangan` tetapi tanpa tanda seru tidak masuk ke jalur perintah.
+- Parser juga belum mengakomodasi interjeksi pembuka `hei` sebelum penanda larangan.
+- Jalur perintah yang ada menerima objek, tetapi belum menerima keterangan tujuan berupa frasa preposisional seperti `ke hutan`.
+
+### Perbaikan
+
+- Parser mengenali interjeksi pembuka sebelum penanda larangan tanpa memasukkan seruan itu ke predikat.
+- Penanda gramatikal `jangan` cukup untuk mengenali larangan meskipun tanda seru tidak ditulis.
+- Konstruksi perintah kini dapat memuat keterangan preposisional setelah predikat, termasuk setelah objek jika ada.
+- Semantic Interpreter tetap memakai analisis polaritas larangan dan klasifikasi keterangan tujuan yang sudah tersedia.
+- Tidak ada perubahan kamus, template dialog, atau bank jawaban.
+
+### Regression test dan commit
+
+- Parser: `c94a1d2a2f94686a9d93b0f02068dc0a1b20e994`.
+- Regression test Parser: `e8a4dd49341efd5d0923acf4dedb934ed97939c7`.
+- Regression test Semantic Interpreter: `fe8835a7bee546d3879435f95f0f84b57ba22dd2`.
+- Regression test integrasi Chatbot: `79f80d0250cd5697236f8a66f41103a337fce9a1`.
+
+### Batas evaluasi
+
+Perbaikan ini menargetkan larangan dengan penanda `jangan`, interjeksi pembuka, dan keterangan tujuan. Uji interaktif ulang diperlukan untuk memastikan perilaku di Termux. Ini belum membuktikan seluruh variasi perintah atau interjeksi.
