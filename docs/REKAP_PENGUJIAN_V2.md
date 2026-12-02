@@ -1976,3 +1976,14 @@ Tahap 0 dicentang di `docs/CHECKLIST_V3.md` berdasarkan baseline dan CI yang div
 - Tidak ada perubahan kamus, KB/Retrieval runtime, dialog template, atau Response Generator.
 
 **Status 8.6.8.3.2: selesai pada cakupan integrasi dan regresi otomatis di atas.** Uji interaktif multi-sesi tetap mengikuti butir 8.3; evaluasi kualitas jawaban alami tetap mengikuti 8.6.9–8.6.10.
+## Perluasan tes unit, kontrak, regresi, dan end-to-end Answer Tool — 8.6.9 (2026-12-02)
+
+- Menambahkan kontrol keselamatan pada pencocokan fakta: pertanyaan lokasi/waktu/relasi lain tidak boleh memilih fakta peserta secara acak jika subjek pertanyaan tidak teridentifikasi.
+- Fakta tanpa subjek tidak dapat mendukung pertanyaan tentang peserta tertentu; bila subjek tidak ada, Answer Tool meminta klarifikasi dan tidak mengembalikan proposisi.
+- Target pertanyaan yang tidak dikenali/ambigu ditandai `belum_dipahami`; Answer Tool tidak menebak relasi.
+- Tes unit baru ditambahkan pada `tests/test_answer_tool.py`: subjek pertanyaan hilang, fakta tanpa subjek, dan target pertanyaan tidak dikenal.
+- Tes sebelumnya mencakup jawaban berbasis fakta dan evidence, konteks lintas giliran, perubahan topik, fakta bertentangan/tidak tersedia, fakta eksternal, perspektif speaker/addressee, pronomina unresolved, perintah/permintaan, input kosong, reset, serta kontrol tanpa template.
+- Commit implementasi: `0ae98f3cb390dc4e494916731fdfac00409fc98a`; commit tes: `df76b025b08df06ca9ab8e199ccd685d78fce834`.
+- GitHub Actions **NLP-Chat checks**, run [46806310271](https://github.com/bronagerona/NLP-Chat/actions/runs/46806310271), commit tes di atas: **SUCCESS**; validasi kamus 550 lema/12 POS dan seluruh **437 tes** lulus.
+
+**Status 8.6.9: selesai.** Cakupan ini membuktikan kontrak, regresi, dan perilaku abstention yang diuji otomatis; penilaian kualitas bahasa alami tetap terpisah pada 8.6.10.
