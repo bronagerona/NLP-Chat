@@ -49,4 +49,4 @@ Bentuk lain yang sempat ditandai tetapi masih masuk akal tetap dipertahankan unt
 
 ## Batas audit
 
-Perbaikan ini menyelesaikan inkonsistensi label yang jelas dan menghapus sejumlah bentuk yang meragukan. Ini belum merupakan verifikasi linguistik menyeluruh atas seluruh 1.554 bentuk. Bentuk yang bergantung pada konteks atau pemakaian khusus masih perlu ditinjau bertahap sebelum alat runtime disesuaikan.
+Perbaikan ini menyelesaikan inkonsistensi label yang jelas dan menghapus sejumlah bentuk yang meragukan. Ini belum merupakan verifikasi linguistik menyeluruh atas seluruh 1.565 bentuk. Bentuk yang bergantung pada konteks atau pemakaian khusus masih perlu ditinjau bertahap sebelum alat runtime disesuaikan.
