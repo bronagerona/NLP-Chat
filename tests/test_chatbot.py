@@ -17,7 +17,6 @@ class ChatbotPipelineTests(unittest.TestCase):
             "src/intent_recognition.py",
             "src/dialog_manager.py",
             "src/answer_tool.py",
-            "src/response_generator.py",
         )
         modul_terlarang = {"knowledge_base", "knowledge_retrieval"}
         for nama_file in modul_runtime:
@@ -448,3 +447,16 @@ class ChatInterfaceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_seluruh_respons_dihasilkan_melalui_answer_tool(self):
+        import ast
+        from pathlib import Path
+        sumber = Path("src/chatbot.py").read_text(encoding="utf-8")
+        pohon = ast.parse(sumber)
+        impor = [
+            node.module for node in ast.walk(pohon)
+            if isinstance(node, ast.ImportFrom) and node.module
+        ]
+        self.assertIn("src.answer_tool", impor)
+        self.assertNotIn("src.response_generator", impor)
