@@ -391,6 +391,32 @@ if __name__ == "__main__":
 
 
 class TestIdentitasPesertaDanFaktaEksternal(unittest.TestCase):
+    def test_pronomina_orang_kedua_tunggal_engkau_dan_kau_diikat_ke_lawan_bicara(self):
+        for lemma in ("engkau", "kau"):
+            with self.subTest(lemma=lemma):
+                hasil = kelola_dialog(
+                    konteks_baru(), f"{lemma} makan nasi.", {
+                        "status": "lengkap",
+                        "makna": {
+                            "jenis": "pernyataan",
+                            "pelaku": {
+                                "jenis": "rujukan_pronominal",
+                                "lemma": [lemma], "kata": [lemma],
+                            },
+                            "predikat": {"lemma": ["makan"], "polaritas": "positif", "negasi": []},
+                            "objek": {"jenis": "entitas_nominal", "lemma": ["nasi"], "kata": ["nasi"]},
+                            "pelengkap": None, "keterangan": [],
+                        },
+                    },
+                    speaker_id="pemain-a", addressee_id="pemain-b",
+                )
+                fakta = hasil["fakta_tersedia"]
+                self.assertEqual(len(fakta), 1)
+                self.assertEqual(
+                    fakta[0]["proposition"]["subject"]["participant_id"],
+                    "pemain-b",
+                )
+
     def test_aku_dan_kamu_diikat_ke_identitas_peserta_yang_sama(self):
         pertama = kelola_dialog(
             konteks_baru(), "Aku tidur di rumah.", {
