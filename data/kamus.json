@@ -4915,10 +4915,6 @@
         "mengajaki": {
           "pos": "verba",
           "pola": "me-i"
-        },
-        "diajakkan": {
-          "pos": "verba",
-          "pola": "di-kan"
         }
       }
     },
@@ -5160,10 +5156,6 @@
         "mengalah": {
           "pos": "verba",
           "pola": "me-"
-        },
-        "dikalah": {
-          "pos": "verba",
-          "pola": "di-"
         }
       }
     },
@@ -5187,10 +5179,6 @@
         "penggagal": {
           "pos": "nomina",
           "pola": "pe-"
-        },
-        "tergagal": {
-          "pos": "verba",
-          "pola": "ter-"
         }
       }
     },
@@ -5249,10 +5237,6 @@
         "kepunyaannya": {
           "pos": "nomina",
           "pola": "ke-an-nya"
-        },
-        "mempunyakan": {
-          "pos": "verba",
-          "pola": "me-kan"
         }
       }
     },
@@ -5319,7 +5303,7 @@
         },
         "diperbolehkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-per-kan"
         }
       }
     },
