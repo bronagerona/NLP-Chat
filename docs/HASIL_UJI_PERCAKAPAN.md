@@ -1002,3 +1002,15 @@ Kamu:
 ### Validasi
 
 Tes regresi ditambahkan pada Parser, Semantic Interpreter, dan integrasi Chatbot untuk kalimat yang sama. Retest interaktif Termux masih diperlukan sebelum kemampuan ini dinyatakan lulus.
+
+### Retest interaktif setelah perbaikan
+
+```text
+Kamu: aku naik ke gunung dan makan daging
+Sistem: Aku naik ke gunung dan makan daging.
+Kamu:
+```
+
+**Hasil:** Lulus untuk contoh ini. Sistem mempertahankan satu subjek yang sama pada dua klausa yang dihubungkan oleh `dan`, tanpa mengulang subjek pada klausa kedua.
+
+**Batas kesimpulan:** Ini membuktikan pola yang diuji, bukan seluruh variasi kalimat majemuk dengan subjek tersirat.
