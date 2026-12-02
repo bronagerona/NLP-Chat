@@ -205,7 +205,7 @@ def kelola_dialog(
             if lemmas in (["aku"], ["saya"]):
                 peran["participant_id"] = speaker_id
                 peran["status_rujukan"] = "terselesaikan_dari_identitas"
-            elif lemmas in (["kamu"], ["anda"]) and addressee_id is not None:
+            elif lemmas in (["kamu"], ["anda"], ["engkau"], ["kau"]) and addressee_id is not None:
                 peran["participant_id"] = addressee_id
                 peran["status_rujukan"] = "terselesaikan_dari_identitas"
     rujukan_diselesaikan = []
