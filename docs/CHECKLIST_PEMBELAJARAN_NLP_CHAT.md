@@ -91,7 +91,7 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
   - Akar masalah variasi gabung ditemukan pada Tokenizer: “dimana” sebelumnya menjadi satu token, sedangkan Parser memerlukan token “di” + “mana”. Perbaikan Tokenizer disertai regression test tokenizer, parser, dan end-to-end.
   - Bukti uji interaktif Termux 2026-12-02: kedua skenario di atas lulus. CI seluruh job sukses pada commit d6bb83c52cc635264b00c99cac9cd24caf9bcf0d, run 46852947094 (validasi kamus, 460 unit test, replay korpus Answer Tool).
 
-- [ ] **AT-06 — Menjawab pertanyaan waktu dari fakta percakapan.**
+- [x] **AT-06 — Menjawab pertanyaan waktu dari fakta percakapan.**
   - Kriteria lulus:
     - [ ] Target pertanyaan dikenali sebagai waktu.
     - [ ] Jawaban mengambil waktu hanya jika fakta waktu tersedia.
@@ -198,9 +198,9 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: AT-06 — pertanyaan waktu dari fakta percakapan.**
+**Pengujian berikutnya: AT-07 — penerima dan pelengkap.**
 
-Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. AT-01 sampai AT-05 sudah dinilai; jangan mengulang tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Lanjutkan sesuai urutan ke AT-06.
+Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. AT-01 sampai AT-06 sudah dinilai; jangan mengulang tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Lanjutkan sesuai urutan ke AT-06.
 
 ## Siklus kerja
 
