@@ -60,13 +60,18 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [x] Jika fakta objek tidak tersedia, sistem tidak mengarang jawaban.
   - Bukti: uji interaktif Termux 2026-12-02 serta tes unit/integrasi; rincian commit dan CI tercatat di dokumen hasil uji.
 
-- [ ] **AT-03 — Menjawab pertanyaan pelaku dari fakta percakapan.**
-  - Contoh skenario: pengguna menyampaikan suatu peristiwa dengan pelaku yang jelas, lalu menanyakan “Siapa yang ...?”
-  - Kriteria lulus:
+- [R] **AT-03 — Menjawab pertanyaan pelaku dari fakta percakapan.**
+  - Skenario uji: “Ibu baca buku.” → “Siapa yang baca buku?”
+  - Kegagalan awal: pertanyaan tidak dapat dipahami oleh sistem.
+  - Akar masalah yang ditemukan:
+    - [x] Parser sebelumnya belum mengenali pola “siapa + yang + predikat + objek”.
+    - [x] Answer Tool sebelumnya membandingkan token “siapa” dengan pelaku fakta, padahal pelaku adalah slot yang sedang ditanyakan.
+  - Perbaikan sudah diterapkan pada Parser dan Answer Tool; regression test ditambahkan di ketiga lapisan.
+  - Kriteria lulus setelah uji ulang:
     - [ ] Sistem mengenali target pertanyaan sebagai pelaku.
     - [ ] Jawaban mengambil pelaku dari fakta yang tepat, bukan objek atau pelengkap.
     - [ ] Jika pelaku tidak tersedia atau tidak dapat dipastikan, sistem abstain atau meminta klarifikasi yang relevan.
-  - Catatan: pilih kalimat uji konkret berdasarkan pola yang memang didukung kamus dan parser; jangan mengubah kamus untuk memaksakan contoh.
+  - Status: menunggu CI commit perbaikan dan uji interaktif ulang Termux. Kamus tidak diubah.
 
 - [ ] **AT-04 — Menjawab pertanyaan tindakan/predikat dari fakta percakapan.**
   - Contoh skenario: pengguna menyampaikan peristiwa, lalu menanyakan tindakan yang dilakukan pelaku.
