@@ -190,3 +190,12 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Ada tanggung jawab unik yang belum terbukti dimiliki komponen lain: klasifikasi sapaan pembuka yang dibatasi giliran pertama dan fragmen sosial seperti terima kasih. Intent Recognition juga menyediakan label fungsi ujaran yang dipakai Chatbot untuk mengendalikan jalur pemrosesan.
 - **Putusan sementara:** pertahankan Intent Recognition sebagai pemilik klasifikasi fungsi interaksi yang tidak sama dengan representasi makna; sederhanakan agar tidak mengulang klasifikasi pertanyaan/jenis ujaran yang sudah tersedia dari Parser/Semantic Interpreter. Gunakan hasil Parser/Semantic Interpreter sebagai bukti, bukan menghitung ulang kategori yang sudah diputuskan di sana. Detail kontrak dan pemanggil akan difinalkan pada Tahap 2 setelah penelusuran seluruh komponen.
 - Belum ada perubahan kode runtime atau tes. Sub-tahap 1.2 tetap terbuka.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Dialog Manager dan integrasi Chatbot (branch `main`):**
+
+- `src/chatbot.py::Chatbot.kirim()` meneruskan hasil Semantic Interpreter ke `kelola_dialog()`, lalu memakai `hasil_dialog["fakta_tersedia"]` dan seluruh `hasil_dialog` sebagai masukan Answer Tool. Ini membuktikan Dialog Manager memasok konteks/fakta secara langsung ke pemilik pembentukan jawaban faktual.
+- Chatbot juga memperbarui `self.konteks` dari keluaran Dialog Manager untuk giliran berikutnya. Dialog Manager bukan sekadar utilitas tes; ia berada pada jalur runtime aktif.
+- `tests/test_dialog_manager.py` membuktikan perilaku penyimpanan fakta dengan provenance/speaker_id, penolakan fakta negatif/parsial/rujukan belum terselesaikan, resolusi pronomina dari konteks, kesinambungan topik untuk elipsis, pemutusan konteks pada pesan perantara/unknown, batas riwayat, dan reset.
+- **Putusan:** Dialog Manager **DIPERTAHANKAN** sebagai pemilik pengelolaan konteks dialog, resolusi rujukan, dan penyediaan fakta dengan provenance. Tugas ini tidak boleh dipindahkan ke Answer Tool; Answer Tool mengonsumsi konteks/fakta yang sudah disiapkan Dialog Manager untuk membentuk jawaban.
+- Belum ada perubahan kode runtime atau tes. Sub-tahap 1.2 tetap terbuka sampai seluruh komponen dan pemanggilnya selesai diaudit.
