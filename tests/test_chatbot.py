@@ -475,3 +475,65 @@ if __name__ == "__main__":
         ]
         self.assertIn("src.answer_tool", impor)
         self.assertNotIn("src.response_generator", impor)
+
+
+class ChatbotParticipantContractTests(unittest.TestCase):
+    def test_aku_pada_giliran_pembicara_menjadi_kamu_pada_giliran_lawan_bicara(self):
+        bot = Chatbot()
+        pertama = bot.kirim(
+            "Aku tidur di rumah.",
+            speaker_id="pemain-a", addressee_id="pemain-b",
+        )
+        self.assertEqual(pertama["semantik"], "lengkap")
+        kedua = bot.kirim(
+            "Di mana kamu tidur?",
+            speaker_id="pemain-b", addressee_id="pemain-a",
+        )
+        self.assertEqual(kedua["status"], "dihasilkan")
+        self.assertEqual(kedua["respons"], "Di rumah.")
+        self.assertEqual(kedua["jawaban"]["evidence"][0]["fact_id"], "turn-1")
+
+    def test_fakta_karakter_eksternal_dapat_menjawab_pertanyaan_dengan_provenance(self):
+        bot = Chatbot()
+        hasil = bot.kirim(
+            "Di mana Budi tidur?",
+            fakta_karakter=[{
+                "fact_id": "world-budi-1",
+                "proposition": {
+                    "subject": {"lemma": ["budi"], "kata": ["Budi"]},
+                    "predicate": {"lemma": ["tidur"]},
+                    "adjuncts": [{
+                        "relation": "lokasi",
+                        "value": {"lemma": ["di", "rumah"], "kata": ["di", "rumah"]},
+                    }],
+                },
+                "provenance": {"source": "simulasi", "entity_id": "budi"},
+                "certainty": "state",
+            }],
+        )
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Di rumah.")
+        self.assertEqual(
+            hasil["jawaban"]["evidence"][0]["fact_id"], "world-budi-1"
+        )
+        self.assertEqual(bot.konteks["fakta"], [])
+
+    def test_identitas_peserta_yang_sama_ditolak_sebelum_konteks_berubah(self):
+        bot = Chatbot()
+        with self.assertRaises(ValueError):
+            bot.kirim(
+                "Halo", speaker_id="pemain-a", addressee_id="pemain-a"
+            )
+        self.assertEqual(bot.konteks["giliran"], 0)
+
+    def test_fakta_eksternal_tidak_valid_ditolak_sebelum_konteks_berubah(self):
+        bot = Chatbot()
+        with self.assertRaises(ValueError):
+            bot.kirim(
+                "Halo",
+                fakta_karakter=[{
+                    "fact_id": "world-1", "proposition": {},
+                    "provenance": {}, "certainty": "state",
+                }],
+            )
+        self.assertEqual(bot.konteks["giliran"], 0)
