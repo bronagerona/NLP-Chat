@@ -637,3 +637,18 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 **Bukti penghapusan:** commit modul `f737d4c206b825bf33fbaf9a9cb6648278f60e4f`; commit tes `b4255e9d671c774a7cefd1fb450ae0547dc15ed0`.
 
 **Verifikasi:** penghapusan telah dikirim ke branch `main`. CI setelah perubahan ini belum diperiksa; status tes belum dinyatakan lulus sampai workflow terbaru selesai.
+
+
+## Catatan pelaksanaan Tahap 4 — Pemisahan validasi loader dan kebijakan dataset (2 Desember 2026)
+
+**Status implementasi:** pemisahan tanggung jawab sudah diterapkan; menunggu verifikasi CI.
+
+- src/dictionary_loader_v2.py tetap menjadi satu-satunya pemilik validasi struktur JSON, kontrak record, lemma/POS, dan key duplikat.
+- scripts/validate_kamus.py dipertahankan sebagai pemeriksa kebijakan dataset CI saja: jumlah minimum/jumlah tepat entri dan keterwakilan seluruh 12 POS.
+- Dihapus dari skrip CI: validator key JSON duplikat dan pemeriksaan ulang struktur/format lemma serta POS yang sudah dijalankan loader.
+- Tes skrip diperbarui: menguji kebijakan jumlah dan cakupan POS, serta memastikan key duplikat ditolak melalui Dictionary Loader.
+- data/kamus.json tidak diubah.
+
+**Bukti perubahan:** skrip 7a690ebae94df649c4dfb5bd31c2b804c155b14b; tes 6cc88be9f82b1dfd24fa939461b2e5ca447c1b38.
+
+**Verifikasi:** CI untuk perubahan ini belum diperiksa. Status belum dinyatakan lulus sampai workflow selesai.
