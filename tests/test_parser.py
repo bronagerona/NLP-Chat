@@ -1174,5 +1174,15 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["klausa"][1]["unsur"][1]["lemma"], ["percaya"])
                 self.assertEqual(hasil["klausa"][1]["unsur"][2]["lemma"], ["kamu"])
 
+    def test_larangan_dengan_interjeksi_pembuka_dan_keterangan_tujuan(self):
+        hasil = self.analisis("hei jangan main ke hutan")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "larangan")
+        self.assertEqual(hasil["pola"], "P-K")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["jangan", "main"])
+        self.assertEqual(hasil["unsur"][1]["fungsi"], "K")
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["ke", "hutan"])
+
+
 if __name__ == "__main__":
     unittest.main()
