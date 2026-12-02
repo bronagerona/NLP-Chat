@@ -164,6 +164,16 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hasil["makna"]["jenis_perintah"], "larangan")
         self.assertEqual(hasil["makna"]["predikat"]["polaritas"], "larangan")
 
+    def test_permintaan_tolong_tanpa_tanda_seru_mempertahankan_semua_peran(self):
+        hasil = self.makna("tolong jemput aku di rumah")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "perintah")
+        self.assertEqual(makna["jenis_perintah"], "permintaan")
+        self.assertEqual(makna["objek"]["lemma"], ["aku"])
+        self.assertEqual(makna["keterangan"][0]["jenis"], "tempat")
+        self.assertEqual(makna["keterangan"][0]["lemma"], ["di", "rumah"])
+
     def test_perintah_menggunakan_subjek_tersirat(self):
         hasil = self.makna("Baca buku!")
         self.assertEqual(hasil["makna"]["pelaku"]["jenis"], "subjek_tersirat")
