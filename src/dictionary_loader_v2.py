@@ -56,9 +56,11 @@ def validasi_data_kamus(data: Any) -> dict[str, dict[str, str | None]]:
         lokasi = f"entries[{index}]"
         if not isinstance(entry, dict):
             raise KesalahanKamusKanonis(f"{lokasi} harus berupa object.")
-        if set(entry) != _FIELD_RECORD:
+        field_wajib = _FIELD_RECORD
+        field_dengan_turunan = _FIELD_RECORD | {"turunan"}
+        if set(entry) not in (field_wajib, field_dengan_turunan):
             raise KesalahanKamusKanonis(
-                f"{lokasi} wajib memiliki tepat field lemma, pos, dan makna."
+                f"{lokasi} wajib memiliki field lemma, pos, makna, dan opsional turunan."
             )
 
         lemma = entry["lemma"]
@@ -88,11 +90,41 @@ def validasi_data_kamus(data: Any) -> dict[str, dict[str, str | None]]:
                 f"{lokasi}.makna harus berupa string nonkosong atau null."
             )
 
-        records[lemma] = {
-            "lemma": lemma,
-            "pos": pos,
-            "makna": makna,
-        }
+        record = {"lemma": lemma, "pos": pos, "makna": makna}
+        if "turunan" in entry:
+            turunan = entry["turunan"]
+            if not isinstance(turunan, dict):
+                raise KesalahanKamusKanonis(f"{lokasi}.turunan harus berupa object.")
+            for bentuk, pos_turunan in turunan.items():
+                if (
+                    not isinstance(bentuk, str)
+                    or not bentuk
+                    or bentuk != bentuk.lower()
+                    or bentuk != bentuk.strip()
+                    or any(char.isspace() for char in bentuk)
+                ):
+                    raise KesalahanKamusKanonis(
+                        f"Bentuk turunan pada {lokasi} harus satu token lowercase."
+                    )
+                if not isinstance(pos_turunan, str) or pos_turunan not in POS_VALID:
+                    raise KesalahanKamusKanonis(
+                        f"POS turunan {bentuk!r} pada {lokasi} tidak valid."
+                    )
+            record["turunan"] = dict(turunan)
+        records[lemma] = record
+
+    pemilik_bentuk = {}
+    for lemma, record in records.items():
+        for bentuk in record.get("turunan", {}):
+            if bentuk in records:
+                raise KesalahanKamusKanonis(
+                    f"Bentuk turunan {bentuk!r} bertabrakan dengan lemma inti."
+                )
+            if bentuk in pemilik_bentuk:
+                raise KesalahanKamusKanonis(
+                    f"Bentuk turunan {bentuk!r} dimiliki lebih dari satu lemma."
+                )
+            pemilik_bentuk[bentuk] = lemma
 
     return records
 
