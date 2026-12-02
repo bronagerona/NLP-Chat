@@ -1,69 +1,89 @@
-# Audit dan Integrasi Morfologi NLP-Chat
+# Audit Isi Kamus dan Morfologi
 
 Tanggal: 3 Desember 2026
 
-## Status
+## Status sumber data
 
-Kamus morfologi terpisah sudah digabung ke `data/kamus.json`. Tidak ada lemma baru yang ditambahkan ke kamus inti.
+Audit dilakukan pada `data/kamus.json`, commit/blob SHA `1ab519405b6db98758e1e3a2bdc367f3ff8917de`. Kamus inti tidak diubah selama audit ini.
 
-| Data | Jumlah |
+| Pemeriksaan | Hasil |
 |---|---:|
-| Lemma inti | 551 |
-| Lemma yang memiliki turunan | 100 |
-| Bentuk turunan | 617 |
-| Bentuk turunan duplikat saat migrasi | 0 |
+| Total lemma inti | 551 |
+| Lemma dengan turunan | 331 |
+| Bentuk turunan | 1576 |
+| Lemma tanpa turunan | 220 |
+| Bentuk turunan duplikat | 0 |
 | Bentuk turunan yang bertabrakan dengan lemma inti | 0 |
+| Turunan tanpa POS atau pola | 0 |
 
-File `data/kamus_morfologi.json` sudah dihapus setelah seluruh data turunannya dipindahkan.
+## Temuan
 
-## Struktur kamus
+### 1. Struktur teknis relatif konsisten
 
-Setiap entri kamus tetap memiliki lemma, POS, dan makna. Field `turunan` menyimpan bentuk permukaan secara eksplisit. Setiap bentuk turunan memiliki POS sendiri dan label pola yang dipakai Analyzer untuk menjaga informasi imbuhan bagi Parser.
+- Semua 551 entri memiliki satu nilai POS pada tingkat lemma.
+- Setiap bentuk turunan menyimpan POS dan pola sendiri.
+- Tidak ditemukan bentuk turunan ganda yang dimiliki lebih dari satu lemma.
+- Tidak ditemukan bentuk turunan yang sama dengan lemma inti.
+- Tidak ditemukan metadata turunan yang kosong.
 
-Contoh:
+### 2. Label pola tidak konsisten
 
-```json
-{
-  "lemma": "makan",
-  "pos": "verba",
-  "makna": "Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga.",
-  "turunan": {
-    "memakan": {"pos": "verba", "pola": "me-"},
-    "dimakan": {"pos": "verba", "pola": "di-"},
-    "makanan": {"pos": "nomina", "pola": "-an"}
-  }
-}
-```
+Ditemukan 58 variasi label pola. Beberapa label memakai tanda hubung ganda atau format tidak seragam, misalnya:
 
-Bentuk dasar hanya dicatat sebagai lemma. Bentuk turunan tidak dimasukkan sebagai lemma baru.
+- `me--kan` untuk `menjalankan`, `memberikan`, dan `mengerjakan`
+- `di--kan` untuk `dijalankan`, `diberikan`, dan `dikerjakan`
+- `memper--kan` dan `diper--kan`
+- `mempe--kan` dan `dipe--kan`
+- `- an` (ada spasi)
+- label seperti `bel-`, `pel-`, dan `pel-an` bercampur dengan label awalan lain.
 
-## Perilaku Analyzer
+Ini perlu diseragamkan sesuai label operasional sederhana yang disepakati. Bentuk permukaan tidak boleh diubah hanya demi menyeragamkan label.
 
-1. Memeriksa lemma dasar yang cocok persis.
-2. Memeriksa bentuk turunan terdaftar secara persis.
-3. Mengembalikan lemma induk dan POS milik bentuk permukaan tersebut.
-4. Mempertahankan label imbuhan yang dibutuhkan Parser. Jika aturan lama dapat menemukan lemma induk yang sama, label hasil aturan itu dipakai; jika tidak, label dibentuk dari pola yang tercatat.
-5. Untuk bentuk yang belum tercatat, aturan morfologi lama tetap menjadi fallback agar perilaku sistem yang sudah ada tidak langsung hilang.
+### 3. Bentuk turunan perlu audit linguistik
 
-Contoh penting: `makanan` dipetakan ke lemma `makan` dengan POS `nomina`, bukan mewarisi POS `verba` dari lemma induknya. Bentuk seperti `pemohon` juga diarahkan ke lemma yang tercatat, bukan hasil tebakan yang kebetulan cocok.
+Lolos pemeriksaan JSON dan duplikasi tidak berarti bentuknya benar atau lazim. Ada beberapa contoh yang patut ditinjau:
 
-## Validasi dan pengujian
+- `sikatan`, `penyikat`, `penyikatan` dari `sikat`
+- `korekan`, `pengorek`, `pengorekan` dari `korek`
+- `terketuk` dari `ketuk`
+- `terolah` dari `olah`
+- `penjilatan` dari `jilat`
+- `persepatuan` dari `sepatu`
+- `baju-bajuan` dari `baju`
+- `piringan` dari `piring`
+- `mengebunkan` dan `dikebunkan` dari `kebun`
+- `membuangi` dan `dibuangi` dari `buang`
+- `menerbangi` dan `diterbangi` dari `terbang`
+- `hapusan` dari `hapus`
+- `memobilisasi` dan `mobilisasi` yang perlu diperiksa hubungan maknanya dengan lemma `mobil`.
 
-Dictionary Loader memvalidasi:
-- bentuk turunan satu token dan huruf kecil;
-- POS turunan termasuk kategori POS yang diizinkan;
-- setiap turunan memiliki POS dan pola;
-- bentuk turunan tidak bertabrakan dengan lemma inti;
-- satu bentuk turunan tidak dimiliki lebih dari satu lemma.
+Daftar ini adalah kandidat pemeriksaan, bukan klaim bahwa seluruh bentuk tersebut pasti salah. Audit lanjutan perlu memutuskan: pertahankan, perbaiki POS/pola, atau hapus.
 
-Tes Analyzer memeriksa seluruh 617 bentuk turunan untuk memastikan lemma induk dan POS permukaannya sesuai data. Tes unit dan evaluasi Answer Tool berhasil pada commit `b4c49e5146fcc59f5a6d4729b6222c677bf31ac5`.
+### 4. POS lemma dan cakupan turunan
 
-[GitHub Actions — CI berhasil](https://github.com/bronagerona/NLP-Chat/actions/runs/46991833533)
+Distribusi POS lemma:
+- pronomina: 15
+- penunjuk: 8
+- konjungsi: 28
+- preposisi: 24
+- tanya: 9
+- numeralia: 28
+- interjeksi: 15
+- verba: 177
+- nomina: 104
+- adverbia: 50
+- partikel: 10
+- adjektiva: 83
 
-## Catatan kualitas data
+Banyak lemma fungsi (pronomina, konjungsi, preposisi, partikel, interjeksi, dan adverbia) memang wajar tidak memiliki turunan. Untuk verba, nomina, dan adjektiva, entri kosong perlu diperiksa per kata; tidak boleh dipaksa diberi turunan yang tidak lazim.
 
-Integrasi teknis tidak otomatis menjamin semua bentuk turunan tepat secara linguistik. Beberapa bentuk dari audit sebelumnya tetap perlu ditinjau secara bertahap, misalnya `ditari`, `dikalah`, `tergagal`, `membantukan`, dan `dimaui`. Tidak ada bentuk yang dihapus otomatis dalam pekerjaan integrasi ini.
+## Catatan proses batch kelima
 
-## Batas pekerjaan
+Audit proses menemukan kesalahan cakupan pada pekerjaan batch kelima: daftar 50 lemma yang dipilih tidak sama dengan seluruh lemma yang dimodifikasi. Sebelas lemma awal merupakan lemma yang sudah pernah ditinjau, sementara beberapa entri di luar daftar terpilih ikut menerima turunan karena data tambahan diproses tanpa pembatasan pada daftar batch. Karena itu, angka “50 lemma diperiksa” pada laporan batch sebelumnya tidak dapat dianggap valid. Perubahan kamus tetap tersimpan, tetapi perlu ditinjau berdasarkan entri yang benar-benar berubah sebelum melanjutkan batch berikutnya.
 
-Pekerjaan ini menyatukan sumber data dan menghubungkan pencocokan bentuk terdaftar ke Analyzer. Ini belum mengubah sistem menjadi pembangkit kata; Generator tidak ditambahkan. Pengujian percakapan interaktif tetap menunggu pengujian langsung dari pengguna.
+## Keputusan
+
+- Tidak mengubah atau menambah lemma inti.
+- Tidak mengubah Analyzer, Generator, Parser, atau komponen runtime selama audit kamus.
+- Hentikan penambahan batch baru sampai kandidat bermasalah dan label pola ditinjau.
+- Setelah audit kualitas selesai, baru siapkan kamus final untuk penyesuaian alat.
