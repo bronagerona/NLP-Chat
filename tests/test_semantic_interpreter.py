@@ -328,7 +328,7 @@ class SemanticInterpreterTests(unittest.TestCase):
         makna = hasil["makna"]
         self.assertEqual(makna["jenis"], "perintah")
         self.assertEqual(makna["jenis_perintah"], "larangan")
-        self.assertEqual(makna["predikat"]["lemma"], ["jangan", "main"])
+        self.assertEqual(makna["predikat"]["lemma"], ["main"])
         self.assertEqual(makna["predikat"]["polaritas"], "larangan")
         self.assertEqual(makna["pelaku"]["jenis"], "subjek_tersirat")
         self.assertEqual(makna["keterangan"][0]["jenis"], "tujuan")
