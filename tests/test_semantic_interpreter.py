@@ -177,6 +177,16 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["hubungan"][0]["makna"]["predikat"]["lemma"], ["makan"])
         self.assertEqual(makna["hubungan"][1]["makna"]["predikat"]["lemma"], ["tidur"])
 
+    def test_majemuk_dan_mewarisi_pelaku_dalam_semantik(self):
+        hasil = self.makna("Aku naik ke gunung dan makan daging.")
+        self.assertEqual(hasil["status"], "lengkap")
+        hubungan = hasil["makna"]["hubungan"]
+        self.assertEqual(hubungan[0]["makna"]["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(hubungan[1]["makna"]["pelaku"]["lemma"], ["aku"])
+        self.assertTrue(hubungan[1]["subjek_tersirat"])
+        self.assertEqual(hubungan[1]["makna"]["predikat"]["lemma"], ["makan"])
+        self.assertEqual(hubungan[1]["makna"]["objek"]["lemma"], ["daging"])
+
     def test_kalimat_majemuk_urutan_waktu_mempertahankan_kedua_tindakan(self):
         for konjungsi in ("lalu", "kemudian"):
             with self.subTest(konjungsi=konjungsi):
