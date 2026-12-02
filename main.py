@@ -13,9 +13,22 @@ def muat_record_kamus():
     return _muat_record_kamus(KAMUS_PATH)
 
 
+class KamusLeksikal(dict):
+    """Mapping lemma -> POS dengan indeks bentuk turunan terdaftar."""
+
+    def __init__(self, dasar, turunan):
+        super().__init__(dasar)
+        self.turunan = turunan
+
+
 def muat_kamus():
-    """Proyeksi kompatibilitas lemma -> POS untuk analyzer/parser lama."""
-    return proyeksi_lemma_pos(muat_record_kamus())
+    """Muat lemma inti dan indeks turunan dari satu file kamus kanonis."""
+    records = muat_record_kamus()
+    indeks_turunan = {}
+    for lemma, record in records.items():
+        for bentuk, pos in record.get("turunan", {}).items():
+            indeks_turunan[bentuk] = {"lemma": lemma, "pos": pos}
+    return KamusLeksikal(proyeksi_lemma_pos(records), indeks_turunan)
 
 
 def analisis(teks, kamus):
