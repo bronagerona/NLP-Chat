@@ -112,6 +112,31 @@
           "bentuk": "tulisan",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "penulisan",
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        {
+          "bentuk": "menuliskan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dituliskan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "tertulis",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "tertuliskan",
+          "pos": "verba",
+          "pola": "ter--kan"
         }
       ]
     },
