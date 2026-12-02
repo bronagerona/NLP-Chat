@@ -1168,7 +1168,12 @@ Kamu:
 
 ### Validasi
 
-- Commit kode dan regression test: menunggu hasil commit/CI.
+- Parser: `4083a526702818a94c18c2640f7faa6208d11f06`.
+- Regression test Parser: `36d7048efacd93b9c485373f30f1a8f249dc2ed3`.
+- Regression test Morphological Analyzer: `817e29d9fb83397f437dbf4bc0db9e79ed7e1a2b`.
+- Regression test Semantic Interpreter: `25bda06b1d2f639153ee8d79edb16be59c12717d`.
+- CI awal pada integrasi Chatbot gagal hanya karena assertion mengharapkan huruf kecil `anda`, sementara kapitalisasi keluaran yang benar adalah `Anda`; 493 tes lainnya lulus dan satu tes ini mencapai pemeriksaan respons setelah Parser dan semantik lengkap. Assertion diperbaiki agar sesuai kapitalisasi keluaran.
+- Commit koreksi assertion dan hasil CI berikutnya: menunggu.
 - Retest interaktif Termux: menunggu hasil pengguna.
 
 ### Batas evaluasi
