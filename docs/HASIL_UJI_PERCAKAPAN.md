@@ -1248,3 +1248,13 @@ Kamus sudah memiliki `daripada` sebagai preposisi pembanding, `lebih` sebagai ad
 
 Parser membentuk hubungan antarklausa perbandingan dari pola gramatikal `daripada + verba, lebih + adjektiva + verba`. Semantic Interpreter mempertahankan kedua predikat dan relasi perbandingan. Answer Tool merealisasikan frame tersebut secara dinamis, bukan melalui template dialog.
 
+### Hasil retest interaktif pengguna
+
+```text
+Kamu: daripada makan, lebih baik minum
+Sistem: Daripada makan, lebih baik minum.
+```
+
+**Status retest interaktif:** LULUS untuk konstruksi yang diuji.  
+**Kesimpulan terbatas:** Parser, representasi semantik, dan realisasi jawaban berhasil menangani pola `daripada + verba, lebih + adjektiva + verba` pada kalimat ini. Hasil ini tidak menyatakan semua pola perbandingan telah didukung.  
+**Perbaikan sintaks setelah retest awal:** Ditemukan salah escape baris baru pada pemanggilan parser perbandingan; diperbaiki pada commit `c4e030c9dd3c127d5456e79e3f507710c147dce7`.
