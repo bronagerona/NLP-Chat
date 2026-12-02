@@ -1,0 +1,185 @@
+{
+  "versi": 1,
+  "entries": [
+    {
+      "lemma": "makan",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memakan",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dimakan",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "makanan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "minum",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "meminum",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diminum",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "minuman",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "baca",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "dibaca",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "bacaan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "tulis",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "ditulis",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "tulisan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "main",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "dimainkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "memainkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "mainan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "masak",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "dimasak",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "masakan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "cuci",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "dicuci",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "cucian",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "kirim",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "dikirim",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "kiriman",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "ajar",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "diajar",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pelajar",
+          "pos": "nomina",
+          "pola": "pel-"
+        },
+        {
+          "bentuk": "pelajaran",
+          "pos": "nomina",
+          "pola": "pel-an"
+        }
+      ]
+    },
+    {
+      "lemma": "kerja",
+      "pos": "nomina",
+      "turunan": [
+        {
+          "bentuk": "pekerja",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pekerjaan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      ]
+    }
+  ]
+}
