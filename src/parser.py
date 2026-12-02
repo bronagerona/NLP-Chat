@@ -328,7 +328,7 @@ def _parse_majemuk(items, tanda_akhir):
     # Subjek diwariskan secara struktural, bukan ditebak dari konteks lama.
     if (
         hasil_kanan["status"] != "cocok"
-        and hubungan == "urutan_waktu"
+        and hubungan in {"urutan_waktu", "penambahan"}
         and hasil_kiri["status"] == "cocok"
         and hasil_kiri.get("unsur")
         and hasil_kiri["unsur"][0].get("fungsi") == "S"
