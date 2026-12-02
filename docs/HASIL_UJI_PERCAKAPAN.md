@@ -791,3 +791,30 @@ Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek
 - `mereka`: rujukan orang ketiga jamak juga belum boleh dianggap terikat hanya dari bentuk katanya.
 
 **Kesimpulan sementara:** perbaikan ini hanya menargetkan pengikatan orang kedua tunggal `engkau/kau`. AT-12 belum lulus keseluruhan. Setelah CI sukses, lakukan retest interaktif `engkau makan nasi` → `engkau makan apa?`, lalu lanjutkan pengujian rujukan jamak dan orang ketiga secara terpisah.
+
+
+### Retest interaktif — subkasus `engkau` (2026-12-02)
+
+```text
+Kamu: engkau makan nasi
+Sistem: Engkau makan nasi.
+Kamu: engkau makan apa?
+Sistem: Nasi.
+Kamu: reset
+Sistem: Konteks percakapan sudah direset.
+Kamu: engkau makan apa?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait makan; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu: engkau makan banyak nasi
+Sistem: Engkau makan banyak nasi.
+Kamu: enngkau minum sedikit air
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+Kamu: engkau minum sedikit air
+Sistem: Engkau minum sedikit air.
+```
+
+**Evaluasi retest:**
+- `engkau makan nasi` lalu `engkau makan apa?` menghasilkan `Nasi.` — pengikatan `engkau` ke lawan bicara dan pengambilan fakta berhasil.
+- Setelah reset, pertanyaan yang sama menghasilkan abstain karena fakta tidak tersedia — berhasil.
+- Bentuk objek berkuantitas `banyak nasi` dan `sedikit air` berhasil direalisasikan bersama subjek `engkau`.
+- `enngkau` (dua huruf `n` setelah `e`) gagal dikenali, sedangkan ejaan `engkau` berhasil. Ini dicatat sebagai uji ejaan salah yang belum didukung, bukan kegagalan subkasus pronomina baku.
+- **Subkasus `engkau` dinyatakan lulus retest interaktif. AT-12 keseluruhan tetap terbuka** karena `kalian` serta rujukan orang ketiga belum selesai diuji dan ditangani.
