@@ -6,11 +6,15 @@ This is an evidence report, not an automatic natural-language quality score.
 from collections import Counter
 import json
 from pathlib import Path
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from src.chatbot import Chatbot
 
 
-ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "tests" / "data" / "percakapan_bebas.json"
 GOLD = ROOT / "tests" / "data" / "anotasi_gold_v2.json"
 
