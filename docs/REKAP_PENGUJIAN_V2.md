@@ -1997,3 +1997,11 @@ Tahap 0 dicentang di `docs/CHECKLIST_V3.md` berdasarkan baseline dan CI yang div
 - Skrip replay `scripts/evaluate_answer_tool.py` dijalankan pada CI run [46806638759](https://github.com/bronagerona/NLP-Chat/actions/runs/46806638759), **SUCCESS**. Kamus 550 lema/12 POS tidak berubah.
 
 **Status 8.6.10: evaluasi awal dan dokumentasi batas selesai.** Ini bukan klaim bahwa kualitas dialog karakter sudah lulus untuk semua jenis ujaran.
+## Spesifikasi implementasi Answer Tool v2 — 8.6.11 (2026-12-02)
+
+- Spesifikasi aktual tersedia di `docs/SPEC_ANSWER_TOOL_V2.md`: arsitektur runtime, satu pemilik pembentukan respons, API Chatbot, snapshot Answer Tool, kontrak fakta/provenance, identitas peserta, API internal, status keluaran, grounding/abstention, dan batas non-template.
+- Spesifikasi mencatat bahwa Response Generator terpisah telah dihapus; semua jalur respons runtime melewati Answer Tool.
+- Bukti tes: CI run `46806310271` (437 tes lulus). Bukti replay evaluasi: CI run `46806638759` sukses.
+- Keterbatasan implementasi aktual disertakan; dokumen tidak menyatakan bahwa naturalness, dialog pernyataan/perintah, klarifikasi unknown, atau konteks klausa majemuk telah tuntas.
+
+**Status 8.6.11: dokumentasi kontrak dan implementasi selesai.**
