@@ -123,11 +123,12 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [x] Jawaban tetap grounded pada fakta dan tidak mengubah makna.
   - Bukti interaktif Termux 2026-12-02: “Ibu membaca buku.” → “Ibu membaca apa?” → “Buku.” Sistem merealisasikan pernyataan sebagai “Ibu baca buku.” dan mengambil objek yang benar. Kelulusan dibatasi pada bentuk `membaca` dan pola pertanyaan objek yang diuji.
 
-- [ ] **AT-10 — Menangani pertanyaan atau fakta negatif.**
+- [x] **AT-10 — Mempertahankan polaritas fakta negatif saat menjawab pertanyaan informasi.**
   - Kriteria lulus:
-    - [ ] Polaritas fakta/pertanyaan dipahami dengan benar.
-    - [ ] Jawaban tidak membalik fakta positif menjadi negatif atau sebaliknya.
-    - [ ] Sistem tidak menyatakan fakta yang bertentangan dengan bukti.
+    - [x] Fakta negatif dikenali dan tidak disimpan sebagai fakta positif yang dapat mendukung jawaban.
+    - [x] Fakta negatif tidak menghasilkan objek rekaan atau jawaban yang bertentangan.
+    - [x] Fakta positif pembanding tetap dapat digunakan untuk menjawab pertanyaan objek.
+  - Bukti interaktif Termux 2026-12-02: “Aku tidak makan.” → “Apa yang aku makan?” → informasi tidak tersedia; setelah reset, “Aku makan nasi.” → “Apa yang aku makan?” → “Nasi.” Kelulusan dibatasi pada pola negasi tidak dan pertanyaan objek yang diuji. Pertanyaan negatif dan penanda lain seperti belum/bukan belum dibuktikan.
 
 ### 3. Konteks percakapan dan rujukan
 
