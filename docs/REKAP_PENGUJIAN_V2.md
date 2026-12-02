@@ -2304,3 +2304,27 @@ Tanggal: 2026-12-02. Perubahan dilakukan pada branch `main`; kamus tidak diubah.
 - **Lulus pada unit/regression tests:** pengenalan penanda struktural, parse O-S-P, kompatibilitas pola lama, frame semantik target objek, jawaban ber-grounding dengan evidence, dan abstention tanpa fakta.
 - **Belum diverifikasi:** alur Dialog Manager ketika fakta pernyataan disimpan dan dipasok ke Answer Tool dalam sesi percakapan sesungguhnya; uji interaktif Termux untuk `Aku minum air.` lalu `Apa yang aku minum?`.
 - **Status paket 8.5.1: masih terbuka.** Jangan menandai selesai sampai uji Dialog Manager dan Termux berhasil serta hasilnya tercatat. Prioritas 8.5.2 dan seterusnya belum dimulai.
+
+
+### Verifikasi Termux dan koreksi kontrak identitas CLI — 8.5.1 (2026-12-02)
+
+Uji interaktif pengguna pada sesi baru menghasilkan:
+
+```text
+Kamu: aku minum air
+Sistem: Aku minum air.
+Kamu: apa yang aku minum?
+Sistem: Air.
+Kamu: kamu baca buku
+Sistem: Kamu baca buku.
+Kamu: kamu baca apa?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait baca; jawabannya tidak dapat dipastikan dari konteks saat ini.
+```
+
+- Kasus utama pertanyaan objek depan berhasil end-to-end: fakta `aku — minum — air` diikuti pertanyaan `apa yang aku minum?` menghasilkan `Air.`.
+- Kasus kompatibilitas `Kamu baca apa?` tidak dapat dijawab dari pernyataan sebelumnya `kamu baca buku`. Inspeksi menemukan penyebab spesifik pada kontrak identitas CLI, bukan pada pola Parser atau Answer Tool: `Chatbot.kirim()` menerima `addressee_id`; Dialog Manager hanya mengikat pronomina `kamu` ke peserta bila identitas lawan bicara tersedia; penyimpanan fakta menolak klaim pronominal yang belum terikat. Namun `src/chat_interface.py` sebelumnya memanggil `bot.kirim(teks)` tanpa `addressee_id`. Akibatnya, klaim tentang lawan bicara tidak disimpan sebagai fakta.
+- Perbaikan: CLI kini memanggil `bot.kirim(teks, addressee_id="sistem")`, sehingga peserta percakapan memiliki identitas pengguna dan sistem yang eksplisit. Ini tidak mengubah kamus atau melonggarkan kebijakan grounding fakta.
+- Tes integrasi `ChatInterfaceParticipantTests.test_cli_mengikat_pronomina_kamu_ke_lawan_bicara_sistem` menjalankan urutan `Kamu baca buku` lalu `Kamu baca apa?` dan mensyaratkan jawaban `Buku.`.
+- Commit perubahan CLI: `e04199438ce32ea118e853f07d46c9de28bec630`. Commit yang mendaftarkan tes integrasi pada jalur unittest: `052f2854e250127f7fd17af3c3f558ceb5196a08`. CI untuk commit tes tersebut sedang berjalan saat pencatatan ini dibuat; hasil akhir harus diperiksa sebelum paket dinyatakan lulus.
+
+**Status sementara 8.5.1:** kasus utama telah lulus uji Termux. Kasus pertanyaan objek bentuk lama mengungkap dan memicu perbaikan identitas lawan bicara CLI; tes integrasi otomatis sudah ditambahkan. Paket tetap terbuka sampai CI pada commit tes terbaru dan uji ulang Termux mengonfirmasi kedua pasangan pertanyaan.
