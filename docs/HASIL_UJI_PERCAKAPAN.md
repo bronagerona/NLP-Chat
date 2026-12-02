@@ -925,3 +925,47 @@ Kamu:
 ### Batas kesimpulan
 
 Perbaikan ini hanya mencakup pelesapan subjek pada klausa kedua dalam hubungan urutan waktu ketika subjek klausa pertama eksplisit di posisi awal dan klausa kedua dimulai dengan verba yang dikenali. Ini belum membuktikan pelesapan subjek pada konjungsi lain, klausa dengan subjek awal yang kompleks, atau pola majemuk lainnya.
+
+---
+
+## Uji P-0XX — Klausa syarat setelah klausa utama
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Parser dan Semantic Interpreter — konstruksi bersyarat dengan klausa syarat di belakang.  
+**Status uji interaktif:** Gagal pada transkrip awal; menunggu uji ulang setelah perbaikan.  
+**Status unit/integrasi otomatis:** Lulus.  
+**Status CI:** Sukses pada commit `83ff6342b5b6785a3f19f1c00b3d94ac23a0fc0c`.
+
+### Transkrip aktual dari pengujian Termux
+
+```text
+Kamu: aku percaya kamu kalau kau makan nasi
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu:
+```
+
+### Diagnosis
+
+Parser sebelumnya hanya mengenali `jika/kalau` ketika klausa syarat berada di depan dan diikuti koma, misalnya `Kalau kamu datang, aku pergi.`. Bentuk dengan klausa utama lebih dahulu (`Aku percaya kamu kalau kau makan nasi`) belum memiliki jalur pemisahan klausa. Akibatnya, struktur majemuk tidak terbentuk.
+
+### Perbaikan
+
+- Parser kini mengenali klausa syarat yang muncul sebelum maupun sesudah klausa utama.
+- Jika syarat berada di belakang, parser menormalkan susunan frame menjadi kondisi lalu klausa utama. Ini memakai relasi semantik yang sama dengan bentuk syarat di depan; tidak menambah pola dialog atau respons khusus.
+- Answer Tool merealisasikan frame tersebut melalui relasi `syarat` yang sudah ada. Bentuk realisasi kanonisnya menempatkan syarat di depan: `Kalau kau makan nasi, aku percaya kamu.`.
+
+### Regression test dan CI
+
+- Parser: `tests/test_parser.py::test_klausa_syarat_di_belakang_klausa_utama`.
+- Semantic Interpreter: `tests/test_semantic_interpreter.py::test_klausa_syarat_di_belakang_dinormalisasi_ke_frame_kondisi_utama`.
+- Integrasi Chatbot: `tests/test_chatbot.py::test_klausa_syarat_di_belakang_direalisasikan_dari_frame_semantik`.
+- Perubahan parser: commit `a0a5e3c533efbd2c7781691ec5221fd5663c4c4c`.
+- Regression parser: commit `95483e2fc4039017891facdd296d5556ec5c8d8c`.
+- Regression semantik: commit `a53d7429a7ae2ede18b43cddc755f084b34a17ee`.
+- Regression integrasi dan koreksi assertion tes: commit `83ff6342b5b6785a3f19f1c00b3d94ac23a0fc0c`.
+- CI run `46881238933`: completed/success pada SHA yang sama.
+
+### Batas evaluasi
+
+Bukti otomatis mencakup dua bentuk tanda baca untuk contoh ini: tanpa koma dan dengan koma sebelum `kalau`. Uji interaktif Termux untuk contoh asli masih diperlukan. Kelulusan ini belum membuktikan seluruh variasi klausa bersyarat, konjungsi lain, atau klausa bertingkat yang lebih kompleks.
+
