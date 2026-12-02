@@ -2119,3 +2119,12 @@ Kamu: di mana aku tidur?
 Sistem: Di rumah.
 ```
 Penilaian: **fakta lokasi tidur tetap tersedia dan dapat dijawab setelah variasi susunan pertanyaan sebelumnya gagal**. Ini menguatkan bahwa kegagalan sebelumnya tidak menghapus fakta atau memutus kesinambungan konteks. Namun, dua bentuk pertanyaan yang menanyakan lokasi tidur dengan fakta dan konteks sama tetap menghasilkan keluaran berbeda: satu meminta klarifikasi, satu menjawab langsung. Konsistensi pemahaman variasi susunan pertanyaan **belum lulus**. Penyebab lapisan belum dapat ditentukan dari keluaran CLI.
+
+
+### Tambahan transcript interaktif — isolasi antarproses (2026-12-02)
+Setelah sesi `TERMUX-AT-001` ditutup dan antarmuka dijalankan kembali sebagai proses baru, pertanyaan berikut dikirim pada prompt baru:
+```text
+Kamu: Di mana aku tidur?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan lokasi terkait tidur; jawabannya tidak dapat dipastikan dari konteks saat ini.
+```
+Penilaian: **lulus untuk isolasi fakta antarproses pada skenario lokasi tidur ini**. Fakta `aku tidur di rumah` dari proses sebelumnya tidak tersedia pada proses baru dan tidak dibocorkan. Hasil ini melengkapi bukti reset dalam proses yang sama; belum membuktikan seluruh bentuk konteks atau seluruh kemungkinan data eksternal pada semua proses. Pengujian dilakukan melalui antarmuka Termux; keluaran CLI tidak mengungkap status internal tiap lapisan.
