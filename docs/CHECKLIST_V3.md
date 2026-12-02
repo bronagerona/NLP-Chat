@@ -456,3 +456,43 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 - Belum dilakukan eksekusi tes atau CI dalam audit ini; status lulus/gagal tidak disimpulkan.
 - Tahap 1.2 tetap terbuka sampai pemeriksaan akhir terhadap seluruh referensi langsung pada tes/skrip selesai. Jangan hapus modul berdasarkan catatan ini saja.
 - Temuan ini menjadi input Stage 2; tidak ada perubahan kode runtime, tes, workflow, atau data kamus pada langkah ini.
+
+
+## Tahap 2 — Draf tabel keputusan final berdasarkan audit yang sudah tercatat
+
+**Tujuan catatan ini:** mengubah temuan audit yang sudah ada menjadi putusan tegas. Ini bukan audit ulang. Putusan di bawah adalah keputusan arsitektur untuk migrasi; status "digabungkan" atau "dikeluarkan dari runtime" tidak berarti file boleh langsung dihapus sebelum dependensi dan tes dimigrasikan.
+
+| Komponen/tool | Tanggung jawab aktual yang tercatat | Putusan Stage 2 | Alasan dan batas migrasi |
+|---|---|---|---|
+| Tokenizer | Memecah teks menjadi token kata, angka, dan tanda baca. | **PERTAHANKAN** | Tanggung jawab segmentasi unik; tidak digabung dengan normalisasi. |
+| Normalizer | Lowercase dan normalisasi variasi bentuk negasi informal; mempertahankan tanda baca. | **PERTAHANKAN** | Tanggung jawab normalisasi token berbeda dari segmentasi. |
+| Lexical Analyzer | Pencocokan token normal ke kamus dan pemasangan metadata token asli/normal. | **GABUNGKAN KE Morphological Analyzer** | Pencocokan lemma/POS duplikat dengan Morphological Analyzer. Metadata token asli/normal harus tetap dipertahankan di pemilik baru. |
+| Morphological Analyzer | Pencocokan kata dasar dan analisis imbuhan, klitik, peluluhan, serta reduplikasi. | **PERTAHANKAN** | Menjadi satu-satunya pemilik analisis token leksikal dan morfologis setelah migrasi. |
+| Parser | Membangun struktur sintaksis dan struktur klausa dari hasil analisis token. | **PERTAHANKAN** | Satu-satunya pemilik analisis sintaksis. Orkestrasi internal kelak melewati Lexical Analyzer terpisah. |
+| Semantic Interpreter | Mengubah struktur Parser menjadi frame makna percakapan. | **PERTAHANKAN** | Satu-satunya pemilik interpretasi makna runtime; bukan parser kedua atau pembentuk jawaban. |
+| Semantic Frame v2 | Adapter/format frame semantik tambahan yang tidak dipanggil jalur runtime utama. | **HAPUS DARI RUNTIME** | Sudah berada di luar jalur runtime utama. File dan tesnya belum dihapus; keputusan arsip/penghapusan permanen ditunda sampai kebutuhan historis dan referensi tes dituntaskan. |
+| Intent Recognition | Mengenali fungsi interaksi khusus seperti sapaan pembuka dan fragmen sosial; saat ini juga mengulang sebagian klasifikasi pertanyaan/permintaan. | **PERTAHANKAN** | Tetap hanya untuk fungsi interaksi unik. Sederhanakan dengan menghapus klasifikasi pertanyaan/permintaan yang sudah tersedia dari Parser/Semantic Interpreter. |
+| Dialog Manager | Mengelola konteks percakapan, rujukan pronominal, topik aktif, fakta, dan provenance. | **PERTAHANKAN** | Pemilik tunggal konteks/fakta; tidak membentuk bahasa jawaban. |
+| Answer Tool | Memeriksa kecocokan fakta/proposisi dan provenance, menangani fakta kosong/konflik, serta menyiapkan jawaban. | **PERTAHANKAN** | Wajib menjadi satu-satunya pemilik pembentukan seluruh respons alami secara dinamis. Kemampuan realisasi bahasa dari Response Generator dipindahkan ke sini. Dilarang memakai template atau mengarang fakta. |
+| Response Generator | Membentuk respons interaksi dan merealisasikan proposisi Answer Tool menjadi kalimat. | **GABUNGKAN KE Answer Tool** | Tanggung jawab realisasi bahasa yang masih diperlukan dipindahkan ke Answer Tool. Modul Response Generator sebagai komponen terpisah kemudian dikeluarkan dan file dihapus setelah semua pemanggil serta tes dimigrasikan. Tidak boleh ada generator jawaban kedua. |
+| Chatbot | Mengorkestrasi pipeline NLP, konteks, dan keluaran percakapan; saat ini masih memanggil Response Generator. | **PERTAHANKAN** | Hanya sebagai orkestrator. Alihkan semua pembentukan respons ke Answer Tool; muat record kamus satu kali dan bentuk proyeksi dari record yang sama. |
+| Chat Interface | Membaca masukan terminal, memanggil Chatbot, dan menampilkan hasil. | **PERTAHANKAN** | Lapisan I/O tipis; tidak boleh mengambil alih pemrosesan bahasa atau pembentukan jawaban. |
+| Dictionary Loader v2 | Memuat dan memvalidasi record kamus kanonis serta membuat proyeksi lemma/POS. | **PERTAHANKAN** | Satu-satunya pemilik pemuatan dan validasi struktur kamus. Hilangkan pembacaan ganda di inisialisasi Chatbot. |
+| main.py | CLI analisis dan wrapper kompatibilitas pemuatan/proyeksi kamus. | **PERTAHANKAN** | Bukan generator atau komponen percakapan kedua. Ubah pipeline analisis agar tidak memanggil Lexical Analyzer terpisah; pertahankan wrapper kompatibilitas dengan satu kali pemuatan record. |
+| run_chatbot.py | Entry point tipis yang menjalankan Chat Interface. | **PERTAHANKAN** | Tidak memiliki logika NLP atau pembentukan jawaban. |
+| scripts/lexicon_admission.py | Memeriksa data kandidat dan membuat laporan untuk tinjauan manusia. | **PERTAHANKAN** | Alat administrasi data pengembangan, bukan runtime; tidak menulis kamus kanonis secara otomatis. |
+| scripts/candidate_linguistic_integration.py | Menguji kandidat melalui pipeline linguistik. | **PERTAHANKAN** | Alat uji pengembangan; setelah penggabungan analyzer, uji Morphological Analyzer langsung tanpa tahap Lexical Analyzer terpisah. |
+| scripts/validate_kamus.py | Memeriksa kebijakan dataset untuk CI setelah memuat kamus melalui Dictionary Loader. | **PERTAHANKAN** | Tetap sebagai pemeriksa kebijakan dataset; jangan menduplikasi validasi struktur yang menjadi milik Dictionary Loader. |
+| .github/workflows/ci.yml | Menjalankan validasi dataset dan seluruh unit test. | **PERTAHANKAN** | Otomasi CI, bukan runtime percakapan. |
+| .github/workflows/lexicon-admission.yml | Menjalankan pemeriksaan kandidat dan integrasi linguistik. | **PERTAHANKAN** | Otomasi alur admisi kandidat; selaraskan dengan kontrak Morphological Analyzer setelah migrasi. |
+| Knowledge Base dan Knowledge Retrieval | Komponen penyimpanan/pengambilan pengetahuan yang sebelumnya pernah ada. | **HAPUS DARI RUNTIME** | File runtime terkait sudah dihapus atas keputusan eksplisit pengguna. Dilarang dibuat ulang atau diintegrasikan kembali. |
+
+### Batas cakupan tabel
+
+- `data/kamus.json` bukan tool atau modul; tetap dipertahankan sebagai satu-satunya sumber kamus kanonis dan tidak diubah tanpa persetujuan eksplisit.
+- Berkas di `tests/` adalah verifikasi, bukan komponen runtime. Tes dipertahankan selama migrasi; tes yang mengunci kontrak modul yang digabung/dikeluarkan harus dipindahkan atau ditulis ulang sebelum tes lama dihapus.
+- Semantic Frame v2 dan Response Generator belum boleh dihapus secara fisik pada tahap ini. Lexical Analyzer juga belum boleh dihapus sampai seluruh pemanggil, skrip, dan tes dipindahkan.
+- Tabel ini menggunakan hasil audit yang telah tercatat. Tahap 1.2 tetap terbuka untuk pemeriksaan akhir referensi langsung yang belum terpetakan; jika pemeriksaan itu menemukan bukti baru yang mengubah keputusan, revisi hanya baris terkait.
+- Tidak ada kode runtime, tes, skrip, workflow, atau data kamus yang diubah pada langkah ini. Tes dan CI belum dijalankan.
+
+**Status Stage 2:** draf keputusan untuk seluruh komponen dan alat yang sudah masuk cakupan inventarisasi telah dicatat. Stage 2 belum dinyatakan selesai: arsitektur target pada Stage 3 belum didokumentasikan, dan gerbang 2.7 melarang perubahan kode sebelum target tersebut ditetapkan. Stage 1.2 juga masih terbuka untuk pemeriksaan referensi langsung terakhir.
