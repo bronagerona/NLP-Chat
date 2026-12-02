@@ -1213,4 +1213,13 @@ Perbaikan memperluas aturan secara struktural agar satu preposisi tambahan dapat
 
 **Hasil yang diharapkan:** Kalimat dikenali sebagai larangan dengan keterangan tempat `di dekat ku`, tanpa mengubah kamus.
 
-**Batas kesimpulan:** Belum ada klaim lulus sampai CI dan retest interaktif selesai.
+### Retest interaktif setelah perbaikan
+
+```text
+Kamu: jangan menyanyi di dekat ku
+Sistem: jangan nyanyi di dekat ku.
+```
+
+**Hasil retest:** LULUS untuk kalimat yang diuji. Sistem mengenali larangan dan mempertahankan keterangan tempat `di dekat ku`. Bentuk verba direalisasikan sebagai lemma `nyanyi` sesuai normalisasi yang digunakan sistem.
+
+**Batas kesimpulan:** Kelulusan ini hanya membuktikan konstruksi tersebut; tidak menggeneralisasi semua frasa preposisional bertingkat atau semua larangan.
