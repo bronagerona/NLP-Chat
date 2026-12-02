@@ -442,3 +442,30 @@ CI seluruh tahap sukses pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, 
 ### Langkah berikutnya
 
 Lakukan retest interaktif di Termux dengan fakta “aku datang besok” lalu pertanyaan “aku datang kapan?”. AT-08 baru dapat ditandai lulus setelah transkrip aktual membuktikan jawaban “Besok.”.
+
+
+### Retest interaktif AT-08 — variasi urutan S-P-K
+
+**Tanggal:** 2026-12-02  
+**Status:** Lulus pada retest interaktif Termux.
+
+**Transkrip aktual:**
+
+```text
+Kamu: aku datang besok
+Sistem: Aku datang besok.
+Kamu: aku datang kapan?
+Sistem: Besok.
+```
+
+**Evaluasi:**
+
+- Fakta “Aku datang besok.” berhasil disimpan.
+- Pertanyaan dengan kata tanya waktu di akhir kalimat (“Aku datang kapan?”) berhasil dikenali dan dijawab.
+- Jawaban “Besok.” sesuai dengan slot waktu pada fakta yang sama.
+- Hasil ini melengkapi bukti pola K-S-P (“Kapan aku datang?”) yang telah lulus pada AT-06; AT-08 menguji variasi urutan S-P-K, bukan mengulang pola yang sama.
+- Kelulusan dibatasi pada variasi dan kondisi yang benar-benar diuji.
+
+**Validasi:** perbaikan Parser dan regression test sebelumnya telah lolos CI pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, workflow run [46857716131](https://github.com/bronagerona/NLP-Chat/actions/runs/46857716131). Retest interaktif setelah pembaruan lokal menghasilkan jawaban yang diharapkan.
+
+**Kesimpulan:** AT-08 dinyatakan **lulus** untuk variasi S-P-K yang diuji. Pengujian berikutnya adalah AT-09 — bentuk berimbuhan yang didukung Morphological Analyzer.
