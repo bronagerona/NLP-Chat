@@ -21,8 +21,61 @@ class TestDialogManager(unittest.TestCase):
     def test_konteks_baru(self):
         self.assertEqual(konteks_baru(), {
             "giliran": 0, "riwayat": [], "rujukan_aktif": None,
-            "topik_aktif": None, "intent_terakhir": None,
+            "topik_aktif": None, "intent_terakhir": None, "fakta": [],
         })
+
+    def test_menyimpan_fakta_pernyataan_dengan_provenance(self):
+        hasil = kelola_dialog(konteks_baru(), "Aku tidur di rumah.", {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pernyataan",
+                "pelaku": {"jenis": "entitas_nominal", "lemma": ["aku"], "kata": ["Aku"]},
+                "predikat": {"lemma": ["tidur"], "polaritas": "positif", "negasi": []},
+                "objek": None, "pelengkap": None,
+                "keterangan": [{"jenis": "tempat", "lemma": ["di", "rumah"], "kata": ["di", "rumah"]}],
+            },
+        })
+        fakta = hasil["fakta_tersedia"]
+        self.assertEqual(len(fakta), 1)
+        self.assertEqual(fakta[0]["fact_id"], "turn-1")
+        self.assertEqual(fakta[0]["proposition"]["predicate"]["lemma"], ["tidur"])
+        self.assertEqual(fakta[0]["proposition"]["adjuncts"][0]["relation"], "lokasi")
+        self.assertEqual(fakta[0]["provenance"]["source"], "klaim_pengguna")
+
+    def test_tidak_menyimpan_pertanyaan_perintah_negasi_atau_frame_parsial(self):
+        konteks = konteks_baru()
+        contoh = [
+            {"status": "lengkap", "makna": {"jenis": "pertanyaan"}},
+            {"status": "lengkap", "makna": {"jenis": "perintah"}},
+            {"status": "sebagian", "makna": {"jenis": "pernyataan"}},
+            {"status": "lengkap", "makna": {"jenis": "pernyataan", "predikat": {
+                "lemma": ["tidur"], "polaritas": "negatif", "negasi": ["tidak"]}}},
+        ]
+        for index, sem in enumerate(contoh):
+            hasil = kelola_dialog(konteks, "uji " + str(index), sem)
+            konteks = hasil["konteks"]
+            self.assertEqual(hasil["fakta_tersedia"], [])
+
+    def test_tidak_menyimpan_pronomina_yang_belum_terselesaikan(self):
+        hasil = kelola_dialog(konteks_baru(), "Dia tidur.", {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pernyataan",
+                "pelaku": {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"], "status_rujukan": "belum_ditentukan"},
+                "predikat": {"lemma": ["tidur"], "polaritas": "positif", "negasi": []},
+                "objek": None, "pelengkap": None, "keterangan": [],
+            },
+        })
+        self.assertEqual(hasil["fakta_tersedia"], [])
+
+    def test_fakta_dibatasi_jendela_riwayat_dan_reset(self):
+        konteks = kelola_dialog(konteks_baru(), "Aku makan.", semantik(
+            {"jenis": "entitas_nominal", "lemma": ["aku"], "kata": ["Aku"]}
+        ))["konteks"]
+        for nomor in range(10):
+            konteks = kelola_dialog(konteks, "pesan " + str(nomor))["konteks"]
+        self.assertEqual(konteks["fakta"], [])
+        self.assertEqual(reset_konteks(konteks), konteks_baru())
 
     def test_giliran_bertambah_dan_riwayat_disimpan(self):
         hasil = kelola_dialog(konteks_baru(), "Aku makan.", semantik(
