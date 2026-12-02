@@ -32,6 +32,28 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil_bermain["pola"], "S-P")
         self.assertEqual(hasil_bermain["unsur"][1]["lemma"], ["main"])
 
+    def test_penanda_aspek_sebelum_predikat_verbal(self):
+        contoh = {
+            "Ibu sedang makan.": ["sedang", "makan"],
+            "Ibu sedang tidur.": ["sedang", "tidur"],
+            "Ibu tidak sedang makan.": ["tidak", "sedang", "makan"],
+        }
+        for teks, lemma_predikat in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P")
+                self.assertEqual(hasil["unsur"][1]["fungsi"], "P")
+                self.assertEqual(hasil["unsur"][1]["lemma"], lemma_predikat)
+
+    def test_pertanyaan_predikat_dengan_penanda_aspek(self):
+        hasil = self.analisis("Ibu sedang apa?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_predikat")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["ibu"])
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["sedang", "apa"])
+
+
     def test_pola_sp_dengan_predikat_adjektiva_dan_penunjuk(self):
         hasil = self.analisis("Buku itu bagus.")
         self.assertEqual(hasil["status"], "cocok")
