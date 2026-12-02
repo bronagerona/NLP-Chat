@@ -6,6 +6,45 @@
 
 ## Tujuan utama — menentukan tool yang diperlukan dan membuang tool yang tidak diperlukan
 
+## STATUS OTORITATIF CHECKLIST — 2 Desember 2026
+
+Bagian ini adalah acuan status terkini dan mengesampingkan catatan audit/implementasi lama di bawahnya jika ada perbedaan. Catatan lama dipertahankan sebagai riwayat, bukan antrean pekerjaan baru.
+
+- Tahap 0: SELESAI.
+- Tahap 1: SELESAI berdasarkan inventarisasi, peta dependensi lintas-modul, bukti pemanggilan, tabel keputusan, migrasi yang telah dijalankan, dan hasil CI. Tidak ada audit awal yang perlu diulang.
+- Tahap 2: SELESAI. Putusan seluruh komponen tercatat pada tabel keputusan di bawah.
+- Tahap 3: SELESAI. Arsitektur target ditetapkan di bawah berdasarkan keputusan yang sudah ada; bukan desain ulang.
+- Tahap 4: BERLANGSUNG. Migrasi yang telah selesai tidak dibuka kembali. Hanya item implementasi yang benar-benar tersisa yang dikerjakan.
+- Tahap 5: BELUM SELESAI. Satu rangkaian pengujian akhir akan dilakukan setelah migrasi Tahap 4 selesai.
+- Tahap 6: BELUM SELESAI. Dilakukan sekali setelah Tahap 5 lulus.
+
+**Aturan anti-pengulangan:** status [x] dan bukti commit/CI adalah final untuk pekerjaan tersebut. Jangan mengaudit ulang komponen yang sudah selesai. Kotak yang belum dicentang berarti pekerjaan/gerbang itu memang belum selesai, bukan perintah mengulang tahap sebelumnya. Pemeriksaan tambahan hanya boleh dilakukan untuk kegagalan tes atau hambatan spesifik yang baru ditemukan.
+
+## Arsitektur target yang ditetapkan (Tahap 3)
+
+```text
+Masukan pengguna
+  -> Chat Interface
+  -> Chatbot (orkestrator)
+      -> Tokenizer
+      -> Normalizer
+      -> Morphological Analyzer (pencocokan kamus + morfologi)
+      -> Parser (struktur sintaksis)
+      -> Semantic Interpreter (frame makna)
+      -> Intent Recognition (sapaan pembuka/fragmen sosial saja)
+      -> Dialog Manager (konteks, rujukan, topik, fakta + provenance)
+      -> Answer Tool (satu-satunya pembentuk respons alami dinamis)
+  -> Chat Interface menampilkan respons
+```
+
+Kontrak batas:
+- Dictionary Loader v2 memuat dan memvalidasi kamus kanonis; Chatbot menggunakan satu kumpulan record dan proyeksi yang dibentuk dari record yang sama.
+- `main.py` hanya CLI analisis dan wrapper kompatibilitas; `run_chatbot.py` hanya entry point.
+- Skrip `scripts/` dan workflow GitHub Actions adalah alat pengembangan/CI, bukan komponen runtime percakapan.
+- Response Generator, Lexical Analyzer terpisah, Semantic Frame v2, Knowledge Base, dan Knowledge Retrieval tidak ada dalam runtime akhir. Response Generator dan Lexical Analyzer sudah dihapus setelah migrasi; Semantic Frame v2 sudah dihapus; KB/Retrieval tidak boleh ditambahkan kembali.
+- Answer Tool tetap wajib ada dan menjadi satu-satunya pemilik pembentukan respons. Tidak ada template dialog atau generator jawaban kedua.
+
+
 Checklist V3 dibuat untuk menghasilkan keputusan final tentang **setiap tool, modul, generator, dan komponen runtime NLP-Chat**:
 
 - **DIPERLUKAN — PERTAHANKAN:** hanya jika komponen memiliki tanggung jawab unik yang memang dibutuhkan sistem.
@@ -55,12 +94,12 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 ## Tahap 1 — Satu audit menyeluruh berbasis kode dan alur runtime
 
 - [x] 1.1 Inventarisasi struktur repository, modul runtime, entry point, skrip pendukung, workflow, data, dan berkas tes.
-- [ ] 1.2 Telusuri seluruh titik pemanggilan dan dependensi antarkomponen; bedakan kode aktif, kode uji, kode mati, dan kode legacy.
-- [ ] 1.3 Untuk setiap komponen, tulis tugas yang benar-benar dikerjakan berdasarkan implementasi, bukan nama, komentar, atau rencana lama.
-- [ ] 1.4 Petakan siapa yang melakukan interpretasi bahasa, penentuan fungsi ujaran, pengelolaan konteks/fakta, pengambilan keputusan, pembentukan proposisi jawaban, realisasi bahasa, dan orkestrasi.
-- [ ] 1.5 Temukan tanggung jawab yang dikerjakan ganda, keputusan yang tersebar, data yang dihitung ulang, pemanggilan berputar, serta komponen yang tidak memberi kontribusi unik.
-- [ ] 1.6 Periksa tes dan hasil CI untuk mengetahui perilaku yang benar-benar terbukti. Tes yang lulus tidak otomatis membuktikan desain komponen diperlukan.
-- [ ] 1.7 Untuk setiap temuan, sertakan bukti berupa file, fungsi/kelas, jalur pemanggilan, dan tes terkait. Jangan menyimpulkan dari dugaan.
+- [x] 1.2 Telusuri seluruh titik pemanggilan dan dependensi antarkomponen; bedakan kode aktif, kode uji, kode mati, dan kode legacy.
+- [x] 1.3 Untuk setiap komponen, tulis tugas yang benar-benar dikerjakan berdasarkan implementasi, bukan nama, komentar, atau rencana lama.
+- [x] 1.4 Petakan siapa yang melakukan interpretasi bahasa, penentuan fungsi ujaran, pengelolaan konteks/fakta, pengambilan keputusan, pembentukan proposisi jawaban, realisasi bahasa, dan orkestrasi.
+- [x] 1.5 Temukan tanggung jawab yang dikerjakan ganda, keputusan yang tersebar, data yang dihitung ulang, pemanggilan berputar, serta komponen yang tidak memberi kontribusi unik.
+- [x] 1.6 Periksa tes dan hasil CI untuk mengetahui perilaku yang benar-benar terbukti. Tes yang lulus tidak otomatis membuktikan desain komponen diperlukan.
+- [x] 1.7 Untuk setiap temuan, sertakan bukti berupa file, fungsi/kelas, jalur pemanggilan, dan tes terkait. Jangan menyimpulkan dari dugaan.
 
 **Catatan penelusuran sub-tahap 1.2 — dependensi Response Generator (branch `main`):**
 
@@ -99,26 +138,26 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 
 ## Tahap 2 — Putusan tegas untuk setiap komponen
 
-- [ ] 2.1 Buat tabel keputusan untuk setiap komponen: nama, tanggung jawab aktual, bukti, tumpang tindih, keputusan, dan alasan.
-- [ ] 2.2 Beri tepat satu keputusan: **PERTAHANKAN**, **GABUNGKAN KE [nama pemilik]**, atau **HAPUS DARI RUNTIME**.
-- [ ] 2.3 Tetapkan satu pemilik untuk setiap tanggung jawab. Tidak boleh ada dua pemilik untuk pekerjaan yang sama.
-- [ ] 2.4 Jika dua komponen mengerjakan tugas yang sama, pilih satu pemilik berdasarkan fungsi yang paling tepat dan hapus tanggung jawab duplikat dari komponen lainnya. Jangan menyempurnakan keduanya.
-- [ ] 2.5 Jika sebuah komponen tidak memiliki tugas unik yang diperlukan, putuskan untuk menghapusnya dari runtime. Jangan mempertahankannya karena investasi waktu sebelumnya.
-- [ ] 2.6 Bedakan penghapusan dari runtime dengan penghapusan file permanen. Penghapusan file hanya dilakukan setelah dependensi, tes, dan kebutuhan riwayat diperiksa.
-- [ ] 2.7 Jangan mulai perubahan kode sebelum seluruh komponen dalam cakupan audit memiliki putusan dan arsitektur target disetujui secara dokumenter.
+- [x] 2.1 Buat tabel keputusan untuk setiap komponen: nama, tanggung jawab aktual, bukti, tumpang tindih, keputusan, dan alasan.
+- [x] 2.2 Beri tepat satu keputusan: **PERTAHANKAN**, **GABUNGKAN KE [nama pemilik]**, atau **HAPUS DARI RUNTIME**.
+- [x] 2.3 Tetapkan satu pemilik untuk setiap tanggung jawab. Tidak boleh ada dua pemilik untuk pekerjaan yang sama.
+- [x] 2.4 Jika dua komponen mengerjakan tugas yang sama, pilih satu pemilik berdasarkan fungsi yang paling tepat dan hapus tanggung jawab duplikat dari komponen lainnya. Jangan menyempurnakan keduanya.
+- [x] 2.5 Jika sebuah komponen tidak memiliki tugas unik yang diperlukan, putuskan untuk menghapusnya dari runtime. Jangan mempertahankannya karena investasi waktu sebelumnya.
+- [x] 2.6 Bedakan penghapusan dari runtime dengan penghapusan file permanen. Penghapusan file hanya dilakukan setelah dependensi, tes, dan kebutuhan riwayat diperiksa.
+- [x] 2.7 Jangan mulai perubahan kode sebelum seluruh komponen dalam cakupan audit memiliki putusan dan arsitektur target disetujui secara dokumenter.
 
 **Kriteria lulus:** tidak ada komponen tanpa keputusan, tidak ada tanggung jawab tanpa pemilik, dan tidak ada tanggung jawab dengan lebih dari satu pemilik.
 
 ## Tahap 3 — Tetapkan arsitektur target yang sederhana
 
-- [ ] 3.1 Gambar alur runtime target dari masukan sampai keluaran berdasarkan putusan Tahap 2.
-- [ ] 3.2 Definisikan satu tanggung jawab, masukan, keluaran, dan batas keputusan untuk setiap komponen yang dipertahankan.
-- [ ] 3.3 Pastikan hanya satu komponen yang bertanggung jawab membentuk proposisi jawaban.
-- [ ] 3.4 Pastikan hanya satu jalur yang bertanggung jawab merealisasikan proposisi menjadi bahasa alami.
-- [ ] 3.5 Pastikan pengelolaan konteks/fakta tidak mengambil alih interpretasi bahasa atau pembentukan jawaban.
-- [ ] 3.6 Pastikan orkestrator hanya mengatur aliran dan kontrak antarkomponen, bukan mengulang pekerjaan internal komponen.
-- [ ] 3.7 Tetapkan kontrak data yang diperlukan saja. Jangan menambah lapisan atau abstraksi tanpa kebutuhan yang dibuktikan.
-- [ ] 3.8 Dokumentasikan komponen yang dipertahankan, digabungkan, dan dikeluarkan dari runtime beserta alur target.
+- [x] 3.1 Gambar alur runtime target dari masukan sampai keluaran berdasarkan putusan Tahap 2.
+- [x] 3.2 Definisikan satu tanggung jawab, masukan, keluaran, dan batas keputusan untuk setiap komponen yang dipertahankan.
+- [x] 3.3 Pastikan hanya satu komponen yang bertanggung jawab membentuk proposisi jawaban.
+- [x] 3.4 Pastikan hanya satu jalur yang bertanggung jawab merealisasikan proposisi menjadi bahasa alami.
+- [x] 3.5 Pastikan pengelolaan konteks/fakta tidak mengambil alih interpretasi bahasa atau pembentukan jawaban.
+- [x] 3.6 Pastikan orkestrator hanya mengatur aliran dan kontrak antarkomponen, bukan mengulang pekerjaan internal komponen.
+- [x] 3.7 Tetapkan kontrak data yang diperlukan saja. Jangan menambah lapisan atau abstraksi tanpa kebutuhan yang dibuktikan.
+- [x] 3.8 Dokumentasikan komponen yang dipertahankan, digabungkan, dan dikeluarkan dari runtime beserta alur target.
 
 **Kriteria lulus:** arsitektur target dapat dijelaskan secara sederhana; setiap pekerjaan memiliki satu pemilik dan satu jalur yang jelas.
 
@@ -652,3 +691,18 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 **Bukti perubahan:** skrip 7a690ebae94df649c4dfb5bd31c2b804c155b14b; tes 6cc88be9f82b1dfd24fa939461b2e5ca447c1b38.
 
 **Verifikasi:** workflow NLP-Chat checks run 46802544573 pada commit 6cc88be9f82b1dfd24fa939461b2e5ca447c1b38 berstatus SUCCESS; Validate lexicon dan Run unit tests berhasil.
+
+
+## Koreksi status dan catatan historis (2 Desember 2026)
+
+Catatan pelaksanaan lama di atas merekam keadaan pada saat masing-masing langkah dilakukan. Pernyataan seperti “masih menunggu CI”, “belum dihapus”, atau alur lama yang masih menyebut Lexical Analyzer/Response Generator adalah snapshot historis dan **bukan status saat ini**. Status terkini ditentukan oleh bagian STATUS OTORITATIF, tabel keputusan, catatan migrasi terbaru, dan bukti berikut:
+
+- Lexical Analyzer: sudah digabung ke Morphological Analyzer, file dan tes terpisah sudah dihapus.
+- Response Generator: sudah dipindahkan sepenuhnya ke Answer Tool, file dan tes terpisah sudah dihapus.
+- Semantic Frame v2: file dan tes sudah dihapus. CI setelah penghapusan tercatat lulus pada riwayat percakapan pengguna.
+- Chatbot: pemuatan kamus satu kali dari record kanonis dan proyeksi record yang sama sudah diterapkan; CI run 46801147551 sukses.
+- Intent Recognition: penyederhanaan selesai; CI run 46801733849 sukses (449 tes).
+- Validasi dataset: tanggung jawab struktur didelegasikan ke Dictionary Loader; CI run 46802595308 pada HEAD checklist sebelumnya sukses.
+- Dataset `data/kamus.json` tidak diubah.
+
+Tidak ada kewajiban untuk mengulang pemeriksaan atau CI dari item-item tersebut. Pengujian akhir Tahap 5 nanti adalah satu kali pengujian integrasi sistem setelah sisa implementasi Tahap 4 selesai, bukan pengulangan audit per komponen.
