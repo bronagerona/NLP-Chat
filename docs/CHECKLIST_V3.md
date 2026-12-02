@@ -258,3 +258,14 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Pencarian kode GitHub berdasarkan nama pemanggilan tidak mengembalikan hasil yang dapat dipakai, sehingga bukti pemanggil dibatasi pada jalur Parser yang diperiksa langsung. Tes unit masing-masing tersedia, tetapi tidak dijalankan dalam sesi audit ini.
 - Belum ada perubahan kode runtime dan belum ada penghapusan. Sub-tahap 1.2 tetap terbuka sampai modul lain dalam inventarisasi selesai ditelusuri.
 
+
+
+**Catatan penelusuran sub-tahap 1.2 — Dictionary Loader v2 (branch `main`):**
+
+- `main.py` mengimpor `muat_record_kamus` dari `src.dictionary_loader_v2` dan menggunakan `proyeksi_lemma_pos()` untuk menyediakan kontrak lemma→POS bagi pipeline lama.
+- `src/chatbot.py` memanggil `muat_record_kamus()` dan `muat_kamus()` secara terpisah saat inisialisasi. Karena `muat_kamus()` di `main.py` sendiri memanggil `muat_record_kamus()`, file kamus dibaca dua kali pada inisialisasi Chatbot.
+- Loader memiliki fungsi unik: membaca JSON kanonis, memvalidasi struktur `entries`, memastikan setiap record tepat memiliki `lemma`, `pos`, dan `makna`, memeriksa duplikasi key/lemma dan kategori POS, serta menyediakan akses record dan proyeksi lemma→POS. Ini bukan fungsi analisis leksikal/morfologi dan tidak boleh dipindahkan ke kedua analyzer tersebut.
+- Loader juga memiliki jalur kompatibilitas format lama. Keberadaannya dicatat sebagai mekanisme transisi yang perlu dievaluasi saat audit tes dan data, bukan sebagai alasan mengubah format kamus kanonis.
+- Pencarian kode GitHub untuk nama fungsi loader tidak mengembalikan hasil yang dapat dipakai. Bukti pemakaian yang terkonfirmasi adalah impor eksplisit di `main.py` dan pemanggilan melalui `src/chatbot.py`. Cakupan pemanggil di seluruh repository belum dianggap terbukti lengkap.
+- **Putusan audit:** Dictionary Loader v2 **DIPERTAHANKAN** sebagai satu-satunya pemilik pemuatan dan validasi kamus. Pada tahap implementasi, sederhanakan inisialisasi Chatbot agar record kamus dimuat sekali lalu proyeksi lemma→POS dibentuk dari record yang sama; jangan membaca file dua kali.
+- Kode runtime belum diubah. Tes dan CI belum dijalankan pada sesi audit ini. Putusan ini hanya mencatat tanggung jawab modul dan masalah pembacaan ganda; belum mengizinkan penghapusan atau perubahan data kamus.
