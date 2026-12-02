@@ -16,6 +16,7 @@ class ChatbotPipelineTests(unittest.TestCase):
             "src/semantic_interpreter.py",
             "src/intent_recognition.py",
             "src/dialog_manager.py",
+            "src/answer_tool.py",
             "src/response_generator.py",
         )
         modul_terlarang = {"knowledge_base", "knowledge_retrieval"}
@@ -117,6 +118,38 @@ class ChatbotPipelineTests(unittest.TestCase):
         bot.kirim("Terima kasih")
         hasil = bot.kirim("Kenapa?")
         self.assertNotIn("terkait makan", hasil["respons"])
+
+    def test_jawaban_lokasi_dibentuk_dari_fakta_percakapan_lintas_giliran(self):
+        bot = Chatbot()
+        pernyataan = bot.kirim("Aku tidur di rumah.")
+        self.assertEqual(pernyataan["semantik"], "lengkap")
+        self.assertEqual(len(bot.konteks["fakta"]), 1)
+        self.assertEqual(
+            bot.konteks["fakta"][0]["provenance"]["speaker_id"], "pengguna"
+        )
+
+        pertanyaan = bot.kirim("Di mana aku tidur?")
+        self.assertEqual(pertanyaan["intent"], "pertanyaan")
+        self.assertEqual(pertanyaan["status"], "dihasilkan")
+        self.assertEqual(pertanyaan["respons"], "Di rumah.")
+        self.assertEqual(pertanyaan["jawaban"]["status"], "jawaban_lengkap")
+        self.assertEqual(pertanyaan["jawaban"]["evidence"][0]["fact_id"], "turn-1")
+        self.assertEqual(
+            pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"], ["di", "rumah"]
+        )
+
+    def test_pertanyaan_tanpa_fakta_tetap_menyatakan_informasi_tidak_tersedia(self):
+        hasil = Chatbot().kirim("Di mana aku tidur?")
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["jawaban"]["proposition"])
+        self.assertIn("belum tersedia", hasil["respons"].lower())
+
+    def test_fakta_dengan_predikat_berbeda_tidak_dipakai_untuk_menjawab(self):
+        bot = Chatbot()
+        bot.kirim("Aku makan di rumah.")
+        hasil = bot.kirim("Di mana aku tidur?")
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["jawaban"]["proposition"])
 
     def test_pertanyaan_lengkap_menyebut_target_dan_topik_tanpa_mengarang(self):
         hasil = Chatbot().kirim("Mengapa kamu tidur?")
