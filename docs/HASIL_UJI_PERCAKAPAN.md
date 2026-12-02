@@ -397,3 +397,48 @@ Kamu:
 
 **Kesimpulan:** AT-07 dinyatakan **lulus** untuk pola `S-P-Pel` dengan verba modal yang diuji. Pengujian berikutnya adalah AT-08 — variasi urutan kata.
 
+
+
+## AT-08 — Variasi urutan kata pada pertanyaan waktu
+
+**Tanggal:** 2026-12-02  
+**Status:** [R] — perbaikan kode dan CI lulus; menunggu retest interaktif.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: aku datang besok
+Sistem: Aku datang besok.
+Kamu: kapan aku datang?
+Sistem: Besok.
+Kamu: aku datang kapan?
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu:
+```
+
+### Evaluasi dan diagnosis
+
+- Pertanyaan “Kapan aku datang?” menggunakan pola K-S-P dan sudah lulus pada AT-06.
+- Pertanyaan “Aku datang kapan?” menggunakan pola S-P-K dan gagal dikenali.
+- Pemeriksaan Parser menunjukkan pengenalan pertanyaan waktu hanya tersedia untuk kata tanya `kapan` di awal. Jalur keterangan akhir tidak menerima kata tanya sebagai unsur K.
+- Komponen pemilik kegagalan adalah Parser. Target semantik waktu dan pengambilan slot waktu pada Semantic Interpreter dan Answer Tool sudah tersedia.
+
+### Perbaikan dan regression test
+
+- Parser ditambah pengenalan pola S-P-K dengan kata tanya `kapan` di akhir.
+- Unsur S, P, dan K dipetakan sehingga Semantic Interpreter tetap menghasilkan target pertanyaan `waktu`.
+- Regression test ditambahkan pada `tests/test_parser.py` dan `tests/test_semantic_interpreter.py`.
+- Tes integrasi Chatbot ditambahkan untuk memastikan fakta “Aku datang besok.” diikuti “Aku datang kapan?” menghasilkan “Besok.” dari slot fakta waktu.
+- Assertion lama pada tes fakta deklaratif di `tests/test_chatbot.py` dikoreksi: pernyataan deklaratif memang tidak memiliki hasil jawaban pertanyaan (`jawaban` bernilai `None`).
+- Tidak ada perubahan kamus, Answer Tool, template dialog, bank jawaban, atau jalur jawaban khusus.
+
+### Validasi otomatis
+
+CI seluruh tahap sukses pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, workflow run [46857716131](https://github.com/bronagerona/NLP-Chat/actions/runs/46857716131):
+- Validasi kamus: sukses.
+- Unit test: sukses.
+- Replay evaluasi Answer Tool: sukses.
+
+### Langkah berikutnya
+
+Lakukan retest interaktif di Termux dengan fakta “aku datang besok” lalu pertanyaan “aku datang kapan?”. AT-08 baru dapat ditandai lulus setelah transkrip aktual membuktikan jawaban “Besok.”.
