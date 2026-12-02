@@ -82,6 +82,15 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
                 self.assertEqual(hasil["pos"], pos)
                 self.assertEqual(hasil["jenis"], "kata_berimbuhan")
 
+    def test_seluruh_bentuk_turunan_terdaftar_dikenali_tepat(self):
+        self.assertEqual(len(self.kamus.turunan), 617)
+        for bentuk, data in self.kamus.turunan.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], data["lemma"])
+                self.assertEqual(hasil["pos"], data["pos"])
+                self.assertEqual(hasil["status"], "ditemukan")
+
     def test_beberapa_bentuk_turunan_tidak_menjadi_entri_kamus(self):
         bentuk_turunan = (
             "membaca", "menulis", "bermain", "mengikuti",
