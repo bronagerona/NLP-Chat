@@ -3411,17 +3411,19 @@
         {
           "bentuk": "perawatan",
           "imbuhan": [
-            "per-",
+            "peN-",
             "-an"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "peN- beralomorf pe- di depan dasar berawal /r/, disertai sufiks -an; membentuk nomina proses atau hasil perawatan."
         },
         {
           "bentuk": "perawat",
           "imbuhan": [
-            "per-"
+            "peN-"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "peN- beralomorf pe- di depan dasar berawal /r/; membentuk nomina pelaku."
         }
       ]
     },
@@ -3601,9 +3603,10 @@
         {
           "bentuk": "pelipat",
           "imbuhan": [
-            "pe-"
+            "peN-"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "peN- beralomorf pe- di depan dasar berawal /l/; membentuk nomina pelaku atau alat."
         }
       ]
     },
