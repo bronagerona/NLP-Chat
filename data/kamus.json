@@ -711,6 +711,11 @@
       "makna": "Kata yang menyatakan bahwa suatu keadaan atau tindakan tetap berlangsung."
     },
     {
+      "lemma": "sedang",
+      "pos": "adverbia",
+      "makna": "Kata yang menandai bahwa suatu tindakan atau proses sedang berlangsung pada waktu yang dirujuk."
+    },
+    {
       "lemma": "sangat",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan tingkat atau kadar yang tinggi."
