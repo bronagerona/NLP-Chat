@@ -1,12 +1,67 @@
 import unittest
 
-from src.response_generator import buat_respons
+from src.response_generator import buat_respons, realisasikan_jawaban
 
 
 class TestResponseGenerator(unittest.TestCase):
     def hasil(self, intent="unknown"):
         bukti = ["halo"] if intent == "sapaan" else []
         return {"status": "unknown", "intent": intent, "bukti": bukti, "alasan": "test"}
+
+    def test_realisasi_jawaban_lokasi_diambil_dari_nilai_proposisi(self):
+        hasil = realisasikan_jawaban({
+            "status": "jawaban_lengkap",
+            "proposition": {
+                "jenis": "jawaban", "relasi": "lokasi",
+                "predikat": {"lemma": ["tidur"]},
+                "nilai": {"jenis": "tempat", "lemma": ["di", "rumah"], "kata": ["di", "rumah"]},
+            },
+            "evidence": [{"fact_id": "turn-1", "provenance": {"source": "klaim_pengguna"}}],
+            "reason": None,
+        })
+        self.assertEqual(hasil["respons"], "Di rumah.")
+        self.assertEqual(hasil["fungsi_ujaran"], "jawaban")
+        self.assertEqual(hasil["evidence"][0]["fact_id"], "turn-1")
+
+    def test_realisasi_jawaban_objek_tidak_menambah_predikat(self):
+        hasil = realisasikan_jawaban({
+            "status": "jawaban_lengkap",
+            "proposition": {
+                "jenis": "jawaban", "relasi": "objek",
+                "predikat": {"lemma": ["makan"]},
+                "nilai": {"lemma": ["nasi"], "kata": ["nasi"]},
+            },
+            "evidence": [],
+        })
+        self.assertEqual(hasil["respons"], "Nasi.")
+        self.assertNotIn("makan", hasil["respons"].lower())
+
+    def test_hasil_nonjawaban_hanya_metadata_tanpa_ujaran(self):
+        for status in ("informasi_tidak_tersedia", "perlu_klarifikasi", "belum_dipahami"):
+            hasil = realisasikan_jawaban({
+                "status": status, "proposition": None,
+                "evidence": [], "reason": "fakta_tidak_cukup",
+            })
+            self.assertEqual(hasil["status"], status)
+            self.assertIsNone(hasil["respons"])
+            self.assertIsNone(hasil["fungsi_ujaran"])
+
+    def test_realisasi_jawaban_menolak_proposisi_tidak_valid(self):
+        with self.assertRaises(ValueError):
+            realisasikan_jawaban({
+                "status": "jawaban_lengkap",
+                "proposition": {"jenis": "pernyataan", "nilai": {"kata": ["rumah"]}},
+                "evidence": [],
+            })
+
+    def test_realisasi_jawaban_tidak_mengarang_jika_nilai_kosong(self):
+        hasil = realisasikan_jawaban({
+            "status": "jawaban_lengkap",
+            "proposition": {"jenis": "jawaban", "relasi": "lokasi", "nilai": None},
+            "evidence": [],
+        })
+        self.assertEqual(hasil["status"], "gagal_realisasi")
+        self.assertIsNone(hasil["respons"])
 
     def test_sapaan_pembuka(self):
         hasil = buat_respons(self.hasil("sapaan"))
