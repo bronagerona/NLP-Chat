@@ -110,6 +110,14 @@ class ChatbotPipelineTests(unittest.TestCase):
                 self.assertEqual(hasil_berimbuhan["semantik"], "lengkap")
                 self.assertEqual(hasil_dasar["respons"], hasil_berimbuhan["respons"])
 
+    def test_kalimat_dengan_kemudian_dipahami_dan_direalisasikan(self):
+        bot = Chatbot()
+        hasil = bot.kirim("Saya makan nasi kemudian saya mandi.")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Saya makan nasi kemudian saya mandi.")
+
     def test_rujukan_pronominal_dipakai_dalam_respons_lanjutan(self):
         bot = Chatbot()
         bot.kirim("Anak makan.")
