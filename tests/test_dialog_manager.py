@@ -40,7 +40,7 @@ class TestDialogManager(unittest.TestCase):
         self.assertEqual(fakta[0]["fact_id"], "turn-1")
         self.assertEqual(fakta[0]["proposition"]["predicate"]["lemma"], ["tidur"])
         self.assertEqual(fakta[0]["proposition"]["adjuncts"][0]["relation"], "lokasi")
-        self.assertEqual(fakta[0]["provenance"]["source"], "klaim_pengguna")
+        self.assertEqual(fakta[0]["provenance"]["source"], "klaim_pembicara")
 
     def test_tidak_menyimpan_pertanyaan_perintah_negasi_atau_frame_parsial(self):
         konteks = konteks_baru()
@@ -55,6 +55,47 @@ class TestDialogManager(unittest.TestCase):
             hasil = kelola_dialog(konteks, "uji " + str(index), sem)
             konteks = hasil["konteks"]
             self.assertEqual(hasil["fakta_tersedia"], [])
+
+    def test_menyimpan_pronomina_orang_pertama_dengan_identitas_pembicara(self):
+        hasil = kelola_dialog(konteks_baru(), "Aku tidur di rumah.", {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pernyataan",
+                "pelaku": {
+                    "jenis": "rujukan_pronominal",
+                    "lemma": ["aku"],
+                    "kata": ["Aku"],
+                    "status_rujukan": "belum_ditentukan",
+                },
+                "predikat": {"lemma": ["tidur"], "polaritas": "positif", "negasi": []},
+                "objek": None,
+                "pelengkap": None,
+                "keterangan": [],
+            },
+        }, speaker_id="pemain-1")
+        fakta = hasil["fakta_tersedia"]
+        self.assertEqual(len(fakta), 1)
+        self.assertEqual(fakta[0]["provenance"]["speaker_id"], "pemain-1")
+        self.assertEqual(fakta[0]["proposition"]["subject"]["lemma"], ["aku"])
+
+    def test_pronomina_orang_ketiga_tetap_ditolak_jika_belum_terselesaikan(self):
+        hasil = kelola_dialog(konteks_baru(), "Dia tidur.", {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pernyataan",
+                "pelaku": {
+                    "jenis": "rujukan_pronominal",
+                    "lemma": ["dia"],
+                    "kata": ["Dia"],
+                    "status_rujukan": "belum_ditentukan",
+                },
+                "predikat": {"lemma": ["tidur"], "polaritas": "positif", "negasi": []},
+                "objek": None,
+                "pelengkap": None,
+                "keterangan": [],
+            },
+        }, speaker_id="pemain-1")
+        self.assertEqual(hasil["fakta_tersedia"], [])
 
     def test_tidak_menyimpan_pronomina_yang_belum_terselesaikan(self):
         hasil = kelola_dialog(konteks_baru(), "Dia tidur.", {
