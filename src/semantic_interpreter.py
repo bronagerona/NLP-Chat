@@ -8,7 +8,7 @@ _NEGASI_NON_LARANGAN = {"tidak", "tak", "belum", "bukan"}
 _PENANDA_ASPEK = {"sedang", "sudah", "masih", "pernah"}
 _KATA_WAKTU = {
     "sekarang", "kemarin", "besok", "nanti", "tadi", "dulu", "kapan",
-    "kemudian", "segera", "selalu", "sering", "jarang", "bila",
+    "segera", "selalu", "sering", "jarang", "bila",
 }
 
 
