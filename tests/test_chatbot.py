@@ -168,6 +168,24 @@ class ChatbotPipelineTests(unittest.TestCase):
             pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"], ["di", "rumah"]
         )
 
+    def test_engkau_diikat_ke_lawan_bicara_dan_faktanya_dapat_dijawab(self):
+        bot = Chatbot()
+        pernyataan = bot.kirim("Engkau makan nasi.", addressee_id="sistem")
+        self.assertEqual(pernyataan["parser"], "cocok")
+        self.assertEqual(pernyataan["semantik"], "lengkap")
+        self.assertEqual(len(bot.konteks["fakta"]), 1)
+        self.assertEqual(
+            bot.konteks["fakta"][0]["proposition"]["subject"]["participant_id"],
+            "sistem",
+        )
+
+        pertanyaan = bot.kirim("Engkau makan apa?", addressee_id="sistem")
+        self.assertEqual(pertanyaan["parser"], "cocok")
+        self.assertEqual(pertanyaan["semantik"], "lengkap")
+        self.assertEqual(pertanyaan["status"], "dihasilkan")
+        self.assertEqual(pertanyaan["respons"], "Nasi.")
+        self.assertEqual(pertanyaan["jawaban"]["evidence"][0]["fact_id"], "turn-1")
+
     def test_fakta_aku_tidak_dipindahkan_ke_kamu(self):
         bot = Chatbot()
         pernyataan = bot.kirim("Aku tidur di rumah.")
