@@ -553,6 +553,13 @@ class ChatInterfaceTests(unittest.TestCase):
                 self.assertIn(isi, hasil["respons"])
 
 
+    def test_klausa_syarat_di_belakang_direalisasikan_dari_frame_semantik(self):
+        hasil = Chatbot().kirim("Aku percaya kamu kalau kau makan nasi.")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "diterima")
+        self.assertEqual(hasil["respons"], "Kalau kau makan nasi, aku percaya kamu.")
+
 if __name__ == "__main__":
     unittest.main()
 
