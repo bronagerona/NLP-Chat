@@ -2152,3 +2152,18 @@ Kamu: aku minum air
 Sistem: Aku minum air.
 ```
 Penilaian: **pernyataan aktivitas sederhana diterima dan direalisasikan** pada proses baru. Ini menambah bukti positif untuk pernyataan dengan predikat berbeda dari contoh makan/tidur sebelumnya. Hasil ini hanya membuktikan penerimaan dan realisasi ujaran tersebut; belum menguji pemahaman pertanyaan lanjutan, konteks fakta minum, atau ragam pernyataan lain. Tidak ada status internal per lapisan yang dapat disimpulkan dari keluaran CLI.
+
+
+### Tambahan transcript interaktif — pertanyaan objek setelah pernyataan minum (2026-12-02)
+Melanjutkan proses Termux baru yang sama:
+```text
+Kamu: aku minum air
+Sistem: Aku minum air.
+Kamu: apa yang aku minum?
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+```
+Penilaian:
+- Pernyataan `aku minum air` diterima dan direalisasikan.
+- Pertanyaan `apa yang aku minum?` tidak dijawab dengan objek `air`; sistem mengeluarkan klarifikasi generik tentang pelaku dan tindakan/keadaan.
+- Ini menunjukkan pertanyaan objek setelah pernyataan yang sama belum berhasil dipahami/dijawab pada uji interaktif ini. Belum dapat dipastikan apakah kegagalan berasal dari tokenisasi, Parser, semantik pertanyaan, pengambilan fakta konteks, atau realisasi Answer Tool karena CLI tidak menampilkan status tiap lapisan.
+- Tidak ada klaim bahwa fakta minum hilang; pengujian hanya menunjukkan bentuk pertanyaan objek ini gagal menghasilkan jawaban.
