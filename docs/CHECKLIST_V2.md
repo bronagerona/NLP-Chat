@@ -674,12 +674,41 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
     - Kriteria: input, respons/null, status lapisan, konteks, ID skenario, giliran, commit, CI, dan metadata perangkat dicatat; hasil tidak dipoles menjadi dialog ideal.
   - Kriteria induk: uji mencakup beberapa sesi dan pergantian konteks; dialog yang dihasilkan berasal dari pipeline NLP-Chat; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
 - [x] 8.4 Rekam dan klasifikasikan kegagalan percakapan dari hasil uji Termux. Klasifikasi perilaku telah dicatat pada bagian “Klasifikasi kegagalan percakapan interaktif — 8.4” di REKAP_PENGUJIAN_V2.md.
-  - Kategori yang dicatat: normalisasi bentuk/ejaan; penanganan unknown dan klarifikasi spesifik; pemahaman permintaan; variasi susunan pertanyaan lokasi; pertanyaan objek; fragmen klarifikasi; konsistensi sapaan; realisasi respons sosial; dan kecenderungan pengulangan respons pernyataan.
+  - Kategori yang dicatat: normalisasi bentuk/ejaan; penanganan unknown dan klarifikasi spesifik; pemahaman permintaan; variasi susunan pertanyaan lokasi; pertanyaan objek; fragmen klarifikasi; cakupan sapaan pembuka (sapaan hanya dikenali pada giliran pertama; bukan bukti inkonsistensi antarproses); realisasi respons sosial; dan kecenderungan pengulangan respons pernyataan.
   - Hasil positif yang relevan juga dipertahankan: jawaban fakta lokasi dan kesinambungan lintas topik pada pola yang diuji, abstention untuk alasan yang tidak tersedia, reset konteks, isolasi antarproses untuk fakta lokasi, serta penerimaan pernyataan aktivitas.
   - Batas analisis: keluaran CLI tidak menyediakan trace/status tiap lapisan. Tidak ada temuan yang diatribusikan secara spekulatif ke Tokenizer, Morphology, Parser, Semantic Interpreter, Dialog Manager, atau Answer Tool. Akar penyebab teknis menjadi pekerjaan terarah pada 8.5.
   - Kriteria klasifikasi tingkat perilaku terpenuhi; butir pengujian interaktif 8.3 tetap terbuka dan belum dinyatakan lulus.
-- [ ] 8.5 Ubah temuan uji menjadi regresi dan perbaikan terurut di GitHub.
-  - Kriteria: setiap perbaikan memiliki butir checklist dan kriteria penerimaan sebelum implementasi; perubahan dilakukan di GitHub, diverifikasi GitHub Actions, lalu diuji ulang secara interaktif di Termux.
+- [ ] 8.5 Ubah temuan uji menjadi regresi dan perbaikan terurut di GitHub. Rencana dan kriteria penerimaan awal telah dicatat pada bagian “Rencana regresi dan perbaikan terurut — 8.5” di REKAP_PENGUJIAN_V2.md. Butir induk tetap terbuka sampai implementasi dan verifikasi selesai.
+  - [ ] 8.5.1 Prioritas 1 — dukung pertanyaan objek dengan konstruksi “apa yang + S + P”.
+    - Regresi positif: “Aku minum air.” lalu “Apa yang aku minum?” menghasilkan frame target objek dan jawaban “Air.” yang didukung evidence fakta sesi.
+    - Regresi kompatibilitas: pola lama “Kamu baca apa?” tetap dikenali.
+    - Kontrol negatif/batas: tanpa fakta cocok tidak mengarang objek; subjek/predikat ambigu tetap abstain atau klarifikasi; fakta milik peserta/predikat lain tidak boleh dipilih.
+    - Kriteria: Parser, Semantic Interpreter, Dialog Manager, dan Answer Tool masing-masing menunjukkan struktur/status yang tepat; evidence jawaban cocok dengan fakta.
+  - [ ] 8.5.2 Prioritas 2 — samakan pemahaman variasi susunan pertanyaan lokasi.
+    - Regresi positif: “Di mana aku tidur?” dan “Aku tidur di mana?” menghasilkan target lokasi serta subjek/predikat ekuivalen.
+    - Kontrol negatif: tanpa fakta lokasi abstain; fakta subjek/predikat lain tidak boleh dipilih.
+    - Kriteria: kedua susunan menghasilkan jawaban yang sama hanya jika didukung fakta yang cocok.
+  - [ ] 8.5.3 Prioritas 3 — perbaiki pemahaman permintaan/perintah berpenanda kesantunan.
+    - Regresi positif: “Tolong baca buku!” menghasilkan frame permintaan dengan predikat dan objek yang benar.
+    - Kontrol: “Baca buku!”, larangan, permohonan, dan deklaratif tidak tertukar; sistem tidak mengklaim tindakan dunia nyata telah dijalankan.
+    - Kriteria: status Parser, frame Semantic Interpreter, fungsi ujaran, dan keluaran Answer Tool konsisten; tanpa template.
+  - [ ] 8.5.4 Prioritas 4 — dukung fragmen sebagai jawaban klarifikasi hanya ketika slot terkait terbuka.
+    - Regresi positif: setelah sistem meminta slot objek dan pengguna menjawab “sayur”, slot yang tepat terisi jika konteksnya tunggal dan jelas.
+    - Kontrol negatif: fragmen tanpa slot terbuka atau dengan beberapa kandidat tidak mengubah fakta/referen secara acak.
+    - Kriteria: slot klarifikasi, referen, dan fakta sebelum/sesudah giliran dapat diperiksa.
+  - [ ] 8.5.5 Prioritas 5 — buat diagnostik unknown/klarifikasi lebih spesifik.
+    - Regresi positif: token unknown seperti “mayur” ditandai pada unsur yang tepat dan klarifikasi menunjuk kekurangan yang terdeteksi.
+    - Kontrol: kata dikenal “sayur” tidak salah ditandai unknown; gloss kamus tidak menjadi sumber token.
+    - Kriteria: bukti unknown dapat ditelusuri; kamus 550 lema tidak berubah.
+  - [ ] 8.5.6 Prioritas 6 — tangani realisasi respons sosial tanpa dialog template.
+    - Regresi positif: fungsi sosial yang dikenali tidak menampilkan metadata internal sebagai ujaran.
+    - Kontrol: jangan menambahkan balasan siap pakai seperti “sama-sama”, bank dialog, atau pemetaan intent-ke-kalimat; jika konteks tidak cukup, status non-jawaban tetap aman.
+    - Kriteria: keluaran pengguna tidak membocorkan metadata; respons dinamis hanya bila didukung makna/konteks.
+  - [ ] 8.5.7 Prioritas 7 — tingkatkan respons terhadap pernyataan tanpa sekadar mengulang input.
+    - Regresi positif: respons dinilai relevan, setia pada frame, wajar, dan grounded pada konteks.
+    - Kontrol negatif: tidak menambah fakta/pertanyaan atau balasan karakter yang tidak didukung.
+    - Kriteria: evaluasi kualitatif menilai isi dan konteks, bukan hanya keberadaan string.
+  - Aturan pelaksanaan: kerjakan berurutan dari 8.5.1; setiap paket menambahkan tes sebelum perubahan runtime, memeriksa status antar-lapisan, menjalankan CI pada commit tepat, lalu uji ulang Termux. Jangan mengubah kamus, KB/Retrieval, atau arsitektur Answer Tool tanpa kebutuhan terbukti dan persetujuan.
 - [ ] 8.7 Evaluasi kesiapan percakapan untuk simulasi karakter setelah Answer Tool tersedia.
   - Kriteria: laporan memuat skenario yang berhasil/gagal/parsial, kemampuan menjawab alami, kesinambungan dialog, kesesuaian respons terhadap konteks, grounding fakta, batas kemampuan, serta bukti CI dan uji interaktif; respons teknis/klarifikasi/abstention tidak dihitung sebagai jawaban karakter; tidak ada klaim siap hanya berdasarkan percakapan singkat.
 
