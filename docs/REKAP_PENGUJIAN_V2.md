@@ -2167,3 +2167,12 @@ Penilaian:
 - Pertanyaan `apa yang aku minum?` tidak dijawab dengan objek `air`; sistem mengeluarkan klarifikasi generik tentang pelaku dan tindakan/keadaan.
 - Ini menunjukkan pertanyaan objek setelah pernyataan yang sama belum berhasil dipahami/dijawab pada uji interaktif ini. Belum dapat dipastikan apakah kegagalan berasal dari tokenisasi, Parser, semantik pertanyaan, pengambilan fakta konteks, atau realisasi Answer Tool karena CLI tidak menampilkan status tiap lapisan.
 - Tidak ada klaim bahwa fakta minum hilang; pengujian hanya menunjukkan bentuk pertanyaan objek ini gagal menghasilkan jawaban.
+
+
+### Tambahan transcript interaktif — respons terima kasih pada proses baru (2026-12-02)
+Melanjutkan proses Termux baru yang sama setelah pengujian pertanyaan objek:
+```text
+Kamu: terima kasih
+Sistem: [fungsi ujaran dikenali: ungkapan_terima_kasih]
+```
+Penilaian: **pengenalan fungsi ujaran terima kasih kembali berhasil, tetapi realisasi respons sosial tetap gagal**. Keluaran masih berupa metadata internal, bukan balasan percakapan alami. Hasil ini mengulang temuan pada sesi interaktif sebelumnya; bukan keberhasilan dialog sosial. Penyebab lapisan realisasi belum dapat ditentukan dari keluaran CLI.
