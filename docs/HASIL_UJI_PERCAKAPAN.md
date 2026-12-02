@@ -1021,7 +1021,7 @@ Kamu:
 **Tanggal:** 2026-12-02  
 **Fokus:** Memahami konstruksi larangan tanpa tanda seru, interjeksi pembuka, dan frasa preposisional tujuan.  
 **Status uji interaktif:** Gagal pada transkrip awal; menunggu retest setelah perbaikan.  
-**Status CI:** Menunggu hasil workflow pada commit akhir.
+**Status CI:** Sukses pada commit kode/tes `857c41b59812a1d22e9fb0cdfaa78f59a64e1106` (workflow run `46884788531`). Validasi kamus, seluruh unit test, dan replay Answer Tool evaluation corpus berhasil.
 
 ### Transkrip aktual sebelum perbaikan
 
@@ -1056,3 +1056,14 @@ Kamu:
 ### Batas evaluasi
 
 Perbaikan ini menargetkan larangan dengan penanda `jangan`, interjeksi pembuka, dan keterangan tujuan. Uji interaktif ulang diperlukan untuk memastikan perilaku di Termux. Ini belum membuktikan seluruh variasi perintah atau interjeksi.
+
+
+### Validasi CI
+
+Workflow run `46884788531` selesai dengan status **completed/success** pada commit `857c41b59812a1d22e9fb0cdfaa78f59a64e1106`: https://github.com/bronagerona/NLP-Chat/actions/runs/46884788531.
+
+- Validasi kamus: sukses.
+- Unit tests: sukses.
+- Replay Answer Tool evaluation corpus: sukses.
+
+**Retest interaktif Termux:** Menunggu hasil pengguna.
