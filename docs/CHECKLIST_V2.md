@@ -687,7 +687,8 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
     - Uji Termux sesi baru: “Aku minum air.” → “Apa yang aku minum?” menghasilkan “Air.”; lulus end-to-end.
     - Uji kompatibilitas “Kamu baca buku” → “Kamu baca apa?” semula abstain. Akar penyebab terverifikasi: CLI tidak mengirim addressee_id sehingga pronomina “kamu” tidak terikat dan klaim tidak disimpan. CLI kini mengirim addressee_id="sistem"; tes integrasi CLI ditambahkan pada ChatInterfaceParticipantTests.
     - Commit CLI: e04199438ce32ea118e853f07d46c9de28bec630. Commit tes integrasi: 052f2854e250127f7fd17af3c3f558ceb5196a08; CI sedang diverifikasi.
-    - **Masih terbuka:** CI commit tes integrasi harus completed/success dan uji ulang Termux perlu mengonfirmasi kedua pasangan pertanyaan sebelum mencentang.
+    - Uji ulang Termux 2026-12-02 berhasil untuk kedua pasangan dalam satu sesi: “kamu baca buku” → “kamu baca apa?” menghasilkan “Buku.”; “aku minum air” → “apa yang aku minum?” menghasilkan “Air.”. Pengikatan pronomina dan pertanyaan objek terbukti end-to-end.
+    - **Masih terbuka hanya untuk verifikasi CI:** run commit tes integrasi `052f2854e250127f7fd17af3c3f558ceb5196a08` dan CI dokumentasi terbaru masih `in_progress` saat pemeriksaan. Jangan centang sampai run kode tepat selesai `success`.
     - Kriteria akhir tetap: Parser, Semantic Interpreter, Dialog Manager, dan Answer Tool menunjukkan struktur/status yang tepat; evidence jawaban cocok dengan fakta; tanpa fakta tidak mengarang; pola lama tetap lulus.
   - [ ] 8.5.2 Prioritas 2 — samakan pemahaman variasi susunan pertanyaan lokasi.
     - Regresi positif: “Di mana aku tidur?” dan “Aku tidur di mana?” menghasilkan target lokasi serta subjek/predikat ekuivalen.
