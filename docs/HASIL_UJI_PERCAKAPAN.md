@@ -344,7 +344,7 @@ Kamu:
 ## AT-07 — Pertanyaan pelengkap pada verba modal
 
 **Tanggal:** 2026-12-02  
-**Status:** Perbaikan kode selesai; menunggu retest interaktif.
+**Status:** Lulus untuk pola pelengkap verba modal yang diuji.
 
 **Transkrip aktual Termux sebelum perbaikan:**
 
@@ -385,8 +385,15 @@ Sistem: Makan.
 Kamu: reset
 Sistem: Konteks percakapan sudah direset.
 Kamu: aku ingin apa?
-Sistem: [informasi pelengkap belum tersedia; sistem harus abstain]
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan pelengkap terkait ingin; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu:
 ```
 
-Transkrip di atas adalah target pengujian, bukan hasil aktual. AT-07 belum dinyatakan lulus sampai retest Termux berhasil.
+**Evaluasi retest interaktif Termux 2026-12-02:**
+
+- Pertanyaan mengambil nilai pelengkap verbal `makan` dari fakta sebelumnya dan menghasilkan jawaban `Makan.`.
+- Setelah reset, fakta dihapus dari konteks dan sistem abstain dengan target `pelengkap` terkait predikat `ingin`.
+- Tidak ada informasi yang dikarang ketika fakta tidak tersedia.
+
+**Kesimpulan:** AT-07 dinyatakan **lulus** untuk pola `S-P-Pel` dengan verba modal yang diuji. Pengujian berikutnya adalah AT-08 — variasi urutan kata.
 
