@@ -1185,11 +1185,11 @@
       "turunan": {
         "mengembalikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dikembalikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pengembalian": {
           "pos": "nomina",
@@ -3046,11 +3046,11 @@
         },
         "mendatangkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "didatangkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kedatangan": {
           "pos": "nomina",
@@ -3073,11 +3073,11 @@
       "turunan": {
         "memulangkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dipulangkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "berpulang": {
           "pos": "verba",
@@ -3108,11 +3108,11 @@
         },
         "menidurkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "ditidurkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3147,11 +3147,11 @@
         },
         "membangunkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibangunkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3170,11 +3170,11 @@
         },
         "mendudukkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "didudukkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kedudukan": {
           "pos": "nomina",
@@ -3205,11 +3205,11 @@
         },
         "menjalankan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dijalankan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "perjalanan": {
           "pos": "nomina",
@@ -3232,11 +3232,11 @@
         },
         "melarikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dilarikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pelari": {
           "pos": "nomina",
@@ -3275,11 +3275,11 @@
         },
         "memperlihatkan": {
           "pos": "verba",
-          "pola": "memper--kan"
+          "pola": "memper-kan"
         },
         "diperlihatkan": {
           "pos": "verba",
-          "pola": "diper--kan"
+          "pola": "diper-kan"
         }
       }
     },
@@ -3310,11 +3310,11 @@
         },
         "mendengarkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "didengarkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3329,11 +3329,11 @@
         },
         "membicarakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibicarakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pembicara": {
           "pos": "nomina",
@@ -3395,7 +3395,7 @@
         },
         "dibacakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3418,11 +3418,11 @@
         },
         "menuliskan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dituliskan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "tertulis": {
           "pos": "verba",
@@ -3430,7 +3430,7 @@
         },
         "tertuliskan": {
           "pos": "verba",
-          "pola": "ter--kan"
+          "pola": "ter-kan"
         }
       }
     },
@@ -3441,11 +3441,11 @@
       "turunan": {
         "dimainkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "memainkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "mainan": {
           "pos": "nomina",
@@ -3511,11 +3511,11 @@
         },
         "mengenalkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dikenalkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3526,11 +3526,11 @@
       "turunan": {
         "menginginkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diinginkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "keinginan": {
           "pos": "nomina",
@@ -3677,11 +3677,11 @@
         },
         "membelikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibelikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3712,11 +3712,11 @@
         },
         "menjualkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dijualkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3747,11 +3747,11 @@
         },
         "membayarkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibayarkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3778,11 +3778,11 @@
         },
         "memberikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diberikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3813,11 +3813,11 @@
         },
         "mengambilkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diambilkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3871,11 +3871,11 @@
         },
         "membawakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibawakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3906,11 +3906,11 @@
         },
         "membukakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibukakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -3964,11 +3964,11 @@
         },
         "memasukkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dimasukkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kemasukan": {
           "pos": "verba",
@@ -3991,11 +3991,11 @@
       "turunan": {
         "mengeluarkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dikeluarkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "keluaran": {
           "pos": "nomina",
@@ -4022,11 +4022,11 @@
         },
         "menaikkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dinaikkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kenaikan": {
           "pos": "nomina",
@@ -4057,11 +4057,11 @@
         },
         "menurunkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diturunkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "penurunan": {
           "pos": "nomina",
@@ -4107,11 +4107,11 @@
       "turunan": {
         "menyelesaikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diselesaikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "penyelesaian": {
           "pos": "nomina",
@@ -4119,7 +4119,7 @@
         },
         "terselesaikan": {
           "pos": "verba",
-          "pola": "ter--kan"
+          "pola": "ter-kan"
         }
       }
     },
@@ -4173,11 +4173,11 @@
         },
         "mencarikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dicarikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -4192,11 +4192,11 @@
         },
         "memikirkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dipikirkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pemikir": {
           "pos": "nomina",
@@ -4227,11 +4227,11 @@
         },
         "mengingatkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diingatkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "ingatan": {
           "pos": "nomina",
@@ -4258,11 +4258,11 @@
       "turunan": {
         "melupakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dilupakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "terlupa": {
           "pos": "verba",
@@ -4297,11 +4297,11 @@
         },
         "mencobakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dicobakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "tercoba": {
           "pos": "verba",
@@ -4336,11 +4336,11 @@
         },
         "membuatkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibuatkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -4371,11 +4371,11 @@
         },
         "memasakkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dimasakkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "termasak": {
           "pos": "verba",
@@ -4410,11 +4410,11 @@
         },
         "mencucikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dicucikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "tercuci": {
           "pos": "verba",
@@ -4429,11 +4429,11 @@
       "turunan": {
         "memandikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dimandikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pemandian": {
           "pos": "nomina",
@@ -4441,7 +4441,7 @@
         },
         "bermandikan": {
           "pos": "verba",
-          "pola": "ber--kan"
+          "pola": "ber-kan"
         }
       }
     },
@@ -4476,11 +4476,11 @@
         },
         "memakaikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dipakaikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -4519,11 +4519,11 @@
         },
         "menggantikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "digantikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -4534,11 +4534,11 @@
       "turunan": {
         "meninggalkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "ditinggalkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "tertinggal": {
           "pos": "verba",
@@ -4577,11 +4577,11 @@
         },
         "menghidupkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dihidupkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kehidupan": {
           "pos": "nomina",
@@ -4600,11 +4600,11 @@
       "turunan": {
         "mematikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dimatikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kematian": {
           "pos": "nomina",
@@ -4627,11 +4627,11 @@
         },
         "menumbuhkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "ditumbuhkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pertumbuhan": {
           "pos": "nomina",
@@ -4674,11 +4674,11 @@
         },
         "mengirimkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dikirimkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "terkirim": {
           "pos": "verba",
@@ -4709,11 +4709,11 @@
         },
         "dimintakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "memintakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         }
       }
     },
@@ -4744,7 +4744,7 @@
         },
         "menolakkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         }
       }
     },
@@ -4798,11 +4798,11 @@
         },
         "membantukan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dibantukan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -4829,11 +4829,11 @@
         },
         "mempercayakan": {
           "pos": "verba",
-          "pola": "memper--kan"
+          "pola": "memper-kan"
         },
         "dipercayakan": {
           "pos": "verba",
-          "pola": "di-per--kan"
+          "pola": "di-per-kan"
         }
       }
     },
@@ -4918,7 +4918,7 @@
         },
         "diajakkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -4949,11 +4949,11 @@
         },
         "mengundangkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diundangkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -4988,11 +4988,11 @@
         },
         "memanggilkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dipanggilkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -5007,11 +5007,11 @@
         },
         "memindahkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dipindahkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "perpindahan": {
           "pos": "nomina",
@@ -5062,11 +5062,11 @@
         },
         "memilihkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dipilihkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -5081,11 +5081,11 @@
         },
         "mengumpulkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dikumpulkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kumpulan": {
           "pos": "nomina",
@@ -5112,11 +5112,11 @@
       "turunan": {
         "memenangkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dimenangkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kemenangan": {
           "pos": "nomina",
@@ -5143,11 +5143,11 @@
       "turunan": {
         "mengalahkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dikalahkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "kekalahan": {
           "pos": "nomina",
@@ -5178,11 +5178,11 @@
         },
         "menggagalkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "digagalkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "penggagal": {
           "pos": "nomina",
@@ -5205,11 +5205,11 @@
         },
         "mengadakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diadakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "keadaan": {
           "pos": "nomina",
@@ -5252,7 +5252,7 @@
         },
         "mempunyakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         }
       }
     },
@@ -5399,7 +5399,7 @@
         },
         "siangan": {
           "pos": "nomina",
-          "pola": "- an"
+          "pola": "-an"
         }
       }
     },
@@ -6662,11 +6662,11 @@
         },
         "mengajarkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diajarkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "belajar": {
           "pos": "verba",
@@ -6728,11 +6728,11 @@
         },
         "menanyakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "ditanyakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pertanyaan": {
           "pos": "nomina",
@@ -6779,11 +6779,11 @@
         },
         "mengikutsertakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diikutsertakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -6798,11 +6798,11 @@
         },
         "dijadikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "menjadikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "kejadian": {
           "pos": "nomina",
@@ -6814,7 +6814,7 @@
         },
         "terjadinya": {
           "pos": "nomina",
-          "pola": "ter--nya"
+          "pola": "ter-nya"
         },
         "jadinya": {
           "pos": "nomina",
@@ -6849,11 +6849,11 @@
         },
         "menyebutkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "disebutkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -6884,11 +6884,11 @@
         },
         "mencatatkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dicatatkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -6923,7 +6923,7 @@
         },
         "menyimpankan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         }
       }
     },
@@ -6934,11 +6934,11 @@
       "turunan": {
         "menghubungkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dihubungkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "hubungan": {
           "pos": "nomina",
@@ -6989,11 +6989,11 @@
         },
         "ditontonkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "menontonkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         }
       }
     },
@@ -7012,7 +7012,7 @@
         },
         "dinyanyikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "nyanyian": {
           "pos": "nomina",
@@ -7024,7 +7024,7 @@
         },
         "menyanyikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "nyanyiannya": {
           "pos": "nomina",
@@ -7055,11 +7055,11 @@
         },
         "menarikan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "ditarikan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "bertari": {
           "pos": "verba",
@@ -7098,7 +7098,7 @@
         },
         "memotongkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         }
       }
     },
@@ -7164,11 +7164,11 @@
         },
         "mengantarkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diantarkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -7199,11 +7199,11 @@
         },
         "menjemputkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dijemputkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         }
       }
     },
@@ -7358,11 +7358,11 @@
         },
         "mengharapkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "diharapkan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "harapan": {
           "pos": "nomina",
@@ -7413,7 +7413,7 @@
         },
         "menggosokkan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         }
       }
     },
@@ -8719,10 +8719,6 @@
           "pos": "verba",
           "pola": "di-"
         },
-        "sikatan": {
-          "pos": "nomina",
-          "pola": "-an"
-        },
         "penyikat": {
           "pos": "nomina",
           "pola": "peng-"
@@ -9036,10 +9032,6 @@
         "pengolahan": {
           "pos": "nomina",
           "pola": "peng-an"
-        },
-        "terolah": {
-          "pos": "adjektiva",
-          "pola": "ter-"
         }
       }
     },
@@ -9064,10 +9056,6 @@
           "pos": "nomina",
           "pola": "peng-"
         },
-        "penjilatan": {
-          "pos": "nomina",
-          "pola": "peng-an"
-        },
         "terjilat": {
           "pos": "adjektiva",
           "pola": "ter-"
@@ -9085,11 +9073,11 @@
         },
         "mengerjakan": {
           "pos": "verba",
-          "pola": "me--kan"
+          "pola": "me-kan"
         },
         "dikerjakan": {
           "pos": "verba",
-          "pola": "di--kan"
+          "pola": "di-kan"
         },
         "pekerja": {
           "pos": "nomina",
@@ -9101,11 +9089,11 @@
         },
         "mempekerjakan": {
           "pos": "verba",
-          "pola": "mempe--kan"
+          "pola": "mempe-kan"
         },
         "dipekerjakan": {
           "pos": "verba",
-          "pola": "dipe--kan"
+          "pola": "dipe-kan"
         },
         "pengerjaan": {
           "pos": "nomina",
@@ -9285,10 +9273,6 @@
         "bersepatu": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "persepatuan": {
-          "pos": "nomina",
-          "pola": "per-an"
         }
       }
     },
@@ -9300,10 +9284,6 @@
         "berbaju": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "baju-bajuan": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -9504,10 +9484,6 @@
         "perkeretaapian": {
           "pos": "nomina",
           "pola": "per-an"
-        },
-        "kereta-keretaan": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -9530,10 +9506,6 @@
         "berkursi": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "kursi-kursian": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -9541,12 +9513,7 @@
       "lemma": "dapur",
       "pos": "nomina",
       "makna": "Ruang atau tempat yang digunakan untuk menyiapkan dan memasak makanan.",
-      "turunan": {
-        "perdapuran": {
-          "pos": "nomina",
-          "pola": "per-an"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "kebun",
@@ -9556,14 +9523,6 @@
         "berkebun": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "mengebunkan": {
-          "pos": "verba",
-          "pola": "me-kan"
-        },
-        "dikebunkan": {
-          "pos": "verba",
-          "pola": "di-kan"
         },
         "pekebun": {
           "pos": "nomina",
@@ -9723,10 +9682,6 @@
         "dihapus": {
           "pos": "verba",
           "pola": "di-"
-        },
-        "hapusan": {
-          "pos": "nomina",
-          "pola": "-an"
         },
         "penghapus": {
           "pos": "nomina",
