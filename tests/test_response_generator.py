@@ -1,6 +1,6 @@
 import unittest
 
-from src.response_generator import buat_respons, realisasikan_jawaban
+from src.answer_tool import bentuk_respons, realisasikan_proposisi
 
 
 class TestResponseGenerator(unittest.TestCase):
@@ -9,7 +9,7 @@ class TestResponseGenerator(unittest.TestCase):
         return {"status": "unknown", "intent": intent, "bukti": bukti, "alasan": "test"}
 
     def test_realisasi_jawaban_lokasi_diambil_dari_nilai_proposisi(self):
-        hasil = realisasikan_jawaban({
+        hasil = realisasikan_proposisi({
             "status": "jawaban_lengkap",
             "proposition": {
                 "jenis": "jawaban", "relasi": "lokasi",
@@ -24,7 +24,7 @@ class TestResponseGenerator(unittest.TestCase):
         self.assertEqual(hasil["evidence"][0]["fact_id"], "turn-1")
 
     def test_realisasi_jawaban_objek_tidak_menambah_predikat(self):
-        hasil = realisasikan_jawaban({
+        hasil = realisasikan_proposisi({
             "status": "jawaban_lengkap",
             "proposition": {
                 "jenis": "jawaban", "relasi": "objek",
@@ -38,7 +38,7 @@ class TestResponseGenerator(unittest.TestCase):
 
     def test_hasil_nonjawaban_hanya_metadata_tanpa_ujaran(self):
         for status in ("informasi_tidak_tersedia", "perlu_klarifikasi", "belum_dipahami"):
-            hasil = realisasikan_jawaban({
+            hasil = realisasikan_proposisi({
                 "status": status, "proposition": None,
                 "evidence": [], "reason": "fakta_tidak_cukup",
             })
@@ -48,14 +48,14 @@ class TestResponseGenerator(unittest.TestCase):
 
     def test_realisasi_jawaban_menolak_proposisi_tidak_valid(self):
         with self.assertRaises(ValueError):
-            realisasikan_jawaban({
+            realisasikan_proposisi({
                 "status": "jawaban_lengkap",
                 "proposition": {"jenis": "pernyataan", "nilai": {"kata": ["rumah"]}},
                 "evidence": [],
             })
 
     def test_realisasi_jawaban_tidak_mengarang_jika_nilai_kosong(self):
-        hasil = realisasikan_jawaban({
+        hasil = realisasikan_proposisi({
             "status": "jawaban_lengkap",
             "proposition": {"jenis": "jawaban", "relasi": "lokasi", "nilai": None},
             "evidence": [],
@@ -64,7 +64,7 @@ class TestResponseGenerator(unittest.TestCase):
         self.assertIsNone(hasil["respons"])
 
     def test_sapaan_pembuka(self):
-        hasil = buat_respons(self.hasil("sapaan"))
+        hasil = bentuk_respons(self.hasil("sapaan"))
         self.assertEqual(hasil["respons"], "Halo.")
 
     def test_pernyataan_disusun_dari_frame(self):
@@ -76,16 +76,16 @@ class TestResponseGenerator(unittest.TestCase):
             "pelengkap": None,
             "keterangan": [],
         }
-        hasil = buat_respons(self.hasil(), {"status": "lengkap", "makna": makna})
+        hasil = bentuk_respons(self.hasil(), {"status": "lengkap", "makna": makna})
         self.assertEqual(hasil["respons"], "Saya menangkap informasi berikut: Budi makan nasi.")
         self.assertEqual(hasil["status"], "dihasilkan")
 
     def test_sapaan_dibentuk_dari_bukti_bukan_template_intent(self):
-        halo = buat_respons({
+        halo = bentuk_respons({
             "status": "dikenali", "intent": "sapaan",
             "bukti": ["halo"], "alasan": "test",
         })
-        pagi = buat_respons({
+        pagi = bentuk_respons({
             "status": "dikenali", "intent": "sapaan",
             "bukti": ["selamat", "pagi"], "alasan": "test",
         })
@@ -101,8 +101,8 @@ class TestResponseGenerator(unittest.TestCase):
             "objek": None, "pelengkap": None, "keterangan": [],
         }
         semantik = {"status": "lengkap", "makna": makna}
-        a = buat_respons(self.hasil("pertanyaan"), semantik)
-        b = buat_respons(self.hasil("permintaan"), semantik)
+        a = bentuk_respons(self.hasil("pertanyaan"), semantik)
+        b = bentuk_respons(self.hasil("permintaan"), semantik)
         self.assertEqual(a["respons"], b["respons"])
 
     def test_perintah_direalisasikan_dari_frame_tanpa_pembuka_template(self):
@@ -115,7 +115,7 @@ class TestResponseGenerator(unittest.TestCase):
             "pelengkap": None,
             "keterangan": [],
         }
-        hasil = buat_respons(
+        hasil = bentuk_respons(
             self.hasil("unknown"), {"status": "lengkap", "makna": makna}
         )
         self.assertEqual(hasil["respons"], "ambil buku.")
@@ -132,7 +132,7 @@ class TestResponseGenerator(unittest.TestCase):
             },
             "objek": None, "pelengkap": None, "keterangan": [],
         }
-        hasil = buat_respons(
+        hasil = bentuk_respons(
             self.hasil("unknown"), {"status": "lengkap", "makna": makna}
         )
         self.assertEqual(hasil["respons"], "jangan makan.")
@@ -148,8 +148,8 @@ class TestResponseGenerator(unittest.TestCase):
             "pelengkap": None, "keterangan": [],
         }
         semantik = {"status": "lengkap", "makna": makna}
-        a = buat_respons(self.hasil("unknown"), semantik)
-        b = buat_respons(self.hasil("pertanyaan"), semantik)
+        a = bentuk_respons(self.hasil("unknown"), semantik)
+        b = bentuk_respons(self.hasil("pertanyaan"), semantik)
         self.assertEqual(a["respons"], b["respons"])
         self.assertEqual(a["fungsi_ujaran"], "permohonan")
         self.assertEqual(b["fungsi_ujaran"], "permohonan")
@@ -165,8 +165,8 @@ class TestResponseGenerator(unittest.TestCase):
             "predikat": {"lemma": ["makan"], "polaritas": "positif"},
             "objek": {"kata": ["nasi"]}, "pelengkap": None, "keterangan": [],
         }}
-        a = buat_respons(self.hasil("unknown"), semantik_a)
-        b = buat_respons(self.hasil("unknown"), semantik_b)
+        a = bentuk_respons(self.hasil("unknown"), semantik_a)
+        b = bentuk_respons(self.hasil("unknown"), semantik_b)
         self.assertIn("Ani tidur", a["respons"])
         self.assertIn("Ani makan nasi", b["respons"])
         self.assertNotEqual(a["respons"], b["respons"])
@@ -181,7 +181,7 @@ class TestResponseGenerator(unittest.TestCase):
             "makna": makna,
             "konteks_terkait": {"topik": ["makan"], "pelaku": None},
         }
-        hasil = buat_respons(
+        hasil = bentuk_respons(
             self.hasil("pertanyaan"),
             {"status": "sebagian", "makna": makna},
             dialog,
@@ -196,7 +196,7 @@ class TestResponseGenerator(unittest.TestCase):
             "predikat": {"lemma": ["makan"], "polaritas": "positif"},
             "objek": None, "pelengkap": None, "keterangan": [],
         }
-        hasil = buat_respons(self.hasil("pertanyaan"), {"status": "lengkap", "makna": makna})
+        hasil = bentuk_respons(self.hasil("pertanyaan"), {"status": "lengkap", "makna": makna})
         self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"].lower())
 
     def test_klarifikasi_menyebut_unsur_yang_kurang(self):
@@ -205,7 +205,7 @@ class TestResponseGenerator(unittest.TestCase):
             "predikat": {"lemma": ["makan"]},
             "objek": None, "pelengkap": None, "keterangan": [],
         }
-        hasil = buat_respons(self.hasil(), {"status": "sebagian", "makna": makna})
+        hasil = bentuk_respons(self.hasil(), {"status": "sebagian", "makna": makna})
         self.assertIn("pelaku", hasil["respons"])
         self.assertIn("tindakan makan", hasil["respons"])
         self.assertIn("Siapa pelakunya?", hasil["respons"])
@@ -220,7 +220,7 @@ class TestResponseGenerator(unittest.TestCase):
             "pelengkap": None,
             "keterangan": [],
         }
-        hasil = buat_respons(self.hasil(), {"status": "sebagian", "makna": makna})
+        hasil = bentuk_respons(self.hasil(), {"status": "sebagian", "makna": makna})
         self.assertEqual(hasil["status"], "perlu_klarifikasi")
         self.assertIn("untuk pelaku Aku", hasil["respons"])
         self.assertIn("Tindakan atau keadaan apa", hasil["respons"])
@@ -235,7 +235,7 @@ class TestResponseGenerator(unittest.TestCase):
             "pelengkap": None,
             "keterangan": [],
         }
-        hasil = buat_respons(
+        hasil = bentuk_respons(
             self.hasil("pertanyaan"),
             {"status": "sebagian", "makna": makna},
         )
@@ -256,7 +256,7 @@ class TestResponseGenerator(unittest.TestCase):
             "status": "konteks_diperbarui",
             "konteks_terkait": {"topik": ["tidur"], "pelaku": None},
         }
-        hasil = buat_respons(
+        hasil = bentuk_respons(
             self.hasil("pertanyaan"),
             {"status": "sebagian", "makna": makna},
             dialog,
@@ -268,7 +268,7 @@ class TestResponseGenerator(unittest.TestCase):
         self.assertNotIn("karena", hasil["respons"])
 
     def test_frame_tidak_tersedia_meminta_perumusan_ulang(self):
-        hasil = buat_respons(self.hasil(), {"status": "tidak_tersedia", "makna": None})
+        hasil = bentuk_respons(self.hasil(), {"status": "tidak_tersedia", "makna": None})
         self.assertIn("jelaskan", hasil["respons"])
 
     def test_generator_memakai_referen_yang_sudah_diselesaikan_dialog_manager(self):
@@ -293,7 +293,7 @@ class TestResponseGenerator(unittest.TestCase):
             "makna": makna_dialog,
             "konteks_terkait": None,
         }
-        hasil = buat_respons(
+        hasil = bentuk_respons(
             self.hasil(), {"status": "lengkap", "makna": makna_awal}, dialog
         )
         self.assertIn("Budi tidur", hasil["respons"])
@@ -305,7 +305,7 @@ class TestResponseGenerator(unittest.TestCase):
             "predikat": {"lemma": ["melakukannya"]},
         }
         dialog = {"status": "konteks_diperbarui", "konteks_terkait": {"topik": ["makan"]}}
-        hasil = buat_respons(self.hasil("unknown"), {"status": "lengkap", "makna": makna}, dialog)
+        hasil = bentuk_respons(self.hasil("unknown"), {"status": "lengkap", "makna": makna}, dialog)
         self.assertIn("terkait makan", hasil["respons"])
 
     def test_variasi_memindahkan_keterangan_tanpa_mengubah_makna_frame(self):
@@ -322,8 +322,8 @@ class TestResponseGenerator(unittest.TestCase):
             "keterangan": [{"kata": ["Di", "rumah"]}],
         }
         semantik = {"status": "lengkap", "makna": makna}
-        akhir = buat_respons(self.hasil(), semantik, variasi_realisasi=0)
-        depan = buat_respons(self.hasil(), semantik, variasi_realisasi=1)
+        akhir = bentuk_respons(self.hasil(), semantik, variasi_realisasi=0)
+        depan = bentuk_respons(self.hasil(), semantik, variasi_realisasi=1)
 
         self.assertEqual(
             akhir["respons"],
@@ -340,25 +340,25 @@ class TestResponseGenerator(unittest.TestCase):
 
     def test_variasi_realisasi_menolak_indeks_di_luar_strategi_yang_didukung(self):
         with self.assertRaises(ValueError):
-            buat_respons(self.hasil(), variasi_realisasi=2)
+            bentuk_respons(self.hasil(), variasi_realisasi=2)
         with self.assertRaises(ValueError):
-            buat_respons(self.hasil(), variasi_realisasi=True)
+            bentuk_respons(self.hasil(), variasi_realisasi=True)
 
     def test_input_tidak_valid(self):
         with self.assertRaises(TypeError):
-            buat_respons("unknown")
+            bentuk_respons("unknown")
 
     def test_label_intent_tidak_valid(self):
         with self.assertRaises(ValueError):
-            buat_respons({"intent": None})
+            bentuk_respons({"intent": None})
 
     def test_status_semantik_tidak_valid(self):
         with self.assertRaises(ValueError):
-            buat_respons(self.hasil(), {"status": "aneh"})
+            bentuk_respons(self.hasil(), {"status": "aneh"})
 
     def test_status_dialog_tidak_valid(self):
         with self.assertRaises(ValueError):
-            buat_respons(self.hasil(), hasil_dialog={"status": "aneh"})
+            bentuk_respons(self.hasil(), hasil_dialog={"status": "aneh"})
 
 
     def test_keterangan_depan_direalisasikan_dengan_kapitalisasi_internal(self):
@@ -370,7 +370,7 @@ class TestResponseGenerator(unittest.TestCase):
             "pelengkap": None,
             "keterangan": [{"kata": ["Di", "rumah"]}],
         }
-        hasil = buat_respons(self.hasil(), {"status": "lengkap", "makna": makna})
+        hasil = bentuk_respons(self.hasil(), {"status": "lengkap", "makna": makna})
         self.assertEqual(
             hasil["respons"],
             "Saya menangkap informasi berikut: Aku tidur di rumah.",
@@ -398,8 +398,8 @@ class TestResponseGenerator(unittest.TestCase):
             ],
         }
         semantik = {"status": "lengkap", "makna": makna}
-        a = buat_respons(self.hasil("pertanyaan"), semantik)
-        b = buat_respons(self.hasil("permintaan"), semantik)
+        a = bentuk_respons(self.hasil("pertanyaan"), semantik)
+        b = bentuk_respons(self.hasil("permintaan"), semantik)
         self.assertEqual(
             a["respons"],
             "Saya menangkap informasi berikut: Aku makan tetapi dia tidur.",
@@ -418,7 +418,7 @@ class TestResponseGenerator(unittest.TestCase):
             },
             "objek": None, "pelengkap": None, "keterangan": [],
         }
-        hasil = buat_respons(self.hasil(), {"status": "lengkap", "makna": makna})
+        hasil = bentuk_respons(self.hasil(), {"status": "lengkap", "makna": makna})
         self.assertIn("informasi negatif", hasil["respons"])
         self.assertIn("Aku tidak makan", hasil["respons"])
 
