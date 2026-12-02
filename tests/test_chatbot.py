@@ -119,16 +119,16 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("Kenapa?")
         self.assertNotIn("terkait makan", hasil["respons"])
 
-    def test_jawaban_lokasi_dibentuk_dari_fakta_percakapan_lintas_giliran(self):
+    def test_jawaban_lokasi_mencocokkan_entitas_yang_sama(self):
         bot = Chatbot()
-        pernyataan = bot.kirim("Aku tidur di rumah.")
+        pernyataan = bot.kirim("Anak tidur di rumah.")
+        self.assertEqual(pernyataan["parser"], "cocok")
         self.assertEqual(pernyataan["semantik"], "lengkap")
         self.assertEqual(len(bot.konteks["fakta"]), 1)
-        self.assertEqual(
-            bot.konteks["fakta"][0]["provenance"]["speaker_id"], "pengguna"
-        )
 
-        pertanyaan = bot.kirim("Di mana aku tidur?")
+        pertanyaan = bot.kirim("Di mana anak tidur?")
+        self.assertEqual(pertanyaan["parser"], "cocok")
+        self.assertEqual(pertanyaan["semantik"], "lengkap")
         self.assertEqual(pertanyaan["intent"], "pertanyaan")
         self.assertEqual(pertanyaan["status"], "dihasilkan")
         self.assertEqual(pertanyaan["respons"], "Di rumah.")
@@ -137,6 +137,25 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(
             pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"], ["di", "rumah"]
         )
+
+    def test_fakta_aku_tidak_dipindahkan_ke_kamu(self):
+        bot = Chatbot()
+        pernyataan = bot.kirim("Aku tidur di rumah.")
+        self.assertEqual(pernyataan["parser"], "cocok")
+        self.assertEqual(pernyataan["semantik"], "lengkap")
+        self.assertEqual(len(bot.konteks["fakta"]), 1)
+        self.assertEqual(
+            bot.konteks["fakta"][0]["provenance"]["speaker_id"], "pengguna"
+        )
+
+        pertanyaan = bot.kirim("Di mana kamu tidur?")
+        self.assertEqual(pertanyaan["parser"], "cocok")
+        self.assertEqual(pertanyaan["semantik"], "lengkap")
+        self.assertEqual(pertanyaan["intent"], "pertanyaan")
+        self.assertEqual(pertanyaan["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(pertanyaan["jawaban"]["proposition"])
+        self.assertEqual(pertanyaan["jawaban"]["evidence"], [])
+        self.assertNotEqual(pertanyaan["respons"], "Di rumah.")
 
     def test_pertanyaan_tanpa_fakta_tetap_menyatakan_informasi_tidak_tersedia(self):
         hasil = Chatbot().kirim("Di mana aku tidur?")
@@ -253,7 +272,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("   ")
         self.assertEqual(
             set(hasil),
-            {"respons", "status", "intent", "fungsi_ujaran", "parser", "semantik", "giliran"},
+            {"respons", "status", "intent", "fungsi_ujaran", "jawaban", "parser", "semantik", "giliran"},
         )
         self.assertEqual(hasil["status"], "input_kosong")
         self.assertIsNone(hasil["intent"])
