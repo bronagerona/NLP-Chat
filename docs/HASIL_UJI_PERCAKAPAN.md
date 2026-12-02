@@ -493,3 +493,48 @@ Kamu:
 - Tidak ada perubahan kode atau kamus yang diperlukan untuk skenario ini. Tidak ada template dialog, bank jawaban, atau jalur jawaban khusus yang ditambahkan.
 
 **Kesimpulan:** AT-09 dinyatakan **lulus** untuk bentuk `membaca` pada pola S-P-O dan pertanyaan objek yang diuji. Pengujian berikutnya adalah AT-10 — negasi.
+
+
+## AT-10 — Negasi dan konsistensi polaritas fakta
+
+**Tanggal:** 2026-12-02  
+**Status:** Lulus untuk negasi `tidak` pada pernyataan dan pertanyaan objek yang diuji.
+
+**Transkrip aktual Termux:**
+
+```text
+Sistem: Konteks percakapan sudah direset.
+Kamu: aku tidak makan
+Sistem: Aku tidak makan.
+Kamu: apa yang aku makan?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait makan; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu: reset
+Sistem: Konteks percakapan sudah direset.
+Kamu: aku makan nasi
+Sistem: Aku makan nasi.
+Kamu: apa yang aku makan?
+Sistem: Nasi.
+```
+
+**Evaluasi:**
+
+- Pernyataan “Aku tidak makan.” direalisasikan dengan negasi yang benar.
+- Fakta negatif tidak dipakai sebagai fakta positif untuk menyimpulkan objek. Answer Tool abstain dan menyatakan informasi tidak tersedia.
+- Setelah reset, fakta positif “Aku makan nasi.” dapat mendukung jawaban “Nasi.”
+- Hasil ini konsisten dengan aturan Dialog Manager yang hanya menyimpan klaim deklaratif berpolaritas positif sebagai fakta percakapan yang dapat dipakai untuk menjawab.
+- Tidak ada perubahan kode atau kamus yang diperlukan. Tidak ada template dialog, bank jawaban, atau jalur jawaban khusus yang ditambahkan.
+
+**Temuan tambahan di luar kriteria AT-10:**
+
+```text
+Kamu: kalian makan nasi
+Sistem: Kalian makan nasi.
+Kamu: apa yang kalian makan?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait makan; jawabannya tidak dapat dipastikan dari konteks saat ini.
+```
+
+Pernyataan dengan subjek “kalian” dapat direalisasikan, tetapi fakta itu belum dapat dipakai untuk menjawab pertanyaan dengan subjek yang sama. Ini dicatat sebagai temuan terbuka terkait resolusi/identitas peserta jamak, bukan sebagai kegagalan negasi. Perlu ditelusuri pada pengujian rujukan peserta berikutnya; tidak ada perbaikan yang dibuat pada AT-10.
+
+**Batas kesimpulan:** AT-10 lulus hanya untuk penanda `tidak` pada pola yang diuji. Ini belum membuktikan penanda `belum`, `bukan`, pertanyaan negatif, atau seluruh konstruksi negasi.
+
+**Kesimpulan:** AT-10 dinyatakan **lulus** dalam cakupan terbatas di atas. Pengujian berikutnya adalah AT-11 — konteks percakapan multi-giliran.
