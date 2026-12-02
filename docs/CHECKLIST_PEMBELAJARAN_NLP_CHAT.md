@@ -198,7 +198,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: investigasi kegagalan variasi “dimana” pada AT-05.**
+**Pengujian berikutnya: retest interaktif AT-05 setelah perbaikan Tokenizer dan uji abstention lokasi.**
 
 Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Setelah AT-03 selesai dinilai dan hasilnya dicatat, lanjut ke AT-04.
 
