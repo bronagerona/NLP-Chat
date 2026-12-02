@@ -698,3 +698,42 @@ Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
 ### Langkah berikutnya
 
 Perbarui lokal dari `main`, lalu uji ulang dua pola yang gagal di atas. Catat hasil aktual; jangan menyatakan kemampuan menjawab pertanyaan cara lulus hanya dari keberhasilan Parser mengenali bentuk pertanyaannya.
+
+
+### Retest interaktif Termux — frasa objek kuantitatif dan pertanyaan cara
+
+**Tanggal:** 2026-12-02  
+**Status:** Frasa objek kuantitatif lulus pada variasi yang diuji; pertanyaan cara dikenali tetapi belum dapat dijawab dari fakta yang tersedia.
+
+**Transkrip aktual:**
+
+```text
+Kamu: mereka makan sedikit
+Sistem: Mereka makan sedikit.
+Kamu: mereka makan bagaimana?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan cara terkait makan; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu: mereka makan sedikit nasi
+Sistem: Mereka makan sedikit nasi.
+Kamu: mereka minum air
+Sistem: Mereka minum air.
+Kamu: mereka minum sedikit air
+Sistem: Mereka minum sedikit air.
+Kamu: mereka makan nasi sedikit
+Sistem: Mereka makan nasi sedikit.
+Kamu: kalian makan banyak nasi
+Sistem: Kalian makan banyak nasi.
+Kamu: dia minum sedikit air
+Sistem: Dia minum sedikit air.
+Kamu:
+```
+
+**Evaluasi:**
+
+- Parser dan pipeline realisasi berhasil memproses frasa objek kuantitatif pada beberapa susunan yang diuji: numeralia sebelum nomina ("sedikit nasi", "sedikit air", "banyak nasi") dan numeralia setelah nomina ("nasi sedikit").
+- Variasi predikat mencakup makan dan minum; variasi subjek mencakup mereka, kalian, dan dia.
+- Pernyataan "Mereka makan bagaimana?" dikenali sebagai pertanyaan cara. Answer Tool abstain dengan menyatakan informasi cara belum tersedia. Ini bukan kegagalan pengenalan struktur, tetapi kemampuan menjawab pertanyaan cara belum terbukti karena belum ada fakta cara yang cocok.
+- Fakta "Mereka makan sedikit." memuat keterangan kuantitas, bukan otomatis fakta cara. Jangan menyamakan relasi kuantitas dengan relasi cara atau menganggap "Sedikit" sebagai jawaban pertanyaan "bagaimana" tanpa dasar semantik.
+- Hasil interaktif ini mengonfirmasi kedua perbaikan Parser pada variasi kalimat yang lebih luas, tetapi tidak membuktikan semua susunan frasa kuantitatif atau kemampuan menjawab pertanyaan cara.
+- CI untuk kode dan regression test sebelumnya sukses pada commit d53bfee6597254058c0aa4f060ebc35202866d1f, workflow run [46865233322](https://github.com/bronagerona/NLP-Chat/actions/runs/46865233322). Tidak ada perubahan kode baru pada retest ini.
+
+**Kesimpulan:** Retest interaktif untuk frasa objek kuantitatif dinyatakan lulus pada variasi yang tercantum. Pengenalan pertanyaan cara juga lulus, sedangkan pengambilan jawaban cara tetap belum terbukti dan perlu dinilai terpisah jika tersedia fakta cara yang sesuai. Setelah pencatatan ini, lanjutkan AT-12 — penyelesaian pronomina dan rujukan peserta.
