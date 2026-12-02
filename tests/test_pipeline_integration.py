@@ -1,7 +1,6 @@
 import unittest
 
 from main import muat_kamus, muat_record_kamus
-from src.lexical_analyzer import analisis_leksikal
 from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
 from src.parser import parse, parse_teks
@@ -26,11 +25,8 @@ class PipelineIntegrationTests(unittest.TestCase):
         tokens_normal = normalisasi(tokens)
         self.assertEqual(tokens_normal, ["aku", "tidak", "membaca", "buku", "!"])
 
-        leksikal = analisis_leksikal(tokens, tokens_normal, self.kamus)
-        self.assertEqual(leksikal[2]["status"], "tidak_ditemukan")
-        self.assertEqual(leksikal[2]["token_normal"], "membaca")
-
-        morfologi = analisis_morfologi(leksikal, self.kamus)
+        morfologi = analisis_morfologi(tokens, tokens_normal, self.kamus)
+        self.assertEqual(morfologi[2]["token_normal"], "membaca")
         self.assertEqual(morfologi[2]["lemma"], "baca")
         self.assertEqual(morfologi[2]["pos"], self.kamus["baca"])
         self.assertEqual(morfologi[2]["status_morfologi"], "ditemukan")
@@ -45,8 +41,7 @@ class PipelineIntegrationTests(unittest.TestCase):
     def test_kata_tidak_dikenal_tidak_dilewati_atau_ditebak(self):
         tokens = tokenisasi("Aku makan mayur.")
         normal = normalisasi(tokens)
-        leksikal = analisis_leksikal(tokens, normal, self.kamus)
-        morfologi = analisis_morfologi(leksikal, self.kamus)
+        morfologi = analisis_morfologi(tokens, normal, self.kamus)
 
         self.assertEqual(morfologi[2]["kata"], "mayur")
         self.assertIsNone(morfologi[2]["lemma"])
