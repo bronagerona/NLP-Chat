@@ -673,8 +673,11 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
   - [ ] 8.3.5 Rekam transcript aktual dan hasil penilaian.
     - Kriteria: input, respons/null, status lapisan, konteks, ID skenario, giliran, commit, CI, dan metadata perangkat dicatat; hasil tidak dipoles menjadi dialog ideal.
   - Kriteria induk: uji mencakup beberapa sesi dan pergantian konteks; dialog yang dihasilkan berasal dari pipeline NLP-Chat; tidak ada dialog template, skrip percakapan, atau fallback kalimat siap pakai.
-- [ ] 8.4 Rekam dan klasifikasikan kegagalan percakapan dari hasil uji Termux.
-  - Kriteria: contoh input, respons aktual, konteks, hasil analisis yang tersedia, dan jenis kegagalan dicatat; pisahkan kegagalan tokenizer/morfologi, Parser, semantik, konteks, dan realisasi respons tanpa mengarang penyebab.
+- [x] 8.4 Rekam dan klasifikasikan kegagalan percakapan dari hasil uji Termux. Klasifikasi perilaku telah dicatat pada bagian “Klasifikasi kegagalan percakapan interaktif — 8.4” di REKAP_PENGUJIAN_V2.md.
+  - Kategori yang dicatat: normalisasi bentuk/ejaan; penanganan unknown dan klarifikasi spesifik; pemahaman permintaan; variasi susunan pertanyaan lokasi; pertanyaan objek; fragmen klarifikasi; konsistensi sapaan; realisasi respons sosial; dan kecenderungan pengulangan respons pernyataan.
+  - Hasil positif yang relevan juga dipertahankan: jawaban fakta lokasi dan kesinambungan lintas topik pada pola yang diuji, abstention untuk alasan yang tidak tersedia, reset konteks, isolasi antarproses untuk fakta lokasi, serta penerimaan pernyataan aktivitas.
+  - Batas analisis: keluaran CLI tidak menyediakan trace/status tiap lapisan. Tidak ada temuan yang diatribusikan secara spekulatif ke Tokenizer, Morphology, Parser, Semantic Interpreter, Dialog Manager, atau Answer Tool. Akar penyebab teknis menjadi pekerjaan terarah pada 8.5.
+  - Kriteria klasifikasi tingkat perilaku terpenuhi; butir pengujian interaktif 8.3 tetap terbuka dan belum dinyatakan lulus.
 - [ ] 8.5 Ubah temuan uji menjadi regresi dan perbaikan terurut di GitHub.
   - Kriteria: setiap perbaikan memiliki butir checklist dan kriteria penerimaan sebelum implementasi; perubahan dilakukan di GitHub, diverifikasi GitHub Actions, lalu diuji ulang secara interaktif di Termux.
 - [ ] 8.7 Evaluasi kesiapan percakapan untuk simulasi karakter setelah Answer Tool tersedia.
