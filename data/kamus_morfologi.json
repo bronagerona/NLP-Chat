@@ -55,6 +55,11 @@
           "bentuk": "minuman",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "peminum",
+          "pos": "nomina",
+          "pola": "pe-"
         }
       ]
     },
