@@ -117,7 +117,7 @@ def _matches(frame, fact):
     if requested_participant or fact_participant:
         if not requested_participant or requested_participant != fact_participant:
             return False
-    elif requested_subject:
+    elif requested_subject and frame.get("target_pertanyaan") != "pelaku":
         if not fact_subject or requested_subject != fact_subject:
             return False
     return True
