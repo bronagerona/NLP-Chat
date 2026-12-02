@@ -112,3 +112,30 @@ Perubahan kamus: commit `836346461b39c53cc0c60f848a867bb84276f5a0`.
 - Audit ini tidak menambah lemma inti dan tidak mengubah makna lemma.
 - Pemeriksaan struktur dilakukan langsung; GitHub Actions tidak dijalankan karena tidak diperlukan untuk pemeriksaan data ini.
 
+## Penyelesaian turunan lemma kosong — batch 1
+
+Tujuh lemma yang memang memiliki bentuk turunan produktif telah dilengkapi tanpa menambah atau mengubah lemma inti:
+
+- `aku`: `mengaku`, `mengakui`, `diakui`, `pengaku`, `pengakuan`, `keakuan`.
+- `atas`: `mengatasi`, `diatasi`, `teratas`, `atasan`.
+- `bawah`: `membawahi`, `dibawahi`, `bawahan`, `terbawah`.
+- `dalam`: `mendalam`, `mendalami`, `didalami`, `pendalaman`, `kedalaman`, `terdalam`.
+- `sampai`: `menyampaikan`, `disampaikan`, `penyampai`, `penyampaian`, `tersampaikan`.
+- `selamat`: `menyelamatkan`, `diselamatkan`, `penyelamat`, `penyelamatan`, `keselamatan`, `selamatkan`.
+- `maaf`: `memaafkan`, `dimaafkan`, `pemaaf`, `pemaafan`, `maafkan`.
+
+Jumlah tambahan: 36 bentuk turunan. Bentuk yang tidak jelas atau tidak lazim tidak dipaksakan. Lemma kosong lainnya akan ditinjau bertahap dan dibiarkan kosong jika memang tidak mempunyai turunan yang wajar.
+
+### Validasi setelah batch 1
+
+- Jumlah lemma inti: 551.
+- Lemma dengan turunan: 387.
+- Lemma tanpa turunan: 164.
+- Jumlah bentuk turunan: 1765.
+- Duplikasi bentuk turunan: 0.
+- Benturan dengan lemma inti: 0.
+- Turunan tanpa POS/pola: 0.
+- Entri inti tidak lengkap: 0.
+
+Perubahan kamus: commit `ac5acc809a74cd4ed40cf13d89a2f800df84eb15`.
+
