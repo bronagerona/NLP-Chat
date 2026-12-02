@@ -180,3 +180,13 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - `tests/test_semantic_frame_v2.py` menguji adapter v2 secara langsung; `tests/test_semantic_interpreter.py` menguji interpretasi legacy yang benar-benar dipakai runtime. Keduanya punya kontrak keluaran berbeda. Tes v2 membuktikan fitur tambahan seperti relasi klausa, metadata klausa, negasi/modalitas eksplisit, dan uncertainty, tetapi keberadaan tes bukan bukti bahwa adapter harus berada di runtime.
 - **Putusan sementara:** Parser dipertahankan sebagai pemilik analisis sintaksis; Semantic Interpreter dipertahankan sebagai pemilik representasi makna runtime. Semantic Frame v2 **dikeluarkan dari jalur runtime utama untuk saat ini** dan tidak boleh menjadi lapisan interpretasi kedua. File/tes v2 belum dihapus sebelum audit cakupan seluruh repository dan keputusan Tahap 2.
 - Belum ada perubahan kode runtime dan belum ada penghapusan file. Sub-tahap 1.2 tetap terbuka sampai seluruh komponen dan titik pemanggilannya selesai ditelusuri.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Intent Recognition dan tesnya (branch `main`):**
+
+- `src/intent_recognition.py::kenali_intent()` memakai tokenisasi/normalisasi, bukti Parser, dan bukti Semantic Interpreter untuk mengklasifikasikan sapaan awal, fragmen sosial, permintaan, pertanyaan, atau `unknown`.
+- `tests/test_intent_recognition.py` menguji sapaan awal (hanya giliran pertama), fragmen sosial `Terima kasih`, pertanyaan dari Parser/tanda tanya, permintaan dengan penanda atau predikat `minta`, serta pencegahan salah klasifikasi `Aku tolong dia`.
+- Terdapat tumpang tindih: Intent Recognition mengklasifikasikan pertanyaan dari `jenis_kalimat` Parser, padahal Semantic Interpreter sudah memberi `makna.jenis = pertanyaan` dan target pertanyaan. Permintaan juga sebagian dikenali dari jenis kalimat Parser atau informasi predikat semantik.
+- Ada tanggung jawab unik yang belum terbukti dimiliki komponen lain: klasifikasi sapaan pembuka yang dibatasi giliran pertama dan fragmen sosial seperti terima kasih. Intent Recognition juga menyediakan label fungsi ujaran yang dipakai Chatbot untuk mengendalikan jalur pemrosesan.
+- **Putusan sementara:** pertahankan Intent Recognition sebagai pemilik klasifikasi fungsi interaksi yang tidak sama dengan representasi makna; sederhanakan agar tidak mengulang klasifikasi pertanyaan/jenis ujaran yang sudah tersedia dari Parser/Semantic Interpreter. Gunakan hasil Parser/Semantic Interpreter sebagai bukti, bukan menghitung ulang kategori yang sudah diputuskan di sana. Detail kontrak dan pemanggil akan difinalkan pada Tahap 2 setelah penelusuran seluruh komponen.
+- Belum ada perubahan kode runtime atau tes. Sub-tahap 1.2 tetap terbuka.
