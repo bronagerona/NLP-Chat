@@ -370,3 +370,38 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Tes loader yang diperiksa mencakup validasi struktur kanonis, format kompatibilitas, POS, lemma duplikat, field tambahan/hilang, makna null/string, dan proyeksi yang tidak dipengaruhi teks makna. Tes belum dijalankan. Pencarian GitHub untuk nama fungsi tidak mengembalikan hasil yang dapat dipakai; kesimpulan pemanggil didasarkan pada inspeksi langsung `main.py` dan `src/chatbot.py`.
 - **Putusan audit:** Dictionary Loader v2 **DIPERTAHANKAN** sebagai satu-satunya pemilik pembacaan dan validasi kamus. Jangan pindahkan pemuatan/validasi kamus ke Analyzer, Parser, Semantic Interpreter, atau Answer Tool. Pada tahap implementasi, Chatbot harus memuat record satu kali, lalu membentuk proyeksi lemma→POS dari record yang sama; rapikan kontrak injeksi kamus agar Parser dan Semantic Interpreter tidak memakai sumber berbeda. `main.py::muat_kamus()` tetap dapat menjadi wrapper kompatibilitas yang membuat proyeksi dari satu pemuatan untuk pemanggil CLI.
 - **Tidak ada kode runtime atau tes yang diubah dan tidak ada file dihapus.** Tes dan CI belum dijalankan. Sub-tahap 1.2 tetap terbuka.
+
+
+## Catatan penelusuran — entry point, skrip pendukung, dan workflow (branch `main`)
+
+### Entry point dan CLI
+
+- `run_chatbot.py` hanya mengimpor `jalankan()` dari `src.chat_interface` dan menjalankannya saat dieksekusi langsung. Tidak ada analisis bahasa, pengelolaan konteks, atau pembentukan jawaban di file ini.
+- **Putusan:** `run_chatbot.py` dipertahankan sebagai entry point tipis. Tidak perlu menambahkan generator atau logika NLP di sini.
+- `main.py` adalah CLI analisis token, bukan jalur percakapan Chatbot. `analisis()` saat ini menjalankan Tokenizer → Normalizer → Lexical Analyzer → Morphological Analyzer. Ini masih memanggil dua analyzer untuk tahap pengenalan token yang tumpang tindih.
+- `main.py` juga menyediakan `muat_record_kamus()` dan `muat_kamus()`; `muat_kamus()` merupakan proyeksi kompatibilitas dari Dictionary Loader. Tes skrip admisi dan integrasi kandidat mengimpor `muat_kamus()` dari sini.
+- **Putusan:** `main.py` dipertahankan sementara sebagai CLI/kompatibilitas, tetapi jalur `analisis()` wajib dimigrasikan agar memanggil Morphological Analyzer langsung setelah Tokenizer dan Normalizer. Jangan biarkan Lexical Analyzer tetap menjadi tahap runtime kedua. `muat_kamus()` tetap menjadi wrapper kompatibilitas; satu pemuatan record harus menghasilkan proyeksi lemma/POS tanpa membaca JSON dua kali.
+
+### Skrip pendukung dan tes
+
+- `scripts/lexicon_admission.py` memeriksa struktur batch kandidat, format lemma, POS, makna, duplikasi, konflik dengan kamus, serta membuat laporan. Skrip ini tidak menulis kandidat ke `data/kamus.json`; hasil yang lolos tetap memerlukan tinjauan manusia.
+- **Putusan:** dipertahankan sebagai alat administrasi/pemeriksaan data pengembangan, bukan komponen runtime percakapan. Tidak mengambil alih tugas Dictionary Loader.
+- `scripts/candidate_linguistic_integration.py` menguji 50 kandidat melalui fungsi Lexical Analyzer, Morphological Analyzer, dan Parser. Ia merupakan skrip verifikasi pipeline yang dipakai workflow Lexicon Admission, bukan jalur percakapan.
+- **Putusan:** dipertahankan sebagai alat uji integrasi, tetapi disederhanakan setelah penggabungan analyzer: hilangkan pemeriksaan Lexical Analyzer terpisah dan buktikan pengenalan token/lemma melalui Morphological Analyzer serta dukungan Parser. Tes `tests/test_candidate_linguistic_integration.py` harus mengikuti kontrak baru.
+- `scripts/validate_kamus.py` memakai Dictionary Loader untuk memuat dan memvalidasi format kanonis, lalu menambahkan kebijakan dataset berupa jumlah minimum entri dan keterwakilan 12 POS. CI memanggil skrip ini sebelum unit test.
+- **Putusan:** dipertahankan sebagai pemeriksa kebijakan dataset/CI. Dictionary Loader tetap satu-satunya pemilik validasi struktur record, field, lemma, POS, dan duplikasi; validator skrip tidak boleh berkembang menjadi loader atau validator struktur kedua. Helper pemeriksaan key JSON duplikat di skrip ini perlu ditinjau saat pembersihan karena pemuatan aktual sudah melalui loader.
+- `tests/test_dictionary_loader_v2.py` masih mengimpor Lexical Analyzer untuk membuktikan proyeksi kamus. Tes tersebut harus dipindahkan ke pengujian Morphological Analyzer setelah penggabungan; tes loader tetap menguji kontrak record dan proyeksi lemma/POS.
+- `tests/test_lexicon_admission.py`, `tests/test_candidate_linguistic_integration.py`, dan `tests/test_validate_kamus.py` menguji alat pendukung masing-masing. Keberadaan tes tidak menjadikan skrip-skrip tersebut bagian dari runtime percakapan.
+
+### Workflow CI
+
+- `.github/workflows/ci.yml` berjalan pada push ke `main` dan pull request ke `main`; ia menjalankan `scripts/validate_kamus.py` lalu `python -m unittest discover -s tests -v`.
+- `.github/workflows/lexicon-admission.yml` berjalan saat perubahan pada kandidat/kamus/skrip/tes terkait, saat pull request dengan path tersebut, atau secara manual. Ia menjalankan Lexicon Admission, integrasi linguistik kandidat, dua kelompok tes terkait, lalu mengunggah laporan sebagai artefak.
+- **Putusan:** kedua workflow dipertahankan sebagai otomasi CI yang berbeda cakupannya. Workflow bukan komponen runtime percakapan. Workflow Lexicon Admission harus tetap diselaraskan dengan penggabungan analyzer agar tidak menguji komponen yang sudah dikeluarkan.
+- Pemeriksaan ini membaca konfigurasi workflow dan kode/tes yang dirujuk; tidak menjalankan workflow atau mengklaim CI lulus.
+
+### Dampak pada gerbang checklist
+
+- Catatan ini menutup penelusuran spesifik entry point, skrip pendukung, dan workflow di atas. Belum membuktikan seluruh pemanggilan/dependensi repository selesai ditelusuri.
+- Sub-tahap 1.2 tetap terbuka sampai sisa pemanggilan lintas modul dan tes yang belum dipetakan selesai. Tidak ada kode runtime, skrip, tes, workflow, atau kamus yang diubah dalam langkah audit ini.
+- Tidak ada file yang dihapus. Tidak ada tes atau CI yang dijalankan.
