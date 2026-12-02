@@ -1884,3 +1884,29 @@ Bagian ini menetapkan kebijakan perilaku dan keluaran yang diperlukan; belum men
 - CI awal menemukan lima regresi ekspektasi tes/baseline; setelah baseline status unavailable diperbarui, satu kegagalan tersisa berasal dari envelope input kosong yang belum mencantumkan field `jawaban`. Ekspektasi tes kemudian diselaraskan dengan kontrak keluaran aktual dan CI tes kembali hijau.
 - **Batas:** pengujian positif saat ini membuktikan pencocokan fakta untuk entitas yang sama; pengujian lintas perspektif membuktikan fakta pembicara tidak dipindahkan ke lawan bicara. Belum membuktikan sumber fakta karakter/lawan bicara yang disuplai secara eksplisit, resolusi semua pronomina, konflik fakta lengkap, atau realisasi kalimat alami fleksibel untuk seluruh relasi.
 - **Status:** 8.6.8.3 belum dicentang. Integrasi awal dan tes contoh alami telah lulus, tetapi kriteria lengkap (termasuk konflik, unknown, error, dan fakta karakter/lawan bicara) belum seluruhnya dibuktikan. Induk 8.6.8 tetap belum selesai.
+
+## Audit dan kontrak identitas peserta per giliran — 8.6.8.3.1.1 (2026-12-02)
+
+### Temuan audit kode aktual
+- `Chatbot.__init__()` hanya menyimpan satu `speaker_id` sesi; `Chatbot.kirim()` belum menerima identitas speaker/addressee per giliran.
+- `Dialog Manager` hanya menerima `speaker_id`; entri riwayat belum menyimpan identitas pembicara maupun lawan bicara.
+- `Semantic Interpreter` menandai pronomina sebagai `rujukan_pronominal`, tetapi tidak mengikat `aku/saya` atau `kamu/anda` ke peserta percakapan.
+- Fakta dari pernyataan `aku/saya` saat ini menyimpan lemma pronomina sebagai subjek; Answer Tool membandingkan lemma subjek sehingga belum dapat menyamakan `aku` pada satu giliran dengan `kamu` pada giliran lawan bicara.
+- Tidak ada parameter eksplisit untuk fakta karakter/dunia dari pemanggil. Fakta percakapan yang tersimpan hanya klaim pembicara, bukan keadaan dunia yang otoritatif.
+- Antarmuka terminal saat ini hanya satu pengguna ke sistem; dukungan peserta bergantian harus disediakan melalui API pemanggil/game, bukan diasumsikan dari teks terminal.
+
+### Keputusan kontrak API
+1. `Chatbot.kirim(teks, ..., speaker_id=None, addressee_id=None, fakta_karakter=None)` menerima identitas pada setiap giliran. Jika `speaker_id` tidak diberikan, gunakan identitas sesi lama untuk kompatibilitas. `addressee_id` yang tidak diberikan tetap unknown; jangan membuat identitas lawan bicara otomatis.
+2. Setiap entri riwayat menyimpan `speaker_id` dan `addressee_id` aktual untuk giliran tersebut. Identitas harus berupa string non-kosong bila diberikan; identitas yang sama untuk speaker dan addressee ditolak sebagai konfigurasi percakapan yang tidak valid.
+3. `aku/saya` mengacu pada `speaker_id` giliran saat ini; `kamu/anda` mengacu pada `addressee_id` giliran saat ini. Pengikatan hanya dilakukan bila identitas tersedia. Jika tidak, rujukan tetap belum terselesaikan. Pronomina orang ketiga tidak otomatis dipetakan ke peserta.
+4. Representasi peserta yang sudah terikat memakai identitas kanonis peserta (`participant_id`), bukan menyamakan string lemma `aku` dan `kamu`. Answer Tool mencocokkan identitas peserta tersebut saat membandingkan subjek pertanyaan dengan subjek fakta.
+5. `fakta_karakter` adalah daftar fakta eksternal yang diberikan pemanggil pada giliran itu, terpisah dari klaim dialog. Setiap record wajib memiliki `fact_id`, `proposition`, `provenance` dengan sumber eksplisit, dan `certainty`; metadata entitas serta waktu/masa berlaku/otoritas disertakan bila diperlukan untuk menilai cakupan dan konflik.
+6. Fakta eksternal tidak disimpulkan dari teks, tidak diambil dari KB/Retrieval, dan tidak otomatis dipertahankan setelah giliran bila pemanggil tidak mengirimkannya lagi. Pemanggil/game bertanggung jawab memberikan snapshot fakta yang berlaku untuk giliran saat ini. Fakta eksternal dan klaim percakapan tetap memiliki provenance terpisah.
+7. Pemanggilan lama `Chatbot.kirim(teks)` dan `Chatbot(speaker_id=...)` tetap didukung. Tanpa addressee atau fakta eksternal, sistem tidak boleh menjawab pertanyaan tentang peserta lain hanya dari klaim speaker.
+
+### Batas dan status
+- Ini adalah keputusan kontrak dan audit baca-saja; belum ada perubahan runtime atau tes implementasi.
+- Tidak ada perubahan kamus 550 lemma/12 POS.
+- KB/Retrieval tetap dilarang dari runtime. Tidak ada template, bank dialog, skrip, atau pemetaan intent→kalimat.
+- Checklist 8.6.8.3.1.1 dan implementasi 8.6.8.3.1.2 tetap belum dicentang.
+
