@@ -538,3 +538,45 @@ Pernyataan dengan subjek “kalian” dapat direalisasikan, tetapi fakta itu bel
 **Batas kesimpulan:** AT-10 lulus hanya untuk penanda `tidak` pada pola yang diuji. Ini belum membuktikan penanda `belum`, `bukan`, pertanyaan negatif, atau seluruh konstruksi negasi.
 
 **Kesimpulan:** AT-10 dinyatakan **lulus** dalam cakupan terbatas di atas. Pengujian berikutnya adalah AT-11 — konteks percakapan multi-giliran.
+
+
+## AT-11 — Konteks percakapan multi-giliran
+
+**Tanggal:** 2026-12-02  
+**Status:** Lulus untuk rangkaian fakta dan subjek `aku` yang diuji.
+
+**Bagian transkrip aktual Termux yang menjadi bukti:**
+
+```text
+Kamu: aku datang besok
+Sistem: Aku datang besok.
+Kamu: aku datang kapan?
+Sistem: Besok.
+Kamu: aku minum nasi
+Sistem: Aku minum nasi.
+Kamu: aku minum apa?
+Sistem: Nasi.
+Kamu: aku baca buku
+Sistem: Aku baca buku.
+Kamu: aku baca apa?
+Sistem: Buku.
+```
+
+**Evaluasi:**
+
+- Tiga fakta dari giliran yang berbeda berhasil dipakai untuk menjawab pertanyaan lanjutan dalam sesi yang sama.
+- Jawaban masing-masing sesuai dengan slot fakta yang diminta: waktu `besok`, objek `nasi`, dan objek `buku`.
+- Fakta dari peristiwa yang berbeda tidak saling tertukar pada rangkaian ini.
+- Pertanyaan “nasi baca apa?” setelah fakta “Aku baca nasi.” menghasilkan abstensi, bukan mengambil objek dari fakta lain yang tidak cocok.
+- Tidak ada perubahan kode atau kamus pada pengujian ini.
+
+**Temuan tambahan untuk pengujian rujukan peserta (AT-12):**
+
+- “Kalian makan buku.” dapat direalisasikan, tetapi “Kalian makan apa?” tidak mengambil objek dari fakta tersebut.
+- “Engkau membaca buku.” dan “Engkau makan nasi.” dapat direalisasikan, tetapi pertanyaan “Engkau makan apa?” serta “Engkau memakan apa?” tetap abstain meskipun fakta baru saja dinyatakan.
+- Ini menunjukkan perbedaan antara realisasi pernyataan dan pengikatan subjek pada penyimpanan/pencocokan fakta. Temuan tersebut belum didiagnosis sampai ke komponen penyebab dan tidak diperbaiki dalam AT-11.
+- Ujaran seperti “aku makan enak”, “aku makan setelah kalian”, “kalian sementara makan”, “sementara kalian minum”, dan fragmen tanpa subjek “memakan nasi” menghasilkan klarifikasi atau abstensi. Kasus-kasus ini tidak dipakai sebagai bukti kelulusan AT-11 karena memerlukan analisis struktur/rujukan tersendiri.
+
+**Batas kesimpulan:** AT-11 lulus untuk kesinambungan dan pemilihan fakta pada rangkaian multi-giliran dengan subjek `aku` yang diuji. Ini tidak membuktikan seluruh pronomina atau seluruh variasi struktur kalimat.
+
+**Kesimpulan:** AT-11 dinyatakan **lulus dalam cakupan terbatas**. Pengujian berikutnya adalah AT-12 — penyelesaian pronomina dan rujukan peserta.
