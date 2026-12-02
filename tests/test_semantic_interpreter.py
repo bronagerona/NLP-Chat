@@ -177,6 +177,17 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["hubungan"][0]["makna"]["predikat"]["lemma"], ["makan"])
         self.assertEqual(makna["hubungan"][1]["makna"]["predikat"]["lemma"], ["tidur"])
 
+    def test_kalimat_majemuk_urutan_waktu_mempertahankan_kedua_tindakan(self):
+        for konjungsi in ("lalu", "kemudian"):
+            with self.subTest(konjungsi=konjungsi):
+                hasil = self.makna(f"Saya makan nasi {konjungsi} saya mandi.")
+                self.assertEqual(hasil["status"], "lengkap")
+                makna = hasil["makna"]
+                self.assertEqual(makna["jenis"], "hubungan_antarklausa")
+                self.assertEqual(makna["hubungan"][0]["hubungan"], "urutan_waktu")
+                self.assertEqual(makna["hubungan"][0]["makna"]["predikat"]["lemma"], ["makan"])
+                self.assertEqual(makna["hubungan"][1]["makna"]["predikat"]["lemma"], ["mandi"])
+
     def test_parser_sebagian_tidak_dinaikkan_menjadi_lengkap(self):
         hasil = self.makna("Aku makan mayur.")
         self.assertEqual(hasil["status"], "sebagian")
