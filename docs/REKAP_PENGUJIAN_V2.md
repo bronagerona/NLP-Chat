@@ -1524,3 +1524,113 @@ Status 8.6.3: **selesai pada tingkat kontrak input dan pemetaan gap**. Belum ada
 - Knowledge Base dan Retrieval tetap tidak digunakan atau diaktifkan dalam runtime percakapan.
 
 Status 8.6.4: **selesai pada tingkat kebijakan sumber fakta dan grounding**. Ini belum merupakan implementasi atau bukti uji runtime.
+
+
+## Arsitektur pembentukan jawaban komposisional — 8.6.5 (2026-12-02)
+
+### Tujuan dan prinsip
+
+Answer Tool membentuk jawaban dari makna pertanyaan, konteks, dan fakta yang sah. Tool tidak memilih kalimat berdasarkan label intent, jenis pertanyaan, atau kategori masukan. Label fungsi ujaran/intent hanya metadata untuk membantu interpretasi; isi jawaban ditentukan oleh relasi semantik yang diminta dan bukti yang tersedia.
+
+Alur konseptual:
+
+`snapshot input → interpretasi kebutuhan informasi → kumpulan fakta ter-grounding → pencocokan relasional → proposisi jawaban → realisasi bahasa → hasil + provenance`
+
+Setiap tahap menghasilkan representasi data, bukan memilih atau mengambil kalimat siap pakai.
+
+### Tahap A — Membaca kebutuhan informasi dari makna ujaran
+
+1. Baca frame semantik dan status kelengkapannya dari snapshot input.
+2. Identifikasi predikat/relasi yang sedang dibicarakan, entitas atau peran yang terlibat, polaritas, modalitas, aspek/waktu, kuantifikasi, serta batasan lain yang memang tersedia.
+3. Jika frame merupakan pertanyaan, gunakan target pertanyaan sebagai penanda slot informasi yang belum diketahui. Target tersebut tidak menentukan bentuk kalimat jawaban dan tidak cukup untuk menghasilkan jawaban dengan sendirinya.
+4. Pertahankan hubungan antarunsur. Jangan menganggap kata yang sama atau topik yang sama sebagai bukti bahwa dua proposisi memiliki relasi yang sama.
+5. Jika struktur atau relasi penting belum dipahami, pertahankan status unknown/parsial; jangan melengkapinya melalui tebakan.
+
+Keluaran tahap ini adalah representasi kebutuhan informasi: relasi yang dicari, argumen yang sudah diketahui, slot yang belum diketahui, serta batas semantik yang harus dipertahankan. Representasi ini berasal dari frame, bukan tabel intent-ke-respons.
+
+### Tahap B — Menyusun kumpulan fakta yang boleh digunakan
+
+1. Ambil hanya fakta dari sumber yang diizinkan pada kebijakan 8.6.4: proposisi deklaratif yang dipahami dari giliran saat ini, proposisi percakapan terdahulu yang sah, dan data karakter/dunia yang secara eksplisit diberikan pemanggil.
+2. Setiap fakta mempertahankan identitas sumber, giliran/waktu bila tersedia, pembicara atau pemilik data, status kepastian, dan isi relasionalnya.
+3. Pisahkan klaim pembicara dari keadaan dunia yang disuplai sebagai data otoritatif. Jangan diam-diam mengubah ucapan seseorang menjadi fakta objektif.
+4. Pertahankan negasi, modalitas, waktu, kuantifikasi, dan batas cakupan. Perintah, keinginan, pertanyaan, kemungkinan, atau hipotesis tidak otomatis menjadi kejadian nyata.
+5. Jangan memakai KB, Retrieval, pencarian eksternal, atau sumber yang tidak dinyatakan dalam kontrak.
+
+Keluaran tahap ini adalah kumpulan fakta terstruktur dengan provenance, bukan kumpulan teks percakapan untuk dicari berdasarkan kemiripan kata.
+
+### Tahap C — Mencocokkan kebutuhan informasi dengan fakta
+
+1. Bandingkan struktur relasi pada kebutuhan informasi dengan struktur setiap fakta: predikat/relasi, entitas, peran/argumen, dan fitur semantik yang relevan.
+2. Cocokkan berdasarkan kesetaraan relasional yang dapat dibuktikan, bukan urutan kata, kemiripan topik, atau kemunculan lemma yang sama.
+3. Gunakan rujukan yang sudah terselesaikan hanya jika status dan provenance resolusinya sah.
+4. Terapkan aturan konflik, waktu, dan pembaruan dari 8.6.4. Fakta yang berbeda konteks atau waktu tidak boleh digabungkan seolah-olah saling menyangkal; konflik yang belum terselesaikan tetap ditandai.
+5. Hasil pencocokan harus menunjukkan fakta pendukung dan bagian relasi yang belum didukung. Jika tidak ada fakta yang cocok, jangan membuat nilai untuk slot yang kosong.
+
+Keluaran tahap ini adalah bukti yang cocok, bukti yang bertentangan bila ada, slot yang masih belum terjawab, dan alasan keterbatasan yang dapat ditelusuri.
+
+### Tahap D — Membentuk proposisi jawaban
+
+1. Bangun representasi semantik jawaban baru dengan mengisi hanya slot yang didukung fakta.
+2. Pertahankan identitas entitas, relasi/predikat, peran argumen, polaritas, modalitas, waktu, kuantifikasi, serta batas kepastian dari fakta sumber.
+3. Jangan menyalin seluruh proposisi sumber secara otomatis. Ambil bagian yang menjawab kebutuhan informasi dan susun ulang relasinya menjadi proposisi jawaban.
+4. Setiap bagian proposisi harus dapat ditelusuri ke satu atau lebih fakta pendukung. Jangan menambahkan sebab, niat, penilaian, detail, atau hubungan yang tidak ada dalam bukti.
+5. Jika hanya sebagian slot didukung, representasikan hanya bagian tersebut beserta batas cakupannya. Jika ada beberapa kandidat yang tak dapat dibedakan dan perbedaannya mengubah jawaban, jangan memilih secara acak.
+
+Representasi jawaban menjadi batas semantik bagi realisator. Realisator tidak boleh mengubah isi atau memperkaya fakta.
+
+### Tahap E — Merealisasikan proposisi menjadi bahasa
+
+1. Bentuk kata dan struktur kalimat dari proposisi jawaban, relasi antarunsur, makna leksikal yang tersedia, serta kaidah tata bahasa yang didukung sistem.
+2. Pilih urutan dan konstruksi yang sesuai dengan relasi semantik; jangan mengunci semua jawaban ke satu pola subjek–predikat–objek.
+3. Bentuk frasa rujukan berdasarkan entitas yang benar-benar diketahui dan konteks pembicaraan. Pertahankan negasi, modalitas, waktu, dan kuantifikasi.
+4. Gunakan makna leksikal sebagai informasi semantik, bukan sebagai teks jawaban siap pakai. Bentuk permukaan harus merupakan realisasi dari proposisi, bukan penggabungan gloss kamus.
+5. Jangan menggunakan template, bank dialog, skrip, kalimat baku per intent, atau pemetaan kategori masukan ke ujaran karakter.
+6. Jika realisator belum mampu menyatakan proposisi secara setia, laporkan kegagalan realisasi melalui status/metadata teknis; jangan menggantinya dengan ujaran karakter rekaan.
+
+Dengan demikian, variasi bentuk bahasa merupakan konsekuensi dari isi dan relasi proposisi, bukan pemilihan variasi kalimat yang sudah disiapkan.
+
+### Tahap F — Mengembalikan hasil yang dapat diaudit
+
+Hasil Answer Tool sekurang-kurangnya memuat:
+- status pembentukan jawaban;
+- representasi proposisi jawaban, bila berhasil dibentuk;
+- bukti/fakta pendukung beserta provenance;
+- bagian yang tidak terjawab atau ketidakpastian;
+- hasil realisasi bahasa, atau status kegagalan realisasi.
+
+Response Generator tetap menjadi titik integrasi dan pengelola keluaran. Ia menerima hasil Answer Tool, menjaga pemisahan antara ujaran karakter dan metadata teknis, serta tidak mengambil alih pencocokan fakta atau memilih kalimat dari intent. Answer Tool tetap komponen terpisah.
+
+### Contoh relasional sasaran
+
+- Giliran sumber: “Aku duduk di rumah.”
+- Pertanyaan: “Di mana aku duduk?”
+- Kebutuhan informasi: nilai lokasi untuk relasi duduk dengan pelaku aku.
+- Fakta: pelaku = aku; predikat = duduk; lokasi = rumah; sumber = giliran pernyataan.
+- Proposisi jawaban: lokasi dari peristiwa duduk yang sama adalah rumah.
+- Realisasi bahasa harus menyampaikan lokasi itu secara alami. Jawaban tidak boleh muncul hanya karena ada penanda “di mana”.
+
+Contoh ini adalah spesifikasi perilaku, bukan string jawaban yang harus ditanamkan sebagai template.
+
+### Batas kemampuan pipeline saat ini
+
+Audit 8.6.1 dan pemeriksaan modul menunjukkan beberapa prasyarat belum tersedia atau belum terbukti:
+
+- Semantic Interpreter legacy menghasilkan struktur dasar pelaku/predikat/objek/pelengkap/keterangan dan target pertanyaan, tetapi belum seluruh field frame v2 serta fitur semantik terperinci tersedia konsisten pada jalur publik Chatbot.
+- Dialog Manager menyimpan riwayat teks/status dan referen/topik aktif terbatas; belum menyimpan kumpulan proposisi deklaratif lengkap dengan provenance untuk dipakai sebagai fakta jawaban.
+- Kontrak Chatbot saat ini belum menerima identitas pembicara/lawan bicara dan data fakta karakter/dunia secara eksplisit.
+- Belum ada pencocok relasional antara kebutuhan informasi pertanyaan dan fakta percakapan.
+- Response Generator saat ini merealisasikan ulang klausa sumber atau menyatakan informasi belum tersedia; ia belum membentuk proposisi jawaban baru dari fakta.
+- Reaslisasi bahasa masih terbatas pada pola struktur tertentu dan belum membuktikan fleksibilitas urutan/konstruksi atau keluwesan percakapan.
+- Belum ada bukti tes end-to-end yang menunjukkan jawaban lintas giliran dengan provenance.
+
+Daftar ini adalah gap desain/kemampuan yang perlu ditangani bertahap, bukan klaim bahwa seluruh pipeline atau setiap modul gagal. Implementasi dan tes prototipe menjadi pekerjaan tahap berikutnya.
+
+### Batas dan keputusan
+
+- Tidak mengubah pipeline, kamus 550 lemma/12 POS, KB/Retrieval, atau game pada tahap desain ini.
+- Tidak menetapkan LLM, layanan eksternal, atau teknologi tertentu sebagai prasyarat.
+- Tidak membuat tabel intent→kalimat, tabel tipe pertanyaan→jawaban, template, bank dialog, skrip, maupun fallback ujaran karakter.
+- Klarifikasi dan pemberitahuan keterbatasan tetap berupa status/hasil berdasarkan kekurangan bukti; bukan pengganti otomatis untuk setiap pertanyaan.
+- Desain ini menetapkan alur komposisional. Perilaku rinci untuk fakta lengkap/parsial/ambigu/unknown/tidak tersedia ditetapkan pada 8.6.6 sebelum prototipe.
+
+**Status 8.6.5:** rancangan arsitektur dan gap pipeline terdokumentasikan. Belum ada implementasi Answer Tool, perubahan runtime, atau bukti kualitas jawaban alami.
