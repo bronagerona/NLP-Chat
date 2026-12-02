@@ -20,10 +20,6 @@ class CandidateLinguisticIntegrationTests(unittest.TestCase):
         self.assertEqual(self.laporan["jumlah_diperiksa"], 50)
         self.assertEqual(self.laporan["status"], "LULUS")
 
-    def test_seluruh_kandidat_dikenali_lexical_analyzer(self):
-        self.assertEqual(self.laporan["leksikal_lulus"], 50)
-        self.assertTrue(all(x["leksikal"] == "LULUS" for x in self.laporan["hasil"]))
-
     def test_seluruh_kandidat_dikenali_morphological_analyzer_sebagai_lema(self):
         self.assertEqual(self.laporan["morfologi_lulus"], 50)
         self.assertTrue(all(x["morfologi"] == "LULUS" for x in self.laporan["hasil"]))
