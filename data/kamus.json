@@ -6587,13 +6587,35 @@
       "lemma": "pintu",
       "pos": "nomina",
       "makna": "Bagian bangunan yang dapat dibuka dan ditutup sebagai jalan masuk atau keluar.",
-      "turunan": {}
+      "turunan": {
+        "berpintu": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "memintui": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "pintu-pintu": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "meja",
       "pos": "nomina",
       "makna": "Perabot dengan permukaan datar yang digunakan untuk meletakkan benda atau bekerja.",
-      "turunan": {}
+      "turunan": {
+        "bermeja": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mejanya": {
+          "pos": "nomina",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "demikian",
@@ -6635,25 +6657,85 @@
       "lemma": "rawan",
       "pos": "adjektiva",
       "makna": "Mudah mengalami bahaya, gangguan, atau kejadian yang tidak diinginkan.",
-      "turunan": {}
+      "turunan": {
+        "merawankan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "kerawanan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "rawanannya": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "alat",
       "pos": "nomina",
       "makna": "Benda yang digunakan untuk melakukan pekerjaan atau mencapai tujuan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "beralat": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengalati": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "peralatan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "alat-alat": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "benda",
       "pos": "nomina",
       "makna": "Segala sesuatu yang berwujud dan dapat dikenali sebagai objek.",
-      "turunan": {}
+      "turunan": {
+        "berbenda": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kebendaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "membendakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "masalah",
       "pos": "nomina",
       "makna": "Hal atau keadaan yang memerlukan penyelesaian.",
-      "turunan": {}
+      "turunan": {
+        "bermasalah": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mempermasalahkan": {
+          "pos": "verba",
+          "pola": "memper-kan"
+        },
+        "dipermasalahkan": {
+          "pos": "verba",
+          "pola": "diper-kan"
+        },
+        "permasalahan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "ajar",
@@ -6702,7 +6784,28 @@
       "lemma": "jumpa",
       "pos": "verba",
       "makna": "Bertemu dengan seseorang atau sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "berjumpa": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menjumpai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dijumpai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "perjumpaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "menjumpakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "tanya",
@@ -7408,259 +7511,1290 @@
       "lemma": "lipat",
       "pos": "verba",
       "makna": "Membengkokkan bagian sesuatu hingga bertumpuk pada bagian lainnya.",
-      "turunan": {}
+      "turunan": {
+        "melipat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dilipat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "melipatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilipatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "lipatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pelipat": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pelipatan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terlipat": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "iris",
       "pos": "verba",
       "makna": "Memotong sesuatu menjadi bagian-bagian tipis.",
-      "turunan": {}
+      "turunan": {
+        "mengiris": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diiris": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "irisan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengiris": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengirisan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "teriris": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "rebus",
       "pos": "verba",
       "makna": "Memasak sesuatu dengan merendamnya dalam air mendidih.",
-      "turunan": {}
+      "turunan": {
+        "merebus": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "direbus": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "rebusan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perebus": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "perebusan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "panggang",
       "pos": "verba",
       "makna": "Memasak makanan dengan panas langsung atau panas kering.",
-      "turunan": {}
+      "turunan": {
+        "memanggang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipanggang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pemanggang": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pemanggangan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "jahit",
       "pos": "verba",
       "makna": "Menyambungkan kain atau bahan lain menggunakan benang dan jarum.",
-      "turunan": {}
+      "turunan": {
+        "menjahit": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijahit": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "jahitan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penjahit": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penjahitan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "cicip",
       "pos": "verba",
       "makna": "Mencoba sedikit makanan atau minuman untuk mengetahui rasanya.",
-      "turunan": {}
+      "turunan": {
+        "mencicip": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "mencicipi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dicicipi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "cicipan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pencicip": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pencicipan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "hirup",
       "pos": "verba",
       "makna": "Mengambil udara atau aroma ke dalam saluran pernapasan.",
-      "turunan": {}
+      "turunan": {
+        "menghirup": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihirup": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hirupan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penghirup": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penghirupan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "kunyah",
       "pos": "verba",
       "makna": "Menghaluskan makanan di dalam mulut dengan gigi sebelum ditelan.",
-      "turunan": {}
+      "turunan": {
+        "mengunyah": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dikunyah": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "kunyahan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengunyah": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengunyahan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "telan",
       "pos": "verba",
       "makna": "Memasukkan makanan atau minuman dari mulut ke kerongkongan.",
-      "turunan": {}
+      "turunan": {
+        "menelan": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditelan": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "telanan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penelan": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penelanan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tertelan": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "aduk",
       "pos": "verba",
       "makna": "Mencampur sesuatu dengan menggerakkannya berulang kali menggunakan alat.",
-      "turunan": {}
+      "turunan": {
+        "mengaduk": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diaduk": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "adukan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengaduk": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengadukan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "tuang",
       "pos": "verba",
       "makna": "Memindahkan cairan atau bahan dari wadah dengan mengalirkannya keluar.",
-      "turunan": {}
+      "turunan": {
+        "menuang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menuangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dituangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "tuangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penuangan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "angkat",
       "pos": "verba",
       "makna": "Memindahkan sesuatu ke posisi yang lebih tinggi.",
-      "turunan": {}
+      "turunan": {
+        "mengangkat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diangkat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "mengangkati": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "angkatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengangkat": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengangkatan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terangkat": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "dorong",
       "pos": "verba",
       "makna": "Menggerakkan sesuatu menjauh dengan memberikan tekanan.",
-      "turunan": {}
+      "turunan": {
+        "mendorong": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "didorong": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "dorongan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pendorong": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pendorongan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terdorong": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "lempar",
       "pos": "verba",
       "makna": "Melontarkan sesuatu melalui gerakan tangan atau alat.",
-      "turunan": {}
+      "turunan": {
+        "melempar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dilempar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "lemparan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pelempar": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pelemparan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terlempar": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tangkap",
       "pos": "verba",
       "makna": "Menahan atau menerima sesuatu yang bergerak agar tidak jatuh atau lewat.",
-      "turunan": {}
+      "turunan": {
+        "menangkap": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditangkap": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tangkapan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penangkap": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penangkapan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tertangkap": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "pukul",
       "pos": "verba",
       "makna": "Mengenakan benturan pada sesuatu dengan tangan atau alat.",
-      "turunan": {}
+      "turunan": {
+        "memukul": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipukul": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pukulan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemukul": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pemukulan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terpukul": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tendang",
       "pos": "verba",
       "makna": "Mengenakan benturan pada sesuatu menggunakan kaki.",
-      "turunan": {}
+      "turunan": {
+        "menendang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditendang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tendangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penendang": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penendangan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "peluk",
       "pos": "verba",
       "makna": "Merangkul seseorang atau sesuatu dengan kedua lengan.",
-      "turunan": {}
+      "turunan": {
+        "memeluk": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipeluk": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pelukan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemeluk": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pemelukan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terpeluk": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "cium",
       "pos": "verba",
       "makna": "Menyentuhkan bibir pada seseorang atau sesuatu sebagai ungkapan kasih atau sapaan.",
-      "turunan": {}
+      "turunan": {
+        "mencium": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicium": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "ciuman": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pencium": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penciuman": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tercium": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "sentuh",
       "pos": "verba",
       "makna": "Mengenakan bagian tubuh atau benda pada permukaan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "menyentuh": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disentuh": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "sentuhan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyentuh": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyentuhan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tersentuh": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "pegang",
       "pos": "verba",
       "makna": "Menahan atau menggenggam sesuatu dengan tangan.",
-      "turunan": {}
+      "turunan": {
+        "memegang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipegang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pegangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemegang": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pemegangan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terpegang": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tekan",
       "pos": "verba",
       "makna": "Memberikan gaya pada sesuatu dengan menekannya.",
-      "turunan": {}
+      "turunan": {
+        "menekan": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditekan": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tekanan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penekan": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penekanan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tertekan": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "geser",
       "pos": "verba",
       "makna": "Memindahkan sesuatu dengan menggerakkannya ke samping atau sepanjang permukaan.",
-      "turunan": {}
+      "turunan": {
+        "menggeser": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digeser": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "geseran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggeser": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penggeseran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tergeser": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "putar",
       "pos": "verba",
       "makna": "Menggerakkan sesuatu mengelilingi titik atau porosnya.",
-      "turunan": {}
+      "turunan": {
+        "memutar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diputar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "putaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemutar": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pemutaran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "berputar": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "terputar": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "belok",
       "pos": "verba",
       "makna": "Mengubah arah gerak ke sisi lain.",
-      "turunan": {}
+      "turunan": {
+        "berbelok": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membelok": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "membelokkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibelokkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "belokan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembelokan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        }
+      }
     },
     {
       "lemma": "parkir",
       "pos": "verba",
       "makna": "Menempatkan kendaraan di tempat berhenti yang telah ditentukan.",
-      "turunan": {}
+      "turunan": {
+        "memarkir": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diparkir": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "memarkirkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diparkirkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "parkiran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perparkiran": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "sewa",
       "pos": "verba",
       "makna": "Menggunakan barang atau tempat milik pihak lain dengan membayar dalam jangka waktu tertentu.",
-      "turunan": {}
+      "turunan": {
+        "menyewa": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disewa": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "menyewakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disewakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "sewaan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyewa": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyewaan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "sebar",
       "pos": "verba",
       "makna": "Menyebarkan sesuatu ke beberapa tempat atau kepada banyak pihak.",
-      "turunan": {}
+      "turunan": {
+        "menyebar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menyebarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disebarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "sebaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyebar": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyebaran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "susun",
       "pos": "verba",
       "makna": "Menempatkan beberapa benda atau bagian dalam urutan atau tatanan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "menyusun": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disusun": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "susunan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyusun": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyusunan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tersusun": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tata",
       "pos": "verba",
       "makna": "Mengatur letak atau susunan sesuatu agar teratur.",
-      "turunan": {}
+      "turunan": {
+        "menata": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditata": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "menatanya": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "tatanan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penata": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penataan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tertata": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "atur",
       "pos": "verba",
       "makna": "Menentukan atau menata sesuatu agar berjalan sesuai ketentuan.",
-      "turunan": {}
+      "turunan": {
+        "mengatur": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diatur": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "aturan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengatur": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengaturan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "teratur": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "ukur",
       "pos": "verba",
       "makna": "Menentukan ukuran, panjang, berat, atau jumlah dengan alat atau satuan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "mengukur": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diukur": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "ukuran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengukur": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengukuran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terukur": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "timbang",
       "pos": "verba",
       "makna": "Menentukan berat suatu benda dengan alat timbang.",
-      "turunan": {}
+      "turunan": {
+        "menimbang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditimbang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "timbangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penimbang": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penimbangan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tertimbang": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "simak",
       "pos": "verba",
       "makna": "Mendengarkan atau memperhatikan sesuatu dengan saksama.",
-      "turunan": {}
+      "turunan": {
+        "menyimak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disimak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "simakan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyimak": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyimakan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "ucap",
       "pos": "verba",
       "makna": "Mengeluarkan kata-kata melalui suara.",
-      "turunan": {}
+      "turunan": {
+        "mengucap": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "mengucapkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diucapkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "ucapan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengucap": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengucapan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "siram",
       "pos": "verba",
       "makna": "Mengalirkan atau menuangkan air ke sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "menyiram": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disiram": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "siraman": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyiram": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyiraman": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "tanam",
       "pos": "verba",
       "makna": "Menempatkan benih atau tumbuhan ke dalam tanah agar tumbuh.",
-      "turunan": {}
+      "turunan": {
+        "menanam": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditanam": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tanaman": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penanam": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penanaman": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tertanam": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tuai",
       "pos": "verba",
       "makna": "Mengambil hasil tanaman yang sudah matang atau siap dipanen.",
-      "turunan": {}
+      "turunan": {
+        "menuai": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dituai": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penuai": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penuaian": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "gali",
       "pos": "verba",
       "makna": "Mengangkat atau memindahkan tanah dengan alat untuk membuat lubang atau cekungan.",
-      "turunan": {}
+      "turunan": {
+        "menggali": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digali": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "galian": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggali": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penggalian": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "bakar",
       "pos": "verba",
       "makna": "Memanaskan sesuatu hingga terbakar atau matang dengan api.",
-      "turunan": {}
+      "turunan": {
+        "membakar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibakar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bakaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembakar": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pembakaran": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terbakar": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "goreng",
       "pos": "verba",
       "makna": "Memasak makanan dalam minyak atau lemak panas.",
-      "turunan": {}
+      "turunan": {
+        "menggoreng": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digoreng": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "gorengan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggoreng": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penggorengan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "cetak",
       "pos": "verba",
       "makna": "Menghasilkan tulisan, gambar, atau bentuk dengan alat atau proses pencetakan.",
-      "turunan": {}
+      "turunan": {
+        "mencetak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicetak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "cetakan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pencetak": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pencetakan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tercetak": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "cukur",
       "pos": "verba",
       "makna": "Memotong rambut atau bulu dengan alat tajam hingga lebih pendek atau habis.",
-      "turunan": {}
+      "turunan": {
+        "mencukur": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicukur": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pencukur": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pencukuran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "sikat",
