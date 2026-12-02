@@ -106,7 +106,7 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
 
 ### 2. Variasi bentuk dan struktur
 
-- [R] **AT-08 — Menangani variasi urutan kata untuk target pertanyaan yang sama.**
+- [x] **AT-08 — Menangani variasi urutan kata untuk target pertanyaan yang sama.**
   - Kriteria lulus:
     - [ ] Variasi yang diuji menghasilkan target semantik yang sama.
     - [ ] Jawaban tetap merujuk pada fakta yang sama.
@@ -114,7 +114,7 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
   - Catatan: jangan mengulang pasangan pola AT-01/AT-02 yang sudah lulus; uji variasi baru.
   - Variasi baru yang diuji: “Kapan aku datang?” lulus pada AT-06, sedangkan “Aku datang kapan?” awalnya gagal.
   - Perbaikan Parser dan regression test Parser, Semantic Interpreter, serta integrasi Chatbot sudah diterapkan. CI sukses pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, run [46857716131](https://github.com/bronagerona/NLP-Chat/actions/runs/46857716131).
-  - Status [R] menunggu retest interaktif Termux; jangan tandai lulus sebelum hasil aktual diterima.
+  - Retest interaktif Termux 2026-12-02 lulus: “Aku datang besok.” → “Aku datang kapan?” → “Besok.” Variasi S-P-K mengambil nilai waktu dari fakta yang sama. AT-08 dinyatakan lulus untuk variasi yang diuji.
 
 - [ ] **AT-09 — Menangani bentuk berimbuhan yang didukung Morphological Analyzer.**
   - Kriteria lulus:
@@ -202,7 +202,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pekerjaan aktif: retest interaktif AT-08 — variasi “Aku datang kapan?”.**
+**Pekerjaan aktif berikutnya: AT-09 — bentuk berimbuhan yang didukung Morphological Analyzer.**
 
 AT-01 sampai AT-07 telah dinilai untuk pola yang tercatat. Jangan mengulangnya tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas.
 
