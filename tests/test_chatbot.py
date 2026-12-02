@@ -537,3 +537,36 @@ class ChatbotParticipantContractTests(unittest.TestCase):
                 }],
             )
         self.assertEqual(bot.konteks["giliran"], 0)
+
+
+class ChatbotExternalFactConflictTests(unittest.TestCase):
+    def test_fakta_karakter_yang_bertentangan_meminta_klarifikasi(self):
+        def fakta(fact_id, lokasi):
+            return {
+                "fact_id": fact_id,
+                "proposition": {
+                    "subject": {"lemma": ["anak"], "kata": ["Anak"]},
+                    "predicate": {"lemma": ["tidur"]},
+                    "adjuncts": [{
+                        "relation": "lokasi",
+                        "value": {"lemma": ["di", lokasi], "kata": ["di", lokasi]},
+                    }],
+                },
+                "provenance": {"source": "simulasi", "snapshot_id": fact_id},
+                "certainty": "state",
+            }
+
+        hasil = Chatbot().kirim(
+            "Di mana anak tidur?",
+            fakta_karakter=[
+                fakta("world-rumah", "rumah"),
+                fakta("world-kantor", "kantor"),
+            ],
+        )
+        self.assertEqual(hasil["status"], "perlu_klarifikasi")
+        self.assertEqual(hasil["jawaban"]["status"], "perlu_klarifikasi")
+        self.assertEqual(
+            {item["fact_id"] for item in hasil["jawaban"]["evidence"]},
+            {"world-rumah", "world-kantor"},
+        )
+        self.assertIsNone(hasil["jawaban"]["proposition"])
