@@ -6,7 +6,6 @@ from src.morphological_analyzer import (
     analisis_morfologi,
     analisis_token_morfologi,
 )
-from src.lexical_analyzer import analisis_leksikal
 from src.normalizer import normalisasi
 from src.tokenizer import tokenisasi
 
@@ -205,8 +204,7 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
     def test_reduplikasi_penuh_dikenali_dari_tiga_token(self):
         asli = tokenisasi("buku-buku")
         normal = normalisasi(asli)
-        leksikal = analisis_leksikal(asli, normal, self.kamus)
-        hasil = analisis_morfologi(leksikal, self.kamus)
+        hasil = analisis_morfologi(asli, normal, self.kamus)
         self.assertEqual(len(hasil), 1)
         self.assertEqual(hasil[0]["kata"], "buku-buku")
         self.assertEqual(hasil[0]["lemma"], "buku")
@@ -223,8 +221,7 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
             with self.subTest(kalimat=kalimat):
                 asli = tokenisasi(kalimat)
                 normal = normalisasi(asli)
-                leksikal = analisis_leksikal(asli, normal, self.kamus)
-                hasil = analisis_morfologi(leksikal, self.kamus)
+                hasil = analisis_morfologi(asli, normal, self.kamus)
                 self.assertEqual(len(hasil), 1)
                 self.assertEqual(hasil[0]["lemma"], lemma)
                 self.assertEqual(hasil[0]["jenis_morfologi"], "reduplikasi_penuh_berimbuhan")
@@ -233,8 +230,7 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
     def test_reduplikasi_berimbuhan_tidak_menggabungkan_lemma_berbeda(self):
         asli = tokenisasi("berjalan-membaca")
         normal = normalisasi(asli)
-        leksikal = analisis_leksikal(asli, normal, self.kamus)
-        hasil = analisis_morfologi(leksikal, self.kamus)
+        hasil = analisis_morfologi(asli, normal, self.kamus)
         self.assertEqual(len(hasil), 3)
         self.assertNotEqual(hasil[0]["lemma"], hasil[2]["lemma"])
 
@@ -301,20 +297,14 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertEqual(hasil["status"], "tidak_ditemukan")
 
     def test_reduplikasi_tidak_dipaksakan_jika_lemma_tidak_ada(self):
-        item = [
-            {"kata": "xyz", "token_normal": "xyz"},
-            {"kata": "-", "token_normal": "-"},
-            {"kata": "xyz", "token_normal": "xyz"},
-        ]
-        hasil = analisis_morfologi(item, self.kamus)
+        hasil = analisis_morfologi(["xyz", "-", "xyz"], ["xyz", "-", "xyz"], self.kamus)
         self.assertEqual(len(hasil), 3)
         self.assertEqual(hasil[0]["pos"], "unknown")
 
     def test_reduplikasi_dengan_kata_berbeda_tidak_digabung(self):
         asli = tokenisasi("sayur-mayur")
         normal = normalisasi(asli)
-        leksikal = analisis_leksikal(asli, normal, self.kamus)
-        hasil = analisis_morfologi(leksikal, self.kamus)
+        hasil = analisis_morfologi(asli, normal, self.kamus)
         self.assertEqual(len(hasil), 3)
         self.assertEqual(hasil[0]["lemma"], "sayur")
         self.assertIsNone(hasil[2]["lemma"])
@@ -329,11 +319,10 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         hasil = analisis_token_morfologi("?", self.kamus)
         self.assertEqual(hasil["jenis"], "tanda_baca")
 
-    def test_pipeline_terima_hasil_lexical_analyzer(self):
+    def test_pipeline_menerima_token_asli_dan_normal_langsung(self):
         asli = tokenisasi("Aku membaca buku.")
         normal = normalisasi(asli)
-        leksikal = analisis_leksikal(asli, normal, self.kamus)
-        hasil = analisis_morfologi(leksikal, self.kamus)
+        hasil = analisis_morfologi(asli, normal, self.kamus)
         membaca = next(item for item in hasil if item["kata"].lower() == "membaca")
         self.assertEqual(membaca["lemma"], "baca")
         self.assertEqual(membaca["pos"], "verba")
