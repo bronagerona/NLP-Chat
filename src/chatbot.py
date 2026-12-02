@@ -31,6 +31,7 @@ class Chatbot:
                 "status": "input_kosong",
                 "intent": None,
                 "fungsi_ujaran": None,
+                "jawaban": None,
                 "parser": None,
                 "semantik": None,
                 "giliran": self.konteks["giliran"],
