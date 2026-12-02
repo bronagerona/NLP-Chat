@@ -1634,3 +1634,160 @@ Daftar ini adalah gap desain/kemampuan yang perlu ditangani bertahap, bukan klai
 - Desain ini menetapkan alur komposisional. Perilaku rinci untuk fakta lengkap/parsial/ambigu/unknown/tidak tersedia ditetapkan pada 8.6.6 sebelum prototipe.
 
 **Status 8.6.5:** rancangan arsitektur dan gap pipeline terdokumentasikan. Belum ada implementasi Answer Tool, perubahan runtime, atau bukti kualitas jawaban alami.
+
+
+## Kebijakan perilaku jawaban berdasarkan kecukupan informasi — 8.6.6 (2026-12-02)
+
+### Prinsip keputusan
+
+Answer Tool menentukan apa yang dapat dinyatakan berdasarkan dua hal yang diperiksa terpisah:
+1. **Keterpahaman:** apakah kandungan ujaran, relasi, peran, dan rujukan yang diperlukan sudah dipahami?
+2. **Kecukupan bukti:** apakah fakta yang sah benar-benar mendukung informasi yang diminta?
+
+Kegagalan pada keterpahaman tidak boleh disamarkan sebagai ketiadaan fakta. Ketiadaan fakta juga tidak boleh disamarkan sebagai kegagalan memahami pertanyaan. Status hasil menyatakan kondisi pemrosesan; status tersebut bukan pemilih kalimat atau sumber ujaran siap pakai.
+
+### 1. Informasi lengkap dan didukung
+
+Kondisi:
+- Kebutuhan informasi dapat dipahami dengan cukup jelas.
+- Fakta yang sah mendukung seluruh slot/relasi yang diperlukan.
+- Tidak ada konflik material atau ketidakpastian yang menghalangi kesimpulan.
+- Waktu, entitas, polaritas, modalitas, dan konteks fakta sesuai dengan cakupan pertanyaan.
+
+Perilaku:
+- Bentuk proposisi jawaban yang menjawab kebutuhan informasi, bukan sekadar mengulang pertanyaan atau pernyataan sumber.
+- Realisasikan proposisi tersebut dalam bahasa yang alami dan setia pada fakta.
+- Pertahankan batas waktu dan tingkat kepastian sumber. Fakta lama tidak boleh disajikan sebagai keadaan sekarang tanpa dasar validitas.
+- Sertakan provenance pada keluaran terstruktur agar jawaban dapat diaudit.
+
+Status konseptual: `jawaban_lengkap`.
+
+### 2. Informasi parsial
+
+Kondisi:
+- Sebagian kebutuhan informasi dipahami dan didukung fakta.
+- Bagian lain tidak diketahui, tidak tersedia, atau tidak dapat dipastikan.
+- Bagian yang didukung tetap berguna dan dapat dinyatakan tanpa menyesatkan.
+
+Perilaku:
+- Jawab hanya bagian yang memiliki dukungan.
+- Nyatakan batas cakupan secara jelas melalui isi proposisi dan realisasi bahasa; jangan memberi kesan bahwa seluruh pertanyaan telah terjawab.
+- Pertahankan slot yang belum terjawab sebagai unknown/tidak tersedia, bukan mengisinya dengan asumsi.
+- Jika bagian yang tersisa tidak diperlukan untuk menjawab inti pertanyaan, tidak perlu memaksa klarifikasi.
+- Jika bagian yang hilang menentukan jawaban inti, ikuti kebijakan klarifikasi atau abstention sesuai penyebabnya.
+
+Status konseptual: `jawaban_parsial`.
+
+### 3. Ambiguitas yang memengaruhi jawaban
+
+Ambiguitas dapat berada pada interpretasi ujaran, rujukan entitas, relasi, cakupan waktu, atau beberapa fakta/kandidat yang sama-sama sah.
+
+Perilaku:
+- Pertahankan semua analisis/kandidat yang benar-benar didukung; jangan memilih berdasarkan urutan kemunculan, frekuensi, atau preferensi tersembunyi.
+- Klarifikasi hanya diperlukan bila pilihan yang berbeda akan mengubah proposisi jawaban secara material.
+- Pertanyaan klarifikasi harus menargetkan tepat bagian pembeda yang belum diketahui (misalnya entitas, relasi, atau rentang waktu), bukan meminta pengguna mengulang seluruh pesan.
+- Jika beberapa kandidat berbeda tetapi semuanya mendukung jawaban umum yang sama, jawab bagian bersama yang didukung tanpa meminta klarifikasi yang tidak diperlukan.
+- Jika ambiguitas hanya menyentuh bagian tambahan, jawab bagian yang tidak ambigu dan batasi cakupannya.
+
+Status konseptual: `perlu_klarifikasi` bila ambiguitas material menghalangi jawaban; bila ada bagian bersama yang didukung, keluaran dapat memuat proposisi parsial beserta kebutuhan klarifikasi untuk sisanya.
+
+### 4. Makna atau relasi belum dipahami (unknown)
+
+Kondisi:
+- Parser/Semantic Interpreter tidak menyediakan interpretasi yang cukup untuk unsur penting.
+- Predikat, peran, relasi, target informasi, atau rujukan yang diperlukan belum dapat ditentukan.
+- Ketidakpastian bukan sekadar karena fakta jawaban belum ditemukan.
+
+Perilaku:
+- Jangan membentuk proposisi jawaban untuk bagian yang belum dipahami.
+- Jika bagian yang tidak dipahami tidak menghalangi jawaban atas bagian lain yang jelas dan didukung, jawab bagian tersebut secara terbatas.
+- Jika bagian itu esensial, minta klarifikasi yang diarahkan pada unsur yang belum dipahami.
+- Jangan menebak lemma, sense, peran semantik, relasi, atau referen.
+- Jangan mengubah unknown menjadi fakta hanya karena ada topik atau kata yang mirip di riwayat.
+
+Status konseptual: `belum_dipahami` bila belum ada jawaban yang dapat dibentuk; bila klarifikasi diperlukan untuk melanjutkan, hasil interaksi dapat ditandai `perlu_klarifikasi` dengan alasan `interpretasi_belum_cukup`.
+
+### 5. Fakta jawaban tidak tersedia
+
+Kondisi:
+- Kebutuhan informasi sudah dipahami.
+- Tidak ada fakta dari sumber yang diizinkan pada 8.6.4 yang mendukung nilai yang diminta.
+- Tidak ada bagian jawaban yang dapat dinyatakan secara bertanggung jawab.
+
+Perilaku:
+- Jangan mengarang atau menyimpulkan nilai dari pengetahuan umum yang tidak tersedia di input.
+- Jangan meminta pengguna mengulang pertanyaan yang sudah dipahami dengan jelas.
+- Nyatakan keterbatasan informasi melalui hasil yang sesuai; jika memang berguna, pengguna dapat diminta memberikan fakta yang belum tersedia, tetapi permintaan tersebut tidak boleh berubah menjadi dialog template.
+- Jangan mengisi kekosongan dengan jawaban generik yang terdengar meyakinkan.
+
+Status konseptual: `informasi_tidak_tersedia`.
+
+### 6. Konflik fakta atau ketidakpastian waktu
+
+Kondisi:
+- Fakta yang relevan saling bertentangan dan konflik belum dapat diselesaikan menurut kebijakan 8.6.4; atau
+- Fakta dinamis tidak memiliki waktu pengamatan/rentang validitas yang cukup untuk menjawab pertanyaan tentang keadaan saat ini.
+
+Perilaku:
+- Jangan memilih fakta hanya karena lebih baru, kecuali aturan pembaruan 8.6.4 benar-benar terpenuhi.
+- Jangan menggabungkan dua klaim berbeda menjadi satu keadaan.
+- Jika perbedaan sumber/waktu/konteks dapat diselesaikan oleh pengguna dan menentukan jawaban, minta klarifikasi yang spesifik.
+- Jika tidak dapat diselesaikan dari percakapan, nyatakan bahwa keadaan belum dapat dipastikan atau bahwa informasi yang tersedia hanya mencatat keadaan pada waktu tertentu.
+- Fakta historis tetap boleh digunakan untuk pertanyaan historis dengan batas waktu yang jelas.
+
+Status konseptual: `konflik_belum_terselesaikan` atau `validitas_waktu_tidak_cukup`; keduanya tidak boleh disamakan dengan `informasi_tidak_tersedia` biasa.
+
+### 7. Proposisi tersedia tetapi belum dapat direalisasikan
+
+Kondisi:
+- Isi jawaban dan bukti pendukung sudah terbentuk.
+- Komponen realisasi bahasa belum mampu menyatakannya secara setia.
+
+Perilaku:
+- Pertahankan proposisi dan provenance sebagai hasil semantik yang berhasil.
+- Laporkan kegagalan realisasi sebagai status teknis, bukan mengubah atau menghilangkan isi jawaban secara diam-diam.
+- Jangan mengganti kegagalan tersebut dengan kalimat karakter yang sudah disiapkan.
+
+Status konseptual: `gagal_realisasi`.
+
+### Urutan pemeriksaan dan prioritas
+
+1. Periksa apakah interpretasi kebutuhan informasi cukup. Jika tidak, tandai bagian unknown; jangan langsung menyimpulkan fakta tidak tersedia.
+2. Periksa fakta yang sah, provenance, kecocokan relasional, waktu, dan konflik.
+3. Bentuk jawaban lengkap bila semua informasi inti didukung.
+4. Bila hanya sebagian didukung, jawab bagian tersebut jika tetap bermakna dan aman; tandai sisanya.
+5. Bila beberapa penafsiran/kandidat mengubah jawaban, minta klarifikasi terarah. Jika bagian bersama tetap benar untuk semua kandidat, bagian itu boleh dijawab.
+6. Bila kebutuhan informasi jelas tetapi tidak ada fakta pendukung, nyatakan informasi tidak tersedia; jangan meminta pengulangan pertanyaan.
+7. Bila proposisi sudah benar tetapi realisasi gagal, laporkan status teknis dan pertahankan hasil semantiknya.
+
+Status di atas adalah metadata hasil pemrosesan, bukan daftar jenis respons yang dipetakan ke kalimat. Kalimat klarifikasi, pembatasan, dan penjelasan keterbatasan harus dibentuk dari bagian makna/fakta yang benar-benar belum diketahui pada giliran tersebut; tidak boleh berasal dari template atau bank ujaran.
+
+### Bentuk keluaran minimum untuk mendukung kebijakan
+
+Keluaran Answer Tool perlu membedakan:
+- status interpretasi kebutuhan informasi;
+- status kecukupan bukti;
+- proposisi jawaban yang didukung (bila ada);
+- bagian/slot yang belum diketahui atau tidak didukung;
+- kandidat atau konflik yang belum terselesaikan (bila ada);
+- alasan dan provenance fakta pendukung;
+- status realisasi bahasa.
+
+Pemisahan ini mencegah satu label umum seperti “gagal” atau “perlu klarifikasi” menutupi penyebab yang berbeda. Status akhir boleh merangkum hasil, tetapi rincian status interpretasi, bukti, dan realisasi tetap dapat ditelusuri.
+
+### Kontrol negatif dan kriteria evaluasi
+
+Perilaku dianggap sesuai hanya jika:
+- pertanyaan yang dipahami dan didukung fakta menghasilkan proposisi jawaban, bukan abstention otomatis;
+- bukti parsial menghasilkan jawaban dengan cakupan terbatas, bukan klaim lengkap;
+- ambiguitas yang tidak mengubah jawaban tidak memicu klarifikasi yang tidak perlu;
+- ambiguitas material memicu klarifikasi terarah, bukan pemilihan kandidat secara acak;
+- pertanyaan yang dipahami tanpa fakta pendukung menghasilkan status informasi tidak tersedia, bukan permintaan mengulang pertanyaan;
+- makna yang belum dipahami tidak diisi dari kemiripan topik atau tebakan;
+- konflik dan fakta temporal diperlakukan sesuai provenance/waktu;
+- kegagalan realisasi tidak mengubah proposisi atau memunculkan ujaran karakter rekaan;
+- tidak ada KB/Retrieval, template, bank dialog, skrip, atau pemetaan intent→kalimat.
+
+### Batas tahap
+
+Bagian ini menetapkan kebijakan perilaku dan keluaran yang diperlukan; belum mengimplementasikan algoritme atau Answer Tool, belum mengubah pipeline/kamus 550 lemma/12 POS, dan belum menjadi bukti uji kualitas percakapan. Implementasi prototipe tetap menunggu tahap 8.6.7.
