@@ -439,6 +439,7 @@ def _bentuk_hubungan_antarklausa(makna, variasi_realisasi=0):
         "lalu": "urutan_waktu",
         "kemudian": "urutan_waktu",
         "daripada": "perbandingan",
+        "jadi": "akibat",
     }
     if not isinstance(konjungsi, str) or konjungsi not in relasi:
         return None
@@ -463,6 +464,8 @@ def _bentuk_hubungan_antarklausa(makna, variasi_realisasi=0):
         return konjungsi.capitalize() + " " + klausa_awal + ", " + klausa_akhir
     if konjungsi == "daripada":
         return "Daripada " + klausa_awal + ", " + klausa_akhir
+    if konjungsi == "jadi":
+        return klausa_awal + ", jadi " + klausa_akhir
     return klausa_awal + " " + konjungsi + " " + klausa_akhir
 
 
