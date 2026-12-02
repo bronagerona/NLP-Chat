@@ -29,6 +29,33 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hasil["makna"]["predikat"]["kategori"], "keadaan")
         self.assertEqual(hasil["makna"]["pelaku"]["lemma"], ["buku", "itu"])
 
+    def test_penanda_aspek_dipisahkan_dari_inti_predikat(self):
+        for teks, aspek, lemma in (
+            ("Ibu sedang makan.", ["sedang"], ["makan"]),
+            ("Ibu sedang tidur.", ["sedang"], ["tidur"]),
+        ):
+            with self.subTest(teks=teks):
+                predikat = self.makna(teks)["makna"]["predikat"]
+                self.assertEqual(predikat["lemma"], lemma)
+                self.assertEqual(predikat["aspek"], aspek)
+                self.assertEqual(predikat["kategori"], "tindakan")
+
+    def test_negasi_dan_aspek_dicatat_terpisah(self):
+        predikat = self.makna("Ibu tidak sedang makan.")["makna"]["predikat"]
+        self.assertEqual(predikat["lemma"], ["makan"])
+        self.assertEqual(predikat["negasi"], ["tidak"])
+        self.assertEqual(predikat["aspek"], ["sedang"])
+        self.assertEqual(predikat["polaritas"], "negatif")
+
+    def test_pertanyaan_predikat_menandai_target_predikat(self):
+        hasil = self.makna("Ibu sedang apa?")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["jenis"], "pertanyaan")
+        self.assertEqual(hasil["makna"]["target_pertanyaan"], "predikat")
+        self.assertEqual(hasil["makna"]["predikat"]["aspek"], ["sedang"])
+        self.assertEqual(hasil["makna"]["predikat"]["lemma"], [])
+
+
     def test_negasi_tidak_dicatat_eksplisit(self):
         hasil = self.makna("Aku tidak makan.")
         predikat = hasil["makna"]["predikat"]
