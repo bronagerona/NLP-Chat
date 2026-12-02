@@ -871,3 +871,47 @@ Kamu:
   Kamu:
   ```
 - Evaluasi: sistem memahami kedua klausa dan mempertahankan konjungsi serta urutan tindakan `kemudian` pada realisasi. Ini membuktikan pola kalimat yang diuji, bukan seluruh variasi kalimat majemuk.
+
+
+## Uji percakapan — pelesapan subjek pada klausa kedua berurutan
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Kalimat majemuk urutan waktu dengan subjek klausa kedua yang tidak diulang.  
+**Status:** Kegagalan interaktif tercatat; perbaikan kode dan regression test sudah dikomit; CI dan retest Termux menunggu konfirmasi.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: mereka minum air kemudian makan nasi
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+Kamu:
+```
+
+### Diagnosis
+
+- Parser sebelumnya mensyaratkan setiap klausa pada kalimat majemuk cocok secara mandiri dengan pola lengkap.
+- Klausa kedua `makan nasi` tidak memiliki subjek eksplisit, sehingga tidak cocok sebagai klausa mandiri.
+- Pada hubungan urutan waktu `lalu/kemudian`, subjek klausa pertama dapat dilesapkan pada klausa berikutnya. Pengikatan ini hanya dilakukan ketika klausa pertama memiliki subjek eksplisit di posisi awal dan klausa kedua langsung dimulai dengan verba yang dikenali.
+- Pelesapan ini adalah hubungan sintaksis di dalam satu kalimat, bukan tebakan identitas peserta dari percakapan lama.
+
+### Perbaikan
+
+- Parser mewariskan struktur subjek klausa pertama ke klausa kedua hanya pada hubungan urutan waktu yang memenuhi syarat tersebut, lalu menandai `subjek_tersirat`.
+- Semantic Interpreter mempertahankan penanda tersebut pada frame tiap klausa.
+- Answer Tool menggunakan penanda itu untuk tidak mengulang subjek saat merealisasikan klausa kedua; hasilnya tetap mempertahankan bentuk pelesapan pada kalimat sumber.
+- Tidak ada perubahan kamus, template dialog, atau bank jawaban.
+
+### Regression test dan commit
+
+- Parser: `6fec7091420e26e9d943815197cfd3f81853e7d5`.
+- Regression test Parser: `a8556b4df6f1ff36907de710d6feee6645bc7ec4`.
+- Regression test Semantic Interpreter: `b4af1e37c4c132549ef3f984a2920a32487312bf`.
+- Regression test Chatbot: `1130d7080ea0dfbda55fb7fb96f8d97c1fbd40bd`.
+- Semantic Interpreter: `5b12e4642047ac9354896ddcd94b77f47e9a549e`.
+- Answer Tool: `83905a6a867b08800bbc79069d192d695ba09e96`.
+- CI untuk commit akhir belum dapat dikonfirmasi pada saat pencatatan ini.
+- Retest interaktif Termux belum dilakukan.
+
+### Batas kesimpulan
+
+Perbaikan ini hanya mencakup pelesapan subjek pada klausa kedua dalam hubungan urutan waktu ketika subjek klausa pertama eksplisit di posisi awal dan klausa kedua dimulai dengan verba yang dikenali. Ini belum membuktikan pelesapan subjek pada konjungsi lain, klausa dengan subjek awal yang kompleks, atau pola majemuk lainnya.
