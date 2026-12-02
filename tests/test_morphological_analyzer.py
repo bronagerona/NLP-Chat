@@ -66,6 +66,22 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertEqual(hasil["lemma"], "baca")
         self.assertEqual(hasil["jenis"], "kata_berimbuhan")
 
+    def test_bentuk_turunan_diambil_dari_kamus_gabungan_dengan_pos_permukaan(self):
+        kasus = {
+            "memakan": ("makan", "verba"),
+            "makanan": ("makan", "nomina"),
+            "pemakan": ("makan", "nomina"),
+            "pelajaran": ("ajar", "nomina"),
+            "pemohon": ("mohon", "nomina"),
+            "memulangkan": ("pulang", "verba"),
+        }
+        for bentuk, (lemma, pos) in kasus.items():
+            with self.subTest(bentuk=bentuk):
+                hasil = analisis_token_morfologi(bentuk, self.kamus)
+                self.assertEqual(hasil["lemma"], lemma)
+                self.assertEqual(hasil["pos"], pos)
+                self.assertEqual(hasil["jenis"], "kata_berimbuhan")
+
     def test_beberapa_bentuk_turunan_tidak_menjadi_entri_kamus(self):
         bentuk_turunan = (
             "membaca", "menulis", "bermain", "mengikuti",
