@@ -935,6 +935,21 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["klausa"][0]["hubungan"], "urutan_waktu")
                 self.assertEqual([klausa["pola"] for klausa in hasil["klausa"]], ["S-P-O", "S-P"])
 
+    def test_majemuk_urutan_waktu_mewarisi_subjek_yang_dilesapkan(self):
+        hasil = self.analisis("Mereka minum air kemudian makan nasi.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["klausa"][0]["unsur"][0]["lemma"], ["mereka"])
+        klausa_kedua = hasil["klausa"][1]
+        self.assertTrue(klausa_kedua["subjek_tersirat"])
+        self.assertEqual(
+            next(u for u in klausa_kedua["unsur"] if u["fungsi"] == "S")["lemma"],
+            ["mereka"],
+        )
+        self.assertEqual(
+            next(u for u in klausa_kedua["unsur"] if u["fungsi"] == "P")["lemma"],
+            ["makan"],
+        )
+
     def test_majemuk_setara_atau(self):
         hasil = self.analisis("Aku makan atau dia minum?")
         self.assertEqual(hasil["status"], "cocok")
