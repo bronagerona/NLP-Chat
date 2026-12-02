@@ -207,8 +207,15 @@ def _hasil(status, pola=None, unsur=None, alasan=None, jenis="deklaratif"):
 def _parse_perintah(items, tanda_akhir):
     """Kenali konstruksi perintah dari penanda gramatikal dan unsur pelengkapnya."""
     awal = 0
-    while awal < len(items) and _pos(items[awal]) == "interjeksi":
-        awal += 1
+    # Interjeksi pembuka seperti "hei" dapat mendahului penanda larangan.
+    if (
+        len(items) > 1
+        and _pos(items[0]) == "interjeksi"
+        and _lemma(items[0]) != "ayo"
+        and _lemma(items[1]) == "jangan"
+        and _pos(items[1]) == "adverbia"
+    ):
+        awal = 1
     if awal >= len(items):
         return None
 
