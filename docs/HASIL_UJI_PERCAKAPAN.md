@@ -861,6 +861,7 @@ Kamu:
 
 ### Validasi dan langkah berikutnya
 
-- Status CI untuk commit tes integrasi terakhir belum tersedia saat catatan ini ditulis; tidak diklaim lulus.
-- Retest interaktif Termux belum dilakukan.
-- Setelah CI untuk commit `33d8de49457aa640e43346d9daecbd911055e45e` sukses, uji ulang kalimat awal dan kirim transkrip aktual. Kelulusan baru dinyatakan setelah hasil interaktif diperiksa.
+- CI untuk commit tes integrasi `33d8de49457aa640e43346d9daecbd911055e` selesai dengan status **completed/success**, workflow run **46868995743**: https://github.com/bronagerona/NLP-Chat/actions/runs/46868995743.
+- Regression test Parser, Semantic Interpreter, dan integrasi Chatbot lulus dalam workflow tersebut.
+- Retest interaktif Termux masih menunggu. Kelulusan percakapan nyata baru dinyatakan setelah transkrip retest diperiksa.
+- Langkah retest: `git pull origin main`, lalu jalankan kembali `Saya makan nasi kemudian saya mandi.`. Hasil yang diharapkan adalah kalimat yang dipahami dan direalisasikan dengan urutan tindakan tetap terjaga.
