@@ -76,6 +76,26 @@
           "bentuk": "bacaan",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "pembaca",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "terbaca",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "pembacaan",
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        {
+          "bentuk": "dibacakan",
+          "pos": "verba",
+          "pola": "di--kan"
         }
       ]
     },
