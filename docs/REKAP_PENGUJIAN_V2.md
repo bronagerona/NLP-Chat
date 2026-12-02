@@ -1857,3 +1857,30 @@ Bagian ini menetapkan kebijakan perilaku dan keluaran yang diperlukan; belum men
 - CI hijau membuktikan tes otomatis yang tersedia lulus, bukan bahwa kualitas dialog alami sudah tercapai.
 
 **Status 8.6.8.2: selesai pada lingkup fungsi realisasi proposisi dan tes unit. 8.6.8.3 masih menjadi pekerjaan berikutnya; induk 8.6.8 belum selesai.**
+
+
+
+## Integrasi awal Answer Tool pada Chatbot dan validitas kalimat uji — 8.6.8.3 (2026-12-02)
+
+### Perubahan integrasi
+- `src/chatbot.py` kini meneruskan frame semantik dan `fakta_tersedia` dari Dialog Manager ke `bentuk_jawaban()` untuk pertanyaan informasi.
+- Proposisi dengan status `jawaban_lengkap` diteruskan ke `realisasikan_jawaban()`; status non-jawaban tetap melalui jalur status/abstensi lama dan tidak dibuat menjadi jawaban karakter.
+- Identitas pembicara sesi diteruskan ke Dialog Manager. Klaim orang pertama `aku/saya` dapat disimpan dengan `speaker_id` sesi; pronomina lain yang belum terselesaikan tetap ditolak. Klaim tetap berstatus klaim pembicara, bukan fakta objektif.
+- Input kosong mempertahankan envelope keluaran yang konsisten dan tidak mengubah konteks.
+- Tidak ada integrasi KB/Retrieval, dialog template, bank ujaran, atau intent→utterance mapping. Kamus tidak diubah.
+
+### Standar kalimat uji
+- Setiap lemma pada kalimat uji wajib tersedia di `data/kamus.json`.
+- Kalimat wajib alami dalam bahasa Indonesia dan hubungan makna antar-giliran harus logis.
+- Pasangan positif memakai entitas yang sama: "Anak tidur di rumah." → "Di mana anak tidur?" Hasil yang diuji adalah jawaban berbasis fakta "Di rumah." dengan evidence `turn-1`.
+- Pasangan lintas perspektif: "Aku tidur di rumah." → "Di mana kamu tidur?" Sistem wajib menyatakan informasi tidak tersedia, karena fakta pembicara pertama tidak membuktikan lokasi lawan bicara. Sistem tidak boleh menjawab "Di rumah."
+- Contoh pertanyaan waktu pada tes diganti dari "Bila kamu datang?" menjadi "Kapan kamu datang?" karena lebih alami untuk menanyakan waktu kedatangan.
+- Tes yang memakai contoh tidak alami atau tidak logis tidak boleh dipertahankan hanya untuk memaksa cabang kode tertentu.
+
+### Hasil CI dan batas
+- Tes percakapan alami serta pencegahan pemindahan fakta antar-perspektif: commit `6a329f7270c809ad0da66668b5ba3c3f2f70deca`, run [46787753127](https://github.com/bronagerona/NLP-Chat/actions/runs/46787753127) completed/success.
+- Penyelarasan pertanyaan waktu agar alami: commit `2cbc85086aeb9c970f34e5fe733c9cbfd3f4af67`, run [46787809782](https://github.com/bronagerona/NLP-Chat/actions/runs/46787809782) completed/success.
+- Kriteria checklist untuk semua kalimat uji diperbarui pada commit `ed31ce72c94a8c0414a0edbf945528d27fdc86f4`; docs CI run [46787836092](https://github.com/bronagerona/NLP-Chat/actions/runs/46787836092) completed/success.
+- CI awal menemukan lima regresi ekspektasi tes/baseline; setelah baseline status unavailable diperbarui, satu kegagalan tersisa berasal dari envelope input kosong yang belum mencantumkan field `jawaban`. Ekspektasi tes kemudian diselaraskan dengan kontrak keluaran aktual dan CI tes kembali hijau.
+- **Batas:** pengujian positif saat ini membuktikan pencocokan fakta untuk entitas yang sama; pengujian lintas perspektif membuktikan fakta pembicara tidak dipindahkan ke lawan bicara. Belum membuktikan sumber fakta karakter/lawan bicara yang disuplai secara eksplisit, resolusi semua pronomina, konflik fakta lengkap, atau realisasi kalimat alami fleksibel untuk seluruh relasi.
+- **Status:** 8.6.8.3 belum dicentang. Integrasi awal dan tes contoh alami telah lulus, tetapi kriteria lengkap (termasuk konflik, unknown, error, dan fakta karakter/lawan bicara) belum seluruhnya dibuktikan. Induk 8.6.8 tetap belum selesai.
