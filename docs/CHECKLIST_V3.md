@@ -269,3 +269,15 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Pencarian kode GitHub untuk nama fungsi loader tidak mengembalikan hasil yang dapat dipakai. Bukti pemakaian yang terkonfirmasi adalah impor eksplisit di `main.py` dan pemanggilan melalui `src/chatbot.py`. Cakupan pemanggil di seluruh repository belum dianggap terbukti lengkap.
 - **Putusan audit:** Dictionary Loader v2 **DIPERTAHANKAN** sebagai satu-satunya pemilik pemuatan dan validasi kamus. Pada tahap implementasi, sederhanakan inisialisasi Chatbot agar record kamus dimuat sekali lalu proyeksi lemma→POS dibentuk dari record yang sama; jangan membaca file dua kali.
 - Kode runtime belum diubah. Tes dan CI belum dijalankan pada sesi audit ini. Putusan ini hanya mencatat tanggung jawab modul dan masalah pembacaan ganda; belum mengizinkan penghapusan atau perubahan data kamus.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Semantic Interpreter (branch `main`):**
+
+- `src/chatbot.py` mengimpor dan memanggil `interpretasi_semantik(hasil_parser, self.record_kamus)` setelah Parser. Ini adalah jalur runtime percakapan yang diperiksa.
+- `src/semantic_interpreter.py` mengubah struktur sintaksis Parser menjadi representasi makna: pelaku, predikat, objek, pelengkap, keterangan, jenis/target pertanyaan, jenis perintah, polaritas/negasi, suara aktif-pasif, serta hubungan antarklausa. Ia juga menandai rujukan pronominal sebagai belum ditentukan agar tidak menebak referen.
+- Semantic Interpreter membaca field `makna` dari record kamus berdasarkan pasangan lemma dan POS yang cocok melalui `_makna_untuk_lemmas()`. Jika makna tidak tersedia/null atau POS tidak cocok, hasilnya `None`; modul tidak mencari sinonim, tidak memilih sense alternatif, dan tidak melakukan retrieval.
+- Data makna dipakai sebagai anotasi semantik pada frame, bukan sebagai jawaban percakapan. Answer Tool tetap memiliki tugas pencocokan fakta percakapan yang memiliki provenance; Semantic Interpreter tidak membentuk respons alami.
+- `tests/test_semantic_interpreter.py` mencakup peran pelaku/predikat/objek, kategori tindakan/keadaan/identitas, negasi, keterangan, pertanyaan dan targetnya, perintah/larangan, hubungan antarklausa, status parsial/tidak tersedia, pronomina yang belum terselesaikan, serta perilaku makna null yang tidak ditebak.
+- Pemeriksaan pencarian kode GitHub untuk nama fungsi tidak menghasilkan hasil yang dapat dipakai; pemanggil runtime yang terkonfirmasi adalah `src/chatbot.py`. Tes khusus tersedia, tetapi tidak dijalankan dalam sesi audit ini.
+- **Putusan audit:** Semantic Interpreter **DIPERTAHANKAN** sebagai satu-satunya pemilik transformasi hasil Parser menjadi frame makna runtime. Ia tidak digabung ke Answer Tool: Semantic Interpreter memahami struktur/makna ujaran, sedangkan Answer Tool menggunakan frame itu untuk membentuk proposisi jawaban berdasarkan fakta yang tersedia. Jangan menambahkan retrieval atau generator jawaban ke Semantic Interpreter.
+- Kode runtime dan tes belum diubah. CI belum dijalankan. Sub-tahap 1.2 tetap terbuka sampai seluruh modul inventarisasi ditelusuri.
