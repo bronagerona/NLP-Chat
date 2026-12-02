@@ -4,7 +4,7 @@ from main import muat_kamus, muat_record_kamus
 from src.parser import parse_teks
 from src.semantic_interpreter import interpretasi_semantik
 
-from src.answer_tool import bentuk_jawaban
+from src.answer_tool import bentuk_jawaban, realisasikan_proposisi
 
 
 def pertanyaan(target="lokasi", predikat=None, pelaku=None):
@@ -308,6 +308,40 @@ class TestAnswerTool(unittest.TestCase):
             {"f-makan", "f-tidur"},
         )
 
+
+    def test_pertanyaan_pelengkap_mengambil_nilai_dari_fakta(self):
+        frame = interpretasi_semantik(
+            parse_teks("Aku ingin apa?", muat_kamus()),
+            muat_record_kamus(),
+        )
+        self.assertEqual(frame["status"], "lengkap")
+        self.assertEqual(frame["makna"]["target_pertanyaan"], "pelengkap")
+        sumber = {
+            "fact_id": "f-ingin-makan",
+            "proposition": {
+                "subject": {"lemma": ["aku"], "kata": ["aku"]},
+                "predicate": {"lemma": ["ingin"], "kata": ["ingin"]},
+                "object": None,
+                "complement": {"lemma": ["makan"], "kata": ["makan"]},
+                "adjuncts": [],
+            },
+            "provenance": {"source": "conversation", "turn_id": 1},
+            "certainty": "asserted",
+        }
+        snapshot = {
+            "turn": {"text": "Aku ingin apa?", "speaker": "user"},
+            "semantic_interpretation": frame,
+            "available_facts": [sumber],
+            "uncertainty": {},
+        }
+        jawaban = bentuk_jawaban(snapshot)
+        self.assertEqual(jawaban["status"], "jawaban_lengkap")
+        self.assertEqual(jawaban["proposition"]["relasi"], "pelengkap")
+        self.assertEqual(jawaban["proposition"]["nilai"]["lemma"], ["makan"])
+        self.assertEqual(jawaban["evidence"][0]["fact_id"], "f-ingin-makan")
+        realisasi = realisasikan_proposisi(jawaban)
+        self.assertEqual(realisasi["status"], "dihasilkan")
+        self.assertEqual(realisasi["respons"], "Makan.")
 
 if __name__ == "__main__":
     unittest.main()
