@@ -49,6 +49,13 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertIs(bot.record_kamus, records)
         self.assertEqual(bot.kamus, {"aku": "pronomina"})
 
+    def test_larangan_menyanyi_di_dekat_ku_diproses_pipeline(self):
+        hasil = Chatbot().kirim("jangan menyanyi di dekat ku")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["jenis_kalimat"], "larangan")
+        self.assertEqual(hasil["respons"], "jangan menyanyi di dekat ku.")
+
     def test_sapaan_menghasilkan_respons(self):
         bot = Chatbot()
         hasil = bot.kirim("Halo")
