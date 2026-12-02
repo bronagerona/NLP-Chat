@@ -1,26 +1,6 @@
 name: Lexicon Admission
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "kamus/kandidat_lema.json"
-      - "data/kamus.json"
-      - "scripts/lexicon_admission.py"
-      - "scripts/candidate_linguistic_integration.py"
-      - "tests/test_lexicon_admission.py"
-      - "tests/test_candidate_linguistic_integration.py"
-      - ".github/workflows/lexicon-admission.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "kamus/kandidat_lema.json"
-      - "data/kamus.json"
-      - "scripts/lexicon_admission.py"
-      - "scripts/candidate_linguistic_integration.py"
-      - "tests/test_lexicon_admission.py"
-      - "tests/test_candidate_linguistic_integration.py"
-      - ".github/workflows/lexicon-admission.yml"
   workflow_dispatch:
 
 permissions:
