@@ -71,3 +71,10 @@ Validasi ulang setelah perubahan: 551 lemma inti, 330 lemma dengan turunan, 1.56
 - Pemeriksaan sebelum simpan: tidak ada benturan dengan lemma inti dan tidak ada bentuk turunan duplikat terhadap kamus yang sudah ada.
 - Pola tetap memakai label sederhana milik sistem, bukan konvensi KBBI.
 - Total terbaru: 551 lemma; 380 lemma memiliki turunan; 1729 bentuk turunan; 171 lemma belum memiliki turunan.
+
+## Catatan CI batch 50 lemma
+
+- Run untuk commit kamus `90d77f6310c3c5bf8d940a5346c255df323d641e` gagal pada 3 tes unit.
+- Perbandingan dengan run commit sebelumnya `02fa58bca57254db0de2ce95d4144db547d2057f` menunjukkan dua kegagalan yang sama sudah ada sebelum batch ini: `test_klitik_di_luar_kombinasi_imbuhan_berlapis` dan `test_konfiks_ke_an`.
+- Kegagalan ketiga berasal dari tes yang mengunci jumlah turunan pada angka 617. Jumlah tersebut sudah usang; tes diperbaiki agar memeriksa semua bentuk turunan yang dimuat, tanpa angka tetap. Perubahan tes ada pada commit `0e0971a31ef6146ff89de2524c5227c02fac7c9b`.
+- Run CI untuk commit perbaikan tes belum tersedia saat catatan ini diperbarui. Dua kegagalan lama masih perlu ditangani terpisah.
