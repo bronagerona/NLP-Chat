@@ -496,18 +496,18 @@ class ChatbotParticipantContractTests(unittest.TestCase):
     def test_fakta_karakter_eksternal_dapat_menjawab_pertanyaan_dengan_provenance(self):
         bot = Chatbot()
         hasil = bot.kirim(
-            "Di mana Budi tidur?",
+            "Di mana anak tidur?",
             fakta_karakter=[{
                 "fact_id": "world-budi-1",
                 "proposition": {
-                    "subject": {"lemma": ["budi"], "kata": ["Budi"]},
+                    "subject": {"lemma": ["anak"], "kata": ["Anak"]},
                     "predicate": {"lemma": ["tidur"]},
                     "adjuncts": [{
                         "relation": "lokasi",
                         "value": {"lemma": ["di", "rumah"], "kata": ["di", "rumah"]},
                     }],
                 },
-                "provenance": {"source": "simulasi", "entity_id": "budi"},
+                "provenance": {"source": "simulasi", "entity_id": "anak"},
                 "certainty": "state",
             }],
         )
