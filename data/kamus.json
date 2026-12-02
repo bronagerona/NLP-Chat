@@ -515,7 +515,7 @@
       "makna": "Bilangan yang menyatakan jumlah dua.",
       "turunan": {
         "berdua": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "menduakan": {
@@ -534,7 +534,7 @@
       "makna": "Bilangan yang menyatakan jumlah tiga.",
       "turunan": {
         "bertiga": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "pertigaan": {
@@ -553,7 +553,7 @@
       "makna": "Bilangan yang menyatakan jumlah empat.",
       "turunan": {
         "berempat": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "perempatan": {
@@ -576,7 +576,7 @@
       "makna": "Bilangan yang menyatakan jumlah lima.",
       "turunan": {
         "berlima": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "kelima": {
@@ -595,7 +595,7 @@
       "makna": "Bilangan yang menyatakan jumlah enam.",
       "turunan": {
         "berenam": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "keenam": {
@@ -614,7 +614,7 @@
       "makna": "Bilangan yang menyatakan jumlah tujuh.",
       "turunan": {
         "bertujuh": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "ketujuh": {
@@ -633,7 +633,7 @@
       "makna": "Bilangan yang menyatakan jumlah delapan.",
       "turunan": {
         "berdelapan": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "kedelapan": {
@@ -652,7 +652,7 @@
       "makna": "Bilangan yang menyatakan jumlah sembilan.",
       "turunan": {
         "bersembilan": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "kesembilan": {
@@ -671,7 +671,7 @@
       "makna": "Bilangan yang menyatakan jumlah sepuluh.",
       "turunan": {
         "bersepuluh": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "kesepuluh": {
@@ -690,7 +690,7 @@
       "makna": "Bilangan yang menyatakan jumlah sebelas.",
       "turunan": {
         "bersebelas": {
-          "pos": "verba",
+          "pos": "numeralia",
           "pola": "ber-"
         },
         "kesebelas": {
