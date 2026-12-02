@@ -129,7 +129,7 @@
       "active_topic": null,
       "id": "gold_010",
       "input": "Aku tidak makan, tetapi dia tidur.",
-      "intent": "pernyataan",
+      "intent": "hubungan_antarklausa",
       "parser_status": "cocok",
       "response": "Aku tidak makan tetapi dia tidur.",
       "response_status": "dihasilkan",
