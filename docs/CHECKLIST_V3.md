@@ -86,9 +86,9 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 **Bukti sub-tahap 1.1 — inventarisasi struktur repository (branch `main`):**
 
 - Entry point/runtime: `run_chatbot.py`, `main.py`, `src/chat_interface.py`, `src/chatbot.py`.
-- Modul `src/`: `answer_tool.py`, `chatbot.py`, `dialog_manager.py`, `intent_recognition.py`, `parser.py`, `semantic_interpreter.py`, `response_generator.py`, `semantic_frame_v2.py`, `dictionary_loader_v2.py`, `lexical_analyzer.py`, `morphological_analyzer.py`, `normalizer.py`, `tokenizer.py`, `knowledge_base.py`, `knowledge_retrieval.py`, serta `__init__.py`.
+- Modul `src/`: `answer_tool.py`, `chatbot.py`, `dialog_manager.py`, `intent_recognition.py`, `parser.py`, `semantic_interpreter.py`, `response_generator.py`, `semantic_frame_v2.py`, `dictionary_loader_v2.py`, `lexical_analyzer.py`, `morphological_analyzer.py`, `normalizer.py`, `tokenizer.py`, serta `__init__.py`.
 - Skrip pendukung: `scripts/candidate_linguistic_integration.py`, `scripts/lexicon_admission.py`, `scripts/validate_kamus.py`.
-- Data: `data/kamus.json`, `data/knowledge_base.json`, `kamus/kandidat_lema.json`.
+- Data: `data/kamus.json`, `kamus/kandidat_lema.json`.
 - Otomasi: `.github/workflows/ci.yml`, `.github/workflows/lexicon-admission.yml`.
 - Tes: berkas `tests/test_*.py`, termasuk tes khusus Answer Tool, Response Generator, Chatbot, Dialog Manager, Intent Recognition, Parser, Semantic Interpreter, serta tes pipeline dan kamus.
 - Dokumen utama: `README.md` dan `docs/CHECKLIST_V3.md`.
@@ -290,5 +290,15 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Pada `src/chatbot.py` yang diperiksa, tidak ada import, pemuatan, atau pemanggilan Knowledge Base maupun Knowledge Retrieval. Jalur runtime Chatbot menggunakan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, Answer Tool, dan Response Generator.
 - `tests/test_knowledge_retrieval.py` mengimpor kedua modul secara langsung dan menguji pemuatan/validasi Knowledge Base serta pencarian berbasis keyword. Jadi modul masih memiliki pemakai pada tes, tetapi tes tersebut bukan bukti integrasi runtime.
 - Pencarian pemanggil menyeluruh di seluruh repository belum berhasil dipastikan; kesimpulan runtime dibatasi pada jalur `src/chatbot.py` yang diperiksa dan tes yang ditemukan.
-- **Putusan audit:** Knowledge Base dan Knowledge Retrieval **TIDAK BOLEH MASUK KE RUNTIME PERCAKAPAN**. Keduanya tetap terisolasi dari pipeline NLP dan Answer Tool. Retrieval keyword yang mengembalikan field `answer` tidak boleh menjadi mesin jawaban atau fallback. **Jangan hapus file, data, atau tes pada tahap audit ini**; catat sebagai modul terisolasi/legacy sampai seluruh referensi repository dan kebutuhan pengarsipan dituntaskan.
+- **Putusan audit:** Knowledge Base dan Knowledge Retrieval **TIDAK BOLEH MASUK KE RUNTIME PERCAKAPAN**. Keduanya tetap terisolasi dari pipeline NLP dan Answer Tool. Retrieval keyword yang mengembalikan field `answer` tidak boleh menjadi mesin jawaban atau fallback. **Catatan keputusan saat audit awal:** modul dipertahankan sementara sebagai legacy terisolasi. Keputusan ini kemudian DIGANTIKAN oleh persetujuan pengguna pada 2026-12-02 untuk menghapus seluruh komponen Knowledge Base/Retrieval.
 - Kode runtime, file Knowledge Base, dan tes belum diubah. Tes dan CI belum dijalankan. Sub-tahap 1.2 tetap terbuka.
+
+
+**Keputusan implementasi — penghapusan Knowledge Base dan Retrieval (2026-12-02):**
+
+- Atas instruksi eksplisit pengguna, komponen Knowledge Base dan Retrieval dihapus dari branch `main`.
+- File dihapus: `data/knowledge_base.json`, `src/knowledge_base.py`, `src/knowledge_retrieval.py`, `tests/test_knowledge_retrieval.py`, dan dokumentasi khusus `docs/KNOWLEDGE_BASE.md`.
+- `tests/test_chatbot.py::test_pipeline_runtime_terisolasi_dari_knowledge_base_dan_retrieval` **dipertahankan** sebagai pengaman arsitektur: modul runtime tetap dilarang mengimpor KB/Retrieval.
+- `docs/AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md` dipertahankan sebagai catatan audit historis; isinya merekam keadaan saat audit, bukan instruksi untuk menghidupkan kembali komponen.
+- Tidak ada perubahan pada `data/kamus.json`, Parser, Semantic Interpreter, Dialog Manager, Answer Tool, atau komponen NLP lain.
+- Penghapusan file berhasil dilakukan melalui lima commit berurutan. Tes dan CI belum dijalankan setelah penghapusan; karena itu integritas keseluruhan repository belum dinyatakan lulus sampai pemeriksaan CI dilakukan.
