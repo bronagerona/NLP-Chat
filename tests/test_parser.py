@@ -686,6 +686,16 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["S", "P"])
         self.assertEqual(hasil["unsur"][0]["lemma"], ["siapa"])
 
+    def test_pertanyaan_subjek_siapa_yang_dengan_objek(self):
+        hasil = self.analisis("Siapa yang baca buku?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_subjek")
+        self.assertEqual(hasil["pola"], "S-P-O")
+        self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["S", "P", "O"])
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["siapa"])
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["baca"])
+        self.assertEqual(hasil["unsur"][2]["lemma"], ["buku"])
+
     def test_pertanyaan_objek_apa(self):
         hasil = self.analisis("Kamu baca apa?")
         self.assertEqual(hasil["status"], "cocok")
