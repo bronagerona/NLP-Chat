@@ -1,8 +1,4 @@
-"""Prototipe Answer Tool untuk membentuk proposisi dari fakta ter-grounding.
-
-Modul ini sengaja tidak merealisasikan kalimat. Response Generator tetap menjadi
-komponen realisasi bahasa pada tahap integrasi berikutnya.
-"""
+"""Answer Tool: pemahaman konteks, grounding fakta, dan realisasi jawaban alami."""
 
 from collections.abc import Mapping
 from copy import deepcopy
@@ -223,5 +219,447 @@ def bentuk_jawaban(snapshot):
         "evidence": [_evidence(fact) for fact, _ in candidates],
         "unknown_slots": [],
         "reason": None,
-        "realization_status": "menunggu_response_generator",
+        "realization_status": "belum_dilakukan",
     }
+
+
+# Realisasi bahasa dipusatkan di Answer Tool; tidak ada modul generator terpisah.
+from collections.abc import Mapping
+
+
+_NAMA_PERAN = {
+    "pelaku": "pelaku",
+    "predikat": "tindakan atau keadaan",
+    "objek": "objek",
+    "pelengkap": "pelengkap",
+}
+
+
+def _validasi(hasil_intent, hasil_semantik, hasil_dialog):
+    if not isinstance(hasil_intent, Mapping):
+        raise TypeError("Hasil intent harus berupa mapping.")
+    if hasil_semantik is not None and not isinstance(hasil_semantik, Mapping):
+        raise TypeError("Hasil semantik harus berupa mapping atau None.")
+    if hasil_dialog is not None and not isinstance(hasil_dialog, Mapping):
+        raise TypeError("Hasil dialog harus berupa mapping atau None.")
+    if not isinstance(hasil_intent.get("intent"), str):
+        raise ValueError("Label intent harus berupa string.")
+    if hasil_semantik is not None and hasil_semantik.get("status") not in {
+        "lengkap", "sebagian", "tidak_tersedia"
+    }:
+        raise ValueError("Status semantik tidak dikenal.")
+    if hasil_dialog is not None and hasil_dialog.get("status") not in {
+        "konteks_diperbarui", "konteks_diperbarui_tanpa_makna",
+        "perlu_klarifikasi"
+    }:
+        raise ValueError("Status dialog tidak dikenal.")
+
+
+def _kata_peran(peran):
+    if not isinstance(peran, Mapping):
+        return []
+    # Gunakan referen yang sudah dipastikan oleh Dialog Manager, bukan
+    # mengulang pronomina seolah-olah referennya belum diketahui.
+    if peran.get("status_rujukan") == "terselesaikan_dari_konteks":
+        rujukan = peran.get("rujukan")
+        if isinstance(rujukan, Mapping):
+            kata_rujukan = rujukan.get("kata")
+            if isinstance(kata_rujukan, list) and kata_rujukan:
+                return [str(item) for item in kata_rujukan]
+            lemma_rujukan = rujukan.get("lemma")
+            if isinstance(lemma_rujukan, list) and lemma_rujukan:
+                return [str(item) for item in lemma_rujukan]
+    kata = peran.get("kata")
+    if isinstance(kata, list) and kata:
+        return [str(item) for item in kata]
+    lemma = peran.get("lemma")
+    return [str(item) for item in lemma] if isinstance(lemma, list) else []
+
+
+def _kapitalisasi_peran(kata, kapital):
+    """Samakan kapitalisasi peran terlepas dari posisinya pada kalimat asal."""
+    hasil = list(kata)
+    if hasil and isinstance(hasil[0], str):
+        hasil[0] = hasil[0][:1].upper() + hasil[0][1:] if kapital else hasil[0][:1].lower() + hasil[0][1:]
+    return hasil
+
+
+def _frasa_predikat(predikat):
+    if not isinstance(predikat, Mapping):
+        return []
+    lemma = predikat.get("lemma")
+    return [str(item) for item in lemma] if isinstance(lemma, list) else []
+
+
+def _frasa_keterangan(keterangan):
+    hasil = []
+    if not isinstance(keterangan, list):
+        return hasil
+    for unsur in keterangan:
+        # Keterangan direalisasikan setelah predikat; kapitalisasi awal pada
+        # posisi depan kalimat harus dinormalkan menjadi huruf kecil.
+        hasil.extend(_kapitalisasi_peran(_kata_peran(unsur), False))
+    return hasil
+
+
+def _klarifikasi(makna, konteks=None):
+    if not isinstance(makna, Mapping):
+        return "Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?"
+
+    if makna.get("jenis") == "pertanyaan":
+        target = str(makna.get("target_pertanyaan") or "informasi").replace("_", " ")
+        predikat = _frasa_predikat(makna.get("predikat"))
+        topik = " ".join(predikat)
+        if not topik and isinstance(konteks, Mapping):
+            topik_konteks = konteks.get("topik")
+            if isinstance(topik_konteks, list):
+                topik = " ".join(str(item) for item in topik_konteks)
+        if topik:
+            return (
+                "Informasi tentang " + target + " terkait " + topik
+                + " belum tersedia. Jawabannya tidak dapat dipastikan "
+                "dari konteks saat ini."
+            )
+        return (
+            "Pertanyaan tentang " + target
+            + " belum memiliki topik yang jelas. Sebutkan tindakan atau "
+            "keadaan yang dimaksud."
+        )
+
+    kurang = []
+    if not makna.get("pelaku"):
+        kurang.append(_NAMA_PERAN["pelaku"])
+    if not makna.get("predikat") or not _frasa_predikat(makna.get("predikat")):
+        kurang.append(_NAMA_PERAN["predikat"])
+    if kurang:
+        predikat = _frasa_predikat(makna.get("predikat"))
+        pelaku = _kata_peran(makna.get("pelaku"))
+        if "pelaku" in kurang and predikat:
+            return (
+                "Saya belum mengenali pelaku untuk tindakan "
+                + " ".join(predikat) + ". Siapa pelakunya?"
+            )
+        if "tindakan atau keadaan" in kurang and pelaku:
+            return (
+                "Saya belum mengenali tindakan atau keadaan untuk pelaku "
+                + " ".join(pelaku) + ". Tindakan atau keadaan apa yang dimaksud?"
+            )
+        return "Saya belum mengenali " + " dan ".join(kurang) + ". Bisa jelaskan bagian itu?"
+    return "Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?"
+
+
+def _bentuk_klausa(makna, kapital_pelaku=True, variasi_realisasi=0):
+    """Realisasikan satu frame klausa dari peran semantik yang tersedia."""
+    if not isinstance(makna, Mapping):
+        return None
+    predikat = _frasa_predikat(makna.get("predikat"))
+    if not predikat:
+        return None
+    pelaku = _kapitalisasi_peran(
+        _kata_peran(makna.get("pelaku")), kapital_pelaku
+    )
+    objek = _kapitalisasi_peran(_kata_peran(makna.get("objek")), False)
+    pelengkap = _kata_peran(makna.get("pelengkap"))
+    keterangan = _frasa_keterangan(makna.get("keterangan"))
+    analisis_predikat = makna.get("predikat")
+    negasi = analisis_predikat.get("negasi", []) if isinstance(analisis_predikat, Mapping) else []
+    negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
+    bagian_utama = pelaku + negasi + predikat + objek + pelengkap
+    if variasi_realisasi == 1 and keterangan:
+        keterangan_depan = _kapitalisasi_peran(keterangan, True)
+        return " ".join(keterangan_depan) + ", " + " ".join(bagian_utama)
+    bagian = bagian_utama + keterangan
+    return " ".join(bagian) if bagian else None
+
+
+def _bentuk_hubungan_antarklausa(makna, variasi_realisasi=0):
+    """Gabungkan dua klausa memakai konjungsi dan relasi dari frame semantik."""
+    hubungan = makna.get("hubungan")
+    if not isinstance(hubungan, list) or len(hubungan) != 2:
+        return None
+    konjungsi = hubungan[0].get("konjungsi")
+    relasi = {
+        "dan": "penambahan",
+        "atau": "pilihan",
+        "tetapi": "pertentangan",
+        "karena": "sebab",
+        "jika": "syarat",
+        "kalau": "syarat",
+    }
+    if not isinstance(konjungsi, str) or konjungsi not in relasi:
+        return None
+    if hubungan[0].get("hubungan") != relasi[konjungsi]:
+        return None
+    if hubungan[1].get("hubungan") != "utama" or hubungan[1].get("konjungsi") is not None:
+        return None
+
+    bersyarat = konjungsi in {"jika", "kalau"}
+    klausa_awal = _bentuk_klausa(
+        hubungan[0].get("makna"), kapital_pelaku=not bersyarat,
+        variasi_realisasi=variasi_realisasi,
+    )
+    klausa_akhir = _bentuk_klausa(
+        hubungan[1].get("makna"), kapital_pelaku=False,
+        variasi_realisasi=variasi_realisasi,
+    )
+    if not klausa_awal or not klausa_akhir:
+        return None
+    if bersyarat:
+        return konjungsi.capitalize() + " " + klausa_awal + ", " + klausa_akhir
+    return klausa_awal + " " + konjungsi + " " + klausa_akhir
+
+
+def _bentuk_isi(makna, konteks_terkait=None, variasi_realisasi=0):
+    if not isinstance(makna, Mapping):
+        return None
+    jenis = makna.get("jenis")
+    if jenis == "hubungan_antarklausa":
+        gabungan = _bentuk_hubungan_antarklausa(makna, variasi_realisasi)
+        return (
+            "Saya menangkap informasi berikut: " + gabungan + "."
+            if gabungan else None
+        )
+    predikat = _frasa_predikat(makna.get("predikat"))
+    pelaku = _kapitalisasi_peran(_kata_peran(makna.get("pelaku")), True)
+    objek = _kapitalisasi_peran(_kata_peran(makna.get("objek")), False)
+    pelengkap = _kata_peran(makna.get("pelengkap"))
+    keterangan = _frasa_keterangan(makna.get("keterangan"))
+
+    if jenis == "pertanyaan":
+        target = makna.get("target_pertanyaan", "informasi")
+        topik = " ".join(predikat)
+        if target == "jumlah":
+            kuantitas = makna.get("kuantitas")
+            nomina = kuantitas.get("nomina") if isinstance(kuantitas, Mapping) else None
+            if isinstance(nomina, list) and nomina:
+                topik = " ".join(str(item) for item in nomina)
+        if konteks_terkait and konteks_terkait.get("topik"):
+            topik = " ".join(str(x) for x in konteks_terkait["topik"])
+        if not topik:
+            return None
+        return (
+            "Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan "
+            + str(target).replace("_", " ") + " terkait " + topik
+            + "; jawabannya tidak dapat dipastikan dari konteks saat ini."
+        )
+
+    if not predikat:
+        return None
+
+    analisis_predikat = makna.get("predikat")
+    negasi = (
+        analisis_predikat.get("negasi", [])
+        if isinstance(analisis_predikat, Mapping) else []
+    )
+    negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
+    kalimat = _bentuk_klausa(makna, variasi_realisasi=variasi_realisasi)
+    if not kalimat:
+        return None
+    if jenis == "perintah":
+        # Fungsi perintah berasal dari frame semantik, bukan label intent.
+        # Ujaran dibentuk dari unsur yang benar-benar tersedia; tidak memilih
+        # kalimat siap pakai berdasarkan jenis perintah.
+        klausa = _bentuk_klausa(
+            makna, kapital_pelaku=False, variasi_realisasi=variasi_realisasi
+        )
+        return klausa + "." if klausa else None
+    polaritas = (makna.get("predikat") or {}).get("polaritas")
+    if polaritas == "negatif":
+        return "Saya menangkap informasi negatif: " + kalimat + "."
+    if polaritas == "larangan":
+        return "Saya memahami larangan ini: " + kalimat + "."
+    return "Saya menangkap informasi berikut: " + kalimat + "."
+
+
+def _fungsi_ujaran(makna):
+    """Ambil fungsi ujaran dari frame semantik tanpa menebak dari intent."""
+    if not isinstance(makna, Mapping):
+        return None
+    jenis = makna.get("jenis")
+    if jenis == "pertanyaan":
+        return "pertanyaan"
+    if jenis == "perintah":
+        jenis_perintah = makna.get("jenis_perintah")
+        if jenis_perintah in {
+            "perintah_langsung", "larangan", "permintaan",
+            "permohonan", "ajakan",
+        }:
+            return jenis_perintah
+        return "perintah"
+    if jenis == "tindakan_sosial":
+        return makna.get("fungsi_sosial")
+    if jenis == "hubungan_antarklausa":
+        return "pernyataan_majemuk"
+    if jenis == "pernyataan":
+        return "pernyataan"
+    return None
+
+
+
+def _realisasikan_proposisi(hasil_jawaban):
+    """Realisasikan nilai proposisi jawaban tanpa menambah informasi.
+
+    Status selain jawaban_lengkap dikembalikan sebagai metadata tanpa
+    membuat ujaran karakter. Frasa jawaban diambil dari nilai proposisi.
+    """
+    if not isinstance(hasil_jawaban, Mapping):
+        raise TypeError("Hasil Answer Tool harus berupa mapping.")
+
+    status_jawaban = hasil_jawaban.get("status")
+    proposition = hasil_jawaban.get("proposition")
+    evidence = hasil_jawaban.get("evidence", [])
+
+    if status_jawaban != "jawaban_lengkap":
+        return {
+            "status": status_jawaban or "hasil_tidak_valid",
+            "fungsi_ujaran": None,
+            "respons": None,
+            "proposition": None,
+            "evidence": list(evidence) if isinstance(evidence, list) else [],
+            "alasan": hasil_jawaban.get("reason"),
+        }
+
+    if not isinstance(proposition, Mapping) or proposition.get("jenis") != "jawaban":
+        raise ValueError("Proposisi jawaban lengkap tidak valid.")
+    nilai = proposition.get("nilai")
+    if isinstance(nilai, Mapping):
+        kata = _kata_peran(nilai)
+    elif isinstance(nilai, (str, int, float)):
+        kata = [str(nilai)]
+    else:
+        kata = []
+    kata = [bagian for bagian in kata if bagian.strip()]
+    if not kata:
+        return {
+            "status": "gagal_realisasi",
+            "fungsi_ujaran": None,
+            "respons": None,
+            "proposition": proposition,
+            "evidence": list(evidence) if isinstance(evidence, list) else [],
+            "alasan": "Nilai proposisi tidak memiliki bentuk bahasa yang dapat direalisasikan.",
+        }
+
+    frasa = _kapitalisasi_peran(kata, True)
+    return {
+        "status": "dihasilkan",
+        "fungsi_ujaran": "jawaban",
+        "respons": " ".join(frasa) + ".",
+        "proposition": proposition,
+        "evidence": list(evidence) if isinstance(evidence, list) else [],
+        "alasan": None,
+    }
+
+
+
+def _bentuk_respons_umum(
+    hasil_intent, hasil_semantik=None, hasil_dialog=None, variasi_realisasi=0
+):
+    """Bentuk respons dari frame semantik; intent hanya metadata fungsi ujaran.
+
+    Sapaan tetap diizinkan khusus sebagai pembuka. Selain itu, isi respons
+    ditentukan oleh makna dan konteks, bukan pemetaan label intent ke template.
+    Modul ini tidak mengakses Knowledge Base atau retrieval.
+    """
+    _validasi(hasil_intent, hasil_semantik, hasil_dialog)
+    if type(variasi_realisasi) is not int or variasi_realisasi not in (0, 1):
+        raise ValueError("Variasi realisasi harus berupa integer 0 atau 1.")
+    intent = hasil_intent["intent"]
+
+    if intent == "fragmen_sosial":
+        # Fragmen sosial dikenali sebagai metadata; tidak membuat ujaran balasan.
+        teks = None
+        status = "dikenali_tanpa_respons"
+        alasan = "Fungsi sosial dikenali; realisasi dialog balasan tidak dibuat."
+    elif intent == "sapaan":
+        # Ulangi bukti sapaan yang benar-benar ditemukan; jangan memilih
+        # kalimat pembuka siap pakai dari intent.
+        bukti = hasil_intent.get("bukti", [])
+        bagian_sapaan = [str(item) for item in bukti if str(item).strip()]
+        if bagian_sapaan:
+            teks = " ".join(bagian_sapaan)
+            teks = teks[:1].upper() + teks[1:] + "."
+            status = "dihasilkan"
+            alasan = "Sapaan dibentuk dari token yang dikenali."
+        else:
+            teks = _klarifikasi(None)
+            status = "perlu_klarifikasi"
+            alasan = "Bukti sapaan tidak tersedia."
+    else:
+        # Dialog Manager mengembalikan frame yang sudah diperkaya dengan
+        # resolusi rujukan. Jika tidak tersedia, gunakan frame semantik awal.
+        makna = (
+            hasil_dialog.get("makna")
+            if hasil_dialog and hasil_dialog.get("makna") is not None
+            else hasil_semantik.get("makna") if hasil_semantik else None
+        )
+        status_semantik = hasil_semantik.get("status") if hasil_semantik else "tidak_tersedia"
+        konteks = hasil_dialog.get("konteks_terkait") if hasil_dialog else None
+        pertanyaan_eliptis_terkonteks = (
+            isinstance(makna, Mapping)
+            and makna.get("jenis") == "pertanyaan"
+            and not _frasa_predikat(makna.get("predikat"))
+            and isinstance(konteks, Mapping)
+            and bool(konteks.get("topik"))
+        )
+        if (
+            (
+                status_semantik != "lengkap"
+                or (hasil_dialog and hasil_dialog.get("status") == "perlu_klarifikasi")
+            )
+            and not pertanyaan_eliptis_terkonteks
+        ):
+            teks = _klarifikasi(makna, konteks)
+            status = "perlu_klarifikasi"
+            alasan = "Frame semantik belum lengkap."
+        else:
+            teks = _bentuk_isi(makna, konteks, variasi_realisasi)
+            if teks is None:
+                teks = _klarifikasi(makna, konteks)
+                status = "perlu_klarifikasi"
+                alasan = "Frame semantik belum dapat direalisasikan."
+            else:
+                status = "dihasilkan"
+                alasan = "Respons dibentuk dari frame semantik dan konteks."
+    makna_final = (
+        hasil_dialog.get("makna")
+        if hasil_dialog and hasil_dialog.get("makna") is not None
+        else hasil_semantik.get("makna") if hasil_semantik else None
+    )
+    return {
+        "status": status,
+        "intent": intent,
+        "fungsi_ujaran": "sapaan" if intent == "sapaan" else _fungsi_ujaran(makna_final),
+        "respons": teks,
+        "alasan": alasan,
+    }
+
+
+
+def hasilkan_respons(
+    snapshot, hasil_intent, hasil_semantik=None, hasil_dialog=None,
+    variasi_realisasi=0,
+):
+    """Satu pintu pembentukan seluruh respons percakapan melalui Answer Tool."""
+    if not isinstance(snapshot, Mapping):
+        raise TypeError("Snapshot Answer Tool harus berupa mapping.")
+    intent = hasil_intent.get("intent") if isinstance(hasil_intent, Mapping) else None
+    if intent == "pertanyaan" and isinstance(hasil_semantik, Mapping):
+        makna = hasil_semantik.get("makna")
+        if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
+            jawaban = bentuk_jawaban(snapshot)
+            if jawaban["status"] == "jawaban_lengkap":
+                respons = _realisasikan_proposisi(jawaban)
+            else:
+                respons = _bentuk_respons_umum(
+                    hasil_intent, hasil_semantik, hasil_dialog,
+                    variasi_realisasi=variasi_realisasi,
+                )
+                respons["status"] = jawaban["status"]
+            respons["jawaban"] = jawaban
+            return respons
+    respons = _bentuk_respons_umum(
+        hasil_intent, hasil_semantik, hasil_dialog,
+        variasi_realisasi=variasi_realisasi,
+    )
+    respons["jawaban"] = None
+    return respons
