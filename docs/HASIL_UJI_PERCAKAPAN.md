@@ -1313,4 +1313,16 @@ Run pertama (#1569) gagal pada satu assertion lama di tes larangan `menyanyi di 
 - CI run #1570: **LULUS** — validasi kamus, unit tests, dan replay korpus Answer Tool semuanya berhasil.
 - Tautan CI: https://github.com/bronagerona/NLP-Chat/actions/runs/46892898272
 
-Retest interaktif untuk kalimat baru masih menunggu hasil pengguna.
+### Retest interaktif Termux — LULUS
+
+**Transkrip aktual pengguna:**
+
+```text
+Kamu: aku cinta kamu, jadi jangan sedih ya
+Sistem: Aku cinta kamu, jadi jangan sedih ya.
+Kamu:
+```
+
+**Evaluasi:** Lulus untuk kalimat yang diuji. Sistem menghubungkan klausa pertama dengan hubungan hasil menggunakan `jadi`, lalu mengenali larangan dengan predikat keadaan `sedih` dan mempertahankan partikel akhir `ya`. Uji interaktif ini membuktikan konstruksi tersebut pada sesi Termux pengguna; tidak menggeneralisasi seluruh penggunaan `jadi`, semua predikat keadaan, atau semua partikel akhir.
+
+**Status keseluruhan contoh:** Uji interaktif lulus dan CI run #1570 lulus pada commit `a8a7cf5d25b079a73ba7759e55b95d8b4727c9d3`. Kamus tidak diubah.
