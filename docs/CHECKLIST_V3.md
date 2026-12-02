@@ -348,3 +348,13 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Tes Parser yang diperiksa menguji pola S-P, S-P-O, valensi verba transitif/intransitif, dan konstruksi sintaksis; tes mengimpor pipeline lama termasuk Lexical Analyzer, sehingga harus diperbarui ketika penggabungan Lexical→Morphology dilaksanakan.
 - **Putusan audit:** Parser **DIPERTAHANKAN** sebagai satu-satunya pemilik analisis sintaksis dan pengenalan struktur kalimat. Jangan pindahkan aturan sintaksis ke Semantic Interpreter atau Answer Tool. Semantic Interpreter tetap pemilik interpretasi makna, bukan parser kedua. Pada tahap migrasi, ubah hanya orkestrasi `parse_teks()` agar memanggil Morphological Analyzer langsung setelah Tokenizer/Normalizer, sesuai keputusan penggabungan Lexical Analyzer; kontrak keluaran sintaksis dipertahankan.
 - Kode runtime dan tes belum diubah; file belum dihapus. Tes dan CI belum dijalankan. Sub-tahap 1.2 tetap terbuka.
+
+
+**Catatan audit sub-tahap 1.2 — Tokenizer dan Normalizer (branch `main`):**
+
+- Tokenizer (`src/tokenizer.py::tokenisasi`) hanya memecah teks menjadi token kata, angka/desimal, dan tanda baca; whitespace diabaikan dan kapitalisasi asli dipertahankan.
+- Normalizer (`src/normalizer.py::normalisasi` / `normalisasi_token`) menerima urutan token yang sudah terbentuk, mengubah huruf menjadi lowercase, dan memetakan variasi informal negasi `nggak/gak/enggak/ga` menjadi `tidak`. Tanda baca dipertahankan dan input token asli tidak dimutasi.
+- Parser mengorkestrasi keduanya secara berurutan: `tokenisasi(teks)` lalu `normalisasi(tokens_asli)`. Tidak ditemukan tanggung jawab yang sama: Tokenizer menentukan batas token; Normalizer mengubah bentuk token tanpa mengubah segmentasi.
+- Tes masing-masing menguji fungsi yang berbeda: pemisahan kata/angka/tanda baca/whitespace untuk Tokenizer; lowercase, variasi negasi, preservasi tanda baca dan input asli untuk Normalizer.
+- **Putusan audit:** Tokenizer **DIPERTAHANKAN** sebagai pemilik segmentasi teks. Normalizer **DIPERTAHANKAN** sebagai pemilik normalisasi token. Keduanya tetap modul terpisah dan tetap berurutan; jangan digabung.
+- Kode runtime dan tes belum diubah. Tes dan CI belum dijalankan. Sub-tahap 1.2 tetap terbuka.
