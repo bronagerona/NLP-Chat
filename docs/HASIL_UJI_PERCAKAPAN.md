@@ -818,3 +818,49 @@ Sistem: Engkau minum sedikit air.
 - Bentuk objek berkuantitas `banyak nasi` dan `sedikit air` berhasil direalisasikan bersama subjek `engkau`.
 - `enngkau` (dua huruf `n` setelah `e`) gagal dikenali, sedangkan ejaan `engkau` berhasil. Ini dicatat sebagai uji ejaan salah yang belum didukung, bukan kegagalan subkasus pronomina baku.
 - **Subkasus `engkau` dinyatakan lulus retest interaktif. AT-12 keseluruhan tetap terbuka** karena `kalian` serta rujukan orang ketiga belum selesai diuji dan ditangani.
+
+
+## Uji percakapan — Kalimat majemuk dengan hubungan urutan waktu
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Memahami dua klausa tindakan yang dihubungkan konjungsi urutan waktu.  
+**Status uji interaktif awal:** Gagal.  
+**Status perbaikan kode:** Sudah dikomit; menunggu validasi CI dan retest interaktif.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: saya makan nasi kemudian saya mandi
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu:
+```
+
+### Diagnosis
+
+- Kamus sudah memiliki lemma `kemudian` dengan POS `konjungsi` dan makna penghubung peristiwa yang terjadi setelah peristiwa sebelumnya.
+- Parser memiliki dukungan kalimat majemuk untuk beberapa konjungsi, tetapi belum memetakan `kemudian` maupun `lalu` ke hubungan urutan waktu. Karena itu dua klausa tidak berhasil dibentuk sebagai struktur majemuk.
+- Semantic Interpreter sudah mempertahankan hubungan antarklausa secara umum, tetapi daftar kata waktu masih memuat `kemudian` meskipun kelas katanya di kamus adalah konjungsi. Entri tersebut dihapus agar klasifikasi mengikuti POS dan struktur.
+- Answer Tool sudah dapat merealisasikan beberapa hubungan antarklausa, tetapi belum memiliki pemetaan hubungan urutan waktu untuk `kemudian` dan `lalu`.
+
+### Perbaikan dan regression test
+
+- Parser: mengenali `lalu` dan `kemudian` sebagai penghubung dua klausa berurutan dengan relasi semantik `urutan_waktu`.
+- Semantic Interpreter: menghapus `kemudian` dari daftar kata keterangan waktu; makna urutan dibawa melalui struktur konjungsi antarklausa.
+- Answer Tool: merealisasikan dua klausa dengan mempertahankan konjungsi dan urutan yang dinyatakan.
+- Regression test ditambahkan untuk Parser, Semantic Interpreter, dan integrasi Chatbot. Cakupan tes mencakup `lalu` dan `kemudian`, serta kalimat aktual `Saya makan nasi kemudian saya mandi.`.
+- Tidak ada perubahan kamus, tidak ada template dialog, dan tidak ada bank jawaban.
+
+### Commit perubahan
+
+- Parser: `2803714ae03019414cd041a4e3ab276afb12b5a0`
+- Answer Tool: `32ffafc586a796947a5590866f88fc094ab7283a`
+- Semantic Interpreter: `4bfcd6388a8b2a712d7090a46a04afe8f3b83e61`
+- Regression test Parser: `20906ddc3ed2e30e6fa3efb6f34d79200377ff2f`
+- Regression test Semantic Interpreter: `04195b127b3320e90655a12e77b483430401cde1`
+- Regression test integrasi Chatbot: `33d8de49457aa640e43346d9daecbd911055e45e`
+
+### Validasi dan langkah berikutnya
+
+- Status CI untuk commit tes integrasi terakhir belum tersedia saat catatan ini ditulis; tidak diklaim lulus.
+- Retest interaktif Termux belum dilakukan.
+- Setelah CI untuk commit `33d8de49457aa640e43346d9daecbd911055e45e` sukses, uji ulang kalimat awal dan kirim transkrip aktual. Kelulusan baru dinyatakan setelah hasil interaktif diperiksa.
