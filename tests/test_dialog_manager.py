@@ -261,7 +261,10 @@ class TestDialogManager(unittest.TestCase):
         awal = kelola_dialog(konteks_baru(), "Budi makan.", semantik(
             {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]}
         ))
-        elipsis = kelola_dialog(awal["konteks"], "Kenapa?", intent="pertanyaan")
+        elipsis = kelola_dialog(awal["konteks"], "Kenapa?", {
+            "status": "lengkap",
+            "makna": {"jenis": "pertanyaan", "predikat": None},
+        })
         self.assertEqual(elipsis["konteks_terkait"]["topik"], ["makan"])
         lanjut = kelola_dialog(elipsis["konteks"], "Dia tidur.", semantik(
             {"jenis": "rujukan_pronominal", "lemma": ["dia"], "kata": ["Dia"]}
@@ -274,7 +277,10 @@ class TestDialogManager(unittest.TestCase):
             {"jenis": "entitas_nominal", "lemma": ["budi"], "kata": ["Budi"]},
             {"lemma": ["makan"], "kategori": "tindakan", "polaritas": "positif", "negasi": []}
         ))
-        lanjut = kelola_dialog(awal["konteks"], "Kenapa?", intent="pertanyaan")
+        lanjut = kelola_dialog(awal["konteks"], "Kenapa?", {
+            "status": "lengkap",
+            "makna": {"jenis": "pertanyaan", "predikat": None},
+        })
         self.assertEqual(lanjut["konteks_terkait"]["topik"], ["makan"])
         self.assertEqual(lanjut["konteks_terkait"]["pelaku"]["kata"], ["Budi"])
 
@@ -285,7 +291,10 @@ class TestDialogManager(unittest.TestCase):
         sela = kelola_dialog(awal["konteks"], "Terima kasih")
         self.assertIsNone(sela["konteks"]["topik_aktif"])
 
-        lanjut = kelola_dialog(sela["konteks"], "Kenapa?", intent="pertanyaan")
+        lanjut = kelola_dialog(sela["konteks"], "Kenapa?", {
+            "status": "lengkap",
+            "makna": {"jenis": "pertanyaan", "predikat": None},
+        })
         self.assertIsNone(lanjut["konteks_terkait"])
 
     def test_pertanyaan_lengkap_tidak_mewarisi_topik_lama(self):
