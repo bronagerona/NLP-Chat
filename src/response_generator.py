@@ -271,6 +271,62 @@ def _fungsi_ujaran(makna):
     return None
 
 
+
+def realisasikan_jawaban(hasil_jawaban):
+    """Realisasikan nilai proposisi jawaban tanpa menambah informasi.
+
+    Status selain jawaban_lengkap dikembalikan sebagai metadata tanpa
+    membuat ujaran karakter. Frasa jawaban diambil dari nilai proposisi.
+    """
+    if not isinstance(hasil_jawaban, Mapping):
+        raise TypeError("Hasil Answer Tool harus berupa mapping.")
+
+    status_jawaban = hasil_jawaban.get("status")
+    proposition = hasil_jawaban.get("proposition")
+    evidence = hasil_jawaban.get("evidence", [])
+
+    if status_jawaban != "jawaban_lengkap":
+        return {
+            "status": status_jawaban or "hasil_tidak_valid",
+            "fungsi_ujaran": None,
+            "respons": None,
+            "proposition": None,
+            "evidence": list(evidence) if isinstance(evidence, list) else [],
+            "alasan": hasil_jawaban.get("reason"),
+        }
+
+    if not isinstance(proposition, Mapping) or proposition.get("jenis") != "jawaban":
+        raise ValueError("Proposisi jawaban lengkap tidak valid.")
+    nilai = proposition.get("nilai")
+    if isinstance(nilai, Mapping):
+        kata = _kata_peran(nilai)
+    elif isinstance(nilai, (str, int, float)):
+        kata = [str(nilai)]
+    else:
+        kata = []
+    kata = [bagian for bagian in kata if bagian.strip()]
+    if not kata:
+        return {
+            "status": "gagal_realisasi",
+            "fungsi_ujaran": None,
+            "respons": None,
+            "proposition": proposition,
+            "evidence": list(evidence) if isinstance(evidence, list) else [],
+            "alasan": "Nilai proposisi tidak memiliki bentuk bahasa yang dapat direalisasikan.",
+        }
+
+    frasa = _kapitalisasi_peran(kata, True)
+    return {
+        "status": "dihasilkan",
+        "fungsi_ujaran": "jawaban",
+        "respons": " ".join(frasa) + ".",
+        "proposition": proposition,
+        "evidence": list(evidence) if isinstance(evidence, list) else [],
+        "alasan": None,
+    }
+
+
+
 def buat_respons(
     hasil_intent, hasil_semantik=None, hasil_dialog=None, variasi_realisasi=0
 ):
