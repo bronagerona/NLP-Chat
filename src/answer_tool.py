@@ -7,6 +7,7 @@ from copy import deepcopy
 _TARGET_RELATION = {
     "pelaku": "subjek",
     "objek": "objek",
+    "pelengkap": "pelengkap",
     "lokasi": "lokasi",
     "tempat": "lokasi",
     "waktu": "waktu",
@@ -68,6 +69,7 @@ def _fact_value(proposition, relation):
     direct_key = {
         "subjek": "subject",
         "objek": "object",
+        "pelengkap": "complement",
     }.get(relation)
     if direct_key and proposition.get(direct_key) is not None:
         return proposition.get(direct_key)
