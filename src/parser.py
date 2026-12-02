@@ -205,34 +205,42 @@ def _hasil(status, pola=None, unsur=None, alasan=None, jenis="deklaratif"):
 
 
 def _parse_perintah(items, tanda_akhir):
-    """Kenali pola perintah yang secara eksplisit tercantum di Grammar Rules."""
-    if tanda_akhir != "!":
+    """Kenali konstruksi perintah dari penanda gramatikal dan unsur pelengkapnya."""
+    awal = 0
+    while awal < len(items) and _pos(items[awal]) == "interjeksi":
+        awal += 1
+    if awal >= len(items):
         return None
 
-    awal = 0
+    awal_penanda = awal
     jenis = "perintah_langsung"
-    lemma_awal = _lemma(items[0])
+    lemma_awal = _lemma(items[awal])
 
-    if lemma_awal == "jangan" and _pos(items[0]) == "adverbia":
-        awal = 1
+    if lemma_awal == "jangan" and _pos(items[awal]) == "adverbia":
+        awal += 1
         jenis = "larangan"
-    elif lemma_awal == "tolong" and _pos(items[0]) == "verba":
-        awal = 1
+    elif lemma_awal == "tolong" and _pos(items[awal]) == "verba":
+        awal += 1
         jenis = "permintaan"
-    elif lemma_awal == "mohon" and _pos(items[0]) == "verba":
-        awal = 1
+    elif lemma_awal == "mohon" and _pos(items[awal]) == "verba":
+        awal += 1
         jenis = "permohonan"
-    elif lemma_awal == "ayo" and _pos(items[0]) == "interjeksi":
-        awal = 1
+    elif lemma_awal == "ayo" and _pos(items[awal]) == "interjeksi":
+        awal += 1
         jenis = "ajakan"
-    elif _pos(items[0]) != "verba":
+    elif _pos(items[awal]) != "verba":
+        return None
+
+    # Penanda larangan "jangan" sudah cukup jelas untuk mengenali perintah
+    # meskipun pengguna tidak menutup kalimat dengan tanda seru.
+    if tanda_akhir != "!" and jenis != "larangan":
         return None
 
     if awal >= len(items) or _pos(items[awal]) != "verba" or _lemma(items[awal]) is None:
         return _hasil("sebagian", alasan="Penanda perintah tidak diikuti predikat verbal yang dikenali.", jenis=jenis)
 
     predikat = items[awal]
-    unsur = [_unsur("P", items[:awal + 1])]
+    unsur = [_unsur("P", items[awal_penanda:awal + 1])]
     indeks = awal + 1
 
     if indeks == len(items):
@@ -243,9 +251,17 @@ def _parse_perintah(items, tanda_akhir):
         if objek is not None:
             akhir, bagian = objek
             unsur.append(_unsur("O", bagian))
-            if akhir == len(items):
+            indeks = akhir
+            if indeks == len(items):
                 return _hasil("cocok", "P-O", unsur, jenis=jenis)
-            return _hasil("sebagian", unsur=unsur, alasan="Token setelah objek perintah belum didukung.", jenis=jenis)
+
+    keterangan = _frasa_keterangan(items, indeks)
+    if keterangan is not None:
+        akhir, bagian = keterangan
+        if akhir == len(items):
+            unsur.append(_unsur("K", bagian))
+            pola = "P-O-K" if any(x["fungsi"] == "O" for x in unsur) else "P-K"
+            return _hasil("cocok", pola, unsur, jenis=jenis)
 
     return _hasil("sebagian", unsur=unsur, alasan="Bentuk perintah memiliki unsur lanjutan yang belum didukung.", jenis=jenis)
 
