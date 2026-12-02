@@ -1,5 +1,9 @@
 import unittest
 
+from main import muat_kamus, muat_record_kamus
+from src.parser import parse_teks
+from src.semantic_interpreter import interpretasi_semantik
+
 from src.answer_tool import bentuk_jawaban
 
 
@@ -131,6 +135,53 @@ class TestAnswerTool(unittest.TestCase):
         with self.assertRaises(TypeError):
             bentuk_jawaban("bukan snapshot")
 
+
+    def test_pertanyaan_objek_depan_mengambil_objek_dari_fakta_yang_cocok(self):
+        frame = interpretasi_semantik(
+            parse_teks("Apa yang aku minum?", muat_kamus()),
+            muat_record_kamus(),
+        )
+        self.assertEqual(frame["status"], "lengkap")
+        self.assertEqual(frame["makna"]["target_pertanyaan"], "objek")
+        sumber = {
+            "fact_id": "f-minum-air",
+            "proposition": {
+                "subject": {"lemma": ["aku"], "kata": ["aku"]},
+                "predicate": {"lemma": ["minum"]},
+                "object": {"lemma": ["air"], "kata": ["air"]},
+                "adjuncts": [],
+            },
+            "provenance": {"source": "conversation", "turn_id": 1},
+            "certainty": "asserted",
+        }
+        snapshot = {
+            "turn": {"text": "Apa yang aku minum?", "speaker": "user"},
+            "semantic_interpretation": frame,
+            "available_facts": [sumber],
+            "uncertainty": {},
+        }
+        hasil = bentuk_jawaban(snapshot)
+        self.assertEqual(hasil["status"], "jawaban_lengkap")
+        self.assertEqual(hasil["proposition"]["relasi"], "objek")
+        self.assertEqual(hasil["proposition"]["nilai"]["lemma"], ["air"])
+        self.assertEqual(hasil["evidence"][0]["fact_id"], "f-minum-air")
+
+    def test_pertanyaan_objek_depan_tanpa_fakta_tidak_mengarang_objek(self):
+        frame = interpretasi_semantik(
+            parse_teks("Apa yang aku minum?", muat_kamus()),
+            muat_record_kamus(),
+        )
+        snapshot = {
+            "turn": {"text": "Apa yang aku minum?", "speaker": "user"},
+            "semantic_interpretation": frame,
+            "available_facts": [],
+            "uncertainty": {},
+        }
+        hasil = bentuk_jawaban(snapshot)
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["proposition"])
+        self.assertEqual(hasil["unknown_slots"], ["objek"])
+        self.assertEqual(hasil["evidence"], [])
 
 if __name__ == "__main__":
     unittest.main()
