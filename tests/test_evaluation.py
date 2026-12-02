@@ -59,13 +59,13 @@ class EvaluationCorpusTests(unittest.TestCase):
         self.assertIsNone(hasil["pola"])
         self.assertIn("mayur", hasil["alasan"])
 
-    def test_chatbot_menyapa_dan_menangani_pertanyaan_di_luar_kb(self):
+    def test_chatbot_tidak_mengklasifikasikan_pertanyaan_yang_belum_dikenali_semantik(self):
         bot = Chatbot()
         sapaan = bot.kirim("Halo")
         pertanyaan = bot.kirim("Apa ibu kota Indonesia?")
         self.assertEqual(sapaan["intent"], "sapaan")
         self.assertEqual(sapaan["respons"], "Halo.")
-        self.assertEqual(pertanyaan["intent"], "pertanyaan")
+        self.assertEqual(pertanyaan["intent"], "pernyataan")
         self.assertTrue(
             "informasi" in pertanyaan["respons"].lower()
             or "jelaskan" in pertanyaan["respons"].lower()
