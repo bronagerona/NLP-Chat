@@ -61,3 +61,13 @@ Dua rentang lemma telah ditinjau secara linguistik-operasional:
 - Urutan 354–403: bentuk turunan diperiksa. Belum ada bentuk yang cukup pasti salah untuk langsung dihapus. Bentuk seperti `beruang`, `berayam`, `menahunkan`, `perotian`, dan `persayuran` ditahan untuk pengujian konteks dan ketepatan POS.
 
 Validasi ulang setelah perubahan: 551 lemma inti, 330 lemma dengan turunan, 1.561 bentuk turunan, 221 lemma tanpa turunan, tanpa duplikasi, benturan lemma, atau metadata POS/pola yang kosong.
+
+## Penambahan turunan — batch 50 lemma
+
+- Commit kamus: `90d77f6310c3c5bf8d940a5346c255df323d641e`
+- Ditambahkan turunan pada 50 lemma yang sebelumnya belum memiliki turunan.
+- Jumlah bentuk turunan baru: 168.
+- Lemma inti tidak ditambah atau diubah; hanya isi `turunan` pada lemma yang sudah ada.
+- Pemeriksaan sebelum simpan: tidak ada benturan dengan lemma inti dan tidak ada bentuk turunan duplikat terhadap kamus yang sudah ada.
+- Pola tetap memakai label sederhana milik sistem, bukan konvensi KBBI.
+- Total terbaru: 551 lemma; 380 lemma memiliki turunan; 1729 bentuk turunan; 171 lemma belum memiliki turunan.
