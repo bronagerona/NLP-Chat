@@ -436,6 +436,1785 @@
           "catatan_morfologis": "Menggunakan konfiks peN-...-an; bentuk permukaan mengalami penyesuaian morfofonemik."
         }
       ]
+    },
+    {
+      "lemma": "pergi",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "bepergian",
+          "imbuhan": [
+            "ber-",
+            "-an"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kepergian",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "datang",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mendatangi",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "didatangi",
+          "imbuhan": [
+            "di-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kedatangan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pendatang",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "pulang",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "berpulang",
+          "imbuhan": [
+            "ber-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "memulangkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dipulangkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kepulangan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "tidur",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "tertidur",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "menidurkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ditidurkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        }
+      ]
+    },
+    {
+      "lemma": "bangun",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "membangun",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibangun",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "bangunan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pembangunan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "duduk",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menduduki",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diduduki",
+          "imbuhan": [
+            "di-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kedudukan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pendudukan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "jalan",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "berjalan",
+          "imbuhan": [
+            "ber-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "menjalani",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "menjalankan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "perjalanan",
+          "imbuhan": [
+            "per-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "lari",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "berlari",
+          "imbuhan": [
+            "ber-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "melarikan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dilarikan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pelari",
+          "imbuhan": [
+            "pe-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pelarian",
+          "imbuhan": [
+            "pe-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "lihat",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "melihat",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dilihat",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "terlihat",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "penglihatan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "dengar",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mendengar",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "didengar",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "terdengar",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pendengaran",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "bicara",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "berbicara",
+          "imbuhan": [
+            "ber-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "membicarakan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibicarakan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pembicaraan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "jawab",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menjawab",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dijawab",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "terjawab",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "jawaban",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "tahu",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mengetahui",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diketahui",
+          "imbuhan": [
+            "di-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ketahuan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pengetahuan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "kenal",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mengenal",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dikenal",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kenalan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pengenalan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "ingin",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menginginkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diinginkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "keinginan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "berkeinginan",
+          "imbuhan": [
+            "ber-"
+          ],
+          "pos": "verba"
+        }
+      ]
+    },
+    {
+      "lemma": "suka",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menyukai",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "disukai",
+          "imbuhan": [
+            "di-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kesukaan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "cinta",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mencintai",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dicintai",
+          "imbuhan": [
+            "di-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pecinta",
+          "imbuhan": [
+            "pe-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "percintaan",
+          "imbuhan": [
+            "per-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "benci",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "membenci",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibenci",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pembenci",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "kebencian",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "beli",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "membeli",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibeli",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pembeli",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pembelian",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "jual",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menjual",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dijual",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "penjual",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "penjualan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "bayar",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "membayar",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibayar",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pembayar",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pembayaran",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "beri",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "memberi",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diberikan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pemberi",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pemberian",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "ambil",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mengambil",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diambil",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pengambil",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pengambilan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "taruh",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menaruh",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ditaruh",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "taruhan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "bawa",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "membawa",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibawa",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pembawa",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "bawaan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "buka",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "membuka",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibuka",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "terbuka",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pembukaan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "tutup",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menutup",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ditutup",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "tertutup",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "penutupan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "masuk",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "memasuki",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dimasuki",
+          "imbuhan": [
+            "di-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pemasukan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "kemasukan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "keluar",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mengeluarkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dikeluarkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "keluaran",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pengeluaran",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "naik",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menaiki",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "menaikkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dinaiki",
+          "imbuhan": [
+            "di-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kenaikan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "turun",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menurun",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "menurunkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diturunkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "penurunan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "turunan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "mulai",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "memulai",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dimulai",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "permulaan",
+          "imbuhan": [
+            "per-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "selesai",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menyelesaikan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diselesaikan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "terselesaikan",
+          "imbuhan": [
+            "ter-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "penyelesaian",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "tunggu",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menunggu",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ditunggu",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "menunggui",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "penunggu",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "cari",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mencari",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dicari",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pencari",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pencarian",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "pikir",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "berpikir",
+          "imbuhan": [
+            "ber-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "memikirkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dipikirkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pemikiran",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "ingat",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mengingat",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "mengingatkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diingat",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ingatan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "lupa",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "melupakan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dilupakan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "terlupa",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kelupaan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "coba",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mencoba",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dicoba",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "percobaan",
+          "imbuhan": [
+            "per-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "cobaan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "buat",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "membuat",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dibuat",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pembuat",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "buatan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pembuatan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "masak",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "memasak",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dimasak",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "masakan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pemasak",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "cuci",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mencuci",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dicuci",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "cucian",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pencucian",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "mandi",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "memandikan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dimandikan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pemandian",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "pakai",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "memakai",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dipakai",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pemakai",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pakaian",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "ganti",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mengganti",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diganti",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pengganti",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "penggantian",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "tinggal",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "meninggalkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ditinggalkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "tertinggal",
+          "imbuhan": [
+            "ter-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "peninggalan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "ketinggalan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "verba"
+        }
+      ]
+    },
+    {
+      "lemma": "hidup",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menghidupi",
+          "imbuhan": [
+            "meN-",
+            "-i"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "menghidupkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dihidupkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kehidupan",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "penghidupan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "mati",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "mematikan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "dimatikan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "kematian",
+          "imbuhan": [
+            "ke-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "tumbuh",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "menumbuhkan",
+          "imbuhan": [
+            "meN-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "ditumbuhkan",
+          "imbuhan": [
+            "di-",
+            "-kan"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "pertumbuhan",
+          "imbuhan": [
+            "per-",
+            "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "tumbuhan",
+          "imbuhan": [
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
+    },
+    {
+      "lemma": "minta",
+      "pos_lemma": "verba",
+      "bentuk_turunan": [
+        {
+          "bentuk": "meminta",
+          "imbuhan": [
+            "meN-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "diminta",
+          "imbuhan": [
+            "di-"
+          ],
+          "pos": "verba"
+        },
+        {
+          "bentuk": "peminta",
+          "imbuhan": [
+            "peN-"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "permintaan",
+          "imbuhan": [
+            "peN-",
+            "-an"
+          ],
+          "pos": "nomina"
+        }
+      ]
     }
   ]
 }
