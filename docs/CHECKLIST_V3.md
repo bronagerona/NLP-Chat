@@ -534,3 +534,29 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 - Pemeriksaan pohon repository: `src/lexical_analyzer.py` dan `tests/test_lexical_analyzer.py` tidak ditemukan.
 - Data kamus `data/kamus.json` tidak diubah.
 - Perubahan ini hanya menyelesaikan penggabungan Lexical Analyzer. Tahap 4 keseluruhan belum selesai karena migrasi Response Generator → Answer Tool dan penyederhanaan komponen lain masih menunggu giliran. Tahap 1.2 juga tetap terbuka untuk penutupan audit lintas-komponen yang tersisa.
+
+## Catatan pelaksanaan Tahap 4 — Penggabungan Response Generator ke Answer Tool (2 Desember 2026)
+
+**Status:** migrasi Response Generator ke Answer Tool selesai pada jalur runtime utama dan CI NLP-Chat checks berhasil.
+
+### Keputusan dan perubahan nyata
+
+- Answer Tool tetap dipertahankan sebagai satu-satunya pemilik pembentukan respons alami.
+- Logika pembentukan klausa dari frame semantik, realisasi proposisi jawaban, pemakaian referen hasil Dialog Manager, konteks pertanyaan eliptis, negasi/polaritas, relasi antarklausa, sapaan berbasis bukti, fragmen sosial, perintah, serta klarifikasi dipindahkan ke src/answer_tool.py.
+- Ditambahkan satu pintu hasilkan_respons() pada Answer Tool. Chatbot kini mengirim seluruh interaksi ke fungsi ini; Chatbot tidak lagi mengimpor atau memanggil Response Generator.
+- Frasa pembuka tetap seperti “Saya menangkap informasi berikut” dan pembungkus sejenis dihilangkan. Pernyataan direalisasikan langsung dari frame semantik; fallback/klarifikasi tetap bergantung pada unsur makna dan konteks yang tersedia, bukan pemetaan intent ke dialog siap pakai.
+- Realisasi jawaban lengkap tetap mengambil nilai dari proposisi yang didukung fakta dan mempertahankan evidence/provenance. Answer Tool tidak menambah fakta.
+- Tes perilaku yang sebelumnya berada di tests/test_response_generator.py dipindahkan ke tests/test_answer_tool_responses.py; tes kontrak Answer Tool dan tes integrasi Chatbot diperbarui. Baseline replay respons diperbarui untuk merekam keluaran tanpa frasa pembungkus tetap.
+- Dihapus: src/response_generator.py dan tests/test_response_generator.py.
+- Pemeriksaan pohon repository dan pencarian kode tidak menemukan lagi modul, tes, impor, atau pemanggilan aktif bernama response_generator, buat_respons, atau realisasikan_jawaban. Dua dokumen lama yang menyebut Response Generator tetap merupakan catatan historis/audit, bukan kode runtime.
+- data/kamus.json tidak diubah. Knowledge Base dan Retrieval tidak ditambahkan kembali.
+
+### Bukti perubahan dan verifikasi
+
+- Answer Tool + realisasi dipusatkan: 790e50ba8923e633ae774d844e7058cd9a65d8e5, penyempurnaan realisasi dinamis: f3aef0ddc070b64316fd47901bdf1594a9d93fcd dan d92a0048dbed1f2a6944df93471fde43c174f393.
+- Chatbot dialihkan ke Answer Tool: 13a77507adcbaaca6902675a5e40f00c615a3e68.
+- Tes migrasi dan penghapusan modul: 2235508230a20b2b069d70bfad46e9822e637c2c, c73cd069a016ab55f51459118837fbdbca5ed60c, 4cb3e2a76cacfa287d7135aae8446ffa6eaa33a5, d1c4879bf203516b03ea7a9ee4930f5e449248b2, 5395a4c68cc994e507e953fecd774e706f4b3acf, 71dd6d0954602e0cd4075b48ccd2dac676416e24, acda4290c6c63a29b4e14b6b8973b54859e3239b.
+- CI terakhir: workflow NLP-Chat checks, run 46800550284, commit acda4290c6c63a29b4e14b6b8973b54859e3239b, hasil **success**. Tahap validasi kamus dan seluruh unit/integration tests berhasil.
+- Kegagalan CI antara selama migrasi telah diperbaiki; hanya hasil run terakhir yang dinyatakan sebagai verifikasi final.
+
+**Batas penyelesaian:** pekerjaan penggabungan Response Generator selesai. Ini tidak berarti seluruh Tahap 4 atau pemulihan V3 selesai; komponen lain yang masih berada dalam antrean tetap mengikuti keputusan dan urutan checklist.
