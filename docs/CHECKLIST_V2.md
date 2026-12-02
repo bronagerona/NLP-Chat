@@ -580,7 +580,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Jangan mengasumsikan penggunaan LLM, layanan eksternal, atau teknologi tertentu. Pilihan pendekatan harus diputuskan dari hasil audit dan batas proyek.
   - [x] 8.6.1 Audit kemampuan Response Generator dan seluruh jalur jawaban yang sudah ada.
     - Kriteria: setiap cabang, input, output, status, dan sumber teks respons ditelusuri ke kode serta tes; dibedakan antara jawaban karakter, konfirmasi analisis, klarifikasi teknis, abstention, dan respons null; contoh uji Termux dipetakan ke jalur aktual; audit tidak mengubah runtime.
-  - [ ] 8.6.2 Tetapkan kebutuhan dan cakupan kemampuan pembentukan jawaban alami.
+  - [x] 8.6.2 Tetapkan kebutuhan dan cakupan kemampuan pembentukan jawaban alami.
     - Kriteria:
       1. Kebutuhan dirumuskan sebagai kemampuan umum memahami kandungan ujaran, menghubungkannya dengan konteks, menemukan informasi yang relevan, membentuk isi jawaban, dan merealisasikannya dalam bahasa; bukan daftar kategori masukan yang dipasangkan dengan jenis respons.
       2. Sistem menggunakan frame semantik dan konteks untuk menentukan informasi apa yang diminta atau dibutuhkan; label intent/fungsi ujaran hanya menjadi bukti interpretasi, bukan pemilih jalur atau kalimat jawaban.
