@@ -1136,3 +1136,41 @@ Hasil ini mengonfirmasi bahwa kalimat permintaan sopan tanpa tanda seru dengan o
 ### Batas evaluasi
 
 Cakupan perbaikan ini adalah permintaan sopan yang ditandai `tolong` atau `mohon` tanpa tanda seru. Contoh `tolong jemput aku di rumah` telah lulus CI dan retest interaktif. Cakupan ini tidak otomatis membuktikan seluruh variasi permintaan dengan `tolong` atau `mohon`.
+
+
+## Uji percakapan — Modal kewajiban dengan verba ber-enklitik dan keterangan tempat
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Kalimat deklaratif dengan subjek `anda`, modal `harus`, verba berprefiks dan ber-enklitik `menjemputku`, serta keterangan tempat `di rumah`.  
+**Status uji awal:** Gagal.  
+**Status perbaikan:** Regression test ditambahkan; menunggu CI dan retest interaktif.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: anda harus menjemputku di rumah
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu:
+```
+
+### Diagnosis
+
+- Kamus memiliki `anda` (pronomina), `harus` (verba), `jemput` (verba), `di` (preposisi), dan `rumah` (nomina).
+- Morphological Analyzer telah mendukung kombinasi prefiks verba dan enklitik `-ku`; regression test baru memastikan bentuk aktual `menjemputku` diturunkan ke lemma `jemput` dengan metadata enklitik.
+- Parser telah mengenali modal dan pelengkap verbal, tetapi setelah menemukan pelengkap modal ia langsung menolak token tersisa. Karena itu keterangan tempat yang mengikuti pelengkap, `di rumah`, membuat struktur dinyatakan sebagian.
+
+### Perbaikan dan regression test
+
+- Parser kini menerima satu keterangan sederhana setelah pelengkap modal verbal dan membentuk pola `S-P-Pel-K`.
+- Regression test morfologi memeriksa lemma dan metadata enklitik `-ku` pada `menjemputku`.
+- Regression test Parser, Semantic Interpreter, dan integrasi Chatbot memeriksa struktur, pelaku, modal, pelengkap verbal, keterangan tempat, dan realisasi kalimat aktual.
+- Tidak ada perubahan kamus, template dialog, bank jawaban, atau cabang respons khusus.
+
+### Validasi
+
+- Commit kode dan regression test: menunggu hasil commit/CI.
+- Retest interaktif Termux: menunggu hasil pengguna.
+
+### Batas evaluasi
+
+Cakupan perbaikan ini adalah modal yang diikuti pelengkap verbal dan satu keterangan sederhana setelahnya. Tes morfologi membuktikan pengenalan bentuk `menjemputku` dan metadata enklitiknya; tes semantik memastikan bentuk permukaan dipertahankan pada pelengkap verbal. Ini belum membuktikan bahwa semua enklitik objek telah diangkat menjadi peran objek semantik terpisah atau bahwa seluruh variasi modal dan keterangan telah didukung.
