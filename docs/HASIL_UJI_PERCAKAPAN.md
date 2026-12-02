@@ -121,7 +121,8 @@ Semantic Interpreter telah memiliki pemetaan jenis pertanyaan_subjek ke target p
 
 - Parser: menambahkan pengenalan pola S-P-O untuk siapa yang + verba transitif + objek.
 - Semantic Interpreter: ditambahkan tes bahwa frame menghasilkan target pelaku, predikat baca, dan objek buku.
-- Answer Tool: pencocokan fakta tidak lagi mensyaratkan nilai subjek pertanyaan sama dengan subjek fakta ketika targetnya pelaku; nilai pelaku diambil dari fakta yang cocok dengan predikat.
+- Answer Tool: pencocokan fakta tidak lagi mensyaratkan nilai subjek pertanyaan sama dengan subjek fakta ketika targetnya pelaku; nilai pelaku diambil dari fakta yang cocok dengan predikat dan objek yang ditanyakan. Pencocokan juga tidak mensyaratkan participant_id yang belum diketahui pada pertanyaan pelaku.
+- Tes Answer Tool juga memuat fakta lain dengan predikat sama tetapi objek berbeda untuk memastikan fakta yang salah tidak terpilih.
 - Regression test ditambahkan pada tests/test_parser.py, tests/test_semantic_interpreter.py, dan tests/test_answer_tool.py.
 
 ### Commit perubahan
@@ -129,6 +130,8 @@ Semantic Interpreter telah memiliki pemetaan jenis pertanyaan_subjek ke target p
 - Parser helper: 323d3ed5173e54400508106cf4a0264338d24bd6
 - Dispatch Parser: df79e23135918bc51eaf3dba6e0e71622788078d
 - Pencocokan pelaku di Answer Tool: 633927485d7e42d16588f9bdd57092bb59616031
+- Penyaringan objek dan participant_id pada pertanyaan pelaku: 82b76d02bb921bdbc560e5faf367da891ffd43d2
+- Regression test untuk fakta dengan participant_id dan objek berbeda: 023f979685a067ddcb6729f4b27cb4e8af33f805
 - Tes Parser: d0c52670d51e8416270f4179213506bf871f02b0
 - Tes Semantic Interpreter: fb6673ace5413c4b71700ce65e13854d338ccb04
 - Tes Answer Tool: 47d67872553ee11dc262b00000f4048c74306036
