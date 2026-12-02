@@ -679,11 +679,13 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
   - Batas analisis: keluaran CLI tidak menyediakan trace/status tiap lapisan. Tidak ada temuan yang diatribusikan secara spekulatif ke Tokenizer, Morphology, Parser, Semantic Interpreter, Dialog Manager, atau Answer Tool. Akar penyebab teknis menjadi pekerjaan terarah pada 8.5.
   - Kriteria klasifikasi tingkat perilaku terpenuhi; butir pengujian interaktif 8.3 tetap terbuka dan belum dinyatakan lulus.
 - [ ] 8.5 Ubah temuan uji menjadi regresi dan perbaikan terurut di GitHub. Rencana dan kriteria penerimaan awal telah dicatat pada bagian “Rencana regresi dan perbaikan terurut — 8.5” di REKAP_PENGUJIAN_V2.md. Butir induk tetap terbuka sampai implementasi dan verifikasi selesai.
-  - [ ] 8.5.1 Prioritas 1 — dukung pertanyaan objek dengan konstruksi “apa yang + S + P”.
-    - Regresi positif: “Aku minum air.” lalu “Apa yang aku minum?” menghasilkan frame target objek dan jawaban “Air.” yang didukung evidence fakta sesi.
-    - Regresi kompatibilitas: pola lama “Kamu baca apa?” tetap dikenali.
-    - Kontrol negatif/batas: tanpa fakta cocok tidak mengarang objek; subjek/predikat ambigu tetap abstain atau klarifikasi; fakta milik peserta/predikat lain tidak boleh dipilih.
-    - Kriteria: Parser, Semantic Interpreter, Dialog Manager, dan Answer Tool masing-masing menunjukkan struktur/status yang tepat; evidence jawaban cocok dengan fakta.
+  - [ ] 8.5.1 Prioritas 1 — dukung pertanyaan objek dengan konstruksi “apa yang + S + P”. **Implementasi parser/morfologi dan tes unit lintas Semantic Interpreter/Answer Tool sudah masuk; paket belum selesai.**
+    - Implementasi: “yang” dikenali sebagai penanda sintaksis struktural nonleksikal (lemma=None, POS partikel), tanpa menambah atau mengubah kamus 550 lema/12 POS. Parser membentuk O-S-P untuk “Apa yang aku minum?”; pola lama S-P-O “Kamu baca apa?” tetap didukung.
+    - Tes CI lulus pada parser/morfologi: commit 7ed2c633bb2478378dc0e9ac9f478417649f3724, run 46823392152.
+    - Tes frame Semantic Interpreter lulus: commit 5253aa06828b602af3232e89df1a37a994e7f7ba, run 46823504037.
+    - Tes integrasi Answer Tool lulus: fakta cocok menghasilkan objek “air” dengan evidence; tanpa fakta menghasilkan abstention dan proposisi kosong. Commit b3afb6464da1c7580353185c221bf3b1efe41881, run 46823510369.
+    - **Masih terbuka:** verifikasi Dialog Manager memasok fakta pernyataan ke Answer Tool dalam sesi percakapan; uji interaktif Termux “Aku minum air.” lalu “Apa yang aku minum?”; rekam hasilnya sebelum mencentang.
+    - Kriteria akhir tetap: Parser, Semantic Interpreter, Dialog Manager, dan Answer Tool menunjukkan struktur/status yang tepat; evidence jawaban cocok dengan fakta; tanpa fakta tidak mengarang; pola lama tetap lulus.
   - [ ] 8.5.2 Prioritas 2 — samakan pemahaman variasi susunan pertanyaan lokasi.
     - Regresi positif: “Di mana aku tidur?” dan “Aku tidur di mana?” menghasilkan target lokasi serta subjek/predikat ekuivalen.
     - Kontrol negatif: tanpa fakta lokasi abstain; fakta subjek/predikat lain tidak boleh dipilih.
