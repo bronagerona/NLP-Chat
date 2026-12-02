@@ -19,6 +19,7 @@ jobs:
       - name: Validate lexicon
         run: python scripts/validate_kamus.py
       - name: Run unit tests
+        timeout-minutes: 10
         run: python -m unittest discover -s tests -v
       - name: Replay Answer Tool evaluation corpus
         run: python scripts/evaluate_answer_tool.py
