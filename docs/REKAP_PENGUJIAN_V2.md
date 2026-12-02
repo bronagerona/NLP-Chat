@@ -2143,3 +2143,12 @@ Penilaian:
 - Sapaan tunggal `halo` gagal dikenali/dibentuk sebagai sapaan dan justru diminta menjadi kalimat lebih lengkap. Ini merupakan kegagalan pembukaan percakapan pada proses baru, berbeda dari sapaan `halo` yang berhasil menghasilkan `Halo.` pada awal sesi uji terdahulu.
 - Hasil ini menunjukkan pengenalan sapaan belum konsisten antarproses/sesi uji. Penyebab lapisan belum dapat ditentukan dari keluaran CLI; tidak boleh langsung menyalahkan Answer Tool atau modul tertentu.
 - Sesi proses baru masih berjalan pada prompt `Kamu:` setelah transcript dikirim. Pengujian belum ditutup.
+
+
+### Tambahan transcript interaktif — pernyataan aktivitas minum pada proses baru (2026-12-02)
+Melanjutkan proses Termux baru yang sama setelah pengujian sapaan:
+```text
+Kamu: aku minum air
+Sistem: Aku minum air.
+```
+Penilaian: **pernyataan aktivitas sederhana diterima dan direalisasikan** pada proses baru. Ini menambah bukti positif untuk pernyataan dengan predikat berbeda dari contoh makan/tidur sebelumnya. Hasil ini hanya membuktikan penerimaan dan realisasi ujaran tersebut; belum menguji pemahaman pertanyaan lanjutan, konteks fakta minum, atau ragam pernyataan lain. Tidak ada status internal per lapisan yang dapat disimpulkan dari keluaran CLI.
