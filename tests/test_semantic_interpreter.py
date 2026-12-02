@@ -302,6 +302,17 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(awal["makna"]["keterangan"][0]["jenis"], depan["makna"]["keterangan"][0]["jenis"])
 
 
+    def test_modal_pelengkap_verbal_dengan_enklitik_dan_keterangan_tempat(self):
+        hasil = self.makna("anda harus menjemputku di rumah")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["pelaku"]["lemma"], ["anda"])
+        self.assertEqual(makna["predikat"]["lemma"], ["harus"])
+        self.assertEqual(makna["pelengkap"]["lemma"], ["jemput"])
+        self.assertEqual(makna["pelengkap"]["kata"], ["menjemputku"])
+        self.assertEqual(makna["keterangan"][0]["jenis"], "tempat")
+        self.assertEqual(makna["keterangan"][0]["lemma"], ["di", "rumah"])
+
     def test_pelengkap_verbal_modal_dibedakan_dari_entitas_nominal(self):
         hasil = self.makna("Aku ingin tidur.")
         self.assertEqual(hasil["status"], "lengkap")
