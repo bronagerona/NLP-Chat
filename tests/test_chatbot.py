@@ -569,6 +569,14 @@ class ChatInterfaceTests(unittest.TestCase):
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["respons"], "Kalau kau makan nasi, aku percaya kamu.")
 
+    def test_larangan_dengan_interjeksi_dan_keterangan_tujuan_direalisasikan(self):
+        hasil = Chatbot().kirim("hei jangan main ke hutan")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["fungsi_ujaran"], "larangan")
+        self.assertEqual(hasil["respons"], "jangan main ke hutan.")
+
+
 if __name__ == "__main__":
     unittest.main()
 
