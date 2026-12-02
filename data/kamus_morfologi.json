@@ -1135,6 +1135,321 @@
           "pola": "di--kan"
         }
       ]
+    },
+    {
+      "lemma": "terima",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menerima",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diterima",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "penerima",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "penerimaan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terterima",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "tolong",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menolong",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "ditolong",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "penolong",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pertolongan",
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      ]
+    },
+    {
+      "lemma": "mohon",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memohon",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dimohon",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pemohon",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "permohonan",
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      ]
+    },
+    {
+      "lemma": "kembali",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengembalikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dikembalikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "pengembalian",
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        {
+          "bentuk": "kembalian",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "kenal",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengenal",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dikenal",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "kenalan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "perkenalan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "pengenal",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "mengenalkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dikenalkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "beri",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memberi",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diberi",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pemberi",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pemberian",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "memberikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diberikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "taruh",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menaruh",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "ditaruh",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "tertaruh",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "taruhan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "masuk",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memasuki",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dimasuki",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "memasukkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dimasukkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kemasukan",
+          "pos": "verba",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "pemasukan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "masukan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
+    },
+    {
+      "lemma": "keluar",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengeluarkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dikeluarkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "keluaran",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pengeluaran",
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      ]
+    },
+    {
+      "lemma": "naik",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menaiki",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dinaiki",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "menaikkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dinaikkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kenaikan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "penaikan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      ]
     }
   ]
 }
