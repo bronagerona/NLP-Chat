@@ -331,7 +331,7 @@ class TestAnswerToolResponses(unittest.TestCase):
         )
         self.assertEqual(
             depan["respons"],
-            "Saya menangkap informasi negatif: Di rumah, Aku tidak makan nasi.",
+            "Di rumah, Aku tidak makan nasi.",
         )
         for token in ("Aku", "tidak", "makan", "nasi", "rumah"):
             self.assertIn(token.lower(), akhir["respons"].lower())
