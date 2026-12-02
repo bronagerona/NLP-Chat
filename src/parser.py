@@ -347,6 +347,56 @@ def _penanda_yang(item):
     )
 
 
+def _parse_pertanyaan_subjek_yang(items, pertanyaan):
+    """Kenali pola S-P-O: 'siapa yang + verba transitif + objek'."""
+    if not pertanyaan or len(items) < 4:
+        return None
+    if not (
+        _lemma(items[0]) == "siapa"
+        and _pos(items[0]) == "tanya"
+        and _penanda_yang(items[1])
+    ):
+        return None
+
+    predikat = items[2]
+    if _pos(predikat) != "verba" or not _verba_transitif(predikat):
+        return _hasil(
+            "sebagian",
+            unsur=[_unsur("S", items[:1])],
+            alasan="Pertanyaan pelaku dengan penanda 'yang' harus diikuti verba transitif yang didukung.",
+            jenis="pertanyaan_subjek",
+        )
+
+    objek = _frasa_objek(items, 3)
+    if objek is None:
+        return _hasil(
+            "sebagian",
+            unsur=[_unsur("S", items[:1]), _unsur("P", items[2:3])],
+            alasan="Pertanyaan pelaku dengan verba transitif harus diikuti objek yang dikenali.",
+            jenis="pertanyaan_subjek",
+        )
+
+    akhir_o, bagian_o = objek
+    if akhir_o != len(items):
+        return _hasil(
+            "sebagian",
+            unsur=[
+                _unsur("S", items[:1]),
+                _unsur("P", items[2:3]),
+                _unsur("O", bagian_o),
+            ],
+            alasan="Token setelah objek pertanyaan pelaku belum didukung.",
+            jenis="pertanyaan_subjek",
+        )
+
+    unsur = [
+        _unsur("S", items[:1]),
+        _unsur("P", items[2:3]),
+        _unsur("O", bagian_o),
+    ]
+    return _hasil("cocok", "S-P-O", unsur, jenis="pertanyaan_subjek")
+
+
 def _parse_pertanyaan_objek_depan(items, pertanyaan):
     """Kenali pola O-S-P: 'apa yang + subjek + verba transitif'."""
     if not pertanyaan or len(items) < 4:
