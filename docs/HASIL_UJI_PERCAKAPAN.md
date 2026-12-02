@@ -1114,7 +1114,11 @@ Kamu:
 
 ### Validasi
 
-- Commit kode dan regression test: menunggu hasil commit/CI.
+- Perubahan Parser: `4ab84ee54cf9d742117789fa821cd7fc88b78d99`.
+- Regression test Parser: `612be06686b3fc509b158ee61abd3ec4ae6a8fd2`.
+- Regression test Semantic Interpreter: `17f60297863c2a0326b39e0ebf4ef8af02ec00d6`.
+- Regression test integrasi Chatbot: `0d24846ae54bf1b9915beef072c59a78476d6c74`.
+- CI run `46886002952` selesai dengan status **completed/success** pada commit integrasi tersebut: https://github.com/bronagerona/NLP-Chat/actions/runs/46886002952.
 - Retest interaktif Termux: menunggu hasil pengguna.
 
 ### Batas evaluasi
