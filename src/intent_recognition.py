@@ -64,13 +64,11 @@ def kenali_intent(teks, hasil_parser=None, hasil_semantik=None, giliran=0):
             "Fragmen sosial dikenali dari bukti Parser dan Semantic Interpreter.",
         )
 
-    if isinstance(makna, Mapping) and makna.get("jenis") in {
-        "pertanyaan", "pernyataan", "perintah"
-    }:
+    if isinstance(makna, Mapping) and isinstance(makna.get("jenis"), str):
         return _hasil(
             makna["jenis"],
             [],
-            "Jenis ujaran diteruskan langsung dari Semantic Interpreter.",
+            "Jenis makna diteruskan langsung dari Semantic Interpreter.",
         )
 
     return _hasil("unknown", [], "Belum ada fungsi interaksi khusus atau frame semantik yang tersedia.", "unknown")
