@@ -454,6 +454,33 @@ def _parse_pertanyaan_predikat(items, pertanyaan):
     return _hasil("cocok", "S-P", unsur, jenis="pertanyaan_predikat")
 
 
+def _parse_pertanyaan_pelengkap(items, pertanyaan):
+    """Kenali pertanyaan pelengkap pada konstruksi verba modal: S + P + apa."""
+    if not pertanyaan or len(items) != 3:
+        return None
+    subjek = _frasa_nominal(items, 0)
+    if subjek is None:
+        return None
+    akhir_s, bagian_s = subjek
+    if akhir_s + 2 != len(items):
+        return None
+    predikat = items[akhir_s]
+    pelengkap_tanya = items[akhir_s + 1]
+    if (
+        _pos(predikat) != "verba"
+        or _lemma(predikat) not in _VERBA_MODAL_DENGAN_PELENGKAP
+        or _lemma(pelengkap_tanya) != "apa"
+        or _pos(pelengkap_tanya) != "tanya"
+    ):
+        return None
+    unsur = [
+        _unsur("S", bagian_s),
+        _unsur("P", items[akhir_s:akhir_s + 1]),
+        _unsur("Pel", items[akhir_s + 1:]),
+    ]
+    return _hasil("cocok", "S-P-Pel", unsur, jenis="pertanyaan_pelengkap")
+
+
 def _parse_pertanyaan_depan(items):
     """Kenali kata/frasa tanya awal yang diikuti klausa sederhana S-P."""
     if len(items) < 2:
@@ -595,6 +622,11 @@ def parse(hasil_morfologi):
         return pertanyaan_objek_depan
 
     # Pertanyaan predikat dengan penanda aspek setelah subjek: S + aspek + apa.
+    # Pertanyaan pelengkap pada konstruksi verba modal: S + P + apa.
+    pertanyaan_pelengkap = _parse_pertanyaan_pelengkap(items, pertanyaan)
+    if pertanyaan_pelengkap is not None:
+        return pertanyaan_pelengkap
+
     pertanyaan_predikat = _parse_pertanyaan_predikat(items, pertanyaan)
     if pertanyaan_predikat is not None:
         return pertanyaan_predikat
