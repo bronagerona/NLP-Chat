@@ -614,8 +614,11 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
     - Bukti commit: implementasi `3a198b8f06aedaa82b900c0d05d78a7e0104bd17`; tes `8c1b68329558d752bebb47e36e4407f36c71b7f5`. Pengguna mengonfirmasi GitHub Actions/CI berstatus hijau untuk perubahan ini.
     - Batas: prototipe belum diintegrasikan ke Chatbot/Response Generator; belum membuktikan jawaban alami end-to-end atau penggunaan fakta lintas giliran. Kamus, KB/Retrieval, dan pipeline lama tidak diubah. Audit seluruh 52 file Python juga belum lengkap.
   - [ ] 8.6.8 Integrasikan Answer Tool ke Chatbot dan Response Generator secara bertahap.
-    - [ ] 8.6.8.1 Sediakan fakta percakapan terstruktur dengan provenance di Dialog Manager.
-      - Kriteria: hanya pernyataan sederhana yang dipahami dan layak menjadi fakta disimpan; pertanyaan, perintah, fragmen sosial, negasi yang belum ditangani, dan frame tidak lengkap tidak diubah menjadi fakta; fakta mempertahankan predikat, argumen, relasi keterangan, giliran, teks sumber, dan status sumber; batas riwayat/reset tetap konsisten.
+    - [x] 8.6.8.1 Sediakan fakta percakapan terstruktur dengan provenance di Dialog Manager.
+      - Implementasi: `src/dialog_manager.py` menyimpan klaim pernyataan lengkap berpola positif sebagai fakta dengan predikat, argumen, adjunct, `fact_id`, giliran, teks sumber, provenance, dan certainty. Fakta tersedia pada hasil pengelolaan dialog, dibatasi jendela 10 giliran, dan dihapus saat reset.
+      - Pengaman: pertanyaan, perintah, frame parsial, negasi, dan pronomina yang belum terselesaikan tidak dipromosikan menjadi fakta.
+      - Tes: `tests/test_dialog_manager.py` mencakup penyimpanan fakta, provenance, penolakan input yang tidak layak, batas riwayat, dan reset; `tests/test_chatbot.py` memeriksa reset menghapus fakta.
+      - Bukti CI: commit `619c4763d519ab6539729be3e4f588b7a9c85bd2`, GitHub Actions run `46785619184` berstatus `completed/success`. Run sebelumnya gagal karena ekspektasi reset belum memuat field `fakta`; ekspektasi tersebut telah diperbaiki.
     - [ ] 8.6.8.2 Hubungkan proposisi hasil Answer Tool ke realisasi Response Generator.
       - Kriteria: Response Generator menerima proposisi dan evidence secara eksplisit; realisasi diturunkan dari relasi serta nilai proposisi, bukan dari intent atau kalimat siap pakai; isi jawaban tidak menambah/mengubah fakta; status non-jawaban tetap terpisah dari ujaran karakter.
     - [ ] 8.6.8.3 Integrasikan alur Chatbot dengan kompatibilitas jalur lama.
