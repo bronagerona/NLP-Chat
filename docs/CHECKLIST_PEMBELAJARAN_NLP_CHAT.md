@@ -160,12 +160,15 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
 - Bukti: retest interaktif Termux 2026-12-02; keenam kalimat deklaratif berhasil direalisasikan.
 - Batas: hasil ini menguji pengenalan/realisasi deklaratif, bukan resolusi referen untuk pertanyaan lanjutan atau seluruh cakupan POS dan konstruksi.
 
-- [ ] **AT-12 — Menyelesaikan pronomina yang referennya sudah terikat.**
+- [R] **AT-12 — Menyelesaikan pronomina yang referennya sudah terikat.**
   - Kriteria lulus:
     - [ ] Pronomina merujuk pada entitas/lawan bicara yang benar sesuai konteks.
     - [ ] Pengikatan referen konsisten pada penyimpanan fakta dan pertanyaan.
     - [ ] Referen yang tidak diketahui tidak ditebak.
   - Catatan: keberhasilan pengikatan “kamu” pada skenario AT-01 menjadi bukti terbatas untuk skenario tersebut, bukan kelulusan umum AT-12.
+  - Investigasi menemukan `engkau` dan `kau` belum diikat ke `addressee_id`; perbaikan dan regression test sudah dikirim, menunggu CI serta retest interaktif.
+  - `kalian` memerlukan representasi peserta jamak; jangan mengikatnya ke satu identitas lawan bicara. `dia/ia/beliau` dan `mereka` harus bergantung pada anteseden/referen yang jelas.
+  - Bukti dan rincian: [Dokumen Hasil Uji Percakapan](HASIL_UJI_PERCAKAPAN.md), bagian AT-12.
 
 - [ ] **AT-13 — Memilih jawaban dari beberapa fakta dan referen.**
   - Kriteria lulus:
