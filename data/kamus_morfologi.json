@@ -113,6 +113,16 @@
           "bentuk": "mainan",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "permainan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "bermain",
+          "pos": "verba",
+          "pola": "ber-"
         }
       ]
     },
