@@ -1,0 +1,114 @@
+# CHECKLIST V3 — PEMULIHAN DAN PENYEDERHANAAN ARSITEKTUR NLP-CHAT
+
+**Status:** Aktif  
+**Prioritas:** Menggantikan antrean pengembangan V2 sampai pemulihan arsitektur selesai.  
+**Aturan:** Kerjakan berurutan. Jangan melompati gerbang keputusan. Jangan menandai tahap selesai tanpa bukti.
+
+## Tujuan
+
+Memulihkan arsitektur NLP-Chat dengan memastikan setiap tanggung jawab hanya dimiliki satu komponen. Komponen yang tidak mempunyai tanggung jawab unik harus digabungkan ke pemilik tanggung jawab yang tepat atau dihapus dari runtime. Jangan mempertahankan komponen hanya karena sudah pernah dibuat atau karena tesnya lulus.
+
+## Larangan dan batas tetap
+
+- DILARANG menggunakan Knowledge Base (KB) atau Retrieval dalam runtime percakapan.
+- DILARANG membuat atau menggunakan dialog template, bank dialog, skrip, daftar balasan siap pakai, atau pemetaan intent/kategori masukan ke kalimat karakter.
+- Jawaban karakter harus dibentuk secara dinamis dari makna yang dipahami, konteks, dan fakta yang tersedia; jangan mengarang fakta.
+- Jangan menambah tool, generator, lapisan, atau modul baru sebelum audit membuktikan ada tanggung jawab unik yang belum memiliki pemilik.
+- Jangan mengubah kamus selama pemulihan tanpa persetujuan eksplisit. Ketentuan kamus tetap: 550 lemma, 12 POS, satu POS dan satu makna utama per lemma, dengan `data/kamus.json` sebagai satu-satunya sumber kebenaran.
+- Jangan menghapus file atau komponen hanya berdasarkan nama. Telusuri pemanggilan, dependensi, tes, dan perilaku runtime terlebih dahulu.
+- Semua perubahan kode dan dokumentasi dilakukan di GitHub, bukan di Termux. Termux hanya untuk pengujian interaktif setelah CI terkait lulus.
+- Jangan membuat release atau tag tanpa persetujuan eksplisit.
+
+## Tahap 0 — Bekukan pekerjaan dan tetapkan V3 sebagai antrean aktif
+
+- [ ] 0.1 Hentikan sementara implementasi fitur dan integrasi Answer Tool. Jangan menambah atau memperbaiki tool selama audit.
+- [ ] 0.2 Catat commit dasar, status CI, dan pekerjaan yang belum selesai agar kondisi awal dapat dipulihkan.
+- [ ] 0.3 Tetapkan dokumen ini sebagai satu-satunya antrean pekerjaan aktif. CHECKLIST_V2 tetap disimpan sebagai riwayat; jangan melanjutkan item V2 secara paralel.
+- [ ] 0.4 Catat komponen yang sudah dibuat pada tahap sebelumnya, termasuk Answer Tool, Response Generator, Dialog Manager, Intent Recognition, Semantic Interpreter, Parser, dan Chatbot. Pencatatan bukan persetujuan untuk mempertahankannya.
+
+**Kriteria lulus:** pengembangan fitur berhenti sementara, kondisi awal tercatat, dan hanya V3 yang menjadi antrean aktif.
+
+## Tahap 1 — Satu audit menyeluruh berbasis kode dan alur runtime
+
+- [ ] 1.1 Inventarisasi seluruh modul, kelas, fungsi, tool, generator, adapter, dan jalur runtime yang benar-benar ada.
+- [ ] 1.2 Telusuri seluruh titik pemanggilan dan dependensi antarkomponen; bedakan kode aktif, kode uji, kode mati, dan kode legacy.
+- [ ] 1.3 Untuk setiap komponen, tulis tugas yang benar-benar dikerjakan berdasarkan implementasi, bukan nama, komentar, atau rencana lama.
+- [ ] 1.4 Petakan siapa yang melakukan interpretasi bahasa, penentuan fungsi ujaran, pengelolaan konteks/fakta, pengambilan keputusan, pembentukan proposisi jawaban, realisasi bahasa, dan orkestrasi.
+- [ ] 1.5 Temukan tanggung jawab yang dikerjakan ganda, keputusan yang tersebar, data yang dihitung ulang, pemanggilan berputar, serta komponen yang tidak memberi kontribusi unik.
+- [ ] 1.6 Periksa tes dan hasil CI untuk mengetahui perilaku yang benar-benar terbukti. Tes yang lulus tidak otomatis membuktikan desain komponen diperlukan.
+- [ ] 1.7 Untuk setiap temuan, sertakan bukti berupa file, fungsi/kelas, jalur pemanggilan, dan tes terkait. Jangan menyimpulkan dari dugaan.
+
+**Kriteria lulus:** satu peta arsitektur aktual dan satu daftar temuan berbukti selesai. Audit ini tidak diulang dari awal kecuali ditemukan bukti baru yang mengubah keputusan.
+
+## Tahap 2 — Putusan tegas untuk setiap komponen
+
+- [ ] 2.1 Buat tabel keputusan untuk setiap komponen: nama, tanggung jawab aktual, bukti, tumpang tindih, keputusan, dan alasan.
+- [ ] 2.2 Beri tepat satu keputusan: **PERTAHANKAN**, **GABUNGKAN KE [nama pemilik]**, atau **HAPUS DARI RUNTIME**.
+- [ ] 2.3 Tetapkan satu pemilik untuk setiap tanggung jawab. Tidak boleh ada dua pemilik untuk pekerjaan yang sama.
+- [ ] 2.4 Jika dua komponen mengerjakan tugas yang sama, pilih satu pemilik berdasarkan fungsi yang paling tepat dan hapus tanggung jawab duplikat dari komponen lainnya. Jangan menyempurnakan keduanya.
+- [ ] 2.5 Jika sebuah komponen tidak memiliki tugas unik yang diperlukan, putuskan untuk menghapusnya dari runtime. Jangan mempertahankannya karena investasi waktu sebelumnya.
+- [ ] 2.6 Bedakan penghapusan dari runtime dengan penghapusan file permanen. Penghapusan file hanya dilakukan setelah dependensi, tes, dan kebutuhan riwayat diperiksa.
+- [ ] 2.7 Jangan mulai perubahan kode sebelum seluruh komponen dalam cakupan audit memiliki putusan dan arsitektur target disetujui secara dokumenter.
+
+**Kriteria lulus:** tidak ada komponen tanpa keputusan, tidak ada tanggung jawab tanpa pemilik, dan tidak ada tanggung jawab dengan lebih dari satu pemilik.
+
+## Tahap 3 — Tetapkan arsitektur target yang sederhana
+
+- [ ] 3.1 Gambar alur runtime target dari masukan sampai keluaran berdasarkan putusan Tahap 2.
+- [ ] 3.2 Definisikan satu tanggung jawab, masukan, keluaran, dan batas keputusan untuk setiap komponen yang dipertahankan.
+- [ ] 3.3 Pastikan hanya satu komponen yang bertanggung jawab membentuk proposisi jawaban.
+- [ ] 3.4 Pastikan hanya satu jalur yang bertanggung jawab merealisasikan proposisi menjadi bahasa alami.
+- [ ] 3.5 Pastikan pengelolaan konteks/fakta tidak mengambil alih interpretasi bahasa atau pembentukan jawaban.
+- [ ] 3.6 Pastikan orkestrator hanya mengatur aliran dan kontrak antarkomponen, bukan mengulang pekerjaan internal komponen.
+- [ ] 3.7 Tetapkan kontrak data yang diperlukan saja. Jangan menambah lapisan atau abstraksi tanpa kebutuhan yang dibuktikan.
+- [ ] 3.8 Dokumentasikan komponen yang dipertahankan, digabungkan, dan dikeluarkan dari runtime beserta alur target.
+
+**Kriteria lulus:** arsitektur target dapat dijelaskan secara sederhana; setiap pekerjaan memiliki satu pemilik dan satu jalur yang jelas.
+
+## Tahap 4 — Bersihkan dan migrasikan implementasi
+
+- [ ] 4.1 Kerjakan migrasi sesuai urutan dependensi yang sudah dipetakan.
+- [ ] 4.2 Pindahkan tanggung jawab hasil keputusan penggabungan ke pemilik tunggalnya.
+- [ ] 4.3 Hapus logika duplikat dari komponen yang bukan pemilik tanggung jawab.
+- [ ] 4.4 Hapus pemanggilan, adapter, state, konfigurasi, dan dependensi runtime yang hanya diperlukan komponen yang dikeluarkan.
+- [ ] 4.5 Hapus komponen dari runtime setelah seluruh pemanggil dan dependensinya ditangani.
+- [ ] 4.6 Jangan meninggalkan dua jalur aktif untuk pekerjaan yang sama, termasuk jalur fallback yang diam-diam mengulang keputusan atau pembentukan jawaban.
+- [ ] 4.7 Pertahankan perilaku yang memang sudah benar; jangan melakukan perombakan bagian yang tidak terkait tanpa bukti.
+- [ ] 4.8 Perbarui dokumentasi arsitektur dan rekap pengujian berdasarkan perubahan nyata.
+
+**Kriteria lulus:** implementasi mengikuti arsitektur target; komponen yang dikeluarkan tidak lagi dipanggil runtime; tidak ada logika ganda yang tertinggal.
+
+## Tahap 5 — Uji fungsi dan pastikan tidak ada tumpang tindih
+
+- [ ] 5.1 Jalankan tes unit dan integrasi yang relevan untuk setiap komponen yang dipertahankan.
+- [ ] 5.2 Tambahkan tes kontrak yang membuktikan setiap tanggung jawab dijalankan oleh pemilik tunggal.
+- [ ] 5.3 Uji bahwa komponen non-pemilik tidak mengulang keputusan atau membentuk keluaran kedua.
+- [ ] 5.4 Uji alur percakapan dari masukan sampai jawaban melalui runtime sebenarnya.
+- [ ] 5.5 Gunakan kalimat uji yang seluruh lemmanya tersedia di kamus, alami dalam bahasa Indonesia, logis dalam konteks percakapan, dan memiliki jawaban yang sesuai dengan fakta serta sudut pandang peserta.
+- [ ] 5.6 Uji jawaban lengkap, parsial, fakta tidak tersedia, rujukan peserta, konflik fakta, dan kebutuhan klarifikasi sesuai kemampuan yang memang diimplementasikan.
+- [ ] 5.7 Pastikan tidak ada tebakan fakta, pemindahan fakta antarpartisipan, KB/Retrieval runtime, atau dialog template.
+- [ ] 5.8 Jalankan seluruh CI terkait dan catat hasil aktual. Jangan menyebut lulus sebelum hasil CI final berhasil.
+
+**Kriteria lulus:** tes fungsi lulus, tes anti-tumpang-tindih lulus, skenario percakapan alami lulus, dan seluruh CI terkait berhasil.
+
+## Tahap 6 — Audit penutup dan pemulihan selesai
+
+- [ ] 6.1 Lakukan pemeriksaan akhir terarah terhadap arsitektur hasil migrasi, bukan mengulang audit awal tanpa alasan.
+- [ ] 6.2 Cocokkan implementasi aktual dengan tabel keputusan dan arsitektur target.
+- [ ] 6.3 Pastikan setiap tanggung jawab hanya memiliki satu pemilik dan tidak ada komponen runtime tanpa fungsi unik.
+- [ ] 6.4 Pastikan tidak ada KB/Retrieval atau sistem dialog template dalam runtime.
+- [ ] 6.5 Pastikan aturan kamus tetap utuh dan tidak ada perubahan dataset yang tidak disetujui.
+- [ ] 6.6 Lengkapi rekap dengan bukti perubahan, tes, CI, dan daftar komponen yang dihapus/digabungkan/dipertahankan.
+- [ ] 6.7 Nyatakan pemulihan selesai hanya jika semua kriteria Tahap 0–6 terpenuhi.
+
+**Kriteria lulus akhir:** arsitektur lebih sederhana, setiap tanggung jawab memiliki satu pemilik, duplikasi runtime telah disingkirkan, fungsi yang dipertahankan terbukti lewat tes, dan CI terkait berhasil.
+
+## Aturan pelaksanaan agar pekerjaan tidak berputar-putar
+
+1. Kerjakan hanya satu sub-tahap pada satu waktu.
+2. Sebelum mengubah kode, laporkan hasil dan keputusan audit yang relevan.
+3. Jangan meminta pengguna awam memilih keputusan teknis. Berikan rekomendasi final beserta bukti dan alasannya.
+4. Jangan membuat audit baru untuk pertanyaan yang sudah dijawab oleh bukti audit yang ada.
+5. Jika bukti belum cukup, nyatakan bagian spesifik yang belum diketahui dan lakukan pemeriksaan terbatas untuk menutup celah itu.
+6. Setelah satu sub-tahap selesai, laporkan hasil, bukti, status CI bila relevan, dan satu pekerjaan berikutnya. Lalu berhenti menunggu persetujuan untuk lanjut.
+7. Jangan menandai checklist selesai hanya karena dokumentasi diperbarui atau CI dokumentasi hijau.
