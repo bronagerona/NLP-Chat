@@ -166,7 +166,7 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [ ] Pengikatan referen konsisten pada penyimpanan fakta dan pertanyaan.
     - [ ] Referen yang tidak diketahui tidak ditebak.
   - Catatan: keberhasilan pengikatan “kamu” pada skenario AT-01 menjadi bukti terbatas untuk skenario tersebut, bukan kelulusan umum AT-12.
-  - Investigasi menemukan `engkau` dan `kau` belum diikat ke `addressee_id`; perbaikan dan regression test sudah dikirim, menunggu CI serta retest interaktif.
+  - Investigasi menemukan `engkau` dan `kau` belum diikat ke `addressee_id`; perbaikan dan regression test sudah dikirim; CI sukses, menunggu retest interaktif.
   - `kalian` memerlukan representasi peserta jamak; jangan mengikatnya ke satu identitas lawan bicara. `dia/ia/beliau` dan `mereka` harus bergantung pada anteseden/referen yang jelas.
   - Bukti dan rincian: [Dokumen Hasil Uji Percakapan](HASIL_UJI_PERCAKAPAN.md), bagian AT-12.
 
