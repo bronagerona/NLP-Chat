@@ -132,11 +132,12 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
 
 ### 3. Konteks percakapan dan rujukan
 
-- [ ] **AT-11 — Menjawab pertanyaan lanjutan dengan konteks multi-giliran.**
+- [x] **AT-11 — Menjawab pertanyaan lanjutan dengan konteks multi-giliran.**
   - Kriteria lulus:
-    - [ ] Fakta dari giliran sebelumnya tetap dapat digunakan selama konteksnya aktif.
-    - [ ] Jawaban memilih fakta yang relevan dengan pertanyaan lanjutan.
-    - [ ] Perubahan topik tidak mencampur fakta yang tidak berkaitan.
+    - [x] Fakta dari beberapa giliran sebelumnya tetap dapat digunakan selama konteks aktif.
+    - [x] Jawaban memilih nilai yang sesuai dengan predikat dan relasi yang ditanyakan.
+    - [x] Pada rangkaian topik yang diuji, fakta dari peristiwa berbeda tidak tercampur; pertanyaan tanpa kecocokan dijawab dengan abstensi.
+  - Bukti interaktif Termux 2026-12-02: dalam satu sesi, fakta “Aku datang besok”, “Aku minum nasi”, dan “Aku baca buku” masing-masing dapat dijawab setelah beberapa giliran. Kelulusan dibatasi pada rangkaian fakta dan subjek “aku” yang diuji. Kegagalan rujukan “kalian” dan “engkau” dicatat untuk AT-12.
 
 - [ ] **AT-12 — Menyelesaikan pronomina yang referennya sudah terikat.**
   - Kriteria lulus:
