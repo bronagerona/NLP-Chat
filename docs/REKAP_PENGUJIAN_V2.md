@@ -2128,3 +2128,18 @@ Kamu: Di mana aku tidur?
 Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan lokasi terkait tidur; jawabannya tidak dapat dipastikan dari konteks saat ini.
 ```
 Penilaian: **lulus untuk isolasi fakta antarproses pada skenario lokasi tidur ini**. Fakta `aku tidur di rumah` dari proses sebelumnya tidak tersedia pada proses baru dan tidak dibocorkan. Hasil ini melengkapi bukti reset dalam proses yang sama; belum membuktikan seluruh bentuk konteks atau seluruh kemungkinan data eksternal pada semua proses. Pengujian dilakukan melalui antarmuka Termux; keluaran CLI tidak mengungkap status internal tiap lapisan.
+
+
+### Tambahan transcript interaktif — sapaan pada proses baru (2026-12-02)
+Pengujian dilakukan setelah proses Termux sebelumnya ditutup dan `python -m src.chat_interface` dijalankan kembali. Transcript aktual:
+```text
+Kamu: Di mana aku tidur?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan lokasi terkait tidur; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu: halo
+Sistem: Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?
+```
+Penilaian:
+- Pertanyaan lokasi tidur pada proses baru tetap menyatakan informasi belum tersedia. Ini menguatkan bukti bahwa fakta sesi lama tidak bocor ke proses baru pada skenario tersebut.
+- Sapaan tunggal `halo` gagal dikenali/dibentuk sebagai sapaan dan justru diminta menjadi kalimat lebih lengkap. Ini merupakan kegagalan pembukaan percakapan pada proses baru, berbeda dari sapaan `halo` yang berhasil menghasilkan `Halo.` pada awal sesi uji terdahulu.
+- Hasil ini menunjukkan pengenalan sapaan belum konsisten antarproses/sesi uji. Penyebab lapisan belum dapat ditentukan dari keluaran CLI; tidak boleh langsung menyalahkan Answer Tool atau modul tertentu.
+- Sesi proses baru masih berjalan pada prompt `Kamu:` setelah transcript dikirim. Pengujian belum ditutup.
