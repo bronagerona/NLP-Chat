@@ -314,3 +314,14 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - File dan tes Semantic Frame v2 **belum dihapus**; keputusan pengarsipan/penghapusan ditunda sampai audit seluruh repository dan tes selesai. Kode runtime tidak diubah. Tes dan CI belum dijalankan pada tahap ini.
 - Batas bukti: inspeksi langsung memastikan Chatbot tidak memanggil adapter; pencarian kode GitHub tidak memberi hasil yang dapat dipakai untuk menyatakan tidak ada referensi lain di seluruh repository. Karena itu keputusan dibatasi pada jalur runtime utama yang diperiksa.
 - Sub-tahap 1.2 tetap terbuka.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Chat Interface (branch `main`):**
+
+- `src/chat_interface.py` mengimpor `Chatbot` dan menyediakan `jalankan()` sebagai antarmuka terminal. Tanggung jawabnya hanya membaca input, menampilkan output, meneruskan pesan ke `bot.kirim()`, menangani perintah terminal `keluar` dan `reset`, serta menangani EOF/KeyboardInterrupt dan kesalahan input TypeError/ValueError.
+- Modul tidak mengimpor Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, Answer Tool, maupun Response Generator secara langsung. Ia hanya membaca field hasil Chatbot (`respons` dan `fungsi_ujaran`) untuk ditampilkan.
+- Daftar direktori `tests/` pada branch `main` tidak memuat file tes khusus `test_chat_interface.py`. Pengujian antarmuka terminal khusus belum terkonfirmasi; integrasi Chatbot diuji terpisah di `tests/test_chatbot.py`.
+- **Putusan audit:** Chat Interface **DIPERTAHANKAN** sebagai lapisan I/O terminal yang tipis. Jangan pindahkan pemrosesan bahasa atau pembentukan jawaban ke antarmuka. Tidak perlu membuat Response Tool atau generator baru. Penambahan tes antarmuka dapat dipertimbangkan pada tahap pengujian, bukan alasan mengubah arsitektur sekarang.
+- Kode runtime tidak diubah dan tidak ada file dihapus. Tes dan CI belum dijalankan pada tahap audit ini.
+- **Koreksi urutan audit:** Intent Recognition telah diaudit dan dicatat sebelumnya di Checklist V3; karena itu tidak perlu mengulang auditnya. Pemeriksaan berikutnya beralih ke komponen yang belum diaudit.
+- Sub-tahap 1.2 tetap terbuka.
