@@ -434,6 +434,8 @@ def _bentuk_hubungan_antarklausa(makna, variasi_realisasi=0):
         "karena": "sebab",
         "jika": "syarat",
         "kalau": "syarat",
+        "lalu": "urutan_waktu",
+        "kemudian": "urutan_waktu",
     }
     if not isinstance(konjungsi, str) or konjungsi not in relasi:
         return None
