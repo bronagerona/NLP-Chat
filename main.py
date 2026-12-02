@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from src.dictionary_loader_v2 import muat_record_kamus as _muat_record_kamus, proyeksi_lemma_pos
-from src.lexical_analyzer import analisis_leksikal
 from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
 from src.tokenizer import tokenisasi
@@ -22,8 +21,7 @@ def muat_kamus():
 def analisis(teks, kamus):
     token_asli = tokenisasi(teks)
     token_normal = normalisasi(token_asli)
-    hasil_leksikal = analisis_leksikal(token_asli, token_normal, kamus)
-    return analisis_morfologi(hasil_leksikal, kamus)
+    return analisis_morfologi(token_asli, token_normal, kamus)
 
 
 def main():
