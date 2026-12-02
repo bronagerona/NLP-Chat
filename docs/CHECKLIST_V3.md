@@ -21,10 +21,18 @@ Memulihkan arsitektur NLP-Chat dengan memastikan setiap tanggung jawab hanya dim
 
 ## Tahap 0 — Bekukan pekerjaan dan tetapkan V3 sebagai antrean aktif
 
-- [ ] 0.1 Hentikan sementara implementasi fitur dan integrasi Answer Tool. Jangan menambah atau memperbaiki tool selama audit.
-- [ ] 0.2 Catat commit dasar, status CI, dan pekerjaan yang belum selesai agar kondisi awal dapat dipulihkan.
-- [ ] 0.3 Tetapkan dokumen ini sebagai satu-satunya antrean pekerjaan aktif. CHECKLIST_V2 tetap disimpan sebagai riwayat; jangan melanjutkan item V2 secara paralel.
-- [ ] 0.4 Catat komponen yang sudah dibuat pada tahap sebelumnya, termasuk Answer Tool, Response Generator, Dialog Manager, Intent Recognition, Semantic Interpreter, Parser, dan Chatbot. Pencatatan bukan persetujuan untuk mempertahankannya.
+- [x] 0.1 Hentikan sementara implementasi fitur dan integrasi Answer Tool. Jangan menambah atau memperbaiki tool selama audit.
+- [x] 0.2 Catat commit dasar, status CI, dan pekerjaan yang belum selesai agar kondisi awal dapat dipulihkan.
+- [x] 0.3 Tetapkan dokumen ini sebagai satu-satunya antrean pekerjaan aktif. CHECKLIST_V2 tetap disimpan sebagai riwayat; jangan melanjutkan item V2 secara paralel.
+- [x] 0.4 Catat komponen yang sudah dibuat pada tahap sebelumnya, termasuk Answer Tool, Response Generator, Dialog Manager, Intent Recognition, Semantic Interpreter, Parser, dan Chatbot. Pencatatan bukan persetujuan untuk mempertahankannya.
+
+**Bukti Tahap 0:**
+- Branch aktif: `main`.
+- Commit dasar dan HEAD saat pembekuan: `6da436d15ba1523c0bef577e06f6142ceb3916a5`.
+- CI commit dasar: workflow `NLP-Chat checks`, run `46792559193`, hasil `success`.
+- Checklist V2 dipertahankan sebagai arsip; V3 adalah antrean aktif.
+- Implementasi fitur dan integrasi Answer Tool ditangguhkan. Belum ada kode runtime yang diubah atau komponen yang dihapus.
+- Komponen yang akan dinilai pada audit: Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, Answer Tool, Response Generator, Chatbot/orchestrator, serta modul runtime lain yang ditemukan dari inventarisasi dan penelusuran pemanggilan.
 
 **Kriteria lulus:** pengembangan fitur berhenti sementara, kondisi awal tercatat, dan hanya V3 yang menjadi antrean aktif.
 
