@@ -62,6 +62,17 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - [ ] 1.6 Periksa tes dan hasil CI untuk mengetahui perilaku yang benar-benar terbukti. Tes yang lulus tidak otomatis membuktikan desain komponen diperlukan.
 - [ ] 1.7 Untuk setiap temuan, sertakan bukti berupa file, fungsi/kelas, jalur pemanggilan, dan tes terkait. Jangan menyimpulkan dari dugaan.
 
+**Catatan penelusuran sub-tahap 1.2 — dependensi Response Generator (branch `main`):**
+
+- Satu-satunya impor runtime langsung yang ditemukan pada jalur percakapan adalah `src/chatbot.py`: `from src.response_generator import buat_respons, realisasikan_jawaban`.
+- `Chatbot.kirim()` memanggil `realisasikan_jawaban()` untuk hasil Answer Tool berstatus `jawaban_lengkap`; untuk hasil pertanyaan yang belum lengkap dan semua ujaran lainnya, ia memanggil `buat_respons()`.
+- `src/chat_interface.py` hanya memanggil `Chatbot.kirim()`; `run_chatbot.py` hanya menjalankan `jalankan()`. Keduanya tidak memanggil Response Generator secara langsung.
+- `tests/test_response_generator.py` menguji kedua fungsi secara langsung. `tests/test_chatbot.py` menguji pipeline Chatbot dan mencantumkan keberadaan `src/response_generator.py`.
+- Dengan demikian, jalur runtime yang harus dialihkan adalah Chatbot → Answer Tool. Tes khusus Response Generator juga harus dipindahkan/ditulis ulang sebagai tes perilaku Answer Tool sebelum modul lama dihapus.
+- Belum ada perubahan kode runtime. Belum aman menghapus file karena `buat_respons()` masih menangani pernyataan, perintah, sapaan, dan klarifikasi, sedangkan Answer Tool saat ini baru membentuk proposisi jawaban faktual.
+
+**Status:** penelusuran dependensi Response Generator sudah memiliki bukti awal, tetapi sub-tahap 1.2 tetap terbuka sampai titik pemanggilan dan dependensi seluruh komponen selesai ditelusuri. Pencarian kode GitHub tidak menghasilkan hasil, sehingga kesimpulan ini dibatasi pada file yang diperiksa langsung.
+
 **Bukti sub-tahap 1.1 — inventarisasi struktur repository (branch `main`):**
 
 - Entry point/runtime: `run_chatbot.py`, `main.py`, `src/chat_interface.py`, `src/chatbot.py`.
