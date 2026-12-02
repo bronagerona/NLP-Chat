@@ -1819,3 +1819,18 @@ Bagian ini menetapkan kebijakan perilaku dan keluaran yang diperlukan; belum men
 
 **Status 8.6.7: selesai pada lingkup prototipe terpisah dan tes unit awal.** Tahap integrasi tetap berada pada 8.6.8 dan belum dimulai.
 
+
+## Penyimpanan fakta percakapan di Dialog Manager — 8.6.8.1 (2026-12-02)
+
+- `src/dialog_manager.py` menambahkan koleksi `fakta` pada konteks dialog dan mengembalikan salinan `fakta_tersedia` kepada pemanggil.
+- Fakta hanya dibuat dari frame pernyataan yang berstatus lengkap, memiliki predikat, dan berpola positif. Fakta merepresentasikan klaim pengguna (`certainty: dinyatakan_pembicara`), bukan kebenaran objektif tentang dunia.
+- Struktur fakta memuat `fact_id`, proposisi (subject, predicate, object, complement, adjuncts), provenance (sumber, giliran, teks asli), dan certainty.
+- Pertanyaan, perintah, frame parsial, negasi, serta rujukan pronominal yang belum terselesaikan tidak disimpan sebagai fakta.
+- Fakta dibatasi pada jendela riwayat 10 giliran dan dihapus ketika konteks di-reset.
+- Tes tambahan pada `tests/test_dialog_manager.py` memeriksa fakta deklaratif, provenance, penolakan kelas masukan yang tidak aman, pronomina tak terselesaikan, batas riwayat, dan reset. `tests/test_chatbot.py` memeriksa bahwa reset juga menghapus koleksi fakta.
+- Dua CI awal gagal karena tes reset Chatbot masih mengharapkan struktur konteks lama tanpa `fakta`. Ekspektasi tes diperbarui.
+- **Bukti akhir:** commit `619c4763d519ab6539729be3e4f588b7a9c85bd2`; GitHub Actions run `46785619184` selesai dengan kesimpulan `success`.
+- **Batas:** fakta lintas giliran kini dapat disediakan oleh Dialog Manager, tetapi Answer Tool belum dihubungkan ke jalur Chatbot. Bentuk normalisasi proposisi juga masih terbatas pada frame yang dikenali saat ini; tidak boleh dianggap mendukung semua bentuk semantik.
+
+**Status 8.6.8.1: selesai dan CI hijau.**
+
