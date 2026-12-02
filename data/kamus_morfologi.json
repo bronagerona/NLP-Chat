@@ -3672,10 +3672,11 @@
         {
           "bentuk": "perebusan",
           "imbuhan": [
-            "per-",
+            "peN-",
             "-an"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "peN- beralomorf pe- di depan dasar berawal /r/, disertai sufiks -an; membentuk nomina proses perebusan."
         }
       ]
     },
