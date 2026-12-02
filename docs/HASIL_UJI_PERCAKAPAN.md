@@ -88,6 +88,57 @@ Dua pola pertanyaan objek telah lulus uji percakapan Termux pada 2026-12-02. Kem
 
 ---
 
+## Uji P-002 — Pertanyaan pelaku dengan pola siapa yang + predikat + objek
+
+**Tanggal:** 2026-12-02  
+**Fokus:** AT-03 — mengambil pelaku dari fakta percakapan.  
+**Status percakapan awal:** Gagal.  
+**Status perbaikan:** Diterapkan; menunggu CI dan uji interaktif ulang.
+
+### Prasyarat
+
+Semua kata leksikal pada contoh tersedia dalam kamus: ibu, baca, buku, dan siapa. Yang dikenali Morphological Analyzer sebagai penanda struktural, bukan lemma kamus. Tidak ada perubahan kamus.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: ibu baca buku
+Sistem: Ibu baca buku.
+Kamu: siapa yang baca buku?
+Sistem: Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?
+```
+
+### Evaluasi dan akar masalah
+
+Pernyataan ibu baca buku berhasil dipahami, tetapi pertanyaan pelaku gagal. Penelusuran kode menemukan dua hambatan:
+
+1. Parser hanya mengenali pola siapa yang langsung diikuti predikat. Pola siapa yang + predikat + objek belum tersedia.
+2. Answer Tool menganggap siapa sebagai nilai subjek yang harus sama dengan subjek pada fakta. Untuk target pertanyaan pelaku, subjek justru merupakan nilai yang sedang dicari sehingga pembandingan tersebut keliru.
+
+Semantic Interpreter telah memiliki pemetaan jenis pertanyaan_subjek ke target pelaku; tidak diperlukan perubahan pada kamus maupun pemetaan target tersebut.
+
+### Perbaikan dan regression test
+
+- Parser: menambahkan pengenalan pola S-P-O untuk siapa yang + verba transitif + objek.
+- Semantic Interpreter: ditambahkan tes bahwa frame menghasilkan target pelaku, predikat baca, dan objek buku.
+- Answer Tool: pencocokan fakta tidak lagi mensyaratkan nilai subjek pertanyaan sama dengan subjek fakta ketika targetnya pelaku; nilai pelaku diambil dari fakta yang cocok dengan predikat.
+- Regression test ditambahkan pada tests/test_parser.py, tests/test_semantic_interpreter.py, dan tests/test_answer_tool.py.
+
+### Commit perubahan
+
+- Parser helper: 323d3ed5173e54400508106cf4a0264338d24bd6
+- Dispatch Parser: df79e23135918bc51eaf3dba6e0e71622788078d
+- Pencocokan pelaku di Answer Tool: 633927485d7e42d16588f9bdd57092bb59616031
+- Tes Parser: d0c52670d51e8416270f4179213506bf871f02b0
+- Tes Semantic Interpreter: fb6673ace5413c4b71700ce65e13854d338ccb04
+- Tes Answer Tool: 47d67872553ee11dc262b00000f4048c74306036
+
+### Status validasi
+
+CI untuk commit akhir dan uji interaktif setelah perbaikan belum diverifikasi. AT-03 tetap berstatus [R], bukan lulus. Uji ulang harus memakai fakta dan pertanyaan yang sama agar hasil sebelum dan sesudah perbaikan dapat dibandingkan.
+
+---
+
 ## Catatan uji berikutnya
 
-Tambahkan entri baru di bawah bagian ini untuk percakapan baru. Gunakan ID berurutan P-002, P-003, dan seterusnya. Jangan menimpa hasil lama. Jika uji baru menemukan regresi pada kemampuan yang sebelumnya lulus, buat entri regresi tersendiri dan perbarui status checklist dengan alasan serta tautan bukti.
+Setelah AT-03 lulus berdasarkan CI dan uji interaktif, lanjutkan ke AT-04. Jangan mengulang AT-01 atau AT-02 tanpa alasan teknis yang spesifik.
