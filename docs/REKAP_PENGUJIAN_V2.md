@@ -1358,3 +1358,33 @@ Audit baca-saja terhadap `src/chatbot.py`, `src/response_generator.py`, `src/dia
 - Kesimpulan: Response Generator saat ini adalah realisator/manager respons teknis, belum Natural Answer Generator. Answer Tool perlu dibangun terpisah untuk membentuk isi jawaban dari frame semantik dan fakta yang tersedia; Response Generator tetap menjadi titik integrasi/pengelola keluaran.
 - Batas: audit tidak mengubah runtime, kamus, KB/Retrieval, atau game. Tidak ada klaim bahwa seluruh pipeline NLP sudah bebas bug. Kamus tetap 550 lemma/12 POS.
 
+
+
+## Kebutuhan dan cakupan Natural Answer Generation — 8.6.2 (2026-12-02)
+
+Keputusan kebutuhan:
+- Answer Tool harus memahami kandungan semantik ujaran, bukan sekadar mengklasifikasikan bentuk/intent lalu memilih jenis balasan.
+- Frame semantik dan konteks percakapan menjadi dasar untuk menentukan informasi yang diminta atau dibutuhkan. Intent/fungsi ujaran hanya bukti interpretasi, bukan pemilih respons.
+- Tool menghubungkan relasi semantik dalam pertanyaan dengan fakta yang tersedia di konteks, termasuk ketika susunan kalimat pertanyaan berbeda dari susunan pernyataan sumber fakta.
+- Dari fakta yang relevan, tool membentuk proposisi/isi jawaban baru, lalu merealisasikannya secara dinamis dalam bahasa. Isi dan struktur bahasa harus berasal dari makna serta relasi yang dipahami, bukan dari string jawaban yang sudah disiapkan.
+
+Contoh kemampuan yang menjadi sasaran desain:
+- Giliran 1: “Aku duduk di rumah.”
+- Giliran 2: “Di mana aku duduk?”
+- Jika frame dan konteks benar-benar mempertahankan pelaku, predikat, dan keterangan lokasi, Answer Tool menghubungkan target lokasi dengan fakta “di rumah” dan membentuk jawaban yang menyampaikan lokasi tersebut. Jawaban tidak boleh muncul hanya karena sistem mendeteksi bentuk “di mana”; harus ada fakta yang mendukung relasi yang ditanyakan.
+
+Batas dan kebijakan:
+- Hanya makna yang berhasil dipahami pipeline dan fakta yang benar-benar tersedia yang boleh digunakan.
+- Informasi parsial hanya boleh dijawab pada bagian yang didukung; cakupan jawaban harus dibatasi secara jujur.
+- Jika relasi atau rujukan yang diperlukan benar-benar ambigu, sistem meminta klarifikasi yang terarah. Jika fakta tidak tersedia, sistem menyatakan keterbatasan/abstention, bukan menebak.
+- Klarifikasi dan abstention adalah penanganan batas informasi, bukan pengganti rutin untuk menjawab dan bukan dialog karakter siap pakai.
+- Tidak ada template, bank dialog, skrip, pasangan intent→kalimat, atau fallback ujaran siap pakai untuk ucapan karakter.
+- Tidak mengasumsikan Knowledge Base/Retrieval, LLM, layanan eksternal, atau teknologi tertentu. KB/Retrieval tetap di luar runtime.
+- Kamus tidak berubah: tetap 550 lemma/12 POS, satu POS dan satu makna utama per lemma.
+
+Pembagian tanggung jawab:
+- Answer Tool: menerima representasi semantik dan konteks/fakta yang sah; menemukan fakta pendukung; membentuk proposisi isi jawaban; menghasilkan realisasi bahasa dinamis beserta status dan dasar faktanya.
+- Response Generator: tetap menjadi pengelola hasil respons dan titik integrasi. Ia menerima hasil Answer Tool serta menjaga pemisahan jawaban karakter dari status/metadata teknis; bukan mesin pemilih template.
+- Pipeline NLP yang sudah ada dipertahankan. Kebutuhan yang belum dapat dipenuhi oleh kontrak frame/konteks saat ini dicatat sebagai gap untuk desain kontrak berikutnya, bukan ditutup dengan fakta rekaan.
+
+Status 8.6.2: **selesai pada tingkat kebutuhan dan cakupan desain**. Kriteria 8.6.2 pada checklist telah dipenuhi oleh keputusan di atas. Ini bukan bukti implementasi atau kualitas jawaban; tidak ada kode/runtime, kamus, KB/Retrieval, maupun game yang diubah. Langkah berikutnya sesuai antrean tunggal adalah 8.6.3: menetapkan kontrak input Answer Tool.
