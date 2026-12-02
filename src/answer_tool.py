@@ -114,11 +114,19 @@ def _matches(frame, fact):
     )
     requested_subject = _terms(requested_subject_value)
     fact_subject = _terms(fact_subject_value)
-    if requested_participant or fact_participant:
-        if not requested_participant or requested_participant != fact_participant:
-            return False
-    elif requested_subject and frame.get("target_pertanyaan") != "pelaku":
-        if not fact_subject or requested_subject != fact_subject:
+    if frame.get("target_pertanyaan") != "pelaku":
+        if requested_participant or fact_participant:
+            if not requested_participant or requested_participant != fact_participant:
+                return False
+        elif requested_subject:
+            if not fact_subject or requested_subject != fact_subject:
+                return False
+    else:
+        # Untuk pertanyaan pelaku, subjek adalah slot yang dicari.
+        # Predikat dan objek yang disebut tetap menjadi penyaring fakta.
+        requested_object = _terms(frame.get("objek"))
+        fact_object = _fact_terms(proposition, "object") or _fact_terms(proposition, "objek")
+        if requested_object and requested_object != fact_object:
             return False
     return True
 
