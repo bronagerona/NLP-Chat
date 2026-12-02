@@ -908,6 +908,14 @@ def parse(hasil_morfologi):
             unsur.append(_unsur("Pel", bagian))
             if akhir == len(items):
                 return _hasil("cocok", "S-P-Pel", unsur)
+            # Keterangan dapat mengikuti pelengkap verbal pada konstruksi modal,
+            # misalnya "harus menjemputku di rumah".
+            keterangan = _frasa_keterangan(items, akhir)
+            if keterangan is not None:
+                akhir_k, bagian_k = keterangan
+                if akhir_k == len(items):
+                    unsur.append(_unsur("K", bagian_k))
+                    return _hasil("cocok", "S-P-Pel-K", unsur)
             return _hasil("sebagian", unsur=unsur, alasan="Token setelah pelengkap modal belum didukung.")
         return _hasil("sebagian", unsur=unsur, alasan="Predikat modal memerlukan pelengkap verbal atau nominal yang didukung.")
 
