@@ -73,7 +73,24 @@ def _frasa_nominal(items, indeks):
 
 
 def _frasa_objek(items, indeks):
-    """Ambil objek nominal dengan paling banyak satu adjektiva pewatas."""
+    """Ambil frasa objek nominal dengan pewatas kuantitas atau adjektiva."""
+    if indeks >= len(items):
+        return None
+
+    # Numeralia yang mendahului nomina membentuk satu frasa objek,
+    # misalnya "sedikit nasi" atau "dua buku".
+    if (
+        _pos(items[indeks]) == "numeralia"
+        and _lemma(items[indeks]) is not None
+        and indeks + 1 < len(items)
+        and _pos(items[indeks + 1]) == "nomina"
+        and _lemma(items[indeks + 1]) is not None
+    ):
+        akhir = indeks + 2
+        if akhir < len(items) and _pos(items[akhir]) == "adjektiva" and _lemma(items[akhir]) is not None:
+            akhir += 1
+        return akhir, items[indeks:akhir]
+
     nominal = _frasa_nominal(items, indeks)
     if nominal is None:
         return None
@@ -481,6 +498,32 @@ def _parse_pertanyaan_pelengkap(items, pertanyaan):
     return _hasil("cocok", "S-P-Pel", unsur, jenis="pertanyaan_pelengkap")
 
 
+def _parse_pertanyaan_cara_belakang(items, pertanyaan):
+    """Kenali pertanyaan cara dengan kata tanya 'bagaimana' di akhir."""
+    if not pertanyaan or len(items) < 3:
+        return None
+    if _lemma(items[-1]) != "bagaimana" or _pos(items[-1]) != "tanya":
+        return None
+
+    subjek = _frasa_nominal(items, 0)
+    if subjek is None:
+        return None
+    akhir_s, bagian_s = subjek
+    if akhir_s + 2 != len(items):
+        return None
+
+    predikat = items[akhir_s]
+    if _pos(predikat) not in {"verba", "adjektiva"} or _lemma(predikat) is None:
+        return None
+
+    unsur = [
+        _unsur("S", bagian_s),
+        _unsur("P", items[akhir_s:akhir_s + 1]),
+        _unsur("K", items[-1:]),
+    ]
+    return _hasil("cocok", "S-P-K", unsur, jenis="pertanyaan_cara")
+
+
 def _parse_pertanyaan_waktu_belakang(items, pertanyaan):
     """Kenali pola S-P-K dengan kata tanya 'kapan' di akhir."""
     if not pertanyaan or len(items) < 3:
@@ -656,6 +699,11 @@ def parse(hasil_morfologi):
     pertanyaan_predikat = _parse_pertanyaan_predikat(items, pertanyaan)
     if pertanyaan_predikat is not None:
         return pertanyaan_predikat
+
+    # Pertanyaan cara dengan kata tanya di akhir: S-P-K.
+    pertanyaan_cara_belakang = _parse_pertanyaan_cara_belakang(items, pertanyaan)
+    if pertanyaan_cara_belakang is not None:
+        return pertanyaan_cara_belakang
 
     # Pertanyaan waktu dengan kata tanya di akhir: S-P-K.
     pertanyaan_waktu_belakang = _parse_pertanyaan_waktu_belakang(items, pertanyaan)
