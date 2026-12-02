@@ -1987,3 +1987,13 @@ Tahap 0 dicentang di `docs/CHECKLIST_V3.md` berdasarkan baseline dan CI yang div
 - GitHub Actions **NLP-Chat checks**, run [46806310271](https://github.com/bronagerona/NLP-Chat/actions/runs/46806310271), commit tes di atas: **SUCCESS**; validasi kamus 550 lema/12 POS dan seluruh **437 tes** lulus.
 
 **Status 8.6.9: selesai.** Cakupan ini membuktikan kontrak, regresi, dan perilaku abstention yang diuji otomatis; penilaian kualitas bahasa alami tetap terpisah pada 8.6.10.
+## Evaluasi kualitas jawaban alami Answer Tool — 8.6.10 (2026-12-02)
+
+- Laporan terpisah dibuat di `docs/EVALUASI_KUALITAS_ANSWER_TOOL_V2.md` berdasarkan replay aktual 9 sesi/22 giliran dan dua skenario faktual tambahan.
+- Status Parser dan Semantic Interpreter cocok dengan label korpus pada 22/22 giliran. Kesinambungan topik cocok pada 14/15 kasus berlabel; satu mismatch `gold_010` karena topik dari dua klausa majemuk belum disimpan Dialog Manager.
+- Korpus utama tidak memiliki jawaban faktual lengkap, sehingga kualitas jawaban faktual tidak diberi skor dari korpus tersebut. Dua skenario tambahan membuktikan jawaban “Di rumah.” dengan evidence `turn-1` dan `world-anak-1`.
+- Penilaian kualitatif menemukan bahwa pernyataan/perintah masih sering diulang, klarifikasi token unknown belum menunjuk unsur yang tepat, dan respons sosial dapat dikenali tanpa balasan. Jawaban langsung berbasis fakta sudah wajar pada contoh yang diuji.
+- Kealamian bahasa tidak diberi persentase; laporan mencatat penilaian kualitatif serta keterbatasan gold set draf dan belum adanya penilaian independen.
+- Skrip replay `scripts/evaluate_answer_tool.py` dijalankan pada CI run [46806638759](https://github.com/bronagerona/NLP-Chat/actions/runs/46806638759), **SUCCESS**. Kamus 550 lema/12 POS tidak berubah.
+
+**Status 8.6.10: evaluasi awal dan dokumentasi batas selesai.** Ini bukan klaim bahwa kualitas dialog karakter sudah lulus untuk semua jenis ujaran.
