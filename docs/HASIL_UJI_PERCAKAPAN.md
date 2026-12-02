@@ -737,3 +737,57 @@ Kamu:
 - CI untuk kode dan regression test sebelumnya sukses pada commit d53bfee6597254058c0aa4f060ebc35202866d1f, workflow run [46865233322](https://github.com/bronagerona/NLP-Chat/actions/runs/46865233322). Tidak ada perubahan kode baru pada retest ini.
 
 **Kesimpulan:** Retest interaktif untuk frasa objek kuantitatif dinyatakan lulus pada variasi yang tercantum. Pengenalan pertanyaan cara juga lulus, sedangkan pengambilan jawaban cara tetap belum terbukti dan perlu dinilai terpisah jika tersedia fakta cara yang sesuai. Setelah pencatatan ini, lanjutkan AT-12 — penyelesaian pronomina dan rujukan peserta.
+
+
+## AT-12 — Penyelesaian pronomina dan rujukan peserta
+
+**Tanggal:** 2026-12-02  
+**Status:** Investigasi menemukan celah pengikatan pronomina orang kedua tunggal. Perbaikan kode dan regression test sudah dikirim; CI dan retest interaktif menunggu. Kemampuan pronomina jamak/orang ketiga masih terbuka.
+
+### Temuan percakapan awal
+
+```text
+Kamu: kalian makan nasi
+Sistem: Kalian makan nasi.
+Kamu: apa yang kalian makan?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait makan; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu: engkau membaca buku
+Sistem: Engkau baca buku.
+Kamu: engkau memakan nasi
+Sistem: Engkau makan nasi.
+Kamu: engkau makan apa?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek terkait makan; jawabannya tidak dapat dipastikan dari konteks saat ini.
+```
+
+### Diagnosis berdasarkan penelusuran kode
+
+- Semantic Interpreter sudah menandai `engkau` sebagai `rujukan_pronominal`.
+- Dialog Manager hanya mengikat `aku/saya` ke `speaker_id` dan `kamu/anda` ke `addressee_id`. `engkau` belum masuk kelompok orang kedua tunggal yang diikat ke lawan bicara.
+- `_fakta_dari_pernyataan()` menolak fakta dengan pronomina yang belum terselesaikan dan belum memiliki `participant_id`. Karena itu, pernyataan dengan subjek `engkau` dapat direalisasikan, tetapi faktanya tidak masuk penyimpanan fakta percakapan.
+- `engkau` dan `kau` bermakna orang kedua tunggal dalam kamus, sehingga keduanya dapat memakai identitas lawan bicara yang sama ketika `addressee_id` tersedia.
+- `kalian` adalah orang kedua jamak. Model antarmuka saat ini hanya menyediakan satu `addressee_id`; mengikat `kalian` ke identitas tunggal lawan bicara akan mengubah makna. Kasus ini memerlukan representasi peserta kelompok atau strategi rujukan jamak yang eksplisit.
+- `dia/ia` adalah orang ketiga dan tidak boleh otomatis disamakan dengan pembicara atau lawan bicara. Dialog Manager sudah memiliki mekanisme kandidat anteseden dari giliran sebelumnya; pengujian pengambilan fakta melalui rantai rujukan orang ketiga masih perlu dilakukan.
+
+### Perbaikan terbatas yang diterapkan
+
+- Dialog Manager kini mengikat `engkau` dan `kau`, selain `kamu` dan `anda`, ke `addressee_id` ketika identitas lawan bicara tersedia.
+- Tidak ada perubahan kamus, Parser, Semantic Interpreter, atau Answer Tool.
+- Regression test ditambahkan pada `tests/test_dialog_manager.py` untuk memastikan `engkau` dan `kau` memperoleh `participant_id` lawan bicara dan faktanya tersimpan.
+- Regression test end-to-end ditambahkan pada `tests/test_chatbot.py`: “Engkau makan nasi.” diikuti “Engkau makan apa?” harus mengambil jawaban “Nasi.” dari fakta `turn-1`.
+- Tidak ada template dialog, bank jawaban, atau jalur jawaban khusus yang ditambahkan.
+
+### Validasi
+
+- Perubahan Dialog Manager: commit `deeab1c132ffb8a4e8b65bc8b824e06b0dc21ab4`.
+- Regression test Dialog Manager: commit `26b1c9287f46cb7b0b4e89dacacf9c284d5a91af`.
+- Regression test end-to-end: commit `398cc9d4d0c11ac465ef0e22a07966b9b990d377`.
+- CI untuk commit terakhir `398cc9d4d0c11ac465ef0e22a07966b9b990d377` sedang berjalan: [workflow run 46867249639](https://github.com/bronagerona/NLP-Chat/actions/runs/46867249639). Belum dinyatakan lulus.
+- Retest interaktif Termux untuk `engkau` masih menunggu.
+
+### Cakupan yang masih terbuka
+
+- `kalian`: rujukan orang kedua jamak belum memiliki representasi kelompok peserta yang aman.
+- `dia/ia/beliau`: perlu pengujian bahwa anteseden yang jelas dipertahankan saat fakta disimpan dan dipakai pertanyaan lanjutan; konteks ambigu atau tanpa anteseden harus tetap tidak ditebak.
+- `mereka`: rujukan orang ketiga jamak juga belum boleh dianggap terikat hanya dari bentuk katanya.
+
+**Kesimpulan sementara:** perbaikan ini hanya menargetkan pengikatan orang kedua tunggal `engkau/kau`. AT-12 belum lulus keseluruhan. Setelah CI sukses, lakukan retest interaktif `engkau makan nasi` → `engkau makan apa?`, lalu lanjutkan pengujian rujukan jamak dan orang ketiga secara terpisah.
