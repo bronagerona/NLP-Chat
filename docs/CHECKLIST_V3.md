@@ -199,3 +199,13 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - `tests/test_dialog_manager.py` membuktikan perilaku penyimpanan fakta dengan provenance/speaker_id, penolakan fakta negatif/parsial/rujukan belum terselesaikan, resolusi pronomina dari konteks, kesinambungan topik untuk elipsis, pemutusan konteks pada pesan perantara/unknown, batas riwayat, dan reset.
 - **Putusan:** Dialog Manager **DIPERTAHANKAN** sebagai pemilik pengelolaan konteks dialog, resolusi rujukan, dan penyediaan fakta dengan provenance. Tugas ini tidak boleh dipindahkan ke Answer Tool; Answer Tool mengonsumsi konteks/fakta yang sudah disiapkan Dialog Manager untuk membentuk jawaban.
 - Belum ada perubahan kode runtime atau tes. Sub-tahap 1.2 tetap terbuka sampai seluruh komponen dan pemanggilnya selesai diaudit.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Answer Tool dan tesnya (branch `main`):**
+
+- `src/answer_tool.py::bentuk_jawaban()` menerima semantic interpretation dan available facts dari Dialog Manager. Ia memvalidasi jenis pertanyaan, target relasi, dan predikat; mencocokkan fakta dengan predikat/subjek; mensyaratkan `fact_id` dan `provenance`; menolak fakta yang tidak cocok; serta mendeteksi nilai fakta yang bertentangan.
+- Jika fakta sah tunggal cocok, Answer Tool membentuk proposisi terstruktur dan menyertakan evidence/provenance. Jika fakta tidak ada, ia mengembalikan `informasi_tidak_tersedia`; jika fakta bertentangan, ia mengembalikan `perlu_klarifikasi`. Ia tidak mengarang fakta.
+- `tests/test_answer_tool.py` menguji pencocokan, kesetaraan variasi redaksi bermakna sama, urutan adjunct, predikat yang tidak cocok, fakta kosong, konflik, predikat tidak diketahui, provenance wajib, dan validasi snapshot.
+- **Kekurangan utama terkonfirmasi dari kode:** Answer Tool belum membentuk kalimat alami. Docstring menyatakan ia tidak merealisasikan kalimat dan hasil sukses memberi `realization_status = "menunggu_response_generator"`. Chatbot saat ini memanggil `realisasikan_jawaban()` pada Response Generator untuk jawaban lengkap, dan `buat_respons()` untuk jalur lain.
+- **Putusan:** Answer Tool **WAJIB DIPERTAHANKAN DAN DIKEMBANGKAN** menjadi satu-satunya pemilik pembentukan jawaban alami. Logika proposisi, grounding, evidence, dan keputusan status tetap menjadi fondasinya; kemampuan realisasi bahasa dari Response Generator harus dipindahkan ke Answer Tool sebelum komponen Response Generator dihapus. Tidak boleh menggantinya dengan template atau bank dialog.
+- Belum ada perubahan kode runtime atau tes. Tahap audit belum selesai; perlu memeriksa Response Generator dan seluruh kontrak/pemanggilnya sebelum menentukan migrasi rinci.
