@@ -19,6 +19,21 @@
           "bentuk": "makanan",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "makannya",
+          "pos": "nomina",
+          "pola": "-nya"
+        },
+        {
+          "bentuk": "pemakan",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "termakan",
+          "pos": "verba",
+          "pola": "ter-"
         }
       ]
     },
