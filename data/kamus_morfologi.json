@@ -176,6 +176,11 @@
       "pos": "verba",
       "turunan": [
         {
+          "bentuk": "memasak",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
           "bentuk": "dimasak",
           "pos": "verba",
           "pola": "di-"
@@ -184,6 +189,31 @@
           "bentuk": "masakan",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "pemasak",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pemasakan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "memasakkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dimasakkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "termasak",
+          "pos": "verba",
+          "pola": "ter-"
         }
       ]
     },
@@ -191,6 +221,11 @@
       "lemma": "cuci",
       "pos": "verba",
       "turunan": [
+        {
+          "bentuk": "mencuci",
+          "pos": "verba",
+          "pola": "me-"
+        },
         {
           "bentuk": "dicuci",
           "pos": "verba",
@@ -200,6 +235,31 @@
           "bentuk": "cucian",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "pencuci",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pencucian",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "mencucikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dicucikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "tercuci",
+          "pos": "verba",
+          "pola": "ter-"
         }
       ]
     },
@@ -207,6 +267,11 @@
       "lemma": "kirim",
       "pos": "verba",
       "turunan": [
+        {
+          "bentuk": "mengirim",
+          "pos": "verba",
+          "pola": "me-"
+        },
         {
           "bentuk": "dikirim",
           "pos": "verba",
@@ -216,6 +281,31 @@
           "bentuk": "kiriman",
           "pos": "nomina",
           "pola": "-an"
+        },
+        {
+          "bentuk": "pengirim",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pengiriman",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "mengirimkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dikirimkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "terkirim",
+          "pos": "verba",
+          "pola": "ter-"
         }
       ]
     },
@@ -224,9 +314,29 @@
       "pos": "verba",
       "turunan": [
         {
+          "bentuk": "mengajar",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
           "bentuk": "diajar",
           "pos": "verba",
           "pola": "di-"
+        },
+        {
+          "bentuk": "mengajarkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diajarkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "belajar",
+          "pos": "verba",
+          "pola": "bel-"
         },
         {
           "bentuk": "pelajar",
@@ -237,6 +347,16 @@
           "bentuk": "pelajaran",
           "pos": "nomina",
           "pola": "pel-an"
+        },
+        {
+          "bentuk": "pengajar",
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        {
+          "bentuk": "pengajaran",
+          "pos": "nomina",
+          "pola": "peng-an"
         }
       ]
     },
@@ -244,6 +364,21 @@
       "lemma": "kerja",
       "pos": "nomina",
       "turunan": [
+        {
+          "bentuk": "bekerja",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "mengerjakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dikerjakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
         {
           "bentuk": "pekerja",
           "pos": "nomina",
@@ -253,6 +388,21 @@
           "bentuk": "pekerjaan",
           "pos": "nomina",
           "pola": "pe-an"
+        },
+        {
+          "bentuk": "mempekerjakan",
+          "pos": "verba",
+          "pola": "mempe--kan"
+        },
+        {
+          "bentuk": "dipekerjakan",
+          "pos": "verba",
+          "pola": "dipe--kan"
+        },
+        {
+          "bentuk": "pengerjaan",
+          "pos": "nomina",
+          "pola": "peng-an"
         }
       ]
     }
