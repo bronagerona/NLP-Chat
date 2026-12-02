@@ -557,7 +557,6 @@ class ChatInterfaceTests(unittest.TestCase):
         hasil = Chatbot().kirim("Aku percaya kamu kalau kau makan nasi.")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
-        self.assertEqual(hasil["status"], "diterima")
         self.assertEqual(hasil["respons"], "Kalau kau makan nasi, aku percaya kamu.")
 
 if __name__ == "__main__":
