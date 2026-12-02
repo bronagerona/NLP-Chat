@@ -1332,3 +1332,10 @@ Penilaian:
 - Kesimpulan sementara: pipeline menunjukkan pengenalan/analisis pada sebagian input, klarifikasi pada input yang belum terurai, dan abstention pada pertanyaan tanpa fakta. Dalam sesi ini belum terlihat kemampuan menjawab alami berbasis konteks; konfirmasi analisis tidak dihitung sebagai jawaban karakter. Ajakan `Ayo makan nasi` merupakan kegagalan yang perlu dilokalisasi melalui bukti tiap lapisan, bukan langsung diasumsikan sebagai bug kamus atau Parser.
 - Status 8.3.1: **belum lulus**. Hasil ini parsial dan belum memenuhi cakupan lengkap kriteria (termasuk permintaan, pemetaan status lapisan, dan pencatatan metadata perangkat/Python/CI secara lengkap). Jangan centang checklist 8.3.1.
 - Batas bukti: transcript disalin dari keluaran yang dilaporkan pengguna; status internal tiap lapisan belum dikumpulkan dari runtime. Commit yang dilaporkan lokal adalah `528103d`; SHA penuh, versi Python/Termux/Android, dan tautan CI kode yang cocok dengan commit tersebut belum diverifikasi dalam catatan sesi ini. Tidak ada perubahan runtime, kamus (550 lemma/12 POS), KB/Retrieval, atau game.
+
+
+## Keputusan urutan pengembangan Answer Tool
+
+Pengembangan Natural Answer Generation (butir 8.6 Checklist V2) didahulukan sebelum pengujian percakapan interaktif menyeluruh (butir 8.3). Pengujian lanjutan akan memakai kosakata yang memang tercakup dalam `data/kamus.json` (550 lemma/12 POS). Keterbatasan kosakata tidak otomatis dinilai sebagai kegagalan pipeline.
+
+Keputusan arsitektur: Answer Tool dibuat sebagai komponen baru yang terpisah untuk menyusun jawaban secara dinamis berdasarkan hasil pemahaman NLP, konteks, dan fakta yang tersedia. Response Generator yang sudah ada dipertahankan sebagai pengelola hasil respons dan titik integrasi. Tidak ada perubahan runtime pada commit dokumentasi ini; butir audit/desain Answer Tool tetap harus diselesaikan sebelum implementasi.
