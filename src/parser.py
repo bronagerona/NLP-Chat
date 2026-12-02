@@ -306,6 +306,28 @@ def _parse_majemuk(items, tanda_akhir):
 
     hasil_kiri = parse(kiri)
     hasil_kanan = parse(kanan)
+    subjek_tersirat = False
+
+    # Dalam hubungan urutan waktu, subjek klausa kedua boleh dilesapkan
+    # bila klausa pertama memiliki subjek eksplisit di posisi awal.
+    # Subjek diwariskan secara struktural, bukan ditebak dari konteks lama.
+    if (
+        hasil_kanan["status"] != "cocok"
+        and hubungan == "urutan_waktu"
+        and hasil_kiri["status"] == "cocok"
+        and hasil_kiri.get("unsur")
+        and hasil_kiri["unsur"][0].get("fungsi") == "S"
+    ):
+        unsur_subjek = hasil_kiri["unsur"][0]
+        jumlah_token_subjek = len(unsur_subjek.get("lemma", []))
+        if (
+            jumlah_token_subjek > 0
+            and len(kiri) >= jumlah_token_subjek
+            and _pos(kanan[0]) == "verba"
+        ):
+            hasil_kanan = parse(kiri[:jumlah_token_subjek] + kanan)
+            subjek_tersirat = hasil_kanan["status"] == "cocok"
+
     if hasil_kiri["status"] != "cocok" or hasil_kanan["status"] != "cocok":
         return _hasil("sebagian", alasan="Kedua klausa harus cocok dengan pola sederhana yang didukung.", jenis=jenis)
 
@@ -330,6 +352,7 @@ def _parse_majemuk(items, tanda_akhir):
                 "jenis_kalimat": hasil_kanan.get("jenis_kalimat", "deklaratif"),
                 "suara": hasil_kanan.get("suara", "aktif"),
                 "unsur": hasil_kanan["unsur"],
+                "subjek_tersirat": subjek_tersirat,
             },
         ],
         "alasan": None,
