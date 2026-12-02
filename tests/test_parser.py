@@ -756,6 +756,14 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "K-S-P")
         self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["K", "S", "P"])
 
+    def test_pertanyaan_waktu_kapan_di_akhir(self):
+        hasil = self.analisis("Aku datang kapan?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_waktu")
+        self.assertEqual(hasil["pola"], "S-P-K")
+        self.assertEqual([x["fungsi"] for x in hasil["unsur"]], ["S", "P", "K"])
+        self.assertEqual(hasil["unsur"][-1]["lemma"], ["kapan"])
+
     def test_pertanyaan_waktu_bila(self):
         hasil = self.analisis("Bila kamu datang?")
         self.assertEqual(hasil["status"], "cocok")
