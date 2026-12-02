@@ -961,9 +961,12 @@
         {
           "bentuk": "berkeinginan",
           "imbuhan": [
-            "ber-"
+            "ber-",
+            "ke-",
+            "-an"
           ],
-          "pos": "verba"
+          "pos": "verba",
+          "catatan_morfologis": "Pembentukan bertingkat: ber- + keinginan; keinginan terbentuk dari ke-...-an + ingin."
         }
       ]
     },
@@ -1534,36 +1537,22 @@
       ]
     },
     {
-      "lemma": "ajak",
+      "lemma": "mulai",
       "pos_lemma": "verba",
       "bentuk_turunan": [
         {
-          "bentuk": "mengajak",
+          "bentuk": "memulai",
           "imbuhan": [
             "meN-"
           ],
           "pos": "verba"
         },
         {
-          "bentuk": "diajak",
+          "bentuk": "dimulai",
           "imbuhan": [
             "di-"
           ],
           "pos": "verba"
-        },
-        {
-          "bentuk": "ajakan",
-          "imbuhan": [
-            "-an"
-          ],
-          "pos": "nomina"
-        },
-        {
-          "bentuk": "pengajak",
-          "imbuhan": [
-            "peN-"
-          ],
-          "pos": "nomina"
         }
       ]
     },
