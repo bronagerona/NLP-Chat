@@ -2498,14 +2498,16 @@
         {
           "bentuk": "memahami",
           "imbuhan": [
-            "meN-"
+            "meN-",
+            "-i"
           ],
           "pos": "verba"
         },
         {
           "bentuk": "dipahami",
           "imbuhan": [
-            "di-"
+            "di-",
+            "-i"
           ],
           "pos": "verba"
         },
