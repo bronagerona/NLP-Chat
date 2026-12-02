@@ -281,3 +281,14 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Pemeriksaan pencarian kode GitHub untuk nama fungsi tidak menghasilkan hasil yang dapat dipakai; pemanggil runtime yang terkonfirmasi adalah `src/chatbot.py`. Tes khusus tersedia, tetapi tidak dijalankan dalam sesi audit ini.
 - **Putusan audit:** Semantic Interpreter **DIPERTAHANKAN** sebagai satu-satunya pemilik transformasi hasil Parser menjadi frame makna runtime. Ia tidak digabung ke Answer Tool: Semantic Interpreter memahami struktur/makna ujaran, sedangkan Answer Tool menggunakan frame itu untuk membentuk proposisi jawaban berdasarkan fakta yang tersedia. Jangan menambahkan retrieval atau generator jawaban ke Semantic Interpreter.
 - Kode runtime dan tes belum diubah. CI belum dijalankan. Sub-tahap 1.2 tetap terbuka sampai seluruh modul inventarisasi ditelusuri.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Knowledge Base dan Knowledge Retrieval (branch `main`):**
+
+- `src/knowledge_base.py` memuat dan memvalidasi file `data/knowledge_base.json`; record berisi title, category, answer, keywords, dan metadata source.
+- `src/knowledge_retrieval.py` mencari record dengan overlap kata kunci setelah memakai Tokenizer dan Normalizer. Ia mengembalikan record jawaban siap pakai jika skor melewati ambang dan tidak ambigu.
+- Pada `src/chatbot.py` yang diperiksa, tidak ada import, pemuatan, atau pemanggilan Knowledge Base maupun Knowledge Retrieval. Jalur runtime Chatbot menggunakan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, Answer Tool, dan Response Generator.
+- `tests/test_knowledge_retrieval.py` mengimpor kedua modul secara langsung dan menguji pemuatan/validasi Knowledge Base serta pencarian berbasis keyword. Jadi modul masih memiliki pemakai pada tes, tetapi tes tersebut bukan bukti integrasi runtime.
+- Pencarian pemanggil menyeluruh di seluruh repository belum berhasil dipastikan; kesimpulan runtime dibatasi pada jalur `src/chatbot.py` yang diperiksa dan tes yang ditemukan.
+- **Putusan audit:** Knowledge Base dan Knowledge Retrieval **TIDAK BOLEH MASUK KE RUNTIME PERCAKAPAN**. Keduanya tetap terisolasi dari pipeline NLP dan Answer Tool. Retrieval keyword yang mengembalikan field `answer` tidak boleh menjadi mesin jawaban atau fallback. **Jangan hapus file, data, atau tes pada tahap audit ini**; catat sebagai modul terisolasi/legacy sampai seluruh referensi repository dan kebutuhan pengarsipan dituntaskan.
+- Kode runtime, file Knowledge Base, dan tes belum diubah. Tes dan CI belum dijalankan. Sub-tahap 1.2 tetap terbuka.
