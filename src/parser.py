@@ -363,11 +363,11 @@ def _parse_pertanyaan_objek_depan(items, pertanyaan):
         return _hasil("sebagian", alasan="Penanda 'yang' harus diikuti subjek yang dikenali.", jenis="pertanyaan_objek")
     akhir_s, bagian_s = subjek
     if akhir_s + 1 != len(items):
-        return _hasil("sebagian", unsur=[_unsur("O", items[:1]), _unsur("S", bagian_s)], alasan="Pertanyaan objek depan harus diikuti satu predikat verbal.", jenis="pertanyaan_objek")
+        return _hasil("sebagian", unsur=[_unsur("S", bagian_s)], alasan="Pertanyaan objek depan harus diikuti satu predikat verbal.", jenis="pertanyaan_objek")
 
     predikat = items[akhir_s]
     if _pos(predikat) != "verba" or not _verba_transitif(predikat):
-        return _hasil("sebagian", unsur=[_unsur("O", items[:1]), _unsur("S", bagian_s)], alasan="Predikat pertanyaan objek depan harus berupa verba transitif yang didukung.", jenis="pertanyaan_objek")
+        return _hasil("sebagian", unsur=[_unsur("S", bagian_s)], alasan="Predikat pertanyaan objek depan harus berupa verba transitif yang didukung.", jenis="pertanyaan_objek")
 
     unsur = [
         _unsur("O", items[:1]),
