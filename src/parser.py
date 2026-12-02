@@ -557,6 +557,11 @@ def parse(hasil_morfologi):
     if perintah is not None:
         return perintah
 
+    # Pertanyaan pelaku dengan penanda depan: "siapa yang + P + O".
+    pertanyaan_subjek_yang = _parse_pertanyaan_subjek_yang(items, pertanyaan)
+    if pertanyaan_subjek_yang is not None:
+        return pertanyaan_subjek_yang
+
     # Pertanyaan objek dengan penanda depan: "apa yang + S + P".
     pertanyaan_objek_depan = _parse_pertanyaan_objek_depan(items, pertanyaan)
     if pertanyaan_objek_depan is not None:
