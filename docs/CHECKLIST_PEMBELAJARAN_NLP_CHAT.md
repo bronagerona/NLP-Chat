@@ -198,7 +198,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: retest interaktif AT-07 — pertanyaan pelengkap.**
+**Pengujian berikutnya: AT-08 — variasi urutan kata.**
 
 Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. AT-01 sampai AT-06 sudah dinilai; jangan mengulang tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Lanjutkan sesuai urutan ke AT-06.
 
