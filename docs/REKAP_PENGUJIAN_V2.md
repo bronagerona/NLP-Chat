@@ -2070,3 +2070,16 @@ Kamu: Di mana aku tidur?
 Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan lokasi terkait tidur; jawabannya tidak dapat dipastikan dari konteks saat ini.
 ```
 Penilaian: **lulus untuk penghapusan fakta sesi melalui perintah reset**. Sebelum reset, sistem dapat menjawab `Di rumah.` berdasarkan pernyataan `aku tidur di rumah`; sesudah reset, sistem menyatakan informasi lokasi tidur tidak tersedia dan tidak membocorkan fakta lama. Respons konfirmasi reset juga tampil. Bukti ini hanya mencakup reset dalam proses yang sama; isolasi antarproses/sesi baru belum diuji. Permintaan `Tolong baca buku!` pada sesi yang sama tetap gagal karena hanya diulang dalam huruf kecil.
+
+
+### Tambahan transcript interaktif — pergantian topik dan kesinambungan fakta (2026-12-02)
+Sesi `TERMUX-AT-001` dilanjutkan setelah pengujian reset:
+```text
+Kamu: aku tidur di rumah
+Sistem: Aku tidur di rumah.
+Kamu: aku makan nasi
+Sistem: Aku makan nasi.
+Kamu: di mana aku tidur?
+Sistem: Di rumah.
+```
+Penilaian: **lulus untuk kesinambungan fakta lintas pergantian topik**. Fakta lokasi tidur tetap dapat dipakai setelah sistem menerima pernyataan tentang makan nasi; jawaban tidak tercampur dengan topik baru. Bukti ini mendukung pengujian perubahan topik/referen pada satu sesi, tetapi belum membuktikan seluruh variasi pergantian topik atau isolasi antarproses.
