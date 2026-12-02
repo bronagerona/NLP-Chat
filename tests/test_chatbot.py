@@ -477,18 +477,6 @@ if __name__ == "__main__":
         self.assertNotIn("src.response_generator", impor)
 
 
-    def test_cli_mengikat_pronomina_kamu_ke_lawan_bicara_sistem(self):
-        masukan = iter(["Kamu baca buku", "Kamu baca apa?", "keluar"])
-        keluaran = []
-        jalankan(
-            input_fn=lambda _prompt: next(masukan),
-            output_fn=keluaran.append,
-        )
-        self.assertTrue(
-            any(baris.strip() == "Sistem: Buku." for baris in keluaran),
-            keluaran,
-        )
-
 class ChatbotParticipantContractTests(unittest.TestCase):
     def test_aku_pada_giliran_pembicara_menjadi_kamu_pada_giliran_lawan_bicara(self):
         bot = Chatbot()
@@ -582,3 +570,17 @@ class ChatbotExternalFactConflictTests(unittest.TestCase):
             {"world-rumah", "world-kantor"},
         )
         self.assertIsNone(hasil["jawaban"]["proposition"])
+
+
+class ChatInterfaceParticipantTests(unittest.TestCase):
+    def test_cli_mengikat_pronomina_kamu_ke_lawan_bicara_sistem(self):
+        masukan = iter(["Kamu baca buku", "Kamu baca apa?", "keluar"])
+        keluaran = []
+        jalankan(
+            input_fn=lambda _prompt: next(masukan),
+            output_fn=keluaran.append,
+        )
+        self.assertTrue(
+            any(baris.strip() == "Sistem: Buku." for baris in keluaran),
+            keluaran,
+        )
