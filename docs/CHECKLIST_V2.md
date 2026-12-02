@@ -3,6 +3,16 @@
 
 Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada proyek NLP-Chat. V2 tidak membuat Tahap 20 atau nomor tahap pengganti.
 
+## PERINGATAN KERAS — LARANGAN WAJIB UNTUK SELURUH PROYEK
+
+**DILARANG MENGGUNAKAN KNOWLEDGE BASE (KB) DAN RETRIEVAL DALAM RUNTIME PERCAKAPAN.**
+
+**DILARANG MEMBUAT ATAU MENGGUNAKAN SISTEM DIALOG TEMPLATE**, termasuk bank dialog, skrip percakapan, daftar balasan siap pakai, pemetaan intent/kategori masukan langsung ke kalimat karakter, maupun fallback ujaran siap pakai untuk karakter.
+
+Larangan ini berlaku untuk **seluruh tahapan, modul, pengujian, integrasi, dan game**—bukan hanya butir 8.6. Jawaban dan dialog karakter harus dibentuk secara dinamis dari hasil pemahaman NLP, konteks, serta fakta yang benar-benar tersedia. Knowledge Base/Retrieval boleh tetap tersimpan sebagai komponen legacy, tetapi tidak boleh diaktifkan atau dijadikan jalur jawaban percakapan. Klarifikasi teknis dan pemberitahuan keterbatasan sistem diperbolehkan, selama tidak dijadikan dialog karakter template.
+
+Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alternatif atau jalan pintas. Jika suatu pekerjaan tampak membutuhkan KB/Retrieval atau dialog template, hentikan dan revisi rancangan pekerjaannya.
+
 ## Aturan utama checklist
 
 1. **Hanya bagian “Antrean kerja aktif” yang menentukan urutan pekerjaan.**
