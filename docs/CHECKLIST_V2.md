@@ -197,8 +197,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
       - CI final: [46690819204](https://github.com/bronagerona/NLP-Chat/actions/runs/46690819204) — completed/success; 383 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Pensiun mekanisme semantik leksikal terpisah — 3.5.7.5”.
     - [x] 3.5.7.6 Tambahkan tes pemisahan field, kompatibilitas, dan regresi penuh.
-      - Kriteria terpenuhi: (a) lookup lemma/POS diuji; (b) kata `tunggal` yang hanya muncul di gloss `aku` tidak dikenali sebagai lemma; (c) perubahan gloss tidak mengubah tokenisasi, proyeksi POS, atau jumlah lemma; (d) Lexical Admission tidak memasukkan teks makna ke inventaris kosakata; (e) suite regresi seluruh konsumen/pipeline lulus; (f) 550 lemma/12 POS dan 30 gloss/520 null tervalidasi.
-      - Tes: `tests/test_main_dictionary_loader.py`, `tests/test_dictionary_loader_v2.py`, dan `tests/test_lexicon_admission.py`, bersama seluruh suite.
+      - Kriteria terpenuhi: (a) lookup lemma/POS diuji; (b) kata `tunggal` yang hanya muncul di gloss `aku` tidak dikenali sebagai lemma; (c) perubahan gloss tidak mengubah tokenisasi, proyeksi POS, atau jumlah lemma; (d) Lexical Admission tidak memasukkan teks makna ke inventaris kosakata; (e) suite regresi seluruh konsumen/pipeline lulus; (f) 550 lemma/12 POS dan 30 gloss/520 null tervalidasi.      - Tes: `tests/test_main_dictionary_loader.py`, `tests/test_dictionary_loader_v2.py`, dan `tests/test_lexicon_admission.py`, bersama seluruh suite.
       - CI kode: [46691322618](https://github.com/bronagerona/NLP-Chat/actions/runs/46691322618) — completed/success; 385 tes lulus, 0 gagal; kamus 550 lemma/12 POS.
       - CI isolasi gloss: [46691315211](https://github.com/bronagerona/NLP-Chat/actions/runs/46691315211) — completed/success.
       - Rekap: `docs/REKAP_PENGUJIAN_V2.md`, bagian “Uji isolasi field, invariansi makna, dan regresi penuh — 3.5.7.6”.
@@ -397,8 +396,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Kontrol prefiks/peluluhan seperti `menulis → tulis` dan `menari → tari`, serta seluruh suite, lulus.
   - [x] 6.2.3 Catat `menarik` dan `mengurus` sebagai kasus lema tidak tersedia.
     - `tarik` dan `urus` diverifikasi tidak ada di kamus; tidak ada perubahan kamus atau aturan analyzer untuk menutupi kekurangan ini. Ekspansi tetap menunggu antrean evaluasi kamus dan persetujuan eksplisit.
-  - [x] 6.2.4 Inventaris cakupan afiksasi, alomorf, peluluhan, klitik, dan reduplikasi.
-    - Kriteria terpenuhi: aturan aktual, bukti tes unit, bukti korpus, unknown/false positive, dan gap belum terverifikasi dipetakan terpisah; tidak ada klaim dukungan umum dari contoh terbatas.
+  - [x] 6.2.4 Inventaris cakupan afiksasi, alomorf, peluluhan, klitik, dan reduplikasi.    - Kriteria terpenuhi: aturan aktual, bukti tes unit, bukti korpus, unknown/false positive, dan gap belum terverifikasi dipetakan terpisah; tidak ada klaim dukungan umum dari contoh terbatas.
     - Laporan: [AUDIT_CAKUPAN_MORFOLOGI_V2.md](AUDIT_CAKUPAN_MORFOLOGI_V2.md); rekap: [REKAP_PENGUJIAN_V2.md](REKAP_PENGUJIAN_V2.md), bagian 6.2.4.
     - Batas: audit baca-saja; tidak mengubah runtime, kamus 550 lema/12 POS, atau KB/Retrieval. Korpus 9 sesi/22 giliran tidak dianggap bukti afiksasi sistematis.
   - Bukti CI kode 6.2.1–6.2.3: [46758978259](https://github.com/bronagerona/NLP-Chat/actions/runs/46758978259) — completed/success; 423 tes lulus, 0 gagal; validasi kamus 550 lema/12 POS lulus.
@@ -582,14 +580,20 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Jangan mengasumsikan penggunaan LLM, layanan eksternal, atau teknologi tertentu. Pilihan pendekatan harus diputuskan dari hasil audit dan batas proyek.
   - [ ] 8.6.1 Audit kemampuan Response Generator dan seluruh jalur jawaban yang sudah ada.
     - Kriteria: setiap cabang, input, output, status, dan sumber teks respons ditelusuri ke kode serta tes; dibedakan antara jawaban karakter, konfirmasi analisis, klarifikasi teknis, abstention, dan respons null; contoh uji Termux dipetakan ke jalur aktual; audit tidak mengubah runtime.
-  - [ ] 8.6.2 Tetapkan kebutuhan dan cakupan kemampuan menjawab alami.
-    - Kriteria: definisikan jenis tugas yang harus didukung berdasarkan skenario simulasi, misalnya menjawab fakta yang diketahui, menanggapi pernyataan, menanggapi pertanyaan tentang konteks bersama, dan merespons permintaan; untuk tiap jenis ditentukan prasyarat informasi, batas, dan kondisi abstention; tidak menetapkan kalimat jawaban baku.
+  - [ ] 8.6.2 Tetapkan kebutuhan dan cakupan kemampuan pembentukan jawaban alami.
+    - Kriteria:
+      1. Kebutuhan dirumuskan sebagai kemampuan umum memahami kandungan ujaran, menghubungkannya dengan konteks, menemukan informasi yang relevan, membentuk isi jawaban, dan merealisasikannya dalam bahasa; bukan daftar kategori masukan yang dipasangkan dengan jenis respons.
+      2. Sistem menggunakan frame semantik dan konteks untuk menentukan informasi apa yang diminta atau dibutuhkan; label intent/fungsi ujaran hanya menjadi bukti interpretasi, bukan pemilih jalur atau kalimat jawaban.
+      3. Isi jawaban dibentuk sebagai representasi makna/proposisi berdasarkan informasi yang benar-benar tersedia, lalu diwujudkan secara linguistik secara dinamis.
+      4. Kemampuan harus berlaku lintas bentuk ujaran dan susunan kalimat yang dapat dipahami pipeline, tanpa menetapkan kalimat target, pola kalimat jawaban per intent, variasi respons baku, atau bank dialog.
+      5. Batas kemampuan, prasyarat informasi, dan kondisi ketika sistem perlu membatasi jawaban, meminta klarifikasi, atau menyatakan informasi tidak tersedia dijelaskan berdasarkan bukti semantik dan konteks, bukan berdasarkan daftar template.
+      6. Tidak mengasumsikan Knowledge Base/Retrieval, LLM, layanan eksternal, atau teknologi tertentu; tidak mengubah kamus 550 lemma/12 POS.
   - [ ] 8.6.3 Tetapkan kontrak input Answer Tool.
-    - Kriteria: kontrak menyebut frame/hasil semantik, fungsi ujaran, konteks dialog yang relevan, identitas pembicara dan lawan bicara, fakta karakter/dunia yang tersedia, status ketidakpastian, serta provenance; field yang tidak tersedia tetap unknown/null dan tidak ditebak; kontrak tidak bergantung pada akses objek internal mutable.
+    - Kriteria: kontrak menyebut frame/hasil semantik, fungsi ujaran dan intent sebagai metadata interpretasi (bukan pemilih respons), konteks dialog yang relevan, identitas pembicara dan lawan bicara, fakta karakter/dunia yang secara eksplisit diberikan pemanggil, status ketidakpastian, serta provenance; field yang tidak tersedia tetap unknown/null dan tidak ditebak; kontrak tidak bergantung pada akses objek internal mutable.
   - [ ] 8.6.4 Tetapkan sumber fakta dan kebijakan grounding jawaban.
     - Kriteria: setiap fakta yang boleh dipakai memiliki sumber eksplisit (pesan saat ini, riwayat percakapan yang sah, atau data karakter/dunia yang diberikan pemanggil); aturan konflik, kedaluwarsa, ketidakpastian, dan ketiadaan fakta ditentukan; KB/Retrieval tidak diaktifkan; tidak ada fakta rekaan.
   - [ ] 8.6.5 Rancang arsitektur pembentukan jawaban yang komposisional.
-    - Kriteria: rancangan memisahkan pemahaman pertanyaan, pemilihan informasi relevan, perencanaan isi/proposisi, dan realisasi bahasa; pilihan kata dan struktur kalimat dibentuk dari isi serta relasi yang dipahami, bukan mengambil string respons; tidak ada tabel intent→kalimat, template, bank dialog, atau skrip; rancangan mencatat kemampuan yang belum dapat direalisasikan oleh pipeline saat ini.
+    - Kriteria: rancangan menjelaskan proses dari interpretasi kandungan ujaran dan relasinya dengan konteks, penelusuran fakta yang relevan, pembentukan representasi isi jawaban, hingga realisasi bahasa; intent tidak memilih jenis respons atau string; pilihan kata dan struktur kalimat dibentuk dari isi serta relasi yang dipahami; tidak ada tabel intent→kalimat, pemetaan kategori masukan→balasan, template, bank dialog, atau skrip; rancangan mencatat kemampuan yang belum dapat direalisasikan oleh pipeline saat ini.
   - [ ] 8.6.6 Tetapkan perilaku untuk informasi lengkap, parsial, ambigu, unknown, dan tidak tersedia.
     - Kriteria: aturan membedakan jawaban langsung yang didukung, jawaban parsial yang secara eksplisit membatasi cakupan, klarifikasi atas bagian yang benar-benar ambigu, dan abstention saat fakta tidak tersedia; klarifikasi tidak dipakai untuk menutupi semua jenis pertanyaan; tidak ada tebakan.
   - [ ] 8.6.7 Buat prototipe Answer Tool terpisah dengan kontrak dan batas yang disetujui.
@@ -597,8 +601,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
   - [ ] 8.6.8 Integrasikan Answer Tool ke Chatbot dan Response Generator secara bertahap.
     - Kriteria: alur lama tetap kompatibel; jawaban karakter dibedakan dari metadata teknis; hasil semantik/konteks yang belum tersedia tidak dipalsukan; input kosong, fragmen sosial, parsial, unknown, dan error tetap mengikuti kontrak aman; tidak ada perubahan perilaku tersembunyi pada modul lain.
   - [ ] 8.6.9 Tambahkan tes unit, kontrak, regresi, dan end-to-end untuk Answer Tool.
-    - Kriteria: tes mencakup jawaban berbasis fakta tersedia, pemanfaatan konteks lintas giliran, perubahan topik, konflik/ketiadaan fakta, pertanyaan ambigu, pertanyaan tanpa jawaban, permintaan, serta kontrol negatif; tes membuktikan isi jawaban didukung sumber dan tidak ada template/bank dialog; seluruh regresi pipeline dan validasi kamus lulus.
-  - [ ] 8.6.10 Evaluasi kualitas jawaban alami dan dokumentasikan batasnya.
+    - Kriteria: tes mencakup jawaban berbasis fakta tersedia, pemanfaatan konteks lintas giliran, perubahan topik, konflik/ketiadaan fakta, pertanyaan ambigu, pertanyaan tanpa jawaban, permintaan, serta kontrol negatif; tes membuktikan isi jawaban didukung sumber dan tidak ada template/bank dialog; seluruh regresi pipeline dan validasi kamus lulus.  - [ ] 8.6.10 Evaluasi kualitas jawaban alami dan dokumentasikan batasnya.
     - Kriteria: penilaian terpisah untuk ketepatan isi, grounding/provenance, relevansi, kesinambungan konteks, kelengkapan, dan kewajaran bahasa; gunakan contoh uji aktual dan anotasi/kriteria, bukan sekadar tes bahwa fungsi mengembalikan string; laporkan kasus yang belum didukung tanpa skor gabungan yang menutupi kegagalan.
   - [ ] 8.6.11 Dokumentasikan kontrak, arsitektur, cara uji, dan keputusan implementasi.
     - Kriteria: spesifikasi Answer Tool, diagram alur, kontrak input/output, kebijakan grounding, batas non-template, tes, dan hasil CI tersedia; checklist serta rekap diperbarui; tidak ada klaim kemampuan yang belum dibuktikan.
