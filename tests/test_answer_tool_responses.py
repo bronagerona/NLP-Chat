@@ -3,7 +3,7 @@ import unittest
 from src.answer_tool import bentuk_respons, realisasikan_proposisi
 
 
-class TestResponseGenerator(unittest.TestCase):
+class TestAnswerToolResponses(unittest.TestCase):
     def hasil(self, intent="unknown"):
         bukti = ["halo"] if intent == "sapaan" else []
         return {"status": "unknown", "intent": intent, "bukti": bukti, "alasan": "test"}
@@ -77,7 +77,7 @@ class TestResponseGenerator(unittest.TestCase):
             "keterangan": [],
         }
         hasil = bentuk_respons(self.hasil(), {"status": "lengkap", "makna": makna})
-        self.assertEqual(hasil["respons"], "Saya menangkap informasi berikut: Budi makan nasi.")
+        self.assertEqual(hasil["respons"], "Budi makan nasi.")
         self.assertEqual(hasil["status"], "dihasilkan")
 
     def test_sapaan_dibentuk_dari_bukti_bukan_template_intent(self):
@@ -327,7 +327,7 @@ class TestResponseGenerator(unittest.TestCase):
 
         self.assertEqual(
             akhir["respons"],
-            "Saya menangkap informasi negatif: Aku tidak makan nasi di rumah.",
+            "Aku tidak makan nasi di rumah.",
         )
         self.assertEqual(
             depan["respons"],
@@ -373,7 +373,7 @@ class TestResponseGenerator(unittest.TestCase):
         hasil = bentuk_respons(self.hasil(), {"status": "lengkap", "makna": makna})
         self.assertEqual(
             hasil["respons"],
-            "Saya menangkap informasi berikut: Aku tidur di rumah.",
+            "Aku tidur di rumah.",
         )
 
 
@@ -402,7 +402,7 @@ class TestResponseGenerator(unittest.TestCase):
         b = bentuk_respons(self.hasil("permintaan"), semantik)
         self.assertEqual(
             a["respons"],
-            "Saya menangkap informasi berikut: Aku makan tetapi dia tidur.",
+            "Aku makan tetapi dia tidur.",
         )
         self.assertEqual(a["respons"], b["respons"])
 
@@ -419,7 +419,7 @@ class TestResponseGenerator(unittest.TestCase):
             "objek": None, "pelengkap": None, "keterangan": [],
         }
         hasil = bentuk_respons(self.hasil(), {"status": "lengkap", "makna": makna})
-        self.assertIn("informasi negatif", hasil["respons"])
+        self.assertIn("tidak makan", hasil["respons"])
         self.assertIn("Aku tidak makan", hasil["respons"])
 
 
