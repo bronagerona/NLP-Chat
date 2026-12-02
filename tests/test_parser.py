@@ -10,7 +10,6 @@ from src.parser import (
 )
 from src.tokenizer import tokenisasi
 from src.normalizer import normalisasi
-from src.lexical_analyzer import analisis_leksikal
 from src.morphological_analyzer import analisis_morfologi
 
 
@@ -670,8 +669,7 @@ class ParserTests(unittest.TestCase):
     def test_unknown_tidak_dapat_dilewati(self):
         tokens = tokenisasi("Aku tidur.")
         normal = normalisasi(tokens)
-        leksikal = analisis_leksikal(tokens, normal, self.kamus)
-        morfologi = analisis_morfologi(leksikal, self.kamus)
+        morfologi = analisis_morfologi(tokens, normal, self.kamus)
         morfologi.insert(1, {
             "kata": "xyz", "lemma": None, "pos": "unknown",
             "status_morfologi": "tidak_ditemukan",
