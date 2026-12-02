@@ -402,7 +402,7 @@ Kamu:
 ## AT-08 — Variasi urutan kata pada pertanyaan waktu
 
 **Tanggal:** 2026-12-02  
-**Status:** [R] — perbaikan kode dan CI lulus; menunggu retest interaktif.
+**Status:** Lulus setelah retest interaktif Termux.
 
 ### Transkrip aktual sebelum perbaikan
 
@@ -439,10 +439,7 @@ CI seluruh tahap sukses pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, 
 - Unit test: sukses.
 - Replay evaluasi Answer Tool: sukses.
 
-### Langkah berikutnya
-
-Lakukan retest interaktif di Termux dengan fakta “aku datang besok” lalu pertanyaan “aku datang kapan?”. AT-08 baru dapat ditandai lulus setelah transkrip aktual membuktikan jawaban “Besok.”.
-
+### Retest interaktif dan kesimpulan
 
 ### Retest interaktif AT-08 — variasi urutan S-P-K
 
@@ -469,3 +466,30 @@ Sistem: Besok.
 **Validasi:** perbaikan Parser dan regression test sebelumnya telah lolos CI pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, workflow run [46857716131](https://github.com/bronagerona/NLP-Chat/actions/runs/46857716131). Retest interaktif setelah pembaruan lokal menghasilkan jawaban yang diharapkan.
 
 **Kesimpulan:** AT-08 dinyatakan **lulus** untuk variasi S-P-K yang diuji. Pengujian berikutnya adalah AT-09 — bentuk berimbuhan yang didukung Morphological Analyzer.
+
+
+## AT-09 — Bentuk kata berimbuhan
+
+**Tanggal:** 2026-12-02  
+**Status:** Lulus untuk bentuk dan pola yang diuji.
+
+**Transkrip aktual Termux:**
+
+```text
+Kamu: ibu membaca buku
+Sistem: Ibu baca buku.
+Kamu: ibu membaca apa?
+Sistem: Buku.
+Kamu:
+```
+
+**Evaluasi:**
+
+- Morphological Analyzer mengenali bentuk berimbuhan `membaca` sebagai lemma `baca`.
+- Parser dan Semantic Interpreter mempertahankan struktur fakta dengan predikat dan objek yang sesuai.
+- Dialog Manager menyimpan fakta percakapan yang dapat dipakai pada giliran berikutnya.
+- Pertanyaan objek “Ibu membaca apa?” berhasil dijawab “Buku.” dari fakta sebelumnya.
+- Bentuk permukaan pada respons deklaratif dinormalisasi menjadi “Ibu baca buku.”; ini sesuai dengan lemma yang dipakai pipeline, tetapi uji ini tidak membuktikan seluruh bentuk imbuhan atau seluruh variasi realisasi bahasa.
+- Tidak ada perubahan kode atau kamus yang diperlukan untuk skenario ini. Tidak ada template dialog, bank jawaban, atau jalur jawaban khusus yang ditambahkan.
+
+**Kesimpulan:** AT-09 dinyatakan **lulus** untuk bentuk `membaca` pada pola S-P-O dan pertanyaan objek yang diuji. Pengujian berikutnya adalah AT-10 — negasi.
