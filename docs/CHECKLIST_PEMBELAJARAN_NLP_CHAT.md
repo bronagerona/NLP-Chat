@@ -60,18 +60,18 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [x] Jika fakta objek tidak tersedia, sistem tidak mengarang jawaban.
   - Bukti: uji interaktif Termux 2026-12-02 serta tes unit/integrasi; rincian commit dan CI tercatat di dokumen hasil uji.
 
-- [R] **AT-03 — Menjawab pertanyaan pelaku dari fakta percakapan.**
+- [x] **AT-03 — Menjawab pertanyaan pelaku dari fakta percakapan.**
   - Skenario uji: “Ibu baca buku.” → “Siapa yang baca buku?”
   - Kegagalan awal: pertanyaan tidak dapat dipahami oleh sistem.
   - Akar masalah yang ditemukan:
     - [x] Parser sebelumnya belum mengenali pola “siapa + yang + predikat + objek”.
     - [x] Answer Tool sebelumnya membandingkan token “siapa” dengan pelaku fakta, padahal pelaku adalah slot yang sedang ditanyakan.
   - Perbaikan sudah diterapkan pada Parser dan Answer Tool; regression test ditambahkan di ketiga lapisan.
-  - Kriteria lulus setelah uji ulang:
-    - [ ] Sistem mengenali target pertanyaan sebagai pelaku.
-    - [ ] Jawaban mengambil pelaku dari fakta yang tepat, bukan objek atau pelengkap.
-    - [ ] Jika pelaku tidak tersedia atau tidak dapat dipastikan, sistem abstain atau meminta klarifikasi yang relevan.
-  - Status: menunggu CI commit perbaikan dan uji interaktif ulang Termux. Kamus tidak diubah.
+  - Kriteria lulus:
+    - [x] Sistem mengenali target pertanyaan sebagai pelaku.
+    - [x] Jawaban mengambil pelaku dari fakta yang tepat, bukan objek atau pelengkap.
+    - [ ] Jika pelaku tidak tersedia atau tidak dapat dipastikan, sistem abstain atau meminta klarifikasi yang relevan; kondisi ini belum diuji pada AT-03.
+  - Bukti: CI sukses pada commit `e757fcad28f6996c1edcaea2a56480d38d47591d` dan uji interaktif Termux 2026-12-02 menghasilkan `Ibu.`. Kamus tidak diubah.
 
 - [ ] **AT-04 — Menjawab pertanyaan tindakan/predikat dari fakta percakapan.**
   - Contoh skenario: pengguna menyampaikan peristiwa, lalu menanyakan tindakan yang dilakukan pelaku.
@@ -195,7 +195,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: AT-03 — pertanyaan pelaku.**
+**Pengujian berikutnya: AT-04 — pertanyaan tindakan/predikat.**
 
 Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Setelah AT-03 selesai dinilai dan hasilnya dicatat, lanjut ke AT-04.
 
