@@ -1765,6 +1765,376 @@
           "pola": "per-an"
         }
       ]
+    },
+    {
+      "lemma": "lupa",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "melupakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dilupakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "terlupa",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "kelupaan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "pelupa",
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      ]
+    },
+    {
+      "lemma": "coba",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mencoba",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dicoba",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "percobaan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "mencobakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dicobakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "tercoba",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "buat",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membuat",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibuat",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "buatan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pembuat",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "pembuatan",
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        {
+          "bentuk": "membuatkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibuatkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "mandi",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memandikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dimandikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "pemandian",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "bermandikan",
+          "pos": "verba",
+          "pola": "ber--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "pakai",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memakai",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dipakai",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pakaian",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pemakai",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "pemakaian",
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        {
+          "bentuk": "terpakai",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "memakaikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dipakaikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "ganti",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengganti",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diganti",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "gantian",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pengganti",
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        {
+          "bentuk": "penggantian",
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        {
+          "bentuk": "berganti",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "bergantian",
+          "pos": "verba",
+          "pola": "ber-an"
+        },
+        {
+          "bentuk": "menggantikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "digantikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "tinggal",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "meninggalkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "ditinggalkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "tertinggal",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "tinggalan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "peninggalan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "ditinggali",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "meninggali",
+          "pos": "verba",
+          "pola": "me-i"
+        }
+      ]
+    },
+    {
+      "lemma": "hidup",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menghidupi",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dihidupi",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "menghidupkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dihidupkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kehidupan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "penghidupan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      ]
+    },
+    {
+      "lemma": "mati",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mematikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dimatikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kematian",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "mati-matian",
+          "pos": "adverbia",
+          "pola": "ulang-an"
+        }
+      ]
+    },
+    {
+      "lemma": "tumbuh",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "bertumbuh",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "menumbuhkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "ditumbuhkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "pertumbuhan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "penumbuhan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "tumbuhan",
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      ]
     }
   ]
 }
