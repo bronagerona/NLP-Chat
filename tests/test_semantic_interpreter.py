@@ -365,5 +365,14 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["keterangan"][0]["lemma"], ["ke", "hutan"])
 
 
+    def test_perbandingan_pilihan_membentuk_hubungan_semantik(self):
+        hasil = self.makna("daripada makan, lebih baik minum")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["jenis"], "hubungan_antarklausa")
+        hubungan = hasil["makna"]["hubungan"]
+        self.assertEqual(hubungan[0]["hubungan"], "perbandingan")
+        self.assertEqual(hubungan[0]["makna"]["predikat"]["lemma"], ["makan"])
+        self.assertEqual(hubungan[1]["makna"]["predikat"]["lemma"], ["lebih", "baik", "minum"])
+
 if __name__ == "__main__":
     unittest.main()
