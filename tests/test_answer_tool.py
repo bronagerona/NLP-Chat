@@ -226,6 +226,89 @@ class TestAnswerTool(unittest.TestCase):
         self.assertEqual(hasil["unknown_slots"], ["objek"])
         self.assertEqual(hasil["evidence"], [])
 
+    def test_pertanyaan_predikat_mengambil_tindakan_dari_fakta_percakapan(self):
+        from src.answer_tool import realisasikan_proposisi
+
+        frame = interpretasi_semantik(
+            parse_teks("Ibu sedang apa?", muat_kamus()),
+            muat_record_kamus(),
+        )
+        self.assertEqual(frame["status"], "lengkap")
+        self.assertEqual(frame["makna"]["target_pertanyaan"], "predikat")
+        sumber = {
+            "fact_id": "f-ibu-makan",
+            "proposition": {
+                "subject": {"lemma": ["ibu"], "kata": ["ibu"]},
+                "predicate": {"lemma": ["makan"], "kata": ["makan"]},
+                "object": None,
+                "adjuncts": [],
+            },
+            "provenance": {"source": "conversation", "turn_id": 1},
+            "certainty": "asserted",
+        }
+        snapshot = {
+            "turn": {"text": "Ibu sedang apa?", "speaker": "user"},
+            "semantic_interpretation": frame,
+            "available_facts": [sumber],
+            "uncertainty": {},
+        }
+        jawaban = bentuk_jawaban(snapshot)
+        self.assertEqual(jawaban["status"], "jawaban_lengkap")
+        self.assertEqual(jawaban["proposition"]["relasi"], "predikat")
+        self.assertEqual(jawaban["proposition"]["nilai"]["lemma"], ["makan"])
+        self.assertEqual(jawaban["evidence"][0]["fact_id"], "f-ibu-makan")
+        realisasi = realisasikan_proposisi(jawaban)
+        self.assertEqual(realisasi["status"], "dihasilkan")
+        self.assertEqual(realisasi["respons"], "Makan.")
+
+    def test_pertanyaan_predikat_tanpa_fakta_tidak_mengarang_tindakan(self):
+        frame = interpretasi_semantik(
+            parse_teks("Ibu sedang apa?", muat_kamus()),
+            muat_record_kamus(),
+        )
+        snapshot = {
+            "turn": {"text": "Ibu sedang apa?", "speaker": "user"},
+            "semantic_interpretation": frame,
+            "available_facts": [],
+            "uncertainty": {},
+        }
+        hasil = bentuk_jawaban(snapshot)
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["proposition"])
+        self.assertEqual(hasil["unknown_slots"], ["predikat"])
+
+    def test_pertanyaan_predikat_dengan_fakta_berbeda_memerlukan_klarifikasi(self):
+        frame = interpretasi_semantik(
+            parse_teks("Ibu sedang apa?", muat_kamus()),
+            muat_record_kamus(),
+        )
+        fakta_ibu = []
+        for fact_id, predicate in (("f-makan", "makan"), ("f-tidur", "tidur")):
+            fakta_ibu.append({
+                "fact_id": fact_id,
+                "proposition": {
+                    "subject": {"lemma": ["ibu"], "kata": ["ibu"]},
+                    "predicate": {"lemma": [predicate], "kata": [predicate]},
+                    "object": None,
+                    "adjuncts": [],
+                },
+                "provenance": {"source": "conversation", "turn_id": 1},
+                "certainty": "asserted",
+            })
+        hasil = bentuk_jawaban({
+            "turn": {"text": "Ibu sedang apa?", "speaker": "user"},
+            "semantic_interpretation": frame,
+            "available_facts": fakta_ibu,
+            "uncertainty": {},
+        })
+        self.assertEqual(hasil["status"], "perlu_klarifikasi")
+        self.assertIsNone(hasil["proposition"])
+        self.assertEqual(
+            {item["fact_id"] for item in hasil["evidence"]},
+            {"f-makan", "f-tidur"},
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
 
