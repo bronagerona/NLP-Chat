@@ -2083,3 +2083,19 @@ Kamu: di mana aku tidur?
 Sistem: Di rumah.
 ```
 Penilaian: **lulus untuk kesinambungan fakta lintas pergantian topik**. Fakta lokasi tidur tetap dapat dipakai setelah sistem menerima pernyataan tentang makan nasi; jawaban tidak tercampur dengan topik baru. Bukti ini mendukung pengujian perubahan topik/referen pada satu sesi, tetapi belum membuktikan seluruh variasi pergantian topik atau isolasi antarproses.
+
+
+### Tambahan transcript interaktif — klarifikasi dan fragmen sosial (2026-12-02)
+Sesi `TERMUX-AT-001` dilanjutkan dengan input berikut:
+```text
+Kamu: aku makan sayur
+Sistem: Aku makan sayur.
+Kamu: sayur
+Sistem: Saya belum mengenali tindakan atau keadaan untuk pelaku sayur. Tindakan atau keadaan apa yang dimaksud?
+Kamu: terima kasih
+Sistem: [fungsi ujaran dikenali: ungkapan_terima_kasih]
+```
+Penilaian:
+- Pernyataan lengkap `aku makan sayur` diterima dan direalisasikan sebagai `Aku makan sayur.`.
+- Fragmen `sayur` tidak diperlakukan sebagai jawaban klarifikasi yang merujuk ke giliran sebelumnya; sistem justru menafsirkannya sebagai pelaku dan meminta tindakan/keadaan. **Klarifikasi lanjutan belum berhasil**; penyebab lapisan belum ditentukan dari log antarmuka.
+- `terima kasih` dikenali sebagai fungsi ujaran, tetapi keluaran masih berupa metadata internal `[fungsi ujaran dikenali: ungkapan_terima_kasih]`, bukan balasan sosial alami. **Pengenalan fungsi berhasil, realisasi respons sosial gagal**.
