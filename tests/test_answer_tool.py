@@ -50,7 +50,7 @@ class TestAnswerTool(unittest.TestCase):
         self.assertEqual(hasil["proposition"]["relasi"], "lokasi")
         self.assertEqual(hasil["proposition"]["nilai"]["lemma"], ["rumah"])
         self.assertEqual(hasil["evidence"][0]["fact_id"], "f1")
-        self.assertEqual(hasil["realization_status"], "menunggu_response_generator")
+        self.assertEqual(hasil["realization_status"], "belum_dilakukan")
 
     def test_variasi_redaksi_dengan_frame_setara_menghasilkan_proposisi_setara(self):
         pertama = bentuk_jawaban(self.snapshot(text="Di mana aku duduk?"))
@@ -109,3 +109,9 @@ class TestAnswerTool(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_realisasi_bahasa_menjadi_tanggung_jawab_answer_tool(self):
+        from src.answer_tool import bentuk_respons, realisasikan_proposisi
+        self.assertTrue(callable(bentuk_respons))
+        self.assertTrue(callable(realisasikan_proposisi))
