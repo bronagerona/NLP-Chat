@@ -20,11 +20,23 @@ class Chatbot:
         self.speaker_id = speaker_id
         self.konteks = konteks_baru()
 
-    def kirim(self, teks, variasi_realisasi=0):
+    def kirim(
+        self, teks, variasi_realisasi=0, speaker_id=None, addressee_id=None,
+        fakta_karakter=None,
+    ):
         if not isinstance(teks, str):
             raise TypeError("Pesan harus berupa string.")
         if type(variasi_realisasi) is not int or variasi_realisasi not in (0, 1):
             raise ValueError("Variasi realisasi harus berupa integer 0 atau 1.")
+        speaker = self.speaker_id if speaker_id is None else speaker_id
+        if not isinstance(speaker, str) or not speaker.strip():
+            raise ValueError("Identitas pembicara harus berupa string non-kosong.")
+        if addressee_id is not None and (
+            not isinstance(addressee_id, str) or not addressee_id.strip()
+        ):
+            raise ValueError("Identitas lawan bicara harus berupa string non-kosong atau None.")
+        if addressee_id == speaker:
+            raise ValueError("Identitas pembicara dan lawan bicara harus berbeda.")
         if not teks.strip():
             return {
                 "respons": "Pesanmu masih kosong. Silakan ketik sesuatu.",
@@ -44,11 +56,15 @@ class Chatbot:
         )
         hasil_dialog = kelola_dialog(
             self.konteks, teks, hasil_semantik, hasil_intent["intent"],
-            speaker_id=self.speaker_id,
+            speaker_id=speaker,
+            addressee_id=addressee_id,
+            fakta_karakter=fakta_karakter,
         )
         self.konteks = hasil_dialog["konteks"]
         snapshot_jawaban = {
-            "turn": {"text": teks, "speaker": self.speaker_id},
+            "turn": {
+                "text": teks, "speaker": speaker, "addressee": addressee_id,
+            },
             "semantic_interpretation": hasil_semantik,
             "available_facts": hasil_dialog["fakta_tersedia"],
             "dialog_context": hasil_dialog,
