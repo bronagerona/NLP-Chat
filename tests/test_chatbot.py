@@ -371,7 +371,7 @@ class ChatInterfaceTests(unittest.TestCase):
 
     def test_interface_menangani_kesalahan_input_yang_diharapkan(self):
         class ChatbotInvalid:
-            def kirim(self, teks):
+            def kirim(self, teks, addressee_id=None):
                 raise ValueError("variasi tidak valid")
 
             def reset(self):
@@ -388,7 +388,7 @@ class ChatInterfaceTests(unittest.TestCase):
 
     def test_interface_tidak_menyembunyikan_key_error_internal(self):
         class ChatbotRusak:
-            def kirim(self, teks):
+            def kirim(self, teks, addressee_id=None):
                 raise KeyError("field internal hilang")
 
             def reset(self):
