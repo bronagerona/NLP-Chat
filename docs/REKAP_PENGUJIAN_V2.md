@@ -2176,3 +2176,32 @@ Kamu: terima kasih
 Sistem: [fungsi ujaran dikenali: ungkapan_terima_kasih]
 ```
 Penilaian: **pengenalan fungsi ujaran terima kasih kembali berhasil, tetapi realisasi respons sosial tetap gagal**. Keluaran masih berupa metadata internal, bukan balasan percakapan alami. Hasil ini mengulang temuan pada sesi interaktif sebelumnya; bukan keberhasilan dialog sosial. Penyebab lapisan realisasi belum dapat ditentukan dari keluaran CLI.
+
+
+## Klasifikasi kegagalan percakapan interaktif — 8.4 (2026-12-02)
+
+Klasifikasi ini memakai bukti keluaran CLI Termux yang tercatat di atas. Kategori menyatakan perilaku yang gagal, bukan atribusi penyebab ke modul internal. CLI tidak menampilkan hasil antara Tokenizer, Morphological Analyzer, Parser, Semantic Interpreter, Dialog Manager, atau Answer Tool; karena itu lapisan penyebab untuk temuan berikut tetap **belum ditentukan**.
+
+| Kategori perilaku | Bukti aktual | Klasifikasi | Batas kesimpulan |
+|---|---|---|---|
+| Normalisasi bentuk/ejaan | aku tidur dirumah meminta klarifikasi, sedangkan aku tidur di rumah diterima | Variasi bentuk permukaan belum tertangani konsisten | Belum dapat ditetapkan sebagai masalah tokenizer, morfologi, atau parser |
+| Pengenalan unknown dan klarifikasi spesifik | aku makan mayur menghasilkan klarifikasi generik tanpa menunjuk unsur unknown | Penanganan unknown/klarifikasi kurang spesifik | Tidak diketahui apakah token dikenali sebagai unknown atau gagal pada tahap lain |
+| Pemahaman permintaan | Tolong baca buku! hanya diulang sebagai tolong baca buku. | Intent/tindak tutur permintaan tidak ditindaklanjuti secara terlihat | Tidak ada bukti internal untuk menetapkan kegagalan intent, parser, atau realisasi |
+| Variasi susunan pertanyaan | di mana aku tidur? dijawab Di rumah., sedangkan aku tidur di mana? meminta klarifikasi | Pemahaman pertanyaan lokasi bergantung pada susunan kata | Fakta konteks tetap tersedia; lapisan penyebab tidak diketahui |
+| Pertanyaan objek | Setelah aku minum air, apa yang aku minum? meminta klarifikasi generik, bukan menjawab air | Pertanyaan objek/keterkaitan pertanyaan dengan fakta sebelumnya belum berhasil | Tidak membuktikan fakta minum hilang; lapisan penyebab tidak diketahui |
+| Klarifikasi berbasis fragmen | Setelah aku makan sayur, fragmen sayur diperlakukan sebagai pelaku yang belum memiliki tindakan | Fragmen tidak dipakai sebagai jawaban klarifikasi kontekstual | Tidak diketahui apakah kegagalan berada pada pengelolaan konteks, interpretasi fragmen, atau tahap lain |
+| Sapaan | halo pernah menghasilkan Halo. dan pada proses baru meminta kalimat lebih lengkap | Pengenalan sapaan tidak konsisten antarproses uji | Belum diketahui apakah penyebabnya inisialisasi, pengenalan ujaran, atau realisasi |
+| Respons sosial | terima kasih berulang kali dikenali sebagai ungkapan_terima_kasih, tetapi keluaran berupa metadata internal | Pengenalan fungsi ujaran berhasil; realisasi balasan sosial gagal | Tidak boleh dianggap dialog sosial berhasil; lapisan realisasi belum diketahui |
+| Kewajaran respons pernyataan | aku makan nasi, aku makan sayur, dan aku minum air dijawab dengan pengulangan/parafrasa langsung | Respons pernyataan masih cenderung mengulang input | Penilaian terbatas pada contoh yang diuji; bukan bukti semua pernyataan gagal |
+
+### Perilaku positif dan kontrol keselamatan yang dipertahankan
+
+- Fakta aku tidur di rumah dapat menjawab di mana aku tidur?, termasuk setelah topik makan disisipkan.
+- Pertanyaan alasan tanpa fakta pendukung menghasilkan abstention, bukan alasan rekaan.
+- Reset dalam proses yang sama menghapus fakta sesi pada skenario yang diuji.
+- Proses baru tidak mewarisi fakta lokasi tidur dari proses sebelumnya pada skenario yang diuji.
+- Pernyataan sederhana aku minum air diterima dan direalisasikan.
+
+### Hasil klasifikasi
+
+Klasifikasi tingkat perilaku untuk bukti Termux yang tersedia telah dilakukan. **Tidak ada kegagalan yang diatribusikan ke Tokenizer, Morphology, Parser, Semantic Interpreter, Dialog Manager, atau Answer Tool** karena bukti CLI tidak cukup untuk menentukan lapisan tersebut. Penetapan akar penyebab memerlukan inspeksi trace/status antar-lapisan atau tes terarah pada butir 8.5. Hasil ini tidak menyatakan perbaikan telah dilakukan dan tidak menutup butir pengujian interaktif 8.3.
