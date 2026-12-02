@@ -253,7 +253,21 @@ def _parse_perintah(items, tanda_akhir):
     if tanda_akhir != "!" and jenis not in {"larangan", "permintaan", "permohonan"}:
         return None
 
-    if awal >= len(items) or _pos(items[awal]) != "verba" or _lemma(items[awal]) is None:
+    if awal >= len(items) or _lemma(items[awal]) is None:
+        return _hasil("sebagian", alasan="Penanda perintah tidak diikuti predikat yang dikenali.", jenis=jenis)
+
+    # Larangan juga dapat menargetkan keadaan (adjektiva), misalnya
+    # "jangan sedih". Partikel penegas di akhir tetap dipertahankan.
+    if jenis == "larangan" and _pos(items[awal]) == "adjektiva":
+        sisa = items[awal + 1:]
+        if all(_pos(item) == "partikel" for item in sisa):
+            return _hasil(
+                "cocok", "P",
+                [_unsur("P", items[awal_penanda:])],
+                jenis=jenis,
+            )
+
+    if _pos(items[awal]) != "verba":
         return _hasil("sebagian", alasan="Penanda perintah tidak diikuti predikat verbal yang dikenali.", jenis=jenis)
 
     predikat = items[awal]
@@ -345,7 +359,12 @@ def _parse_majemuk(items, tanda_akhir):
     konjungsi = [
         (i, _lemma(item))
         for i, item in enumerate(items)
-        if _pos(item) == "konjungsi" and _lemma(item) is not None
+        if (
+            (_pos(item) == "konjungsi" and _lemma(item) is not None)
+            # "jadi" tetap ber-POS verba dalam kamus; pada posisi setelah
+            # klausa lengkap dan koma, ia dapat berfungsi sebagai penghubung hasil.
+            or (_lemma(item) == "jadi" and _pos(item) == "verba")
+        )
     ]
     if len(konjungsi) != 1:
         return None
@@ -373,6 +392,15 @@ def _parse_majemuk(items, tanda_akhir):
         kanan = items[posisi + 1:]
         hubungan = "urutan_waktu"
         jenis = "majemuk_setara"
+    elif kata_hubung == "jadi":
+        # Dalam posisi antarklausa setelah koma, "jadi" menandai hasil/
+        # simpulan. Tanpa struktur ini, lema tetap diproses sebagai verba.
+        if len(koma) != 1 or koma[0] != posisi - 1:
+            return None
+        kiri = items[:posisi - 1]
+        kanan = items[posisi + 1:]
+        hubungan = "akibat"
+        jenis = "majemuk_bertingkat"
     elif kata_hubung == "karena" and posisi > 0:
         # Pada cakupan awal, koma opsional hanya diizinkan sebelum karena.
         if len(koma) > 1 or (koma and koma[0] != posisi - 1):
