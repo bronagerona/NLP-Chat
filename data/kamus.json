@@ -5822,7 +5822,24 @@
       "lemma": "bumi",
       "pos": "nomina",
       "makna": "Planet tempat manusia dan makhluk hidup tinggal.",
-      "turunan": {}
+      "turunan": {
+        "membumi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "membumikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibumikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebumian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "langit",
@@ -5834,7 +5851,20 @@
       "lemma": "laut",
       "pos": "nomina",
       "makna": "Perairan luas yang berisi air asin dan menghubungkan wilayah daratan.",
-      "turunan": {}
+      "turunan": {
+        "melaut": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "lautan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "kelautan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "sungai",
@@ -5846,13 +5876,43 @@
       "lemma": "gunung",
       "pos": "nomina",
       "makna": "Bentuk permukaan bumi yang menjulang tinggi dibanding daerah sekitarnya.",
-      "turunan": {}
+      "turunan": {
+        "menggunung": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "pegunungan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "pergunungan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "hutan",
       "pos": "nomina",
       "makna": "Kawasan luas yang ditumbuhi banyak pohon dan tumbuhan liar.",
-      "turunan": {}
+      "turunan": {
+        "menghutankan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihutankan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kehutanan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penghutanan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "pohon",
@@ -5864,49 +5924,173 @@
       "lemma": "bunga",
       "pos": "nomina",
       "makna": "Bagian tumbuhan yang menjadi alat perkembangbiakan dan sering memiliki warna menarik.",
-      "turunan": {}
+      "turunan": {
+        "berbunga": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membungakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibungakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perbungaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "daun",
       "pos": "nomina",
       "makna": "Bagian tumbuhan yang biasanya pipih dan menjadi tempat utama fotosintesis.",
-      "turunan": {}
+      "turunan": {
+        "berdaun": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "dedaunan": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "air",
       "pos": "nomina",
       "makna": "Cairan bening yang dibutuhkan makhluk hidup untuk bertahan hidup.",
-      "turunan": {}
+      "turunan": {
+        "berair": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengairi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diairi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pengairan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "perairan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "api",
       "pos": "nomina",
       "makna": "Panas dan cahaya yang dihasilkan oleh proses pembakaran.",
-      "turunan": {}
+      "turunan": {
+        "berapi": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "perapian": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "tanah",
       "pos": "nomina",
       "makna": "Lapisan permukaan bumi tempat tumbuhan tumbuh dan manusia berpijak.",
-      "turunan": {}
+      "turunan": {
+        "bertanah": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "pertanahan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "batu",
       "pos": "nomina",
       "makna": "Benda padat keras yang terbentuk secara alami dari mineral.",
-      "turunan": {}
+      "turunan": {
+        "berbatu": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membatu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "membatukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibatukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "bebatuan": {
+          "pos": "nomina",
+          "pola": "ulang"
+        },
+        "perbatuan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "hujan",
       "pos": "nomina",
       "makna": "Air yang jatuh dari awan ke permukaan bumi.",
-      "turunan": {}
+      "turunan": {
+        "berhujan": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menghujani": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihujani": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menghujankan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "angin",
       "pos": "nomina",
       "makna": "Udara yang bergerak dari satu tempat ke tempat lain.",
-      "turunan": {}
+      "turunan": {
+        "berangin": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menganginkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dianginkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penganginan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "matahari",
@@ -5918,163 +6102,486 @@
       "lemma": "bulan",
       "pos": "nomina",
       "makna": "Satelit alami bumi yang tampak berubah bentuk selama peredarannya.",
-      "turunan": {}
+      "turunan": {
+        "berbulan": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "bulanan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perbulanan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "bintang",
       "pos": "nomina",
       "makna": "Benda langit yang memancarkan cahaya sendiri.",
-      "turunan": {}
+      "turunan": {
+        "berbintang": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membintangi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dibintangi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "perbintangan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "hari",
       "pos": "nomina",
       "makna": "Jangka waktu sekitar dua puluh empat jam.",
-      "turunan": {}
+      "turunan": {
+        "harian": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "sehari": {
+          "pos": "nomina",
+          "pola": "se-"
+        },
+        "perhari": {
+          "pos": "adverbia",
+          "pola": "per-"
+        }
+      }
     },
     {
       "lemma": "minggu",
       "pos": "nomina",
       "makna": "Jangka waktu tujuh hari berturut-turut.",
-      "turunan": {}
+      "turunan": {
+        "mingguan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "seminggu": {
+          "pos": "nomina",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "tahun",
       "pos": "nomina",
       "makna": "Jangka waktu sekitar dua belas bulan atau tiga ratus enam puluh lima hari.",
-      "turunan": {}
+      "turunan": {
+        "tahunan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "setahun": {
+          "pos": "nomina",
+          "pola": "se-"
+        },
+        "menahunkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "waktu",
       "pos": "nomina",
       "makna": "Rangkaian saat atau durasi terjadinya suatu peristiwa.",
-      "turunan": {}
+      "turunan": {
+        "sewaktu": {
+          "pos": "adverbia",
+          "pola": "se-"
+        },
+        "sewaktu-waktu": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "jam",
       "pos": "nomina",
       "makna": "Satuan waktu yang lamanya enam puluh menit.",
-      "turunan": {}
+      "turunan": {
+        "sejam": {
+          "pos": "nomina",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "menit",
       "pos": "nomina",
       "makna": "Satuan waktu yang lamanya enam puluh detik.",
-      "turunan": {}
+      "turunan": {
+        "semenit": {
+          "pos": "nomina",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "detik",
       "pos": "nomina",
       "makna": "Satuan waktu yang lamanya seperenam puluh menit.",
-      "turunan": {}
+      "turunan": {
+        "sedetik": {
+          "pos": "nomina",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "pagi",
       "pos": "nomina",
       "makna": "Waktu sejak matahari terbit hingga menjelang tengah hari.",
-      "turunan": {}
+      "turunan": {
+        "kepagian": {
+          "pos": "adjektiva",
+          "pola": "ke-an"
+        },
+        "sepagi": {
+          "pos": "adverbia",
+          "pola": "se-"
+        },
+        "pagi-pagi": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "sore",
       "pos": "nomina",
       "makna": "Waktu pada akhir siang sebelum malam.",
-      "turunan": {}
+      "turunan": {
+        "kesorean": {
+          "pos": "adjektiva",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kopi",
       "pos": "nomina",
       "makna": "Minuman yang dibuat dari biji kopi yang disangrai dan diseduh.",
-      "turunan": {}
+      "turunan": {
+        "mengopi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "perkopian": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "teh",
       "pos": "nomina",
       "makna": "Minuman yang dibuat dengan menyeduh daun teh.",
-      "turunan": {}
+      "turunan": {
+        "mengeteh": {
+          "pos": "verba",
+          "pola": "me-"
+        }
+      }
     },
     {
       "lemma": "roti",
       "pos": "nomina",
       "makna": "Makanan yang dibuat dari adonan tepung dan biasanya dipanggang.",
-      "turunan": {}
+      "turunan": {
+        "perotian": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "ikan",
       "pos": "nomina",
       "makna": "Hewan air yang bernapas dengan insang dan umumnya memiliki sirip.",
-      "turunan": {}
+      "turunan": {
+        "berikan": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "perikanan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "ayam",
       "pos": "nomina",
       "makna": "Unggas peliharaan yang dimanfaatkan daging dan telurnya.",
-      "turunan": {}
+      "turunan": {
+        "berayam": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "perayaman": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "daging",
       "pos": "nomina",
       "makna": "Bagian tubuh hewan yang dimakan sebagai bahan pangan.",
-      "turunan": {}
+      "turunan": {
+        "berdaging": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "pedaging": {
+          "pos": "nomina",
+          "pola": "peng-"
+        }
+      }
     },
     {
       "lemma": "sayur",
       "pos": "nomina",
       "makna": "Bahan makanan yang berasal dari bagian tumbuhan.",
-      "turunan": {}
+      "turunan": {
+        "bersayur": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "sayuran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "persayuran": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "buah",
       "pos": "nomina",
       "makna": "Bagian tumbuhan yang biasanya mengandung biji dan dapat dimakan.",
-      "turunan": {}
+      "turunan": {
+        "berbuah": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membuahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibuahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "buah-buahan": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "telur",
       "pos": "nomina",
       "makna": "Hasil reproduksi hewan tertentu yang dapat menjadi bahan makanan.",
-      "turunan": {}
+      "turunan": {
+        "bertelur": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menelurkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditelurkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "peneluran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "petelur": {
+          "pos": "nomina",
+          "pola": "peng-"
+        }
+      }
     },
     {
       "lemma": "susu",
       "pos": "nomina",
       "makna": "Cairan bergizi yang dihasilkan kelenjar susu mamalia.",
-      "turunan": {}
+      "turunan": {
+        "menyusui": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "disusui": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menyusukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disusukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "persusuan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "gula",
       "pos": "nomina",
       "makna": "Bahan berasa manis yang digunakan untuk pemanis makanan atau minuman.",
-      "turunan": {}
+      "turunan": {
+        "bergula": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggulakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "gula-gula": {
+          "pos": "nomina",
+          "pola": "ulang"
+        },
+        "pergulaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "garam",
       "pos": "nomina",
       "makna": "Bahan mineral berasa asin yang digunakan sebagai bumbu makanan.",
-      "turunan": {}
+      "turunan": {
+        "menggarami": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "digarami": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menggaramkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "penggaraman": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "uang",
       "pos": "nomina",
       "makna": "Alat tukar yang digunakan untuk membayar barang atau jasa.",
-      "turunan": {}
+      "turunan": {
+        "beruang": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menguangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diuangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "keuangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penguangan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "harga",
       "pos": "nomina",
       "makna": "Nilai suatu barang atau jasa yang dinyatakan dalam uang.",
-      "turunan": {}
+      "turunan": {
+        "berharga": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "menghargai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihargai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menghargakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "penghargaan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "barang",
       "pos": "nomina",
       "makna": "Benda yang dapat dimiliki, digunakan, atau diperdagangkan.",
-      "turunan": {}
+      "turunan": {
+        "berbarang": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "barangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perbarangan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "kamar",
       "pos": "nomina",
       "makna": "Ruang di dalam bangunan yang digunakan untuk keperluan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "berkamar": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "perkamaran": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "pintu",
