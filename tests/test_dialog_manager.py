@@ -388,3 +388,86 @@ class TestDialogManager(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestIdentitasPesertaDanFaktaEksternal(unittest.TestCase):
+    def test_aku_dan_kamu_diikat_ke_identitas_peserta_yang_sama(self):
+        pertama = kelola_dialog(
+            konteks_baru(), "Aku tidur di rumah.", {
+                "status": "lengkap",
+                "makna": {
+                    "jenis": "pernyataan",
+                    "pelaku": {
+                        "jenis": "rujukan_pronominal",
+                        "lemma": ["aku"], "kata": ["Aku"],
+                    },
+                    "predikat": {"lemma": ["tidur"], "polaritas": "positif", "negasi": []},
+                    "objek": None, "pelengkap": None, "keterangan": [],
+                },
+            },
+            speaker_id="pemain-a", addressee_id="pemain-b",
+        )
+        fakta = pertama["fakta_tersedia"][0]
+        self.assertEqual(fakta["proposition"]["subject"]["participant_id"], "pemain-a")
+
+        kedua = kelola_dialog(
+            pertama["konteks"], "Di mana kamu tidur?", {
+                "status": "lengkap",
+                "makna": {
+                    "jenis": "pertanyaan", "target_pertanyaan": "lokasi",
+                    "pelaku": {
+                        "jenis": "rujukan_pronominal",
+                        "lemma": ["kamu"], "kata": ["kamu"],
+                    },
+                    "predikat": {"lemma": ["tidur"]},
+                },
+            },
+            speaker_id="pemain-b", addressee_id="pemain-a",
+        )
+        self.assertEqual(kedua["makna"]["pelaku"]["participant_id"], "pemain-a")
+        self.assertEqual(kedua["fakta_tersedia"][0]["fact_id"], "turn-1")
+
+    def test_fakta_eksternal_divalidasi_dan_hanya_berlaku_pada_giliran_ini(self):
+        fakta = [{
+            "fact_id": "world-1",
+            "proposition": {
+                "subject": {"lemma": ["budi"], "kata": ["Budi"]},
+                "predicate": {"lemma": ["tidur"]},
+                "adjuncts": [{
+                    "relation": "lokasi",
+                    "value": {"lemma": ["di", "rumah"], "kata": ["di", "rumah"]},
+                }],
+            },
+            "provenance": {"source": "simulasi", "entity_id": "budi"},
+            "certainty": "state",
+        }]
+        hasil = kelola_dialog(
+            konteks_baru(), "Di mana Budi tidur?",
+            {"status": "lengkap", "makna": {"jenis": "pertanyaan"}},
+            speaker_id="pemain-a", addressee_id="pemain-b",
+            fakta_karakter=fakta,
+        )
+        self.assertEqual(hasil["fakta_tersedia"][0]["fact_id"], "world-1")
+        self.assertEqual(hasil["konteks"]["fakta"], [])
+        berikutnya = kelola_dialog(
+            hasil["konteks"], "Halo", speaker_id="pemain-a",
+            addressee_id="pemain-b",
+        )
+        self.assertEqual(berikutnya["fakta_tersedia"], [])
+
+    def test_fakta_eksternal_tanpa_sumber_ditolak(self):
+        with self.assertRaises(ValueError):
+            kelola_dialog(
+                konteks_baru(), "Di mana Budi tidur?",
+                fakta_karakter=[{
+                    "fact_id": "world-1", "proposition": {},
+                    "provenance": {}, "certainty": "state",
+                }],
+            )
+
+    def test_identitas_speaker_dan_addressee_harus_berbeda(self):
+        with self.assertRaises(ValueError):
+            kelola_dialog(
+                konteks_baru(), "Halo",
+                speaker_id="pemain-a", addressee_id="pemain-a",
+            )
