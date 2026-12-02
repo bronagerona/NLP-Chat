@@ -1223,3 +1223,28 @@ Sistem: jangan nyanyi di dekat ku.
 **Hasil retest:** LULUS untuk kalimat yang diuji. Sistem mengenali larangan dan mempertahankan keterangan tempat `di dekat ku`. Bentuk verba direalisasikan sebagai lemma `nyanyi` sesuai normalisasi yang digunakan sistem.
 
 **Batas kesimpulan:** Kelulusan ini hanya membuktikan konstruksi tersebut; tidak menggeneralisasi semua frasa preposisional bertingkat atau semua larangan.
+
+---
+
+## Uji P-NEW — Perbandingan pilihan dengan "daripada ... lebih baik ..."
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Parser dan representasi semantik konstruksi perbandingan pilihan.  
+**Status percakapan:** Gagal pada pengujian awal; perbaikan menunggu retest interaktif pengguna.  
+**Status CI:** Menunggu hasil workflow untuk commit implementasi.
+
+### Transkrip aktual pengujian awal
+
+```text
+Kamu: daripada makan, lebih baik minum
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+```
+
+### Diagnosis
+
+Kamus sudah memiliki `daripada` sebagai preposisi pembanding, `lebih` sebagai adverbia, `baik` sebagai adjektiva, serta verba `makan` dan `minum`. Kegagalan terjadi karena Parser belum memiliki konstruksi perbandingan pilihan dengan predikat verbal tanpa subjek eksplisit. Tidak diperlukan perubahan kamus.
+
+### Perbaikan yang direncanakan
+
+Parser membentuk hubungan antarklausa perbandingan dari pola gramatikal `daripada + verba, lebih + adjektiva + verba`. Semantic Interpreter mempertahankan kedua predikat dan relasi perbandingan. Answer Tool merealisasikan frame tersebut secara dinamis, bukan melalui template dialog.
+
