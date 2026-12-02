@@ -658,6 +658,7 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
   - [ ] 8.3.2 Uji perubahan topik dan kesinambungan referen dalam satu sesi.
     - Bukti parsial positif: pada `TERMUX-AT-001`, setelah `aku tidur di rumah` dan `aku makan nasi`, pertanyaan `di mana aku tidur?` tetap dijawab `Di rumah.`.
     - Bukti parsial negatif: dengan fakta `aku tidur di rumah`, variasi pertanyaan `aku tidur di mana?` justru memicu klarifikasi makna, sedangkan `di mana aku tidur?` berhasil. Kesinambungan fakta lintas topik terbukti untuk satu bentuk, tetapi pemahaman variasi susunan pertanyaan belum konsisten. Transcript dicatat di `docs/REKAP_PENGUJIAN_V2.md`.
+    - Uji ulang setelah variasi gagal: tanpa reset, input `di mana aku tidur?` kembali dijawab `Di rumah.`. Fakta tetap tersedia; perbedaan hasil berasal dari variasi bentuk pertanyaan yang belum dipahami konsisten, bukan bukti hilangnya konteks. Butir tetap terbuka.
     - Kriteria: topik/referen yang jelas dipertahankan; topik baru tidak tercampur dengan topik lama; ambiguitas tidak diselesaikan secara acak.
   - [ ] 8.3.3 Uji klarifikasi, fragmen sosial, unknown, dan fakta tidak tersedia.
     - Bukti parsial: `aku makan sayur` diterima; fragmen lanjutan `sayur` tidak dihubungkan ke konteks dan ditafsirkan sebagai pelaku yang belum memiliki tindakan; `terima kasih` dikenali sebagai fungsi ujaran tetapi hanya menghasilkan metadata internal, bukan respons sosial. Unknown dan fakta tidak tersedia telah diuji sebelumnya. Rincian transcript di `docs/REKAP_PENGUJIAN_V2.md`.
