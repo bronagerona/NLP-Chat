@@ -2276,3 +2276,31 @@ Rencana ini dibuat sebelum perubahan kode. Setiap paket harus memiliki tes regre
 4. Prioritas 6 dan 7 memerlukan desain perilaku percakapan non-template dan evaluasi kualitas; jangan menyelesaikannya dengan menambahkan bank kalimat.
 5. Untuk setiap paket: tambahkan tes terlebih dahulu, jalankan CI pada commit tepat, inspeksi keluaran tiap lapisan, lalu uji ulang interaktif Termux. Jangan mengubah `data/kamus.json`, KB/Retrieval, atau arsitektur Answer Tool tanpa kebutuhan yang terbukti dan persetujuan.
 6. Butir 8.5 tetap terbuka sampai paket regresi dan perbaikan yang dipilih benar-benar diimplementasikan serta diverifikasi. Dokumen ini baru menetapkan urutan dan kriteria penerimaan.
+
+
+## Implementasi awal prioritas 1 — pertanyaan objek depan (8.5.1)
+
+Tanggal: 2026-12-02. Perubahan dilakukan pada branch `main`; kamus tidak diubah.
+
+### Temuan desain yang menentukan implementasi
+
+- `data/kamus.json` berisi tepat 550 lema dan 12 POS. POS `partikel` sudah tersedia, tetapi lema `yang` memang tidak ada.
+- Agar inventaris kamus tetap utuh, `yang` dikenali oleh Morphological Analyzer hanya sebagai penanda sintaksis struktural: `lemma=None`, `pos=partikel`, `jenis=penanda_struktural`. Ia bukan lema baru dan tidak menambah jumlah kamus.
+- Parser menerima penanda tersebut hanya pada konstruksi pertanyaan objek depan yang spesifik: `apa yang + subjek + verba transitif`. Struktur hasil adalah `O-S-P`; pertanyaan objek dengan `apa` di belakang predikat tetap memakai pola lama `S-P-O`.
+- Predikat yang tidak transitif atau struktur lanjutan yang belum didukung tidak boleh menghasilkan parse cocok atau menetapkan `O` secara palsu.
+
+### Perubahan dan tes regresi
+
+- Morphological Analyzer: tes memastikan `yang` dikenali sebagai penanda struktural tanpa masuk ke kamus.
+- Parser: tes untuk `Apa yang aku minum?` (O-S-P), penolakan predikat intransitif `Apa yang aku tidur?`, serta kompatibilitas `Kamu baca apa?`.
+- Semantic Interpreter: tes memastikan hasilnya `jenis=pertanyaan`, `target_pertanyaan=objek`, pelaku `aku`, predikat `minum`, dan objek pertanyaan `apa`.
+- Answer Tool: tes integrasi menggunakan frame hasil parser/semantik dan fakta `aku — minum — air`; jawaban harus mengembalikan relasi objek, nilai `air`, dan evidence `f-minum-air`. Tes tanpa fakta harus menghasilkan `informasi_tidak_tersedia`, proposisi kosong, dan tanpa evidence.
+- CI untuk commit kode parser/morfologi `7ed2c633bb2478378dc0e9ac9f478417649f3724`: completed/success (run `46823392152`).
+- CI untuk tes frame Semantic Interpreter `5253aa06828b602af3232e89df1a37a994e7f7ba`: completed/success (run `46823504037`).
+- CI untuk tes integrasi Answer Tool `b3afb6464da1c7580353185c221bf3b1efe41881`: completed/success (run `46823510369`).
+
+### Status penerimaan 8.5.1
+
+- **Lulus pada unit/regression tests:** pengenalan penanda struktural, parse O-S-P, kompatibilitas pola lama, frame semantik target objek, jawaban ber-grounding dengan evidence, dan abstention tanpa fakta.
+- **Belum diverifikasi:** alur Dialog Manager ketika fakta pernyataan disimpan dan dipasok ke Answer Tool dalam sesi percakapan sesungguhnya; uji interaktif Termux untuk `Aku minum air.` lalu `Apa yang aku minum?`.
+- **Status paket 8.5.1: masih terbuka.** Jangan menandai selesai sampai uji Dialog Manager dan Termux berhasil serta hasilnya tercatat. Prioritas 8.5.2 dan seterusnya belum dimulai.
