@@ -188,6 +188,15 @@ class SemanticInterpreterTests(unittest.TestCase):
                 self.assertEqual(makna["hubungan"][0]["makna"]["predikat"]["lemma"], ["makan"])
                 self.assertEqual(makna["hubungan"][1]["makna"]["predikat"]["lemma"], ["mandi"])
 
+    def test_kalimat_majemuk_urutan_waktu_mewarisi_subjek_tersirat(self):
+        hasil = self.makna("Mereka minum air kemudian makan nasi.")
+        self.assertEqual(hasil["status"], "lengkap")
+        hubungan = hasil["makna"]["hubungan"]
+        self.assertEqual(hubungan[0]["makna"]["pelaku"]["lemma"], ["mereka"])
+        self.assertEqual(hubungan[1]["makna"]["pelaku"]["lemma"], ["mereka"])
+        self.assertEqual(hubungan[1]["makna"]["predikat"]["lemma"], ["makan"])
+        self.assertEqual(hubungan[1]["makna"]["objek"]["lemma"], ["nasi"])
+
     def test_parser_sebagian_tidak_dinaikkan_menjadi_lengkap(self):
         hasil = self.makna("Aku makan mayur.")
         self.assertEqual(hasil["status"], "sebagian")
