@@ -1258,3 +1258,48 @@ Sistem: Daripada makan, lebih baik minum.
 **Status retest interaktif:** LULUS untuk konstruksi yang diuji.  
 **Kesimpulan terbatas:** Parser, representasi semantik, dan realisasi jawaban berhasil menangani pola `daripada + verba, lebih + adjektiva + verba` pada kalimat ini. Hasil ini tidak menyatakan semua pola perbandingan telah didukung.  
 **Perbaikan sintaks setelah retest awal:** Ditemukan salah escape baris baru pada pemanggilan parser perbandingan; diperbaiki pada commit `c4e030c9dd3c127d5456e79e3f507710c147dce7`.
+
+
+---
+
+## Uji P-0XY — Hubungan hasil dengan "jadi" dan larangan keadaan
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Parser, Semantic Interpreter, dan Answer Tool.  
+**Status percakapan:** Gagal pada pengujian awal; menunggu retest interaktif pengguna.  
+**Status CI:** Belum terkonfirmasi untuk commit implementasi.
+
+### Transkrip aktual pengujian awal
+
+```text
+Kamu: aku cinta kamu, jadi jangan sedih ya
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+Kamu:
+```
+
+### Diagnosis
+
+Semua lemma sudah tersedia di `data/kamus.json`; kamus tidak diubah.
+
+Ada dua batas struktur yang menyebabkan kalimat gagal:
+1. `jadi` tercatat sebagai verba dan sebelumnya hanya dikenali sebagai predikat pada pola `S-P-Pel`, belum sebagai penghubung hasil setelah klausa lengkap.
+2. Parser larangan hanya menerima predikat verba. Klausa `jangan sedih ya` memakai predikat adjektiva `sedih` dan partikel akhir `ya`.
+
+### Perbaikan
+
+- Parser mengenali `jadi` sebagai penghubung hasil hanya pada posisi antarklausa setelah koma dan setelah klausa kiri yang lengkap. POS dan record kamus `jadi` tidak diubah; pemakaian verbal `jadi` tetap tersedia.
+- Parser menerima larangan dengan predikat keadaan adjektiva serta mempertahankan partikel akhir yang ber-POS partikel.
+- Semantic Interpreter tetap membentuk relasi antarklausa dari struktur parser.
+- Answer Tool merealisasikan relasi hasil dengan konjungsi sumber `jadi`; tidak ada template dialog atau respons siap pakai.
+- Regression test ditambahkan pada Parser, Semantic Interpreter, dan pipeline Chatbot.
+
+**Commit implementasi:** Parser `590c49e8a7eae0f38c77f0c92946046183074a1c`; Answer Tool `16a53cbbd5bf791bbecb7d8ad53420655d1f53ae`.  
+**Commit regression test Chatbot:** `958a67599851e27f7adbd7ed1b95f4d43013e94c`.
+
+**Hasil yang diharapkan untuk retest:**
+```text
+Kamu: aku cinta kamu, jadi jangan sedih ya
+Sistem: Aku cinta kamu, jadi jangan sedih ya.
+```
+
+**Batas kesimpulan:** Sampai pengguna mengirim hasil uji Termux, perbaikan ini baru memiliki regression test yang ditambahkan ke repositori; kelulusan interaktif belum terbukti. Dukungan yang dituju terbatas pada penghubung hasil `jadi` setelah koma dan larangan keadaan dengan partikel akhir.
