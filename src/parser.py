@@ -481,6 +481,32 @@ def _parse_pertanyaan_pelengkap(items, pertanyaan):
     return _hasil("cocok", "S-P-Pel", unsur, jenis="pertanyaan_pelengkap")
 
 
+def _parse_pertanyaan_waktu_belakang(items, pertanyaan):
+    """Kenali pola S-P-K dengan kata tanya 'kapan' di akhir."""
+    if not pertanyaan or len(items) < 3:
+        return None
+    if _lemma(items[-1]) != "kapan" or _pos(items[-1]) != "tanya":
+        return None
+
+    subjek = _frasa_nominal(items, 0)
+    if subjek is None:
+        return None
+    akhir_s, bagian_s = subjek
+    if akhir_s + 2 != len(items):
+        return None
+
+    predikat = items[akhir_s]
+    if _pos(predikat) not in {"verba", "adjektiva"} or _lemma(predikat) is None:
+        return None
+
+    unsur = [
+        _unsur("S", bagian_s),
+        _unsur("P", items[akhir_s:akhir_s + 1]),
+        _unsur("K", items[-1:]),
+    ]
+    return _hasil("cocok", "S-P-K", unsur, jenis="pertanyaan_waktu")
+
+
 def _parse_pertanyaan_depan(items):
     """Kenali kata/frasa tanya awal yang diikuti klausa sederhana S-P."""
     if len(items) < 2:
@@ -630,6 +656,11 @@ def parse(hasil_morfologi):
     pertanyaan_predikat = _parse_pertanyaan_predikat(items, pertanyaan)
     if pertanyaan_predikat is not None:
         return pertanyaan_predikat
+
+    # Pertanyaan waktu dengan kata tanya di akhir: S-P-K.
+    pertanyaan_waktu_belakang = _parse_pertanyaan_waktu_belakang(items, pertanyaan)
+    if pertanyaan_waktu_belakang is not None:
+        return pertanyaan_waktu_belakang
 
     # Pertanyaan dengan kata/frasa tanya di awal dan klausa sederhana S-P.
     pertanyaan_depan = _parse_pertanyaan_depan(items) if pertanyaan else None
