@@ -755,6 +755,386 @@
           "pola": "di--kan"
         }
       ]
+    },
+    {
+      "lemma": "bicara",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berbicara",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "membicarakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibicarakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "pembicara",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "pembicaraan",
+          "pos": "nomina",
+          "pola": "pem-an"
+        }
+      ]
+    },
+    {
+      "lemma": "jawab",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menjawab",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dijawab",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "jawaban",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "terjawab",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "beli",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membeli",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibeli",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pembeli",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "pembelian",
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        {
+          "bentuk": "terbeli",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "membelikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibelikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "jual",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menjual",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dijual",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "penjual",
+          "pos": "nomina",
+          "pola": "pen-"
+        },
+        {
+          "bentuk": "penjualan",
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        {
+          "bentuk": "terjual",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "menjualkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dijualkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "bayar",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membayar",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibayar",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pembayar",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "pembayaran",
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        {
+          "bentuk": "terbayar",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "membayarkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibayarkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "ambil",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengambil",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diambil",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pengambil",
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        {
+          "bentuk": "pengambilan",
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        {
+          "bentuk": "terambil",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "mengambilkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diambilkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "bawa",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membawa",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibawa",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pembawa",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "bawaan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "terbawa",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "membawakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibawakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "buka",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membuka",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibuka",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pembuka",
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        {
+          "bentuk": "pembukaan",
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        {
+          "bentuk": "terbuka",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "membukakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibukakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "tutup",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menutup",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "ditutup",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "penutup",
+          "pos": "nomina",
+          "pola": "pen-"
+        },
+        {
+          "bentuk": "penutupan",
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        {
+          "bentuk": "tertutup",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "menutupi",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "ditutupi",
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      ]
+    },
+    {
+      "lemma": "cari",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mencari",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dicari",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pencari",
+          "pos": "nomina",
+          "pola": "pen-"
+        },
+        {
+          "bentuk": "pencarian",
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        {
+          "bentuk": "mencarikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dicarikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
     }
   ]
 }
