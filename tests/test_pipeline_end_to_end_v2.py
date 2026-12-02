@@ -28,7 +28,7 @@ class PipelineEndToEndV2Tests(unittest.TestCase):
 
         pertanyaan = Chatbot().kirim("Mengapa kamu tidur?")
         self.assertEqual(pertanyaan["intent"], "pertanyaan")
-        self.assertEqual(pertanyaan["status"], "dihasilkan")
+        self.assertEqual(pertanyaan["status"], "informasi_tidak_tersedia")
         self.assertIn("alasan terkait tidur", pertanyaan["respons"])
         self.assertIn("belum tersedia", pertanyaan["respons"])
         self.assertIn("tidak dapat dipastikan", pertanyaan["respons"])
