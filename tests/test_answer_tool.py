@@ -146,7 +146,10 @@ class TestAnswerTool(unittest.TestCase):
         sumber = {
             "fact_id": "f-ibu-baca-buku",
             "proposition": {
-                "subject": {"lemma": ["ibu"], "kata": ["ibu"]},
+                "subject": {
+                    "lemma": ["ibu"], "kata": ["ibu"],
+                    "participant_id": "participant-ibu",
+                },
                 "predicate": {"lemma": ["baca"]},
                 "object": {"lemma": ["buku"], "kata": ["buku"]},
                 "adjuncts": [],
@@ -154,10 +157,21 @@ class TestAnswerTool(unittest.TestCase):
             "provenance": {"source": "conversation", "turn_id": 1},
             "certainty": "asserted",
         }
+        fakta_tidak_cocok = {
+            "fact_id": "f-ayah-baca-air",
+            "proposition": {
+                "subject": {"lemma": ["ayah"], "kata": ["ayah"]},
+                "predicate": {"lemma": ["baca"]},
+                "object": {"lemma": ["air"], "kata": ["air"]},
+                "adjuncts": [],
+            },
+            "provenance": {"source": "conversation", "turn_id": 2},
+            "certainty": "asserted",
+        }
         hasil = bentuk_jawaban({
             "turn": {"text": "Siapa yang baca buku?", "speaker": "user"},
             "semantic_interpretation": frame,
-            "available_facts": [sumber],
+            "available_facts": [sumber, fakta_tidak_cocok],
             "uncertainty": {},
         })
         self.assertEqual(hasil["status"], "jawaban_lengkap")
