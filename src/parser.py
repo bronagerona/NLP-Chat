@@ -335,6 +335,48 @@ def _parse_eksistensial(items):
     return _hasil("sebagian", unsur=unsur, alasan="Unsur setelah frasa nominal eksistensial belum didukung.", jenis="eksistensial")
 
 
+def _penanda_yang(item):
+    """Kenali 'yang' sebagai penanda sintaksis nonleksikal di luar kamus."""
+    bentuk = item.get("token_normal", item.get("kata", ""))
+    return (
+        str(bentuk).casefold() == "yang"
+        and _lemma(item) is None
+        and _pos(item) == "partikel"
+        and item.get("status_morfologi") == "ditemukan"
+        and item.get("jenis_morfologi") == "penanda_struktural"
+    )
+
+
+def _parse_pertanyaan_objek_depan(items, pertanyaan):
+    """Kenali pola O-S-P: 'apa yang + subjek + verba transitif'."""
+    if not pertanyaan or len(items) < 4:
+        return None
+    if not (
+        _lemma(items[0]) == "apa"
+        and _pos(items[0]) == "tanya"
+        and _penanda_yang(items[1])
+    ):
+        return None
+
+    subjek = _frasa_nominal(items, 2)
+    if subjek is None:
+        return _hasil("sebagian", alasan="Penanda 'yang' harus diikuti subjek yang dikenali.", jenis="pertanyaan_objek")
+    akhir_s, bagian_s = subjek
+    if akhir_s + 1 != len(items):
+        return _hasil("sebagian", unsur=[_unsur("O", items[:1]), _unsur("S", bagian_s)], alasan="Pertanyaan objek depan harus diikuti satu predikat verbal.", jenis="pertanyaan_objek")
+
+    predikat = items[akhir_s]
+    if _pos(predikat) != "verba" or not _verba_transitif(predikat):
+        return _hasil("sebagian", unsur=[_unsur("O", items[:1]), _unsur("S", bagian_s)], alasan="Predikat pertanyaan objek depan harus berupa verba transitif yang didukung.", jenis="pertanyaan_objek")
+
+    unsur = [
+        _unsur("O", items[:1]),
+        _unsur("S", bagian_s),
+        _unsur("P", items[akhir_s:]),
+    ]
+    return _hasil("cocok", "O-S-P", unsur, jenis="pertanyaan_objek")
+
+
 def _parse_pertanyaan_depan(items):
     """Kenali kata/frasa tanya awal yang diikuti klausa sederhana S-P."""
     if len(items) < 2:
@@ -420,6 +462,8 @@ def parse(hasil_morfologi):
     for item in items:
         if _bukan_kata(item):
             return _hasil("sebagian", alasan="Tanda baca di tengah kalimat belum didukung.")
+        if _penanda_yang(item):
+            continue
         if _lemma(item) is None or _pos(item) == "unknown":
             return _hasil("sebagian", alasan=f"Token tidak dikenal: {_token(item)}.")
 
@@ -462,6 +506,11 @@ def parse(hasil_morfologi):
     perintah = _parse_perintah(items, tanda_akhir)
     if perintah is not None:
         return perintah
+
+    # Pertanyaan objek dengan penanda depan: "apa yang + S + P".
+    pertanyaan_objek_depan = _parse_pertanyaan_objek_depan(items, pertanyaan)
+    if pertanyaan_objek_depan is not None:
+        return pertanyaan_objek_depan
 
     # Pertanyaan dengan kata/frasa tanya di awal dan klausa sederhana S-P.
     pertanyaan_depan = _parse_pertanyaan_depan(items) if pertanyaan else None
