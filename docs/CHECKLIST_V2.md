@@ -578,7 +578,7 @@ Dokumen ini adalah sumber kebenaran untuk menentukan pekerjaan berikutnya pada p
     - Knowledge Base/Retrieval tetap di luar runtime percakapan.
     - Kamus tetap 550 lemma/12 POS dengan satu POS dan satu makna utama per lemma; tidak menambah relasi atau sense.
     - Jangan mengasumsikan penggunaan LLM, layanan eksternal, atau teknologi tertentu. Pilihan pendekatan harus diputuskan dari hasil audit dan batas proyek.
-  - [ ] 8.6.1 Audit kemampuan Response Generator dan seluruh jalur jawaban yang sudah ada.
+  - [x] 8.6.1 Audit kemampuan Response Generator dan seluruh jalur jawaban yang sudah ada.
     - Kriteria: setiap cabang, input, output, status, dan sumber teks respons ditelusuri ke kode serta tes; dibedakan antara jawaban karakter, konfirmasi analisis, klarifikasi teknis, abstention, dan respons null; contoh uji Termux dipetakan ke jalur aktual; audit tidak mengubah runtime.
   - [ ] 8.6.2 Tetapkan kebutuhan dan cakupan kemampuan pembentukan jawaban alami.
     - Kriteria:
