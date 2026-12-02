@@ -184,6 +184,37 @@ def _cari_lemma_berantai(kata: str, kamus: Mapping[str, str], maks_lapis: int = 
 
     return None
 
+def _aturan_dari_pola(pola: str, bentuk: str) -> list[str]:
+    """Ubah pola turunan kamus menjadi label yang dipakai parser."""
+    aturan = []
+    prefiks = (
+        ("meny", "prefiks meny-"), ("meng", "prefiks meng-"),
+        ("mem", "prefiks mem-"), ("men", "prefiks men-"),
+        ("peny", "prefiks peny-"), ("peng", "prefiks peng-"),
+        ("pem", "prefiks pem-"), ("pen", "prefiks pen-"),
+        ("pel", "prefiks pel-"), ("pe", "prefiks pe-"),
+        ("ber", "prefiks ber-"), ("ter", "prefiks ter-"),
+        ("di", "prefiks di-"), ("ke", "prefiks ke-"),
+        ("per", "prefiks per-"), ("me", "prefiks me-"),
+    )
+    for awal, label in prefiks:
+        if pola.startswith(awal):
+            if awal in {"me", "men", "mem", "meng", "meny"}:
+                label = next(
+                    (f"prefiks {p}-" for p in ("meny", "meng", "mem", "men", "me")
+                     if bentuk.startswith(p)),
+                    label,
+                )
+            aturan.append(label)
+            break
+    if pola.endswith("kan"):
+        aturan.append("sufiks -kan")
+    elif pola.endswith("an"):
+        aturan.append("sufiks -an")
+    elif pola.endswith("i"):
+        aturan.append("sufiks -i")
+    return aturan or ["bentuk turunan terdaftar"]
+
 def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
     """Cari lemma token melalui aturan imbuhan dan pencocokan kamus."""
     if not isinstance(token, str):
@@ -231,13 +262,18 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
     turunan = getattr(kamus, "turunan", {})
     if token in turunan:
         data_turunan = turunan[token]
+        hasil_aturan = _cari_lemma_berantai(token, kamus)
+        if hasil_aturan is not None and hasil_aturan[0] == data_turunan["lemma"]:
+            aturan = hasil_aturan[2]
+        else:
+            aturan = _aturan_dari_pola(data_turunan["pola"], token)
         return {
             "kata": token,
             "lemma": data_turunan["lemma"],
             "pos": data_turunan["pos"],
             "status": "ditemukan",
             "jenis": "kata_berimbuhan",
-            "imbuhan": ["bentuk turunan terdaftar"],
+            "imbuhan": aturan,
         }
 
     # Jangan mengembalikan bentuk leksikal yang belum ada di kamus ke
