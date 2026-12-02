@@ -238,9 +238,10 @@ def _parse_perintah(items, tanda_akhir):
     elif _pos(items[awal]) != "verba":
         return None
 
-    # Penanda larangan "jangan" sudah cukup jelas untuk mengenali perintah
-    # meskipun pengguna tidak menutup kalimat dengan tanda seru.
-    if tanda_akhir != "!" and jenis != "larangan":
+    # Penanda gramatikal larangan dan permintaan sopan sudah cukup untuk
+    # mengenali fungsi perintah tanpa mewajibkan tanda seru.
+    # Perintah langsung dan ajakan tanpa penanda tetap memerlukan "!".
+    if tanda_akhir != "!" and jenis not in {"larangan", "permintaan", "permohonan"}:
         return None
 
     if awal >= len(items) or _pos(items[awal]) != "verba" or _lemma(items[awal]) is None:
