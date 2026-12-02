@@ -41,6 +41,7 @@ def replay_gold_corpus():
     factual_answers_without_evidence = 0
     topic_checks = 0
     topic_matches = 0
+    topic_mismatches = []
 
     for session in corpus["sesi"]:
         bot = Chatbot()
@@ -71,8 +72,17 @@ def replay_gold_corpus():
             topic_match = None
             if expected_topic is not None:
                 topic_checks += 1
-                topic_match = actual_topic == expected_topic
+                # [] dan None sama-sama menyatakan tidak ada topik aktif.
+                expected_normalized = expected_topic or None
+                actual_normalized = actual_topic or None
+                topic_match = actual_normalized == expected_normalized
                 topic_matches += int(topic_match)
+                if not topic_match:
+                    topic_mismatches.append({
+                        "id": annotation.get("id"),
+                        "expected": expected_topic,
+                        "actual": actual_topic,
+                    })
 
             evidence = answer.get("evidence", []) if isinstance(answer, dict) else []
             records.append({
@@ -118,8 +128,9 @@ def replay_gold_corpus():
             "complete_answers_missing_proposition_or_evidence": factual_answers_without_evidence,
         },
         "topic_continuity": {
-            "cases_with_gold_topic": topic_checks,
+            "cases_with_gold_topic_or_explicit_no_topic": topic_checks,
             "matches": topic_matches,
+            "mismatches": topic_mismatches,
         },
         "not_automatically_scored": [
             "ketepatan isi terhadap semua kriteria anotasi",
