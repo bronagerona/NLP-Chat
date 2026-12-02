@@ -1620,7 +1620,7 @@ Audit 8.6.1 dan pemeriksaan modul menunjukkan beberapa prasyarat belum tersedia 
 - Kontrak Chatbot saat ini belum menerima identitas pembicara/lawan bicara dan data fakta karakter/dunia secara eksplisit.
 - Belum ada pencocok relasional antara kebutuhan informasi pertanyaan dan fakta percakapan.
 - Response Generator saat ini merealisasikan ulang klausa sumber atau menyatakan informasi belum tersedia; ia belum membentuk proposisi jawaban baru dari fakta.
-- Reaslisasi bahasa masih terbatas pada pola struktur tertentu dan belum membuktikan fleksibilitas urutan/konstruksi atau keluwesan percakapan.
+- Realisasi bahasa masih terbatas pada pola struktur tertentu dan belum membuktikan fleksibilitas urutan/konstruksi atau keluwesan percakapan.
 - Belum ada bukti tes end-to-end yang menunjukkan jawaban lintas giliran dengan provenance.
 
 Daftar ini adalah gap desain/kemampuan yang perlu ditangani bertahap, bukan klaim bahwa seluruh pipeline atau setiap modul gagal. Implementasi dan tes prototipe menjadi pekerjaan tahap berikutnya.
