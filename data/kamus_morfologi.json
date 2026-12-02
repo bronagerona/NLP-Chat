@@ -2135,6 +2135,346 @@
           "pola": "-an"
         }
       ]
+    },
+    {
+      "lemma": "ingin",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menginginkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diinginkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "keinginan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "berkeinginan",
+          "pos": "verba",
+          "pola": "ber-ke-an"
+        },
+        {
+          "bentuk": "mengingini",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "diingini",
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      ]
+    },
+    {
+      "lemma": "mau",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "kemauan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "berkemauan",
+          "pos": "verba",
+          "pola": "ber-ke-an"
+        },
+        {
+          "bentuk": "semaunya",
+          "pos": "adverbia",
+          "pola": "se-nya"
+        },
+        {
+          "bentuk": "semau",
+          "pos": "adverbia",
+          "pola": "se-"
+        },
+        {
+          "bentuk": "dimaui",
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      ]
+    },
+    {
+      "lemma": "minta",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "meminta",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diminta",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "permintaan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "peminta",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "dimintakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "memintakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "tolak",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menolak",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "ditolak",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "penolakan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "penolak",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "tertolak",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "menolakkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "setuju",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menyetujui",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "disetujui",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "persetujuan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "ketidaksetujuan",
+          "pos": "nomina",
+          "pola": "ke-tidak-an"
+        }
+      ]
+    },
+    {
+      "lemma": "bantu",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membantu",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibantu",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "bantuan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pembantu",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "terbantu",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "membantukan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dibantukan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "percaya",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mempercayai",
+          "pos": "verba",
+          "pola": "memper-i"
+        },
+        {
+          "bentuk": "dipercayai",
+          "pos": "verba",
+          "pola": "di-per-i"
+        },
+        {
+          "bentuk": "kepercayaan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "terpercaya",
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "mempercayakan",
+          "pos": "verba",
+          "pola": "memper--kan"
+        },
+        {
+          "bentuk": "dipercayakan",
+          "pos": "verba",
+          "pola": "di-per--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "bilang",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "membilang",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dibilang",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "bilangan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pembilang",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "perbilangan",
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      ]
+    },
+    {
+      "lemma": "paham",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memahami",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dipahami",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "pemahaman",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terpahami",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "sepaham",
+          "pos": "adjektiva",
+          "pola": "se-"
+        }
+      ]
+    },
+    {
+      "lemma": "ajak",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengajak",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diajak",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "ajakan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pengajak",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "mengajaki",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "diajakkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
     }
   ]
 }
