@@ -598,7 +598,7 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
       4. Kemampuan harus berlaku lintas bentuk ujaran dan susunan kalimat yang dapat dipahami pipeline, tanpa menetapkan kalimat target, pola kalimat jawaban per intent, variasi respons baku, atau bank dialog.
       5. Batas kemampuan, prasyarat informasi, dan kondisi ketika sistem perlu membatasi jawaban, meminta klarifikasi, atau menyatakan informasi tidak tersedia dijelaskan berdasarkan bukti semantik dan konteks, bukan berdasarkan daftar template.
       6. Tidak mengasumsikan Knowledge Base/Retrieval, LLM, layanan eksternal, atau teknologi tertentu; tidak mengubah kamus 550 lemma/12 POS.
-  - [ ] 8.6.3 Tetapkan kontrak input Answer Tool.
+  - [x] 8.6.3 Tetapkan kontrak input Answer Tool. Kontrak berversi, snapshot mandiri, pemetaan field terhadap modul saat ini, dan gap integrasi dicatat di `docs/REKAP_PENGUJIAN_V2.md` pada bagian “Kontrak input Answer Tool — 8.6.3”.
     - Kriteria: kontrak menyebut frame/hasil semantik, fungsi ujaran dan intent sebagai metadata interpretasi (bukan pemilih respons), konteks dialog yang relevan, identitas pembicara dan lawan bicara, fakta karakter/dunia yang secara eksplisit diberikan pemanggil, status ketidakpastian, serta provenance; field yang tidak tersedia tetap unknown/null dan tidak ditebak; kontrak tidak bergantung pada akses objek internal mutable.
   - [ ] 8.6.4 Tetapkan sumber fakta dan kebijakan grounding jawaban.
     - Kriteria: setiap fakta yang boleh dipakai memiliki sumber eksplisit (pesan saat ini, riwayat percakapan yang sah, atau data karakter/dunia yang diberikan pemanggil); aturan konflik, kedaluwarsa, ketidakpastian, dan ketiadaan fakta ditentukan; KB/Retrieval tidak diaktifkan; tidak ada fakta rekaan.
