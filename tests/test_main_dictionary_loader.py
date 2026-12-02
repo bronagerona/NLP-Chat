@@ -7,18 +7,18 @@ from src.tokenizer import tokenisasi
 
 
 class MainDictionaryLoaderTests(unittest.TestCase):
-    def test_loader_menghasilkan_550_record_dengan_tiga_field(self):
+    def test_loader_menghasilkan_551_record_dengan_tiga_field(self):
         records = muat_record_kamus()
-        self.assertEqual(len(records), 550)
+        self.assertEqual(len(records), 551)
         for lemma, record in records.items():
             with self.subTest(lemma=lemma):
                 self.assertEqual(set(record), {"lemma", "pos", "makna"})
                 self.assertEqual(record["lemma"], lemma)
                 self.assertTrue(record["makna"] is None or (isinstance(record["makna"], str) and record["makna"].strip()))
 
-    def test_seluruh_550_lemma_memiliki_satu_makna_non_kosong(self):
+    def test_seluruh_551_lemma_memiliki_satu_makna_non_kosong(self):
         records = muat_record_kamus()
-        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 550)
+        self.assertEqual(sum(record["makna"] is not None for record in records.values()), 551)
         self.assertEqual(sum(record["makna"] is None for record in records.values()), 0)
         self.assertEqual(records["saya"]["makna"], "Kata ganti untuk menyebut diri orang yang sedang berbicara.")
         self.assertEqual(records["aku"]["makna"], "Kata ganti diri orang pertama tunggal dalam percakapan akrab.")
@@ -137,7 +137,7 @@ class MainDictionaryLoaderTests(unittest.TestCase):
 
     def test_pipeline_menerima_proyeksi_lemma_pos_saja(self):
         kamus = muat_kamus()
-        self.assertEqual(len(kamus), 550)
+        self.assertEqual(len(kamus), 551)
         self.assertTrue(all(isinstance(pos, str) for pos in kamus.values()))
         self.assertNotIn("makna", kamus)
         self.assertEqual(len(set(kamus.values())), 12)
