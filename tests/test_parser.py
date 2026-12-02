@@ -793,6 +793,19 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["pola"], "K-S-P")
                 self.assertEqual(hasil["unsur"][0]["lemma"], lemma)
 
+    def test_pertanyaan_preposisional_mana_dengan_penulisan_gabung(self):
+        contoh = (
+            ("Dimana kamu tidur?", "pertanyaan_lokasi", ["di", "mana"]),
+            ("Kemana kamu pergi?", "pertanyaan_tujuan", ["ke", "mana"]),
+            ("Darimana kamu datang?", "pertanyaan_asal", ["dari", "mana"]),
+        )
+        for teks, jenis, lemma in contoh:
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["jenis_kalimat"], jenis)
+                self.assertEqual(hasil["unsur"][0]["lemma"], lemma)
+
     def test_pertanyaan_kata_tanya_depan_tidak_menerima_klausa_tidak_lengkap(self):
         for teks in ("Mengapa kamu?", "Bila kamu?", "Di mana tidur?"):
             with self.subTest(teks=teks):
