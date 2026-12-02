@@ -246,6 +246,16 @@ Kamu:
 
 Sistem berhasil menyimpan fakta “Aku tidur di rumah” dan menjawab bentuk “di mana” dengan lokasi yang benar. Bentuk gabung “dimana” gagal sebelum jawaban fakta dapat dibentuk.
 
+### Retest interaktif setelah perbaikan
+
+```text
+Kamu: mereka minum air kemudian makan nasi
+Sistem: Mereka minum air kemudian makan nasi.
+Kamu:
+```
+
+**Hasil:** Lulus. Subjek klausa pertama dipahami sebagai subjek tersirat klausa kedua dan tidak diulang dalam realisasi jawaban.
+
 ### Batas kesimpulan saat ini
 
 - Bukti menunjukkan perbedaan pemrosesan antara ejaan terpisah dan gabung.
@@ -877,7 +887,7 @@ Kamu:
 
 **Tanggal:** 2026-12-02  
 **Fokus:** Kalimat majemuk urutan waktu dengan subjek klausa kedua yang tidak diulang.  
-**Status:** Kegagalan interaktif tercatat; perbaikan kode dan regression test sudah dikomit; CI dan retest Termux menunggu konfirmasi.
+**Status:** Lulus uji interaktif Termux setelah perbaikan; status CI untuk commit akhir belum terkonfirmasi.
 
 ### Transkrip aktual sebelum perbaikan
 
