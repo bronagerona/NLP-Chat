@@ -2190,7 +2190,7 @@ Klasifikasi ini memakai bukti keluaran CLI Termux yang tercatat di atas. Kategor
 | Variasi susunan pertanyaan | di mana aku tidur? dijawab Di rumah., sedangkan aku tidur di mana? meminta klarifikasi | Pemahaman pertanyaan lokasi bergantung pada susunan kata | Fakta konteks tetap tersedia; lapisan penyebab tidak diketahui |
 | Pertanyaan objek | Setelah aku minum air, apa yang aku minum? meminta klarifikasi generik, bukan menjawab air | Pertanyaan objek/keterkaitan pertanyaan dengan fakta sebelumnya belum berhasil | Tidak membuktikan fakta minum hilang; lapisan penyebab tidak diketahui |
 | Klarifikasi berbasis fragmen | Setelah aku makan sayur, fragmen sayur diperlakukan sebagai pelaku yang belum memiliki tindakan | Fragmen tidak dipakai sebagai jawaban klarifikasi kontekstual | Tidak diketahui apakah kegagalan berada pada pengelolaan konteks, interpretasi fragmen, atau tahap lain |
-| Sapaan | halo pernah menghasilkan Halo. dan pada proses baru meminta kalimat lebih lengkap | Pengenalan sapaan tidak konsisten antarproses uji | Belum diketahui apakah penyebabnya inisialisasi, pengenalan ujaran, atau realisasi |
+| Sapaan | halo menghasilkan Halo. saat menjadi pesan pertama; pada proses baru halo dikirim setelah pertanyaan pertama dan sistem meminta kalimat lebih lengkap | Sapaan pembuka dikenali hanya pada giliran pertama; sapaan di tengah percakapan belum didukung oleh aturan intent saat ini | Bukan bukti inkonsistensi antarproses. Kode Intent Recognition membatasi sapaan pada giliran 0 |
 | Respons sosial | terima kasih berulang kali dikenali sebagai ungkapan_terima_kasih, tetapi keluaran berupa metadata internal | Pengenalan fungsi ujaran berhasil; realisasi balasan sosial gagal | Tidak boleh dianggap dialog sosial berhasil; lapisan realisasi belum diketahui |
 | Kewajaran respons pernyataan | aku makan nasi, aku makan sayur, dan aku minum air dijawab dengan pengulangan/parafrasa langsung | Respons pernyataan masih cenderung mengulang input | Penilaian terbatas pada contoh yang diuji; bukan bukti semua pernyataan gagal |
 
@@ -2205,3 +2205,74 @@ Klasifikasi ini memakai bukti keluaran CLI Termux yang tercatat di atas. Kategor
 ### Hasil klasifikasi
 
 Klasifikasi tingkat perilaku untuk bukti Termux yang tersedia telah dilakukan. **Tidak ada kegagalan yang diatribusikan ke Tokenizer, Morphology, Parser, Semantic Interpreter, Dialog Manager, atau Answer Tool** karena bukti CLI tidak cukup untuk menentukan lapisan tersebut. Penetapan akar penyebab memerlukan inspeksi trace/status antar-lapisan atau tes terarah pada butir 8.5. Hasil ini tidak menyatakan perbaikan telah dilakukan dan tidak menutup butir pengujian interaktif 8.3.
+
+
+## Koreksi hasil klasifikasi sapaan setelah inspeksi kode — 8.4 (2026-12-02)
+
+Klasifikasi awal yang menyebut sapaan tidak konsisten antarproses dikoreksi. Pada transcript proses baru, input pertama adalah pertanyaan `Di mana aku tidur?`; `halo` baru dikirim pada giliran berikutnya. Pemeriksaan `src/intent_recognition.py` menunjukkan bahwa pengenalan `halo`/ `hai` memang dibatasi oleh kondisi `giliran == 0`. Dengan demikian, hasil tersebut **bukan bukti inkonsistensi antarproses**. Perilaku yang teramati adalah sapaan hanya didukung sebagai pembuka sesi, sedangkan sapaan pada giliran lanjutan tidak dikenali sebagai sapaan. Kebutuhan mendukung sapaan di tengah percakapan perlu diputuskan sebagai cakupan fitur pada rencana 8.5, bukan dianggap otomatis sebagai regresi.
+
+## Rencana regresi dan perbaikan terurut — 8.5 (2026-12-02)
+
+Rencana ini dibuat sebelum perubahan kode. Setiap paket harus memiliki tes regresi positif, negatif, batas/ambigu, dan pemeriksaan kompatibilitas. Tidak ada kode runtime atau kamus yang diubah pada tahap perencanaan ini.
+
+### Prioritas 1 — pertanyaan objek dengan konstruksi kata tanya di depan
+
+- Bukti pemicu: setelah `aku minum air`, pertanyaan `apa yang aku minum?` menghasilkan klarifikasi generik, bukan jawaban `air`.
+- Inspeksi kode: Parser memiliki pola pertanyaan objek dengan kata tanya `apa` setelah predikat transitif (misalnya pola `S-P-O`), tetapi belum ditemukan aturan setara untuk konstruksi `apa yang + S + P`. Ini adalah gap cakupan aturan yang teramati pada kode; penyebab runtime lengkap tetap perlu dikonfirmasi melalui trace dan tes terarah.
+- Target regresi:
+  1. Pernyataan `Aku minum air.` diikuti `Apa yang aku minum?` harus menghasilkan frame pertanyaan objek dengan subjek dan predikat `minum` teridentifikasi, lalu Answer Tool hanya menjawab `Air.` bila fakta sesi cocok dan memiliki evidence.
+  2. Bentuk yang telah didukung seperti `Kamu baca apa?` harus tetap lulus.
+  3. Tanpa fakta yang cocok, sistem tidak boleh mengarang objek.
+  4. Jika subjek/predikat tidak teridentifikasi atau konteks ambigu, sistem harus tetap abstain/meminta klarifikasi, bukan memilih fakta secara acak.
+- Kriteria penerimaan: Parser menghasilkan struktur yang tepat; Semantic Interpreter menghasilkan `jenis=pertanyaan` dan `target_pertanyaan=objek`; Dialog Manager menyediakan fakta yang cocok; Answer Tool mengembalikan nilai dengan evidence yang sesuai; seluruh kontrol negatif dan regresi lama lulus.
+
+### Prioritas 2 — variasi susunan pertanyaan lokasi
+
+- Bukti pemicu: `di mana aku tidur?` dijawab dari fakta sesi, sedangkan `aku tidur di mana?` meminta klarifikasi.
+- Target regresi: kedua susunan harus menghasilkan target lokasi dan predikat/subjek yang sama untuk fakta yang sama.
+- Kontrol: tanpa fakta lokasi harus abstain; fakta predikat lain atau subjek lain tidak boleh terpilih; pola pertanyaan lokasi awal yang sudah lulus tetap lulus.
+- Kriteria penerimaan: frame semantik ekuivalen pada dua susunan; jawaban hanya berasal dari fakta yang cocok dan menyertakan evidence.
+
+### Prioritas 3 — permintaan/perintah dengan penanda kesantunan
+
+- Bukti pemicu: `Tolong baca buku!` hanya diulang sebagai teks huruf kecil.
+- Target regresi: bedakan jenis ujaran permintaan dari pernyataan; identifikasi predikat dan objek secara tepat; Answer Tool harus memproses frame sebagai permintaan tanpa membuat klaim bahwa tindakan dunia nyata telah dijalankan.
+- Kontrol: `Baca buku!`, larangan, permohonan, dan kalimat deklaratif yang mirip harus mempertahankan fungsi masing-masing.
+- Kriteria penerimaan: status Parser, frame Semantic Interpreter, fungsi ujaran, dan keluaran Answer Tool konsisten; tidak ada kalimat jawaban template atau klaim tindakan palsu.
+
+### Prioritas 4 — fragmen klarifikasi yang merujuk ke giliran sebelumnya
+
+- Bukti pemicu: setelah `aku makan sayur`, fragmen `sayur` diperlakukan sebagai pelaku tanpa tindakan, bukan sebagai jawaban klarifikasi.
+- Target regresi: sistem hanya menghubungkan fragmen ke slot klarifikasi yang memang sedang terbuka dan cocok; bila tidak ada slot terbuka atau ada lebih dari satu kandidat, jangan menebak.
+- Kontrol: fragmen yang tidak terkait konteks tidak boleh mengubah fakta atau referen aktif.
+- Kriteria penerimaan: status slot klarifikasi, referen, dan fakta sebelum/sesudah giliran dapat diperiksa; tidak ada resolusi acak.
+
+### Prioritas 5 — diagnostik unknown dan klarifikasi spesifik
+
+- Bukti pemicu: `mayur` menghasilkan klarifikasi generik yang tidak menunjuk bagian yang belum dikenali.
+- Target regresi: jika token tidak memiliki lemma/POS yang sah, hasil diagnostik harus mempertahankan token/slot yang tidak dikenali; klarifikasi harus menunjuk kekurangan yang benar-benar tersedia dari hasil analisis.
+- Kontrol: kata yang dikenal seperti `sayur` tidak boleh salah ditandai unknown; kata di dalam gloss tidak otomatis dianggap lemma.
+- Kriteria penerimaan: bukti token unknown dapat ditelusuri tanpa menambah atau mengubah isi kamus 550 lema.
+
+### Prioritas 6 — realisasi respons sosial tanpa template
+
+- Bukti pemicu: `terima kasih` dikenali sebagai fungsi sosial tetapi menghasilkan metadata internal, bukan respons percakapan.
+- Batas desain: jangan menambahkan balasan siap pakai seperti `sama-sama`, bank dialog, atau pemetaan intent-ke-kalimat. Respons hanya boleh dibentuk dinamis jika konteks dan makna menyediakan dasar yang cukup; jika tidak, status non-jawaban tetap eksplisit dan tidak boleh ditampilkan sebagai metadata internal kepada pengguna.
+- Target regresi: pisahkan metadata internal dari teks yang ditampilkan; uji beberapa konteks sosial yang berbeda dan kontrol tanpa konteks yang cukup.
+- Kriteria penerimaan: tidak ada metadata teknis yang bocor sebagai ujaran; tidak ada kalimat sosial template; hasil dinamis harus didukung konteks.
+
+### Prioritas 7 — respons pernyataan yang tidak sekadar mengulang input
+
+- Bukti pemicu: beberapa pernyataan aktivitas direalisasikan sebagai pengulangan/parafrasa.
+- Target regresi: tentukan perilaku dialog yang sah untuk respons terhadap pernyataan berdasarkan konteks, tanpa menciptakan fakta, pertanyaan, atau balasan karakter siap pakai.
+- Kontrol: pernyataan tanpa konteks tidak boleh memicu respons faktual yang tidak didukung; frame dan isi yang dihasilkan harus setia pada makna.
+- Kriteria penerimaan: evaluasi kualitas kualitatif memeriksa relevansi, kesetiaan, kewajaran, dan grounding; tidak cukup hanya menguji bahwa fungsi menghasilkan string.
+
+### Urutan pelaksanaan dan gerbang
+
+1. Mulai dari Prioritas 1 karena ada pasangan pernyataan–pertanyaan faktual yang jelas dan hasil yang dapat diuji end-to-end.
+2. Lanjutkan Prioritas 2 dan 3 setelah regresi prioritas sebelumnya hijau.
+3. Kerjakan Prioritas 4 dan 5 dengan inspeksi trace lintas lapisan agar perbaikan tidak menebak sumber masalah.
+4. Prioritas 6 dan 7 memerlukan desain perilaku percakapan non-template dan evaluasi kualitas; jangan menyelesaikannya dengan menambahkan bank kalimat.
+5. Untuk setiap paket: tambahkan tes terlebih dahulu, jalankan CI pada commit tepat, inspeksi keluaran tiap lapisan, lalu uji ulang interaktif Termux. Jangan mengubah `data/kamus.json`, KB/Retrieval, atau arsitektur Answer Tool tanpa kebutuhan yang terbukti dan persetujuan.
+6. Butir 8.5 tetap terbuka sampai paket regresi dan perbaikan yang dipilih benar-benar diimplementasikan serta diverifikasi. Dokumen ini baru menetapkan urutan dan kriteria penerimaan.
