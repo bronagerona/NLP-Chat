@@ -325,3 +325,15 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Kode runtime tidak diubah dan tidak ada file dihapus. Tes dan CI belum dijalankan pada tahap audit ini.
 - **Koreksi urutan audit:** Intent Recognition telah diaudit dan dicatat sebelumnya di Checklist V3; karena itu tidak perlu mengulang auditnya. Pemeriksaan berikutnya beralih ke komponen yang belum diaudit.
 - Sub-tahap 1.2 tetap terbuka.
+
+
+**Pendalaman audit sub-tahap 1.2 — Morphological Analyzer dan batas tanggung jawab Lexical Analyzer (branch `main`):**
+
+- Jalur runtime terkonfirmasi langsung pada `src/parser.py::parse_teks()`: Tokenizer → Normalizer → `analisis_leksikal()` → `analisis_morfologi()` → Parser. Hasil leksikal diteruskan langsung ke Morphological Analyzer.
+- `src/lexical_analyzer.py` mencocokkan token normal ke kamus untuk menetapkan lemma/POS/status, serta mempertahankan pasangan token asli dan token normal.
+- `src/morphological_analyzer.py` kembali melakukan pencocokan persis terhadap kamus sebelum mencoba analisis prefiks, sufiks, konfiks, peluluhan, klitik, kombinasi imbuhan, dan reduplikasi penuh. Ia menghasilkan lemma, POS, status morfologi, jenis bentuk, dan jejak imbuhan yang dipakai Parser.
+- Dengan demikian pencocokan kata dasar/POS dilakukan dua kali. Morphological Analyzer sudah memiliki fungsi pencocokan persis yang diperlukan sebagai titik awal analisis bentuk; keluaran leksikal sebelumnya tidak dipakai sebagai dasar keputusan lemma/POS akhir. Data yang benar-benar dibutuhkan dari tahap leksikal adalah token asli dan token normal untuk dipertahankan.
+- Tes Morphological Analyzer mencakup kata dasar seluruh kamus, bentuk turunan, pola imbuhan dan peluluhan, klitik, kombinasi imbuhan, reduplikasi, tanda baca, token tidak dikenal, validasi input, dan ketidakubahan kamus. Tes Lexical Analyzer mencakup pencocokan kamus, unknown, tanda baca, normalisasi token, urutan token, validasi, dan ketidakubahan kamus. Tes tersedia tetapi belum dijalankan dalam audit ini.
+- **Putusan audit dipertegas:** Morphological Analyzer **DIPERTAHANKAN dan menjadi pemilik tunggal analisis token leksikal+morfologis** setelah migrasi. Lexical Analyzer **DIGABUNGKAN ke Morphological Analyzer**, bukan dipertahankan sebagai tahap analisis terpisah. Saat implementasi, Morphological Analyzer harus menerima token asli dan token normal, melakukan pencocokan persis satu kali, lalu meneruskan analisis morfologis hanya jika tidak ada kecocokan kamus. Pertahankan metadata token, perilaku tanda baca/unknown, dan cakupan tes; setelah seluruh pemanggil dan tes dimigrasikan, hapus modul Lexical Analyzer dan tes duplikatifnya.
+- **Belum boleh menghapus atau mengubah runtime sekarang.** Perubahan baru dilakukan setelah audit seluruh komponen selesai dan target arsitektur ditetapkan pada tahap berikutnya.
+- CI dan tes tidak dijalankan. Sub-tahap 1.2 tetap terbuka.
