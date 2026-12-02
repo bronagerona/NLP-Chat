@@ -669,7 +669,28 @@
       "lemma": "kasih",
       "pos": "nomina",
       "makna": "Perasaan sayang atau cinta kepada seseorang.",
-      "turunan": {}
+      "turunan": {
+        "mengasihi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dikasihi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pengasih": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "mengasihani": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dikasihani": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      }
     },
     {
       "lemma": "makasih",
@@ -997,7 +1018,28 @@
       "lemma": "baru",
       "pos": "adjektiva",
       "makna": "Sifat sesuatu yang belum lama ada, dibuat, atau diperoleh.",
-      "turunan": {}
+      "turunan": {
+        "memperbarui": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "diperbarui": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "pembaruan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terbaru": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        "kebaruan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "segera",
@@ -1087,7 +1129,24 @@
       "lemma": "benar",
       "pos": "adjektiva",
       "makna": "Sifat sesuatu yang sesuai dengan kenyataan atau tidak keliru.",
-      "turunan": {}
+      "turunan": {
+        "membenarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibenarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pembenaran": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "kebenaran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "langsung",
@@ -1152,49 +1211,229 @@
       "lemma": "besar",
       "pos": "adjektiva",
       "makna": "Sifat sesuatu yang memiliki ukuran atau jumlah lebih dari ukuran atau jumlah umum.",
-      "turunan": {}
+      "turunan": {
+        "membesar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "membesarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibesarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pembesaran": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "kebesaran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terbesar": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "kecil",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran yang lebih rendah daripada ukuran umum atau pembandingnya.",
-      "turunan": {}
+      "turunan": {
+        "mengecil": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "mengecilkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dikecilkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pengecilan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terkecil": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "baik",
       "pos": "adjektiva",
       "makna": "Memiliki sifat, mutu, atau keadaan yang dinilai positif.",
-      "turunan": {}
+      "turunan": {
+        "membaik": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "memperbaiki": {
+          "pos": "verba",
+          "pola": "memper-i"
+        },
+        "diperbaiki": {
+          "pos": "verba",
+          "pola": "diper-i"
+        },
+        "perbaikan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "kebaikan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terbaik": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "buruk",
       "pos": "adjektiva",
       "makna": "Memiliki sifat, mutu, atau keadaan yang dinilai tidak baik.",
-      "turunan": {}
+      "turunan": {
+        "memburuk": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "memperburuk": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "diperburuk": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "pemburukan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "keburukan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terburuk": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "bagus",
       "pos": "adjektiva",
       "makna": "Memiliki mutu atau penampilan yang baik dan menyenangkan.",
-      "turunan": {}
+      "turunan": {
+        "memperbagus": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "diperbagus": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "kebagusan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "jelek",
       "pos": "adjektiva",
       "makna": "Memiliki penampilan atau mutu yang tidak baik.",
-      "turunan": {}
+      "turunan": {
+        "menjelekkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dijelekkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penjelekan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kejelekan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terjelek": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tinggi",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran dari bawah ke atas yang besar.",
-      "turunan": {}
+      "turunan": {
+        "meninggi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "meninggikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditinggikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "peninggian": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "ketinggian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "tertinggi": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "rendah",
       "pos": "adjektiva",
       "makna": "Memiliki posisi atau ukuran dari bawah ke atas yang kecil.",
-      "turunan": {}
+      "turunan": {
+        "merendah": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "merendahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "direndahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perendahan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "kerendahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terendah": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "panjang",
