@@ -136,6 +136,35 @@ class TestAnswerTool(unittest.TestCase):
             bentuk_jawaban("bukan snapshot")
 
 
+    def test_pertanyaan_siapa_yang_mengambil_pelaku_dari_fakta(self):
+        frame = interpretasi_semantik(
+            parse_teks("Siapa yang baca buku?", muat_kamus()),
+            muat_record_kamus(),
+        )
+        self.assertEqual(frame["status"], "lengkap")
+        self.assertEqual(frame["makna"]["target_pertanyaan"], "pelaku")
+        sumber = {
+            "fact_id": "f-ibu-baca-buku",
+            "proposition": {
+                "subject": {"lemma": ["ibu"], "kata": ["ibu"]},
+                "predicate": {"lemma": ["baca"]},
+                "object": {"lemma": ["buku"], "kata": ["buku"]},
+                "adjuncts": [],
+            },
+            "provenance": {"source": "conversation", "turn_id": 1},
+            "certainty": "asserted",
+        }
+        hasil = bentuk_jawaban({
+            "turn": {"text": "Siapa yang baca buku?", "speaker": "user"},
+            "semantic_interpretation": frame,
+            "available_facts": [sumber],
+            "uncertainty": {},
+        })
+        self.assertEqual(hasil["status"], "jawaban_lengkap")
+        self.assertEqual(hasil["proposition"]["relasi"], "subjek")
+        self.assertEqual(hasil["proposition"]["nilai"]["lemma"], ["ibu"])
+        self.assertEqual(hasil["evidence"][0]["fact_id"], "f-ibu-baca-buku")
+
     def test_pertanyaan_objek_depan_mengambil_objek_dari_fakta_yang_cocok(self):
         frame = interpretasi_semantik(
             parse_teks("Apa yang aku minum?", muat_kamus()),
