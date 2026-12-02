@@ -246,3 +246,15 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - **Putusan audit:** Lexical Analyzer **TUMPANG TINDIH — GABUNGKAN KE Morphological Analyzer**. Pemilik akhir pencocokan kata persis dan analisis token adalah Morphological Analyzer, karena ia sudah melakukan pencocokan persis dan membutuhkan token normal sebagai input untuk analisis lanjutan. Saat migrasi, pertahankan metadata token asli/normal dan perilaku tanda baca/unknown serta cakupan tesnya; hapus tahap pencocokan lemma/POS awal yang dihitung ulang. Jangan hapus file atau mengubah runtime sekarang.
 - Bukti jalur runtime berasal dari `parse_teks()` di Parser; tes langsung Lexical Analyzer berada di `tests/test_lexical_analyzer.py`. Belum ada tes/CI yang dijalankan pada sesi audit ini, dan belum ada perubahan kode runtime.
 
+
+
+**Catatan penelusuran sub-tahap 1.2 — Tokenizer dan Normalizer (branch `main`):**
+
+- Jalur Parser yang telah diperiksa menjalankan `tokenisasi(teks)`, lalu `normalisasi(tokens)`, sebelum analisis token berikutnya. Keduanya merupakan tahap prapemrosesan pada jalur runtime.
+- `src/tokenizer.py::tokenisasi()` memecah teks menjadi token kata, angka/desimal, dan tanda baca; spasi/whitespace diabaikan dan kapitalisasi asli dipertahankan. Tokenizer tidak mengubah bentuk kata.
+- `src/normalizer.py::normalisasi()` menjalankan normalisasi per token: huruf kecil dan pemetaan variasi informal negasi `nggak/gak/enggak/ga` menjadi `tidak`. Tanda baca dipertahankan. Normalizer tidak memecah teks menjadi token.
+- `tests/test_tokenizer.py` menguji pemisahan kata, tanda baca, whitespace, angka/desimal, tanda hubung, singkatan, pelestarian kapitalisasi, input kosong, dan validasi tipe. `tests/test_normalizer.py` menguji lowercase, variasi negasi, pelestarian tanda baca dan token asli, input kosong, serta validasi tipe.
+- **Putusan audit:** Tokenizer **DIPERTAHANKAN** sebagai pemilik segmentasi teks menjadi token. Normalizer **DIPERTAHANKAN** sebagai pemilik normalisasi bentuk token. Tanggung jawab keduanya berbeda dan berurutan; menggabungkannya akan mencampur segmentasi dengan perubahan bentuk token tanpa menghilangkan duplikasi yang terbukti.
+- Pencarian kode GitHub berdasarkan nama pemanggilan tidak mengembalikan hasil yang dapat dipakai, sehingga bukti pemanggil dibatasi pada jalur Parser yang diperiksa langsung. Tes unit masing-masing tersedia, tetapi tidak dijalankan dalam sesi audit ini.
+- Belum ada perubahan kode runtime dan belum ada penghapusan. Sub-tahap 1.2 tetap terbuka sampai modul lain dalam inventarisasi selesai ditelusuri.
+
