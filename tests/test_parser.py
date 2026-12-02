@@ -920,6 +920,21 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["klausa"][0]["hubungan"], "penambahan")
         self.assertEqual([k["pola"] for k in hasil["klausa"]], ["S-P", "S-P"])
 
+    def test_majemuk_urutan_waktu_dengan_lalu_dan_kemudian(self):
+        contoh = {
+            "Saya makan nasi lalu saya mandi.": "lalu",
+            "Saya makan nasi kemudian saya mandi.": "kemudian",
+        }
+        for teks, konjungsi in contoh.items():
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "MAJEMUK")
+                self.assertEqual(hasil["jenis_kalimat"], "majemuk_setara")
+                self.assertEqual(hasil["klausa"][0]["konjungsi"], konjungsi)
+                self.assertEqual(hasil["klausa"][0]["hubungan"], "urutan_waktu")
+                self.assertEqual([klausa["pola"] for klausa in hasil["klausa"]], ["S-P-O", "S-P"])
+
     def test_majemuk_setara_atau(self):
         hasil = self.analisis("Aku makan atau dia minum?")
         self.assertEqual(hasil["status"], "cocok")
