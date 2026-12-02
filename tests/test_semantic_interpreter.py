@@ -197,6 +197,20 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hubungan[1]["makna"]["predikat"]["lemma"], ["makan"])
         self.assertEqual(hubungan[1]["makna"]["objek"]["lemma"], ["nasi"])
 
+    def test_klausa_syarat_di_belakang_dinormalisasi_ke_frame_kondisi_utama(self):
+        hasil = self.makna("Aku percaya kamu kalau kau makan nasi.")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["jenis"], "hubungan_antarklausa")
+        hubungan = hasil["makna"]["hubungan"]
+        self.assertEqual(hubungan[0]["hubungan"], "syarat")
+        self.assertEqual(hubungan[0]["makna"]["pelaku"]["lemma"], ["kau"])
+        self.assertEqual(hubungan[0]["makna"]["predikat"]["lemma"], ["makan"])
+        self.assertEqual(hubungan[0]["makna"]["objek"]["lemma"], ["nasi"])
+        self.assertEqual(hubungan[1]["hubungan"], "utama")
+        self.assertEqual(hubungan[1]["makna"]["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(hubungan[1]["makna"]["predikat"]["lemma"], ["percaya"])
+        self.assertEqual(hubungan[1]["makna"]["objek"]["lemma"], ["kamu"])
+
     def test_parser_sebagian_tidak_dinaikkan_menjadi_lengkap(self):
         hasil = self.makna("Aku makan mayur.")
         self.assertEqual(hasil["status"], "sebagian")
