@@ -93,24 +93,28 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
 
 - [x] **AT-06 — Menjawab pertanyaan waktu dari fakta percakapan.**
   - Kriteria lulus:
-    - [ ] Target pertanyaan dikenali sebagai waktu.
-    - [ ] Jawaban mengambil waktu hanya jika fakta waktu tersedia.
-    - [ ] Jika tidak tersedia, sistem abstain dan tidak mengarang waktu.
+    - [x] Target pertanyaan dikenali sebagai waktu.
+    - [x] Jawaban mengambil waktu hanya jika fakta waktu tersedia.
+    - [x] Jika tidak tersedia, sistem abstain dan tidak mengarang waktu.
 
-- [ ] **AT-07 — Menjawab pertanyaan penerima atau pelengkap lain yang didukung frame.**
+- [x] **AT-07 — Menjawab pertanyaan pelengkap pada konstruksi verba modal yang diuji.**
   - Kriteria lulus:
-    - [ ] Target pertanyaan cocok dengan slot/argumen yang benar-benar tersedia.
-    - [ ] Jawaban tidak tertukar dengan pelaku, objek, lokasi, atau slot lain.
-    - [ ] Slot yang tidak didukung tidak dipaksakan menjadi jawaban.
+    - [x] Target pertanyaan cocok dengan slot pelengkap yang tersedia.
+    - [x] Jawaban mengambil pelengkap, bukan pelaku, objek, atau slot lain.
+    - [x] Setelah reset tanpa fakta pelengkap, sistem abstain.
+  - Batas bukti: yang diuji adalah pola “Aku ingin makan.” → “Aku ingin apa?”; pertanyaan penerima dan frame lain belum dinyatakan lulus.
 
 ### 2. Variasi bentuk dan struktur
 
-- [ ] **AT-08 — Menangani variasi urutan kata untuk target pertanyaan yang sama.**
+- [R] **AT-08 — Menangani variasi urutan kata untuk target pertanyaan yang sama.**
   - Kriteria lulus:
     - [ ] Variasi yang diuji menghasilkan target semantik yang sama.
     - [ ] Jawaban tetap merujuk pada fakta yang sama.
     - [ ] Variasi yang belum didukung dicatat sebagai batas, bukan dianggap lulus.
   - Catatan: jangan mengulang pasangan pola AT-01/AT-02 yang sudah lulus; uji variasi baru.
+  - Variasi baru yang diuji: “Kapan aku datang?” lulus pada AT-06, sedangkan “Aku datang kapan?” awalnya gagal.
+  - Perbaikan Parser dan regression test Parser, Semantic Interpreter, serta integrasi Chatbot sudah diterapkan. CI sukses pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, run [46857716131](https://github.com/bronagerona/NLP-Chat/actions/runs/46857716131).
+  - Status [R] menunggu retest interaktif Termux; jangan tandai lulus sebelum hasil aktual diterima.
 
 - [ ] **AT-09 — Menangani bentuk berimbuhan yang didukung Morphological Analyzer.**
   - Kriteria lulus:
@@ -198,9 +202,9 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: AT-08 — variasi urutan kata.**
+**Pekerjaan aktif: retest interaktif AT-08 — variasi “Aku datang kapan?”.**
 
-Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. AT-01 sampai AT-06 sudah dinilai; jangan mengulang tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Lanjutkan sesuai urutan ke AT-06.
+AT-01 sampai AT-07 telah dinilai untuk pola yang tercatat. Jangan mengulangnya tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas.
 
 ## Siklus kerja
 
