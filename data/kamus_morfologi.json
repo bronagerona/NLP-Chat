@@ -2475,6 +2475,396 @@
           "pola": "di--kan"
         }
       ]
+    },
+    {
+      "lemma": "undang",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengundang",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diundang",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "undangan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pengundang",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pengundangan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "mengundangkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diundangkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "panggil",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memanggil",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dipanggil",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "panggilan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pemanggil",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pemanggilan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terpanggil",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "memanggilkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dipanggilkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "pindah",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berpindah",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "memindahkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dipindahkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "perpindahan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "pemindahan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "kepindahan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "terpindah",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "pilih",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memilih",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dipilih",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pilihan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pemilih",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pemilihan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terpilih",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "memilihkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dipilihkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "kumpul",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berkumpul",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "mengumpulkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dikumpulkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kumpulan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "perkumpulan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "pengumpulan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terkumpul",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "menang",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memenangkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dimenangkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kemenangan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "pemenang",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "menangi",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dimenangi",
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      ]
+    },
+    {
+      "lemma": "kalah",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengalahkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dikalahkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "kekalahan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "terkalahkan",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "mengalah",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dikalah",
+          "pos": "verba",
+          "pola": "di-"
+        }
+      ]
+    },
+    {
+      "lemma": "gagal",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "kegagalan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "menggagalkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "digagalkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "penggagal",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "tergagal",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "ada",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berada",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "mengadakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diadakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "keadaan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "keberadaan",
+          "pos": "nomina",
+          "pola": "ke-ber-an"
+        },
+        {
+          "bentuk": "adanya",
+          "pos": "nomina",
+          "pola": "-nya"
+        },
+        {
+          "bentuk": "seadanya",
+          "pos": "adverbia",
+          "pola": "se-nya"
+        }
+      ]
+    },
+    {
+      "lemma": "punya",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mempunyai",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dipunyai",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "kepunyaan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "kepunyaannya",
+          "pos": "nomina",
+          "pola": "ke-an-nya"
+        },
+        {
+          "bentuk": "mempunyakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        }
+      ]
     }
   ]
 }
