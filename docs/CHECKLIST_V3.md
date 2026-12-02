@@ -54,13 +54,25 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 
 ## Tahap 1 — Satu audit menyeluruh berbasis kode dan alur runtime
 
-- [ ] 1.1 Inventarisasi seluruh modul, kelas, fungsi, tool, generator, adapter, dan jalur runtime yang benar-benar ada.
+- [x] 1.1 Inventarisasi struktur repository, modul runtime, entry point, skrip pendukung, workflow, data, dan berkas tes.
 - [ ] 1.2 Telusuri seluruh titik pemanggilan dan dependensi antarkomponen; bedakan kode aktif, kode uji, kode mati, dan kode legacy.
 - [ ] 1.3 Untuk setiap komponen, tulis tugas yang benar-benar dikerjakan berdasarkan implementasi, bukan nama, komentar, atau rencana lama.
 - [ ] 1.4 Petakan siapa yang melakukan interpretasi bahasa, penentuan fungsi ujaran, pengelolaan konteks/fakta, pengambilan keputusan, pembentukan proposisi jawaban, realisasi bahasa, dan orkestrasi.
 - [ ] 1.5 Temukan tanggung jawab yang dikerjakan ganda, keputusan yang tersebar, data yang dihitung ulang, pemanggilan berputar, serta komponen yang tidak memberi kontribusi unik.
 - [ ] 1.6 Periksa tes dan hasil CI untuk mengetahui perilaku yang benar-benar terbukti. Tes yang lulus tidak otomatis membuktikan desain komponen diperlukan.
 - [ ] 1.7 Untuk setiap temuan, sertakan bukti berupa file, fungsi/kelas, jalur pemanggilan, dan tes terkait. Jangan menyimpulkan dari dugaan.
+
+**Bukti sub-tahap 1.1 — inventarisasi struktur repository (branch `main`):**
+
+- Entry point/runtime: `run_chatbot.py`, `main.py`, `src/chat_interface.py`, `src/chatbot.py`.
+- Modul `src/`: `answer_tool.py`, `chatbot.py`, `dialog_manager.py`, `intent_recognition.py`, `parser.py`, `semantic_interpreter.py`, `response_generator.py`, `semantic_frame_v2.py`, `dictionary_loader_v2.py`, `lexical_analyzer.py`, `morphological_analyzer.py`, `normalizer.py`, `tokenizer.py`, `knowledge_base.py`, `knowledge_retrieval.py`, serta `__init__.py`.
+- Skrip pendukung: `scripts/candidate_linguistic_integration.py`, `scripts/lexicon_admission.py`, `scripts/validate_kamus.py`.
+- Data: `data/kamus.json`, `data/knowledge_base.json`, `kamus/kandidat_lema.json`.
+- Otomasi: `.github/workflows/ci.yml`, `.github/workflows/lexicon-admission.yml`.
+- Tes: berkas `tests/test_*.py`, termasuk tes khusus Answer Tool, Response Generator, Chatbot, Dialog Manager, Intent Recognition, Parser, Semantic Interpreter, serta tes pipeline dan kamus.
+- Dokumen utama: `README.md` dan `docs/CHECKLIST_V3.md`.
+
+**Batas hasil 1.1:** inventarisasi struktur selesai. Belum ada keputusan penghapusan file berdasarkan nama. Status aktif/mati/legacy dan seluruh relasi pemanggilan masih harus dibuktikan pada sub-tahap 1.2–1.3.
 
 **Kriteria lulus:** satu peta arsitektur aktual dan satu daftar temuan berbukti selesai. Audit ini tidak diulang dari awal kecuali ditemukan bukti baru yang mengubah keputusan.
 
