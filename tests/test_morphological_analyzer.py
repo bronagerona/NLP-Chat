@@ -147,6 +147,13 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
                 self.assertEqual(hasil["jenis"], "kata_berklitik")
                 self.assertIn("enklitik", hasil["imbuhan"][0])
 
+    def test_enklitik_ku_pada_verba_berprefiks_menjemputku(self):
+        hasil = analisis_token_morfologi("menjemputku", self.kamus)
+        self.assertEqual(hasil["lemma"], "jemput")
+        self.assertEqual(hasil["pos"], "verba")
+        self.assertEqual(hasil["jenis"], "kata_berklitik")
+        self.assertTrue(any("enklitik -ku" in aturan for aturan in hasil["imbuhan"]))
+
     def test_enklitik_setelah_bentuk_berimbuhan(self):
         kasus = {"membacaku": "baca", "membacanya": "baca"}
         for bentuk, lemma in kasus.items():
