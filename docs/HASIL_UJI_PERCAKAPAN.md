@@ -1080,3 +1080,43 @@ Kamu:
 ```
 
 **Kesimpulan terbatas:** Sistem berhasil membentuk dan merealisasikan larangan dengan interjeksi pembuka `hei` serta keterangan tujuan `ke hutan`. Interjeksi pembuka tidak ikut diulang dalam kalimat hasil. Hasil ini membuktikan pola yang diuji tersebut; belum membuktikan semua variasi larangan, interjeksi, atau keterangan perintah.
+
+
+## Uji percakapan — Permintaan sopan tanpa tanda seru dengan objek dan lokasi
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Parser, Semantic Interpreter, dan realisasi Answer Tool untuk permintaan yang diawali penanda *tolong*, diikuti objek pronominal dan keterangan tempat.  
+**Status uji awal:** Gagal.  
+**Status perbaikan:** Kode dan regression test ditambahkan; menunggu CI dan retest interaktif.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: tolong jemput aku di rumah
+Sistem: Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?
+Kamu:
+```
+
+### Diagnosis
+
+- Kamus telah memiliki `tolong` (verba), `jemput` (verba transitif), `aku` (pronomina), `di` (preposisi), dan `rumah` (nomina).
+- Parser sudah mengenali `tolong` sebagai penanda jenis kalimat `permintaan`, serta sudah mendukung objek dan keterangan preposisional pada konstruksi perintah.
+- Penyebab kegagalan adalah syarat tanda baca di `_parse_perintah`: hanya `larangan` yang boleh dikenali tanpa tanda seru. Akibatnya, permintaan sopan seperti `tolong ...` ditolak meskipun penandanya sudah eksplisit.
+- Tidak diperlukan penambahan lema atau perubahan Answer Tool.
+
+### Perbaikan dan regression test
+
+- Parser kini menerima penanda gramatikal `tolong` dan `mohon` tanpa mewajibkan tanda seru. Perintah langsung dan ajakan tanpa penanda tetap mengikuti syarat sebelumnya.
+- Regression test Parser memeriksa pola P-O-K serta lemma predikat, objek, dan keterangan tempat.
+- Regression test Semantic Interpreter memeriksa jenis perintah, objek `aku`, dan keterangan `di rumah`.
+- Regression test integrasi Chatbot memeriksa respons hasil realisasi untuk kalimat aktual.
+- Tidak ada template dialog, bank jawaban, atau cabang jawaban khusus yang ditambahkan.
+
+### Validasi
+
+- Commit kode dan regression test: menunggu hasil commit/CI.
+- Retest interaktif Termux: menunggu hasil pengguna.
+
+### Batas evaluasi
+
+Cakupan perbaikan ini adalah permintaan sopan yang ditandai `tolong` atau `mohon` tanpa tanda seru. Hasil untuk contoh `tolong jemput aku di rumah` belum dinyatakan lulus sampai CI dan retest interaktif selesai.
