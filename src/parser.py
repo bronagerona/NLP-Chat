@@ -655,13 +655,11 @@ def parse(hasil_morfologi):
 
 def parse_teks(teks, kamus):
     """Jalankan pipeline tokenisasi sampai parser untuk satu teks."""
-    from src.lexical_analyzer import analisis_leksikal
     from src.morphological_analyzer import analisis_morfologi
     from src.normalizer import normalisasi
     from src.tokenizer import tokenisasi
 
     tokens_asli = tokenisasi(teks)
     tokens_normal = normalisasi(tokens_asli)
-    leksikal = analisis_leksikal(tokens_asli, tokens_normal, kamus)
-    morfologi = analisis_morfologi(leksikal, kamus)
+    morfologi = analisis_morfologi(tokens_asli, tokens_normal, kamus)
     return parse(morfologi)
