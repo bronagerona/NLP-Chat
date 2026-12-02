@@ -1,5 +1,6 @@
 import ast
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from src.chatbot import Chatbot
@@ -33,6 +34,20 @@ class ChatbotPipelineTests(unittest.TestCase):
                     modul_terlarang.isdisjoint(impor),
                     f"{nama_file} tidak boleh mengimpor Knowledge Base/Retrieval",
                 )
+
+    def test_inisialisasi_memuat_record_kamus_satu_kali_dan_membuat_proyeksi_dari_record_yang_sama(self):
+        records = {
+            "aku": {
+                "lemma": "aku",
+                "pos": "pronomina",
+                "makna": "Kata ganti diri orang pertama tunggal.",
+            }
+        }
+        with patch("src.chatbot.muat_record_kamus", return_value=records) as muat:
+            bot = Chatbot()
+        muat.assert_called_once_with()
+        self.assertIs(bot.record_kamus, records)
+        self.assertEqual(bot.kamus, {"aku": "pronomina"})
 
     def test_sapaan_menghasilkan_respons(self):
         bot = Chatbot()
