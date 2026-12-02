@@ -709,6 +709,13 @@ class ChatbotExternalFactConflictTests(unittest.TestCase):
         self.assertIsNone(hasil["jawaban"]["proposition"])
 
 
+    def test_perbandingan_pilihan_daripada_lebih_baik_diproses_pipeline(self):
+        hasil = Chatbot().kirim("daripada makan, lebih baik minum")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["respons"], "Daripada makan, lebih baik minum.")
+
+
 class ChatInterfaceParticipantTests(unittest.TestCase):
     def test_cli_mengikat_pronomina_kamu_ke_lawan_bicara_sistem(self):
         masukan = iter(["Kamu baca buku", "Kamu baca apa?", "keluar"])
