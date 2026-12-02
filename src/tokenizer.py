@@ -18,4 +18,17 @@ def tokenisasi(teks: str) -> list[str]:
     """
     if not isinstance(teks, str):
         raise TypeError("Input tokenizer harus berupa string.")
-    return _POLA_TOKEN.findall(teks)
+    tokens = _POLA_TOKEN.findall(teks)
+    hasil = []
+    for token in tokens:
+        bentuk = token.casefold()
+        for preposisi in ("dari", "di", "ke"):
+            if bentuk == preposisi + "mana":
+                # Pisahkan penulisan gabung yang lazim dijumpai pada
+                # frasa tanya preposisional; analisis leksikal tetap
+                # memakai lemma preposisi dan kata tanya yang sudah ada.
+                hasil.extend((token[:len(preposisi)], token[len(preposisi):]))
+                break
+        else:
+            hasil.append(token)
+    return hasil
