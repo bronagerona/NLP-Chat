@@ -895,6 +895,15 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["jenis_kalimat"], "permintaan")
         self.assertEqual(hasil["pola"], "P-O")
 
+    def test_permintaan_tolong_dengan_objek_dan_lokasi_tanpa_tanda_seru(self):
+        hasil = self.analisis("tolong jemput aku di rumah")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "permintaan")
+        self.assertEqual(hasil["pola"], "P-O-K")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["tolong", "jemput"])
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["aku"])
+        self.assertEqual(hasil["unsur"][2]["lemma"], ["di", "rumah"])
+
     def test_permohonan_mohon(self):
         hasil = self.analisis("Mohon tunggu!")
         self.assertEqual(hasil["status"], "cocok")
