@@ -61,6 +61,16 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(pelaku["jenis"], "rujukan_pronominal")
         self.assertEqual(pelaku["status_rujukan"], "belum_ditentukan")
 
+    def test_pertanyaan_subjek_yang_menandai_target_pelaku_dan_frame(self):
+        hasil = self.makna("Siapa yang baca buku?")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "pertanyaan")
+        self.assertEqual(makna["target_pertanyaan"], "pelaku")
+        self.assertEqual(makna["pelaku"]["lemma"], ["siapa"])
+        self.assertEqual(makna["predikat"]["lemma"], ["baca"])
+        self.assertEqual(makna["objek"]["lemma"], ["buku"])
+
     def test_pertanyaan_objek_menandai_target(self):
         hasil = self.makna("Kamu baca apa?")
         self.assertEqual(hasil["makna"]["jenis"], "pertanyaan")
