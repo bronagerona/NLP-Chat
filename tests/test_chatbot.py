@@ -235,7 +235,7 @@ class ChatbotPipelineTests(unittest.TestCase):
 
     def test_pertanyaan_baru_direspons_tanpa_mengarang_fakta(self):
         contoh = (
-            ("Bila kamu datang?", "waktu"),
+            ("Kapan kamu datang?", "waktu"),
             ("Mengapa kamu tidur?", "alasan"),
             ("Kenapa kamu tidur?", "alasan"),
             ("Bagaimana kamu pergi?", "cara"),
