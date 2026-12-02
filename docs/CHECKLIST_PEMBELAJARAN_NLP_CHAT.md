@@ -1,91 +1,201 @@
 # Checklist Pembelajaran NLP-Chat
 
-> Dokumen kerja aktif untuk mengarahkan pengujian melalui percakapan bebas. Fokus implementasi saat ini: **Answer Tool beserta integrasinya dengan hasil komponen NLP sebelumnya**. Dokumen ini bukan kurikulum linguistik formal dan bukan pengganti batas arsitektur proyek.
-
 ## Tujuan
 
-Menguji apakah NLP-Chat dapat memahami dan menanggapi percakapan Bahasa Indonesia yang wajar, bertahap, dan bervariasi. Pengujian dimulai dari kemampuan sederhana, lalu berkembang berdasarkan percakapan nyata. Setiap kemampuan yang terbukti dicatat agar tidak diuji berulang tanpa alasan.
+Checklist ini menjadi panduan kerja aktif untuk menguji kemampuan NLP-Chat melalui **percakapan bebas**. Tujuannya mengukur kemampuan yang benar-benar terbukti, mencatat kegagalan, dan menentukan satu pengujian berikutnya tanpa mengulang pengujian yang sudah ditutup.
+
+Fokus implementasi saat ini: **Answer Tool beserta integrasinya dengan komponen NLP sebelumnya**. Ini bukan kurikulum linguistik formal.
+
+## Aturan penggunaan checklist
+
+1. Kerjakan kemampuan dari urutan atas ke bawah. **Kemampuan terbuka pertama adalah pengujian berikutnya.**
+2. Jangan mengulang kemampuan berstatus lulus kecuali ada perubahan kode yang relevan, regresi, atau alasan diagnostik yang jelas.
+3. Satu contoh sukses hanya meluluskan pola dan kondisi yang benar-benar diuji; jangan menggeneralisasikannya ke seluruh variasi.
+4. Sebelum pengujian, pastikan prasyarat dan kondisi konteksnya jelas. Catat percakapan aktual apa adanya.
+5. Jika gagal, jangan langsung menandai lulus. Catat transkrip, telusuri komponen pemilik, perbaiki, tambahkan regression test, verifikasi CI pada commit yang tepat, lalu lakukan uji interaktif ulang.
+6. Setelah satu kemampuan selesai dinilai, perbarui checklist dan dokumen hasil uji sebelum berpindah ke kemampuan berikutnya.
+7. Jika kemampuan perlu dipecah, buat subbutir di bawah ID induknya. Pertahankan ID yang sudah ada.
+8. Jangan menambah kemampuan hanya untuk memperbanyak cakupan. Tambahkan hanya jika percakapan nyata menunjukkan kemampuan berbeda yang belum tercakup.
+
+## Status
+
+- [ ] **Belum diuji**
+- [~] **Gagal** — penyebab/perbaikan sedang ditangani.
+- [R] **Diperbaiki** — menunggu uji interaktif ulang.
+- [x] **Lulus** — didukung bukti percakapan dan kriteria yang ditetapkan.
+- [—] **Di luar cakupan desain saat ini** atau tidak dapat diuji melalui antarmuka teks.
+
+Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbutir kriteria membantu penilaian dan bukan kemampuan tambahan yang dihitung terpisah.
 
 ## Batas desain yang wajib dihormati
 
 - Kamus tetap 550 lemma dan 12 POS; setiap lemma tepat satu POS dan satu makna dominan.
-- Jangan menuntut atau menguji makna alternatif yang tidak tercatat sebagai sense utama.
-- Answer Tool menjadi satu-satunya pemilik pembentukan jawaban alami.
-- Answer Tool menjawab berdasarkan fakta/bukti yang diberikan pipeline; tidak mengarang fakta.
+- Jangan menuntut atau menguji makna alternatif yang tidak tercatat sebagai makna utama.
+- Answer Tool adalah satu-satunya pemilik pembentukan jawaban alami.
+- Jawaban harus didasarkan pada fakta/bukti yang tersedia dari pipeline; sistem tidak boleh mengarang fakta.
 - Parser, Morphological Analyzer, Semantic Interpreter, Dialog Manager, dan komponen lain tetap memegang tanggung jawab masing-masing.
 - Knowledge Base dan Retrieval tidak digunakan dalam runtime percakapan.
-- Tidak membuat template dialog, bank kalimat, atau mesin pembentuk jawaban kedua.
-- Materi yang belum didukung dicatat sebagai keterbatasan atau pekerjaan pengembangan, bukan dianggap lulus.
+- Tidak boleh membuat template dialog, bank kalimat, skrip percakapan, atau mesin pembentuk jawaban kedua.
+- Kemampuan yang belum didukung dicatat sebagai keterbatasan atau pekerjaan pengembangan, bukan dianggap lulus.
 
-## Status
+## Checklist pengujian kemampuan percakapan
 
-- [ ] Belum diuji
-- [~] Gagal; penyebab atau perbaikannya sedang ditangani
-- [R] Sudah diperbaiki; menunggu pengujian ulang
-- [x] Lulus berdasarkan bukti percakapan dan kriteria yang ditentukan
-- [—] Di luar cakupan desain saat ini / tidak dapat diuji pada antarmuka teks
+### 1. Pertanyaan dan pengambilan fakta
 
-Status hanya berlaku untuk kemampuan dan variasi yang tertulis pada baris tersebut. Satu contoh sukses tidak otomatis meluluskan seluruh kategori.
+- [x] **AT-01 — Menjawab pertanyaan objek dengan pola objek ditanyakan di akhir.**
+  - Percakapan uji: “Kamu baca buku.” → “Kamu baca apa?”
+  - Kriteria lulus:
+    - [x] Sistem menyimpan fakta dari pernyataan awal.
+    - [x] Pertanyaan dikenali sebagai pertanyaan objek.
+    - [x] Jawaban mengembalikan objek yang benar, yaitu “Buku”.
+  - Bukti: uji interaktif Termux 2026-12-02, tercatat di [Dokumen Hasil Uji Percakapan](HASIL_UJI_PERCAKAPAN.md).
+  - Catatan teknis: pengikatan pronomina “kamu” pada lawan bicara diperbaiki di CLI. CI untuk commit registrasi tes integrasi perlu diverifikasi; lihat catatan hasil uji. Kelulusan interaktif pola ini tidak boleh dianggap sebagai bukti CI yang belum selesai.
 
-## Cara mengukur
+- [x] **AT-02 — Menjawab pertanyaan objek dengan pola “Apa yang + subjek + predikat?”.**
+  - Percakapan uji: “Aku minum air.” → “Apa yang aku minum?”
+  - Kriteria lulus:
+    - [x] Sistem menyimpan fakta dari pernyataan awal.
+    - [x] Parser dan Semantic Interpreter mengenali target pertanyaan sebagai objek.
+    - [x] Answer Tool mengembalikan objek yang benar, yaitu “Air”, dengan bukti fakta.
+    - [x] Jika fakta objek tidak tersedia, sistem tidak mengarang jawaban.
+  - Bukti: uji interaktif Termux 2026-12-02 serta tes unit/integrasi; rincian commit dan CI tercatat di dokumen hasil uji.
 
-Untuk setiap kemampuan:
-1. Catat tujuan, prasyarat, percakapan uji, dan jawaban yang diharapkan.
-2. Uji melalui antarmuka chatbot dalam satu sesi bila konteks percakapan diperlukan.
-3. Nilai ketepatan pemahaman, pemilihan fakta, isi jawaban, penggunaan konteks, dan abstention bila relevan.
-4. Jika gagal, simpan transkrip persis, telusuri komponen penyebab, perbaiki, tambahkan regression test, jalankan CI pada commit perbaikan, lalu minta pengujian interaktif ulang.
-5. Setelah lulus, tandai [x], tautkan bukti di dokumen hasil uji, dan jangan mengulang tes identik kecuali ada perubahan kode, regresi, atau alasan diagnostik.
-6. Setelah kemampuan lulus, lanjut ke variasi baru atau kemampuan berikutnya. Jangan mengulang audit yang sudah ditutup.
+- [ ] **AT-03 — Menjawab pertanyaan pelaku dari fakta percakapan.**
+  - Contoh skenario: pengguna menyampaikan suatu peristiwa dengan pelaku yang jelas, lalu menanyakan “Siapa yang ...?”
+  - Kriteria lulus:
+    - [ ] Sistem mengenali target pertanyaan sebagai pelaku.
+    - [ ] Jawaban mengambil pelaku dari fakta yang tepat, bukan objek atau pelengkap.
+    - [ ] Jika pelaku tidak tersedia atau tidak dapat dipastikan, sistem abstain atau meminta klarifikasi yang relevan.
+  - Catatan: pilih kalimat uji konkret berdasarkan pola yang memang didukung kamus dan parser; jangan mengubah kamus untuk memaksakan contoh.
 
-### Metrik kemajuan
+- [ ] **AT-04 — Menjawab pertanyaan tindakan/predikat dari fakta percakapan.**
+  - Contoh skenario: pengguna menyampaikan peristiwa, lalu menanyakan tindakan yang dilakukan pelaku.
+  - Kriteria lulus:
+    - [ ] Target pertanyaan dikenali sebagai predikat/tindakan.
+    - [ ] Jawaban mengembalikan tindakan dari fakta yang sesuai.
+    - [ ] Sistem tidak menukar tindakan dengan pelaku, objek, atau keadaan lain.
 
-- **Cakupan** = kemampuan berstatus [x], [~], atau [R] dibagi seluruh kemampuan yang sudah didefinisikan. Kemampuan [—] dilaporkan terpisah.
-- **Kelulusan** = kemampuan [x] dibagi seluruh kemampuan yang sudah diuji (status [x] atau [~]); kemampuan [R] belum dihitung sebagai lulus.
-- **Kegagalan terbuka** = jumlah kemampuan berstatus [~] atau [R].
-- **Regresi otomatis** = jumlah kemampuan [x] yang memiliki regression test otomatis / jumlah kemampuan [x] yang memang dapat diuji otomatis.
-- Laporkan jumlah pembilang dan penyebut bersama persentase. Jangan menyamakan jumlah contoh uji, kemampuan, test method, dan test case.
+- [ ] **AT-05 — Menjawab pertanyaan lokasi dari fakta percakapan.**
+  - Contoh skenario: “Aku tidur di rumah.” → “Di mana aku tidur?”
+  - Kriteria lulus:
+    - [ ] Target pertanyaan dikenali sebagai lokasi.
+    - [ ] Jawaban mengambil lokasi dari fakta yang cocok.
+    - [ ] Jika lokasi tidak tersedia, sistem abstain dan tidak menebak.
+  - Catatan: perilaku lokasi pernah diuji dalam rangkaian pengujian lama; kemampuan ini belum dinyatakan lulus dalam checklist pembelajaran baru.
 
-## Checklist kemampuan percakapan
+- [ ] **AT-06 — Menjawab pertanyaan waktu dari fakta percakapan.**
+  - Kriteria lulus:
+    - [ ] Target pertanyaan dikenali sebagai waktu.
+    - [ ] Jawaban mengambil waktu hanya jika fakta waktu tersedia.
+    - [ ] Jika tidak tersedia, sistem abstain dan tidak mengarang waktu.
 
-Fokus urutan dapat berubah mengikuti temuan. Tambahkan baris baru hanya jika percakapan mengungkap kemampuan atau variasi yang belum terwakili.
+- [ ] **AT-07 — Menjawab pertanyaan penerima atau pelengkap lain yang didukung frame.**
+  - Kriteria lulus:
+    - [ ] Target pertanyaan cocok dengan slot/argumen yang benar-benar tersedia.
+    - [ ] Jawaban tidak tertukar dengan pelaku, objek, lokasi, atau slot lain.
+    - [ ] Slot yang tidak didukung tidak dipaksakan menjadi jawaban.
 
-| ID | Kemampuan yang diuji | Kriteria lulus ringkas | Status | Bukti / catatan |
-|---|---|---|---|---|
-| AT-01 | Menjawab pertanyaan objek dengan pola subjek–predikat–objek lalu pertanyaan objek di akhir (mis. “Kamu baca buku” → “Kamu baca apa?”) | Mengembalikan objek yang benar dari fakta percakapan sebelumnya | [x] | Uji interaktif tercatat 2026-12-02; lihat dokumen hasil uji. CI untuk commit registrasi tes perlu diverifikasi |
-| AT-02 | Menjawab pertanyaan objek dengan pola “Apa yang + subjek + predikat?” | Mengembalikan objek yang benar dari fakta percakapan sebelumnya | [x] | Uji interaktif tercatat 2026-12-02; lihat dokumen hasil uji. CI untuk commit registrasi tes perlu diverifikasi |
-| AT-03 | Menjawab pertanyaan pelaku dari fakta percakapan | Menjawab pelaku yang tepat, tidak menukar peran | [ ] | Belum diuji dalam rangkaian pembelajaran baru |
-| AT-04 | Menjawab pertanyaan tindakan/predikat dari fakta percakapan | Mengembalikan tindakan/keadaan yang tepat | [ ] | Belum diuji |
-| AT-05 | Menjawab pertanyaan lokasi dari fakta percakapan | Mengembalikan lokasi yang tepat; abstain bila tidak tersedia | [ ] | Belum diuji dalam rangkaian pembelajaran baru |
-| AT-06 | Menjawab pertanyaan waktu dari fakta percakapan | Mengembalikan waktu yang tepat; abstain bila tidak tersedia | [ ] | Belum diuji |
-| AT-07 | Menjawab pertanyaan penerima atau pelengkap lain yang didukung frame | Memilih argumen yang ditanyakan secara tepat | [ ] | Belum diuji |
-| AT-08 | Menangani variasi urutan kata untuk pertanyaan dengan target sama | Jawaban tetap benar untuk variasi yang didukung parser | [ ] | Perlu inventaris variasi yang ditemukan melalui percakapan |
-| AT-09 | Menangani bentuk berimbuhan yang berhasil dianalisis pipeline | Jawaban menggunakan fakta yang sama tanpa mengubah tanggung jawab analisis morfologi | [ ] | Uji setelah prasyarat morfologi tersedia |
-| AT-10 | Menjawab pertanyaan negatif / fakta yang dinegasikan | Tidak membalik polaritas atau menyatakan fakta yang bertentangan | [ ] | Belum diuji |
-| AT-11 | Menjawab pertanyaan lanjutan dengan konteks multi-giliran | Menggunakan fakta relevan dari giliran sebelumnya | [ ] | Belum diuji secara menyeluruh |
-| AT-12 | Menyelesaikan pronomina yang referennya sudah terikat | Menggunakan referen yang benar dan tidak menebak referen tak dikenal | [ ] | Belum diuji menyeluruh pada Answer Tool |
-| AT-13 | Memilih jawaban dari beberapa fakta dan referen | Tidak mencampur fakta, pelaku, objek, atau sesi | [ ] | Belum diuji |
-| AT-14 | Menangani pertanyaan dengan informasi tidak tersedia | Abstain secara tepat; tidak mengarang | [ ] | Pernah ada perilaku abstention pada pengujian sebelumnya; perlu baseline khusus Answer Tool |
-| AT-15 | Menangani pertanyaan yang tidak didukung atau struktur tidak valid | Tidak menghasilkan jawaban faktual palsu; klarifikasi/abstain sesuai kontrak | [ ] | Belum diuji |
-| AT-16 | Percakapan sosial dan fungsi ujaran sederhana | Mengenali fungsi ujaran dan memberi respons yang sesuai melalui mekanisme yang tersedia | [ ] | Fungsi terima kasih pernah dikenali; belum dievaluasi sebagai kemampuan percakapan utuh |
-| AT-17 | Permintaan, perintah, dan larangan | Memahami maksud dan batas tindakan yang didukung | [ ] | Belum diuji |
-| AT-18 | Percakapan bebas yang menggabungkan beberapa kemampuan yang telah lulus | Menjaga akurasi fakta dan konteks tanpa merusak kemampuan yang telah terbukti | [ ] | Dilakukan setelah kemampuan komponennya tersedia |
+### 2. Variasi bentuk dan struktur
 
-## Aturan menambah dan menutup kemampuan
+- [ ] **AT-08 — Menangani variasi urutan kata untuk target pertanyaan yang sama.**
+  - Kriteria lulus:
+    - [ ] Variasi yang diuji menghasilkan target semantik yang sama.
+    - [ ] Jawaban tetap merujuk pada fakta yang sama.
+    - [ ] Variasi yang belum didukung dicatat sebagai batas, bukan dianggap lulus.
+  - Catatan: jangan mengulang pasangan pola AT-01/AT-02 yang sudah lulus; uji variasi baru.
 
-- Setiap baris memiliki ID tetap. Jangan mengganti ID hanya karena urutan pengujian berubah.
-- Pecah baris menjadi sub-ID bila satu kemampuan ternyata memiliki variasi yang berbeda secara material.
-- Jangan menambah jumlah kemampuan secara retroaktif untuk membuat persentase tampak lebih baik atau lebih buruk; catat alasan perubahan cakupan.
-- Status [x] memerlukan bukti percakapan aktual. Untuk perbaikan kode, catat pula regression test dan hasil CI pada commit yang tepat.
-- Jika CI belum selesai atau belum diverifikasi, tulis status CI secara eksplisit; jangan menyatakan seluruh pekerjaan teknis selesai.
-- Kemampuan yang tidak sesuai batas kamus satu-sense tidak boleh dijadikan kriteria kegagalan.
+- [ ] **AT-09 — Menangani bentuk berimbuhan yang didukung Morphological Analyzer.**
+  - Kriteria lulus:
+    - [ ] Bentuk kata dianalisis sesuai kemampuan morfologi yang sudah tersedia.
+    - [ ] Informasi predikat/argumen tetap konsisten sampai Answer Tool.
+    - [ ] Jawaban tetap grounded pada fakta dan tidak mengubah makna.
+  - Prasyarat: tentukan bentuk berimbuhan yang memang dikenali pipeline; jangan menguji bentuk yang tidak didukung lalu menyalahkan Answer Tool.
+
+- [ ] **AT-10 — Menangani pertanyaan atau fakta negatif.**
+  - Kriteria lulus:
+    - [ ] Polaritas fakta/pertanyaan dipahami dengan benar.
+    - [ ] Jawaban tidak membalik fakta positif menjadi negatif atau sebaliknya.
+    - [ ] Sistem tidak menyatakan fakta yang bertentangan dengan bukti.
+
+### 3. Konteks percakapan dan rujukan
+
+- [ ] **AT-11 — Menjawab pertanyaan lanjutan dengan konteks multi-giliran.**
+  - Kriteria lulus:
+    - [ ] Fakta dari giliran sebelumnya tetap dapat digunakan selama konteksnya aktif.
+    - [ ] Jawaban memilih fakta yang relevan dengan pertanyaan lanjutan.
+    - [ ] Perubahan topik tidak mencampur fakta yang tidak berkaitan.
+
+- [ ] **AT-12 — Menyelesaikan pronomina yang referennya sudah terikat.**
+  - Kriteria lulus:
+    - [ ] Pronomina merujuk pada entitas/lawan bicara yang benar sesuai konteks.
+    - [ ] Pengikatan referen konsisten pada penyimpanan fakta dan pertanyaan.
+    - [ ] Referen yang tidak diketahui tidak ditebak.
+  - Catatan: keberhasilan pengikatan “kamu” pada skenario AT-01 menjadi bukti terbatas untuk skenario tersebut, bukan kelulusan umum AT-12.
+
+- [ ] **AT-13 — Memilih jawaban dari beberapa fakta dan referen.**
+  - Kriteria lulus:
+    - [ ] Sistem memilih fakta yang cocok berdasarkan pelaku, predikat, objek, dan konteks.
+    - [ ] Fakta dari peristiwa atau referen berbeda tidak tercampur.
+    - [ ] Jika ada lebih dari satu kandidat yang tidak dapat dibedakan, sistem tidak memilih secara acak.
+
+- [ ] **AT-14 — Menangani pertanyaan ketika informasi yang diperlukan tidak tersedia.**
+  - Kriteria lulus:
+    - [ ] Sistem mengenali bahwa bukti yang diperlukan tidak tersedia.
+    - [ ] Sistem abstain atau menyampaikan keterbatasan secara relevan.
+    - [ ] Tidak ada fakta, lokasi, waktu, atau referen yang dikarang.
+  - Catatan: abstention pernah muncul pada pengujian sebelumnya, tetapi baseline khusus Answer Tool perlu diuji dan dicatat.
+
+### 4. Interaksi dan percakapan bebas
+
+- [ ] **AT-15 — Menangani struktur pertanyaan yang tidak didukung atau tidak valid.**
+  - Kriteria lulus:
+    - [ ] Sistem tidak menghasilkan jawaban faktual palsu dari struktur yang gagal dianalisis.
+    - [ ] Klarifikasi/abstention sesuai dengan informasi yang benar-benar hilang.
+    - [ ] Kesalahan tidak ditutupi dengan tebakan atau dialog template.
+
+- [ ] **AT-16 — Menangani percakapan sosial dan fungsi ujaran sederhana.**
+  - Kriteria lulus:
+    - [ ] Fungsi ujaran dikenali bila didukung komponen terkait.
+    - [ ] Keluaran untuk pengguna tidak membocorkan metadata internal.
+    - [ ] Respons alami hanya dinilai lulus jika benar-benar dihasilkan dan sesuai konteks; pengenalan label fungsi saja belum cukup.
+
+- [ ] **AT-17 — Memahami permintaan, perintah, dan larangan.**
+  - Kriteria lulus:
+    - [ ] Maksud ujaran dibedakan dari pernyataan biasa.
+    - [ ] Perintah, permintaan, dan larangan tidak tertukar.
+    - [ ] Sistem tidak mengklaim telah melakukan tindakan dunia nyata yang tidak dijalankannya.
+
+- [ ] **AT-18 — Menangani percakapan bebas yang menggabungkan beberapa kemampuan.**
+  - Prasyarat: kemampuan dasar yang relevan sudah diuji.
+  - Kriteria lulus:
+    - [ ] Sistem menjaga fakta dan konteks saat topik/jenis ujaran berubah.
+    - [ ] Jawaban tetap relevan dan tidak mengarang.
+    - [ ] Kemampuan yang sebelumnya lulus tidak mengalami regresi.
+    - [ ] Percakapan terasa koheren tanpa template, skrip, atau bank kalimat.
+
+## Pengukuran kemajuan
+
+Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria atau jumlah contoh kalimat.
+
+- **Cakupan kemampuan yang sudah dinilai** = jumlah AT berstatus [x], [~], atau [R] / seluruh AT yang didefinisikan. Laporkan juga kemampuan [—] secara terpisah.
+- **Tingkat kelulusan kemampuan yang sudah diuji** = jumlah AT berstatus [x] / jumlah AT berstatus [x] atau [~]. Status [R] belum dihitung lulus.
+- **Kegagalan terbuka** = jumlah AT berstatus [~] atau [R].
+- **Cakupan regresi otomatis** = jumlah AT berstatus [x] yang memiliki regression test otomatis / jumlah AT berstatus [x] yang memang dapat diuji otomatis.
+- Selalu tampilkan pembilang, penyebut, dan persentase. Jangan mencampur jumlah kemampuan, test case, test method, atau jumlah giliran percakapan.
 
 ## Dokumen pendamping
 
-- [Dokumen Hasil Uji Percakapan](HASIL_UJI_PERCAKAPAN.md) — transkrip, evaluasi, akar masalah, perbaikan, regression test, CI, dan retest.
-- `docs/CHECKLIST_V2.md` — arsip historis; bukan panduan kerja aktif.
+- [Dokumen Hasil Uji Percakapan](HASIL_UJI_PERCAKAPAN.md) — transkrip aktual, penilaian, akar masalah, perbaikan, regression test, CI, dan uji ulang.
+- [Checklist Pengembangan NLP-Chat v2](CHECKLIST_V2.md) — arsip historis; bukan panduan kerja aktif untuk pembelajaran percakapan.
+
+## Posisi kerja saat ini
+
+**Pengujian berikutnya: AT-03 — pertanyaan pelaku.**
+
+Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Setelah AT-03 selesai dinilai dan hasilnya dicatat, lanjut ke AT-04.
 
 ## Siklus kerja
 
-**Percakapan bebas → evaluasi → catat hasil → telusuri kegagalan → perbaiki komponen pemilik → regression test → CI → uji interaktif ulang → tandai status → lanjut.**
+**Percakapan bebas → evaluasi → catat hasil → telusuri kegagalan → perbaiki komponen pemilik → regression test → CI → uji interaktif ulang → perbarui status → lanjut ke kemampuan berikutnya.**
 
 Tidak ada audit berulang untuk kemampuan yang sudah ditutup tanpa alasan teknis yang spesifik.
