@@ -24,7 +24,8 @@ def jalankan(chatbot=None, input_fn=input, output_fn=print):
             continue
 
         try:
-            hasil = bot.kirim(teks)
+            # CLI adalah percakapan dua peserta: pengguna berbicara kepada sistem.
+            hasil = bot.kirim(teks, addressee_id="sistem")
             if hasil["respons"] is None:
                 output_fn(f"Sistem: [fungsi ujaran dikenali: {hasil['fungsi_ujaran']}]")
             else:
