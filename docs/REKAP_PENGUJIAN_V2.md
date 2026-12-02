@@ -1961,3 +1961,18 @@ Tahap 0 dicentang di `docs/CHECKLIST_V3.md` berdasarkan baseline dan CI yang div
 ### Batas yang belum diklaim
 - Fakta eksternal harus disuplai ulang oleh pemanggil pada setiap giliran yang memerlukannya. Field validitas/otoritas dapat disertakan oleh pemanggil, tetapi penyaringan temporal dan kebijakan otoritas yang lebih rinci belum diimplementasikan.
 - Kontrak ini belum membuktikan seluruh skenario integrasi alami, konflik sumber, dan kualitas realisasi lintas semua relasi. Butir 8.6.8.3.2 dan evaluasi 8.6.9–8.6.10 tetap terbuka.
+
+## Validasi integrasi percakapan end-to-end Answer Tool — 8.6.8.3.2 (2026-12-02)
+
+- Pengujian berjalan melalui `Chatbot.kirim()` dan pipeline aktual Tokenizer/Normalizer/Morphological Analyzer/Parser, Semantic Interpreter, Dialog Manager, dan Answer Tool.
+- Skenario positif entitas yang sama membuktikan klaim percakapan dapat dipakai untuk menjawab pertanyaan dengan evidence.
+- Skenario pergantian pembicara membuktikan “Aku tidur di rumah.” dari pemain A dapat dijawab “Di rumah.” ketika pemain B bertanya “Di mana kamu tidur?” dengan `addressee_id` menunjuk A.
+- Kontrol negatif memastikan `kamu` tanpa `addressee_id` tidak mengambil fakta `aku` dari pembicara yang sama.
+- Fakta karakter eksternal dengan provenance dapat menjawab pertanyaan pada giliran aktif, tetapi tidak masuk ke penyimpanan klaim percakapan dan tidak otomatis bertahan pada giliran berikutnya.
+- Dua fakta eksternal yang cocok tetapi memberi nilai lokasi berbeda menghasilkan `perlu_klarifikasi`; kedua fact ID dipertahankan sebagai evidence dan proposisi jawaban tidak dibuat.
+- Tes regresi yang sudah ada tetap mencakup fakta tidak tersedia, predikat berbeda, rujukan tidak jelas, input kosong, fragmen sosial, perintah, dan reset sesi.
+- Tes konflik eksternal ditambahkan pada commit `46f0247961fd8fc213b3514117932e5fe570c651`.
+- GitHub Actions **NLP-Chat checks**, run [46806111621](https://github.com/bronagerona/NLP-Chat/actions/runs/46806111621), commit tersebut: **SUCCESS**; validasi kamus 550 lema/12 POS dan seluruh **434 tes** lulus.
+- Tidak ada perubahan kamus, KB/Retrieval runtime, dialog template, atau Response Generator.
+
+**Status 8.6.8.3.2: selesai pada cakupan integrasi dan regresi otomatis di atas.** Uji interaktif multi-sesi tetap mengikuti butir 8.3; evaluasi kualitas jawaban alami tetap mengikuti 8.6.9–8.6.10.
