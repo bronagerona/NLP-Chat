@@ -2327,4 +2327,6 @@ Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan objek
 - Tes integrasi `ChatInterfaceParticipantTests.test_cli_mengikat_pronomina_kamu_ke_lawan_bicara_sistem` menjalankan urutan `Kamu baca buku` lalu `Kamu baca apa?` dan mensyaratkan jawaban `Buku.`.
 - Commit perubahan CLI: `e04199438ce32ea118e853f07d46c9de28bec630`. Commit yang mendaftarkan tes integrasi pada jalur unittest: `052f2854e250127f7fd17af3c3f558ceb5196a08`. CI untuk commit tes tersebut sedang berjalan saat pencatatan ini dibuat; hasil akhir harus diperiksa sebelum paket dinyatakan lulus.
 
-**Status sementara 8.5.1:** kasus utama telah lulus uji Termux. Kasus pertanyaan objek bentuk lama mengungkap dan memicu perbaikan identitas lawan bicara CLI; tes integrasi otomatis sudah ditambahkan. Paket tetap terbuka sampai CI pada commit tes terbaru dan uji ulang Termux mengonfirmasi kedua pasangan pertanyaan.
+**Hasil uji ulang Termux (2026-12-02):** setelah perbaikan CLI, kedua pasangan berhasil dalam satu sesi: `kamu baca buku` → `kamu baca apa?` menghasilkan `Buku.`; `aku minum air` → `apa yang aku minum?` menghasilkan `Air.`. Ini mengonfirmasi penyimpanan fakta berpronomina `kamu` dan pertanyaan objek depan secara end-to-end.
+
+**Status 8.5.1:** uji interaktif pengguna lulus. CI untuk commit tes integrasi `052f2854e250127f7fd17af3c3f558ceb5196a08` dan commit dokumentasi terbaru masih `in_progress` saat pemeriksaan; paket belum boleh dicentang selesai sampai CI tepat pada commit tes selesai `success`.
