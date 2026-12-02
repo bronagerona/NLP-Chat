@@ -291,11 +291,20 @@ def _parse_majemuk(items, tanda_akhir):
         kanan = items[posisi + 1:]
         hubungan = "sebab"
         jenis = "majemuk_bertingkat"
-    elif kata_hubung in {"jika", "kalau"} and posisi == 0:
-        if len(koma) != 1 or koma[0] <= 1 or koma[0] >= len(items) - 1:
-            return _hasil("sebagian", alasan="Klausa syarat perlu diikuti koma dan klausa utama.")
-        kiri = items[1:koma[0]]
-        kanan = items[koma[0] + 1:]
+    elif kata_hubung in {"jika", "kalau"}:
+        if posisi == 0:
+            if len(koma) != 1 or koma[0] <= 1 or koma[0] >= len(items) - 1:
+                return _hasil("sebagian", alasan="Klausa syarat di depan perlu diikuti koma dan klausa utama.")
+            kiri = items[1:koma[0]]
+            kanan = items[koma[0] + 1:]
+            urutan_syarat_depan = True
+        else:
+            if len(koma) > 1 or (koma and koma[0] != posisi - 1):
+                return _hasil("sebagian", alasan="Koma pada klausa syarat di belakang harus berada tepat sebelum konjungsi.")
+            batas_klausa_utama = posisi - 1 if koma else posisi
+            kiri = items[:batas_klausa_utama]
+            kanan = items[posisi + 1:]
+            urutan_syarat_depan = False
         hubungan = "syarat"
         jenis = "majemuk_bertingkat"
     else:
@@ -304,8 +313,14 @@ def _parse_majemuk(items, tanda_akhir):
     if not kiri or not kanan:
         return _hasil("sebagian", alasan="Konjungsi belum menghubungkan dua klausa lengkap.")
 
-    hasil_kiri = parse(kiri)
-    hasil_kanan = parse(kanan)
+    if kata_hubung in {"jika", "kalau"} and not urutan_syarat_depan:
+        # Kondisi yang muncul setelah klausa utama dinormalisasi ke urutan
+        # frame kondisi-utama agar satu representasi semantik dipakai.
+        hasil_kiri = parse(kanan)
+        hasil_kanan = parse(kiri)
+    else:
+        hasil_kiri = parse(kiri)
+        hasil_kanan = parse(kanan)
     subjek_tersirat = False
 
     # Dalam hubungan urutan waktu, subjek klausa kedua boleh dilesapkan
