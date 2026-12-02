@@ -580,3 +580,41 @@ Sistem: Buku.
 **Batas kesimpulan:** AT-11 lulus untuk kesinambungan dan pemilihan fakta pada rangkaian multi-giliran dengan subjek `aku` yang diuji. Ini tidak membuktikan seluruh pronomina atau seluruh variasi struktur kalimat.
 
 **Kesimpulan:** AT-11 dinyatakan **lulus dalam cakupan terbatas**. Pengujian berikutnya adalah AT-12 — penyelesaian pronomina dan rujukan peserta.
+
+
+## Temuan Parser — Keterangan kuantitas numeralia
+
+**Tanggal:** 2026-12-02  
+**Asal temuan:** Uji percakapan bebas setelah AT-11.  
+**Status:** Perbaikan kode dan regression test lulus CI; retest interaktif Termux menunggu.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: aku makan sedikit
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu: aku makan banyak
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+```
+
+### Diagnosis
+
+Kamus telah mengenali `sedikit` dan `banyak` sebagai numeralia, tetapi fungsi Parser `_frasa_keterangan()` hanya menerima adverbia atau frasa preposisional. Karena itu, numeralia yang berfungsi sebagai keterangan kuantitas setelah predikat tidak dapat membentuk unsur K.
+
+### Perbaikan
+
+- Parser kini menerima kelas POS `numeralia` sebagai keterangan sederhana, berdasarkan kelas gramatikal dan bukan daftar lemma tertentu.
+- Regression test memeriksa kedua contoh “Aku makan sedikit.” dan “Aku makan banyak.” sebagai pola S-P-K serta memastikan unsur K tetap ber-POS numeralia.
+- Tidak ada perubahan kamus, Semantic Interpreter, Answer Tool, atau template dialog.
+- Cakupan perbaikan ini khusus keterangan numeralia sederhana; belum membuktikan semua fungsi numeralia atau seluruh variasi keterangan.
+
+### Validasi otomatis
+
+- Perubahan Parser: commit `c2e7bc9841183c0f7a0a73f1d1ad73ca4d633004`.
+- Regression test: commit `84a2877b2a5be05759724d85c82076772a5e542d`.
+- CI untuk commit regression test selesai dengan status sukses: [workflow run 46863379732](https://github.com/bronagerona/NLP-Chat/actions/runs/46863379732).
+- Retest interaktif Termux masih diperlukan sebelum menyatakan contoh percakapan lulus.
+
+### Langkah berikutnya
+
+Perbarui lokal dari `main`, uji kedua kalimat tersebut, lalu lanjutkan pengembangan Parser berdasarkan variasi fungsi gramatikal yang ditemukan melalui percakapan bebas. Jangan menambahkan pengecualian khusus untuk kata individual.
