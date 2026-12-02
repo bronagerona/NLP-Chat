@@ -991,3 +991,26 @@ class ParserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_pertanyaan_objek_depan_apa_yang_subjek_predikat(self):
+        hasil = self.analisis("Apa yang aku minum?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_objek")
+        self.assertEqual(hasil["pola"], "O-S-P")
+        self.assertEqual([bagian["fungsi"] for bagian in hasil["unsur"]], ["O", "S", "P"])
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["apa"])
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["aku"])
+        self.assertEqual(hasil["unsur"][2]["lemma"], ["minum"])
+
+    def test_pertanyaan_objek_depan_tidak_mengizinkan_predikat_intransitif(self):
+        hasil = self.analisis("Apa yang aku tidur?")
+        self.assertNotEqual(hasil["status"], "cocok")
+        self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
+
+    def test_pertanyaan_objek_bentuk_apa_di_belakang_tetap_didukung(self):
+        hasil = self.analisis("Kamu baca apa?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_objek")
+        self.assertEqual(hasil["pola"], "S-P-O")
+        self.assertEqual(hasil["unsur"][-1]["lemma"], ["apa"])
