@@ -1339,3 +1339,22 @@ Penilaian:
 Pengembangan Natural Answer Generation (butir 8.6 Checklist V2) didahulukan sebelum pengujian percakapan interaktif menyeluruh (butir 8.3). Pengujian lanjutan akan memakai kosakata yang memang tercakup dalam `data/kamus.json` (550 lemma/12 POS). Keterbatasan kosakata tidak otomatis dinilai sebagai kegagalan pipeline.
 
 Keputusan arsitektur: Answer Tool dibuat sebagai komponen baru yang terpisah untuk menyusun jawaban secara dinamis berdasarkan hasil pemahaman NLP, konteks, dan fakta yang tersedia. Response Generator yang sudah ada dipertahankan sebagai pengelola hasil respons dan titik integrasi. Tidak ada perubahan runtime pada commit dokumentasi ini; butir audit/desain Answer Tool tetap harus diselesaikan sebelum implementasi.
+
+
+## Audit jalur jawaban untuk Answer Tool — 8.6.1 (2026-12-02)
+
+Audit baca-saja terhadap `src/chatbot.py`, `src/response_generator.py`, `src/dialog_manager.py`, `src/semantic_interpreter.py`, `tests/test_response_generator.py`, dan `tests/test_chatbot.py`.
+
+- Alur aktual: Chatbot menjalankan Parser, Semantic Interpreter, Intent Recognition, Dialog Manager, lalu Response Generator. Response Generator menerima hasil intent, frame semantik, hasil dialog, dan variasi realisasi. Hasil publik Chatbot tidak mengekspos frame lengkap, bukti, atau provenance.
+- Sapaan: cabang khusus membentuk teks dari token bukti sapaan yang dikenali; ini bukan mekanisme jawaban umum.
+- Pernyataan: `_bentuk_isi` merealisasikan klausa dari frame, tetapi menambahkan awalan konfirmasi tetap seperti “Saya menangkap informasi berikut”. Tes memverifikasi realisasi frame, bukan tanggapan karakter.
+- Pertanyaan: cabang pertanyaan menyatakan informasi belum tersedia. Tidak ada pencarian fakta jawaban dari riwayat; target pertanyaan dan topik hanya dipakai untuk menjelaskan hal yang belum tersedia.
+- Perintah/permintaan: klausa dibentuk ulang dari frame. Contoh `Tolong baca buku!` menghasilkan `tolong baca buku.`; ini pemantulan perintah, bukan jawaban terhadap permintaan.
+- Klarifikasi: frame tidak lengkap atau tidak dapat direalisasikan masuk ke jalur klarifikasi teknis. Jalur ini bukan dialog karakter.
+- Fragmen sosial: dikenali sebagai metadata fungsi sosial dan menghasilkan respons `null`; tidak ada balasan sosial siap pakai.
+- Konteks: Dialog Manager menyimpan riwayat teks, status semantik, referen aktif, dan topik aktif. Konteks terkait untuk pertanyaan eliptis belum membawa proposisi/fakta lengkap (misalnya predikat beserta keterangan lokasi) untuk dipakai menjawab. Karena itu, pertanyaan lokasi setelah pernyataan lokasi tidak dapat dijawab dari kontrak saat ini.
+- Pemetaan hasil Termux: sapaan masuk cabang sapaan; pernyataan masuk realisasi klausa dengan awalan konfirmasi; pertanyaan masuk abstention; perintah masuk realisasi ulang perintah; ujaran yang tidak lengkap masuk klarifikasi. Keluaran yang berubah dari “Aku” menjadi “Buku” tidak dapat ditetapkan sebagai kesalahan Response Generator saja: generator merealisasikan frame yang diterimanya. Akar perubahan itu belum dilokalisasi pada lapisan sebelumnya dan bukan bagian yang disimpulkan oleh audit ini.
+- Tes yang ada menguji realisasi frame, validasi, klarifikasi, abstention, resolusi referen terbatas, dan isolasi sesi. Belum ada tes yang membuktikan jawaban alami berbasis fakta percakapan.
+- Kesimpulan: Response Generator saat ini adalah realisator/manager respons teknis, belum Natural Answer Generator. Answer Tool perlu dibangun terpisah untuk membentuk isi jawaban dari frame semantik dan fakta yang tersedia; Response Generator tetap menjadi titik integrasi/pengelola keluaran.
+- Batas: audit tidak mengubah runtime, kamus, KB/Retrieval, atau game. Tidak ada klaim bahwa seluruh pipeline NLP sudah bebas bug. Kamus tetap 550 lemma/12 POS.
+
