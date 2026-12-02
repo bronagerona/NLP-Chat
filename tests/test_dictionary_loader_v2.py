@@ -1,6 +1,6 @@
 import unittest
 
-from src.lexical_analyzer import analisis_leksikal
+from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
 from src.tokenizer import tokenisasi
 from src.dictionary_loader_v2 import (
@@ -79,10 +79,9 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
         self.assertEqual(tokens_awal, tokens_ubah)
         self.assertEqual(kamus_awal, kamus_ubah)
         self.assertEqual(len(kamus_awal), len(kamus_ubah))
-        self.assertEqual(
-            analisis_leksikal(tokens_awal, normalisasi(tokens_awal), kamus_awal),
-            analisis_leksikal(tokens_ubah, normalisasi(tokens_ubah), kamus_ubah),
-        )
+        hasil_awal = analisis_morfologi(tokens_awal, normalisasi(tokens_awal), kamus_awal)
+        hasil_ubah = analisis_morfologi(tokens_ubah, normalisasi(tokens_ubah), kamus_ubah)
+        self.assertEqual(hasil_awal, hasil_ubah)
         self.assertNotIn("tunggal", kamus_ubah)
 
     def test_record_dapat_diambil_berdasarkan_lemma(self):
