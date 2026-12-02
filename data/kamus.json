@@ -10,7 +10,32 @@
       "lemma": "aku",
       "pos": "pronomina",
       "makna": "Kata ganti diri orang pertama tunggal dalam percakapan akrab.",
-      "turunan": {}
+      "turunan": {
+        "mengaku": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "mengakui": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diakui": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pengaku": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengakuan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "keakuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kamu",
@@ -406,19 +431,78 @@
       "lemma": "dalam",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan posisi di bagian dalam atau lingkup tertentu.",
-      "turunan": {}
+      "turunan": {
+        "mendalam": {
+          "pos": "adjektiva",
+          "pola": "me-"
+        },
+        "mendalami": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "didalami": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pendalaman": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "kedalaman": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terdalam": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "atas",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan posisi lebih tinggi daripada sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mengatasi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diatasi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "teratas": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        "atasan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "bawah",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan posisi lebih rendah daripada sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "membawahi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dibawahi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "bawahan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terbawah": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "antara",
@@ -436,7 +520,28 @@
       "lemma": "sampai",
       "pos": "preposisi",
       "makna": "Kata depan yang menandai batas akhir tempat atau waktu.",
-      "turunan": {}
+      "turunan": {
+        "menyampaikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disampaikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penyampai": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penyampaian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "tersampaikan": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "hingga",
@@ -871,7 +976,32 @@
       "lemma": "selamat",
       "pos": "interjeksi",
       "makna": "Ungkapan sapaan atau harapan baik pada keadaan atau peristiwa tertentu.",
-      "turunan": {}
+      "turunan": {
+        "menyelamatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diselamatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penyelamat": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penyelamatan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "keselamatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "selamatkan": {
+          "pos": "verba",
+          "pola": "-kan"
+        }
+      }
     },
     {
       "lemma": "terima",
@@ -933,7 +1063,28 @@
       "lemma": "maaf",
       "pos": "interjeksi",
       "makna": "Ungkapan untuk menyatakan penyesalan atau meminta pengampunan atas kesalahan.",
-      "turunan": {}
+      "turunan": {
+        "memaafkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimaafkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pemaaf": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pemaafan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "maafkan": {
+          "pos": "verba",
+          "pola": "-kan"
+        }
+      }
     },
     {
       "lemma": "tolong",
