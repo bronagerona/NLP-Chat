@@ -564,6 +564,7 @@ def bentuk_respons(
     if type(variasi_realisasi) is not int or variasi_realisasi not in (0, 1):
         raise ValueError("Variasi realisasi harus berupa integer 0 atau 1.")
     intent = hasil_intent["intent"]
+    makna_awal = hasil_semantik.get("makna") if hasil_semantik else None
 
     if intent == "fragmen_sosial":
         # Fragmen sosial dikenali sebagai metadata; tidak membuat ujaran balasan.
@@ -643,7 +644,7 @@ def hasilkan_respons(
     if not isinstance(snapshot, Mapping):
         raise TypeError("Snapshot Answer Tool harus berupa mapping.")
     intent = hasil_intent.get("intent") if isinstance(hasil_intent, Mapping) else None
-    if intent == "pertanyaan" and isinstance(hasil_semantik, Mapping):
+    if isinstance(hasil_semantik, Mapping):
         makna = hasil_semantik.get("makna")
         if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
             jawaban = bentuk_jawaban(snapshot)
