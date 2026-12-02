@@ -585,3 +585,40 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 - Kamus kanonis tetap tidak berubah.
 
 **Putusan:** perbaikan pemuatan ganda di inisialisasi Chatbot telah diterapkan. Status tugas baru boleh dinyatakan terverifikasi setelah workflow CI selesai dengan hasil sukses.
+
+
+## Catatan pelaksanaan Tahap 4 — Penyederhanaan Intent Recognition (2 Desember 2026)
+
+**Status implementasi:** selesai dan terverifikasi CI.
+
+### Perubahan yang dilakukan
+
+- `src/intent_recognition.py` tidak lagi memiliki daftar tipe pertanyaan, penanda permintaan (`tolong`, `mohon`, `minta`), aturan tanda tanya, atau aturan predikat permintaan.
+- Intent Recognition sekarang hanya mengenali fungsi interaksi unik yang belum dimiliki komponen lain: sapaan pada giliran pembuka dan fragmen sosial yang didukung Parser/Semantic Interpreter.
+- Untuk ujaran lain, label jenis makna diteruskan langsung dari Semantic Interpreter; jika frame makna tidak tersedia, hasilnya `unknown`. Intent Recognition tidak membangun klasifikasi alternatif.
+- Dialog Manager sekarang mengenali pertanyaan eliptis langsung dari `makna.jenis == "pertanyaan"`, bukan dari label Intent Recognition.
+- Answer Tool sekarang memilih jalur jawaban informasi langsung dari frame semantik, bukan dari label intent pertanyaan.
+- Tes Intent Recognition ditulis ulang untuk mengunci batas tanggung jawab tersebut. Tes Dialog Manager, regresi fragmen sosial, tes Chatbot, dan replay baseline evaluasi diselaraskan dengan kontrak baru.
+- Bentuk pertanyaan yang belum dikenali Parser/Semantic Interpreter tidak lagi otomatis dianggap pertanyaan hanya karena memiliki tanda tanya. Tidak ada Knowledge Base/Retrieval yang ditambahkan.
+- `data/kamus.json` tidak diubah.
+
+### Bukti perubahan
+
+- Intent Recognition: `85d8d6e99b03f7f2ef6c8e13275766070f3561e2`, penyempurnaan pass-through jenis semantik: `7ed07d88a4712284cfeece90648252d5d5887a1e`.
+- Answer Tool: `1c735fe75e85614c89b295d293a03e4d84200fe9`.
+- Dialog Manager: `3bc56d34116ed70fe60e2bb03bf2cf929dfc62cd`.
+- Tes Intent Recognition: `66fb9c054b02a165a3b832a48ece86706c280ace`.
+- Tes Dialog Manager: `cbe4c11d2188d4321ce397efecbe0f8686f16870`.
+- Tes regresi sosial: `dfedaba95cf6435a0fbc4e00908a2a137dde8d44`.
+- Replay baseline semantik: `8de1a0253938d59a8b9218bd15bb720dd2923ce2`.
+- Tes bentuk tanya yang belum didukung: `259da6204d6b60819a19de48bb08cd42e3378510`, `84cc5ac12bcfc9bc96f1e2136b464cd76fb282bf`, `111eb82de5060a4dacc2c91c6c8dc755b41bda41`.
+
+### Hasil verifikasi
+
+- Workflow **NLP-Chat checks**, run `46801733849`, commit `111eb82de5060a4dacc2c91c6c8dc755b41bda41`: **SUCCESS**.
+- Validasi kamus: sukses.
+- Seluruh 449 unit dan integration tests: sukses.
+- Tes memastikan pertanyaan yang didukung tetap masuk jalur Answer Tool; pertanyaan eliptis memakai makna semantik; fragmen sosial dan sapaan tetap berfungsi.
+- Klasifikasi pertanyaan/permintaan yang tumpang tindih tidak lagi dijalankan oleh Intent Recognition.
+
+**Putusan:** penyederhanaan Intent Recognition selesai. Komponen ini dipertahankan hanya untuk fungsi interaksi unik, bukan sebagai pengklasifikasi kedua.
