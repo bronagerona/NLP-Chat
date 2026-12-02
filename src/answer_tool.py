@@ -416,7 +416,7 @@ def _bentuk_isi(makna, konteks_terkait=None, variasi_realisasi=0):
     if jenis == "hubungan_antarklausa":
         gabungan = _bentuk_hubungan_antarklausa(makna, variasi_realisasi)
         return (
-            "Saya menangkap informasi berikut: " + gabungan + "."
+            gabungan + "."
             if gabungan else None
         )
     predikat = _frasa_predikat(makna.get("predikat"))
@@ -465,10 +465,10 @@ def _bentuk_isi(makna, konteks_terkait=None, variasi_realisasi=0):
         return klausa + "." if klausa else None
     polaritas = (makna.get("predikat") or {}).get("polaritas")
     if polaritas == "negatif":
-        return "Saya menangkap informasi negatif: " + kalimat + "."
+        return kalimat + "."
     if polaritas == "larangan":
-        return "Saya memahami larangan ini: " + kalimat + "."
-    return "Saya menangkap informasi berikut: " + kalimat + "."
+        return kalimat + "."
+    return kalimat + "."
 
 
 def _fungsi_ujaran(makna):
@@ -496,7 +496,7 @@ def _fungsi_ujaran(makna):
 
 
 
-def _realisasikan_proposisi(hasil_jawaban):
+def realisasikan_proposisi(hasil_jawaban):
     """Realisasikan nilai proposisi jawaban tanpa menambah informasi.
 
     Status selain jawaban_lengkap dikembalikan sebagai metadata tanpa
@@ -551,7 +551,7 @@ def _realisasikan_proposisi(hasil_jawaban):
 
 
 
-def _bentuk_respons_umum(
+def bentuk_respons(
     hasil_intent, hasil_semantik=None, hasil_dialog=None, variasi_realisasi=0
 ):
     """Bentuk respons dari frame semantik; intent hanya metadata fungsi ujaran.
@@ -648,9 +648,9 @@ def hasilkan_respons(
         if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
             jawaban = bentuk_jawaban(snapshot)
             if jawaban["status"] == "jawaban_lengkap":
-                respons = _realisasikan_proposisi(jawaban)
+                respons = realisasikan_proposisi(jawaban)
             else:
-                respons = _bentuk_respons_umum(
+                respons = bentuk_respons(
                     hasil_intent, hasil_semantik, hasil_dialog,
                     variasi_realisasi=variasi_realisasi,
                 )
