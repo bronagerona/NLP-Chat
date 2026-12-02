@@ -253,12 +253,32 @@ Sistem berhasil menyimpan fakta “Aku tidur di rumah” dan menjawab bentuk “
 - Kriteria abstention ketika lokasi tidak tersedia belum diuji.
 - Karena itu AT-05 belum lulus penuh dan tetap berstatus [~].
 
-### Langkah investigasi berikutnya
+### Hasil investigasi dan perbaikan
 
-Bandingkan hasil tokenisasi, analisis morfologi, parsing, dan interpretasi semantik untuk “di mana aku tidur?” versus “dimana aku tidur?”. Perbaikan harus berada pada komponen pemilik masalah dan disertai regression test untuk kedua bentuk. Jangan menambahkan template dialog atau jalur jawaban khusus.
+Perbandingan kode mengonfirmasi penyebab pada Tokenizer:
 
----
+- Tokenizer sebelumnya hanya memisahkan kata berdasarkan batas whitespace, sehingga “dimana” menjadi satu token.
+- Kamus sudah memiliki lemma “di” (preposisi) dan “mana” (kata tanya); tidak diperlukan entri baru.
+- Parser telah mendukung urutan dua token preposisi + “mana” untuk pertanyaan lokasi, tujuan, dan asal.
+- Karena itu, masalah bukan pada Answer Tool atau penyimpanan fakta; tokenisasi gagal menyediakan struktur yang dibutuhkan Parser.
 
-## Catatan uji berikutnya
+**Perbaikan yang dibuat:**
 
-AT-05 masih dalam investigasi. Langkah berikutnya adalah menelusuri perbedaan analisis bentuk “di mana” dan “dimana” sebelum mengubah kode. Jangan mengulang AT-01 sampai AT-04 tanpa alasan teknis yang spesifik.
+- Tokenizer kini memisahkan bentuk gabung tepat “dimana”, “kemana”, dan “darimana” menjadi pasangan preposisi + “mana”.
+- Kapitalisasi bentuk awal tetap dipertahankan pada token hasil pemisahan.
+- Tidak ada perubahan pada kamus, Parser, Semantic Interpreter, atau Answer Tool.
+- Regression test ditambahkan pada `tests/test_tokenizer.py` dan `tests/test_parser.py`.
+- Regression test end-to-end ditambahkan pada `tests/test_chatbot.py`: fakta “Aku tidur di rumah.” diikuti pertanyaan “dimana aku tidur?” harus menghasilkan jawaban “Di rumah.” dengan bukti fakta yang sama.
+- Tidak ada template dialog atau jalur jawaban khusus yang ditambahkan.
+
+**Validasi otomatis:**
+
+- CI untuk commit `7ce684fff21f8a14f5b55110fc5b78c61eff5d57` sukses untuk unit test parser.
+- CI pada commit `20c6e275519ca1883fbb9f96a8b740e13428c5c6` gagal hanya karena assertion regression test membaca field `jawaban` sebagai string, padahal kontraknya adalah objek terstruktur; hasil respons aktual bukan penyebab kegagalan.
+- Assertion diperbaiki agar memeriksa status jawaban, respons, dan bukti fakta. Validasi ulang pada commit berikutnya masih berjalan saat catatan ini dibuat.
+
+**Status AT-05:** [R] — perbaikan selesai, menunggu CI final dan retest interaktif. Kriteria abstention saat lokasi tidak tersedia juga belum diuji.
+
+### Langkah berikutnya
+
+Setelah CI final sukses, lakukan uji interaktif untuk “dimana aku tidur?” setelah fakta lokasi disampaikan, lalu reset konteks dan tanyakan lokasi tanpa fakta untuk memastikan sistem abstain. Jangan mengulang AT-01 sampai AT-04 tanpa alasan teknis yang spesifik.
