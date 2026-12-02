@@ -125,8 +125,8 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
         "hasil": hasil,
         "catatan": (
             "Lema yang sudah terintegrasi diuji langsung; kandidat yang belum ada digabungkan ke salinan kamus di memori. "
-            "data/kamus.json tidak ditulis. Morphological Analyzer menguji pencocokan lema dan analisis bentuk "
-            "pengenalan lema persis; bentuk turunan hanya diuji jika memiliki kasus "
+            "data/kamus.json tidak ditulis. Morphological Analyzer menguji pencocokan lema persis; "
+            "bentuk turunan diuji pada kasus linguistik khusus. "
             "uji linguistik eksplisit. Parser tidak mengklaim mendukung konjungsi "
             "melainkan/sekalipun; keduanya harus dikenali, bukan dianggap unknown."
         ),
