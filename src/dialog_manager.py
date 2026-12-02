@@ -68,7 +68,7 @@ def _salin_makna(makna):
     return hasil
 
 
-def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran):
+def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran, speaker_id):
     """Simpan klaim deklaratif yang aman sebagai fakta ber-provenance."""
     if status_semantik != "lengkap" or not isinstance(makna, Mapping):
         return None
@@ -82,7 +82,18 @@ def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran):
     for nama in ("pelaku", "objek", "pelengkap"):
         peran = makna.get(nama)
         if isinstance(peran, Mapping) and peran.get("jenis") == "rujukan_pronominal":
-            if peran.get("status_rujukan") != "terselesaikan_dari_konteks":
+            lemmas = peran.get("lemma", [])
+            deiktis_pembicara = (
+                isinstance(lemmas, list)
+                and len(lemmas) == 1
+                and lemmas[0] in {"aku", "saya"}
+                and isinstance(speaker_id, str)
+                and bool(speaker_id.strip())
+            )
+            if (
+                peran.get("status_rujukan") != "terselesaikan_dari_konteks"
+                and not deiktis_pembicara
+            ):
                 return None
     adjuncts = []
     for unsur in makna.get("keterangan", []):
@@ -100,12 +111,17 @@ def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran):
             "complement": deepcopy(makna.get("pelengkap")),
             "adjuncts": adjuncts,
         },
-        "provenance": {"source": "klaim_pengguna", "turn": giliran, "text": teks},
+        "provenance": {
+            "source": "klaim_pembicara",
+            "speaker_id": speaker_id,
+            "turn": giliran,
+            "text": teks,
+        },
         "certainty": "dinyatakan_pembicara",
     }
 
 
-def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
+def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="pengguna"):
     """Perbarui konteks dari satu giliran dan tautkan rujukan yang jelas.
 
     Fungsi ini tidak menghasilkan kalimat balasan dan tidak menebak referen.
@@ -114,6 +130,8 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     """
     if not isinstance(teks, str):
         raise TypeError("Teks giliran harus berupa string.")
+    if not isinstance(speaker_id, str) or not speaker_id.strip():
+        raise ValueError("Identitas pembicara harus berupa string non-kosong.")
     _validasi(konteks, hasil_semantik, intent)
 
     baru = konteks_baru()
@@ -217,7 +235,7 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     baru["riwayat"].append(entri)
     baru["riwayat"] = baru["riwayat"][-_BATAS_RIWAYAT:]
 
-    fakta_baru = _fakta_dari_pernyataan(makna, status_semantik, teks, nomor)
+    fakta_baru = _fakta_dari_pernyataan(makna, status_semantik, teks, nomor, speaker_id)
     fakta_aktif = [
         fakta for fakta in fakta_lama
         if isinstance(fakta, Mapping)
