@@ -93,7 +93,8 @@ Dua pola pertanyaan objek telah lulus uji percakapan Termux pada 2026-12-02. Kem
 **Tanggal:** 2026-12-02  
 **Fokus:** AT-03 — mengambil pelaku dari fakta percakapan.  
 **Status percakapan awal:** Gagal.  
-**Status perbaikan:** Diterapkan; menunggu CI dan uji interaktif ulang.
+**Status setelah perbaikan:** Lulus pada uji interaktif Termux 2026-12-02.  
+**Status CI:** Sukses pada commit `e757fcad28f6996c1edcaea2a56480d38d47591d`.
 
 ### Prasyarat
 
@@ -136,12 +137,29 @@ Semantic Interpreter telah memiliki pemetaan jenis pertanyaan_subjek ke target p
 - Tes Semantic Interpreter: fb6673ace5413c4b71700ce65e13854d338ccb04
 - Tes Answer Tool: 47d67872553ee11dc262b00000f4048c74306036
 
+### Uji interaktif ulang setelah perbaikan
+
+**Tanggal:** 2026-12-02  
+**Versi lokal:** diperbarui melalui `git pull origin main` hingga commit `e757fcad28f6996c1edcaea2a56480d38d47591d`.  
+**Transkrip aktual:**
+
+```text
+Kamu: ibu baca buku
+Sistem: Ibu baca buku.
+Kamu: siapa yang baca buku?
+Sistem: Ibu.
+```
+
+**Evaluasi:** Lulus. Sistem mengenali pertanyaan pelaku dan mengambil nilai pelaku `Ibu` dari fakta yang baru disampaikan. Hasil sesuai target. Tidak ada perubahan kamus.
+
 ### Status validasi
 
-CI untuk commit akhir dan uji interaktif setelah perbaikan belum diverifikasi. AT-03 tetap berstatus [R], bukan lulus. Uji ulang harus memakai fakta dan pertanyaan yang sama agar hasil sebelum dan sesudah perbaikan dapat dibandingkan.
+- CI: seluruh job pada workflow untuk commit `e757fcad28f6996c1edcaea2a56480d38d47591d` sukses, termasuk validasi kamus, unit tests, dan replay korpus evaluasi Answer Tool.
+- Uji interaktif Termux: lulus pada 2026-12-02 dengan transkrip di atas.
+- AT-03 dinyatakan lulus untuk pola dan kondisi yang benar-benar diuji. Penanganan ketika pelaku tidak tersedia belum dibuktikan oleh uji interaktif AT-03 dan tidak diklaim lulus sebagai variasi terpisah.
 
 ---
 
 ## Catatan uji berikutnya
 
-Setelah AT-03 lulus berdasarkan CI dan uji interaktif, lanjutkan ke AT-04. Jangan mengulang AT-01 atau AT-02 tanpa alasan teknis yang spesifik.
+AT-03 telah lulus berdasarkan CI dan uji interaktif. Lanjutkan ke AT-04. Jangan mengulang AT-01 atau AT-02 tanpa alasan teknis yang spesifik.
