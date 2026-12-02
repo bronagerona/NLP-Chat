@@ -141,8 +141,8 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
 
 ### Bukti tambahan Parser — perluasan struktur kuantitas dan pertanyaan cara
 
-- [ ] Retest interaktif: `mereka makan bagaimana?` setelah fakta `mereka makan sedikit`.
-- [ ] Retest interaktif: `mereka makan sedikit nasi`.
+- [x] Retest interaktif: `mereka makan bagaimana?` dikenali sebagai pertanyaan cara; Answer Tool abstain karena fakta cara yang cocok belum tersedia. Pengenalan struktur lulus, kemampuan menjawab cara belum terbukti.
+- [x] Retest interaktif frasa objek kuantitatif: `mereka makan sedikit nasi`, `mereka minum sedikit air`, `mereka makan nasi sedikit`, `kalian makan banyak nasi`, dan `dia minum sedikit air` berhasil direalisasikan.
 - Regression test Parser:
   - [x] Pertanyaan cara dengan `bagaimana` di akhir dikenali sebagai S-P-K.
   - [x] Frasa objek numeralia + nomina dikenali pada contoh `sedikit nasi` dan `dua buku`.
@@ -225,7 +225,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pekerjaan aktif berikutnya: retest interaktif perbaikan Parser untuk pertanyaan cara di akhir dan frasa objek kuantitatif.** Setelah hasilnya dicatat, lanjutkan AT-12 — penyelesaian pronomina dan rujukan peserta.
+**Pekerjaan aktif berikutnya: AT-12 — penyelesaian pronomina dan rujukan peserta.** Retest interaktif Parser untuk frasa objek kuantitatif telah lulus pada variasi yang tercatat. Pertanyaan cara di akhir telah dikenali, tetapi kemampuan menjawabnya belum terbukti karena fakta cara yang cocok belum tersedia.
 
 AT-01 sampai AT-07 telah dinilai untuk pola yang tercatat. Jangan mengulangnya tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas.
 
