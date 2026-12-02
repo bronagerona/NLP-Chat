@@ -199,7 +199,7 @@ def kelola_dialog(
     if isinstance(makna, dict):
         for nama in ("pelaku", "objek", "pelengkap"):
             peran = makna.get(nama)
-            if not isinstance(peran, dict) or peran.get("jenis") != "rujukan_pronominal":
+            if not isinstance(peran, dict):
                 continue
             lemmas = peran.get("lemma", [])
             if lemmas in (["aku"], ["saya"]):
