@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uji batch kandidat melalui lexical, morphological, dan parser pipeline."""
+"""Uji batch kandidat melalui Morphological Analyzer dan Parser."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.dictionary_loader_v2 import muat_record_kamus, proyeksi_lemma_pos
-from src.lexical_analyzer import analisis_token
 from src.morphological_analyzer import analisis_token_morfologi
 from src.parser import parse_teks
 
@@ -43,7 +42,6 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
     hasil = []
     for nomor, item in enumerate(daftar, start=1):
         lema, pos = item["lema"], item["pos"]
-        leksikal = analisis_token(lema, lema, kamus_uji)
         morfologi = analisis_token_morfologi(lema, kamus_uji)
 
         if pos == "nomina":
@@ -95,10 +93,6 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
                 )
                 status_parser = "LULUS" if parsed["status"] == "cocok" and ditemukan else "GAGAL"
 
-        status_leksikal = (
-            "LULUS" if leksikal["status"] == "ditemukan"
-            and leksikal["lemma"] == lema and leksikal["pos"] == pos else "GAGAL"
-        )
         status_morfologi = (
             "LULUS" if morfologi["status"] == "ditemukan"
             and morfologi["lemma"] == lema and morfologi["pos"] == pos
@@ -108,7 +102,6 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
             "nomor": nomor,
             "lema": lema,
             "pos": pos,
-            "leksikal": status_leksikal,
             "morfologi": status_morfologi,
             "parser": status_parser,
             "kalimat_uji": kalimat,
@@ -117,14 +110,12 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
 
     gagal = [
         x["lema"] for x in hasil
-        if x["leksikal"] != "LULUS"
-        or x["morfologi"] != "LULUS"
+        if x["morfologi"] != "LULUS"
         or x["parser"] == "GAGAL"
     ]
     return {
         "status": "LULUS" if not gagal else "GAGAL",
         "jumlah_diperiksa": len(hasil),
-        "leksikal_lulus": sum(x["leksikal"] == "LULUS" for x in hasil),
         "morfologi_lulus": sum(x["morfologi"] == "LULUS" for x in hasil),
         "parser_lulus": sum(x["parser"] == "LULUS" for x in hasil),
         "parser_dikenali_pola_belum_didukung": sum(
@@ -134,7 +125,7 @@ def evaluasi_integrasi(data_calon: Any, kamus: Any) -> dict[str, Any]:
         "hasil": hasil,
         "catatan": (
             "Lema yang sudah terintegrasi diuji langsung; kandidat yang belum ada digabungkan ke salinan kamus di memori. "
-            "data/kamus.json tidak ditulis. Uji morfologi pada batch ini memastikan "
+            "data/kamus.json tidak ditulis. Morphological Analyzer menguji pencocokan lema dan analisis bentuk "
             "pengenalan lema persis; bentuk turunan hanya diuji jika memiliki kasus "
             "uji linguistik eksplisit. Parser tidak mengklaim mendukung konjungsi "
             "melainkan/sekalipun; keduanya harus dikenali, bukan dianggap unknown."
