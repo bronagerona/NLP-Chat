@@ -178,7 +178,16 @@ def _frasa_keterangan(items, indeks):
         return indeks + 1, items[indeks:indeks + 1]
 
     if _pos(item) == "preposisi" and _lemma(item) is not None:
-        nominal = _frasa_nominal(items, indeks + 1)
+        # Frasa preposisional dapat memiliki satu preposisi relasional
+        # tambahan sebelum frasa nominal, misalnya "di dekat rumah".
+        awal_nominal = indeks + 1
+        if (
+            awal_nominal < len(items)
+            and _pos(items[awal_nominal]) == "preposisi"
+            and _lemma(items[awal_nominal]) is not None
+        ):
+            awal_nominal += 1
+        nominal = _frasa_nominal(items, awal_nominal)
         if nominal is not None:
             akhir, _ = nominal
             return akhir, items[indeks:akhir]
