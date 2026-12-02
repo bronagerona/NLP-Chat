@@ -608,8 +608,11 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
   - [x] 8.6.6 Tetapkan perilaku untuk informasi lengkap, parsial, ambigu, unknown, dan tidak tersedia. Kebijakan status interpretasi, kecukupan bukti, jawaban parsial, klarifikasi material, fakta tidak tersedia, konflik/waktu, dan kegagalan realisasi dicatat di `docs/REKAP_PENGUJIAN_V2.md` pada bagian “Kebijakan perilaku jawaban berdasarkan kecukupan informasi — 8.6.6”.
     - Kriteria terpenuhi pada tingkat desain: jawaban didukung fakta; cakupan parsial dibatasi; klarifikasi hanya untuk ambiguitas material atau interpretasi esensial yang belum cukup; ketiadaan fakta tidak memicu permintaan mengulang pertanyaan; tidak ada tebakan.
     - Batas: kebijakan dan kontrak keluaran saja; belum ada implementasi Answer Tool atau bukti uji runtime.
-  - [ ] 8.6.7 Buat prototipe Answer Tool terpisah dengan kontrak dan batas yang disetujui.
-    - Kriteria: prototipe menerima input terstruktur, menghasilkan isi jawaban dan status/provenance, serta tidak bergantung pada template atau bank kalimat; unit test mencakup variasi bentuk pertanyaan dan susunan informasi; prototipe tidak mengubah kamus, KB/Retrieval, atau pipeline lama.
+  - [x] 8.6.7 Buat prototipe Answer Tool terpisah dengan kontrak dan batas yang disetujui.
+    - Implementasi: `src/answer_tool.py` membentuk proposisi jawaban dari frame pertanyaan dan fakta terstruktur yang memiliki `fact_id`, provenance, serta certainty. Keluaran memuat status, proposisi, evidence/provenance, unknown slots, alasan, dan status realisasi.
+    - Pengujian: `tests/test_answer_tool.py` berisi 9 tes unit untuk fakta cocok, variasi redaksi dengan frame setara, urutan adjunct, predikat tidak cocok, fakta kosong, konflik nilai, frame tidak cukup, provenance hilang, dan validasi input.
+    - Bukti commit: implementasi `3a198b8f06aedaa82b900c0d05d78a7e0104bd17`; tes `8c1b68329558d752bebb47e36e4407f36c71b7f5`. Pengguna mengonfirmasi GitHub Actions/CI berstatus hijau untuk perubahan ini.
+    - Batas: prototipe belum diintegrasikan ke Chatbot/Response Generator; belum membuktikan jawaban alami end-to-end atau penggunaan fakta lintas giliran. Kamus, KB/Retrieval, dan pipeline lama tidak diubah. Audit seluruh 52 file Python juga belum lengkap.
   - [ ] 8.6.8 Integrasikan Answer Tool ke Chatbot dan Response Generator secara bertahap.
     - Kriteria: alur lama tetap kompatibel; jawaban karakter dibedakan dari metadata teknis; hasil semantik/konteks yang belum tersedia tidak dipalsukan; input kosong, fragmen sosial, parsial, unknown, dan error tetap mengikuti kontrak aman; tidak ada perubahan perilaku tersembunyi pada modul lain.
   - [ ] 8.6.9 Tambahkan tes unit, kontrak, regresi, dan end-to-end untuk Answer Tool.
