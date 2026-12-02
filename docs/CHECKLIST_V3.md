@@ -651,4 +651,4 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 
 **Bukti perubahan:** skrip 7a690ebae94df649c4dfb5bd31c2b804c155b14b; tes 6cc88be9f82b1dfd24fa939461b2e5ca447c1b38.
 
-**Verifikasi:** CI untuk perubahan ini belum diperiksa. Status belum dinyatakan lulus sampai workflow selesai.
+**Verifikasi:** workflow NLP-Chat checks run 46802544573 pada commit 6cc88be9f82b1dfd24fa939461b2e5ca447c1b38 berstatus SUCCESS; Validate lexicon dan Run unit tests berhasil.
