@@ -310,3 +310,33 @@ Kamu:
 **CI final:** sukses pada commit `d6bb83c52cc635264b00c99cac9cd24caf9bcf0d`, workflow run [46852947094](https://github.com/bronagerona/NLP-Chat/actions/runs/46852947094). Validasi kamus, 460 unit test, dan replay korpus Answer Tool seluruhnya sukses.
 
 **Kesimpulan:** AT-05 dinyatakan **lulus** untuk skenario dan variasi yang diuji. Checklist diperbarui ke [x]. Pengujian berikutnya adalah AT-06 — pertanyaan waktu dari fakta percakapan.
+
+
+## AT-06 — Pertanyaan waktu dari fakta percakapan
+
+**Tanggal:** 2026-12-02  
+**Status:** Lulus pada dua uji interaktif.
+
+**Transkrip aktual Termux:**
+
+```text
+Kamu: aku datang besok
+Sistem: Aku datang besok.
+Kamu: kapan aku datang?
+Sistem: Besok.
+Kamu: reset
+Sistem: Konteks percakapan sudah direset.
+Kamu: kapan aku datang?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan waktu terkait datang; jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu:
+```
+
+**Evaluasi:**
+
+- Fakta deklaratif dengan keterangan waktu “besok” tersimpan dan dapat dipakai untuk menjawab pertanyaan “kapan”.
+- Jawaban “Besok.” sesuai dengan keterangan waktu pada fakta percakapan.
+- Setelah reset, fakta tidak lagi tersedia dan sistem abstain tanpa menebak.
+- Tidak diperlukan perubahan kode atau kamus untuk skenario ini; pengujian memvalidasi alur yang sudah tersedia.
+- Tidak ada template dialog, bank jawaban, atau jalur jawaban khusus yang ditambahkan.
+
+**Kesimpulan:** AT-06 dinyatakan **lulus** untuk pola dan kondisi yang diuji. Pengujian berikutnya adalah AT-07 — penerima dan pelengkap.
