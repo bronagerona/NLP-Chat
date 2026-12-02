@@ -1188,3 +1188,29 @@ Kamu:
 ### Batas evaluasi
 
 Cakupan perbaikan ini adalah modal yang diikuti pelengkap verbal dan satu keterangan sederhana setelahnya. Tes morfologi membuktikan pengenalan bentuk `menjemputku` dan metadata enklitiknya; tes semantik memastikan bentuk permukaan dipertahankan pada pelengkap verbal. Ini belum membuktikan bahwa semua enklitik objek telah diangkat menjadi peran objek semantik terpisah atau bahwa seluruh variasi modal dan keterangan telah didukung.
+
+
+## Uji P-0XX — Larangan dengan frasa preposisional bertingkat
+
+**Tanggal:** 2026-12-02  
+**Fokus:** Parser dan Semantic Interpreter — keterangan tempat dengan dua preposisi berurutan.  
+**Status percakapan:** Gagal pada pengujian awal; menunggu retest setelah perbaikan.  
+**Status CI:** Menunggu regression test dan workflow.
+
+### Transkrip aktual dari pengujian Termux
+
+```text
+Kamu: jangan menyanyi di dekat ku
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu:
+```
+
+### Evaluasi
+
+Kamus sudah memiliki lemma `jangan`, `nyanyi`, `di`, `dekat`, dan `ku`. Tidak ada lemma yang ditambahkan atau diubah. Penyebabnya adalah aturan parser untuk frasa preposisional hanya menerima satu preposisi yang langsung diikuti frasa nominal. Struktur `di + dekat + ku` belum didukung.
+
+Perbaikan memperluas aturan secara struktural agar satu preposisi tambahan dapat muncul sebelum frasa nominal. Aturan ini berbasis POS, bukan daftar kata atau jalur dialog khusus. Regression test mencakup parser, semantic interpreter, dan pipeline Chatbot.
+
+**Hasil yang diharapkan:** Kalimat dikenali sebagai larangan dengan keterangan tempat `di dekat ku`, tanpa mengubah kamus.
+
+**Batas kesimpulan:** Belum ada klaim lulus sampai CI dan retest interaktif selesai.
