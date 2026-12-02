@@ -1018,9 +1018,9 @@
           "pos": "verba"
         },
         {
-          "bentuk": "pecinta",
+          "bentuk": "pencinta",
           "imbuhan": [
-            "pe-"
+            "peN-"
           ],
           "pos": "nomina"
         },
@@ -1534,28 +1534,34 @@
       ]
     },
     {
-      "lemma": "mulai",
+      "lemma": "ajak",
       "pos_lemma": "verba",
       "bentuk_turunan": [
         {
-          "bentuk": "memulai",
+          "bentuk": "mengajak",
           "imbuhan": [
             "meN-"
           ],
           "pos": "verba"
         },
         {
-          "bentuk": "dimulai",
+          "bentuk": "diajak",
           "imbuhan": [
             "di-"
           ],
           "pos": "verba"
         },
         {
-          "bentuk": "permulaan",
+          "bentuk": "ajakan",
           "imbuhan": [
-            "per-",
             "-an"
+          ],
+          "pos": "nomina"
+        },
+        {
+          "bentuk": "pengajak",
+          "imbuhan": [
+            "peN-"
           ],
           "pos": "nomina"
         }
@@ -2209,7 +2215,7 @@
         {
           "bentuk": "permintaan",
           "imbuhan": [
-            "peN-",
+            "per-",
             "-an"
           ],
           "pos": "nomina"
