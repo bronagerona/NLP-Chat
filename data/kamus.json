@@ -1439,283 +1439,1082 @@
       "lemma": "panjang",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran dari satu ujung ke ujung lain yang besar.",
-      "turunan": {}
+      "turunan": {
+        "memanjang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "memanjangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dipanjangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perpanjangan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "kepanjangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terpanjang": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "pendek",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran dari satu ujung ke ujung lain yang kecil.",
-      "turunan": {}
+      "turunan": {
+        "memendek": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "memendekkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dipendekkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pemendekan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terpendek": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "lebar",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran melintang yang besar.",
-      "turunan": {}
+      "turunan": {
+        "melebar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "melebarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilebarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pelebaran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terlebar": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "sempit",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran melintang yang kecil atau terbatas.",
-      "turunan": {}
+      "turunan": {
+        "menyempit": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menyempitkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disempitkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penyempitan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kesempitan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "tebal",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran dari satu permukaan ke permukaan lain yang besar.",
-      "turunan": {}
+      "turunan": {
+        "menebal": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menebalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditebalkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penebalan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "ketebalan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "tipis",
       "pos": "adjektiva",
       "makna": "Memiliki ukuran dari satu permukaan ke permukaan lain yang kecil.",
-      "turunan": {}
+      "turunan": {
+        "menipis": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menipiskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditipiskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penipisan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "ketipisan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "berat",
       "pos": "adjektiva",
       "makna": "Memiliki bobot yang besar sehingga sulit diangkat atau dibawa.",
-      "turunan": {}
+      "turunan": {
+        "memberatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diberatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pemberatan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "keberatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terberat": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "ringan",
       "pos": "adjektiva",
       "makna": "Memiliki bobot yang kecil sehingga mudah diangkat atau dibawa.",
-      "turunan": {}
+      "turunan": {
+        "meringankan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diringankan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "peringanan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "keringanan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "cepat",
       "pos": "adjektiva",
       "makna": "Berlangsung atau bergerak dengan kecepatan tinggi.",
-      "turunan": {}
+      "turunan": {
+        "mempercepat": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "dipercepat": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "percepatan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "tercepat": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "lambat",
       "pos": "adjektiva",
       "makna": "Berlangsung atau bergerak dengan kecepatan rendah.",
-      "turunan": {}
+      "turunan": {
+        "melambat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "melambatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilambatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perlambatan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "terlambat": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "mudah",
       "pos": "adjektiva",
       "makna": "Dapat dilakukan atau dipahami tanpa banyak kesulitan.",
-      "turunan": {}
+      "turunan": {
+        "memudahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimudahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kemudahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "termudah": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "sulit",
       "pos": "adjektiva",
       "makna": "Memerlukan usaha besar untuk dilakukan atau dipahami.",
-      "turunan": {}
+      "turunan": {
+        "menyulitkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disulitkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kesulitan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lama",
       "pos": "adjektiva",
       "makna": "Berlangsung dalam waktu yang panjang.",
-      "turunan": {}
+      "turunan": {
+        "kelamaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terlama": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tua",
       "pos": "adjektiva",
       "makna": "Telah berumur panjang atau berusia lanjut.",
-      "turunan": {}
+      "turunan": {
+        "menua": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dituakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "ketua": {
+          "pos": "nomina",
+          "pola": "ke-"
+        },
+        "ketuaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "tertua": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "muda",
       "pos": "adjektiva",
       "makna": "Belum berusia lanjut atau masih pada tahap awal usia.",
-      "turunan": {}
+      "turunan": {
+        "kemudaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "termuda": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "panas",
       "pos": "adjektiva",
       "makna": "Memiliki suhu yang tinggi.",
-      "turunan": {}
+      "turunan": {
+        "memanas": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "memanaskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dipanaskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pemanasan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "kepanasan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terpanas": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "dingin",
       "pos": "adjektiva",
       "makna": "Memiliki suhu yang rendah.",
-      "turunan": {}
+      "turunan": {
+        "mendingin": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "mendinginkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didinginkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pendinginan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kedinginan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "hangat",
       "pos": "adjektiva",
       "makna": "Memiliki suhu agak panas dan nyaman.",
-      "turunan": {}
+      "turunan": {
+        "menghangat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menghangatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihangatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penghangatan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kehangatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "basah",
       "pos": "adjektiva",
       "makna": "Mengandung atau tertutup air atau cairan.",
-      "turunan": {}
+      "turunan": {
+        "membasahi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "membasahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibasahi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "dibasahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebasahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kering",
       "pos": "adjektiva",
       "makna": "Tidak mengandung atau tidak tertutup kelembapan.",
-      "turunan": {}
+      "turunan": {
+        "mengering": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "mengeringkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dikeringkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pengering": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengeringan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kekeringan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "bersih",
       "pos": "adjektiva",
       "makna": "Tidak kotor atau bebas dari noda dan kotoran.",
-      "turunan": {}
+      "turunan": {
+        "membersihkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibersihkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pembersih": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pembersihan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kebersihan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kotor",
       "pos": "adjektiva",
       "makna": "Mengandung atau tertutup noda dan kotoran.",
-      "turunan": {}
+      "turunan": {
+        "mengotori": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "mengotorkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dikotori": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pengotor": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengotoran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "cantik",
       "pos": "adjektiva",
       "makna": "Memiliki penampilan yang menarik dan menyenangkan untuk dilihat.",
-      "turunan": {}
+      "turunan": {
+        "mempercantik": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "dipercantik": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "kecantikan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "tercantik": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "indah",
       "pos": "adjektiva",
       "makna": "Memiliki bentuk atau keadaan yang menyenangkan untuk dilihat atau dirasakan.",
-      "turunan": {}
+      "turunan": {
+        "memperindah": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "diperindah": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "keindahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terindah": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "jelas",
       "pos": "adjektiva",
       "makna": "Mudah dilihat, didengar, atau dipahami tanpa keraguan.",
-      "turunan": {}
+      "turunan": {
+        "menjelaskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dijelaskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penjelas": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penjelasan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kejelasan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "enak",
       "pos": "adjektiva",
       "makna": "Memiliki rasa yang menyenangkan saat dimakan atau diminum.",
-      "turunan": {}
+      "turunan": {
+        "keenakan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terenak": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "lezat",
       "pos": "adjektiva",
       "makna": "Memiliki rasa makanan yang sangat menyenangkan.",
-      "turunan": {}
+      "turunan": {
+        "kelezatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "pahit",
       "pos": "adjektiva",
       "makna": "Memiliki rasa seperti rasa obat tertentu yang tidak manis.",
-      "turunan": {}
+      "turunan": {
+        "dipahitkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kepahitan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terpahit": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "manis",
       "pos": "adjektiva",
       "makna": "Memiliki rasa seperti gula.",
-      "turunan": {}
+      "turunan": {
+        "memaniskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimaniskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pemanis": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pemanisan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kemanisan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "asin",
       "pos": "adjektiva",
       "makna": "Memiliki rasa seperti garam.",
-      "turunan": {}
+      "turunan": {
+        "mengasinkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diasinkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pengasin": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengasinan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "keasinan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "pedas",
       "pos": "adjektiva",
       "makna": "Memiliki rasa panas atau menyengat seperti cabai.",
-      "turunan": {}
+      "turunan": {
+        "dipedaskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kepedasan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terpedas": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "senang",
       "pos": "adjektiva",
       "makna": "Merasakan keadaan hati yang gembira atau puas.",
-      "turunan": {}
+      "turunan": {
+        "menyenangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disenangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kesenangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menyenangi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "disenangi": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      }
     },
     {
       "lemma": "sedih",
       "pos": "adjektiva",
       "makna": "Merasakan duka atau ketidakbahagiaan.",
-      "turunan": {}
+      "turunan": {
+        "menyedihkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disedihkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kesedihan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "gembira",
       "pos": "adjektiva",
       "makna": "Merasakan kebahagiaan dan kegirangan.",
-      "turunan": {}
+      "turunan": {
+        "menggembirakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digembirakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kegembiraan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "marah",
       "pos": "adjektiva",
       "makna": "Merasakan ketidaksenangan yang kuat karena sesuatu dianggap salah atau mengganggu.",
-      "turunan": {}
+      "turunan": {
+        "memarahi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dimarahi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kemarahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pemarah": {
+          "pos": "nomina",
+          "pola": "peng-"
+        }
+      }
     },
     {
       "lemma": "takut",
       "pos": "adjektiva",
       "makna": "Merasakan ancaman atau bahaya yang menimbulkan keinginan menghindar.",
-      "turunan": {}
+      "turunan": {
+        "menakuti": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "ditakuti": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menakutkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditakutkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "ketakutan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penakut": {
+          "pos": "nomina",
+          "pola": "peng-"
+        }
+      }
     },
     {
       "lemma": "lapar",
       "pos": "adjektiva",
       "makna": "Merasakan kebutuhan untuk makan.",
-      "turunan": {}
+      "turunan": {
+        "kelaparan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "haus",
       "pos": "adjektiva",
       "makna": "Merasakan kebutuhan untuk minum.",
-      "turunan": {}
+      "turunan": {
+        "kehausan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kenyang",
       "pos": "adjektiva",
       "makna": "Tidak merasa lapar lagi setelah makan.",
-      "turunan": {}
+      "turunan": {
+        "mengenyangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dikenyangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kekenyangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "capek",
       "pos": "adjektiva",
       "makna": "Merasakan lelah setelah melakukan kegiatan atau mengeluarkan tenaga.",
-      "turunan": {}
+      "turunan": {
+        "kecapekan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "sakit",
       "pos": "adjektiva",
       "makna": "Mengalami gangguan kesehatan atau rasa nyeri pada tubuh.",
-      "turunan": {}
+      "turunan": {
+        "menyakiti": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "disakiti": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menyakitkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disakitkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penyakit": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "kesakitan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "sehat",
       "pos": "adjektiva",
       "makna": "Berada dalam keadaan tubuh atau pikiran yang baik dan tidak terganggu penyakit.",
-      "turunan": {}
+      "turunan": {
+        "menyehatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disehatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penyehat": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyehatan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kesehatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "pintar",
       "pos": "adjektiva",
       "makna": "Memiliki kemampuan berpikir, memahami, atau belajar dengan baik.",
-      "turunan": {}
+      "turunan": {
+        "kepintaran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terpintar": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "bodoh",
       "pos": "adjektiva",
       "makna": "Memiliki kemampuan memahami atau berpikir yang rendah.",
-      "turunan": {}
+      "turunan": {
+        "membodohi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dibodohi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "membodohkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibodohkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebodohan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pembodohan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        }
+      }
     },
     {
       "lemma": "rajin",
       "pos": "adjektiva",
       "makna": "Tekun dan bersungguh-sungguh dalam melakukan pekerjaan atau kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "kerajinan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terajin": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "malas",
       "pos": "adjektiva",
       "makna": "Tidak bersemangat atau enggan melakukan pekerjaan atau kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "kemalasan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pemalas": {
+          "pos": "nomina",
+          "pola": "peng-"
+        }
+      }
     },
     {
       "lemma": "kaya",
       "pos": "adjektiva",
       "makna": "Memiliki harta atau sumber daya dalam jumlah banyak.",
-      "turunan": {}
+      "turunan": {
+        "memperkaya": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "diperkaya": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "kekayaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terkaya": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "miskin",
