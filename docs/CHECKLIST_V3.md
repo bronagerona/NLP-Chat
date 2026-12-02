@@ -302,3 +302,15 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - `docs/AUDIT_ISOLASI_RUNTIME_KB_DIALOG_V2.md` dipertahankan sebagai catatan audit historis; isinya merekam keadaan saat audit, bukan instruksi untuk menghidupkan kembali komponen.
 - Tidak ada perubahan pada `data/kamus.json`, Parser, Semantic Interpreter, Dialog Manager, Answer Tool, atau komponen NLP lain.
 - Penghapusan file berhasil dilakukan melalui lima commit berurutan. Tes dan CI belum dijalankan setelah penghapusan; karena itu integritas keseluruhan repository belum dinyatakan lulus sampai pemeriksaan CI dilakukan.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Semantic Frame v2 (branch `main`, setelah penghapusan KB/Retrieval):**
+
+- `src/semantic_frame_v2.py::interpretasi_frame_v2()` membangun skema frame terpisah versi 2 dari keluaran Parser. Informasi tambahannya mencakup mention, fungsi sintaksis, kandidat/peran semantik dengan status kepastian, referensi eksplisit/pronominal, kuantifikasi, polaritas, operator negasi dan modalitas, metadata suara klausa, relasi antarklausa, serta jejak sumber Parser.
+- Adapter mengambil field `makna` dari record kamus berdasarkan lemma dan POS yang cocok. Nilai yang tidak didukung tetap `None`/unknown; modul tidak melakukan retrieval.
+- Jalur runtime `src/chatbot.py` yang diperiksa memanggil `interpretasi_semantik()`, bukan `interpretasi_frame_v2()`. Chatbot tidak mengimpor Semantic Frame v2.
+- `tests/test_semantic_frame_v2.py` mengimpor adapter secara langsung dan menguji skema v2, ketidakpastian peran, referensi pronominal, konstruksi eksistensial, suara pasif, klausa majemuk/relasi, negasi, modalitas, serta parse parsial/tidak tersedia. Ini membuktikan modul masih punya pemakai tes, bukan pemakai runtime.
+- **Putusan audit:** Semantic Frame v2 **TIDAK MENJADI LAPISAN RUNTIME KEDUA**. Runtime tetap memakai Semantic Interpreter sebagai pemilik interpretasi semantik. Semantic Frame v2 dicatat sebagai adapter/eksperimen kontrak v2 di luar runtime, karena belum ada pemanggil runtime dan belum ada keputusan migrasi kontrak yang membuktikan skema v2 siap menggantikan kontrak yang dipakai Answer Tool dan Chatbot. Jangan menggabungkannya ke Semantic Interpreter atau Answer Tool secara spekulatif.
+- File dan tes Semantic Frame v2 **belum dihapus**; keputusan pengarsipan/penghapusan ditunda sampai audit seluruh repository dan tes selesai. Kode runtime tidak diubah. Tes dan CI belum dijalankan pada tahap ini.
+- Batas bukti: inspeksi langsung memastikan Chatbot tidak memanggil adapter; pencarian kode GitHub tidak memberi hasil yang dapat dipakai untuk menyatakan tidak ada referensi lain di seluruh repository. Karena itu keputusan dibatasi pada jalur runtime utama yang diperiksa.
+- Sub-tahap 1.2 tetap terbuka.
