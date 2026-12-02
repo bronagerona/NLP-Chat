@@ -647,10 +647,22 @@
       "pos": "verba",
       "makna": "Menerima sesuatu yang diberikan, disampaikan, atau ditujukan kepada seseorang.",
       "turunan": {
-        "menerima": "verba",
-        "diterima": "verba",
-        "penerima": "nomina",
-        "penerimaan": "nomina"
+        "menerima": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diterima": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penerima": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penerimaan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
       }
     },
     {
@@ -676,10 +688,22 @@
       "pos": "verba",
       "makna": "Memberi bantuan kepada orang yang membutuhkan.",
       "turunan": {
-        "menolong": "verba",
-        "ditolong": "verba",
-        "penolong": "nomina",
-        "pertolongan": "nomina"
+        "menolong": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditolong": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penolong": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pertolongan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
       }
     },
     {
@@ -717,10 +741,22 @@
       "pos": "verba",
       "makna": "Meminta sesuatu dengan sopan dan sungguh-sungguh.",
       "turunan": {
-        "memohon": "verba",
-        "dimohon": "verba",
-        "pemohon": "nomina",
-        "permohonan": "nomina"
+        "memohon": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dimohon": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pemohon": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "permohonan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
       }
     },
     {
@@ -1088,10 +1124,22 @@
       "pos": "verba",
       "makna": "Pergi atau berada lagi ke tempat atau keadaan sebelumnya.",
       "turunan": {
-        "mengembalikan": "verba",
-        "dikembalikan": "verba",
-        "pengembalian": "nomina",
-        "kembalian": "nomina"
+        "mengembalikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dikembalikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pengembalian": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "kembalian": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
       }
     },
     {
@@ -1543,12 +1591,30 @@
       "pos": "verba",
       "makna": "Memasukkan makanan ke dalam tubuh melalui mulut untuk memperoleh tenaga.",
       "turunan": {
-        "memakan": "verba",
-        "dimakan": "verba",
-        "makanan": "nomina",
-        "makannya": "nomina",
-        "pemakan": "nomina",
-        "termakan": "verba"
+        "memakan": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dimakan": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "makanan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "makannya": {
+          "pos": "nomina",
+          "pola": "-nya"
+        },
+        "pemakan": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "termakan": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -1556,10 +1622,22 @@
       "pos": "verba",
       "makna": "Memasukkan cairan ke dalam tubuh melalui mulut.",
       "turunan": {
-        "meminum": "verba",
-        "diminum": "verba",
-        "minuman": "nomina",
-        "peminum": "nomina"
+        "meminum": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diminum": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "minuman": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "peminum": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
       }
     },
     {
@@ -1567,8 +1645,14 @@
       "pos": "verba",
       "makna": "Berpindah dari tempat sekarang ke tempat lain.",
       "turunan": {
-        "bepergian": "verba",
-        "kepergian": "nomina"
+        "bepergian": {
+          "pos": "verba",
+          "pola": "ber-an"
+        },
+        "kepergian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
       }
     },
     {
@@ -1576,13 +1660,34 @@
       "pos": "verba",
       "makna": "Tiba di tempat yang dituju atau tempat seseorang berada.",
       "turunan": {
-        "mendatangi": "verba",
-        "didatangi": "verba",
-        "mendatangkan": "verba",
-        "didatangkan": "verba",
-        "kedatangan": "nomina",
-        "pendatang": "nomina",
-        "berdatangan": "verba"
+        "mendatangi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "didatangi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "mendatangkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "didatangkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kedatangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pendatang": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "berdatangan": {
+          "pos": "verba",
+          "pola": "ber-an"
+        }
       }
     },
     {
@@ -1590,11 +1695,26 @@
       "pos": "verba",
       "makna": "Kembali ke rumah atau tempat asal seseorang.",
       "turunan": {
-        "memulangkan": "verba",
-        "dipulangkan": "verba",
-        "berpulang": "verba",
-        "kepulangan": "nomina",
-        "pemulangan": "nomina"
+        "memulangkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dipulangkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "berpulang": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kepulangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pemulangan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
       }
     },
     {
@@ -1602,10 +1722,22 @@
       "pos": "verba",
       "makna": "Beristirahat dalam keadaan tidak sadar penuh dengan mata terpejam.",
       "turunan": {
-        "tertidur": "verba",
-        "ketiduran": "verba",
-        "menidurkan": "verba",
-        "ditidurkan": "verba"
+        "tertidur": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "ketiduran": {
+          "pos": "verba",
+          "pola": "ke-an"
+        },
+        "menidurkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "ditidurkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1613,14 +1745,38 @@
       "pos": "verba",
       "makna": "Berhenti tidur dan kembali sadar.",
       "turunan": {
-        "membangun": "verba",
-        "dibangun": "verba",
-        "bangunan": "nomina",
-        "pembangun": "nomina",
-        "pembangunan": "nomina",
-        "terbangun": "verba",
-        "membangunkan": "verba",
-        "dibangunkan": "verba"
+        "membangun": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibangun": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bangunan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembangun": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pembangunan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terbangun": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "membangunkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibangunkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1628,12 +1784,30 @@
       "pos": "verba",
       "makna": "Menempatkan tubuh dengan bertumpu pada bagian pantat.",
       "turunan": {
-        "menduduki": "verba",
-        "diduduki": "verba",
-        "mendudukkan": "verba",
-        "didudukkan": "verba",
-        "kedudukan": "nomina",
-        "penduduk": "nomina"
+        "menduduki": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diduduki": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "mendudukkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "didudukkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kedudukan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penduduk": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
       }
     },
     {
@@ -1641,13 +1815,34 @@
       "pos": "verba",
       "makna": "Bergerak dengan melangkahkan kaki secara bergantian.",
       "turunan": {
-        "berjalan": "verba",
-        "menjalani": "verba",
-        "dijalani": "verba",
-        "menjalankan": "verba",
-        "dijalankan": "verba",
-        "perjalanan": "nomina",
-        "pejalan": "nomina"
+        "berjalan": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menjalani": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dijalani": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menjalankan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dijalankan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "perjalanan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "pejalan": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
       }
     },
     {
@@ -1655,12 +1850,30 @@
       "pos": "verba",
       "makna": "Bergerak cepat dengan langkah kaki yang lebih cepat daripada berjalan.",
       "turunan": {
-        "berlari": "verba",
-        "melarikan": "verba",
-        "dilarikan": "verba",
-        "pelari": "nomina",
-        "pelarian": "nomina",
-        "berlarian": "verba"
+        "berlari": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "melarikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dilarikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pelari": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pelarian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "berlarian": {
+          "pos": "verba",
+          "pola": "ber-an"
+        }
       }
     },
     {
@@ -1668,12 +1881,30 @@
       "pos": "verba",
       "makna": "Menangkap sesuatu dengan indra penglihatan.",
       "turunan": {
-        "melihat": "verba",
-        "dilihat": "verba",
-        "terlihat": "verba",
-        "penglihatan": "nomina",
-        "memperlihatkan": "verba",
-        "diperlihatkan": "verba"
+        "melihat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dilihat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "terlihat": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "penglihatan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "memperlihatkan": {
+          "pos": "verba",
+          "pola": "memper--kan"
+        },
+        "diperlihatkan": {
+          "pos": "verba",
+          "pola": "diper--kan"
+        }
       }
     },
     {
@@ -1681,13 +1912,34 @@
       "pos": "verba",
       "makna": "Menangkap bunyi dengan indra pendengaran.",
       "turunan": {
-        "mendengar": "verba",
-        "didengar": "verba",
-        "terdengar": "verba",
-        "pendengar": "nomina",
-        "pendengaran": "nomina",
-        "mendengarkan": "verba",
-        "didengarkan": "verba"
+        "mendengar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "didengar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "terdengar": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "pendengar": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pendengaran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mendengarkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "didengarkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1695,11 +1947,26 @@
       "pos": "verba",
       "makna": "Mengucapkan kata-kata untuk menyampaikan pikiran atau informasi.",
       "turunan": {
-        "berbicara": "verba",
-        "membicarakan": "verba",
-        "dibicarakan": "verba",
-        "pembicara": "nomina",
-        "pembicaraan": "nomina"
+        "berbicara": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membicarakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibicarakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pembicara": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "pembicaraan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        }
       }
     },
     {
@@ -1707,10 +1974,22 @@
       "pos": "verba",
       "makna": "Memberikan tanggapan terhadap pertanyaan atau pernyataan.",
       "turunan": {
-        "menjawab": "verba",
-        "dijawab": "verba",
-        "jawaban": "nomina",
-        "terjawab": "verba"
+        "menjawab": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijawab": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "jawaban": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terjawab": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -1718,12 +1997,30 @@
       "pos": "verba",
       "makna": "Melihat dan memahami tulisan atau teks.",
       "turunan": {
-        "dibaca": "verba",
-        "bacaan": "nomina",
-        "pembaca": "nomina",
-        "terbaca": "verba",
-        "pembacaan": "nomina",
-        "dibacakan": "verba"
+        "dibaca": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bacaan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembaca": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "terbaca": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "pembacaan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "dibacakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1731,13 +2028,34 @@
       "pos": "verba",
       "makna": "Membentuk huruf atau tanda untuk menyampaikan kata dan informasi.",
       "turunan": {
-        "ditulis": "verba",
-        "tulisan": "nomina",
-        "penulisan": "nomina",
-        "menuliskan": "verba",
-        "dituliskan": "verba",
-        "tertulis": "verba",
-        "tertuliskan": "verba"
+        "ditulis": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tulisan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penulisan": {
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        "menuliskan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dituliskan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "tertulis": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "tertuliskan": {
+          "pos": "verba",
+          "pola": "ter--kan"
+        }
       }
     },
     {
@@ -1745,11 +2063,26 @@
       "pos": "verba",
       "makna": "Melakukan kegiatan untuk hiburan atau kesenangan.",
       "turunan": {
-        "dimainkan": "verba",
-        "memainkan": "verba",
-        "mainan": "nomina",
-        "permainan": "nomina",
-        "bermain": "verba"
+        "dimainkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "memainkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "mainan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "permainan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "bermain": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
       }
     },
     {
@@ -1757,10 +2090,22 @@
       "pos": "verba",
       "makna": "Memiliki pengetahuan atau informasi tentang sesuatu.",
       "turunan": {
-        "mengetahui": "verba",
-        "diketahui": "verba",
-        "ketahuan": "verba",
-        "pengetahuan": "nomina"
+        "mengetahui": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diketahui": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "ketahuan": {
+          "pos": "verba",
+          "pola": "ke-an"
+        },
+        "pengetahuan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
       }
     },
     {
@@ -1768,13 +2113,34 @@
       "pos": "verba",
       "makna": "Mengenali seseorang atau sesuatu karena pernah mengetahui atau berhubungan dengannya.",
       "turunan": {
-        "mengenal": "verba",
-        "dikenal": "verba",
-        "kenalan": "nomina",
-        "perkenalan": "nomina",
-        "pengenal": "nomina",
-        "mengenalkan": "verba",
-        "dikenalkan": "verba"
+        "mengenal": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dikenal": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "kenalan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perkenalan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "pengenal": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "mengenalkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dikenalkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1782,12 +2148,30 @@
       "pos": "verba",
       "makna": "Memiliki keinginan untuk memperoleh atau melakukan sesuatu.",
       "turunan": {
-        "menginginkan": "verba",
-        "diinginkan": "verba",
-        "keinginan": "nomina",
-        "berkeinginan": "verba",
-        "mengingini": "verba",
-        "diingini": "verba"
+        "menginginkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diinginkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "keinginan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "berkeinginan": {
+          "pos": "verba",
+          "pola": "ber-ke-an"
+        },
+        "mengingini": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diingini": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
       }
     },
     {
@@ -1795,11 +2179,26 @@
       "pos": "verba",
       "makna": "Bersedia atau berkeinginan melakukan atau memperoleh sesuatu.",
       "turunan": {
-        "kemauan": "nomina",
-        "berkemauan": "verba",
-        "semaunya": "adverbia",
-        "semau": "adverbia",
-        "dimaui": "verba"
+        "kemauan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "berkemauan": {
+          "pos": "verba",
+          "pola": "ber-ke-an"
+        },
+        "semaunya": {
+          "pos": "adverbia",
+          "pola": "se-nya"
+        },
+        "semau": {
+          "pos": "adverbia",
+          "pola": "se-"
+        },
+        "dimaui": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
       }
     },
     {
@@ -1807,10 +2206,22 @@
       "pos": "verba",
       "makna": "Memiliki rasa senang atau tertarik terhadap sesuatu.",
       "turunan": {
-        "menyukai": "verba",
-        "disukai": "verba",
-        "kesukaan": "nomina",
-        "penyuka": "nomina"
+        "menyukai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "disukai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kesukaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penyuka": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
       }
     },
     {
@@ -1818,11 +2229,26 @@
       "pos": "verba",
       "makna": "Memiliki rasa kasih dan sayang yang mendalam terhadap seseorang atau sesuatu.",
       "turunan": {
-        "mencintai": "verba",
-        "dicintai": "verba",
-        "pencinta": "nomina",
-        "kecintaan": "nomina",
-        "percintaan": "nomina"
+        "mencintai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dicintai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pencinta": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "kecintaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "percintaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
       }
     },
     {
@@ -1830,10 +2256,22 @@
       "pos": "verba",
       "makna": "Memiliki rasa tidak suka yang sangat kuat terhadap seseorang atau sesuatu.",
       "turunan": {
-        "membenci": "verba",
-        "dibenci": "verba",
-        "kebencian": "nomina",
-        "pembenci": "nomina"
+        "membenci": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibenci": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "kebencian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pembenci": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
       }
     },
     {
@@ -1841,13 +2279,34 @@
       "pos": "verba",
       "makna": "Memperoleh barang atau jasa dengan memberikan uang sebagai pembayaran.",
       "turunan": {
-        "membeli": "verba",
-        "dibeli": "verba",
-        "pembeli": "nomina",
-        "pembelian": "nomina",
-        "terbeli": "verba",
-        "membelikan": "verba",
-        "dibelikan": "verba"
+        "membeli": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibeli": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pembeli": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "pembelian": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terbeli": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "membelikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibelikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1855,13 +2314,34 @@
       "pos": "verba",
       "makna": "Menyerahkan barang atau jasa kepada pihak lain dengan menerima pembayaran.",
       "turunan": {
-        "menjual": "verba",
-        "dijual": "verba",
-        "penjual": "nomina",
-        "penjualan": "nomina",
-        "terjual": "verba",
-        "menjualkan": "verba",
-        "dijualkan": "verba"
+        "menjual": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijual": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penjual": {
+          "pos": "nomina",
+          "pola": "pen-"
+        },
+        "penjualan": {
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        "terjual": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menjualkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dijualkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1869,13 +2349,34 @@
       "pos": "verba",
       "makna": "Menyerahkan uang untuk melunasi harga, biaya, atau kewajiban.",
       "turunan": {
-        "membayar": "verba",
-        "dibayar": "verba",
-        "pembayar": "nomina",
-        "pembayaran": "nomina",
-        "terbayar": "verba",
-        "membayarkan": "verba",
-        "dibayarkan": "verba"
+        "membayar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibayar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pembayar": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "pembayaran": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terbayar": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "membayarkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibayarkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1883,12 +2384,30 @@
       "pos": "verba",
       "makna": "Menyerahkan sesuatu kepada orang lain untuk dimiliki atau digunakan.",
       "turunan": {
-        "memberi": "verba",
-        "diberi": "verba",
-        "pemberi": "nomina",
-        "pemberian": "nomina",
-        "memberikan": "verba",
-        "diberikan": "verba"
+        "memberi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diberi": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pemberi": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pemberian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "memberikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diberikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1896,13 +2415,34 @@
       "pos": "verba",
       "makna": "Mengambil sesuatu dari tempatnya atau dari pihak lain untuk dikuasai atau digunakan.",
       "turunan": {
-        "mengambil": "verba",
-        "diambil": "verba",
-        "pengambil": "nomina",
-        "pengambilan": "nomina",
-        "terambil": "verba",
-        "mengambilkan": "verba",
-        "diambilkan": "verba"
+        "mengambil": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diambil": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pengambil": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengambilan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terambil": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "mengambilkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diambilkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1910,10 +2450,22 @@
       "pos": "verba",
       "makna": "Menempatkan sesuatu pada posisi atau tempat tertentu.",
       "turunan": {
-        "menaruh": "verba",
-        "ditaruh": "verba",
-        "tertaruh": "verba",
-        "taruhan": "nomina"
+        "menaruh": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditaruh": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tertaruh": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "taruhan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
       }
     },
     {
@@ -1921,13 +2473,34 @@
       "pos": "verba",
       "makna": "Memindahkan sesuatu dengan menyertakannya saat pergi ke tempat lain.",
       "turunan": {
-        "membawa": "verba",
-        "dibawa": "verba",
-        "pembawa": "nomina",
-        "bawaan": "nomina",
-        "terbawa": "verba",
-        "membawakan": "verba",
-        "dibawakan": "verba"
+        "membawa": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibawa": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pembawa": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "bawaan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terbawa": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "membawakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibawakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1935,13 +2508,34 @@
       "pos": "verba",
       "makna": "Membuat sesuatu yang tertutup menjadi terbuka.",
       "turunan": {
-        "membuka": "verba",
-        "dibuka": "verba",
-        "pembuka": "nomina",
-        "pembukaan": "nomina",
-        "terbuka": "verba",
-        "membukakan": "verba",
-        "dibukakan": "verba"
+        "membuka": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibuka": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pembuka": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "pembukaan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terbuka": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "membukakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibukakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -1949,13 +2543,34 @@
       "pos": "verba",
       "makna": "Membuat sesuatu yang terbuka menjadi tertutup.",
       "turunan": {
-        "menutup": "verba",
-        "ditutup": "verba",
-        "penutup": "nomina",
-        "penutupan": "nomina",
-        "tertutup": "verba",
-        "menutupi": "verba",
-        "ditutupi": "verba"
+        "menutup": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditutup": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penutup": {
+          "pos": "nomina",
+          "pola": "pen-"
+        },
+        "penutupan": {
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        "tertutup": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menutupi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "ditutupi": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
       }
     },
     {
@@ -1963,13 +2578,34 @@
       "pos": "verba",
       "makna": "Bergerak dari luar ke bagian dalam suatu tempat.",
       "turunan": {
-        "memasuki": "verba",
-        "dimasuki": "verba",
-        "memasukkan": "verba",
-        "dimasukkan": "verba",
-        "kemasukan": "verba",
-        "pemasukan": "nomina",
-        "masukan": "nomina"
+        "memasuki": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dimasuki": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "memasukkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dimasukkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kemasukan": {
+          "pos": "verba",
+          "pola": "ke-an"
+        },
+        "pemasukan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "masukan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
       }
     },
     {
@@ -1977,10 +2613,22 @@
       "pos": "verba",
       "makna": "Bergerak dari bagian dalam ke luar suatu tempat.",
       "turunan": {
-        "mengeluarkan": "verba",
-        "dikeluarkan": "verba",
-        "keluaran": "nomina",
-        "pengeluaran": "nomina"
+        "mengeluarkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dikeluarkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "keluaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengeluaran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
       }
     },
     {
@@ -1988,12 +2636,30 @@
       "pos": "verba",
       "makna": "Bergerak menuju tempat atau tingkat yang lebih tinggi.",
       "turunan": {
-        "menaiki": "verba",
-        "dinaiki": "verba",
-        "menaikkan": "verba",
-        "dinaikkan": "verba",
-        "kenaikan": "nomina",
-        "penaikan": "nomina"
+        "menaiki": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dinaiki": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menaikkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dinaikkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kenaikan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penaikan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
       }
     },
     {
@@ -2001,14 +2667,38 @@
       "pos": "verba",
       "makna": "Bergerak menuju tempat atau tingkat yang lebih rendah.",
       "turunan": {
-        "menurun": "verba",
-        "menuruni": "verba",
-        "dituruni": "verba",
-        "menurunkan": "verba",
-        "diturunkan": "verba",
-        "penurunan": "nomina",
-        "turunan": "nomina",
-        "keturunan": "nomina"
+        "menurun": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menuruni": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dituruni": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menurunkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diturunkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "penurunan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "turunan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "keturunan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
       }
     },
     {
@@ -2016,10 +2706,22 @@
       "pos": "verba",
       "makna": "Melakukan atau menyebabkan sesuatu berlangsung dari awal.",
       "turunan": {
-        "memulai": "verba",
-        "dimulai": "verba",
-        "bermula": "verba",
-        "permulaan": "nomina"
+        "memulai": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dimulai": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bermula": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "permulaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
       }
     },
     {
@@ -2027,10 +2729,22 @@
       "pos": "verba",
       "makna": "Mengakhiri suatu pekerjaan atau kegiatan hingga tuntas.",
       "turunan": {
-        "menyelesaikan": "verba",
-        "diselesaikan": "verba",
-        "penyelesaian": "nomina",
-        "terselesaikan": "verba"
+        "menyelesaikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diselesaikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "penyelesaian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terselesaikan": {
+          "pos": "verba",
+          "pola": "ter--kan"
+        }
       }
     },
     {
@@ -2038,11 +2752,26 @@
       "pos": "verba",
       "makna": "Tetap berada atau tidak bertindak sampai sesuatu terjadi.",
       "turunan": {
-        "menunggu": "verba",
-        "ditunggu": "verba",
-        "menunggui": "verba",
-        "ditunggui": "verba",
-        "penunggu": "nomina"
+        "menunggu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditunggu": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "menunggui": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "ditunggui": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "penunggu": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
       }
     },
     {
@@ -2050,12 +2779,30 @@
       "pos": "verba",
       "makna": "Berusaha menemukan sesuatu yang belum diketahui tempat atau keberadaannya.",
       "turunan": {
-        "mencari": "verba",
-        "dicari": "verba",
-        "pencari": "nomina",
-        "pencarian": "nomina",
-        "mencarikan": "verba",
-        "dicarikan": "verba"
+        "mencari": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicari": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pencari": {
+          "pos": "nomina",
+          "pola": "pen-"
+        },
+        "pencarian": {
+          "pos": "nomina",
+          "pola": "pen-an"
+        },
+        "mencarikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dicarikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2063,12 +2810,30 @@
       "pos": "verba",
       "makna": "Menggunakan akal untuk mempertimbangkan atau memahami sesuatu.",
       "turunan": {
-        "berpikir": "verba",
-        "memikirkan": "verba",
-        "dipikirkan": "verba",
-        "pemikir": "nomina",
-        "pemikiran": "nomina",
-        "terpikir": "verba"
+        "berpikir": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "memikirkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dipikirkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pemikir": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pemikiran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terpikir": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2076,14 +2841,38 @@
       "pos": "verba",
       "makna": "Menyimpan atau memanggil kembali sesuatu dalam ingatan.",
       "turunan": {
-        "mengingat": "verba",
-        "diingat": "verba",
-        "mengingatkan": "verba",
-        "diingatkan": "verba",
-        "ingatan": "nomina",
-        "teringat": "verba",
-        "pengingat": "nomina",
-        "peringatan": "nomina"
+        "mengingat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diingat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "mengingatkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diingatkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "ingatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "teringat": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "pengingat": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "peringatan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
       }
     },
     {
@@ -2091,11 +2880,26 @@
       "pos": "verba",
       "makna": "Tidak dapat mengingat sesuatu yang pernah diketahui atau dialami.",
       "turunan": {
-        "melupakan": "verba",
-        "dilupakan": "verba",
-        "terlupa": "verba",
-        "kelupaan": "nomina",
-        "pelupa": "nomina"
+        "melupakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dilupakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "terlupa": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "kelupaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pelupa": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
       }
     },
     {
@@ -2103,12 +2907,30 @@
       "pos": "verba",
       "makna": "Melakukan sesuatu untuk mengetahui hasil atau kemungkinannya.",
       "turunan": {
-        "mencoba": "verba",
-        "dicoba": "verba",
-        "percobaan": "nomina",
-        "mencobakan": "verba",
-        "dicobakan": "verba",
-        "tercoba": "verba"
+        "mencoba": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicoba": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "percobaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "mencobakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dicobakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "tercoba": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2116,13 +2938,34 @@
       "pos": "verba",
       "makna": "Menghasilkan atau menciptakan sesuatu melalui tindakan atau pekerjaan.",
       "turunan": {
-        "membuat": "verba",
-        "dibuat": "verba",
-        "buatan": "nomina",
-        "pembuat": "nomina",
-        "pembuatan": "nomina",
-        "membuatkan": "verba",
-        "dibuatkan": "verba"
+        "membuat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibuat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "buatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembuat": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "pembuatan": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "membuatkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibuatkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2130,14 +2973,38 @@
       "pos": "verba",
       "makna": "Mengolah bahan makanan dengan cara dipanaskan hingga siap dimakan.",
       "turunan": {
-        "memasak": "verba",
-        "dimasak": "verba",
-        "masakan": "nomina",
-        "pemasak": "nomina",
-        "pemasakan": "nomina",
-        "memasakkan": "verba",
-        "dimasakkan": "verba",
-        "termasak": "verba"
+        "memasak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dimasak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "masakan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemasak": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pemasakan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "memasakkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dimasakkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "termasak": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2145,14 +3012,38 @@
       "pos": "verba",
       "makna": "Membersihkan sesuatu dengan air atau bahan pembersih.",
       "turunan": {
-        "mencuci": "verba",
-        "dicuci": "verba",
-        "cucian": "nomina",
-        "pencuci": "nomina",
-        "pencucian": "nomina",
-        "mencucikan": "verba",
-        "dicucikan": "verba",
-        "tercuci": "verba"
+        "mencuci": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicuci": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "cucian": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pencuci": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pencucian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mencucikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dicucikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "tercuci": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2160,10 +3051,22 @@
       "pos": "verba",
       "makna": "Membersihkan tubuh dengan air.",
       "turunan": {
-        "memandikan": "verba",
-        "dimandikan": "verba",
-        "pemandian": "nomina",
-        "bermandikan": "verba"
+        "memandikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dimandikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pemandian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "bermandikan": {
+          "pos": "verba",
+          "pola": "ber--kan"
+        }
       }
     },
     {
@@ -2171,14 +3074,38 @@
       "pos": "verba",
       "makna": "Menggunakan sesuatu untuk keperluan tertentu.",
       "turunan": {
-        "memakai": "verba",
-        "dipakai": "verba",
-        "pakaian": "nomina",
-        "pemakai": "nomina",
-        "pemakaian": "nomina",
-        "terpakai": "verba",
-        "memakaikan": "verba",
-        "dipakaikan": "verba"
+        "memakai": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipakai": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pakaian": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemakai": {
+          "pos": "nomina",
+          "pola": "pem-"
+        },
+        "pemakaian": {
+          "pos": "nomina",
+          "pola": "pem-an"
+        },
+        "terpakai": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "memakaikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dipakaikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2186,15 +3113,42 @@
       "pos": "verba",
       "makna": "Menjadikan sesuatu sebagai pengganti hal lain.",
       "turunan": {
-        "mengganti": "verba",
-        "diganti": "verba",
-        "gantian": "nomina",
-        "pengganti": "nomina",
-        "penggantian": "nomina",
-        "berganti": "verba",
-        "bergantian": "verba",
-        "menggantikan": "verba",
-        "digantikan": "verba"
+        "mengganti": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diganti": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "gantian": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengganti": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penggantian": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "berganti": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "bergantian": {
+          "pos": "verba",
+          "pola": "ber-an"
+        },
+        "menggantikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "digantikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2202,13 +3156,34 @@
       "pos": "verba",
       "makna": "Berada atau menetap di suatu tempat.",
       "turunan": {
-        "meninggalkan": "verba",
-        "ditinggalkan": "verba",
-        "tertinggal": "verba",
-        "tinggalan": "nomina",
-        "peninggalan": "nomina",
-        "ditinggali": "verba",
-        "meninggali": "verba"
+        "meninggalkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "ditinggalkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "tertinggal": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "tinggalan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "peninggalan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "ditinggali": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "meninggali": {
+          "pos": "verba",
+          "pola": "me-i"
+        }
       }
     },
     {
@@ -2216,12 +3191,30 @@
       "pos": "verba",
       "makna": "Berada dalam keadaan bernyawa.",
       "turunan": {
-        "menghidupi": "verba",
-        "dihidupi": "verba",
-        "menghidupkan": "verba",
-        "dihidupkan": "verba",
-        "kehidupan": "nomina",
-        "penghidupan": "nomina"
+        "menghidupi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihidupi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menghidupkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dihidupkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kehidupan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penghidupan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
       }
     },
     {
@@ -2229,10 +3222,22 @@
       "pos": "verba",
       "makna": "Berhenti hidup atau tidak lagi bernyawa.",
       "turunan": {
-        "mematikan": "verba",
-        "dimatikan": "verba",
-        "kematian": "nomina",
-        "mati-matian": "adverbia"
+        "mematikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dimatikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kematian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "mati-matian": {
+          "pos": "adverbia",
+          "pola": "ulang-an"
+        }
       }
     },
     {
@@ -2240,12 +3245,30 @@
       "pos": "verba",
       "makna": "Menjadi lebih besar atau berkembang secara alami.",
       "turunan": {
-        "bertumbuh": "verba",
-        "menumbuhkan": "verba",
-        "ditumbuhkan": "verba",
-        "pertumbuhan": "nomina",
-        "penumbuhan": "nomina",
-        "tumbuhan": "nomina"
+        "bertumbuh": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menumbuhkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "ditumbuhkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pertumbuhan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "penumbuhan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "tumbuhan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
       }
     },
     {
@@ -2253,14 +3276,38 @@
       "pos": "verba",
       "makna": "Menyampaikan atau mengantarkan sesuatu kepada pihak atau tempat tujuan.",
       "turunan": {
-        "mengirim": "verba",
-        "dikirim": "verba",
-        "kiriman": "nomina",
-        "pengirim": "nomina",
-        "pengiriman": "nomina",
-        "mengirimkan": "verba",
-        "dikirimkan": "verba",
-        "terkirim": "verba"
+        "mengirim": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dikirim": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "kiriman": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengirim": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengiriman": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mengirimkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dikirimkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "terkirim": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2268,12 +3315,30 @@
       "pos": "verba",
       "makna": "Memohon agar seseorang memberikan atau melakukan sesuatu.",
       "turunan": {
-        "meminta": "verba",
-        "diminta": "verba",
-        "permintaan": "nomina",
-        "peminta": "nomina",
-        "dimintakan": "verba",
-        "memintakan": "verba"
+        "meminta": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diminta": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "permintaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "peminta": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "dimintakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "memintakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        }
       }
     },
     {
@@ -2281,12 +3346,30 @@
       "pos": "verba",
       "makna": "Tidak menerima atau tidak menyetujui sesuatu yang ditawarkan atau diajukan.",
       "turunan": {
-        "menolak": "verba",
-        "ditolak": "verba",
-        "penolakan": "nomina",
-        "penolak": "nomina",
-        "tertolak": "verba",
-        "menolakkan": "verba"
+        "menolak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditolak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penolakan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "penolak": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "tertolak": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menolakkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        }
       }
     },
     {
@@ -2294,10 +3377,22 @@
       "pos": "verba",
       "makna": "Menyatakan menerima atau sependapat dengan suatu usulan atau pendapat.",
       "turunan": {
-        "menyetujui": "verba",
-        "disetujui": "verba",
-        "persetujuan": "nomina",
-        "ketidaksetujuan": "nomina"
+        "menyetujui": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "disetujui": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "persetujuan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "ketidaksetujuan": {
+          "pos": "nomina",
+          "pola": "ke-tidak-an"
+        }
       }
     },
     {
@@ -2305,13 +3400,34 @@
       "pos": "verba",
       "makna": "Memberikan pertolongan agar pekerjaan atau kesulitan orang lain menjadi lebih ringan.",
       "turunan": {
-        "membantu": "verba",
-        "dibantu": "verba",
-        "bantuan": "nomina",
-        "pembantu": "nomina",
-        "terbantu": "verba",
-        "membantukan": "verba",
-        "dibantukan": "verba"
+        "membantu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibantu": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bantuan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembantu": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "terbantu": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "membantukan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dibantukan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2319,12 +3435,30 @@
       "pos": "verba",
       "makna": "Menganggap sesuatu benar atau seseorang dapat diandalkan.",
       "turunan": {
-        "mempercayai": "verba",
-        "dipercayai": "verba",
-        "kepercayaan": "nomina",
-        "terpercaya": "adjektiva",
-        "mempercayakan": "verba",
-        "dipercayakan": "verba"
+        "mempercayai": {
+          "pos": "verba",
+          "pola": "memper-i"
+        },
+        "dipercayai": {
+          "pos": "verba",
+          "pola": "di-per-i"
+        },
+        "kepercayaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terpercaya": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        "mempercayakan": {
+          "pos": "verba",
+          "pola": "memper--kan"
+        },
+        "dipercayakan": {
+          "pos": "verba",
+          "pola": "di-per--kan"
+        }
       }
     },
     {
@@ -2332,11 +3466,26 @@
       "pos": "verba",
       "makna": "Mengucapkan sesuatu untuk menyampaikan informasi atau pendapat.",
       "turunan": {
-        "membilang": "verba",
-        "dibilang": "verba",
-        "bilangan": "nomina",
-        "pembilang": "nomina",
-        "perbilangan": "nomina"
+        "membilang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibilang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bilangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembilang": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "perbilangan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
       }
     },
     {
@@ -2344,11 +3493,26 @@
       "pos": "verba",
       "makna": "Mengerti maksud atau isi sesuatu.",
       "turunan": {
-        "memahami": "verba",
-        "dipahami": "verba",
-        "pemahaman": "nomina",
-        "terpahami": "verba",
-        "sepaham": "adjektiva"
+        "memahami": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dipahami": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pemahaman": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terpahami": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "sepaham": {
+          "pos": "adjektiva",
+          "pola": "se-"
+        }
       }
     },
     {
@@ -2356,12 +3520,30 @@
       "pos": "verba",
       "makna": "Mengundang seseorang untuk ikut melakukan suatu kegiatan.",
       "turunan": {
-        "mengajak": "verba",
-        "diajak": "verba",
-        "ajakan": "nomina",
-        "pengajak": "nomina",
-        "mengajaki": "verba",
-        "diajakkan": "verba"
+        "mengajak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diajak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "ajakan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengajak": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "mengajaki": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diajakkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2369,13 +3551,34 @@
       "pos": "verba",
       "makna": "Meminta seseorang datang atau hadir pada suatu acara atau kegiatan.",
       "turunan": {
-        "mengundang": "verba",
-        "diundang": "verba",
-        "undangan": "nomina",
-        "pengundang": "nomina",
-        "pengundangan": "nomina",
-        "mengundangkan": "verba",
-        "diundangkan": "verba"
+        "mengundang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diundang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "undangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengundang": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengundangan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mengundangkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diundangkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2383,14 +3586,38 @@
       "pos": "verba",
       "makna": "Menyebut nama atau menyerukan seseorang agar datang atau memperhatikan.",
       "turunan": {
-        "memanggil": "verba",
-        "dipanggil": "verba",
-        "panggilan": "nomina",
-        "pemanggil": "nomina",
-        "pemanggilan": "nomina",
-        "terpanggil": "verba",
-        "memanggilkan": "verba",
-        "dipanggilkan": "verba"
+        "memanggil": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipanggil": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "panggilan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemanggil": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pemanggilan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terpanggil": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "memanggilkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dipanggilkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2398,13 +3625,34 @@
       "pos": "verba",
       "makna": "Bergerak atau beralih dari satu tempat ke tempat lain.",
       "turunan": {
-        "berpindah": "verba",
-        "memindahkan": "verba",
-        "dipindahkan": "verba",
-        "perpindahan": "nomina",
-        "pemindahan": "nomina",
-        "kepindahan": "nomina",
-        "terpindah": "verba"
+        "berpindah": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "memindahkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dipindahkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "perpindahan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "pemindahan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "kepindahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terpindah": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2412,14 +3660,38 @@
       "pos": "verba",
       "makna": "Menentukan satu atau beberapa hal dari sejumlah pilihan.",
       "turunan": {
-        "memilih": "verba",
-        "dipilih": "verba",
-        "pilihan": "nomina",
-        "pemilih": "nomina",
-        "pemilihan": "nomina",
-        "terpilih": "verba",
-        "memilihkan": "verba",
-        "dipilihkan": "verba"
+        "memilih": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipilih": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pilihan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemilih": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pemilihan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terpilih": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "memilihkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dipilihkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -2427,13 +3699,34 @@
       "pos": "verba",
       "makna": "Datang atau membawa beberapa orang atau benda menjadi satu kelompok.",
       "turunan": {
-        "berkumpul": "verba",
-        "mengumpulkan": "verba",
-        "dikumpulkan": "verba",
-        "kumpulan": "nomina",
-        "perkumpulan": "nomina",
-        "pengumpulan": "nomina",
-        "terkumpul": "verba"
+        "berkumpul": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengumpulkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dikumpulkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kumpulan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perkumpulan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "pengumpulan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terkumpul": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2441,12 +3734,30 @@
       "pos": "verba",
       "makna": "Berhasil mengungguli lawan dalam perlombaan atau persaingan.",
       "turunan": {
-        "memenangkan": "verba",
-        "dimenangkan": "verba",
-        "kemenangan": "nomina",
-        "pemenang": "nomina",
-        "menangi": "verba",
-        "dimenangi": "verba"
+        "memenangkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dimenangkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kemenangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pemenang": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "menangi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dimenangi": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
       }
     },
     {
@@ -2454,12 +3765,30 @@
       "pos": "verba",
       "makna": "Tidak berhasil mengungguli lawan dalam perlombaan atau persaingan.",
       "turunan": {
-        "mengalahkan": "verba",
-        "dikalahkan": "verba",
-        "kekalahan": "nomina",
-        "terkalahkan": "verba",
-        "mengalah": "verba",
-        "dikalah": "verba"
+        "mengalahkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dikalahkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "kekalahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terkalahkan": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "mengalah": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dikalah": {
+          "pos": "verba",
+          "pola": "di-"
+        }
       }
     },
     {
@@ -2467,11 +3796,26 @@
       "pos": "verba",
       "makna": "Tidak berhasil mencapai tujuan atau hasil yang diharapkan.",
       "turunan": {
-        "kegagalan": "nomina",
-        "menggagalkan": "verba",
-        "digagalkan": "verba",
-        "penggagal": "nomina",
-        "tergagal": "verba"
+        "kegagalan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menggagalkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "digagalkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "penggagal": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "tergagal": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -2479,13 +3823,34 @@
       "pos": "verba",
       "makna": "Berada atau hadir di suatu tempat atau keadaan.",
       "turunan": {
-        "berada": "verba",
-        "mengadakan": "verba",
-        "diadakan": "verba",
-        "keadaan": "nomina",
-        "keberadaan": "nomina",
-        "adanya": "nomina",
-        "seadanya": "adverbia"
+        "berada": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengadakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diadakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "keadaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "keberadaan": {
+          "pos": "nomina",
+          "pola": "ke-ber-an"
+        },
+        "adanya": {
+          "pos": "nomina",
+          "pola": "-nya"
+        },
+        "seadanya": {
+          "pos": "adverbia",
+          "pola": "se-nya"
+        }
       }
     },
     {
@@ -2493,11 +3858,26 @@
       "pos": "verba",
       "makna": "Memiliki sesuatu sebagai kepunyaan.",
       "turunan": {
-        "mempunyai": "verba",
-        "dipunyai": "verba",
-        "kepunyaan": "nomina",
-        "kepunyaannya": "nomina",
-        "mempunyakan": "verba"
+        "mempunyai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dipunyai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kepunyaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "kepunyaannya": {
+          "pos": "nomina",
+          "pola": "ke-an-nya"
+        },
+        "mempunyakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        }
       }
     },
     {
@@ -3045,15 +4425,42 @@
       "pos": "verba",
       "makna": "Memberikan pengetahuan atau keterampilan kepada orang lain.",
       "turunan": {
-        "mengajar": "verba",
-        "diajar": "verba",
-        "mengajarkan": "verba",
-        "diajarkan": "verba",
-        "belajar": "verba",
-        "pelajar": "nomina",
-        "pelajaran": "nomina",
-        "pengajar": "nomina",
-        "pengajaran": "nomina"
+        "mengajar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diajar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "mengajarkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diajarkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "belajar": {
+          "pos": "verba",
+          "pola": "bel-"
+        },
+        "pelajar": {
+          "pos": "nomina",
+          "pola": "pel-"
+        },
+        "pelajaran": {
+          "pos": "nomina",
+          "pola": "pel-an"
+        },
+        "pengajar": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pengajaran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
       }
     },
     {
@@ -3067,13 +4474,34 @@
       "pos": "verba",
       "makna": "Meminta keterangan atau jawaban tentang sesuatu.",
       "turunan": {
-        "bertanya": "verba",
-        "menanyakan": "verba",
-        "ditanyakan": "verba",
-        "pertanyaan": "nomina",
-        "penanya": "nomina",
-        "ditanyai": "verba",
-        "menanyai": "verba"
+        "bertanya": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menanyakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "ditanyakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pertanyaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "penanya": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "ditanyai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menanyai": {
+          "pos": "verba",
+          "pola": "me-i"
+        }
       }
     },
     {
@@ -3081,13 +4509,34 @@
       "pos": "verba",
       "makna": "Turut serta dalam kegiatan atau mengikuti seseorang.",
       "turunan": {
-        "mengikuti": "verba",
-        "diikuti": "verba",
-        "pengikut": "nomina",
-        "ikutan": "nomina",
-        "keikutsertaan": "nomina",
-        "mengikutsertakan": "verba",
-        "diikutsertakan": "verba"
+        "mengikuti": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diikuti": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pengikut": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "ikutan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "keikutsertaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "mengikutsertakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diikutsertakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -3095,13 +4544,34 @@
       "pos": "verba",
       "makna": "Berubah atau berkembang menjadi sesuatu.",
       "turunan": {
-        "menjadi": "verba",
-        "dijadikan": "verba",
-        "menjadikan": "verba",
-        "kejadian": "nomina",
-        "terjadi": "verba",
-        "terjadinya": "nomina",
-        "jadinya": "nomina"
+        "menjadi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijadikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "menjadikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "kejadian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terjadi": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "terjadinya": {
+          "pos": "nomina",
+          "pola": "ter--nya"
+        },
+        "jadinya": {
+          "pos": "nomina",
+          "pola": "-nya"
+        }
       }
     },
     {
@@ -3109,13 +4579,34 @@
       "pos": "verba",
       "makna": "Mengucapkan nama atau menyampaikan sesuatu secara lisan.",
       "turunan": {
-        "menyebut": "verba",
-        "disebut": "verba",
-        "sebutan": "nomina",
-        "penyebutan": "nomina",
-        "penyebut": "nomina",
-        "menyebutkan": "verba",
-        "disebutkan": "verba"
+        "menyebut": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disebut": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "sebutan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyebutan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "penyebut": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "menyebutkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "disebutkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -3123,13 +4614,34 @@
       "pos": "verba",
       "makna": "Menuliskan informasi agar dapat diingat atau digunakan kembali.",
       "turunan": {
-        "mencatat": "verba",
-        "dicatat": "verba",
-        "catatan": "nomina",
-        "pencatat": "nomina",
-        "pencatatan": "nomina",
-        "mencatatkan": "verba",
-        "dicatatkan": "verba"
+        "mencatat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicatat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "catatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pencatat": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pencatatan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mencatatkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dicatatkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -3137,13 +4649,34 @@
       "pos": "verba",
       "makna": "Meletakkan atau menjaga sesuatu agar tetap tersedia dan tidak hilang.",
       "turunan": {
-        "menyimpan": "verba",
-        "disimpan": "verba",
-        "simpanan": "nomina",
-        "penyimpan": "nomina",
-        "penyimpanan": "nomina",
-        "tersimpan": "verba",
-        "menyimpankan": "verba"
+        "menyimpan": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disimpan": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "simpanan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyimpan": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penyimpanan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "tersimpan": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menyimpankan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        }
       }
     },
     {
@@ -3151,13 +4684,34 @@
       "pos": "verba",
       "makna": "Membuat atau menjalin hubungan antara dua pihak atau hal.",
       "turunan": {
-        "menghubungkan": "verba",
-        "dihubungkan": "verba",
-        "hubungan": "nomina",
-        "berhubungan": "verba",
-        "penghubung": "nomina",
-        "penghubungan": "nomina",
-        "terhubung": "verba"
+        "menghubungkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dihubungkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "hubungan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "berhubungan": {
+          "pos": "verba",
+          "pola": "ber-an"
+        },
+        "penghubung": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penghubungan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terhubung": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -3165,13 +4719,34 @@
       "pos": "verba",
       "makna": "Melihat suatu pertunjukan atau tayangan dengan saksama.",
       "turunan": {
-        "menonton": "verba",
-        "ditonton": "verba",
-        "tontonan": "nomina",
-        "penonton": "nomina",
-        "menontoni": "verba",
-        "ditontonkan": "verba",
-        "menontonkan": "verba"
+        "menonton": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditonton": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tontonan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penonton": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "menontoni": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "ditontonkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "menontonkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        }
       }
     },
     {
@@ -3179,13 +4754,34 @@
       "pos": "verba",
       "makna": "Mengeluarkan suara bernada untuk membawakan lagu.",
       "turunan": {
-        "bernyanyi": "verba",
-        "menyanyi": "verba",
-        "dinyanyikan": "verba",
-        "nyanyian": "nomina",
-        "penyanyi": "nomina",
-        "menyanyikan": "verba",
-        "nyanyiannya": "nomina"
+        "bernyanyi": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menyanyi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dinyanyikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "nyanyian": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyanyi": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "menyanyikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "nyanyiannya": {
+          "pos": "nomina",
+          "pola": "-an-nya"
+        }
       }
     },
     {
@@ -3193,13 +4789,34 @@
       "pos": "verba",
       "makna": "Menggerakkan tubuh mengikuti irama sebagai suatu pertunjukan atau ekspresi.",
       "turunan": {
-        "menari": "verba",
-        "ditari": "verba",
-        "tarian": "nomina",
-        "penari": "nomina",
-        "menarikan": "verba",
-        "ditarikan": "verba",
-        "bertari": "verba"
+        "menari": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditari": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tarian": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penari": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "menarikan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "ditarikan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "bertari": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
       }
     },
     {
@@ -3207,13 +4824,34 @@
       "pos": "verba",
       "makna": "Memisahkan atau membagi sesuatu dengan alat tajam.",
       "turunan": {
-        "memotong": "verba",
-        "dipotong": "verba",
-        "potongan": "nomina",
-        "pemotong": "nomina",
-        "pemotongan": "nomina",
-        "terpotong": "verba",
-        "memotongkan": "verba"
+        "memotong": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipotong": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "potongan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemotong": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pemotongan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terpotong": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "memotongkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        }
       }
     },
     {
@@ -3221,13 +4859,34 @@
       "pos": "verba",
       "makna": "Menggunakan sesuatu milik pihak lain untuk sementara dengan izin dan akan mengembalikannya.",
       "turunan": {
-        "meminjam": "verba",
-        "dipinjam": "verba",
-        "pinjaman": "nomina",
-        "peminjam": "nomina",
-        "peminjaman": "nomina",
-        "meminjami": "verba",
-        "dipinjami": "verba"
+        "meminjam": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipinjam": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pinjaman": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "peminjam": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "peminjaman": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "meminjami": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dipinjami": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
       }
     },
     {
@@ -3235,13 +4894,34 @@
       "pos": "verba",
       "makna": "Membawa atau mengirim seseorang atau sesuatu ke tempat tujuan.",
       "turunan": {
-        "mengantar": "verba",
-        "diantar": "verba",
-        "antaran": "nomina",
-        "pengantar": "nomina",
-        "pengantaran": "nomina",
-        "mengantarkan": "verba",
-        "diantarkan": "verba"
+        "mengantar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diantar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "antaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengantar": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengantaran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mengantarkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diantarkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -3249,13 +4929,34 @@
       "pos": "verba",
       "makna": "Datang ke suatu tempat untuk membawa seseorang atau sesuatu pergi.",
       "turunan": {
-        "menjemput": "verba",
-        "dijemput": "verba",
-        "jemputan": "nomina",
-        "penjemput": "nomina",
-        "penjemputan": "nomina",
-        "menjemputkan": "verba",
-        "dijemputkan": "verba"
+        "menjemput": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijemput": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "jemputan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penjemput": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penjemputan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "menjemputkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dijemputkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        }
       }
     },
     {
@@ -3263,13 +4964,34 @@
       "pos": "verba",
       "makna": "Datang ke tempat seseorang atau suatu tempat untuk bertemu atau melihat.",
       "turunan": {
-        "berkunjung": "verba",
-        "mengunjungi": "verba",
-        "dikunjungi": "verba",
-        "kunjungan": "nomina",
-        "pengunjung": "nomina",
-        "pengunjungan": "nomina",
-        "mengunjunginya": "verba"
+        "berkunjung": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengunjungi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dikunjungi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kunjungan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengunjung": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengunjungan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mengunjunginya": {
+          "pos": "verba",
+          "pola": "me-i-nya"
+        }
       }
     },
     {
@@ -3277,13 +4999,34 @@
       "pos": "verba",
       "makna": "Memelihara atau menjaga seseorang atau sesuatu agar tetap baik.",
       "turunan": {
-        "merawat": "verba",
-        "dirawat": "verba",
-        "perawatan": "nomina",
-        "perawat": "nomina",
-        "terawat": "verba",
-        "merawati": "verba",
-        "dirawati": "verba"
+        "merawat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dirawat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "perawatan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "perawat": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "terawat": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "merawati": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dirawati": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
       }
     },
     {
@@ -3291,13 +5034,34 @@
       "pos": "verba",
       "makna": "Melindungi atau mengawasi seseorang atau sesuatu agar tetap aman.",
       "turunan": {
-        "menjaga": "verba",
-        "dijaga": "verba",
-        "penjaga": "nomina",
-        "penjagaan": "nomina",
-        "terjaga": "verba",
-        "menjagai": "verba",
-        "dijagai": "verba"
+        "menjaga": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijaga": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penjaga": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penjagaan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terjaga": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menjagai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dijagai": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
       }
     },
     {
@@ -3305,13 +5069,34 @@
       "pos": "verba",
       "makna": "Menentukan jumlah dengan menyebut atau menjumlahkan satu per satu.",
       "turunan": {
-        "menghitung": "verba",
-        "dihitung": "verba",
-        "hitungan": "nomina",
-        "penghitung": "nomina",
-        "penghitungan": "nomina",
-        "perhitungan": "nomina",
-        "terhitung": "verba"
+        "menghitung": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihitung": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hitungan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penghitung": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penghitungan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "perhitungan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "terhitung": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
       }
     },
     {
@@ -3319,13 +5104,34 @@
       "pos": "verba",
       "makna": "Menginginkan sesuatu terjadi atau tercapai.",
       "turunan": {
-        "berharap": "verba",
-        "mengharapkan": "verba",
-        "diharapkan": "verba",
-        "harapan": "nomina",
-        "pengharapan": "nomina",
-        "pengharap": "nomina",
-        "harapannya": "nomina"
+        "berharap": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengharapkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "diharapkan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "harapan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengharapan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "pengharap": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "harapannya": {
+          "pos": "nomina",
+          "pola": "-an-nya"
+        }
       }
     },
     {
@@ -3333,13 +5139,34 @@
       "pos": "verba",
       "makna": "Menggerakkan sesuatu berulang kali pada permukaan untuk membersihkan atau menghaluskan.",
       "turunan": {
-        "menggosok": "verba",
-        "digosok": "verba",
-        "gosokan": "nomina",
-        "penggosok": "nomina",
-        "penggosokan": "nomina",
-        "tergosok": "verba",
-        "menggosokkan": "verba"
+        "menggosok": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digosok": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "gosokan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggosok": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penggosokan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "tergosok": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menggosokkan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        }
       }
     },
     {
@@ -3677,14 +5504,38 @@
       "pos": "nomina",
       "makna": "Kegiatan yang dilakukan untuk menghasilkan sesuatu atau memperoleh penghasilan.",
       "turunan": {
-        "bekerja": "verba",
-        "mengerjakan": "verba",
-        "dikerjakan": "verba",
-        "pekerja": "nomina",
-        "pekerjaan": "nomina",
-        "mempekerjakan": "verba",
-        "dipekerjakan": "verba",
-        "pengerjaan": "nomina"
+        "bekerja": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengerjakan": {
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        "dikerjakan": {
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        "pekerja": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pekerjaan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mempekerjakan": {
+          "pos": "verba",
+          "pola": "mempe--kan"
+        },
+        "dipekerjakan": {
+          "pos": "verba",
+          "pola": "dipe--kan"
+        },
+        "pengerjaan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
       }
     },
     {
