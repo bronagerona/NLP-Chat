@@ -116,12 +116,12 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
   - Perbaikan Parser dan regression test Parser, Semantic Interpreter, serta integrasi Chatbot sudah diterapkan. CI sukses pada commit `75612f732d592d614feea41b72b55136a1e7bf81`, run [46857716131](https://github.com/bronagerona/NLP-Chat/actions/runs/46857716131).
   - Retest interaktif Termux 2026-12-02 lulus: “Aku datang besok.” → “Aku datang kapan?” → “Besok.” Variasi S-P-K mengambil nilai waktu dari fakta yang sama. AT-08 dinyatakan lulus untuk variasi yang diuji.
 
-- [ ] **AT-09 — Menangani bentuk berimbuhan yang didukung Morphological Analyzer.**
+- [x] **AT-09 — Menangani bentuk berimbuhan yang didukung Morphological Analyzer.**
   - Kriteria lulus:
-    - [ ] Bentuk kata dianalisis sesuai kemampuan morfologi yang sudah tersedia.
-    - [ ] Informasi predikat/argumen tetap konsisten sampai Answer Tool.
-    - [ ] Jawaban tetap grounded pada fakta dan tidak mengubah makna.
-  - Prasyarat: tentukan bentuk berimbuhan yang memang dikenali pipeline; jangan menguji bentuk yang tidak didukung lalu menyalahkan Answer Tool.
+    - [x] Bentuk `membaca` dikenali sebagai turunan lemma `baca`.
+    - [x] Informasi predikat/argumen tetap konsisten sampai Answer Tool.
+    - [x] Jawaban tetap grounded pada fakta dan tidak mengubah makna.
+  - Bukti interaktif Termux 2026-12-02: “Ibu membaca buku.” → “Ibu membaca apa?” → “Buku.” Sistem merealisasikan pernyataan sebagai “Ibu baca buku.” dan mengambil objek yang benar. Kelulusan dibatasi pada bentuk `membaca` dan pola pertanyaan objek yang diuji.
 
 - [ ] **AT-10 — Menangani pertanyaan atau fakta negatif.**
   - Kriteria lulus:
