@@ -90,23 +90,26 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
                 "lemma": "makan",
                 "pos": "verba",
                 "makna": "Arti.",
-                "turunan": {"memakan": "verba", "makanan": "nomina"},
+                "turunan": {
+                    "memakan": {"pos": "verba", "pola": "me-"},
+                    "makanan": {"pos": "nomina", "pola": "-an"},
+                },
             }]
         }
         records = validasi_data_kamus(data)
-        self.assertEqual(records["makan"]["turunan"]["makanan"], "nomina")
+        self.assertEqual(records["makan"]["turunan"]["makanan"]["pos"], "nomina")
         self.assertEqual(proyeksi_lemma_pos(records), {"makan": "verba"})
 
     def test_menolak_turunan_bertabrakan_dengan_lemma_atau_pos_tidak_valid(self):
         data = {
             "entries": [
-                {"lemma": "makan", "pos": "verba", "makna": "Arti.", "turunan": {"minum": "verba"}},
+                {"lemma": "makan", "pos": "verba", "makna": "Arti.", "turunan": {"minum": {"pos": "verba", "pola": "me-"}}},
                 {"lemma": "minum", "pos": "verba", "makna": "Arti.", "turunan": {}},
             ]
         }
         with self.assertRaisesRegex(KesalahanKamusKanonis, "bertabrakan"):
             validasi_data_kamus(data)
-        data["entries"][0]["turunan"] = {"memakan": "kata_benda"}
+        data["entries"][0]["turunan"] = {"memakan": {"pos": "kata_benda", "pola": "me-"}}
         with self.assertRaises(KesalahanKamusKanonis):
             validasi_data_kamus(data)
 
