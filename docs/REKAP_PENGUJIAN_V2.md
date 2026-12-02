@@ -1482,3 +1482,45 @@ Kontrak ditetapkan sebagai snapshot data mandiri dan berversi. Answer Tool tidak
 - Kontrak ini mendefinisikan bentuk input, bukan algoritme pencarian fakta, kebijakan konflik, pembentukan proposisi jawaban, atau realisasi bahasa. Itu tetap menjadi tahapan berikutnya.
 
 Status 8.6.3: **selesai pada tingkat kontrak input dan pemetaan gap**. Belum ada implementasi Answer Tool atau perubahan runtime. Tidak ada perubahan kamus (550 lemma/12 POS), KB/Retrieval, atau game.
+
+### Kebijakan sumber fakta dan grounding — 8.6.4
+
+#### Sumber fakta yang diizinkan
+1. **Pesan saat ini:** hanya proposisi yang benar-benar berhasil dipahami. Pertanyaan, perintah, ajakan, dugaan, dan permintaan bukan fakta kejadian/keadaan hanya karena disebutkan dalam teks.
+2. **Riwayat percakapan:** hanya proposisi deklaratif yang berhasil dipahami dan disimpan dengan identitas giliran serta pembicara. Teks mentah atau giliran berstatus sebagian/tidak tersedia tidak otomatis menjadi fakta.
+3. **Data karakter/dunia dari pemanggil:** hanya data yang secara eksplisit diserahkan ke Answer Tool, dengan identitas entitas, atribut/relasi, nilai, provenance, dan metadata waktu/status jika relevan. Answer Tool tidak boleh mengakses sumber tersembunyi.
+
+#### Syarat fakta yang dapat digunakan
+- Fakta harus mempunyai `fact_id`, proposisi yang dapat diinterpretasikan, provenance, dan tingkat kepastian. Sumber dan asal giliran tidak boleh hilang saat fakta dipilih.
+- Proposisi mempertahankan subjek, predikat, objek/pelengkap/keterangan, polaritas/negasi, dan modalitas yang memang tersedia. Jangan menghapus negasi, mengubah kemungkinan menjadi kepastian, atau mengubah keinginan/perintah menjadi kejadian.
+- Fakta hanya boleh mendukung bagian pertanyaan yang relasinya cocok. Kesamaan kata/topik saja tidak cukup; peran semantik dan entitas harus cocok.
+- Frame berstatus sebagian hanya boleh menyumbang bagian yang teridentifikasi dengan jelas. Peran yang belum diketahui, rujukan yang belum terselesaikan, dan hubungan yang tidak didukung tidak boleh dilengkapi dengan tebakan.
+- Pertanyaan atau klaim yang belum dipahami tidak boleh dikonversi menjadi fakta. Klaim yang dipahami dapat dicatat sebagai hal yang dinyatakan pembicara, tetapi tidak otomatis menjadi fakta objektif dunia.
+
+#### Konflik dan pembaruan
+- Jangan menyelesaikan konflik hanya dengan urutan kedatangan atau memilih sumber yang dianggap paling nyaman.
+- Dua pernyataan yang berbeda dapat sama-sama benar bila subjek, atribut, waktu, atau konteksnya berbeda. Pertahankan cakupan dan waktu masing-masing.
+- Pernyataan eksplisit yang lebih baru dari sumber/pembicara yang sama dapat memperbarui klaim sebelumnya hanya jika jelas merujuk pada entitas dan atribut yang sama serta konteks waktunya sesuai. Catatan lama tetap dipertahankan sebagai riwayat, bukan ditulis ulang seolah tidak pernah ada.
+- Data karakter/dunia hanya boleh dianggap sebagai keadaan aktual sesuai metadata otoritas, versi, dan waktu yang diberikan pemanggil. Jika data tersebut bertentangan dengan klaim percakapan, simpan sebagai dua jenis informasi berbeda (keadaan yang disediakan sistem vs hal yang dikatakan pembicara); jangan diam-diam menyatukannya.
+- Jika sumber, entitas, waktu, atau otoritas tidak cukup untuk menentukan konflik, tandai konflik belum terselesaikan. Answer Tool tidak boleh memilih salah satu secara spekulatif; bila konflik itu menentukan jawaban, minta klarifikasi atau nyatakan belum dapat dipastikan.
+
+#### Waktu, kedaluwarsa, dan ketidakpastian
+- Jangan menetapkan TTL/durasi kedaluwarsa universal. Fakta stabil dan fakta yang berubah seiring waktu memerlukan perlakuan berbeda.
+- Fakta temporal/dinamis (misalnya lokasi saat ini, jadwal, kondisi, kepemilikan yang dapat berubah) hanya boleh dinyatakan masih berlaku bila ada waktu pengamatan atau rentang validitas yang memadai. Tanpa itu, fakta hanya boleh disebut sebagai informasi yang pernah dinyatakan/tercatat, bukan keadaan sekarang.
+- Fakta historis tetap dapat digunakan untuk pertanyaan tentang masa lalu selama waktu dan konteksnya jelas; jangan mengubahnya menjadi keadaan saat ini.
+- Ketidakpastian sumber atau interpretasi harus dipertahankan. Jangan menaikkan tingkat kepastian ketika menyusun jawaban.
+
+#### Jika fakta tidak cukup
+- Jika tidak ada fakta pendukung, Answer Tool tidak menjawab substansi dengan tebakan.
+- Jika hanya sebagian relasi/atribut didukung, hanya bagian itu yang boleh dijawab dengan cakupan yang jelas.
+- Jika ada lebih dari satu kandidat yang sama-sama mungkin dan perbedaannya memengaruhi jawaban, minta klarifikasi terarah.
+- Jika konflik atau waktu membuat jawaban tidak dapat dipastikan, nyatakan keterbatasan informasi atau minta klarifikasi; jangan menyembunyikan konflik.
+- Aturan ini adalah kebijakan grounding, bukan daftar kalimat respons. Tidak ada template, bank dialog, skrip, atau pemetaan intent ke ujaran.
+
+#### Batas implementasi
+- Dialog Manager saat ini membatasi riwayat ke 10 giliran dan menyimpan teks, intent, serta status semantik; proposisi lengkap belum disimpan. Batas riwayat itu tidak boleh disamakan dengan TTL fakta atau alasan untuk menyimpulkan fakta sudah kedaluwarsa.
+- Sumber fakta karakter/dunia belum tersedia sebagai input eksplisit Chatbot. Sampai pemanggil menyediakannya, sumber tersebut kosong; jangan membuat fakta simulasi sendiri.
+- Tahap ini menetapkan aturan seleksi dan penggunaan fakta. Mekanisme membangun proposisi dari frame/riwayat dan validasi konflik teknis harus dirancang/diimplementasikan pada tahapan berikutnya.
+- Knowledge Base dan Retrieval tetap tidak digunakan atau diaktifkan dalam runtime percakapan.
+
+Status 8.6.4: **selesai pada tingkat kebijakan sumber fakta dan grounding**. Ini belum merupakan implementasi atau bukti uji runtime.
