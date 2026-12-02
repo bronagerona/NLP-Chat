@@ -139,6 +139,16 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [x] Pada rangkaian topik yang diuji, fakta dari peristiwa berbeda tidak tercampur; pertanyaan tanpa kecocokan dijawab dengan abstensi.
   - Bukti interaktif Termux 2026-12-02: dalam satu sesi, fakta “Aku datang besok”, “Aku minum nasi”, dan “Aku baca buku” masing-masing dapat dijawab setelah beberapa giliran. Kelulusan dibatasi pada rangkaian fakta dan subjek “aku” yang diuji. Kegagalan rujukan “kalian” dan “engkau” dicatat untuk AT-12.
 
+### Bukti tambahan Parser — perluasan struktur kuantitas dan pertanyaan cara
+
+- [ ] Retest interaktif: `mereka makan bagaimana?` setelah fakta `mereka makan sedikit`.
+- [ ] Retest interaktif: `mereka makan sedikit nasi`.
+- Regression test Parser:
+  - [x] Pertanyaan cara dengan `bagaimana` di akhir dikenali sebagai S-P-K.
+  - [x] Frasa objek numeralia + nomina dikenali pada contoh `sedikit nasi` dan `dua buku`.
+- CI commit `d53bfee6597254058c0aa4f060ebc35202866d1f`: sukses ([run 46865233322](https://github.com/bronagerona/NLP-Chat/actions/runs/46865233322)).
+- Batas: pengenalan pertanyaan cara tidak membuktikan bahwa fakta cara tersedia untuk menjawabnya. Keterangan numeralia setelah predikat dan pewatas numeralia dalam frasa objek adalah fungsi sintaksis berbeda.
+
 ### Bukti tambahan Parser — variasi subjek dengan keterangan numeralia
 
 - [x] `aku makan banyak`
@@ -215,7 +225,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pekerjaan aktif berikutnya: AT-12 — penyelesaian pronomina dan rujukan peserta.** Selain itu, retest interaktif atas perbaikan Parser untuk keterangan kuantitas numeralia masih menunggu.
+**Pekerjaan aktif berikutnya: retest interaktif perbaikan Parser untuk pertanyaan cara di akhir dan frasa objek kuantitatif.** Setelah hasilnya dicatat, lanjutkan AT-12 — penyelesaian pronomina dan rujukan peserta.
 
 AT-01 sampai AT-07 telah dinilai untuk pola yang tercatat. Jangan mengulangnya tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas.
 
