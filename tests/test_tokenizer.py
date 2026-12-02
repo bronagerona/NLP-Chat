@@ -31,6 +31,19 @@ class TokenizerTests(unittest.TestCase):
             ["Ada", "2", "buku", "seharga", "12,5", "rupiah", "."],
         )
 
+    def test_preposisi_dan_mana_yang_ditulis_gabung_dipisah(self):
+        contoh = {
+            "dimana": ["di", "mana"],
+            "kemana": ["ke", "mana"],
+            "darimana": ["dari", "mana"],
+        }
+        for bentuk, hasil in contoh.items():
+            with self.subTest(bentuk=bentuk):
+                self.assertEqual(tokenisasi(bentuk), hasil)
+
+    def test_pemisahan_bentuk_gabung_mempertahankan_kapitalisasi(self):
+        self.assertEqual(tokenisasi("Dimana"), ["Di", "mana"])
+
     def test_tanda_hubung_dipisah(self):
         self.assertEqual(
             tokenisasi("anak-anak"),
