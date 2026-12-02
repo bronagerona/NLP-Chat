@@ -234,3 +234,15 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - **Putusan integrasi:** ubah Chatbot agar hanya memanggil Answer Tool untuk menghasilkan seluruh respons. Hapus dua impor/panggilan Response Generator setelah Answer Tool menyediakan kontrak pengganti dan seluruh tes pipeline lulus. Chat Interface tetap menjadi lapisan I/O, tanpa generator sendiri.
 - Pemeriksaan pencarian kode GitHub untuk nama fungsi tidak mengembalikan hasil yang dapat dipakai; karena itu kesimpulan "satu-satunya pemanggil langsung yang ditemukan" dibatasi pada jalur utama yang diperiksa, bukan klaim absolut tentang seluruh file repository. Sebelum penghapusan, lakukan pencarian lokal menyeluruh/tes impor untuk memastikan tidak ada pemanggil lain.
 - Belum ada perubahan kode runtime atau tes. Audit komponen lain dan pemetaan kontrak final tetap perlu diselesaikan sebelum implementasi.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Lexical Analyzer dan Morphological Analyzer (branch `main`):**
+
+- `src/parser.py::parse_teks()` adalah pemanggil runtime langsung yang ditemukan. Pipeline-nya: `tokenisasi()` → `normalisasi()` → `analisis_leksikal()` → `analisis_morfologi()` → `parse()`.
+- `src/lexical_analyzer.py::analisis_token()` hanya mencocokkan `token_normal` secara persis ke kamus untuk memperoleh lemma/POS, atau memberi status `unknown`/tanda baca. Ia tidak menguraikan imbuhan.
+- `src/morphological_analyzer.py::analisis_token_morfologi()` juga memeriksa kecocokan persis token ke kamus terlebih dahulu, kemudian menguraikan imbuhan/klitik dan memverifikasi kandidat lemma ke kamus. `analisis_morfologi()` mengulang analisis tersebut untuk setiap token dan menimpa lemma/POS/status dari hasil leksikal.
+- `analisis_morfologi()` menggunakan `kata` dan `token_normal` dari hasil leksikal; ia tidak membutuhkan hasil lemma/POS/status leksikal sebagai keputusan akhir. Dengan demikian, pencocokan persis kata dasar terjadi dua kali, sementara fungsi unik Lexical Analyzer yang tersisa terutama membentuk pasangan token asli-token normal sebagai masukan morfologi.
+- `tests/test_lexical_analyzer.py` menguji pencocokan kata, unknown, tanda baca, normalisasi, urutan token, validasi input, dan ketidakberubahan kamus. Tes morfologi terpisah menguji penguraian imbuhan/klitik. Keberadaan tes tidak menghilangkan duplikasi tanggung jawab yang terlihat pada implementasi.
+- **Putusan audit:** Lexical Analyzer **TUMPANG TINDIH — GABUNGKAN KE Morphological Analyzer**. Pemilik akhir pencocokan kata persis dan analisis token adalah Morphological Analyzer, karena ia sudah melakukan pencocokan persis dan membutuhkan token normal sebagai input untuk analisis lanjutan. Saat migrasi, pertahankan metadata token asli/normal dan perilaku tanda baca/unknown serta cakupan tesnya; hapus tahap pencocokan lemma/POS awal yang dihitung ulang. Jangan hapus file atau mengubah runtime sekarang.
+- Bukti jalur runtime berasal dari `parse_teks()` di Parser; tes langsung Lexical Analyzer berada di `tests/test_lexical_analyzer.py`. Belum ada tes/CI yang dijalankan pada sesi audit ini, dan belum ada perubahan kode runtime.
+
