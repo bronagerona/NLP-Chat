@@ -192,6 +192,18 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
             "imbuhan": [],
         }
 
+    # "yang" dipakai sebagai penanda sintaksis pada konstruksi objek depan.
+    # Ia bukan lema kamus dan tidak menambah inventaris leksikal.
+    if token == "yang":
+        return {
+            "kata": token,
+            "lemma": None,
+            "pos": "partikel",
+            "status": "ditemukan",
+            "jenis": "penanda_struktural",
+            "imbuhan": [],
+        }
+
     # Entri kamus yang cocok persis selalu dipertahankan sebagai lemma.
     # Ini mencegah kata mandiri seperti "sebelum" atau "mengapa" salah
     # dipotong menjadi prefiks + kata lain yang kebetulan ada di kamus.
