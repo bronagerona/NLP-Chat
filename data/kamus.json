@@ -478,97 +478,289 @@
       "lemma": "satu",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah tepat satu.",
-      "turunan": {}
+      "turunan": {
+        "bersatu": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menyatu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menyatukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disatukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "persatuan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "kesatuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penyatuan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "dua",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah dua.",
-      "turunan": {}
+      "turunan": {
+        "berdua": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menduakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diduakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "tiga",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah tiga.",
-      "turunan": {}
+      "turunan": {
+        "bertiga": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "pertigaan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "sepertiga": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "empat",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah empat.",
-      "turunan": {}
+      "turunan": {
+        "berempat": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "perempatan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "seperempat": {
+          "pos": "numeralia",
+          "pola": "se-"
+        },
+        "keempat": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        }
+      }
     },
     {
       "lemma": "lima",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah lima.",
-      "turunan": {}
+      "turunan": {
+        "berlima": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kelima": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        },
+        "seperlima": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "enam",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah enam.",
-      "turunan": {}
+      "turunan": {
+        "berenam": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "keenam": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        },
+        "seperenam": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "tujuh",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah tujuh.",
-      "turunan": {}
+      "turunan": {
+        "bertujuh": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "ketujuh": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        },
+        "sepertujuh": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "delapan",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah delapan.",
-      "turunan": {}
+      "turunan": {
+        "berdelapan": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kedelapan": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        },
+        "seperdelapan": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "sembilan",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah sembilan.",
-      "turunan": {}
+      "turunan": {
+        "bersembilan": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kesembilan": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        },
+        "sepersembilan": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "sepuluh",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah sepuluh.",
-      "turunan": {}
+      "turunan": {
+        "bersepuluh": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kesepuluh": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        },
+        "sepersepuluh": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "sebelas",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah sebelas.",
-      "turunan": {}
+      "turunan": {
+        "bersebelas": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kesebelas": {
+          "pos": "numeralia",
+          "pola": "ke-"
+        },
+        "sebelasan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "belas",
       "pos": "numeralia",
       "makna": "Unsur bilangan yang menyatakan tambahan sepuluh pada angka satu sampai sembilan.",
-      "turunan": {}
+      "turunan": {
+        "belasan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "puluh",
       "pos": "numeralia",
       "makna": "Unsur bilangan yang menyatakan kelipatan sepuluh.",
-      "turunan": {}
+      "turunan": {
+        "puluhan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        },
+        "berpuluh-puluh": {
+          "pos": "numeralia",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "seratus",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah seratus.",
-      "turunan": {}
+      "turunan": {
+        "seratusan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "seribu",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah seribu.",
-      "turunan": {}
+      "turunan": {
+        "seribuan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "sejuta",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah satu juta.",
-      "turunan": {}
+      "turunan": {
+        "sejutaan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "nol",
@@ -586,13 +778,43 @@
       "lemma": "banyak",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah besar atau lebih dari beberapa.",
-      "turunan": {}
+      "turunan": {
+        "memperbanyak": {
+          "pos": "verba",
+          "pola": "memper-"
+        },
+        "diperbanyak": {
+          "pos": "verba",
+          "pola": "diper-"
+        },
+        "terbanyak": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        "kebanyakan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "sebanyak": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "sedikit",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah kecil.",
-      "turunan": {}
+      "turunan": {
+        "sedikitnya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        },
+        "sesedikit": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "semua",
@@ -616,7 +838,16 @@
       "lemma": "seluruh",
       "pos": "numeralia",
       "makna": "Bilangan yang mencakup semua bagian atau anggota suatu kelompok.",
-      "turunan": {}
+      "turunan": {
+        "keseluruhan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menyeluruh": {
+          "pos": "adjektiva",
+          "pola": "me-"
+        }
+      }
     },
     {
       "lemma": "halo",
@@ -916,7 +1147,20 @@
       "lemma": "sudah",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa suatu tindakan telah selesai atau keadaan telah tercapai.",
-      "turunan": {}
+      "turunan": {
+        "menyudahi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "disudahi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kesudahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "masih",
@@ -952,13 +1196,47 @@
       "lemma": "cukup",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa jumlah atau tingkat sesuatu telah memadai.",
-      "turunan": {}
+      "turunan": {
+        "mencukupi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dicukupi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kecukupan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "secukupnya": {
+          "pos": "adverbia",
+          "pola": "se-nya"
+        }
+      }
     },
     {
       "lemma": "lebih",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan tingkat atau jumlah yang melampaui pembanding.",
-      "turunan": {}
+      "turunan": {
+        "melebihkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilebihkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelebihan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "berlebih": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "paling",
@@ -1000,7 +1278,20 @@
       "lemma": "jarang",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu terjadi tidak sering.",
-      "turunan": {}
+      "turunan": {
+        "menjarangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dijarangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kejarangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kadang",
@@ -1045,13 +1336,39 @@
       "lemma": "segera",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu harus dilakukan atau terjadi tanpa banyak penundaan.",
-      "turunan": {}
+      "turunan": {
+        "menyegerakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disegerakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kesegeraan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "hampir",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu mendekati keadaan atau batas tertentu tetapi belum mencapainya.",
-      "turunan": {}
+      "turunan": {
+        "menghampiri": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihampiri": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "hampir-hampir": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "sekarang",
@@ -1105,19 +1422,66 @@
       "lemma": "mungkin",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu dapat terjadi tetapi belum pasti.",
-      "turunan": {}
+      "turunan": {
+        "kemungkinan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "memungkinkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimungkinkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "pasti",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu diyakini benar atau tidak diragukan.",
-      "turunan": {}
+      "turunan": {
+        "memastikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dipastikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kepastian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "tentu",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan kepastian atau keyakinan terhadap sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "menentukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditentukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penentu": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penentuan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "ketentuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "memang",
@@ -1152,7 +1516,24 @@
       "lemma": "langsung",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu terjadi tanpa perantara atau penundaan.",
-      "turunan": {}
+      "turunan": {
+        "melangsungkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilangsungkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "berlangsung": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kelangsungan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "perlahan",
@@ -1176,7 +1557,24 @@
       "lemma": "terus",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa suatu tindakan atau keadaan berlangsung tanpa berhenti.",
-      "turunan": {}
+      "turunan": {
+        "meneruskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diteruskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penerus": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penerusan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "kembali",
@@ -1205,7 +1603,16 @@
       "lemma": "sungguh",
       "pos": "adverbia",
       "makna": "Kata yang menegaskan bahwa sesuatu benar-benar terjadi atau dirasakan.",
-      "turunan": {}
+      "turunan": {
+        "kesungguhan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "bersungguh-sungguh": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "besar",
@@ -5902,7 +6309,16 @@
       "lemma": "pohon",
       "pos": "nomina",
       "makna": "Tumbuhan berkayu yang memiliki batang dan cabang.",
-      "turunan": {}
+      "turunan": {
+        "pepohonan": {
+          "pos": "nomina",
+          "pola": "ulang-an"
+        },
+        "berpohon": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "bunga",
@@ -6537,31 +6953,84 @@
       "lemma": "lewat",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan lintasan melalui suatu tempat.",
-      "turunan": {}
+      "turunan": {
+        "melewati": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dilewati": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "terlewat": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        "kelewatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "melewatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilewatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "lusin",
       "pos": "numeralia",
       "makna": "Satuan jumlah yang terdiri atas dua belas buah.",
-      "turunan": {}
+      "turunan": {
+        "selusin": {
+          "pos": "numeralia",
+          "pola": "se-"
+        },
+        "lusinan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "ratus",
       "pos": "numeralia",
       "makna": "Satuan bilangan yang menyatakan jumlah seratus.",
-      "turunan": {}
+      "turunan": {
+        "ratusan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        },
+        "beratus-ratus": {
+          "pos": "numeralia",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "miliar",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah seribu juta.",
-      "turunan": {}
+      "turunan": {
+        "miliaran": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "triliun",
       "pos": "numeralia",
       "makna": "Bilangan yang menyatakan jumlah seribu miliar.",
-      "turunan": {}
+      "turunan": {
+        "triliunan": {
+          "pos": "numeralia",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "rawan",
@@ -9095,7 +9564,12 @@
       "lemma": "kala",
       "pos": "nomina",
       "makna": "Waktu atau masa ketika suatu peristiwa berlangsung.",
-      "turunan": {}
+      "turunan": {
+        "berkala": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "amat",
@@ -9782,73 +10256,321 @@
       "lemma": "rancang",
       "pos": "verba",
       "makna": "Menyusun rencana atau bentuk awal tentang sesuatu yang akan dibuat.",
-      "turunan": {}
+      "turunan": {
+        "merancang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dirancang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "rancangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perancang": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "perancangan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "terancang": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "susul",
       "pos": "verba",
       "makna": "Menyusul seseorang atau sesuatu dengan bergerak ke tempat yang sama atau lebih depan.",
-      "turunan": {}
+      "turunan": {
+        "menyusul": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "disusul": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "susulan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penyusul": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyusulan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tersusul": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tukar",
       "pos": "verba",
       "makna": "Memberikan sesuatu untuk memperoleh sesuatu yang lain sebagai gantinya.",
-      "turunan": {}
+      "turunan": {
+        "menukar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "ditukar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tukaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penukar": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penukaran": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "bertukar": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "pertukaran": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "menukarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditukarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "buru",
       "pos": "verba",
       "makna": "Mengejar atau mencari sesuatu dengan sungguh-sungguh.",
-      "turunan": {}
+      "turunan": {
+        "memburu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diburu": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "buruan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemburu": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "perburuan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "berburu": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "panjat",
       "pos": "verba",
       "makna": "Bergerak naik dengan menggunakan tangan dan kaki pada permukaan yang lebih tinggi.",
-      "turunan": {}
+      "turunan": {
+        "memanjat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dipanjat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "panjatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pemanjat": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "pemanjatan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "gulung",
       "pos": "verba",
       "makna": "Melipat atau melilit sesuatu hingga membentuk gulungan.",
-      "turunan": {}
+      "turunan": {
+        "menggulung": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digulung": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "gulungan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggulung": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penggulungan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tergulung": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "selam",
       "pos": "nomina",
       "makna": "Kegiatan bergerak atau berada di bawah permukaan air.",
-      "turunan": {}
+      "turunan": {
+        "menyelam": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diselami": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "penyelam": {
+          "pos": "nomina",
+          "pola": "peng-"
+        },
+        "penyelaman": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "licin",
       "pos": "adjektiva",
       "makna": "Memiliki permukaan halus sehingga mudah membuat sesuatu tergelincir.",
-      "turunan": {}
+      "turunan": {
+        "melicinkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilicinkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelicinan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "tajam",
       "pos": "adjektiva",
       "makna": "Memiliki ujung atau sisi yang tipis sehingga mudah memotong atau menusuk.",
-      "turunan": {}
+      "turunan": {
+        "menajamkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditajamkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "ketajaman": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penajaman": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        },
+        "tertajam": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "tumpul",
       "pos": "adjektiva",
       "makna": "Tidak tajam sehingga sulit digunakan untuk memotong atau menusuk.",
-      "turunan": {}
+      "turunan": {
+        "menumpulkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "ditumpulkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "ketumpulan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penumpulan": {
+          "pos": "nomina",
+          "pola": "peng-an"
+        }
+      }
     },
     {
       "lemma": "sibuk",
       "pos": "adjektiva",
       "makna": "Sedang memiliki banyak pekerjaan atau kegiatan yang harus dilakukan.",
-      "turunan": {}
+      "turunan": {
+        "menyibukkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "disibukkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kesibukan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "ramah",
       "pos": "adjektiva",
       "makna": "Bersikap baik, hangat, dan menyenangkan terhadap orang lain.",
-      "turunan": {}
+      "turunan": {
+        "keramahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "beramah-tamah": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "kelak",
