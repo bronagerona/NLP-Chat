@@ -5,6 +5,7 @@ from collections.abc import Mapping
 
 _NEGASI = {"tidak", "tak", "belum", "bukan", "jangan"}
 _NEGASI_NON_LARANGAN = {"tidak", "tak", "belum", "bukan"}
+_PENANDA_ASPEK = {"sedang", "sudah", "masih", "pernah"}
 _KATA_WAKTU = {
     "sekarang", "kemarin", "besok", "nanti", "tadi", "dulu", "kapan",
     "kemudian", "segera", "selalu", "sering", "jarang", "bila",
@@ -83,10 +84,16 @@ def _analisis_predikat(item, kamus_records=None):
     lemmas = _lemmas(item)
     pos = _pos(item)
     negasi = [lemma for lemma in lemmas if lemma in _NEGASI]
-    inti = [lemma for lemma in lemmas if lemma not in _NEGASI]
+    aspek = [lemma for lemma in lemmas if lemma in _PENANDA_ASPEK]
+    inti = [
+        lemma for lemma, kategori in zip(lemmas, pos)
+        if lemma not in _NEGASI and lemma not in _PENANDA_ASPEK
+        and kategori != "tanya"
+    ]
     pos_inti = [
         kategori for lemma, kategori in zip(lemmas, pos)
-        if lemma not in _NEGASI
+        if lemma not in _NEGASI and lemma not in _PENANDA_ASPEK
+        and kategori != "tanya"
     ]
     if "jangan" in negasi:
         polaritas = "larangan"
@@ -109,6 +116,7 @@ def _analisis_predikat(item, kamus_records=None):
         "kategori": kategori,
         "polaritas": polaritas,
         "negasi": negasi,
+        "aspek": aspek,
         "makna": _makna_untuk_lemmas(inti, pos_inti, kamus_records),
     }
 
@@ -226,7 +234,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_subjek", "pertanyaan_objek",
         "pertanyaan_waktu", "pertanyaan_ya_tidak", "pertanyaan_alasan",
         "pertanyaan_cara", "pertanyaan_lokasi", "pertanyaan_tujuan",
-        "pertanyaan_asal", "pertanyaan_jumlah",
+        "pertanyaan_asal", "pertanyaan_jumlah", "pertanyaan_predikat",
     }
     target = {
         "pertanyaan_subjek": "pelaku",
@@ -239,6 +247,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_tujuan": "tujuan",
         "pertanyaan_asal": "asal",
         "pertanyaan_jumlah": "jumlah",
+        "pertanyaan_predikat": "predikat",
     }.get(jenis_kalimat)
 
     makna = {
