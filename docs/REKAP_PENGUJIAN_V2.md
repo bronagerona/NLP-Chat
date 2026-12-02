@@ -1388,3 +1388,97 @@ Pembagian tanggung jawab:
 - Pipeline NLP yang sudah ada dipertahankan. Kebutuhan yang belum dapat dipenuhi oleh kontrak frame/konteks saat ini dicatat sebagai gap untuk desain kontrak berikutnya, bukan ditutup dengan fakta rekaan.
 
 Status 8.6.2: **selesai pada tingkat kebutuhan dan cakupan desain**. Kriteria 8.6.2 pada checklist telah dipenuhi oleh keputusan di atas. Ini bukan bukti implementasi atau kualitas jawaban; tidak ada kode/runtime, kamus, KB/Retrieval, maupun game yang diubah. Langkah berikutnya sesuai antrean tunggal adalah 8.6.3: menetapkan kontrak input Answer Tool.
+
+
+## Kontrak input Answer Tool — 8.6.3 (2026-12-02)
+
+Kontrak ditetapkan sebagai snapshot data mandiri dan berversi. Answer Tool tidak menerima atau memodifikasi objek internal mutable dari Parser, Semantic Interpreter, Dialog Manager, Chatbot, maupun Response Generator. Pemanggil membentuk snapshot dari hasil yang sah dan data yang memang tersedia.
+
+### Bentuk kontrak
+
+```python
+{
+    "contract_version": "1.0",
+    "current_turn": {
+        "session_id": str | None,
+        "turn_id": int | str | None,
+        "text": str,
+        "speaker": {"id": str | None, "label": str | None},
+        "addressee": {"id": str | None, "label": str | None},
+    },
+    "interpretation": {
+        "semantic_status": "lengkap" | "sebagian" | "tidak_tersedia",
+        "utterance_type": str | None,
+        "semantic_frame": dict | None,
+        "semantic_reason": str | None,
+        "parser_status": str | None,
+        "speech_function": str | None,
+        "intent_metadata": {
+            "label": str | None,
+            "status": str | None,
+            "evidence": list,
+        },
+    },
+    "dialogue_context": {
+        "current_turn_number": int | None,
+        "relevant_turns": [
+            {
+                "turn_id": int | str | None,
+                "speaker": {"id": str | None, "label": str | None},
+                "semantic_frame": dict | None,
+                "interpretation_status": str | None,
+            }
+        ],
+        "resolved_references": list,
+    },
+    "available_facts": [
+        {
+            "fact_id": str,
+            "proposition": {
+                "subject": dict | None,
+                "predicate": dict | None,
+                "object": dict | None,
+                "complement": dict | None,
+                "modifiers": list,
+                "polarity": str | None,
+            },
+            "certainty": str,
+            "source": {
+                "kind": "current_message" | "conversation_history" | "caller_supplied_character_world",
+                "source_id": str | None,
+                "turn_id": int | str | None,
+            },
+        }
+    ],
+    "uncertainty": {
+        "semantic_status": "lengkap" | "sebagian" | "tidak_tersedia",
+        "unresolved_roles": list,
+        "unresolved_references": list,
+        "notes": list,
+    },
+}
+```
+
+### Aturan nilai dan validitas
+
+- `semantic_frame` membawa struktur `makna` dari Semantic Interpreter apa adanya; Answer Tool tidak mengubah atau menebak peran yang tidak ada. `utterance_type` membawa `jenis_kalimat`. Status dan alasan semantik tetap dipertahankan.
+- `speech_function` dan `intent_metadata` adalah metadata interpretasi/evidence saja. Keduanya tidak boleh menjadi selector jenis respons, template, atau kalimat.
+- `speaker` dan `addressee` harus hadir sebagai slot kontrak; `id` atau `label` yang belum diketahui diisi `None`/null, bukan disimpulkan dari kata ganti atau asumsi karakter.
+- `relevant_turns` hanya memuat giliran yang relevan dan benar-benar tersedia. Frame yang tidak berhasil dipahami boleh tetap dicatat dengan statusnya, tetapi tidak boleh diperlakukan sebagai fakta.
+- `available_facts` boleh berupa list kosong. Setiap fakta wajib memiliki proposisi, tingkat kepastian, dan sumber eksplisit. Fakta dari riwayat hanya sah bila benar-benar dinyatakan/didukung oleh giliran sebelumnya; pertanyaan, dugaan, atau teks yang gagal dipahami tidak otomatis menjadi fakta.
+- Sumber fakta dibatasi pada pesan saat ini, riwayat percakapan yang sah, dan data karakter/dunia yang secara eksplisit diberikan pemanggil. Tidak ada akses KB/Retrieval, pencarian tersembunyi, atau sumber eksternal implisit.
+- Nilai yang belum diketahui direpresentasikan sebagai `None`/null atau daftar kosong sesuai jenis field. Nilai unknown tidak boleh diganti dengan tebakan. `certainty` dan `uncertainty` harus mempertahankan ketidakpastian sumber.
+- Provenance melekat pada setiap fakta melalui `source`; fakta tidak boleh dipisahkan dari asalnya ketika dipilih atau digunakan untuk menyusun jawaban.
+- Snapshot berisi nilai data biasa (mapping/list/nilai primitif), disalin secara mandiri dan tidak menyediakan referensi hidup ke state modul lain. Kontrak tidak mengharuskan seluruh field memiliki nilai non-null.
+- `contract_version` mengidentifikasi bentuk kontrak agar perubahan berikutnya dapat diuji dan dimigrasikan secara eksplisit.
+
+### Pemetaan terhadap implementasi saat ini dan gap
+
+- Semantic Interpreter saat ini menyediakan `status`, `jenis_kalimat`, `makna`, dan `alasan`; ini dipetakan ke `interpretation.semantic_status`, `utterance_type`, `semantic_frame`, dan `semantic_reason`.
+- Intent Recognition menyediakan `status`, `intent`, `bukti`, dan `alasan`; semuanya dipertahankan sebagai metadata, bukan aturan pemilih jawaban.
+- Dialog Manager menyediakan frame yang sudah diperkaya resolusi rujukan, nomor giliran, topik, dan sebagian konteks terkait. Namun riwayatnya saat ini hanya menyimpan teks, intent, dan status semantik; proposisi lengkap per giliran belum disimpan.
+- Antarmuka Chatbot saat ini hanya menerima teks dan variasi realisasi. Identitas pembicara/lawan bicara dan fakta karakter/dunia belum menjadi input eksplisit. Karena itu slot tersebut boleh null/kosong pada tahap integrasi awal dan hanya diisi bila pemanggil benar-benar menyediakannya.
+- `available_facts` adalah kontrak data yang disediakan pemanggil; tahap ini tidak menetapkan sumber runtime baru atau mengaktifkan KB/Retrieval. Pembentukan/validasi fakta dan aturan konflik sumber dibahas pada 8.6.4.
+- Kontrak ini mendefinisikan bentuk input, bukan algoritme pencarian fakta, kebijakan konflik, pembentukan proposisi jawaban, atau realisasi bahasa. Itu tetap menjadi tahapan berikutnya.
+
+Status 8.6.3: **selesai pada tingkat kontrak input dan pemetaan gap**. Belum ada implementasi Answer Tool atau perubahan runtime. Tidak ada perubahan kamus (550 lemma/12 POS), KB/Retrieval, atau game.
