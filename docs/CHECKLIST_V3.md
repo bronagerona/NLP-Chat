@@ -622,3 +622,18 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 - Klasifikasi pertanyaan/permintaan yang tumpang tindih tidak lagi dijalankan oleh Intent Recognition.
 
 **Putusan:** penyederhanaan Intent Recognition selesai. Komponen ini dipertahankan hanya untuk fungsi interaksi unik, bukan sebagai pengklasifikasi kedua.
+
+
+## Catatan pelaksanaan Tahap 4 — Penghapusan Semantic Frame v2 (2 Desember 2026)
+
+**Status:** penghapusan selesai.
+
+- Pemeriksaan pohon repository dan referensi menunjukkan `src/semantic_frame_v2.py` hanya menjadi modul adapter terpisah; tidak ada pemanggilan dari jalur runtime Chatbot.
+- `tests/test_semantic_frame_v2.py` hanya menguji kontrak adapter v2 secara langsung. Ketergantungannya pada Parser, kamus, dan Semantic Interpreter hanya untuk menyiapkan/membandingkan hasil dalam tes tersebut, bukan pemanggilan runtime.
+- Tidak ada fungsi v2 yang dipindahkan ke runtime. Parser tetap menjadi pemilik struktur sintaksis dan Semantic Interpreter tetap menjadi satu-satunya pemilik interpretasi semantik runtime.
+- Dihapus: `src/semantic_frame_v2.py` dan `tests/test_semantic_frame_v2.py`.
+- `data/kamus.json`, Parser, Semantic Interpreter, Answer Tool, dan Knowledge Base/Retrieval tidak diubah atau ditambahkan.
+
+**Bukti penghapusan:** commit modul `f737d4c206b825bf33fbaf9a9cb6648278f60e4f`; commit tes `b4255e9d671c774a7cefd1fb450ae0547dc15ed0`.
+
+**Verifikasi:** penghapusan telah dikirim ke branch `main`. CI setelah perubahan ini belum diperiksa; status tes belum dinyatakan lulus sampai workflow terbaru selesai.
