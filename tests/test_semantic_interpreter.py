@@ -214,5 +214,15 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["pelengkap"]["status_rujukan"], "bukan_rujukan")
 
 
+    def test_pertanyaan_objek_depan_menghasilkan_frame_semantik_objek(self):
+        hasil = self.makna("Apa yang aku minum?")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "pertanyaan")
+        self.assertEqual(makna["target_pertanyaan"], "objek")
+        self.assertEqual(makna["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(makna["predikat"]["lemma"], ["minum"])
+        self.assertEqual(makna["objek"]["lemma"], ["apa"])
+
 if __name__ == "__main__":
     unittest.main()
