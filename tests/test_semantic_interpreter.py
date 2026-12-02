@@ -365,6 +365,19 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["keterangan"][0]["lemma"], ["ke", "hutan"])
 
 
+
+    def test_jadi_menghubungkan_pernyataan_dengan_larangan_keadaan(self):
+        hasil = self.makna("aku cinta kamu, jadi jangan sedih ya")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["jenis"], "hubungan_antarklausa")
+        hubungan = hasil["makna"]["hubungan"]
+        self.assertEqual(hubungan[0]["hubungan"], "akibat")
+        self.assertEqual(hubungan[0]["makna"]["predikat"]["lemma"], ["cinta"])
+        self.assertEqual(hubungan[1]["makna"]["predikat"]["lemma"], ["sedih", "ya"])
+        self.assertEqual(hubungan[1]["makna"]["predikat"]["negasi"], ["jangan"])
+        self.assertEqual(hubungan[1]["makna"]["predikat"]["polaritas"], "larangan")
+
+
     def test_perbandingan_pilihan_membentuk_hubungan_semantik(self):
         hasil = self.makna("daripada makan, lebih baik minum")
         self.assertEqual(hasil["status"], "lengkap")
