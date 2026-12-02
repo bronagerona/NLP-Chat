@@ -15,6 +15,7 @@ _TARGET_RELATION = {
     "alasan": "alasan",
     "cara": "cara",
     "jumlah": "jumlah",
+    "predikat": "predikat",
 }
 
 
@@ -59,6 +60,10 @@ def _fact_proposition(fact):
 
 
 def _fact_value(proposition, relation):
+    # Predikat menjadi nilai jawaban saat pertanyaan menargetkan tindakan/keadaan.
+    if relation == "predikat":
+        return proposition.get("predicate", proposition.get("predikat"))
+
     # Bentuk kontrak ternormalisasi untuk fakta baru.
     direct_key = {
         "subjek": "subject",
@@ -99,8 +104,11 @@ def _matches(frame, fact):
         return False
     requested_predicate = _predicate_terms(frame.get("predikat"))
     fact_predicate = _predicate_terms(proposition.get("predicate", proposition.get("predikat")))
-    if not requested_predicate or requested_predicate != fact_predicate:
-        return False
+    # Pertanyaan predikat memang belum menyebutkan tindakan/keadaan yang
+    # dicari; fakta dipilih berdasarkan subjek dan konteks yang tersedia.
+    if frame.get("target_pertanyaan") != "predikat":
+        if not requested_predicate or requested_predicate != fact_predicate:
+            return False
 
     requested_subject_value = frame.get("pelaku")
     fact_subject_value = proposition.get("subject", proposition.get("pelaku"))
@@ -196,7 +204,7 @@ def bentuk_jawaban(snapshot):
             "reason": "Subjek pertanyaan belum teridentifikasi; fakta peserta tidak dapat dipilih dengan aman.",
             "realization_status": "belum_dilakukan",
         }
-    if relation is None or not predicate:
+    if relation is None or (not predicate and target != "predikat"):
         return {
             "status": "belum_dipahami",
             "proposition": None,
