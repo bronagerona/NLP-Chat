@@ -78,3 +78,35 @@ Validasi ulang setelah perubahan: 551 lemma inti, 330 lemma dengan turunan, 1.56
 - Perbandingan dengan run commit sebelumnya `02fa58bca57254db0de2ce95d4144db547d2057f` menunjukkan dua kegagalan yang sama sudah ada sebelum batch ini: `test_klitik_di_luar_kombinasi_imbuhan_berlapis` dan `test_konfiks_ke_an`.
 - Kegagalan ketiga berasal dari tes yang mengunci jumlah turunan pada angka 617. Jumlah tersebut sudah usang; tes diperbaiki agar memeriksa semua bentuk turunan yang dimuat, tanpa angka tetap. Perubahan tes ada pada commit `0e0971a31ef6146ff89de2524c5227c02fac7c9b`.
 - Run CI untuk commit perbaikan tes belum tersedia saat catatan ini diperbarui. Dua kegagalan lama masih perlu ditangani terpisah.
+
+## Audit ulang isi kamus — 3 Desember 2026
+
+Pemeriksaan ulang dilakukan terhadap seluruh data pada `data/kamus.json`.
+
+### Validasi struktural
+
+- 551 lemma inti.
+- 380 lemma memiliki turunan; 171 belum memiliki turunan.
+- 1.729 bentuk turunan.
+- Tidak ada lemma inti duplikat.
+- Tidak ada bentuk turunan duplikat.
+- Tidak ada bentuk turunan yang bertabrakan dengan lemma inti.
+- Seluruh bentuk turunan memiliki satu POS dan satu label pola.
+- Seluruh entri memiliki lemma, POS, makna, dan objek turunan yang valid.
+
+### Koreksi POS
+
+Ditemukan ketidakkonsistenan pada bentuk bilangan berawalan `ber-`. Bentuk-bentuk bilangan seperti `berpuluh-puluh` dan `beratus-ratus` sudah diberi POS `numeralia`, sedangkan bentuk bilangan sejenis masih diberi POS `verba`.
+
+Sepuluh POS diperbaiki menjadi `numeralia`:
+`berdua`, `bertiga`, `berempat`, `berlima`, `berenam`, `bertujuh`, `berdelapan`, `bersembilan`, `bersepuluh`, dan `bersebelas`.
+
+Perubahan kamus: commit `836346461b39c53cc0c60f848a867bb84276f5a0`.
+
+### Catatan audit lanjutan
+
+- Bentuk seperti `kesegeraan`, `penumpulan`, dan `sepersembilan` perlu dinilai berdasarkan kelaziman serta kegunaan operasionalnya; tidak dihapus hanya karena jarang dipakai.
+- Label pola yang tampak berbeda dari bentuk permukaan, misalnya kelompok `perawat`, `perebus`, `perakit`, dan `perancang`, tidak diubah secara otomatis. Label pola mengikuti konvensi internal proyek dan perlu diputuskan berdasarkan aturan yang benar-benar dipakai Analyzer/Generator, bukan disamakan begitu saja dengan istilah tata bahasa eksternal.
+- Audit ini tidak menambah lemma inti dan tidak mengubah makna lemma.
+- Pemeriksaan struktur dilakukan langsung; GitHub Actions tidak dijalankan karena tidak diperlukan untuk pemeriksaan data ini.
+
