@@ -1791,3 +1791,31 @@ Perilaku dianggap sesuai hanya jika:
 ### Batas tahap
 
 Bagian ini menetapkan kebijakan perilaku dan keluaran yang diperlukan; belum mengimplementasikan algoritme atau Answer Tool, belum mengubah pipeline/kamus 550 lemma/12 POS, dan belum menjadi bukti uji kualitas percakapan. Implementasi prototipe tetap menunggu tahap 8.6.7.
+
+
+## Prototipe Answer Tool terpisah — 8.6.7 (2026-12-02)
+
+### Implementasi
+- Menambahkan `src/answer_tool.py` sebagai komponen terpisah. Fungsi publik `bentuk_jawaban(snapshot)` menerima snapshot terstruktur dengan interpretasi semantik dan `available_facts`.
+- Prototipe memeriksa target relasi dan predikat pada frame pertanyaan, mencocokkannya dengan predikat serta argumen/adjunct fakta, lalu membentuk proposisi jawaban baru dari nilai yang didukung.
+- Fakta tanpa `fact_id` atau provenance tidak digunakan. Bukti pendukung dikembalikan bersama `fact_id`, provenance, dan certainty.
+- Hasil membedakan jawaban lengkap, fakta tidak tersedia, kebutuhan klarifikasi akibat nilai yang bertentangan, interpretasi belum cukup, dan ujaran yang bukan pertanyaan informasi.
+- Answer Tool hanya membentuk proposisi terstruktur; tidak menghasilkan kalimat karakter. Realisasi bahasa tetap menjadi tanggung jawab Response Generator pada tahap integrasi.
+- Tidak ada pemanggilan Knowledge Base/Retrieval, tidak ada template/bank dialog, dan tidak ada pemetaan intent ke kalimat. Tidak ada perubahan kamus atau pipeline lama.
+
+### Pengujian dan bukti
+- Menambahkan `tests/test_answer_tool.py` dengan 9 tes unit.
+- Cakupan: pencocokan fakta berbasis predikat/relasi, dua variasi redaksi dengan frame setara, perubahan urutan adjunct, fakta dengan predikat berbeda, tidak adanya fakta pendukung, konflik nilai, frame pertanyaan yang belum lengkap, provenance yang hilang, dan validasi tipe input.
+- Commit implementasi: `3a198b8f06aedaa82b900c0d05d78a7e0104bd17`.
+- Commit tes: `8c1b68329558d752bebb47e36e4407f36c71b7f5`.
+- Status GitHub Actions/CI: **hijau**, dikonfirmasi pengguna pada 2026-12-02. Nomor run dan ringkasan jumlah seluruh tes tidak dicatat di percakapan ini.
+
+### Batas yang belum diselesaikan
+- Prototipe belum dipanggil oleh `chatbot.py` dan belum dihubungkan ke Response Generator atau Dialog Manager.
+- Input fakta saat ini disuplai langsung melalui kontrak `available_facts`; penyimpanan proposisi percakapan lintas giliran beserta provenance belum diimplementasikan.
+- Cakupan pencocokan masih prototipe awal; belum mencakup seluruh relasi, polaritas, modalitas, aspek/waktu, kuantifikasi, pembaruan fakta, dan aturan konflik lengkap dari 8.6.4–8.6.6.
+- Belum ada bukti kualitas jawaban alami atau uji percakapan end-to-end. CI hijau membuktikan pemeriksaan otomatis yang dijalankan lulus, bukan bahwa kemampuan percakapan sudah lengkap.
+- Audit seluruh 52 file Python sebelumnya terhenti karena batas pembacaan alat; keputusan integrasi lanjutan harus tetap mempertimbangkan keterbatasan audit tersebut.
+
+**Status 8.6.7: selesai pada lingkup prototipe terpisah dan tes unit awal.** Tahap integrasi tetap berada pada 8.6.8 dan belum dimulai.
+
