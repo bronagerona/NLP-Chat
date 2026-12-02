@@ -261,5 +261,15 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["predikat"]["lemma"], ["minum"])
         self.assertEqual(makna["objek"]["lemma"], ["apa"])
 
+    def test_pertanyaan_pelengkap_menghasilkan_target_semantik_pelengkap(self):
+        hasil = self.makna("Aku ingin apa?")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "pertanyaan")
+        self.assertEqual(makna["target_pertanyaan"], "pelengkap")
+        self.assertEqual(makna["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(makna["predikat"]["lemma"], ["ingin"])
+        self.assertEqual(makna["pelengkap"]["lemma"], ["apa"])
+
 if __name__ == "__main__":
     unittest.main()
