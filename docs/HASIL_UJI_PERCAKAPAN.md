@@ -1067,3 +1067,16 @@ Workflow run `46884788531` selesai dengan status **completed/success** pada comm
 - Replay Answer Tool evaluation corpus: sukses.
 
 **Retest interaktif Termux:** Menunggu hasil pengguna.
+
+
+### Retest interaktif Termux — LULUS
+
+**Transkrip aktual setelah perbaikan**
+
+```text
+Kamu: hei jangan main ke hutan
+Sistem: jangan main ke hutan.
+Kamu:
+```
+
+**Kesimpulan terbatas:** Sistem berhasil membentuk dan merealisasikan larangan dengan interjeksi pembuka `hei` serta keterangan tujuan `ke hutan`. Interjeksi pembuka tidak ikut diulang dalam kalimat hasil. Hasil ini membuktikan pola yang diuji tersebut; belum membuktikan semua variasi larangan, interjeksi, atau keterangan perintah.
