@@ -4,9 +4,17 @@
 **Prioritas:** Menggantikan antrean pengembangan V2 sampai pemulihan arsitektur selesai.  
 **Aturan:** Kerjakan berurutan. Jangan melompati gerbang keputusan. Jangan menandai tahap selesai tanpa bukti.
 
-## Tujuan
+## Tujuan utama — menentukan tool yang diperlukan dan membuang tool yang tidak diperlukan
 
-Memulihkan arsitektur NLP-Chat dengan memastikan setiap tanggung jawab hanya dimiliki satu komponen. Komponen yang tidak mempunyai tanggung jawab unik harus digabungkan ke pemilik tanggung jawab yang tepat atau dihapus dari runtime. Jangan mempertahankan komponen hanya karena sudah pernah dibuat atau karena tesnya lulus.
+Checklist V3 dibuat untuk menghasilkan keputusan final tentang **setiap tool, modul, generator, dan komponen runtime NLP-Chat**:
+
+- **DIPERLUKAN — PERTAHANKAN:** hanya jika komponen memiliki tanggung jawab unik yang memang dibutuhkan sistem.
+- **TUMPANG TINDIH — GABUNGKAN:** jika tugasnya sama dengan komponen lain; pilih satu pemilik dan pindahkan tanggung jawab ke sana.
+- **TIDAK DIPERLUKAN — HAPUS DARI RUNTIME:** jika tidak memiliki fungsi unik yang dibutuhkan atau seluruh pekerjaannya sudah ditangani pemilik lain.
+
+**Hasil akhir yang wajib:** daftar lengkap komponen dengan keputusan tegas, arsitektur akhir yang hanya mempertahankan tool yang diperlukan, dan penghapusan tool/logika yang tidak diperlukan atau tumpang tindih. Tidak boleh berhenti pada inventarisasi, audit, atau saran penyesuaian. Audit hanyalah cara untuk memperoleh bukti sebelum memutuskan; tujuan checklist ini adalah memutuskan dan melaksanakan penyederhanaan arsitektur.
+
+Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki tes, atau membutuhkan sedikit penyesuaian. Setiap komponen harus membuktikan bahwa tugasnya unik dan diperlukan.
 
 ## Larangan dan batas tetap
 
