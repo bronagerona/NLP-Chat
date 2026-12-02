@@ -559,3 +559,29 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 - Kegagalan CI antara selama migrasi telah diperbaiki; hanya hasil run terakhir yang dinyatakan sebagai verifikasi final.
 
 **Batas penyelesaian:** pekerjaan penggabungan Response Generator selesai. Ini tidak berarti seluruh Tahap 4 atau pemulihan V3 selesai; komponen lain yang masih berada dalam antrean tetap mengikuti keputusan dan urutan checklist.
+
+## Catatan pelaksanaan Tahap 4 — Pemuatan kamus satu kali oleh Chatbot (2 Desember 2026)
+
+**Status implementasi:** perubahan kode dan tes sudah dikirim ke branch `main`; verifikasi CI untuk commit tes sedang berjalan.
+
+### Perubahan yang dilakukan
+
+- `src/chatbot.py` tidak lagi mengimpor atau memanggil `main.muat_kamus()` saat inisialisasi.
+- Chatbot memanggil `muat_record_kamus()` tepat satu kali untuk memperoleh record kanonis.
+- Proyeksi lemma → POS untuk Morphological Analyzer dibuat dengan `proyeksi_lemma_pos(self.record_kamus)`, menggunakan record yang sama; tidak ada pembacaan ulang file JSON.
+- Bila kamus proyeksi disuntikkan oleh pemanggil, Chatbot tetap memuat record kanonis satu kali untuk Semantic Interpreter, tetapi tidak membuat proyeksi yang tidak diperlukan.
+- Ditambahkan tes Chatbot yang memverifikasi loader dipanggil tepat sekali, objek record yang sama disimpan, dan proyeksi lemma/POS sesuai record.
+- `main.py` dan kontrak Dictionary Loader v2 tidak diubah. `data/kamus.json` tidak diubah.
+
+### Bukti perubahan
+
+- `src/chatbot.py`: commit `52cb4f41f14d4a507137aaa7386ffb2b86169171`.
+- `tests/test_chatbot.py`: commit `84ba738134b0e7c3204e6c71ea985cc7dcd38b01`.
+
+### Verifikasi
+
+- Workflow **NLP-Chat checks** untuk commit `84ba738134b0e7c3204e6c71ea985cc7dcd38b01` sedang berjalan saat catatan ini ditulis; hasil akhir belum diklaim.
+- Tes baru mengunci jumlah pemanggilan loader menjadi tepat satu kali.
+- Kamus kanonis tetap tidak berubah.
+
+**Putusan:** perbaikan pemuatan ganda di inisialisasi Chatbot telah diterapkan. Status tugas baru boleh dinyatakan terverifikasi setelah workflow CI selesai dengan hasil sukses.
