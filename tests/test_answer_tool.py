@@ -1,0 +1,111 @@
+import unittest
+
+from src.answer_tool import bentuk_jawaban
+
+
+def pertanyaan(target="lokasi", predikat=None, pelaku=None):
+    return {
+        "status": "lengkap",
+        "makna": {
+            "jenis": "pertanyaan",
+            "target_pertanyaan": target,
+            "pelaku": pelaku or {"lemma": ["aku"], "kata": ["aku"]},
+            "predikat": {"lemma": predikat or ["duduk"]},
+            "objek": None,
+            "pelengkap": None,
+            "keterangan": [],
+        },
+    }
+
+
+def fakta(fact_id="f1", lokasi=("rumah",), predicate=("duduk",), subject=("aku",)):
+    return {
+        "fact_id": fact_id,
+        "proposition": {
+            "subject": {"lemma": list(subject), "kata": list(subject)},
+            "predicate": {"lemma": list(predicate)},
+            "adjuncts": [
+                {"relation": "lokasi", "value": {
+                    "lemma": list(lokasi), "kata": ["di", *lokasi]
+                }}
+            ],
+        },
+        "provenance": {"source": "conversation", "turn_id": 1},
+        "certainty": "asserted",
+    }
+
+
+class TestAnswerTool(unittest.TestCase):
+    def snapshot(self, frame=None, facts=None, text="Di mana aku duduk?"):
+        return {
+            "turn": {"text": text, "speaker": "user"},
+            "semantic_interpretation": frame or pertanyaan(),
+            "available_facts": facts if facts is not None else [fakta()],
+            "uncertainty": {},
+        }
+
+    def test_membentuk_proposisi_dari_fakta_yang_cocok(self):
+        hasil = bentuk_jawaban(self.snapshot())
+        self.assertEqual(hasil["status"], "jawaban_lengkap")
+        self.assertEqual(hasil["proposition"]["relasi"], "lokasi")
+        self.assertEqual(hasil["proposition"]["nilai"]["lemma"], ["rumah"])
+        self.assertEqual(hasil["evidence"][0]["fact_id"], "f1")
+        self.assertEqual(hasil["realization_status"], "menunggu_response_generator")
+
+    def test_variasi_redaksi_dengan_frame_setara_menghasilkan_proposisi_setara(self):
+        pertama = bentuk_jawaban(self.snapshot(text="Di mana aku duduk?"))
+        kedua = bentuk_jawaban(self.snapshot(text="Aku duduk di mana?"))
+        self.assertEqual(pertama["proposition"], kedua["proposition"])
+        self.assertEqual(pertama["evidence"], kedua["evidence"])
+
+    def test_urutan_adjunct_tidak_mengubah_pencocokan_relasi(self):
+        sumber = fakta()
+        sumber["proposition"]["adjuncts"].insert(
+            0, {"relation": "waktu", "value": {"lemma": ["kemarin"]}}
+        )
+        hasil = bentuk_jawaban(self.snapshot(facts=[sumber]))
+        self.assertEqual(hasil["status"], "jawaban_lengkap")
+        self.assertEqual(hasil["proposition"]["nilai"]["lemma"], ["rumah"])
+
+    def test_predikat_berbeda_tidak_dianggap_fakta_pendukung(self):
+        hasil = bentuk_jawaban(self.snapshot(facts=[fakta(predicate=("makan",))]))
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["proposition"])
+
+    def test_tanpa_fakta_tidak_mengarang_jawaban(self):
+        hasil = bentuk_jawaban(self.snapshot(facts=[]))
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["proposition"])
+        self.assertEqual(hasil["unknown_slots"], ["lokasi"])
+
+    def test_fakta_bertentangan_memerlukan_klarifikasi(self):
+        hasil = bentuk_jawaban(self.snapshot(facts=[
+            fakta("f1", lokasi=("rumah",)),
+            fakta("f2", lokasi=("kantor",)),
+        ]))
+        self.assertEqual(hasil["status"], "perlu_klarifikasi")
+        self.assertIsNone(hasil["proposition"])
+        self.assertEqual(
+            {item["fact_id"] for item in hasil["evidence"]}, {"f1", "f2"}
+        )
+
+    def test_predikat_unknown_tidak_ditebak_dari_fakta(self):
+        frame = pertanyaan()
+        frame["makna"]["predikat"] = None
+        hasil = bentuk_jawaban(self.snapshot(frame=frame))
+        self.assertEqual(hasil["status"], "belum_dipahami")
+        self.assertIsNone(hasil["proposition"])
+
+    def test_fakta_tanpa_provenance_ditolak(self):
+        sumber = fakta()
+        sumber["provenance"] = None
+        hasil = bentuk_jawaban(self.snapshot(facts=[sumber]))
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+
+    def test_input_snapshot_harus_mapping(self):
+        with self.assertRaises(TypeError):
+            bentuk_jawaban("bukan snapshot")
+
+
+if __name__ == "__main__":
+    unittest.main()
