@@ -375,6 +375,20 @@ class ChatbotPipelineTests(unittest.TestCase):
             Chatbot().kirim(None)
 
 
+    def test_pertanyaan_waktu_di_akhir_mengambil_fakta_percakapan(self):
+        bot = Chatbot()
+        pernyataan = bot.kirim("Aku datang besok.")
+        self.assertEqual(pernyataan["parser"], "cocok")
+        self.assertEqual(pernyataan["semantik"], "lengkap")
+
+        pertanyaan = bot.kirim("Aku datang kapan?")
+        self.assertEqual(pertanyaan["parser"], "cocok")
+        self.assertEqual(pertanyaan["semantik"], "lengkap")
+        self.assertEqual(pertanyaan["intent"], "pertanyaan")
+        self.assertEqual(pertanyaan["status"], "dihasilkan")
+        self.assertEqual(pertanyaan["respons"], "Besok.")
+        self.assertEqual(pertanyaan["jawaban"]["proposition"]["relasi"], "waktu")
+
     def test_pertanyaan_pelengkap_mengambil_fakta_percakapan(self):
         bot = Chatbot()
         pernyataan = bot.kirim("Aku ingin makan.")
