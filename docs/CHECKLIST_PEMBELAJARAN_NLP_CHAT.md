@@ -204,7 +204,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pekerjaan aktif berikutnya: AT-09 — bentuk berimbuhan yang didukung Morphological Analyzer.**
+**Pekerjaan aktif berikutnya: AT-12 — penyelesaian pronomina dan rujukan peserta.** Selain itu, retest interaktif atas perbaikan Parser untuk keterangan kuantitas numeralia masih menunggu.
 
 AT-01 sampai AT-07 telah dinilai untuk pola yang tercatat. Jangan mengulangnya tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas.
 
