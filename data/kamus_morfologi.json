@@ -3275,6 +3275,416 @@
           "pola": "ber-"
         }
       ]
+    },
+    {
+      "lemma": "potong",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "memotong",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dipotong",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "potongan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pemotong",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pemotongan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terpotong",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "memotongkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "pinjam",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "meminjam",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dipinjam",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "pinjaman",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "peminjam",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "peminjaman",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "meminjami",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dipinjami",
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      ]
+    },
+    {
+      "lemma": "antar",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengantar",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "diantar",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "antaran",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pengantar",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pengantaran",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "mengantarkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diantarkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "jemput",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menjemput",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dijemput",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "jemputan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penjemput",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "penjemputan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "menjemputkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dijemputkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "kunjung",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berkunjung",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "mengunjungi",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dikunjungi",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "kunjungan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pengunjung",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pengunjungan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "mengunjunginya",
+          "pos": "verba",
+          "pola": "me-i-nya"
+        }
+      ]
+    },
+    {
+      "lemma": "rawat",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "merawat",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dirawat",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "perawatan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "perawat",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "terawat",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "merawati",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dirawati",
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      ]
+    },
+    {
+      "lemma": "jaga",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menjaga",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dijaga",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "penjaga",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "penjagaan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terjaga",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "menjagai",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "dijagai",
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      ]
+    },
+    {
+      "lemma": "hitung",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menghitung",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dihitung",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "hitungan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penghitung",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "penghitungan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "perhitungan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "terhitung",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "harap",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "berharap",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "mengharapkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diharapkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "harapan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pengharapan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "pengharap",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "harapannya",
+          "pos": "nomina",
+          "pola": "-an-nya"
+        }
+      ]
+    },
+    {
+      "lemma": "gosok",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menggosok",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "digosok",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "gosokan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penggosok",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "penggosokan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "tergosok",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "menggosokkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        }
+      ]
     }
   ]
 }
