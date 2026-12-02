@@ -275,6 +275,14 @@ def _parse_majemuk(items, tanda_akhir):
         kanan = items[posisi + 1:]
         hubungan = {"dan": "penambahan", "atau": "pilihan", "tetapi": "pertentangan"}[kata_hubung]
         jenis = "majemuk_setara"
+    elif kata_hubung in {"lalu", "kemudian"}:
+        # Konjungsi urutan menghubungkan dua klausa yang terjadi berurutan.
+        if len(koma) > 1 or (koma and koma[0] != posisi - 1):
+            return _hasil("sebagian", alasan="Koma pada kalimat berurutan harus berada tepat sebelum konjungsi.")
+        kiri = items[:posisi]
+        kanan = items[posisi + 1:]
+        hubungan = "urutan_waktu"
+        jenis = "majemuk_setara"
     elif kata_hubung == "karena" and posisi > 0:
         # Pada cakupan awal, koma opsional hanya diizinkan sebelum karena.
         if len(koma) > 1 or (koma and koma[0] != posisi - 1):
