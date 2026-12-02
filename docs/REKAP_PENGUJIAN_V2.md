@@ -1834,3 +1834,26 @@ Bagian ini menetapkan kebijakan perilaku dan keluaran yang diperlukan; belum men
 
 **Status 8.6.8.1: selesai dan CI hijau.**
 
+
+
+## Realisasi proposisi jawaban pada Response Generator — 8.6.8.2 (2026-12-02)
+
+### Implementasi
+- `src/response_generator.py` menambahkan fungsi publik `realisasikan_jawaban(hasil_jawaban)` sebagai jalur realisasi terpisah dari `buat_respons()`.
+- Fungsi menerima hasil Answer Tool secara eksplisit, memeriksa status, proposisi bertipe `jawaban`, nilai proposisi, dan evidence.
+- Untuk status `jawaban_lengkap` dengan nilai yang dapat direalisasikan, fungsi membentuk frasa dari nilai tersebut dan mengembalikan status `dihasilkan`, fungsi ujaran `jawaban`, proposisi, serta evidence.
+- Status selain `jawaban_lengkap` dikembalikan sebagai metadata tanpa ujaran karakter. Proposisi lengkap yang strukturnya tidak valid ditolak; nilai kosong/tidak didukung menghasilkan `gagal_realisasi` sambil mempertahankan proposisi dan evidence.
+- Jalur lama Response Generator tetap dipertahankan. Fungsi baru belum dipanggil oleh Chatbot dan belum mengubah routing percakapan.
+- Tidak ada KB/Retrieval, template dialog, bank ujaran, atau pemetaan intent→kalimat yang ditambahkan. Kamus tidak diubah.
+
+### Pengujian dan bukti
+- Lima tes khusus realisasi jawaban ditambahkan pada `tests/test_response_generator.py`, mencakup realisasi nilai, preservasi evidence/proposisi, status non-jawaban, validasi proposisi, dan kegagalan realisasi untuk nilai yang tidak dapat dinyatakan.
+- Commit implementasi: `e52b21a8dee91acdea31866b081edbaee9144843`; GitHub Actions run [46785982680](https://github.com/bronagerona/NLP-Chat/actions/runs/46785982680) completed/success.
+- Commit tes: `69b0b8f1400b4b093a89c2a3bc6431e736765763`; GitHub Actions run [46786011851](https://github.com/bronagerona/NLP-Chat/actions/runs/46786011851) completed/success.
+
+### Batas yang belum dibuktikan
+- Realisasi saat ini membentuk frasa langsung dari nilai proposisi; belum membuktikan konstruksi kalimat alami yang fleksibel untuk semua relasi semantik, urutan unsur, atau bentuk gramatikal.
+- Belum ada integrasi pemanggilan Answer Tool→Response Generator pada jalur Chatbot. Karena itu, belum ada bukti jawaban faktual lintas giliran yang tampil sebagai percakapan end-to-end.
+- CI hijau membuktikan tes otomatis yang tersedia lulus, bukan bahwa kualitas dialog alami sudah tercapai.
+
+**Status 8.6.8.2: selesai pada lingkup fungsi realisasi proposisi dan tes unit. 8.6.8.3 masih menjadi pekerjaan berikutnya; induk 8.6.8 belum selesai.**
