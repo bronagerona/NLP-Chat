@@ -10,7 +10,8 @@
           "imbuhan": [
             "meN-"
           ],
-          "pos": "verba"
+          "pos": "verba",
+          "catatan_morfologis": "Prefiks meN- mengalami penyesuaian bentuk menjadi meny- di depan dasar nyanyi."
         },
         {
           "bentuk": "menyanyikan",
@@ -18,7 +19,8 @@
             "meN-",
             "-kan"
           ],
-          "pos": "verba"
+          "pos": "verba",
+          "catatan_morfologis": "Prefiks meN- mengalami penyesuaian menjadi meny-; sufiks -kan melekat pada dasar."
         },
         {
           "bentuk": "bernyanyi",
@@ -330,17 +332,19 @@
         {
           "bentuk": "pelajaran",
           "imbuhan": [
-            "peN-",
+            "pe-",
             "-an"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "Bentuk khusus dari dasar ajar dengan konfiks pe-...-an; bentuk permukaan mengalami perubahan menjadi pelajaran."
         },
         {
           "bentuk": "belajar",
           "imbuhan": [
             "ber-"
           ],
-          "pos": "verba"
+          "pos": "verba",
+          "catatan_morfologis": "Bentuk khusus/terbentuk secara tidak teratur dari dasar ajar dengan prefiks ber-; bentuk permukaan tidak menjadi berajar."
         }
       ]
     },
@@ -392,17 +396,19 @@
         {
           "bentuk": "pekerja",
           "imbuhan": [
-            "peN-"
+            "pe-"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "Menggunakan prefiks pe- pada dasar kerja; jangan disamakan dengan peng- pada pengerjaan."
         },
         {
           "bentuk": "pekerjaan",
           "imbuhan": [
-            "peN-",
+            "pe-",
             "-an"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "Menggunakan konfiks pe-...-an pada dasar kerja."
         },
         {
           "bentuk": "mengerjakan",
@@ -426,7 +432,8 @@
             "peN-",
             "-an"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "Menggunakan konfiks peN-...-an; bentuk permukaan mengalami penyesuaian morfofonemik."
         }
       ]
     }
