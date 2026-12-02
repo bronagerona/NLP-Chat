@@ -139,6 +139,17 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [x] Pada rangkaian topik yang diuji, fakta dari peristiwa berbeda tidak tercampur; pertanyaan tanpa kecocokan dijawab dengan abstensi.
   - Bukti interaktif Termux 2026-12-02: dalam satu sesi, fakta “Aku datang besok”, “Aku minum nasi”, dan “Aku baca buku” masing-masing dapat dijawab setelah beberapa giliran. Kelulusan dibatasi pada rangkaian fakta dan subjek “aku” yang diuji. Kegagalan rujukan “kalian” dan “engkau” dicatat untuk AT-12.
 
+### Bukti tambahan Parser — variasi subjek dengan keterangan numeralia
+
+- [x] `aku makan banyak`
+- [x] `aku makan sedikit`
+- [x] `kalian makan banyak`
+- [x] `ia makan sedikit`
+- [x] `engkau makan banyak`
+- [x] `mereka makan sedikit`
+- Bukti: retest interaktif Termux 2026-12-02; keenam kalimat deklaratif berhasil direalisasikan.
+- Batas: hasil ini menguji pengenalan/realisasi deklaratif, bukan resolusi referen untuk pertanyaan lanjutan atau seluruh cakupan POS dan konstruksi.
+
 - [ ] **AT-12 — Menyelesaikan pronomina yang referennya sudah terikat.**
   - Kriteria lulus:
     - [ ] Pronomina merujuk pada entitas/lawan bicara yang benar sesuai konteks.
