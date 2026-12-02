@@ -84,6 +84,32 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
         self.assertEqual(hasil_awal, hasil_ubah)
         self.assertNotIn("tunggal", kamus_ubah)
 
+    def test_validasi_menerima_peta_turunan_dengan_pos_mandiri(self):
+        data = {
+            "entries": [{
+                "lemma": "makan",
+                "pos": "verba",
+                "makna": "Arti.",
+                "turunan": {"memakan": "verba", "makanan": "nomina"},
+            }]
+        }
+        records = validasi_data_kamus(data)
+        self.assertEqual(records["makan"]["turunan"]["makanan"], "nomina")
+        self.assertEqual(proyeksi_lemma_pos(records), {"makan": "verba"})
+
+    def test_menolak_turunan_bertabrakan_dengan_lemma_atau_pos_tidak_valid(self):
+        data = {
+            "entries": [
+                {"lemma": "makan", "pos": "verba", "makna": "Arti.", "turunan": {"minum": "verba"}},
+                {"lemma": "minum", "pos": "verba", "makna": "Arti.", "turunan": {}},
+            ]
+        }
+        with self.assertRaisesRegex(KesalahanKamusKanonis, "bertabrakan"):
+            validasi_data_kamus(data)
+        data["entries"][0]["turunan"] = {"memakan": "kata_benda"}
+        with self.assertRaises(KesalahanKamusKanonis):
+            validasi_data_kamus(data)
+
     def test_record_dapat_diambil_berdasarkan_lemma(self):
         records = validasi_data_kamus(self.data)
         self.assertEqual(ambil_record_lemma(records, "makan")["pos"], "verba")
