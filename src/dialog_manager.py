@@ -90,9 +90,14 @@ def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran, speaker_id):
                 and isinstance(speaker_id, str)
                 and bool(speaker_id.strip())
             )
+            terikat_peserta = (
+                isinstance(peran.get("participant_id"), str)
+                and bool(peran["participant_id"].strip())
+            )
             if (
                 peran.get("status_rujukan") != "terselesaikan_dari_konteks"
                 and not deiktis_pembicara
+                and not terikat_peserta
             ):
                 return None
     adjuncts = []
@@ -121,7 +126,44 @@ def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran, speaker_id):
     }
 
 
-def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="pengguna"):
+def _validasi_fakta_karakter(fakta_karakter):
+    """Validasi fakta eksternal yang disuplai pemanggil untuk giliran saat ini."""
+    if fakta_karakter is None:
+        return []
+    if not isinstance(fakta_karakter, list):
+        raise TypeError("fakta_karakter harus berupa list atau None.")
+    hasil = []
+    ids = set()
+    for indeks, fakta in enumerate(fakta_karakter):
+        if not isinstance(fakta, Mapping):
+            raise TypeError("Setiap fakta karakter harus berupa mapping.")
+        fact_id = fakta.get("fact_id")
+        proposition = fakta.get("proposition")
+        provenance = fakta.get("provenance")
+        certainty = fakta.get("certainty")
+        if not isinstance(fact_id, str) or not fact_id.strip():
+            raise ValueError("Setiap fakta karakter wajib memiliki fact_id.")
+        if fact_id in ids:
+            raise ValueError("fact_id fakta karakter tidak boleh duplikat.")
+        if not isinstance(proposition, Mapping):
+            raise ValueError("Setiap fakta karakter wajib memiliki proposition.")
+        if (
+            not isinstance(provenance, Mapping)
+            or not isinstance(provenance.get("source"), str)
+            or not provenance["source"].strip()
+        ):
+            raise ValueError("Fakta karakter wajib memiliki provenance.source.")
+        if not isinstance(certainty, str) or not certainty.strip():
+            raise ValueError("Setiap fakta karakter wajib memiliki certainty.")
+        ids.add(fact_id)
+        hasil.append(deepcopy(dict(fakta)))
+    return hasil
+
+
+def kelola_dialog(
+    konteks, teks, hasil_semantik=None, intent=None, speaker_id="pengguna",
+    addressee_id=None, fakta_karakter=None,
+):
     """Perbarui konteks dari satu giliran dan tautkan rujukan yang jelas.
 
     Fungsi ini tidak menghasilkan kalimat balasan dan tidak menebak referen.
@@ -132,6 +174,13 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="p
         raise TypeError("Teks giliran harus berupa string.")
     if not isinstance(speaker_id, str) or not speaker_id.strip():
         raise ValueError("Identitas pembicara harus berupa string non-kosong.")
+    if addressee_id is not None and (
+        not isinstance(addressee_id, str) or not addressee_id.strip()
+    ):
+        raise ValueError("Identitas lawan bicara harus berupa string non-kosong atau None.")
+    if addressee_id == speaker_id:
+        raise ValueError("Identitas pembicara dan lawan bicara harus berbeda.")
+    fakta_eksternal = _validasi_fakta_karakter(fakta_karakter)
     _validasi(konteks, hasil_semantik, intent)
 
     baru = konteks_baru()
@@ -147,6 +196,18 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="p
     nomor = baru["giliran"] + 1
     makna = _salin_makna(hasil_semantik.get("makna") if hasil_semantik else None)
     status_semantik = hasil_semantik.get("status") if hasil_semantik else None
+    if isinstance(makna, dict):
+        for nama in ("pelaku", "objek", "pelengkap"):
+            peran = makna.get(nama)
+            if not isinstance(peran, dict) or peran.get("jenis") != "rujukan_pronominal":
+                continue
+            lemmas = peran.get("lemma", [])
+            if lemmas in (["aku"], ["saya"]):
+                peran["participant_id"] = speaker_id
+                peran["status_rujukan"] = "terselesaikan_dari_identitas"
+            elif lemmas in (["kamu"], ["anda"]) and addressee_id is not None:
+                peran["participant_id"] = addressee_id
+                peran["status_rujukan"] = "terselesaikan_dari_identitas"
     rujukan_diselesaikan = []
     predikat_sekarang = makna.get("predikat") if isinstance(makna, Mapping) else None
     ada_predikat_sekarang = (
@@ -179,7 +240,11 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="p
         peran_pronominal = [
             (nama, peran)
             for nama, peran in (("pelaku", pelaku), ("objek", objek))
-            if isinstance(peran, Mapping) and peran.get("jenis") == "rujukan_pronominal"
+            if (
+                isinstance(peran, Mapping)
+                and peran.get("jenis") == "rujukan_pronominal"
+                and not peran.get("participant_id")
+            )
         ]
 
         # Hanya satu pronomina per giliran yang boleh memakai satu kandidat
@@ -235,6 +300,8 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="p
         "teks": teks,
         "intent": intent,
         "status_semantik": status_semantik,
+        "speaker_id": speaker_id,
+        "addressee_id": addressee_id,
     }
     baru["riwayat"].append(entri)
     baru["riwayat"] = baru["riwayat"][-_BATAS_RIWAYAT:]
@@ -258,6 +325,12 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="p
     else:
         status_dialog = "konteks_diperbarui"
 
+    fakta_tersedia = deepcopy(baru["fakta"])
+    id_fakta_percakapan = {fakta.get("fact_id") for fakta in fakta_tersedia}
+    if any(fakta["fact_id"] in id_fakta_percakapan for fakta in fakta_eksternal):
+        raise ValueError("fact_id fakta eksternal tidak boleh bertabrakan dengan fakta percakapan.")
+    fakta_tersedia.extend(fakta_eksternal)
+
     return {
         "konteks": baru,
         "giliran": nomor,
@@ -266,5 +339,5 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="p
         "rujukan_diselesaikan": rujukan_diselesaikan,
         "topik_aktif": baru["topik_aktif"],
         "konteks_terkait": konteks_terkait,
-        "fakta_tersedia": deepcopy(baru["fakta"]),
+        "fakta_tersedia": fakta_tersedia,
     }
