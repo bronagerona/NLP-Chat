@@ -1227,6 +1227,28 @@ Setiap batch hanya boleh mengubah field `makna` untuk rentang yang sedang dikerj
 - Dokumen: [SKENARIO_UJI_TERMUX_V2.md](SKENARIO_UJI_TERMUX_V2.md). Ini rancangan skenario, bukan bukti hasil uji percakapan interaktif.
 - Tidak ada perubahan runtime, kamus (550 lemma/12 POS), KB/Retrieval, atau komponen game.
 
+## Evaluasi hasil uji Termux dan audit awal jalur respons — 8.3.1 (2026-12-02)
+
+Tambahan keluaran interaktif yang dilaporkan pengguna:
+- `Tolong baca buku!` → `tolong baca buku.` — teks perintah hanya dipantulkan; belum ada tanggapan atau jawaban alami.
+- Pada pengujian lanjutan, `Aku duduk di rumah.` → `Saya menangkap informasi berikut: Buku duduk di rumah.` — subjek berubah dari `Aku` menjadi `Buku`, menunjukkan kesalahan pada hasil pemahaman/realisasi yang perlu dilokalisasi. Ini berbeda dari keluaran sebelumnya untuk kalimat yang sama, yang mempertahankan `Aku`; kedua hasil dicatat apa adanya.
+- `Di mana aku duduk?` → `Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan lokasi terkait duduk; jawabannya tidak dapat dipastikan dari konteks saat ini.` — sistem tidak memakai fakta lokasi dari giliran sebelumnya untuk menjawab.
+
+Audit baca-saja awal terhadap `src/chatbot.py`, `src/response_generator.py`, `src/dialog_manager.py`, dan `src/semantic_interpreter.py`:
+- `Chatbot.kirim` mengalirkan hasil Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → Response Generator; keluaran publik hanya memuat respons, status, intent/fungsi ujaran, status Parser/semantik, dan nomor giliran. Frame lengkap serta alasan tiap lapisan tidak diekspos pada hasil publik.
+- `Response Generator._bentuk_isi` saat ini merealisasikan pernyataan sebagai konfirmasi seperti “Saya menangkap informasi berikut: …”, bukan membentuk tanggapan karakter terhadap isi pernyataan.
+- Cabang pertanyaan membentuk abstention “Informasi untuk menjawabnya belum tersedia…”; tidak ada langkah memilih fakta jawaban dari riwayat atau sumber fakta karakter/dunia.
+- `Dialog Manager` menyimpan riwayat teks dan status semantik, serta konteks topik/referen terbatas. `konteks_terkait` untuk pertanyaan eliptis hanya membawa topik dan pelaku; tidak menyediakan fakta predikat/keterangan sebelumnya sebagai basis jawaban. Karena itu, lokasi `di rumah` tidak tersedia bagi generator sebagai fakta jawaban melalui kontrak yang terlihat di kode ini.
+- Cabang perintah merealisasikan ulang klausa dari frame semantik; hasil Termux `tolong baca buku.` konsisten dengan pemantulan bentuk perintah, bukan jawaban atau tindak lanjut karakter.
+- Klarifikasi dan abstention memang merupakan jalur eksplisit generator. Sapaan memiliki jalur khusus yang membentuk teks dari bukti sapaan. Fragmen sosial menghasilkan respons null.
+- Ini temuan awal dari pembacaan kode, bukan penetapan akar kesalahan perubahan `Aku` menjadi `Buku`; untuk itu masih diperlukan penelusuran keluaran Tokenizer/Lexical/Morphology/Parser pada input terkait.
+- Tidak ada kode, kamus, KB/Retrieval, atau game yang diubah.
+
+Penilaian:
+- 8.3.1: **GAGAL untuk kemampuan percakapan alami yang diharapkan; checklist tetap belum dicentang.** Hasil interaktif menunjukkan mirroring, konfirmasi analisis, klarifikasi, abstention, kesalahan pengenalan, dan kegagalan penggunaan konteks.
+- Audit jalur respons: **temuan awal**, belum audit lengkap seluruh cabang dan tes. Tahap berikutnya adalah menelusuri contoh konkret melalui hasil tiap lapisan dan tes terkait sebelum merancang perubahan.
+- Batas: bukti Termux berasal dari keluaran yang dilaporkan pengguna; metadata perangkat/Python/CI dan status internal per lapisan belum lengkap.
+
 ## Kondisi dan kriteria penilaian skenario Termux — 8.1.2 (2026-12-02)
 
 - Untuk 10 skenario TERMUX-01–10 ditetapkan kondisi awal, tujuan uji, observasi lulus, dan indikator gagal.
