@@ -366,3 +366,12 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_yang_dikenali_sebagai_penanda_struktural_tanpa_menambah_kamus(self):
+        hasil = analisis_token_morfologi("yang", self.kamus)
+        self.assertNotIn("yang", self.kamus)
+        self.assertIsNone(hasil["lemma"])
+        self.assertEqual(hasil["pos"], "partikel")
+        self.assertEqual(hasil["status"], "ditemukan")
+        self.assertEqual(hasil["jenis"], "penanda_struktural")
