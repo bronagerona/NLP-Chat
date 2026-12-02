@@ -139,3 +139,49 @@ Jumlah tambahan: 36 bentuk turunan. Bentuk yang tidak jelas atau tidak lazim tid
 
 Perubahan kamus: commit `ac5acc809a74cd4ed40cf13d89a2f800df84eb15`.
 
+## Penyelesaian turunan lemma kosong — batch 2
+
+Batch kedua melengkapi 25 lemma dengan 28 bentuk turunan yang lazim dan dapat dipertanggungjawabkan.
+
+- `antara`: `perantara`, `perantaraan`, `mengantarai`, `diantarai`.
+- `sekali`: `sekali-kali`.
+- `sering`: `sering-sering`.
+- `kadang`: `kadang-kadang`.
+- `dulu`: `dulu-dulu`.
+- `perlahan`: `perlahan-lahan`.
+- `lagi`: `lagi-lagi`.
+- `kapan`: `kapan-kapan`.
+- `pertama`: `pertama-tama`.
+- `adik`: `adik-adik`.
+- `kakak`: `kakak-kakak`.
+- `kampus`: `kampus-kampus`.
+- `sungai`: `sungai-sungai`.
+- `barang`: `barang-barang`.
+- `meja`: `meja-meja`.
+- `bola`: `bola-bola`.
+- `pensil`: `pensil-pensil`.
+- `pulpen`: `pulpen-pulpen`.
+- `tas`: `tas-tas`.
+- `garpu`: `garpu-garpu`.
+- `pisau`: `pisau-pisau`.
+- `bus`: `bus-bus`.
+- `dapur`: `dapur-dapur`.
+- `mama`: `mama-mama`.
+- `papa`: `papa-papa`.
+
+Bentuk reduplikasi menggunakan label pola internal `ulang`. Tidak ada lemma inti yang ditambahkan atau diubah.
+
+### Validasi setelah batch 2
+
+- Jumlah lemma inti: 551.
+- Lemma dengan turunan: 412.
+- Lemma tanpa turunan: 139.
+- Jumlah bentuk turunan: 1793.
+- Duplikasi lemma inti: 0.
+- Duplikasi bentuk turunan: 0.
+- Benturan dengan lemma inti: 0.
+- Turunan tanpa POS/pola: 0.
+- Entri inti tidak lengkap: 0.
+
+Perubahan kamus: commit `4b3c66f980043b988515808a3c884b7a18143533`.
+
