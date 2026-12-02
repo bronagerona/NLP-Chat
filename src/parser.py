@@ -4,6 +4,7 @@ from collections.abc import Mapping, Sequence
 
 
 _NEGATOR_VERBAL = {"tidak", "tak", "belum"}
+_PENANDA_ASPEK = {"sedang", "sudah", "masih", "pernah"}
 _VERBA_TRANSITIF_DASAR = {
     "baca", "bawa", "lihat", "dengar", "tulis", "beli", "jual",
     "bayar", "beri", "ambil", "taruh", "buka", "tutup", "cari",
@@ -427,6 +428,32 @@ def _parse_pertanyaan_objek_depan(items, pertanyaan):
     return _hasil("cocok", "O-S-P", unsur, jenis="pertanyaan_objek")
 
 
+def _parse_pertanyaan_predikat(items, pertanyaan):
+    """Kenali pertanyaan predikat setelah penanda aspek: S + aspek + apa."""
+    if not pertanyaan or len(items) < 3:
+        return None
+    subjek = _frasa_nominal(items, 0)
+    if subjek is None:
+        return None
+    akhir_s, bagian_s = subjek
+    awal_p = akhir_s
+    while (
+        akhir_s < len(items)
+        and _pos(items[akhir_s]) == "adverbia"
+        and _lemma(items[akhir_s]) in _PENANDA_ASPEK
+    ):
+        akhir_s += 1
+    if akhir_s == awal_p or akhir_s + 1 != len(items):
+        return None
+    if _lemma(items[akhir_s]) != "apa" or _pos(items[akhir_s]) != "tanya":
+        return None
+    unsur = [
+        _unsur("S", bagian_s),
+        _unsur("P", items[awal_p:]),
+    ]
+    return _hasil("cocok", "S-P", unsur, jenis="pertanyaan_predikat")
+
+
 def _parse_pertanyaan_depan(items):
     """Kenali kata/frasa tanya awal yang diikuti klausa sederhana S-P."""
     if len(items) < 2:
@@ -567,6 +594,11 @@ def parse(hasil_morfologi):
     if pertanyaan_objek_depan is not None:
         return pertanyaan_objek_depan
 
+    # Pertanyaan predikat dengan penanda aspek setelah subjek: S + aspek + apa.
+    pertanyaan_predikat = _parse_pertanyaan_predikat(items, pertanyaan)
+    if pertanyaan_predikat is not None:
+        return pertanyaan_predikat
+
     # Pertanyaan dengan kata/frasa tanya di awal dan klausa sederhana S-P.
     pertanyaan_depan = _parse_pertanyaan_depan(items) if pertanyaan else None
     if pertanyaan_depan is not None:
@@ -628,12 +660,17 @@ def parse(hasil_morfologi):
     if indeks >= len(items):
         return _hasil("sebagian", unsur=unsur, alasan="Predikat tidak ditemukan.")
 
-    # Negator verbal/adjektival merupakan bagian dari unsur P.
+    # Negasi dan penanda aspek sebelum verba merupakan bagian dari unsur P.
+    # Penanda aspek dikenali dari kelas/fungsi gramatikalnya, bukan dari dialog.
     awal_p = indeks
-    if _lemma(items[indeks]) in _NEGATOR_VERBAL and _pos(items[indeks]) == "adverbia":
+    while (
+        indeks < len(items)
+        and _pos(items[indeks]) == "adverbia"
+        and _lemma(items[indeks]) in (_NEGATOR_VERBAL | _PENANDA_ASPEK)
+    ):
         indeks += 1
-        if indeks >= len(items):
-            return _hasil("sebagian", unsur=unsur, alasan="Predikat setelah negator tidak ditemukan.")
+    if indeks >= len(items):
+        return _hasil("sebagian", unsur=unsur, alasan="Predikat setelah penanda negasi/aspek tidak ditemukan.")
 
     predikat = items[indeks]
     if _pos(predikat) not in {"verba", "adjektiva"} or _lemma(predikat) is None:
