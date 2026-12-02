@@ -2,7 +2,9 @@
 
 Tanggal: 3 Desember 2026
 
-## Hasil perbaikan
+## Hasil perbaikan awal
+
+Angka pada tabel berikut adalah snapshot setelah koreksi awal commit `02fa58bca57254db0de2ce95d4144db547d2057f`, sebelum penambahan turunan batch berikutnya. Angka terbaru tercatat pada bagian audit lanjutan di bawah.
 
 Kamus diperbaiki pada commit `02fa58bca57254db0de2ce95d4144db547d2057f`.
 
