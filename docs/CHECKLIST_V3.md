@@ -169,3 +169,14 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 5. Jika bukti belum cukup, nyatakan bagian spesifik yang belum diketahui dan lakukan pemeriksaan terbatas untuk menutup celah itu.
 6. Setelah satu sub-tahap selesai, laporkan hasil, bukti, status CI bila relevan, dan satu pekerjaan berikutnya. Lalu berhenti menunggu persetujuan untuk lanjut.
 7. Jangan menandai checklist selesai hanya karena dokumentasi diperbarui atau CI dokumentasi hijau.
+
+
+**Catatan penelusuran sub-tahap 1.2 — Parser, Semantic Interpreter, dan Semantic Frame v2 (branch `main`):**
+
+- `src/chatbot.py` mengimpor dan memanggil `parse_teks()` dari Parser, lalu meneruskan hasilnya ke `interpretasi_semantik()`. Ini membuktikan Parser dan Semantic Interpreter berada di jalur runtime utama.
+- Parser memasok struktur sintaksis dan metadata klausa; Semantic Interpreter mengubah hasil itu menjadi makna percakapan yang dipakai Chatbot dan Answer Tool.
+- `src/semantic_frame_v2.py::interpretasi_frame_v2()` adalah adapter tambahan dari kontrak Parser v1. Ia menghasilkan skema frame v2 dengan mention, kandidat/peran semantik yang belum ditentukan, relasi klausa, polaritas, negasi, modalitas, dan ketidakpastian.
+- Tidak ditemukan pemanggilan `interpretasi_frame_v2()` pada `src/chatbot.py`; pipeline utama hanya memakai Semantic Interpreter. Pencarian kode GitHub untuk nama fungsi/modul tidak menghasilkan hasil, sehingga kesimpulan pemakaian runtime dibatasi pada jalur yang diperiksa.
+- `tests/test_semantic_frame_v2.py` menguji adapter v2 secara langsung; `tests/test_semantic_interpreter.py` menguji interpretasi legacy yang benar-benar dipakai runtime. Keduanya punya kontrak keluaran berbeda. Tes v2 membuktikan fitur tambahan seperti relasi klausa, metadata klausa, negasi/modalitas eksplisit, dan uncertainty, tetapi keberadaan tes bukan bukti bahwa adapter harus berada di runtime.
+- **Putusan sementara:** Parser dipertahankan sebagai pemilik analisis sintaksis; Semantic Interpreter dipertahankan sebagai pemilik representasi makna runtime. Semantic Frame v2 **dikeluarkan dari jalur runtime utama untuk saat ini** dan tidak boleh menjadi lapisan interpretasi kedua. File/tes v2 belum dihapus sebelum audit cakupan seluruh repository dan keputusan Tahap 2.
+- Belum ada perubahan kode runtime dan belum ada penghapusan file. Sub-tahap 1.2 tetap terbuka sampai seluruh komponen dan titik pemanggilannya selesai ditelusuri.
