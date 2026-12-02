@@ -375,6 +375,33 @@ class ChatbotPipelineTests(unittest.TestCase):
             Chatbot().kirim(None)
 
 
+    def test_pertanyaan_pelengkap_mengambil_fakta_percakapan(self):
+        bot = Chatbot()
+        pernyataan = bot.kirim("Aku ingin makan.")
+        self.assertEqual(pernyataan["parser"], "cocok")
+        self.assertEqual(pernyataan["semantik"], "lengkap")
+        self.assertEqual(pernyataan["jawaban"]["status"], "bukan_pertanyaan")
+        self.assertEqual(
+            bot.konteks["fakta"][0]["proposition"]["complement"]["lemma"],
+            ["makan"],
+        )
+
+        pertanyaan = bot.kirim("Aku ingin apa?")
+        self.assertEqual(pertanyaan["parser"], "cocok")
+        self.assertEqual(pertanyaan["semantik"], "lengkap")
+        self.assertEqual(pertanyaan["intent"], "pertanyaan")
+        self.assertEqual(pertanyaan["status"], "dihasilkan")
+        self.assertEqual(pertanyaan["respons"], "Makan.")
+        self.assertEqual(pertanyaan["jawaban"]["proposition"]["relasi"], "pelengkap")
+        self.assertEqual(pertanyaan["jawaban"]["evidence"][0]["fact_id"], "turn-1")
+
+        bot.reset()
+        tanpa_fakta = bot.kirim("Aku ingin apa?")
+        self.assertEqual(tanpa_fakta["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(tanpa_fakta["jawaban"]["proposition"])
+        self.assertEqual(tanpa_fakta["jawaban"]["evidence"], [])
+
+ 
 class ChatInterfaceTests(unittest.TestCase):
     def test_antarmuka_menerima_beberapa_pesan_dan_keluar(self):
         masukan = iter(["Halo", "Terima kasih", "keluar"])
