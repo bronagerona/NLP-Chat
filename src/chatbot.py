@@ -65,7 +65,10 @@ class Chatbot:
             "turn": {
                 "text": teks, "speaker": speaker, "addressee": addressee_id,
             },
-            "semantic_interpretation": hasil_semantik,
+            "semantic_interpretation": {
+                **hasil_semantik,
+                "makna": hasil_dialog["makna"],
+            },
             "available_facts": hasil_dialog["fakta_tersedia"],
             "dialog_context": hasil_dialog,
         }
