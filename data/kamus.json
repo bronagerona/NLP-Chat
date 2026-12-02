@@ -9221,10 +9221,6 @@
         "dilagukan": {
           "pos": "verba",
           "pola": "di-kan"
-        },
-        "laguan": {
-          "pos": "nomina",
-          "pola": "-an"
         }
       }
     },
@@ -9304,10 +9300,6 @@
         "berbaju": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "membajui": {
-          "pos": "verba",
-          "pola": "me-i"
         },
         "baju-bajuan": {
           "pos": "nomina",
@@ -9404,12 +9396,7 @@
       "lemma": "pisau",
       "pos": "nomina",
       "makna": "Alat pemotong yang memiliki bilah tajam.",
-      "turunan": {
-        "berpisau": {
-          "pos": "verba",
-          "pola": "ber-"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "komputer",
@@ -9450,10 +9437,6 @@
         "penelepon": {
           "pos": "nomina",
           "pola": "peng-"
-        },
-        "peneleponan": {
-          "pos": "nomina",
-          "pola": "peng-an"
         },
         "perteleponan": {
           "pos": "nomina",
@@ -9518,10 +9501,6 @@
       "pos": "nomina",
       "makna": "Kendaraan yang berjalan di atas rel untuk mengangkut penumpang atau barang.",
       "turunan": {
-        "berkereta": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "perkeretaapian": {
           "pos": "nomina",
           "pola": "per-an"
@@ -9563,10 +9542,6 @@
       "pos": "nomina",
       "makna": "Ruang atau tempat yang digunakan untuk menyiapkan dan memasak makanan.",
       "turunan": {
-        "berdapur": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "perdapuran": {
           "pos": "nomina",
           "pola": "per-an"
@@ -9706,10 +9681,6 @@
         "beterbangan": {
           "pos": "verba",
           "pola": "ber-an"
-        },
-        "terbang-terbang": {
-          "pos": "verba",
-          "pola": "ulang"
         }
       }
     },
