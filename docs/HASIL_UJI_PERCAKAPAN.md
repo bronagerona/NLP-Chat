@@ -215,6 +215,50 @@ AT-04 dinyatakan lulus untuk pola “Ibu makan.” → “Ibu sedang apa?” ber
 
 ---
 
+## Uji P-004 — Pertanyaan lokasi dan variasi penulisan “di mana/dimana”
+
+**Tanggal:** 2026-12-02  
+**Fokus:** AT-05 — mengambil lokasi dari fakta percakapan sebelumnya.  
+**Status:** Sebagian berhasil; variasi “dimana” gagal dan sedang diinvestigasi.
+
+### Tujuan
+
+Memastikan sistem mengambil lokasi dari fakta yang baru disampaikan, serta mencatat perbedaan hasil antara bentuk terpisah “di mana” dan bentuk gabung “dimana”.
+
+### Transkrip aktual Termux
+
+```text
+Kamu: aku tidur di rumah
+Sistem: Aku tidur di rumah.
+Kamu: dimana aku tidur?
+Sistem: Saya belum dapat membentuk makna pesan itu. Bisa jelaskan dengan kalimat yang lebih lengkap?
+Kamu: di mana aku tidur?
+Sistem: Di rumah.
+Kamu:
+```
+
+### Evaluasi
+
+| Bentuk pertanyaan | Hasil yang diharapkan | Hasil aktual | Status |
+|---|---|---|---|
+| “di mana aku tidur?” | Di rumah. | Di rumah. | Lulus untuk pola ini |
+| “dimana aku tidur?” | Di rumah. | Tidak dapat membentuk makna pesan. | Gagal |
+
+Sistem berhasil menyimpan fakta “Aku tidur di rumah” dan menjawab bentuk “di mana” dengan lokasi yang benar. Bentuk gabung “dimana” gagal sebelum jawaban fakta dapat dibentuk.
+
+### Batas kesimpulan saat ini
+
+- Bukti menunjukkan perbedaan pemrosesan antara ejaan terpisah dan gabung.
+- Belum ada bukti yang cukup untuk menetapkan komponen penyebab. Jangan langsung menyimpulkan masalah ada pada tokenizer, Morphological Analyzer, Parser, atau Semantic Interpreter sebelum menelusuri alur token dan analisis untuk kedua bentuk.
+- Kriteria abstention ketika lokasi tidak tersedia belum diuji.
+- Karena itu AT-05 belum lulus penuh dan tetap berstatus [~].
+
+### Langkah investigasi berikutnya
+
+Bandingkan hasil tokenisasi, analisis morfologi, parsing, dan interpretasi semantik untuk “di mana aku tidur?” versus “dimana aku tidur?”. Perbaikan harus berada pada komponen pemilik masalah dan disertai regression test untuk kedua bentuk. Jangan menambahkan template dialog atau jalur jawaban khusus.
+
+---
+
 ## Catatan uji berikutnya
 
-AT-04 telah lulus berdasarkan CI dan uji interaktif. Lanjutkan ke AT-05. Jangan mengulang AT-01, AT-02, atau AT-03 tanpa alasan teknis yang spesifik.
+AT-05 masih dalam investigasi. Langkah berikutnya adalah menelusuri perbedaan analisis bentuk “di mana” dan “dimana” sebelum mengubah kode. Jangan mengulang AT-01 sampai AT-04 tanpa alasan teknis yang spesifik.
