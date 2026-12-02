@@ -2005,3 +2005,48 @@ Tahap 0 dicentang di `docs/CHECKLIST_V3.md` berdasarkan baseline dan CI yang div
 - Keterbatasan implementasi aktual disertakan; dokumen tidak menyatakan bahwa naturalness, dialog pernyataan/perintah, klarifikasi unknown, atau konteks klausa majemuk telah tuntas.
 
 **Status 8.6.11: dokumentasi kontrak dan implementasi selesai.**
+
+## Uji interaktif Termux — sesi awal Answer Tool (2026-12-02)
+
+### Identitas pengujian
+- ID sesi uji: `TERMUX-AT-001`.
+- Repository/branch: `bronagerona/NLP-Chat`, `main`.
+- Revisi kode yang diuji: `c07a9d3` (setelah `git pull origin main` berhasil fast-forward dari `528103d`).
+- Antarmuka: `python -m src.chat_interface` pada Termux Android.
+- Sesi masih terbuka ketika transcript dikirim; belum ada perintah `keluar` atau `reset` pada sesi ini.
+- Transcript di bawah dicatat sesuai keluaran yang dikirim pengguna; tidak direkonstruksi menjadi dialog ideal.
+
+### Transcript aktual
+```text
+Kamu: halo
+Sistem: Halo.
+Kamu: aku tidur dirumah
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu: aku tidur di rumah
+Sistem: Aku tidur di rumah.
+Kamu: di mana aku tidur?
+Sistem: Di rumah.
+Kamu: aku makan nasi
+Sistem: Aku makan nasi.
+Kamu: mengapa aku makan nasi?
+Sistem: Informasi tentang alasan terkait makan belum tersedia. Jawabannya tidak dapat dipastikan dari konteks saat ini.
+Kamu: aku makan mayur
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+Kamu: terima kasih
+Sistem: [fungsi ujaran dikenali: ungkapan_terima_kasih]
+```
+
+### Hasil yang dapat disimpulkan dari keluaran
+- **Berhasil:** pembukaan sapaan menghasilkan respons.
+- **Berhasil:** fakta lokasi dari pernyataan `aku tidur di rumah` dipakai untuk menjawab `di mana aku tidur?` dengan `Di rumah.`.
+- **Berhasil:** pertanyaan alasan tanpa fakta pendukung menghasilkan pemberitahuan informasi belum tersedia, bukan alasan rekaan.
+- **Parsial/gagal:** variasi ejaan `dirumah` tidak dipahami, sementara `di rumah` dipahami. Penyebab lapisan belum ditentukan.
+- **Gagal:** `mayur` memicu klarifikasi generik yang tidak menunjukkan token/unsur yang belum dikenali. Penyebab lapisan belum ditentukan.
+- **Parsial:** `terima kasih` dikenali sebagai fungsi ujaran, tetapi keluaran yang terlihat berupa metadata `fungsi ujaran dikenali`, bukan balasan percakapan. Ini tidak dihitung sebagai keberhasilan dialog sosial.
+- Pernyataan `aku makan nasi` diulang sebagai respons. Belum dapat dinilai sebagai respons karakter yang alami; dicatat sebagai gejala pengulangan.
+- Tidak ada klaim tentang status internal Tokenizer, Morfologi, Parser, Semantic Interpreter, Dialog Manager, atau Answer Tool karena log antarmuka ini tidak menampilkan status per lapisan.
+
+### Cakupan dan batas
+- Sesi ini memberi bukti awal untuk sapaan, pernyataan aktivitas, pertanyaan lokasi, fakta tidak tersedia, unknown, dan fragmen sosial.
+- Belum menguji permintaan yang berhasil dipahami, pergantian topik/referen secara lengkap, reset, isolasi proses/sesi, atau sesi kedua.
+- Karena itu, butir 8.3.1–8.3.5 dan induk 8.3 tetap terbuka; transcript ini adalah bukti parsial, bukan dasar untuk mencentang tahap interaktif.
