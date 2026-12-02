@@ -618,3 +618,36 @@ Kamus telah mengenali `sedikit` dan `banyak` sebagai numeralia, tetapi fungsi Pa
 ### Langkah berikutnya
 
 Perbarui lokal dari `main`, uji kedua kalimat tersebut, lalu lanjutkan pengembangan Parser berdasarkan variasi fungsi gramatikal yang ditemukan melalui percakapan bebas. Jangan menambahkan pengecualian khusus untuk kata individual.
+
+
+### Retest interaktif Termux — keterangan kuantitas dan variasi subjek
+
+**Tanggal:** 2026-12-02  
+**Status:** Lulus untuk enam variasi deklaratif yang diuji.
+
+**Transkrip aktual:**
+
+```text
+Kamu: aku makan banyak
+Sistem: Aku makan banyak.
+Kamu: aku makan sedikit
+Sistem: Aku makan sedikit.
+Kamu: kalian makan banyak
+Sistem: Kalian makan banyak.
+Kamu: ia makan sedikit
+Sistem: Ia makan sedikit.
+Kamu: engkau makan banyak
+Sistem: Engkau makan banyak.
+Kamu: mereka makan sedikit
+Sistem: Mereka makan sedikit.
+```
+
+**Evaluasi:**
+
+- Kedua numeralia `banyak` dan `sedikit` berhasil diproses sebagai keterangan pada kalimat deklaratif yang diuji.
+- Variasi subjek mencakup `aku`, `kalian`, `ia`, `engkau`, dan `mereka`; seluruh enam kalimat berhasil direalisasikan.
+- Hasil ini menunjukkan perluasan aturan keterangan numeralia tidak terbatas pada satu subjek.
+- Bukti ini hanya mencakup realisasi kalimat deklaratif. Belum membuktikan pengikatan referen untuk pertanyaan lanjutan, seluruh pronomina, seluruh numeralia, atau seluruh fungsi keterangan.
+- CI sebelumnya sukses pada commit regression test `84a2877b2a5be05759724d85c82076772a5e542d`; retest ini merupakan validasi interaktif tambahan, bukan perubahan kode baru.
+
+**Kesimpulan:** Perbaikan keterangan numeralia dinyatakan lulus pada enam variasi deklaratif yang diuji.
