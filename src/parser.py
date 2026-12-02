@@ -150,11 +150,11 @@ def _frasa_pelengkap_modal(items, indeks, verba_modal):
 
 
 def _frasa_keterangan(items, indeks):
-    """Kenali K sederhana berupa adverbia atau frasa preposisional."""
+    """Kenali K sederhana berdasarkan kelas/fungsi gramatikal atau frasa preposisional."""
     if indeks >= len(items):
         return None
     item = items[indeks]
-    if _pos(item) == "adverbia" and _lemma(item) is not None:
+    if _pos(item) in {"adverbia", "numeralia"} and _lemma(item) is not None:
         # Negator tidak boleh disalahartikan sebagai keterangan setelah P.
         if _lemma(item) in (_NEGATOR_VERBAL | {"bukan", "jangan"}):
             return None
