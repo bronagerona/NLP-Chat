@@ -1,6 +1,7 @@
 """Dialog Manager untuk konteks percakapan sederhana per sesi."""
 
 from collections.abc import Mapping
+from copy import deepcopy
 
 
 _BATAS_RIWAYAT = 10
@@ -14,6 +15,7 @@ def konteks_baru():
         "rujukan_aktif": None,
         "topik_aktif": None,
         "intent_terakhir": None,
+        "fakta": [],
     }
 
 
@@ -66,6 +68,43 @@ def _salin_makna(makna):
     return hasil
 
 
+def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran):
+    """Simpan klaim deklaratif yang aman sebagai fakta ber-provenance."""
+    if status_semantik != "lengkap" or not isinstance(makna, Mapping):
+        return None
+    if makna.get("jenis") != "pernyataan":
+        return None
+    predikat = makna.get("predikat")
+    if not isinstance(predikat, Mapping) or not predikat.get("lemma"):
+        return None
+    if predikat.get("polaritas") != "positif" or predikat.get("negasi"):
+        return None
+    for nama in ("pelaku", "objek", "pelengkap"):
+        peran = makna.get(nama)
+        if isinstance(peran, Mapping) and peran.get("jenis") == "rujukan_pronominal":
+            if peran.get("status_rujukan") != "terselesaikan_dari_konteks":
+                return None
+    adjuncts = []
+    for unsur in makna.get("keterangan", []):
+        if not isinstance(unsur, Mapping):
+            continue
+        jenis = unsur.get("jenis")
+        relasi = {"tempat": "lokasi"}.get(jenis, jenis)
+        adjuncts.append({"relation": relasi, "value": deepcopy(dict(unsur))})
+    return {
+        "fact_id": "turn-" + str(giliran),
+        "proposition": {
+            "subject": deepcopy(makna.get("pelaku")),
+            "predicate": deepcopy(dict(predikat)),
+            "object": deepcopy(makna.get("objek")),
+            "complement": deepcopy(makna.get("pelengkap")),
+            "adjuncts": adjuncts,
+        },
+        "provenance": {"source": "klaim_pengguna", "turn": giliran, "text": teks},
+        "certainty": "dinyatakan_pembicara",
+    }
+
+
 def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     """Perbarui konteks dari satu giliran dan tautkan rujukan yang jelas.
 
@@ -80,6 +119,7 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     baru = konteks_baru()
     baru["giliran"] = konteks["giliran"]
     baru["riwayat"] = list(konteks.get("riwayat", []))[-_BATAS_RIWAYAT:]
+    fakta_lama = list(konteks.get("fakta", []))
     rujukan_sebelumnya = konteks.get("rujukan_aktif")
     baru["rujukan_aktif"] = None
     topik_sebelumnya = konteks.get("topik_aktif")
@@ -177,6 +217,18 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
     baru["riwayat"].append(entri)
     baru["riwayat"] = baru["riwayat"][-_BATAS_RIWAYAT:]
 
+    fakta_baru = _fakta_dari_pernyataan(makna, status_semantik, teks, nomor)
+    fakta_aktif = [
+        fakta for fakta in fakta_lama
+        if isinstance(fakta, Mapping)
+        and isinstance(fakta.get("provenance"), Mapping)
+        and isinstance(fakta["provenance"].get("turn"), int)
+        and fakta["provenance"]["turn"] >= nomor - _BATAS_RIWAYAT + 1
+    ]
+    if fakta_baru is not None:
+        fakta_aktif.append(fakta_baru)
+    baru["fakta"] = fakta_aktif
+
     if hasil_semantik is None or status_semantik == "tidak_tersedia":
         status_dialog = "konteks_diperbarui_tanpa_makna"
     elif status_semantik == "sebagian":
@@ -192,4 +244,5 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None):
         "rujukan_diselesaikan": rujukan_diselesaikan,
         "topik_aktif": baru["topik_aktif"],
         "konteks_terkait": konteks_terkait,
+        "fakta_tersedia": deepcopy(baru["fakta"]),
     }
