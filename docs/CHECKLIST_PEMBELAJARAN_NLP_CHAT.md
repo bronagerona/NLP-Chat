@@ -29,7 +29,7 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
 
 ## Batas desain yang wajib dihormati
 
-- Kamus tetap 550 lemma dan 12 POS; setiap lemma tepat satu POS dan satu makna dominan.
+- Kamus saat ini 551 lemma dan 12 POS; setiap lemma tepat satu POS dan satu makna dominan.
 - Jangan menuntut atau menguji makna alternatif yang tidak tercatat sebagai makna utama.
 - Answer Tool adalah satu-satunya pemilik pembentukan jawaban alami.
 - Jawaban harus didasarkan pada fakta/bukti yang tersedia dari pipeline; sistem tidak boleh mengarang fakta.
@@ -73,12 +73,13 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [ ] Jika pelaku tidak tersedia atau tidak dapat dipastikan, sistem abstain atau meminta klarifikasi yang relevan; kondisi ini belum diuji pada AT-03.
   - Bukti: CI sukses pada commit `e757fcad28f6996c1edcaea2a56480d38d47591d` dan uji interaktif Termux 2026-12-02 menghasilkan `Ibu.`. Kamus tidak diubah.
 
-- [R] **AT-04 — Menjawab pertanyaan tindakan/predikat dari fakta percakapan.** Implementasi Parser, Semantic Interpreter, dan Answer Tool selesai; menunggu uji interaktif.
-  - Contoh skenario: pengguna menyampaikan peristiwa, lalu menanyakan tindakan yang dilakukan pelaku.
+- [x] **AT-04 — Menjawab pertanyaan tindakan/predikat dari fakta percakapan.**
+  - Skenario uji: “Ibu makan.” → “Ibu sedang apa?”
   - Kriteria lulus:
-    - [ ] Target pertanyaan dikenali sebagai predikat/tindakan.
-    - [ ] Jawaban mengembalikan tindakan dari fakta yang sesuai.
-    - [ ] Sistem tidak menukar tindakan dengan pelaku, objek, atau keadaan lain.
+    - [x] Target pertanyaan dikenali sebagai predikat/tindakan.
+    - [x] Jawaban mengembalikan tindakan dari fakta yang sesuai, yaitu “Makan”.
+    - [x] Sistem tidak menukar tindakan dengan pelaku, objek, atau keadaan lain.
+  - Bukti: uji interaktif Termux 2026-12-02; regression test Parser, Semantic Interpreter, dan Answer Tool; CI sukses pada commit `f106c183b6bb2a59d5c9c269df31d45aba91a3f3`.
 
 - [ ] **AT-05 — Menjawab pertanyaan lokasi dari fakta percakapan.**
   - Contoh skenario: “Aku tidur di rumah.” → “Di mana aku tidur?”
@@ -195,7 +196,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: AT-04 — pertanyaan tindakan/predikat.**
+**Pengujian berikutnya: AT-05 — pertanyaan lokasi.**
 
 Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Setelah AT-03 selesai dinilai dan hasilnya dicatat, lanjut ke AT-04.
 
