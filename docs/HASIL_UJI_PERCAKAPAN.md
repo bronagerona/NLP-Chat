@@ -160,6 +160,61 @@ Sistem: Ibu.
 
 ---
 
+## Uji P-003 — Pertanyaan tindakan/predikat dengan penanda aspek “sedang”
+
+**Tanggal:** 2026-12-02  
+**Fokus:** AT-04 — mengambil predikat dari fakta percakapan sebelumnya.  
+**Status percakapan:** Lulus pada uji interaktif Termux 2026-12-02.  
+**Status CI:** Sukses pada commit `f106c183b6bb2a59d5c9c269df31d45aba91a3f3`.
+
+### Tujuan
+
+Memastikan sistem memahami pertanyaan “Ibu sedang apa?” sebagai pertanyaan tentang predikat/tindakan, lalu mengambil tindakan dari fakta percakapan sebelumnya. Jawaban harus bersumber dari fakta, bukan tebakan atau dialog yang disiapkan.
+
+### Prasyarat dan transkrip aktual
+
+Kata “sedang” ditambahkan sebagai lemma adverbia ke kamus utama. Jumlah kamus berubah dari 550 menjadi 551 lemma; jumlah POS tetap 12.
+
+```text
+Kamu: ibu makan
+Sistem: Ibu makan.
+Kamu: ibu sedang apa?
+Sistem: Makan.
+Kamu:
+```
+
+### Evaluasi
+
+| Kasus | Hasil yang diharapkan | Hasil aktual | Status |
+|---|---|---|---|
+| Fakta “Ibu makan.” → “Ibu sedang apa?” | Makan | Makan. | Lulus |
+
+Parser mengenali target pertanyaan sebagai predikat. Semantic Interpreter memisahkan penanda aspek “sedang” dari inti predikat. Answer Tool mencocokkan subjek dengan fakta sebelumnya dan mengembalikan predikat “makan”. Dengan demikian, jawaban tidak tertukar dengan pelaku atau argumen lain.
+
+Kelulusan ini berlaku untuk pola dan kondisi yang benar-benar diuji; belum membuktikan seluruh variasi aspek, predikat, atau struktur pertanyaan.
+
+### Perbaikan dan regression test
+
+- Kamus: menambahkan lemma `sedang` sebagai adverbia dengan makna penanda tindakan/proses yang sedang berlangsung.
+- Parser: mengenali pola subjek + penanda aspek + “apa” sebagai pertanyaan predikat; penanda aspek dipisahkan dari inti predikat.
+- Semantic Interpreter: memisahkan aspek dari inti predikat dan menetapkan target semantik pertanyaan sebagai predikat.
+- Answer Tool: mengambil nilai predikat dari fakta yang cocok; tidak mensyaratkan predikat yang belum diketahui pada pertanyaan; abstain bila fakta tidak tersedia dan meminta klarifikasi bila terdapat beberapa predikat berbeda yang sama-sama cocok.
+- Regression test ditambahkan pada `tests/test_parser.py`, `tests/test_semantic_interpreter.py`, dan `tests/test_answer_tool.py`, termasuk kondisi tanpa fakta dan beberapa kandidat predikat.
+- Tidak ada template dialog, bank kalimat, atau jalur jawaban khusus percakapan yang ditambahkan.
+
+### Validasi
+
+- CI untuk commit `f106c183b6bb2a59d5c9c269df31d45aba91a3f3` sukses pada seluruh job: validasi kamus, unit tests, dan replay korpus evaluasi Answer Tool.
+- Workflow run: [46851508815](https://github.com/bronagerona/NLP-Chat/actions/runs/46851508815).
+- Uji interaktif Termux: lulus pada 2026-12-02 dengan transkrip aktual di atas.
+- Lexicon Admission tetap nonaktif otomatis dan hanya dapat dijalankan manual; penambahan lemma ini dilakukan langsung sesuai keputusan pengembangan.
+
+### Kesimpulan
+
+AT-04 dinyatakan lulus untuk pola “Ibu makan.” → “Ibu sedang apa?” berdasarkan uji interaktif dan regression test yang didukung CI. Lanjutkan ke AT-05 — pertanyaan lokasi.
+
+---
+
 ## Catatan uji berikutnya
 
-AT-03 telah lulus berdasarkan CI dan uji interaktif. Lanjutkan ke AT-04. Jangan mengulang AT-01 atau AT-02 tanpa alasan teknis yang spesifik.
+AT-04 telah lulus berdasarkan CI dan uji interaktif. Lanjutkan ke AT-05. Jangan mengulang AT-01, AT-02, atau AT-03 tanpa alasan teknis yang spesifik.
