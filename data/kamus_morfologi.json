@@ -11,7 +11,7 @@
             "meN-"
           ],
           "pos": "verba",
-          "catatan_morfologis": "meN- + nyanyi menghasilkan menyanyi; unsur nasal pada meN- berasimilasi dengan bunyi awal ny pada dasar, sehingga tidak tepat memenggal bentuk permukaannya sebagai prefiks meny- + anyi."
+          "catatan_morfologis": "Prefiks meN- beralomorf me- di depan dasar yang berawal /ny/: meN- + nyanyi → menyanyi. Bentuk ini bukan pemenggalan meny- + anyi."
         },
         {
           "bentuk": "menyanyikan",
@@ -20,7 +20,7 @@
             "-kan"
           ],
           "pos": "verba",
-          "catatan_morfologis": "meN- + nyanyi + -kan menghasilkan menyanyikan; unsur nasal pada meN- berasimilasi dengan bunyi awal ny pada dasar."
+          "catatan_morfologis": "Prefiks meN- beralomorf me- di depan dasar yang berawal /ny/: meN- + nyanyi + -kan → menyanyikan."
         },
         {
           "bentuk": "bernyanyi",
@@ -241,9 +241,10 @@
         {
           "bentuk": "pemain",
           "imbuhan": [
-            "peN-"
+            "per-"
           ],
-          "pos": "nomina"
+          "pos": "nomina",
+          "catatan_morfologis": "Prefiks per- beralomorf pe- pada dasar main: per- + main → pemain."
         }
       ]
     },
@@ -332,11 +333,11 @@
         {
           "bentuk": "pelajaran",
           "imbuhan": [
-            "pe-",
+            "per-",
             "-an"
           ],
           "pos": "nomina",
-          "catatan_morfologis": "Bentuk pe-...-an dari dasar ajar dengan bentuk permukaan khusus pelajaran; bandingkan pe- + ajar → pelajar."
+          "catatan_morfologis": "Gabungan per-...-an dengan alomorf pel- pada dasar ajar: per- + ajar + -an → pelajaran."
         },
         {
           "bentuk": "belajar",
@@ -344,7 +345,7 @@
             "ber-"
           ],
           "pos": "verba",
-          "catatan_morfologis": "Bentuk khusus alomorf prefiks ber- menjadi bel- hanya pada dasar ajar: ber- + ajar → belajar."
+          "catatan_morfologis": "Bentuk khusus alomorf bel-: ber- + ajar → belajar."
         }
       ]
     },
@@ -397,19 +398,19 @@
         {
           "bentuk": "pekerja",
           "imbuhan": [
-            "pe-"
+            "per-"
           ],
           "pos": "nomina",
-          "catatan_morfologis": "Menggunakan prefiks pe- pada dasar kerja; jangan disamakan dengan peng- pada pengerjaan."
+          "catatan_morfologis": "Prefiks per- beralomorf pe- di depan dasar kerja: per- + kerja → pekerja."
         },
         {
           "bentuk": "pekerjaan",
           "imbuhan": [
-            "pe-",
+            "per-",
             "-an"
           ],
           "pos": "nomina",
-          "catatan_morfologis": "Menggunakan konfiks pe-...-an pada dasar kerja."
+          "catatan_morfologis": "Gabungan per-...-an; prefiks per- beralomorf pe- di depan dasar kerja: per- + kerja + -an → pekerjaan."
         },
         {
           "bentuk": "mengerjakan",
