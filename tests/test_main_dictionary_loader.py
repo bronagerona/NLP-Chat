@@ -12,7 +12,7 @@ class MainDictionaryLoaderTests(unittest.TestCase):
         self.assertEqual(len(records), 551)
         for lemma, record in records.items():
             with self.subTest(lemma=lemma):
-                self.assertEqual(set(record), {"lemma", "pos", "makna"})
+                self.assertEqual(set(record), {"lemma", "pos", "makna", "turunan"})
                 self.assertEqual(record["lemma"], lemma)
                 self.assertTrue(record["makna"] is None or (isinstance(record["makna"], str) and record["makna"].strip()))
 
