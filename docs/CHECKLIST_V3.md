@@ -405,3 +405,54 @@ Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki 
 - Catatan ini menutup penelusuran spesifik entry point, skrip pendukung, dan workflow di atas. Belum membuktikan seluruh pemanggilan/dependensi repository selesai ditelusuri.
 - Sub-tahap 1.2 tetap terbuka sampai sisa pemanggilan lintas modul dan tes yang belum dipetakan selesai. Tidak ada kode runtime, skrip, tes, workflow, atau kamus yang diubah dalam langkah audit ini.
 - Tidak ada file yang dihapus. Tidak ada tes atau CI yang dijalankan.
+
+
+## Catatan penelusuran — peta dependensi runtime dan tes lintas modul
+
+### Jalur runtime aktif yang terkonfirmasi dari implementasi
+
+```text
+run_chatbot.py
+  -> src.chat_interface.jalankan()
+      -> src.chatbot.Chatbot.kirim()
+          -> main.muat_record_kamus() + main.muat_kamus()
+          -> Parser.parse_teks()
+              -> Tokenizer
+              -> Normalizer
+              -> Lexical Analyzer
+              -> Morphological Analyzer
+              -> Parser.parse()
+          -> Semantic Interpreter.interpretasi_semantik()
+          -> Intent Recognition.kenali_intent()
+          -> Dialog Manager.kelola_dialog()
+          -> Answer Tool.bentuk_jawaban() [jalur pertanyaan]
+          -> Response Generator [realisasi jawaban / interaksi lain]
+  -> hasil respons ditampilkan oleh Chat Interface
+```
+
+Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Chatbot.kirim`, `src/parser.py::parse_teks`, `src/chat_interface.py::jalankan`, dan `run_chatbot.py`.
+
+### Ketergantungan penting dan konsekuensi migrasi
+
+1. **Lexical Analyzer** masih dipanggil oleh Parser dan CLI `main.py`. Ia juga digunakan langsung oleh alat integrasi kandidat dan beberapa tes tahap demi tahap (`tests/test_pipeline_integration.py`, `tests/test_main_dictionary_loader.py`, `tests/test_dictionary_loader_v2.py`, serta tes khususnya). Maka penghapusan file tidak boleh dilakukan sebelum seluruh pemanggilan runtime, skrip, dan tes tersebut dipindahkan ke kontrak Morphological Analyzer. `tests/test_lexical_analyzer.py` adalah tes khusus modul yang nantinya diganti/dihapus bersama modul setelah perilaku uniknya tercakup.
+2. **Response Generator** masih dipanggil langsung oleh Chatbot melalui `buat_respons()` dan `realisasikan_jawaban()`. Tes perilakunya ada di `tests/test_response_generator.py`; tes integrasi Chatbot juga masih mengunci perilaku respons. Modul ini belum aman dihapus. Semua perilaku yang valid harus lebih dahulu dimiliki Answer Tool dan diuji melalui kontrak Answer Tool/Chatbot.
+3. **Answer Tool** saat ini dipanggil Chatbot untuk jalur pertanyaan, tetapi hasilnya masih direalisasikan oleh Response Generator. Target migrasi tetap satu pemilik: Answer Tool mengambil alih pembentukan respons alami, dan Chatbot hanya mengorkestrasi hasilnya.
+4. **Semantic Frame v2** tidak dipanggil Chatbot atau jalur runtime utama yang diperiksa. Ia dipanggil oleh `tests/test_semantic_frame_v2.py` dan dibandingkan dengan kontrak Semantic Interpreter. Putusan tetap di luar runtime utama; keputusan arsip/penghapusan file dan tes ditunda sampai tabel Stage 2 serta kebutuhan historis diputuskan.
+5. **Dictionary Loader** dipanggil melalui wrapper `main.py`. Chatbot saat ini memanggil `muat_record_kamus()` dan `muat_kamus()` secara terpisah; wrapper kedua memuat record lagi sebelum membuat proyeksi. Ini menyebabkan pembacaan kamus ganda saat inisialisasi default. Perbaikan yang sudah ditetapkan: satu kali muat record, lalu proyeksi lemma/POS dari record yang sama.
+6. **Intent Recognition, Dialog Manager, Semantic Interpreter, Parser, Tokenizer, dan Normalizer** terhubung dalam jalur Chatbot/Parser. Peran masing-masing sudah dicatat pada audit komponen terdahulu; catatan ini hanya menetapkan posisi dan dependensi pemanggilnya, bukan mengulang audit fungsi.
+7. **Knowledge Base dan Knowledge Retrieval** tidak ada di pohon file aktif dan tidak boleh dimunculkan kembali. Tes arsitektur `tests/test_chatbot.py` masih mencantumkan Response Generator dalam daftar modul runtime yang diperiksa untuk larangan impor KB/Retrieval; tes guard ini perlu diperbarui saat Response Generator dikeluarkan.
+
+### Klasifikasi file pendukung
+
+- Runtime percakapan: `src/chat_interface.py`, `src/chatbot.py`, modul NLP yang dipanggilnya, `main.py` sebagai sumber loader/proyeksi kompatibilitas, dan `run_chatbot.py` sebagai entry point.
+- Alat pengembangan/CI, bukan runtime percakapan: `scripts/lexicon_admission.py`, `scripts/candidate_linguistic_integration.py`, `scripts/validate_kamus.py`, serta kedua workflow GitHub Actions.
+- Tes: seluruh `tests/test_*.py` adalah verifikasi, bukan komponen runtime. Tes yang mengimpor langsung modul yang akan digabung/dikeluarkan wajib dimigrasikan bersama implementasi.
+- Data runtime: `data/kamus.json` tetap sumber tunggal kamus kanonis. `kamus/kandidat_lema.json` adalah data kandidat untuk alat admisi, bukan kamus runtime.
+- Dokumentasi audit lama dan dokumen V2 adalah arsip/evidence; keberadaannya tidak menjadikan adapter atau modul lama aktif di runtime.
+
+### Batas bukti dan status gerbang
+
+- Peta di atas didasarkan pada pohon repository branch `main`, implementasi runtime utama, entry point, workflow, dan tes integrasi yang diperiksa. Peta ini mengonfirmasi dependensi kritis untuk migrasi Lexical Analyzer, Response Generator, Semantic Frame v2, dan Dictionary Loader.
+- Belum dilakukan eksekusi tes atau CI dalam audit ini; status lulus/gagal tidak disimpulkan.
+- Tahap 1.2 tetap terbuka sampai pemeriksaan akhir terhadap seluruh referensi langsung pada tes/skrip selesai. Jangan hapus modul berdasarkan catatan ini saja.
+- Temuan ini menjadi input Stage 2; tidak ada perubahan kode runtime, tes, workflow, atau data kamus pada langkah ini.
