@@ -283,6 +283,63 @@ def _parse_perintah(items, tanda_akhir):
     return _hasil("sebagian", unsur=unsur, alasan="Bentuk perintah memiliki unsur lanjutan yang belum didukung.", jenis=jenis)
 
 
+def _parse_perbandingan(items):
+    """Kenali konstruksi pilihan 'daripada V, lebih ADJ V' secara struktural."""
+    if (
+        len(items) < 5
+        or _lemma(items[0]) != "daripada"
+        or _pos(items[0]) != "preposisi"
+    ):
+        return None
+
+    koma = [
+        i for i, item in enumerate(items)
+        if _bukan_kata(item) and _token(item) == ","
+    ]
+    if len(koma) != 1:
+        return None
+    batas = koma[0]
+    kiri = items[1:batas]
+    kanan = items[batas + 1:]
+    if (
+        len(kiri) != 1
+        or _pos(kiri[0]) != "verba"
+        or _lemma(kiri[0]) is None
+        or len(kanan) < 3
+        or _pos(kanan[0]) != "adverbia"
+        or _lemma(kanan[0]) != "lebih"
+        or _pos(kanan[1]) != "adjektiva"
+        or _lemma(kanan[1]) is None
+        or _pos(kanan[2]) != "verba"
+        or _lemma(kanan[2]) is None
+    ):
+        return None
+
+    return {
+        "status": "cocok",
+        "pola": "PERBANDINGAN-PILIHAN",
+        "jenis_kalimat": "majemuk_bertingkat",
+        "unsur": [],
+        "klausa": [
+            {
+                "konjungsi": "daripada",
+                "hubungan": "perbandingan",
+                "pola": "P",
+                "jenis_kalimat": "deklaratif",
+                "unsur": [_unsur("P", kiri)],
+            },
+            {
+                "konjungsi": None,
+                "hubungan": "utama",
+                "pola": "P",
+                "jenis_kalimat": "deklaratif",
+                "unsur": [_unsur("P", kanan)],
+            },
+        ],
+        "alasan": None,
+    }
+
+
 def _parse_majemuk(items, tanda_akhir):
     """Parse dua klausa sederhana yang dihubungkan konjungsi terpilih."""
     konjungsi = [
@@ -705,7 +762,7 @@ def parse(hasil_morfologi):
     if _bukan_kata(items[-1]):
         return _hasil("sebagian", alasan="Rangkaian tanda baca akhir belum didukung.")
 
-    majemuk = _parse_majemuk(items, tanda_akhir)
+    perbandingan = _parse_perbandingan(items)\n    if perbandingan is not None:\n        return perbandingan\n\n    majemuk = _parse_majemuk(items, tanda_akhir)
     if majemuk is not None:
         return majemuk
 
