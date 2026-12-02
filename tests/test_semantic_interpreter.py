@@ -343,6 +343,15 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["predikat"]["lemma"], ["ingin"])
         self.assertEqual(makna["pelengkap"]["lemma"], ["apa"])
 
+    def test_larangan_dengan_frasa_preposisional_bertingkat_membentuk_lokasi(self):
+        hasil = self.makna("jangan menyanyi di dekat ku")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis_perintah"], "larangan")
+        self.assertEqual(makna["predikat"]["lemma"], ["nyanyi"])
+        self.assertEqual(makna["keterangan"][0]["jenis"], "tempat")
+        self.assertEqual(makna["keterangan"][0]["lemma"], ["di", "dekat", "ku"])
+
     def test_larangan_dengan_interjeksi_dan_tujuan_membentuk_frame_lengkap(self):
         hasil = self.makna("hei jangan main ke hutan")
         self.assertEqual(hasil["status"], "lengkap")
