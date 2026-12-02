@@ -102,6 +102,31 @@ class TestAnswerTool(unittest.TestCase):
         hasil = bentuk_jawaban(self.snapshot(facts=[sumber]))
         self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
 
+
+
+    def test_tanpa_subjek_tidak_memilih_fakta_milik_peserta_secara_acak(self):
+        frame = pertanyaan()
+        frame["makna"]["pelaku"] = None
+        hasil = bentuk_jawaban(self.snapshot(frame=frame))
+        self.assertEqual(hasil["status"], "perlu_klarifikasi")
+        self.assertIsNone(hasil["proposition"])
+        self.assertEqual(hasil["unknown_slots"], ["pelaku"])
+        self.assertEqual(hasil["evidence"], [])
+
+    def test_fakta_tanpa_subjek_tidak_mendukung_pertanyaan_peserta_tertentu(self):
+        sumber = fakta()
+        sumber["proposition"]["subject"] = None
+        hasil = bentuk_jawaban(self.snapshot(facts=[sumber]))
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["proposition"])
+
+    def test_target_pertanyaan_yang_tidak_dikenali_tidak_ditebak(self):
+        frame = pertanyaan(target="lokasi_atau_tujuan")
+        hasil = bentuk_jawaban(self.snapshot(frame=frame))
+        self.assertEqual(hasil["status"], "belum_dipahami")
+        self.assertIsNone(hasil["proposition"])
+        self.assertEqual(hasil["unknown_slots"], ["lokasi_atau_tujuan"])
+
     def test_input_snapshot_harus_mapping(self):
         with self.assertRaises(TypeError):
             bentuk_jawaban("bukan snapshot")
