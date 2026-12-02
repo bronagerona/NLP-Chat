@@ -969,3 +969,13 @@ Parser sebelumnya hanya mengenali `jika/kalau` ketika klausa syarat berada di de
 
 Bukti otomatis mencakup dua bentuk tanda baca untuk contoh ini: tanpa koma dan dengan koma sebelum `kalau`. Uji interaktif Termux untuk contoh asli masih diperlukan. Kelulusan ini belum membuktikan seluruh variasi klausa bersyarat, konjungsi lain, atau klausa bertingkat yang lebih kompleks.
 
+### Hasil uji ulang interaktif Termux
+
+```text
+Kamu: aku percaya kamu kalau kau makan nasi
+Sistem: Kalau kau makan nasi, aku percaya kamu.
+Kamu:
+```
+
+**Status uji interaktif:** Lulus untuk contoh yang diuji. Kalimat dengan klausa syarat di belakang berhasil dipahami dan direalisasikan menjadi bentuk kanonis dengan klausa syarat di depan. Cakupan tetap terbatas pada contoh ini; variasi lain belum otomatis terbukti.
+
