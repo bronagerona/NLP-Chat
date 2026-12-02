@@ -651,3 +651,50 @@ Sistem: Mereka makan sedikit.
 - CI sebelumnya sukses pada commit regression test `84a2877b2a5be05759724d85c82076772a5e542d`; retest ini merupakan validasi interaktif tambahan, bukan perubahan kode baru.
 
 **Kesimpulan:** Perbaikan keterangan numeralia dinyatakan lulus pada enam variasi deklaratif yang diuji.
+
+
+## Temuan Parser — pertanyaan cara di akhir dan frasa objek kuantitatif
+
+**Tanggal:** 2026-12-02  
+**Asal temuan:** Uji percakapan bebas setelah perluasan keterangan numeralia.  
+**Status:** Perbaikan kode, regression test, dan CI lulus; retest interaktif Termux menunggu.
+
+### Transkrip aktual sebelum perbaikan
+
+```text
+Kamu: mereka makan sedikit
+Sistem: Mereka makan sedikit.
+Kamu: mereka makan bagaimana?
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu: mereka makan sedikit nasi
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+```
+
+### Diagnosis
+
+1. Pertanyaan cara di awal seperti “Bagaimana kamu pergi?” sudah didukung. Parser belum mengenali variasi kata tanya `bagaimana` di akhir dalam susunan S-P-K.
+2. `_frasa_objek()` menerima frasa nominal dan pewatas adjektiva, tetapi belum menerima numeralia yang mendahului nomina. Karena itu, frasa objek “sedikit nasi” tidak terbentuk sebagai satu unsur O.
+
+### Perbaikan
+
+- Parser menambahkan pengenalan pertanyaan cara dengan `bagaimana` di akhir, berdasarkan pola S-P-K dan kelas kata tanya.
+- Pembentukan frasa objek kini menerima numeralia + nomina, misalnya “sedikit nasi” dan “dua buku”; satu adjektiva setelah nomina juga tetap dapat menjadi bagian frasa tersebut.
+- Regression test memeriksa “Mereka makan bagaimana?” sebagai pertanyaan cara S-P-K.
+- Regression test memeriksa “Mereka makan sedikit nasi.” dan “Mereka makan dua buku.” sebagai frasa objek numeralia + nomina.
+- Tidak ada perubahan kamus, Semantic Interpreter, Answer Tool, atau template dialog.
+
+### Batas kesimpulan
+
+- Parser yang mengenali “Mereka makan bagaimana?” belum berarti sistem memiliki fakta cara untuk menjawabnya. Pertanyaan cara tetap hanya dapat dijawab bila ada fakta yang cocok dengan relasi cara.
+- “Sedikit” sebagai keterangan setelah predikat dan “sedikit nasi” sebagai pewatas kuantitas dalam frasa objek adalah dua fungsi sintaksis yang berbeda.
+- Regression test otomatis tidak menggantikan retest interaktif Termux.
+
+### Validasi otomatis
+
+- Perubahan Parser: commit `516afbbcec8828698bf5616affbe02977b7fb5e1`.
+- Regression test: commit `d53bfee6597254058c0aa4f060ebc35202866d1f`.
+- CI untuk commit regression test selesai dengan status sukses: [workflow run 46865233322](https://github.com/bronagerona/NLP-Chat/actions/runs/46865233322).
+
+### Langkah berikutnya
+
+Perbarui lokal dari `main`, lalu uji ulang dua pola yang gagal di atas. Catat hasil aktual; jangan menyatakan kemampuan menjawab pertanyaan cara lulus hanya dari keberhasilan Parser mengenali bentuk pertanyaannya.
