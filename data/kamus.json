@@ -341,7 +341,12 @@
       "lemma": "kapan",
       "pos": "tanya",
       "makna": "Kata tanya untuk menanyakan waktu terjadinya suatu peristiwa.",
-      "turunan": {}
+      "turunan": {
+        "kapan-kapan": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "mana",
@@ -508,7 +513,24 @@
       "lemma": "antara",
       "pos": "preposisi",
       "makna": "Kata depan yang menandai posisi atau hubungan di tengah dua pihak atau lebih.",
-      "turunan": {}
+      "turunan": {
+        "perantara": {
+          "pos": "nomina",
+          "pola": "per-"
+        },
+        "perantaraan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "mengantarai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diantarai": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      }
     },
     {
       "lemma": "terhadap",
@@ -877,7 +899,12 @@
       "lemma": "pertama",
       "pos": "numeralia",
       "makna": "Bilangan tingkat yang menunjukkan urutan paling awal.",
-      "turunan": {}
+      "turunan": {
+        "pertama-tama": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "banyak",
@@ -1335,7 +1362,12 @@
       "lemma": "sekali",
       "pos": "adverbia",
       "makna": "Kata yang menguatkan sifat atau keadaan hingga tingkat yang tinggi.",
-      "turunan": {}
+      "turunan": {
+        "sekali-kali": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "agak",
@@ -1423,7 +1455,12 @@
       "lemma": "sering",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu terjadi berulang kali dengan frekuensi tinggi.",
-      "turunan": {}
+      "turunan": {
+        "sering-sering": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "jarang",
@@ -1448,7 +1485,12 @@
       "lemma": "kadang",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu terjadi pada waktu tertentu tetapi tidak selalu.",
-      "turunan": {}
+      "turunan": {
+        "kadang-kadang": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "pernah",
@@ -1561,7 +1603,12 @@
       "lemma": "dulu",
       "pos": "adverbia",
       "makna": "Kata yang menunjukkan waktu lampau atau keadaan yang terjadi sebelumnya.",
-      "turunan": {}
+      "turunan": {
+        "dulu-dulu": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "kini",
@@ -1690,13 +1737,23 @@
       "lemma": "perlahan",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa suatu tindakan berlangsung dengan kecepatan rendah.",
-      "turunan": {}
+      "turunan": {
+        "perlahan-lahan": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "lagi",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan pengulangan suatu tindakan atau keadaan.",
-      "turunan": {}
+      "turunan": {
+        "lagi-lagi": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "pula",
@@ -6145,25 +6202,45 @@
       "lemma": "mama",
       "pos": "nomina",
       "makna": "Sebutan akrab untuk ibu.",
-      "turunan": {}
+      "turunan": {
+        "mama-mama": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "papa",
       "pos": "nomina",
       "makna": "Sebutan akrab untuk ayah.",
-      "turunan": {}
+      "turunan": {
+        "papa-papa": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "adik",
       "pos": "nomina",
       "makna": "Saudara yang lebih muda daripada saudara lainnya.",
-      "turunan": {}
+      "turunan": {
+        "adik-adik": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "kakak",
       "pos": "nomina",
       "makna": "Saudara yang lebih tua daripada saudara lainnya.",
-      "turunan": {}
+      "turunan": {
+        "kakak-kakak": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "teman",
@@ -6253,7 +6330,12 @@
       "lemma": "kampus",
       "pos": "nomina",
       "makna": "Kawasan tempat gedung dan kegiatan suatu perguruan tinggi berada.",
-      "turunan": {}
+      "turunan": {
+        "kampus-kampus": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "kantor",
@@ -6412,7 +6494,12 @@
       "lemma": "sungai",
       "pos": "nomina",
       "makna": "Aliran air alami yang mengalir dari hulu menuju hilir.",
-      "turunan": {}
+      "turunan": {
+        "sungai-sungai": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "gunung",
@@ -7064,7 +7151,12 @@
       "lemma": "barang",
       "pos": "nomina",
       "makna": "Benda yang dapat dimiliki, digunakan, atau diperdagangkan.",
-      "turunan": {}
+      "turunan": {
+        "barang-barang": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "kamar",
@@ -7092,7 +7184,12 @@
       "lemma": "meja",
       "pos": "nomina",
       "makna": "Perabot dengan permukaan datar yang digunakan untuk meletakkan benda atau bekerja.",
-      "turunan": {}
+      "turunan": {
+        "meja-meja": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "demikian",
@@ -9800,7 +9897,12 @@
       "lemma": "bola",
       "pos": "nomina",
       "makna": "Benda berbentuk bulat yang digunakan dalam berbagai permainan.",
-      "turunan": {}
+      "turunan": {
+        "bola-bola": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "lagu",
@@ -9860,19 +9962,34 @@
       "lemma": "pensil",
       "pos": "nomina",
       "makna": "Alat tulis dengan batang berisi grafit yang meninggalkan garis pada permukaan.",
-      "turunan": {}
+      "turunan": {
+        "pensil-pensil": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "pulpen",
       "pos": "nomina",
       "makna": "Alat tulis yang menggunakan tinta untuk membuat tulisan.",
-      "turunan": {}
+      "turunan": {
+        "pulpen-pulpen": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "tas",
       "pos": "nomina",
       "makna": "Wadah yang digunakan untuk membawa atau menyimpan barang.",
-      "turunan": {}
+      "turunan": {
+        "tas-tas": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "sepatu",
@@ -9979,13 +10096,23 @@
       "lemma": "garpu",
       "pos": "nomina",
       "makna": "Alat makan dengan beberapa gigi pada ujungnya untuk menusuk atau mengambil makanan.",
-      "turunan": {}
+      "turunan": {
+        "garpu-garpu": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "pisau",
       "pos": "nomina",
       "makna": "Alat pemotong yang memiliki bilah tajam.",
-      "turunan": {}
+      "turunan": {
+        "pisau-pisau": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "komputer",
@@ -10083,7 +10210,12 @@
       "lemma": "bus",
       "pos": "nomina",
       "makna": "Kendaraan bermotor besar yang mengangkut banyak penumpang.",
-      "turunan": {}
+      "turunan": {
+        "bus-bus": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "kereta",
@@ -10122,7 +10254,12 @@
       "lemma": "dapur",
       "pos": "nomina",
       "makna": "Ruang atau tempat yang digunakan untuk menyiapkan dan memasak makanan.",
-      "turunan": {}
+      "turunan": {
+        "dapur-dapur": {
+          "pos": "nomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "kebun",
