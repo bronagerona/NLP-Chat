@@ -5990,10 +5990,6 @@
       "pos": "nomina",
       "makna": "Panas dan cahaya yang dihasilkan oleh proses pembakaran.",
       "turunan": {
-        "berapi": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "perapian": {
           "pos": "nomina",
           "pola": "per-an"
@@ -6005,10 +6001,6 @@
       "pos": "nomina",
       "makna": "Lapisan permukaan bumi tempat tumbuhan tumbuh dan manusia berpijak.",
       "turunan": {
-        "bertanah": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "pertanahan": {
           "pos": "nomina",
           "pola": "per-an"
@@ -6039,10 +6031,6 @@
         "bebatuan": {
           "pos": "nomina",
           "pola": "ulang"
-        },
-        "perbatuan": {
-          "pos": "nomina",
-          "pola": "per-an"
         }
       }
     },
@@ -6051,10 +6039,6 @@
       "pos": "nomina",
       "makna": "Air yang jatuh dari awan ke permukaan bumi.",
       "turunan": {
-        "berhujan": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "menghujani": {
           "pos": "verba",
           "pola": "me-i"
@@ -6062,10 +6046,6 @@
         "dihujani": {
           "pos": "verba",
           "pola": "di-i"
-        },
-        "menghujankan": {
-          "pos": "verba",
-          "pola": "me-kan"
         }
       }
     },
@@ -6152,10 +6132,6 @@
         "sehari": {
           "pos": "nomina",
           "pola": "se-"
-        },
-        "perhari": {
-          "pos": "adverbia",
-          "pola": "per-"
         }
       }
     },
@@ -6313,10 +6289,6 @@
       "pos": "nomina",
       "makna": "Hewan air yang bernapas dengan insang dan umumnya memiliki sirip.",
       "turunan": {
-        "berikan": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "perikanan": {
           "pos": "nomina",
           "pola": "per-an"
@@ -6331,10 +6303,6 @@
         "berayam": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "perayaman": {
-          "pos": "nomina",
-          "pola": "per-an"
         }
       }
     },
@@ -6384,10 +6352,6 @@
         "membuahkan": {
           "pos": "verba",
           "pola": "me-kan"
-        },
-        "dibuahkan": {
-          "pos": "verba",
-          "pola": "di-kan"
         },
         "buah-buahan": {
           "pos": "nomina",
@@ -6457,10 +6421,6 @@
         "bergula": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "menggulakan": {
-          "pos": "verba",
-          "pola": "me-kan"
         },
         "gula-gula": {
           "pos": "nomina",
@@ -6553,20 +6513,7 @@
       "lemma": "barang",
       "pos": "nomina",
       "makna": "Benda yang dapat dimiliki, digunakan, atau diperdagangkan.",
-      "turunan": {
-        "berbarang": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
-        "barangan": {
-          "pos": "nomina",
-          "pola": "-an"
-        },
-        "perbarangan": {
-          "pos": "nomina",
-          "pola": "per-an"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "kamar",
@@ -6576,10 +6523,6 @@
         "berkamar": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "perkamaran": {
-          "pos": "nomina",
-          "pola": "per-an"
         }
       }
     },
@@ -6591,14 +6534,6 @@
         "berpintu": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "memintui": {
-          "pos": "verba",
-          "pola": "me-i"
-        },
-        "pintu-pintu": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -6606,16 +6541,7 @@
       "lemma": "meja",
       "pos": "nomina",
       "makna": "Perabot dengan permukaan datar yang digunakan untuk meletakkan benda atau bekerja.",
-      "turunan": {
-        "bermeja": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
-        "mejanya": {
-          "pos": "nomina",
-          "pola": "-nya"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "demikian",
@@ -6658,17 +6584,9 @@
       "pos": "adjektiva",
       "makna": "Mudah mengalami bahaya, gangguan, atau kejadian yang tidak diinginkan.",
       "turunan": {
-        "merawankan": {
-          "pos": "verba",
-          "pola": "me-kan"
-        },
         "kerawanan": {
           "pos": "nomina",
           "pola": "ke-an"
-        },
-        "rawanannya": {
-          "pos": "nomina",
-          "pola": "-an"
         }
       }
     },
@@ -6700,17 +6618,9 @@
       "pos": "nomina",
       "makna": "Segala sesuatu yang berwujud dan dapat dikenali sebagai objek.",
       "turunan": {
-        "berbenda": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "kebendaan": {
           "pos": "nomina",
           "pola": "ke-an"
-        },
-        "membendakan": {
-          "pos": "verba",
-          "pola": "me-kan"
         }
       }
     },
