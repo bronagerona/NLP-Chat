@@ -75,8 +75,13 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(fakta["parser"], "cocok")
         self.assertEqual(jawaban["parser"], "cocok")
         self.assertEqual(jawaban["semantik"], "lengkap")
-        self.assertEqual(jawaban["jawaban"], "Di rumah.")
+        self.assertEqual(jawaban["status"], "dihasilkan")
         self.assertEqual(jawaban["respons"], "Di rumah.")
+        self.assertEqual(jawaban["jawaban"]["status"], "jawaban_lengkap")
+        self.assertEqual(jawaban["jawaban"]["evidence"][0]["fact_id"], "turn-1")
+        self.assertEqual(
+            jawaban["jawaban"]["proposition"]["nilai"]["lemma"], ["di", "rumah"]
+        )
 
     def test_variasi_realisasi_dapat_dipilih_melalui_pipeline_chatbot(self):
         akhir = Chatbot().kirim("Aku tidur di rumah.", variasi_realisasi=0)
