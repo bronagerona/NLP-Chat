@@ -73,7 +73,7 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [ ] Jika pelaku tidak tersedia atau tidak dapat dipastikan, sistem abstain atau meminta klarifikasi yang relevan; kondisi ini belum diuji pada AT-03.
   - Bukti: CI sukses pada commit `e757fcad28f6996c1edcaea2a56480d38d47591d` dan uji interaktif Termux 2026-12-02 menghasilkan `Ibu.`. Kamus tidak diubah.
 
-- [ ] **AT-04 — Menjawab pertanyaan tindakan/predikat dari fakta percakapan.**
+- [R] **AT-04 — Menjawab pertanyaan tindakan/predikat dari fakta percakapan.** Implementasi Parser, Semantic Interpreter, dan Answer Tool selesai; menunggu uji interaktif.
   - Contoh skenario: pengguna menyampaikan peristiwa, lalu menanyakan tindakan yang dilakukan pelaku.
   - Kriteria lulus:
     - [ ] Target pertanyaan dikenali sebagai predikat/tindakan.
