@@ -151,6 +151,13 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hasil["makna"]["target_pertanyaan"], "waktu")
         self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "waktu")
 
+    def test_pertanyaan_waktu_kapan_di_akhir_menandai_target(self):
+        hasil = self.makna("Aku datang kapan?")
+        self.assertEqual(hasil["status"], "lengkap")
+        self.assertEqual(hasil["makna"]["target_pertanyaan"], "waktu")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["jenis"], "waktu")
+        self.assertEqual(hasil["makna"]["keterangan"][0]["lemma"], ["kapan"])
+
     def test_larangan_dicatat_sebagai_perintah(self):
         hasil = self.makna("Jangan makan!")
         self.assertEqual(hasil["makna"]["jenis"], "perintah")
