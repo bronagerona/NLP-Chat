@@ -762,7 +762,11 @@ def parse(hasil_morfologi):
     if _bukan_kata(items[-1]):
         return _hasil("sebagian", alasan="Rangkaian tanda baca akhir belum didukung.")
 
-    perbandingan = _parse_perbandingan(items)\n    if perbandingan is not None:\n        return perbandingan\n\n    majemuk = _parse_majemuk(items, tanda_akhir)
+    perbandingan = _parse_perbandingan(items)
+    if perbandingan is not None:
+        return perbandingan
+
+    majemuk = _parse_majemuk(items, tanda_akhir)
     if majemuk is not None:
         return majemuk
 
