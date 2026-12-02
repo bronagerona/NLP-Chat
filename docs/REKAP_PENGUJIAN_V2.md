@@ -2110,3 +2110,12 @@ Kamu: aku tidur di mana?
 Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
 ```
 Perbandingan dengan giliran sebelumnya dalam sesi pengujian: bentuk `di mana aku tidur?` setelah fakta yang sama berhasil dijawab `Di rumah.`; bentuk `aku tidur di mana?` justru memicu klarifikasi. Penilaian: **variasi susunan pertanyaan lokasi belum konsisten** meskipun target informasi dan fakta konteks sama. Jangan simpulkan lapisan penyebab hanya dari keluaran CLI.
+
+
+### Tambahan transcript interaktif — pengulangan pertanyaan setelah variasi gagal (2026-12-02)
+Sesi `TERMUX-AT-001` dilanjutkan tanpa reset setelah bentuk pertanyaan `aku tidur di mana?` memicu klarifikasi:
+```text
+Kamu: di mana aku tidur?
+Sistem: Di rumah.
+```
+Penilaian: **fakta lokasi tidur tetap tersedia dan dapat dijawab setelah variasi susunan pertanyaan sebelumnya gagal**. Ini menguatkan bahwa kegagalan sebelumnya tidak menghapus fakta atau memutus kesinambungan konteks. Namun, dua bentuk pertanyaan yang menanyakan lokasi tidur dengan fakta dan konteks sama tetap menghasilkan keluaran berbeda: satu meminta klarifikasi, satu menjawab langsung. Konsistensi pemahaman variasi susunan pertanyaan **belum lulus**. Penyebab lapisan belum dapat ditentukan dari keluaran CLI.
