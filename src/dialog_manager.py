@@ -153,7 +153,11 @@ def kelola_dialog(konteks, teks, hasil_semantik=None, intent=None, speaker_id="p
         isinstance(predikat_sekarang, Mapping)
         and bool(predikat_sekarang.get("lemma"))
     )
-    pertanyaan_eliptis = intent == "pertanyaan" and not ada_predikat_sekarang
+    pertanyaan_eliptis = (
+        isinstance(makna, Mapping)
+        and makna.get("jenis") == "pertanyaan"
+        and not ada_predikat_sekarang
+    )
     konteks_terkait = None
     if pertanyaan_eliptis and (topik_sebelumnya or rujukan_sebelumnya):
         konteks_terkait = {
