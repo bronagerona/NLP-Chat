@@ -989,10 +989,6 @@ class ParserTests(unittest.TestCase):
         self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_pertanyaan_objek_depan_apa_yang_subjek_predikat(self):
         hasil = self.analisis("Apa yang aku minum?")
         self.assertEqual(hasil["status"], "cocok")
@@ -1014,3 +1010,6 @@ if __name__ == "__main__":
         self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_objek")
         self.assertEqual(hasil["pola"], "S-P-O")
         self.assertEqual(hasil["unsur"][-1]["lemma"], ["apa"])
+
+if __name__ == "__main__":
+    unittest.main()
