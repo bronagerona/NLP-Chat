@@ -1194,6 +1194,15 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["klausa"][1]["unsur"][1]["lemma"], ["percaya"])
                 self.assertEqual(hasil["klausa"][1]["unsur"][2]["lemma"], ["kamu"])
 
+    def test_larangan_dengan_frasa_preposisional_bertingkat(self):
+        hasil = self.analisis("jangan menyanyi di dekat ku")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "larangan")
+        self.assertEqual(hasil["pola"], "P-K")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["jangan", "nyanyi"])
+        self.assertEqual(hasil["unsur"][1]["fungsi"], "K")
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["di", "dekat", "ku"])
+
     def test_larangan_dengan_interjeksi_pembuka_dan_keterangan_tujuan(self):
         hasil = self.analisis("hei jangan main ke hutan")
         self.assertEqual(hasil["status"], "cocok")
