@@ -863,5 +863,11 @@ Kamu:
 
 - CI untuk commit tes integrasi `33d8de49457aa640e43346d9daecbd911055e` selesai dengan status **completed/success**, workflow run **46868995743**: https://github.com/bronagerona/NLP-Chat/actions/runs/46868995743.
 - Regression test Parser, Semantic Interpreter, dan integrasi Chatbot lulus dalam workflow tersebut.
-- Retest interaktif Termux masih menunggu. Kelulusan percakapan nyata baru dinyatakan setelah transkrip retest diperiksa.
-- Langkah retest: `git pull origin main`, lalu jalankan kembali `Saya makan nasi kemudian saya mandi.`. Hasil yang diharapkan adalah kalimat yang dipahami dan direalisasikan dengan urutan tindakan tetap terjaga.
+- Retest interaktif Termux **lulus**. Transkrip aktual:
+
+  ```text
+  Kamu: saya makan nasi kemudian saya mandi
+  Sistem: Saya makan nasi kemudian saya mandi.
+  Kamu:
+  ```
+- Evaluasi: sistem memahami kedua klausa dan mempertahankan konjungsi serta urutan tindakan `kemudian` pada realisasi. Ini membuktikan pola kalimat yang diuji, bukan seluruh variasi kalimat majemuk.
