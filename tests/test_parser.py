@@ -1146,5 +1146,23 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["unsur"][1]["lemma"], ["ingin"])
         self.assertEqual(hasil["unsur"][2]["lemma"], ["apa"])
 
+    def test_klausa_syarat_di_belakang_klausa_utama(self):
+        for teks in (
+            "Aku percaya kamu kalau kau makan nasi.",
+            "Aku percaya kamu, kalau kau makan nasi.",
+        ):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["jenis_kalimat"], "majemuk_bertingkat")
+                self.assertEqual(hasil["klausa"][0]["hubungan"], "syarat")
+                self.assertEqual(hasil["klausa"][0]["unsur"][0]["lemma"], ["kau"])
+                self.assertEqual(hasil["klausa"][0]["unsur"][1]["lemma"], ["makan"])
+                self.assertEqual(hasil["klausa"][0]["unsur"][2]["lemma"], ["nasi"])
+                self.assertEqual(hasil["klausa"][1]["hubungan"], "utama")
+                self.assertEqual(hasil["klausa"][1]["unsur"][0]["lemma"], ["aku"])
+                self.assertEqual(hasil["klausa"][1]["unsur"][1]["lemma"], ["percaya"])
+                self.assertEqual(hasil["klausa"][1]["unsur"][2]["lemma"], ["kamu"])
+
 if __name__ == "__main__":
     unittest.main()
