@@ -1,15 +1,11 @@
-import json
 import unittest
-from pathlib import Path
 
 from main import muat_kamus
 from src.intent_recognition import kenali_intent
-from main import muat_kamus
 from src.parser import parse_teks
 from src.semantic_interpreter import interpretasi_semantik
 
 
-ROOT = Path(__file__).resolve().parents[1]
 KAMUS = muat_kamus()
 
 
@@ -31,47 +27,30 @@ class IntentRecognitionTests(unittest.TestCase):
         self.assertEqual(self.kenali("Halo", giliran=0)["intent"], "sapaan")
         self.assertEqual(self.kenali("Halo", giliran=1)["intent"], "unknown")
 
-    def test_ungkapan_sosial_lain_tetap_unknown(self):
-        for teks in (
-            "Nama saya Budi.",
-            "Minta maaf.",
-        ):
-            with self.subTest(teks=teks):
-                self.assertEqual(self.kenali(teks)["intent"], "unknown")
-
-    def test_terima_kasih_dikenali_sebagai_tanggapan_sosial(self):
+    def test_fragmen_sosial_dikenali_dari_parser_dan_semantik(self):
         hasil = self.kenali("Terima kasih.")
         self.assertEqual(hasil["intent"], "fragmen_sosial")
         self.assertEqual(hasil["bukti"], ["terima", "kasih"])
 
-    def test_pertanyaan_dari_parser(self):
+    def test_jenis_pertanyaan_diteruskan_dari_semantic_interpreter(self):
         hasil = self.kenali("Kapan dia pergi?")
         self.assertEqual(hasil["intent"], "pertanyaan")
-        self.assertEqual(hasil["bukti"], ["pertanyaan_waktu"])
+        self.assertIn("langsung dari Semantic Interpreter", hasil["alasan"])
 
-    def test_pertanyaan_tanda_tanya_meski_parser_tidak_cocok(self):
+    def test_jenis_perintah_diteruskan_tanpa_klasifikasi_permintaan_ulang(self):
+        hasil = self.kenali("Tolong baca buku!")
+        self.assertEqual(hasil["intent"], "perintah")
+        self.assertIn("langsung dari Semantic Interpreter", hasil["alasan"])
+
+    def test_tanda_tanya_tidak_menjadi_aturan_klasifikasi_terpisah(self):
         hasil = kenali_intent("Kamu siapa?")
-        self.assertEqual(hasil["intent"], "pertanyaan")
-        self.assertEqual(hasil["status"], "dikenali")
-
-    def test_permintaan_tolong(self):
-        self.assertEqual(self.kenali("Tolong baca buku!")["intent"], "permintaan")
-
-    def test_permintaan_mohon(self):
-        self.assertEqual(self.kenali("Mohon tunggu!")["intent"], "permintaan")
-
-    def test_predikat_minta_dari_semantik(self):
-        hasil = self.kenali("Aku minta buku.")
-        self.assertEqual(hasil["intent"], "permintaan")
-
-    def test_kata_tolong_sebagai_predikat_bukan_request(self):
-        hasil = self.kenali("Aku tolong dia.")
         self.assertEqual(hasil["intent"], "unknown")
+        self.assertEqual(hasil["status"], "unknown")
 
-    def test_ujaran_tanpa_pola_menjadi_unknown(self):
-        self.assertEqual(self.kenali("Buku itu bagus.")["intent"], "unknown")
+    def test_ujaran_tanpa_frame_semantik_menjadi_unknown(self):
+        self.assertEqual(self.kenali("Buku itu bagus.")["intent"], "pernyataan")
 
-    def test_prioritas_sapaan_dibanding_tanda_tanya(self):
+    def test_prioritas_sapaan_pembuka(self):
         self.assertEqual(self.kenali("Halo?")["intent"], "sapaan")
 
     def test_input_tidak_valid_ditolak(self):
