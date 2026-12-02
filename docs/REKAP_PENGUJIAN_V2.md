@@ -2059,3 +2059,14 @@ Kamu: Tolong baca buku!
 Sistem: tolong baca buku.
 ```
 Penilaian: **gagal memahami/menindaklanjuti permintaan**. Sistem hanya mengulang teks permintaan dalam huruf kecil; tidak ada bukti bahwa tindakan membaca dipahami atau dijalankan. Temuan ini melengkapi catatan pengulangan permintaan pada evaluasi Answer Tool. Butir uji permintaan di 8.3.1 tetap belum dinyatakan lulus.
+
+
+### Tambahan transcript interaktif — reset konteks (2026-12-02)
+Sesi `TERMUX-AT-001` dilanjutkan dengan perintah reset:
+```text
+Kamu: reset
+Sistem: Konteks percakapan sudah direset.
+Kamu: Di mana aku tidur?
+Sistem: Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan lokasi terkait tidur; jawabannya tidak dapat dipastikan dari konteks saat ini.
+```
+Penilaian: **lulus untuk penghapusan fakta sesi melalui perintah reset**. Sebelum reset, sistem dapat menjawab `Di rumah.` berdasarkan pernyataan `aku tidur di rumah`; sesudah reset, sistem menyatakan informasi lokasi tidur tidak tersedia dan tidak membocorkan fakta lama. Respons konfirmasi reset juga tampil. Bukti ini hanya mencakup reset dalam proses yang sama; isolasi antarproses/sesi baru belum diuji. Permintaan `Tolong baca buku!` pada sesi yang sama tetap gagal karena hanya diulang dalam huruf kecil.
