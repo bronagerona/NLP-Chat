@@ -2520,19 +2520,70 @@
       "lemma": "miskin",
       "pos": "adjektiva",
       "makna": "Memiliki harta atau sumber daya yang sangat terbatas.",
-      "turunan": {}
+      "turunan": {
+        "memiskinkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimiskinkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kemiskinan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "termiskin": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "mahal",
       "pos": "adjektiva",
       "makna": "Memiliki harga yang tinggi.",
-      "turunan": {}
+      "turunan": {
+        "memahalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimahalkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kemahalan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "termahal": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "murah",
       "pos": "adjektiva",
       "makna": "Memiliki harga yang rendah.",
-      "turunan": {}
+      "turunan": {
+        "memurahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimurahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kemurahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "termurah": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "penuh",
