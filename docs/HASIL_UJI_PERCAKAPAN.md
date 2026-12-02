@@ -1173,7 +1173,8 @@ Kamu:
 - Regression test Morphological Analyzer: `817e29d9fb83397f437dbf4bc0db9e79ed7e1a2b`.
 - Regression test Semantic Interpreter: `25bda06b1d2f639153ee8d79edb16be59c12717d`.
 - CI awal pada integrasi Chatbot gagal hanya karena assertion mengharapkan huruf kecil `anda`, sementara kapitalisasi keluaran yang benar adalah `Anda`; 493 tes lainnya lulus dan satu tes ini mencapai pemeriksaan respons setelah Parser dan semantik lengkap. Assertion diperbaiki agar sesuai kapitalisasi keluaran.
-- Commit koreksi assertion dan hasil CI berikutnya: menunggu.
+- Koreksi assertion kapitalisasi pada tes integrasi Chatbot: `ae4e4de9ddd27f1b11b467f8b92a3ca8efb105df`.
+- CI run `46887075774` selesai dengan status **completed/success** pada SHA yang sama: https://github.com/bronagerona/NLP-Chat/actions/runs/46887075774. Validasi kamus, unit tests, dan replay korpus Answer Tool berhasil.
 - Retest interaktif Termux: menunggu hasil pengguna.
 
 ### Batas evaluasi
