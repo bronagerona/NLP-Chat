@@ -1267,7 +1267,7 @@ Sistem: Daripada makan, lebih baik minum.
 **Tanggal:** 2026-12-02  
 **Fokus:** Parser, Semantic Interpreter, dan Answer Tool.  
 **Status percakapan:** Gagal pada pengujian awal; menunggu retest interaktif pengguna.  
-**Status CI:** Belum terkonfirmasi untuk commit implementasi.
+**Status CI:** LULUS pada commit akhir `a8a7cf5d25b079a73ba7759e55b95d8b4727c9d3` (run #1570).
 
 ### Transkrip aktual pengujian awal
 
@@ -1303,3 +1303,14 @@ Sistem: Aku cinta kamu, jadi jangan sedih ya.
 ```
 
 **Batas kesimpulan:** Sampai pengguna mengirim hasil uji Termux, perbaikan ini baru memiliki regression test yang ditambahkan ke repositori; kelulusan interaktif belum terbukti. Dukungan yang dituju terbatas pada penghubung hasil `jadi` setelah koma dan larangan keadaan dengan partikel akhir.
+
+
+### Catatan CI dan penyesuaian regression test
+
+Run pertama (#1569) gagal pada satu assertion lama di tes larangan `menyanyi di dekat ku`: ekspektasi tes memakai bentuk permukaan `menyanyi`, sedangkan realisasi sistem memang menormalkan verba menjadi lemma `nyanyi`. Tidak ada kegagalan pada tes baru untuk hubungan `jadi` dan larangan keadaan. Assertion lama diselaraskan dengan perilaku normalisasi yang telah diuji pengguna.
+
+- Commit penyesuaian assertion: `a8a7cf5d25b079a73ba7759e55b95d8b4727c9d3`.
+- CI run #1570: **LULUS** — validasi kamus, unit tests, dan replay korpus Answer Tool semuanya berhasil.
+- Tautan CI: https://github.com/bronagerona/NLP-Chat/actions/runs/46892898272
+
+Retest interaktif untuk kalimat baru masih menunggu hasil pengguna.
