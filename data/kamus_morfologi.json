@@ -2865,6 +2865,416 @@
           "pola": "me--kan"
         }
       ]
+    },
+    {
+      "lemma": "tanya",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "bertanya",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "menanyakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "ditanyakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "pertanyaan",
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        {
+          "bentuk": "penanya",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "ditanyai",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "menanyai",
+          "pos": "verba",
+          "pola": "me-i"
+        }
+      ]
+    },
+    {
+      "lemma": "ikut",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mengikuti",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "diikuti",
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        {
+          "bentuk": "pengikut",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "ikutan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "keikutsertaan",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "mengikutsertakan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "diikutsertakan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "jadi",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menjadi",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dijadikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "menjadikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "kejadian",
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        {
+          "bentuk": "terjadi",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "terjadinya",
+          "pos": "nomina",
+          "pola": "ter--nya"
+        },
+        {
+          "bentuk": "jadinya",
+          "pos": "nomina",
+          "pola": "-nya"
+        }
+      ]
+    },
+    {
+      "lemma": "sebut",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menyebut",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "disebut",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "sebutan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penyebutan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "penyebut",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "menyebutkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "disebutkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "catat",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "mencatat",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dicatat",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "catatan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "pencatat",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "pencatatan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "mencatatkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dicatatkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "simpan",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menyimpan",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "disimpan",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "simpanan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penyimpan",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "penyimpanan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "tersimpan",
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        {
+          "bentuk": "menyimpankan",
+          "pos": "verba",
+          "pola": "me--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "hubung",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menghubungkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "dihubungkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "hubungan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "berhubungan",
+          "pos": "verba",
+          "pola": "ber-an"
+        },
+        {
+          "bentuk": "penghubung",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "penghubungan",
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        {
+          "bentuk": "terhubung",
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      ]
+    },
+    {
+      "lemma": "tonton",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menonton",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "ditonton",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "tontonan",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penonton",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "menontoni",
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        {
+          "bentuk": "ditontonkan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "menontonkan",
+          "pos": "verba",
+          "pola": "me--kan"
+        }
+      ]
+    },
+    {
+      "lemma": "nyanyi",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "bernyanyi",
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        {
+          "bentuk": "menyanyi",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "dinyanyikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "nyanyian",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penyanyi",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "menyanyikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "nyanyiannya",
+          "pos": "nomina",
+          "pola": "-an-nya"
+        }
+      ]
+    },
+    {
+      "lemma": "tari",
+      "pos": "verba",
+      "turunan": [
+        {
+          "bentuk": "menari",
+          "pos": "verba",
+          "pola": "me-"
+        },
+        {
+          "bentuk": "ditari",
+          "pos": "verba",
+          "pola": "di-"
+        },
+        {
+          "bentuk": "tarian",
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        {
+          "bentuk": "penari",
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        {
+          "bentuk": "menarikan",
+          "pos": "verba",
+          "pola": "me--kan"
+        },
+        {
+          "bentuk": "ditarikan",
+          "pos": "verba",
+          "pola": "di--kan"
+        },
+        {
+          "bentuk": "bertari",
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      ]
     }
   ]
 }
