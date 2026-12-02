@@ -485,12 +485,10 @@ class ChatbotParticipantContractTests(unittest.TestCase):
             speaker_id="pemain-a", addressee_id="pemain-b",
         )
         self.assertEqual(pertama["semantik"], "lengkap")
-        print("DEBUG_FACTS", bot.konteks["fakta"])
         kedua = bot.kirim(
             "Di mana kamu tidur?",
             speaker_id="pemain-b", addressee_id="pemain-a",
         )
-        print("DEBUG_SECOND", kedua)
         self.assertEqual(kedua["status"], "dihasilkan")
         self.assertEqual(kedua["respons"], "Di rumah.")
         self.assertEqual(kedua["jawaban"]["evidence"][0]["fact_id"], "turn-1")
