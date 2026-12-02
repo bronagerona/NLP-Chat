@@ -67,6 +67,17 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertIsNone(kedua["respons"])
         self.assertEqual(bot.konteks["giliran"], 2)
 
+    def test_pertanyaan_lokasi_dimana_dengan_penulisan_gabung(self):
+        bot = Chatbot()
+        fakta = bot.kirim("Aku tidur di rumah.")
+        jawaban = bot.kirim("dimana aku tidur?")
+
+        self.assertEqual(fakta["parser"], "cocok")
+        self.assertEqual(jawaban["parser"], "cocok")
+        self.assertEqual(jawaban["semantik"], "lengkap")
+        self.assertEqual(jawaban["jawaban"], "Di rumah.")
+        self.assertEqual(jawaban["respons"], "Di rumah.")
+
     def test_variasi_realisasi_dapat_dipilih_melalui_pipeline_chatbot(self):
         akhir = Chatbot().kirim("Aku tidur di rumah.", variasi_realisasi=0)
         depan = Chatbot().kirim("Aku tidur di rumah.", variasi_realisasi=1)
