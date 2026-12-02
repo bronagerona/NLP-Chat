@@ -1121,6 +1121,18 @@ Kamu:
 - CI run `46886002952` selesai dengan status **completed/success** pada commit integrasi tersebut: https://github.com/bronagerona/NLP-Chat/actions/runs/46886002952.
 - Retest interaktif Termux: menunggu hasil pengguna.
 
+### Retest interaktif pengguna
+
+**Status:** Lulus untuk contoh yang diuji.
+
+```text
+Kamu: tolong jemput aku di rumah
+Sistem: tolong jemput aku di rumah.
+Kamu:
+```
+
+Hasil ini mengonfirmasi bahwa kalimat permintaan sopan tanpa tanda seru dengan objek pronominal `aku` dan keterangan tempat `di rumah` berhasil dipahami dan direalisasikan pada pengujian interaktif.
+
 ### Batas evaluasi
 
-Cakupan perbaikan ini adalah permintaan sopan yang ditandai `tolong` atau `mohon` tanpa tanda seru. Hasil untuk contoh `tolong jemput aku di rumah` belum dinyatakan lulus sampai CI dan retest interaktif selesai.
+Cakupan perbaikan ini adalah permintaan sopan yang ditandai `tolong` atau `mohon` tanpa tanda seru. Contoh `tolong jemput aku di rumah` telah lulus CI dan retest interaktif. Cakupan ini tidak otomatis membuktikan seluruh variasi permintaan dengan `tolong` atau `mohon`.
