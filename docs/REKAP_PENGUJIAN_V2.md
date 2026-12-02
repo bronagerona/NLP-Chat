@@ -2099,3 +2099,14 @@ Penilaian:
 - Pernyataan lengkap `aku makan sayur` diterima dan direalisasikan sebagai `Aku makan sayur.`.
 - Fragmen `sayur` tidak diperlakukan sebagai jawaban klarifikasi yang merujuk ke giliran sebelumnya; sistem justru menafsirkannya sebagai pelaku dan meminta tindakan/keadaan. **Klarifikasi lanjutan belum berhasil**; penyebab lapisan belum ditentukan dari log antarmuka.
 - `terima kasih` dikenali sebagai fungsi ujaran, tetapi keluaran masih berupa metadata internal `[fungsi ujaran dikenali: ungkapan_terima_kasih]`, bukan balasan sosial alami. **Pengenalan fungsi berhasil, realisasi respons sosial gagal**.
+
+
+### Tambahan transcript interaktif — variasi susunan pertanyaan lokasi (2026-12-02)
+Sesi `TERMUX-AT-001`:
+```text
+Kamu: aku tidur di rumah
+Sistem: Aku tidur di rumah.
+Kamu: aku tidur di mana?
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+```
+Perbandingan dengan giliran sebelumnya dalam sesi pengujian: bentuk `di mana aku tidur?` setelah fakta yang sama berhasil dijawab `Di rumah.`; bentuk `aku tidur di mana?` justru memicu klarifikasi. Penilaian: **variasi susunan pertanyaan lokasi belum konsisten** meskipun target informasi dan fakta konteks sama. Jangan simpulkan lapisan penyebab hanya dari keluaran CLI.
