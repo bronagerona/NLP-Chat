@@ -380,7 +380,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         pernyataan = bot.kirim("Aku ingin makan.")
         self.assertEqual(pernyataan["parser"], "cocok")
         self.assertEqual(pernyataan["semantik"], "lengkap")
-        self.assertEqual(pernyataan["jawaban"]["status"], "bukan_pertanyaan")
+        self.assertIsNone(pernyataan["jawaban"])
         self.assertEqual(
             bot.konteks["fakta"][0]["proposition"]["complement"]["lemma"],
             ["makan"],
