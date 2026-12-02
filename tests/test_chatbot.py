@@ -213,15 +213,15 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertIn("terkait tidur", hasil["respons"])
         self.assertNotIn("terkait makan", hasil["respons"])
 
-    def test_pertanyaan_umum_diproses_tanpa_retrieval_pengetahuan(self):
+    def test_ujaran_tanya_umum_tidak_mengaktifkan_retrieval_pengetahuan(self):
         hasil = Chatbot().kirim("Apa ibu kota Indonesia?")
-        self.assertEqual(hasil["intent"], "pertanyaan")
+        self.assertEqual(hasil["intent"], "pernyataan")
         self.assertNotIn("pengetahuan", hasil)
         self.assertNotIn("Jakarta", hasil["respons"])
 
-    def test_pertanyaan_tentang_proyek_tidak_diambil_dari_knowledge_base(self):
+    def test_ujaran_tanya_tentang_proyek_tidak_mengaktifkan_knowledge_base(self):
         hasil = Chatbot().kirim("Apa itu NLP-Chat?")
-        self.assertEqual(hasil["intent"], "pertanyaan")
+        self.assertEqual(hasil["intent"], "pernyataan")
         self.assertNotIn("pengetahuan", hasil)
         self.assertNotIn("rule-based", hasil["respons"])
         self.assertNotIn("Sumber: README.md", hasil["respons"])
@@ -262,7 +262,7 @@ class ChatbotPipelineTests(unittest.TestCase):
                 hasil = Chatbot().kirim(teks)
                 self.assertEqual(hasil["parser"], "cocok")
                 self.assertEqual(hasil["semantik"], "lengkap")
-                self.assertEqual(hasil["intent"], "pertanyaan")
+                self.assertEqual(hasil["intent"], "pernyataan")
                 self.assertIn("target yang ditanyakan " + target, hasil["respons"].lower())
                 self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"].lower())
                 self.assertNotIn("Sumber:", hasil["respons"])
@@ -271,7 +271,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = Chatbot().kirim("Kamu punya berapa buku?")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
-        self.assertEqual(hasil["intent"], "pertanyaan")
+        self.assertEqual(hasil["intent"], "pernyataan")
         self.assertIn("target yang ditanyakan jumlah terkait buku", hasil["respons"].lower())
         self.assertIn("informasi untuk menjawabnya belum tersedia", hasil["respons"].lower())
         self.assertNotIn("Sumber:", hasil["respons"])
