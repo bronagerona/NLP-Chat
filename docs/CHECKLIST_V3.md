@@ -16,6 +16,14 @@ Checklist V3 dibuat untuk menghasilkan keputusan final tentang **setiap tool, mo
 
 Jangan mempertahankan komponen hanya karena sudah pernah dibuat, sudah memiliki tes, atau membutuhkan sedikit penyesuaian. Setiap komponen harus membuktikan bahwa tugasnya unik dan diperlukan.
 
+## Keputusan arsitektur yang sudah ditetapkan pengguna
+
+- **Answer Tool WAJIB ADA dan WAJIB DIPERTAHANKAN.** Fungsinya adalah membentuk jawaban alami secara dinamis berdasarkan makna yang dipahami, konteks percakapan, dan fakta yang tersedia.
+- Audit komponen lain harus menilai apakah ada tool atau modul yang mengambil alih, menduplikasi, atau mengulang tanggung jawab Answer Tool.
+- Jika ditemukan tumpang tindih dengan tanggung jawab Answer Tool, **Answer Tool tetap dipertahankan**. Komponen lain yang menduplikasi tugas tersebut harus digabungkan ke pemilik yang tepat atau dihapus dari runtime; jangan menghapus Answer Tool untuk menyelesaikan duplikasi.
+- Komponen lain tetap boleh dipertahankan hanya jika terbukti memiliki tanggung jawab pendukung yang berbeda dan benar-benar diperlukan. Nama atau keberadaannya saja bukan alasan untuk mempertahankannya.
+- Keputusan ini tidak mengizinkan Answer Tool membuat dialog template, bank kalimat, skrip, atau menebak fakta. Jawaban tetap harus dinamis dan berpijak pada bukti.
+
 ## Larangan dan batas tetap
 
 - DILARANG menggunakan Knowledge Base (KB) atau Retrieval dalam runtime percakapan.
