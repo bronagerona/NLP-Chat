@@ -270,11 +270,12 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertIsNotNone(bot.konteks["rujukan_aktif"])
         self.assertIsNotNone(bot.konteks["topik_aktif"])
         self.assertTrue(bot.konteks["riwayat"])
+        self.assertTrue(bot.konteks["fakta"])
 
         bot.reset()
         self.assertEqual(bot.konteks, {
             "giliran": 0, "riwayat": [], "rujukan_aktif": None,
-            "topik_aktif": None, "intent_terakhir": None,
+            "topik_aktif": None, "intent_terakhir": None, "fakta": [],
         })
         hasil = bot.kirim("Dia tidur.")
         self.assertNotIn("Anak tidur", hasil["respons"])
