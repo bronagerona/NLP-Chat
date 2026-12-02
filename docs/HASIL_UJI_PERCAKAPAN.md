@@ -1175,7 +1175,15 @@ Kamu:
 - CI awal pada integrasi Chatbot gagal hanya karena assertion mengharapkan huruf kecil `anda`, sementara kapitalisasi keluaran yang benar adalah `Anda`; 493 tes lainnya lulus dan satu tes ini mencapai pemeriksaan respons setelah Parser dan semantik lengkap. Assertion diperbaiki agar sesuai kapitalisasi keluaran.
 - Koreksi assertion kapitalisasi pada tes integrasi Chatbot: `ae4e4de9ddd27f1b11b467f8b92a3ca8efb105df`.
 - CI run `46887075774` selesai dengan status **completed/success** pada SHA yang sama: https://github.com/bronagerona/NLP-Chat/actions/runs/46887075774. Validasi kamus, unit tests, dan replay korpus Answer Tool berhasil.
-- Retest interaktif Termux: menunggu hasil pengguna.
+- Retest interaktif Termux: **LULUS**. Transkrip aktual:
+
+```text
+Kamu: anda harus menjemputku di rumah
+Sistem: Anda harus menjemputku di rumah.
+Kamu:
+```
+
+- Kesimpulan terbatas: bentuk deklaratif dengan subjek `anda`, modal kewajiban `harus`, verba `menjemputku` (lemma `jemput`, enklitik `-ku`), dan keterangan tempat `di rumah` berhasil diproses dan direalisasikan. Ini belum membuktikan seluruh variasi modalitas, enklitik, atau keterangan.
 
 ### Batas evaluasi
 
