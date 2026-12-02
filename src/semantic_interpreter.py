@@ -235,6 +235,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_waktu", "pertanyaan_ya_tidak", "pertanyaan_alasan",
         "pertanyaan_cara", "pertanyaan_lokasi", "pertanyaan_tujuan",
         "pertanyaan_asal", "pertanyaan_jumlah", "pertanyaan_predikat",
+        "pertanyaan_pelengkap",
     }
     target = {
         "pertanyaan_subjek": "pelaku",
@@ -248,6 +249,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_asal": "asal",
         "pertanyaan_jumlah": "jumlah",
         "pertanyaan_predikat": "predikat",
+        "pertanyaan_pelengkap": "pelengkap",
     }.get(jenis_kalimat)
 
     makna = {
