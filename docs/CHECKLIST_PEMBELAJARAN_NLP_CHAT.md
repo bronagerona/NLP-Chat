@@ -81,15 +81,15 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [x] Sistem tidak menukar tindakan dengan pelaku, objek, atau keadaan lain.
   - Bukti: uji interaktif Termux 2026-12-02; regression test Parser, Semantic Interpreter, dan Answer Tool; CI sukses pada commit `f106c183b6bb2a59d5c9c269df31d45aba91a3f3`.
 
-- [~] **AT-05 — Menjawab pertanyaan lokasi dari fakta percakapan.**
-  - Skenario dasar: “Aku tidur di rumah.” → “Di mana aku tidur?” berhasil dijawab “Di rumah.” pada uji interaktif 2026-12-02.
-  - Variasi ejaan: “dimana aku tidur?” gagal membentuk makna.
+- [x] **AT-05 — Menjawab pertanyaan lokasi dari fakta percakapan.**
+  - Skenario uji: “Aku tidur di rumah.” → “dimana aku tidur?” → “Di rumah.”
+  - Skenario abstention: setelah reset konteks, “dimana aku tidur?” → sistem menyatakan informasi lokasi belum tersedia dan tidak menebak.
   - Kriteria lulus:
-    - [x] Target pertanyaan lokasi dikenali pada bentuk terpisah “di mana”.
+    - [x] Target pertanyaan lokasi dikenali pada bentuk terpisah “di mana” dan bentuk gabung “dimana”.
     - [x] Jawaban mengambil lokasi yang benar dari fakta, yaitu “di rumah”.
-    - [ ] Jika lokasi tidak tersedia, sistem abstain dan tidak menebak.
-    - [ ] Variasi penulisan “dimana” ditangani atau batas dukungannya dinyatakan secara eksplisit.
-  - Status [~] dipertahankan karena ada kegagalan nyata pada variasi penulisan dan kriteria abstention belum diuji. Akar masalah “dimana” masih perlu ditelusuri; belum dipastikan apakah berada di tokenizer, morfologi, parser, atau semantic interpreter.
+    - [x] Jika lokasi tidak tersedia, sistem abstain dan tidak menebak.
+  - Akar masalah variasi gabung ditemukan pada Tokenizer: “dimana” sebelumnya menjadi satu token, sedangkan Parser memerlukan token “di” + “mana”. Perbaikan Tokenizer disertai regression test tokenizer, parser, dan end-to-end.
+  - Bukti uji interaktif Termux 2026-12-02: kedua skenario di atas lulus. CI seluruh job sukses pada commit d6bb83c52cc635264b00c99cac9cd24caf9bcf0d, run 46852947094 (validasi kamus, 460 unit test, replay korpus Answer Tool).
 
 - [ ] **AT-06 — Menjawab pertanyaan waktu dari fakta percakapan.**
   - Kriteria lulus:
@@ -198,9 +198,9 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: retest interaktif AT-05 setelah perbaikan Tokenizer dan uji abstention lokasi.**
+**Pengujian berikutnya: AT-06 — pertanyaan waktu dari fakta percakapan.**
 
-Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Setelah AT-03 selesai dinilai dan hasilnya dicatat, lanjut ke AT-04.
+Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. AT-01 sampai AT-05 sudah dinilai; jangan mengulang tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Lanjutkan sesuai urutan ke AT-06.
 
 ## Siklus kerja
 
