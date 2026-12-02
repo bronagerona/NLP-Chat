@@ -684,7 +684,10 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
     - Tes CI lulus pada parser/morfologi: commit 7ed2c633bb2478378dc0e9ac9f478417649f3724, run 46823392152.
     - Tes frame Semantic Interpreter lulus: commit 5253aa06828b602af3232e89df1a37a994e7f7ba, run 46823504037.
     - Tes integrasi Answer Tool lulus: fakta cocok menghasilkan objek “air” dengan evidence; tanpa fakta menghasilkan abstention dan proposisi kosong. Commit b3afb6464da1c7580353185c221bf3b1efe41881, run 46823510369.
-    - **Masih terbuka:** verifikasi Dialog Manager memasok fakta pernyataan ke Answer Tool dalam sesi percakapan; uji interaktif Termux “Aku minum air.” lalu “Apa yang aku minum?”; rekam hasilnya sebelum mencentang.
+    - Uji Termux sesi baru: “Aku minum air.” → “Apa yang aku minum?” menghasilkan “Air.”; lulus end-to-end.
+    - Uji kompatibilitas “Kamu baca buku” → “Kamu baca apa?” semula abstain. Akar penyebab terverifikasi: CLI tidak mengirim addressee_id sehingga pronomina “kamu” tidak terikat dan klaim tidak disimpan. CLI kini mengirim addressee_id="sistem"; tes integrasi CLI ditambahkan pada ChatInterfaceParticipantTests.
+    - Commit CLI: e04199438ce32ea118e853f07d46c9de28bec630. Commit tes integrasi: 052f2854e250127f7fd17af3c3f558ceb5196a08; CI sedang diverifikasi.
+    - **Masih terbuka:** CI commit tes integrasi harus completed/success dan uji ulang Termux perlu mengonfirmasi kedua pasangan pertanyaan sebelum mencentang.
     - Kriteria akhir tetap: Parser, Semantic Interpreter, Dialog Manager, dan Answer Tool menunjukkan struktur/status yang tepat; evidence jawaban cocok dengan fakta; tanpa fakta tidak mengarang; pola lama tetap lulus.
   - [ ] 8.5.2 Prioritas 2 — samakan pemahaman variasi susunan pertanyaan lokasi.
     - Regresi positif: “Di mana aku tidur?” dan “Aku tidur di mana?” menghasilkan target lokasi serta subjek/predikat ekuivalen.
