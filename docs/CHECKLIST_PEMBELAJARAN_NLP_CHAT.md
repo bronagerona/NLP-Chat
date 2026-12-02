@@ -81,13 +81,15 @@ Status pada judul tiap kemampuan adalah status resmi kemampuan tersebut. Subbuti
     - [x] Sistem tidak menukar tindakan dengan pelaku, objek, atau keadaan lain.
   - Bukti: uji interaktif Termux 2026-12-02; regression test Parser, Semantic Interpreter, dan Answer Tool; CI sukses pada commit `f106c183b6bb2a59d5c9c269df31d45aba91a3f3`.
 
-- [ ] **AT-05 — Menjawab pertanyaan lokasi dari fakta percakapan.**
-  - Contoh skenario: “Aku tidur di rumah.” → “Di mana aku tidur?”
+- [~] **AT-05 — Menjawab pertanyaan lokasi dari fakta percakapan.**
+  - Skenario dasar: “Aku tidur di rumah.” → “Di mana aku tidur?” berhasil dijawab “Di rumah.” pada uji interaktif 2026-12-02.
+  - Variasi ejaan: “dimana aku tidur?” gagal membentuk makna.
   - Kriteria lulus:
-    - [ ] Target pertanyaan dikenali sebagai lokasi.
-    - [ ] Jawaban mengambil lokasi dari fakta yang cocok.
+    - [x] Target pertanyaan lokasi dikenali pada bentuk terpisah “di mana”.
+    - [x] Jawaban mengambil lokasi yang benar dari fakta, yaitu “di rumah”.
     - [ ] Jika lokasi tidak tersedia, sistem abstain dan tidak menebak.
-  - Catatan: perilaku lokasi pernah diuji dalam rangkaian pengujian lama; kemampuan ini belum dinyatakan lulus dalam checklist pembelajaran baru.
+    - [ ] Variasi penulisan “dimana” ditangani atau batas dukungannya dinyatakan secara eksplisit.
+  - Status [~] dipertahankan karena ada kegagalan nyata pada variasi penulisan dan kriteria abstention belum diuji. Akar masalah “dimana” masih perlu ditelusuri; belum dipastikan apakah berada di tokenizer, morfologi, parser, atau semantic interpreter.
 
 - [ ] **AT-06 — Menjawab pertanyaan waktu dari fakta percakapan.**
   - Kriteria lulus:
@@ -196,7 +198,7 @@ Hitung berdasarkan **jumlah kemampuan (AT-ID)**, bukan jumlah subbutir kriteria 
 
 ## Posisi kerja saat ini
 
-**Pengujian berikutnya: AT-05 — pertanyaan lokasi.**
+**Pengujian berikutnya: investigasi kegagalan variasi “dimana” pada AT-05.**
 
 Jangan mengulang AT-01 atau AT-02 tanpa perubahan kode, regresi, atau kebutuhan diagnosis yang jelas. Setelah AT-03 selesai dinilai dan hasilnya dicatat, lanjut ke AT-04.
 
