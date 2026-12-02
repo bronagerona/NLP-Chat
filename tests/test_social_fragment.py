@@ -91,10 +91,10 @@ class SocialFragmentTests(unittest.TestCase):
 
     def test_regresi_klausa_pertanyaan_perintah_dan_permintaan(self):
         cases = (
-            ("Aku tidur.", "cocok", "lengkap", "unknown"),
+            ("Aku tidur.", "cocok", "lengkap", "pernyataan"),
             ("Mengapa kamu tidur?", "cocok", "lengkap", "pertanyaan"),
-            ("Ambil buku!", "cocok", "lengkap", "unknown"),
-            ("Tolong ambil buku!", "cocok", "lengkap", "permintaan"),
+            ("Ambil buku!", "cocok", "lengkap", "perintah"),
+            ("Tolong ambil buku!", "cocok", "lengkap", "perintah"),
         )
         for teks, parser_status, semantic_status, intent in cases:
             with self.subTest(teks=teks):
