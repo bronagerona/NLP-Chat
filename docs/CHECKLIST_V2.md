@@ -665,6 +665,7 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
     - Kriteria: topik/referen yang jelas dipertahankan; topik baru tidak tercampur dengan topik lama; ambiguitas tidak diselesaikan secara acak.
   - [ ] 8.3.3 Uji klarifikasi, fragmen sosial, unknown, dan fakta tidak tersedia.
     - Bukti parsial: `aku makan sayur` diterima; fragmen lanjutan `sayur` tidak dihubungkan ke konteks dan ditafsirkan sebagai pelaku yang belum memiliki tindakan; `terima kasih` dikenali sebagai fungsi ujaran tetapi hanya menghasilkan metadata internal, bukan respons sosial. Unknown dan fakta tidak tersedia telah diuji sebelumnya. Rincian transcript di `docs/REKAP_PENGUJIAN_V2.md`.
+    - Bukti pengulangan pada proses baru (2026-12-02): `terima kasih` kembali menghasilkan `[fungsi ujaran dikenali: ungkapan_terima_kasih]`, bukan balasan alami. Pengenalan fungsi ujaran terkonfirmasi berulang, tetapi realisasi respons sosial tetap gagal; penyebab lapisan belum diketahui. Transcript terbaru dicatat di rekap.
     - Kriteria: hasil parsial/unknown tetap ditandai; klarifikasi spesifik; metadata sosial dengan respons null tidak dihitung sebagai dialog berhasil; tidak ada fakta rekaan.
   - [ ] 8.3.4 Uji reset dan isolasi beberapa sesi.
     - Kriteria: reset menghapus konteks sesi; proses baru tidak mewarisi referen/topik sesi sebelumnya; gangguan perangkat dicatat terpisah.
