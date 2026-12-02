@@ -397,14 +397,16 @@ def _klarifikasi(makna, konteks=None):
     return "Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?"
 
 
-def _bentuk_klausa(makna, kapital_pelaku=True, variasi_realisasi=0):
+def _bentuk_klausa(
+    makna, kapital_pelaku=True, variasi_realisasi=0, subjek_tersirat=False
+):
     """Realisasikan satu frame klausa dari peran semantik yang tersedia."""
     if not isinstance(makna, Mapping):
         return None
     predikat = _frasa_predikat(makna.get("predikat"))
     if not predikat:
         return None
-    pelaku = _kapitalisasi_peran(
+    pelaku = [] if subjek_tersirat else _kapitalisasi_peran(
         _kata_peran(makna.get("pelaku")), kapital_pelaku
     )
     objek = _kapitalisasi_peran(_kata_peran(makna.get("objek")), False)
@@ -452,6 +454,7 @@ def _bentuk_hubungan_antarklausa(makna, variasi_realisasi=0):
     klausa_akhir = _bentuk_klausa(
         hubungan[1].get("makna"), kapital_pelaku=False,
         variasi_realisasi=variasi_realisasi,
+        subjek_tersirat=bool(hubungan[1].get("subjek_tersirat")),
     )
     if not klausa_awal or not klausa_akhir:
         return None
