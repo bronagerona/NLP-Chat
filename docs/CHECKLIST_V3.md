@@ -466,7 +466,7 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 |---|---|---|---|
 | Tokenizer | Memecah teks menjadi token kata, angka, dan tanda baca. | **PERTAHANKAN** | Tanggung jawab segmentasi unik; tidak digabung dengan normalisasi. |
 | Normalizer | Lowercase dan normalisasi variasi bentuk negasi informal; mempertahankan tanda baca. | **PERTAHANKAN** | Tanggung jawab normalisasi token berbeda dari segmentasi. |
-| Lexical Analyzer | Pencocokan token normal ke kamus dan pemasangan metadata token asli/normal. | **GABUNGKAN KE Morphological Analyzer** | Pencocokan lemma/POS duplikat dengan Morphological Analyzer. Metadata token asli/normal harus tetap dipertahankan di pemilik baru. |
+| Lexical Analyzer | Pencocokan token normal ke kamus dan pemasangan metadata token asli/normal. | **GABUNGKAN KE Morphological Analyzer — SUDAH DILAKSANAKAN** | Pencocokan persis, metadata token asli/normal, dan analisis morfologi kini ditangani satu fungsi Morphological Analyzer. Modul dan tes Lexical Analyzer terpisah sudah dihapus setelah pemanggil runtime, skrip, dan tes dimigrasikan. |
 | Morphological Analyzer | Pencocokan kata dasar dan analisis imbuhan, klitik, peluluhan, serta reduplikasi. | **PERTAHANKAN** | Menjadi satu-satunya pemilik analisis token leksikal dan morfologis setelah migrasi. |
 | Parser | Membangun struktur sintaksis dan struktur klausa dari hasil analisis token. | **PERTAHANKAN** | Satu-satunya pemilik analisis sintaksis. Orkestrasi internal kelak melewati Lexical Analyzer terpisah. |
 | Semantic Interpreter | Mengubah struktur Parser menjadi frame makna percakapan. | **PERTAHANKAN** | Satu-satunya pemilik interpretasi makna runtime; bukan parser kedua atau pembentuk jawaban. |
@@ -496,3 +496,41 @@ Bukti pemanggilan utama: `src/chatbot.py::Chatbot.__init__`, `src/chatbot.py::Ch
 - Tidak ada kode runtime, tes, skrip, workflow, atau data kamus yang diubah pada langkah ini. Tes dan CI belum dijalankan.
 
 **Status Stage 2:** draf keputusan untuk seluruh komponen dan alat yang sudah masuk cakupan inventarisasi telah dicatat. Stage 2 belum dinyatakan selesai: arsitektur target pada Stage 3 belum didokumentasikan, dan gerbang 2.7 melarang perubahan kode sebelum target tersebut ditetapkan. Stage 1.2 juga masih terbuka untuk pemeriksaan referensi langsung terakhir.
+
+
+## Catatan pelaksanaan Tahap 4 — Penggabungan Lexical Analyzer (2 Desember 2026)
+
+**Status:** migrasi penggabungan Lexical Analyzer ke Morphological Analyzer selesai dan telah diverifikasi CI.
+
+### Perubahan yang dilakukan
+
+- `src/morphological_analyzer.py::analisis_morfologi()` sekarang menerima langsung `tokens_asli`, `tokens_normal`, dan kamus. Fungsi ini melakukan pencocokan kata dasar ke kamus satu kali, lalu menjalankan analisis imbuhan/klitik hanya bila diperlukan.
+- Metadata token asli dan token normal tetap dipertahankan. Hasil juga mempertahankan pembedaan kata dikenal, kata turunan, kata tidak dikenal, tanda baca, dan reduplikasi penuh.
+- `src/parser.py::parse_teks()` sekarang menjalankan Tokenizer → Normalizer → Morphological Analyzer → Parser; tidak lagi memanggil Lexical Analyzer.
+- `main.py::analisis()` menggunakan jalur yang sama dan tidak lagi mengimpor Lexical Analyzer.
+- Skrip `scripts/candidate_linguistic_integration.py` sekarang menguji Morphological Analyzer dan Parser tanpa tahap leksikal terpisah.
+- Tes Parser, pipeline, Morphological Analyzer, Dictionary Loader, main, dan integrasi kandidat telah dimigrasikan ke kontrak baru. Tes tambahan memeriksa preservasi token asli/normal, kata dasar, bentuk turunan, unknown, tanda baca, dan validasi panjang/tipe input.
+- Setelah pemanggil dan tes dipindahkan, `src/lexical_analyzer.py` dan `tests/test_lexical_analyzer.py` dihapus. Pemeriksaan pohon repository mengonfirmasi kedua path tersebut sudah tidak ada.
+
+### Bukti commit implementasi
+
+- Morphological Analyzer: `3cc854ae1c76e7325a1732bd9270c31c8c973bb1`
+- Parser: `d4b9d99dbec516e1919e8f2201a679e5e226e0fa`
+- main.py: `e2899a1950724fc1c00573482bac3ed6cc94845f`
+- Migrasi tes Morphological Analyzer: `e10321ed49f969e5c448d4ec5e625752ed97b66c`
+- Migrasi tes Parser: `20ff5795e68e48251a1f00161f1073cded76c369`
+- Migrasi tes pipeline: `6fe9eeccd82869700f387d48e671d0c8062d1442`
+- Migrasi tes main: `a446d317fe33e7c98480d32e5a5141650425c9e2`
+- Migrasi tes Dictionary Loader: `a59f602f165f2278c31ccd3a007956460aad98e1`
+- Migrasi skrip integrasi kandidat: `e1c3894f20fad5b3c7fbb44414eb65113f15223b`
+- Migrasi tes integrasi kandidat: `7c923a037de16f1e97dea2b687abf28a8bdae050`
+- Tes tambahan kontrak analyzer terpadu: `18dfee206e2524c84a8be2fa86473fce1a0a857d`
+- Penghapusan modul dan tes lama: `859acbed249df916cd4a247663cae38218ba7c44`, `caa022aa91f86644b6cb0ddf9673054e0e9d9470`
+
+### Hasil verifikasi
+
+- Workflow **NLP-Chat checks** pada commit akhir `caa022aa91f86644b6cb0ddf9673054e0e9d9470`: **SUCCESS** (run `46799643805`); langkah validasi kamus dan seluruh unit test berhasil.
+- Workflow **Lexicon Admission** setelah migrasi skrip dan tes kandidat: **SUCCESS** (run `46799521654`).
+- Pemeriksaan pohon repository: `src/lexical_analyzer.py` dan `tests/test_lexical_analyzer.py` tidak ditemukan.
+- Data kamus `data/kamus.json` tidak diubah.
+- Perubahan ini hanya menyelesaikan penggabungan Lexical Analyzer. Tahap 4 keseluruhan belum selesai karena migrasi Response Generator → Answer Tool dan penyederhanaan komponen lain masih menunggu giliran. Tahap 1.2 juga tetap terbuka untuk penutupan audit lintas-komponen yang tersisa.
