@@ -652,6 +652,7 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
 
 - [ ] 8.3 Jalankan pengujian percakapan multi-giliran secara interaktif.
   - [ ] 8.3.1 Jalankan sesi interaktif awal dengan input bebas.
+    - Tambahan bukti negatif proses baru (2026-12-02): setelah `aku minum air` diterima, pertanyaan `apa yang aku minum?` menghasilkan klarifikasi generik tentang pelaku dan tindakan/keadaan, bukan jawaban `air`. Pemahaman pertanyaan objek belum berhasil; penyebab lapisan belum diketahui. Transcript dicatat di rekap.
     - Tambahan bukti positif proses baru (2026-12-02): `aku minum air` menghasilkan `Aku minum air.`. Pernyataan aktivitas sederhana dengan predikat berbeda diterima; belum menguji pertanyaan lanjutan atau kesinambungan fakta minum. Transcript dicatat di rekap.
     - Tambahan bukti proses baru (2026-12-02): setelah proses dijalankan ulang, `Di mana aku tidur?` tetap abstain karena fakta sesi lama tidak tersedia, tetapi sapaan tunggal `halo` gagal dan meminta kalimat lebih lengkap. Ini menunjukkan pengenalan sapaan tidak konsisten antarproses; penyebab lapisan belum diketahui. Transcript dicatat di rekap. Butir tetap terbuka.
     - Kriteria: sesi dijalankan pada commit yang memiliki CI kode sukses; input aktual mencakup pembukaan, pernyataan aktivitas, pertanyaan, dan permintaan tanpa menyalin kalimat target.
