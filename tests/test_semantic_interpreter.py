@@ -322,5 +322,18 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["predikat"]["lemma"], ["ingin"])
         self.assertEqual(makna["pelengkap"]["lemma"], ["apa"])
 
+    def test_larangan_dengan_interjeksi_dan_tujuan_membentuk_frame_lengkap(self):
+        hasil = self.makna("hei jangan main ke hutan")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "perintah")
+        self.assertEqual(makna["jenis_perintah"], "larangan")
+        self.assertEqual(makna["predikat"]["lemma"], ["jangan", "main"])
+        self.assertEqual(makna["predikat"]["polaritas"], "larangan")
+        self.assertEqual(makna["pelaku"]["jenis"], "subjek_tersirat")
+        self.assertEqual(makna["keterangan"][0]["jenis"], "tujuan")
+        self.assertEqual(makna["keterangan"][0]["lemma"], ["ke", "hutan"])
+
+
 if __name__ == "__main__":
     unittest.main()
