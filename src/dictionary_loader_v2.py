@@ -35,7 +35,7 @@ class KesalahanKamusKanonis(ValueError):
     """Dilempar ketika struktur kamus tidak memenuhi kontrak kanonis."""
 
 
-def validasi_data_kamus(data: Any) -> dict[str, dict[str, str | None]]:
+def validasi_data_kamus(data: Any) -> dict[str, dict[str, Any]]:
     """Validasi dokumen kanonis dan kembalikan indeks lemma ke record.
 
     Makna boleh null selama migrasi data lama dan sebelum pengisian 3.5.8.
@@ -51,7 +51,7 @@ def validasi_data_kamus(data: Any) -> dict[str, dict[str, str | None]]:
     if not isinstance(entries, list):
         raise KesalahanKamusKanonis("Field 'entries' harus berupa array.")
 
-    records: dict[str, dict[str, str | None]] = {}
+    records: dict[str, dict[str, Any]] = {}
     for index, entry in enumerate(entries):
         lokasi = f"entries[{index}]"
         if not isinstance(entry, dict):
@@ -106,9 +106,16 @@ def validasi_data_kamus(data: Any) -> dict[str, dict[str, str | None]]:
                     raise KesalahanKamusKanonis(
                         f"Bentuk turunan pada {lokasi} harus satu token lowercase."
                     )
-                if not isinstance(pos_turunan, str) or pos_turunan not in POS_VALID:
+                if (
+                    not isinstance(pos_turunan, dict)
+                    or set(pos_turunan) != {"pos", "pola"}
+                    or not isinstance(pos_turunan.get("pos"), str)
+                    or pos_turunan["pos"] not in POS_VALID
+                    or not isinstance(pos_turunan.get("pola"), str)
+                    or not pos_turunan["pola"].strip()
+                ):
                     raise KesalahanKamusKanonis(
-                        f"POS turunan {bentuk!r} pada {lokasi} tidak valid."
+                        f"Turunan {bentuk!r} pada {lokasi} wajib memiliki POS dan pola yang valid."
                     )
             record["turunan"] = dict(turunan)
         records[lemma] = record
@@ -129,7 +136,7 @@ def validasi_data_kamus(data: Any) -> dict[str, dict[str, str | None]]:
     return records
 
 
-def muat_kamus_kanonis(path: str | Path = DEFAULT_KAMUS) -> dict[str, dict[str, str | None]]:
+def muat_kamus_kanonis(path: str | Path = DEFAULT_KAMUS) -> dict[str, dict[str, Any]]:
     """Muat dan validasi file kamus dalam format kanonis."""
     file_path = Path(path)
     try:
@@ -142,7 +149,7 @@ def muat_kamus_kanonis(path: str | Path = DEFAULT_KAMUS) -> dict[str, dict[str, 
     return validasi_data_kamus(data)
 
 
-def validasi_data_kamus_kompatibel(data: Any) -> dict[str, dict[str, str | None]]:
+def validasi_data_kamus_kompatibel(data: Any) -> dict[str, dict[str, Any]]:
     """Baca format lama lemma->POS atau format kanonis tanpa meratakan field.
 
     Format lama dinormalisasi menjadi record dengan makna null untuk masa
@@ -152,7 +159,7 @@ def validasi_data_kamus_kompatibel(data: Any) -> dict[str, dict[str, str | None]
         return validasi_data_kamus(data)
     if not isinstance(data, dict):
         raise KesalahanKamusKanonis("Kamus lama harus berupa object lemma ke POS.")
-    records: dict[str, dict[str, str | None]] = {}
+    records: dict[str, dict[str, Any]] = {}
     for lemma, pos in data.items():
         if not isinstance(lemma, str) or not lemma or lemma != lemma.lower():
             raise KesalahanKamusKanonis(f"Lemma lama tidak valid: {lemma!r}.")
@@ -164,7 +171,7 @@ def validasi_data_kamus_kompatibel(data: Any) -> dict[str, dict[str, str | None]
     return records
 
 
-def muat_record_kamus(path: str | Path = DEFAULT_KAMUS) -> dict[str, dict[str, str | None]]:
+def muat_record_kamus(path: str | Path = DEFAULT_KAMUS) -> dict[str, dict[str, Any]]:
     """Muat record kamus melalui kontrak tunggal, termasuk format transisi lama."""
     file_path = Path(path)
     try:
