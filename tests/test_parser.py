@@ -595,6 +595,19 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["status"], "sebagian")
                 self.assertNotIn("O", [bagian["fungsi"] for bagian in hasil["unsur"]])
 
+    def test_keterangan_kuantitas_numeralia_setelah_predikat(self):
+        for kata in ("sedikit", "banyak"):
+            with self.subTest(kata=kata):
+                hasil = self.analisis(f"Aku makan {kata}.")
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-K")
+                self.assertEqual(
+                    [bagian["fungsi"] for bagian in hasil["unsur"]],
+                    ["S", "P", "K"],
+                )
+                self.assertEqual(hasil["unsur"][-1]["lemma"], [kata])
+                self.assertEqual(hasil["unsur"][-1]["pos"], ["numeralia"])
+
     def test_pola_spk(self):
         hasil = self.analisis("Dia pergi sekarang.")
         self.assertEqual(hasil["status"], "cocok")
