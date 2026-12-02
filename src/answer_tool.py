@@ -117,9 +117,9 @@ def _matches(frame, fact):
     if requested_participant or fact_participant:
         if not requested_participant or requested_participant != fact_participant:
             return False
-    elif requested_subject and fact_subject and requested_subject != fact_subject:
-        # Rujukan yang belum terselesaikan tidak boleh dipakai untuk memilih fakta.
-        return False
+    elif requested_subject:
+        if not fact_subject or requested_subject != fact_subject:
+            return False
     return True
 
 
@@ -168,6 +168,26 @@ def bentuk_jawaban(snapshot):
     target = frame.get("target_pertanyaan")
     relation = _TARGET_RELATION.get(target)
     predicate = _predicate_terms(frame.get("predikat"))
+    pelaku = frame.get("pelaku")
+    peserta_teridentifikasi = (
+        isinstance(pelaku, Mapping)
+        and (
+            bool(_terms(pelaku))
+            or (
+                isinstance(pelaku.get("participant_id"), str)
+                and bool(pelaku["participant_id"].strip())
+            )
+        )
+    )
+    if target != "pelaku" and not peserta_teridentifikasi:
+        return {
+            "status": "perlu_klarifikasi",
+            "proposition": None,
+            "evidence": [],
+            "unknown_slots": ["pelaku"],
+            "reason": "Subjek pertanyaan belum teridentifikasi; fakta peserta tidak dapat dipilih dengan aman.",
+            "realization_status": "belum_dilakukan",
+        }
     if relation is None or not predicate:
         return {
             "status": "belum_dipahami",
