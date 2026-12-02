@@ -1,6 +1,7 @@
 """Pipeline percakapan NLP-Chat yang menghubungkan seluruh modul inti."""
 
-from main import muat_kamus, muat_record_kamus
+from main import muat_record_kamus
+from src.dictionary_loader_v2 import proyeksi_lemma_pos
 from src.answer_tool import hasilkan_respons
 from src.dialog_manager import konteks_baru, kelola_dialog, reset_konteks
 from src.intent_recognition import kenali_intent
@@ -15,7 +16,7 @@ class Chatbot:
         if not isinstance(speaker_id, str) or not speaker_id.strip():
             raise ValueError("Identitas pembicara harus berupa string non-kosong.")
         self.record_kamus = muat_record_kamus()
-        self.kamus = kamus if kamus is not None else muat_kamus()
+        self.kamus = kamus if kamus is not None else proyeksi_lemma_pos(self.record_kamus)
         self.speaker_id = speaker_id
         self.konteks = konteks_baru()
 
