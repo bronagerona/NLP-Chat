@@ -315,6 +315,29 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
         self.assertIsNone(hasil["lemma"])
         self.assertEqual(hasil["pos"], "unknown")
 
+    def test_pipeline_menggabungkan_pencocokan_kamus_dan_morfologi(self):
+        hasil = analisis_morfologi(
+            ["AKU", "NGGAK", "membaca", "xyzabc", "!"],
+            ["aku", "tidak", "membaca", "xyzabc", "!"],
+            self.kamus,
+        )
+        self.assertEqual(hasil[0]["kata"], "AKU")
+        self.assertEqual(hasil[0]["token_normal"], "aku")
+        self.assertEqual(hasil[0]["lemma"], "aku")
+        self.assertEqual(hasil[0]["pos"], "pronomina")
+        self.assertEqual(hasil[1]["lemma"], "tidak")
+        self.assertEqual(hasil[2]["lemma"], "baca")
+        self.assertEqual(hasil[3]["pos"], "unknown")
+        self.assertEqual(hasil[4]["pos"], "tanda_baca")
+
+    def test_pipeline_menolak_jumlah_token_asli_dan_normal_berbeda(self):
+        with self.assertRaises(ValueError):
+            analisis_morfologi(["aku"], [], self.kamus)
+
+    def test_pipeline_menolak_token_non_string(self):
+        with self.assertRaises(TypeError):
+            analisis_morfologi(["aku", 7], ["aku", "7"], self.kamus)
+
     def test_tanda_baca_tidak_diperlakukan_sebagai_kata(self):
         hasil = analisis_token_morfologi("?", self.kamus)
         self.assertEqual(hasil["jenis"], "tanda_baca")
