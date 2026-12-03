@@ -18441,6 +18441,11 @@
         "kelakuan": {
           "pos": "nomina",
           "pola": "ke-an"
+        },
+        "lakukan": {
+          "pos": "verba",
+          "pola": "-kan",
+          "valensi": "transitif"
         }
       }
     },
