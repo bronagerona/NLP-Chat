@@ -1149,7 +1149,7 @@ def _buat_kandidat_respons(
                         "dimensi": dimensi_kontekstual,
                     })
                     break
-            return kandidat
+            return _beri_tujuan_kandidat(kandidat, tujuan)
         dimensi = dict(dimensi_dasar)
         dimensi.update({
             "kesesuaian_ujaran": 1.0,
