@@ -1076,6 +1076,21 @@ class ParserTests(unittest.TestCase):
                 self.assertEqual(hasil["unsur"][2]["fungsi"], "Pel")
                 self.assertEqual(hasil["unsur"][2]["pos"], ["verba"])
 
+    def test_verba_suka_dengan_pelengkap_verbal(self):
+        for teks in ("Aku suka menyendiri.", "Aku tidak suka menyendiri."):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-Pel")
+                self.assertEqual(hasil["unsur"][1]["lemma"][-1], "suka")
+                self.assertEqual(hasil["unsur"][2]["fungsi"], "Pel")
+                self.assertEqual(hasil["unsur"][2]["lemma"], ["sendiri"])
+                self.assertEqual(hasil["unsur"][2]["kata"], ["menyendiri"])
+
+        nominal = self.analisis("Aku suka kopi.")
+        self.assertEqual(nominal["status"], "cocok")
+        self.assertEqual(nominal["pola"], "S-P-O")
+
     def test_verba_modal_dengan_pelengkap_verbal_dan_keterangan(self):
         hasil = self.analisis("anda harus menjemputku di rumah")
         self.assertEqual(hasil["status"], "cocok")
