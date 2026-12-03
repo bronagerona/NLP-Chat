@@ -1409,3 +1409,40 @@ Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bag
 Menambahkan lemma `sendiri` dengan POS `adverbia` dan makna keadaan tanpa ditemani/bantuan orang lain. Turunan yang dicatat: `sendirian` (adverbia, `-an`), `menyendiri` (verba, `me-`), `kesendirian` (nomina, `ke-an`), dan `tersendiri` (adjektiva, `ter-`). Tidak ada lemma lain yang ditambahkan.
 
 Regression test pipeline ditambahkan untuk `Aku berjalan sendiri.` serta bentuk turunan. Hasil uji otomatis dan CI belum diverifikasi pada saat pencatatan ini.
+
+
+---
+
+## Uji P-002 — Pelengkap verbal pada predikat "suka"
+
+**Tanggal:** 2026-12-03  
+**Fokus:** Parser dan Semantic Interpreter — mengenali bentuk turunan `menyendiri` setelah predikat `suka`.  
+**Status percakapan:** Gagal pada bentuk positif; dua bentuk dengan `sendirian` lulus.  
+**Status perbaikan otomatis:** Tes regresi ditambahkan; menunggu CI.
+
+### Transkrip aktual dari pengujian Termux
+
+```text
+Kamu: aku suka menyendiri
+Sistem: Ada bagian makna yang belum jelas. Bagian mana yang ingin kamu maksud?
+Kamu: aku suka sendirian
+Sistem: Aku suka sendirian.
+Kamu: aku tidak suka sendirian
+Sistem: Aku tidak suka sendirian.
+```
+
+### Hasil evaluasi
+
+| Kasus | Hasil aktual | Status |
+|---|---|---|
+| `aku suka menyendiri` | Sistem meminta klarifikasi | Gagal |
+| `aku suka sendirian` | Aku suka sendirian. | Lulus |
+| `aku tidak suka sendirian` | Aku tidak suka sendirian. | Lulus |
+
+### Diagnosis dan perbaikan
+
+Kamus sudah memetakan `menyendiri` ke lemma `sendiri` dengan POS `verba`. Kegagalan bukan karena bentuk tersebut tidak dikenal. Parser sebelumnya hanya menerima pelengkap verbal pada kelompok verba modal, sedangkan `suka` diperlakukan sebagai verba transitif yang mencari objek nominal. Akibatnya, verba `menyendiri` tidak diterima sebagai objek maupun keterangan.
+
+Parser diperluas secara terbatas: predikat `suka` menerima pelengkap verbal, tetapi tetap mempertahankan pola objek nominal yang sudah ada, seperti `aku suka kopi`. Bentuk `menyendiri` tetap dipetakan ke lemma inti `sendiri`; tidak ada lemma baru yang ditambahkan.
+
+Tes regresi parser dan runtime ditambahkan untuk bentuk positif dan negatif, serta tes penjagaan agar `aku suka kopi` tetap dikenali sebagai S-P-O. Hasil CI dan uji interaktif ulang akan dicatat setelah tersedia.
