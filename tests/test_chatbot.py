@@ -109,6 +109,28 @@ class ChatbotPipelineTests(unittest.TestCase):
             "berbagi_fakta_persona_terkait",
         )
 
+    def test_fakta_persona_dapat_terkait_melalui_objek_atau_pelengkap(self):
+        bot = Chatbot()
+        fakta_jonI = {
+            "fact_id": "joni-suka-nasi",
+            "proposition": {
+                "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                "predicate": {"lemma": ["suka"], "kata": ["suka"]},
+                "object": None,
+                "complement": {"lemma": ["nasi"], "kata": ["nasi"]},
+                "adjuncts": [],
+            },
+            "provenance": {"source": "persona", "entity_id": "joni"},
+            "certainty": "state",
+        }
+        hasil = bot.kirim("Aku makan nasi.", fakta_karakter=[fakta_jonI])
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Joni suka nasi.")
+        self.assertEqual(
+            hasil["rencana_respons"]["arah"],
+            "berbagi_fakta_persona_terkait",
+        )
+
     def test_fakta_persona_tidak_dipakai_jika_topiknya_tidak_terkait(self):
         bot = Chatbot()
         fakta_jonI = {
