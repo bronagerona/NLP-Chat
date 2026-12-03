@@ -1365,3 +1365,13 @@ Kamu:
 - Temuan: realisasi bentuk asli perlu mempertimbangkan suara kalimat. Frame pasif dinormalisasi menjadi susunan aktif, sehingga bentuk pasif tidak boleh dipakai begitu saja pada predikat aktif.
 - Perbaikan lanjutan: predikat pasif memakai lemma saat struktur diubah menjadi aktif; perintah menormalkan kapitalisasi awal predikat; uji larangan dan evaluasi gold disesuaikan untuk bentuk turunan asli.
 - Status: menunggu CI ulang.
+
+
+### Verifikasi CI setelah perbaikan realisasi predikat
+
+- CI workflow #1657 pada commit kode `406588a9d7d765a05f681408264c4327ff162da7` berhasil.
+- Validasi kamus: lulus.
+- Unit tests: lulus.
+- Replay Answer Tool evaluation corpus: lulus.
+- Perbaikan mempertahankan bentuk asli predikat turunan, menormalkan kapitalisasi perintah, dan tetap menjaga realisasi aktif untuk frame yang dinormalisasi dari kalimat pasif.
+- Uji interaktif pengguna untuk `Aku membaca buku.` masih menunggu.
