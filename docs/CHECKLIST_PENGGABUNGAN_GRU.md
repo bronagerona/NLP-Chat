@@ -50,8 +50,8 @@ Urutan berikut menunjukkan urutan kerja teknis di dalam satu tahap: matrix diran
 
 **A. Rancang fondasi penilaian dan pemilihan dengan matrix**
 
-- [ ] Petakan kemampuan Answer Tool yang sudah tersedia sebagai bahan integrasi, sambil mempertahankan perilaku yang telah benar.
-- [ ] Tetapkan masukan yang dinilai oleh matrix: hasil Parser, Semantic Interpreter, fakta, rujukan, dan konteks dari Dialog Manager.
+- [x] Petakan kemampuan Answer Tool yang sudah tersedia sebagai bahan integrasi, sambil mempertahankan perilaku yang telah benar.
+- [x] Petakan masukan runtime yang tersedia untuk matrix: hasil Parser, Semantic Interpreter, fakta, rujukan, dan konteks dari Dialog Manager.
 - [x] Tetapkan apa yang akan dinilai: beberapa kandidat arah atau tujuan respons yang mungkin menjawab atau menanggapi ujaran pengguna.
 - [x] Tetapkan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, dukungan fakta, kesinambungan topik, tujuan giliran, dan konteks percakapan.
 - [x] Rancang matriks penilaian untuk membandingkan kandidat arah respons berdasarkan dimensi tersebut.
