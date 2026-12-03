@@ -132,20 +132,20 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertIn("Di rumah, Aku tidur", depan["respons"])
         self.assertNotEqual(akhir["respons"], depan["respons"])
 
-    def test_bentuk_morfologis_setara_menghasilkan_respons_setara(self):
-        pasangan = [
-            ("Aku nyanyi lagu.", "Aku menyanyikan lagu."),
-            ("Aku main bola.", "Aku bermain bola."),
-        ]
-        for bentuk_dasar, bentuk_berimbuhan in pasangan:
-            with self.subTest(pasangan=(bentuk_dasar, bentuk_berimbuhan)):
-                hasil_dasar = Chatbot().kirim(bentuk_dasar)
-                hasil_berimbuhan = Chatbot().kirim(bentuk_berimbuhan)
-                self.assertEqual(hasil_dasar["parser"], "cocok")
-                self.assertEqual(hasil_berimbuhan["parser"], "cocok")
-                self.assertEqual(hasil_dasar["semantik"], "lengkap")
-                self.assertEqual(hasil_berimbuhan["semantik"], "lengkap")
-                self.assertEqual(hasil_dasar["respons"], hasil_berimbuhan["respons"])
+    def test_bentuk_turunan_dipahami_tanpa_mengubah_bentuk_aslinya(self):
+        contoh = (
+            ("Aku nyanyi lagu.", "Aku nyanyi lagu."),
+            ("Aku menyanyikan lagu.", "Aku menyanyikan lagu."),
+            ("Aku main bola.", "Aku main bola."),
+            ("Aku bermain bola.", "Aku bermain bola."),
+            ("Aku membaca buku.", "Aku membaca buku."),
+        )
+        for teks, respons in contoh:
+            with self.subTest(teks=teks):
+                hasil = Chatbot().kirim(teks)
+                self.assertEqual(hasil["parser"], "cocok")
+                self.assertEqual(hasil["semantik"], "lengkap")
+                self.assertEqual(hasil["respons"], respons)
 
     def test_kalimat_dengan_kemudian_dipahami_dan_direalisasikan(self):
         bot = Chatbot()
