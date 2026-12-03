@@ -526,8 +526,8 @@ class TestIdentitasPesertaDanFaktaEksternal(unittest.TestCase):
                         },
                     },
                     {
-                        "konjungsi": "kemudian",
-                        "hubungan": "urutan_waktu",
+                        "konjungsi": None,
+                        "hubungan": "utama",
                         "makna": {
                             "jenis": "pernyataan",
                             "pelaku": {
