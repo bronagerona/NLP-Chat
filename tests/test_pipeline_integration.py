@@ -1,12 +1,9 @@
 import unittest
 
 from main import muat_kamus, muat_record_kamus
-from src.morphological_analyzer import analisis_morfologi
-from src.normalizer import normalisasi
-from src.parser import parse, parse_teks
+from src.parser import _analisis_kamus_langsung, parse, parse_teks
 from src.dialog_manager import konteks_baru, kelola_dialog
 from src.semantic_interpreter import interpretasi_semantik
-from src.tokenizer import tokenisasi
 
 
 
@@ -19,19 +16,13 @@ class PipelineIntegrationTests(unittest.TestCase):
     def test_alur_tahap_per_tahap_setara_dengan_parse_teks(self):
         teks = "AKU nggak membaca buku!"
 
-        tokens = tokenisasi(teks)
-        self.assertEqual(tokens, ["AKU", "nggak", "membaca", "buku", "!"])
+        token_parser = _analisis_kamus_langsung(teks, self.kamus)
+        self.assertEqual(token_parser[2]["token_normal"], "membaca")
+        self.assertEqual(token_parser[2]["lemma"], "baca")
+        self.assertEqual(token_parser[2]["pos"], self.kamus["baca"])
+        self.assertEqual(token_parser[2]["status_morfologi"], "ditemukan")
 
-        tokens_normal = normalisasi(tokens)
-        self.assertEqual(tokens_normal, ["aku", "tidak", "membaca", "buku", "!"])
-
-        morfologi = analisis_morfologi(tokens, tokens_normal, self.kamus)
-        self.assertEqual(morfologi[2]["token_normal"], "membaca")
-        self.assertEqual(morfologi[2]["lemma"], "baca")
-        self.assertEqual(morfologi[2]["pos"], self.kamus["baca"])
-        self.assertEqual(morfologi[2]["status_morfologi"], "ditemukan")
-
-        hasil_manual = parse(morfologi)
+        hasil_manual = parse(token_parser)
         hasil_publik = parse_teks(teks, self.kamus)
         self.assertEqual(hasil_publik, hasil_manual)
         self.assertEqual(hasil_publik["status"], "cocok")
@@ -39,15 +30,13 @@ class PipelineIntegrationTests(unittest.TestCase):
         self.assertEqual(hasil_publik["unsur"][1]["lemma"], ["tidak", "baca"])
 
     def test_kata_tidak_dikenal_tidak_dilewati_atau_ditebak(self):
-        tokens = tokenisasi("Aku makan mayur.")
-        normal = normalisasi(tokens)
-        morfologi = analisis_morfologi(tokens, normal, self.kamus)
+        token_parser = _analisis_kamus_langsung("Aku makan mayur.", self.kamus)
 
-        self.assertEqual(morfologi[2]["kata"], "mayur")
-        self.assertIsNone(morfologi[2]["lemma"])
-        self.assertEqual(morfologi[2]["pos"], "unknown")
+        self.assertEqual(token_parser[2]["kata"], "mayur")
+        self.assertIsNone(token_parser[2]["lemma"])
+        self.assertEqual(token_parser[2]["pos"], "unknown")
 
-        hasil = parse(morfologi)
+        hasil = parse(token_parser)
         self.assertEqual(hasil["status"], "sebagian")
         self.assertIsNone(hasil["pola"])
         self.assertIn("mayur", hasil["alasan"])
