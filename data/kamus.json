@@ -15927,37 +15927,115 @@
       "lemma": "getar",
       "pos": "verba",
       "makna": "Bergerak berulang kali dengan cepat dalam gerakan kecil.",
-      "turunan": {}
+      "turunan": {
+        "bergetar": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggetarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digetarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "getaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "gigih",
       "pos": "adjektiva",
       "makna": "Tekun dan pantang menyerah dalam menghadapi kesulitan.",
-      "turunan": {}
+      "turunan": {
+        "kegigihan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "gizi",
       "pos": "nomina",
       "makna": "Zat dari makanan yang dibutuhkan tubuh untuk tumbuh dan tetap sehat.",
-      "turunan": {}
+      "turunan": {
+        "bergizi": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "goda",
       "pos": "verba",
       "makna": "Mengajak atau membujuk seseorang melakukan sesuatu, sering kali dengan cara yang menarik.",
-      "turunan": {}
+      "turunan": {
+        "menggoda": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digoda": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "godaan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggoda": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "golong",
       "pos": "verba",
       "makna": "Memasukkan atau mengelompokkan sesuatu ke dalam kelompok tertentu.",
-      "turunan": {}
+      "turunan": {
+        "tergolong": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menggolongkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digolongkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "golongan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggolongan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "gosip",
       "pos": "nomina",
       "makna": "Percakapan tentang kehidupan atau urusan orang lain yang belum tentu benar.",
-      "turunan": {}
+      "turunan": {
+        "bergosip": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggosipkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digosipkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "gotong",
@@ -15969,7 +16047,24 @@
       "lemma": "goyang",
       "pos": "verba",
       "makna": "Bergerak ke kiri dan kanan atau ke berbagai arah secara tidak tetap.",
-      "turunan": {}
+      "turunan": {
+        "bergoyang": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggoyangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digoyangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "goyangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "gubuk",
@@ -15981,19 +16076,82 @@
       "lemma": "gugur",
       "pos": "verba",
       "makna": "Jatuh atau lepas dari tempatnya; juga berarti meninggal dalam perjuangan.",
-      "turunan": {}
+      "turunan": {
+        "menggugurkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digugurkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "guguran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "keguguran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pengguguran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "gulir",
       "pos": "verba",
       "makna": "Bergerak berputar sambil berpindah atau membuat sesuatu bergerak demikian.",
-      "turunan": {}
+      "turunan": {
+        "bergulir": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggulirkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digulirkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pengguliran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "guna",
       "pos": "nomina",
       "makna": "Manfaat atau kegunaan dari sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "berguna": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "menggunakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digunakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kegunaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penggunaan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "pengguna": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "gurih",
@@ -16005,55 +16163,224 @@
       "lemma": "habis",
       "pos": "adjektiva",
       "makna": "Tidak tersisa lagi atau sudah selesai digunakan.",
-      "turunan": {}
+      "turunan": {
+        "menghabiskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihabiskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kehabisan": {
+          "pos": "verba",
+          "pola": "ke-an"
+        },
+        "penghabisan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "hadang",
       "pos": "verba",
       "makna": "Menghalangi atau menghentikan seseorang atau sesuatu yang sedang bergerak.",
-      "turunan": {}
+      "turunan": {
+        "menghadang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihadang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hadangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penghadang": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "hadiah",
       "pos": "nomina",
       "makna": "Pemberian kepada seseorang sebagai penghargaan atau tanda perhatian.",
-      "turunan": {}
+      "turunan": {
+        "menghadiahi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "menghadiahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihadiahi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "dihadiahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "hadir",
       "pos": "verba",
       "makna": "Datang dan berada di suatu tempat atau dalam suatu kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "kehadiran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menghadiri": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihadiri": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menghadirkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihadirkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "hafal",
       "pos": "adjektiva",
       "makna": "Sudah melekat dalam ingatan sehingga dapat diingat kembali dengan tepat.",
-      "turunan": {}
+      "turunan": {
+        "menghafal": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihafal": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hafalan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "menghafalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihafalkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penghafal": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penghafalan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "hajar",
       "pos": "verba",
       "makna": "Memukul atau menyerang dengan keras.",
-      "turunan": {}
+      "turunan": {
+        "menghajar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihajar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hajaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "hakim",
       "pos": "nomina",
       "makna": "Orang yang memimpin pemeriksaan dan memutus perkara di pengadilan.",
-      "turunan": {}
+      "turunan": {
+        "menghakimi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihakimi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kehakiman": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penghakiman": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "halang",
       "pos": "verba",
       "makna": "Membuat sesuatu tidak dapat berlangsung atau bergerak dengan bebas.",
-      "turunan": {}
+      "turunan": {
+        "menghalangi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihalangi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "halangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penghalang": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "terhalang": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "halus",
       "pos": "adjektiva",
       "makna": "Memiliki permukaan lembut atau tidak kasar; dapat pula berarti sopan dan lembut.",
-      "turunan": {}
+      "turunan": {
+        "menghaluskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihaluskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kehalusan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penghalusan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "hama",
@@ -16071,79 +16398,320 @@
       "lemma": "hambat",
       "pos": "verba",
       "makna": "Menahan atau memperlambat jalannya suatu proses atau kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "menghambat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihambat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hambatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terhambat": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "penghambat": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penghambatan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "hancur",
       "pos": "verba",
       "makna": "Rusak atau pecah menjadi bagian-bagian kecil.",
-      "turunan": {}
+      "turunan": {
+        "menghancurkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihancurkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kehancuran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penghancur": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penghancuran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "hangus",
       "pos": "adjektiva",
       "makna": "Terbakar hingga menjadi hitam atau rusak karena panas.",
-      "turunan": {}
+      "turunan": {
+        "menghanguskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihanguskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "hantam",
       "pos": "verba",
       "makna": "Memukul atau membentur dengan keras.",
-      "turunan": {}
+      "turunan": {
+        "menghantam": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihantam": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hantaman": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penghantam": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "haram",
       "pos": "adjektiva",
       "makna": "Dilarang menurut aturan atau keyakinan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "mengharamkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diharamkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "keharaman": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pengharaman": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "harta",
       "pos": "nomina",
       "makna": "Barang atau kekayaan yang dimiliki seseorang.",
-      "turunan": {}
+      "turunan": {
+        "berharta": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "hartawan": {
+          "pos": "nomina",
+          "pola": "-wan"
+        }
+      }
     },
     {
       "lemma": "hasil",
       "pos": "nomina",
       "makna": "Sesuatu yang diperoleh dari usaha, proses, atau kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "berhasil": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menghasilkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihasilkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penghasil": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penghasilan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "keberhasilan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "hemat",
       "pos": "adjektiva",
       "makna": "Berhati-hati menggunakan uang, waktu, tenaga, atau sumber daya agar tidak boros.",
-      "turunan": {}
+      "turunan": {
+        "berhemat": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menghemat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihemat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penghematan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "hembus",
       "pos": "verba",
       "makna": "Mengeluarkan atau mengalirkan udara dari mulut atau suatu sumber.",
-      "turunan": {}
+      "turunan": {
+        "berhembus": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menghembuskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihembuskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "hembusan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "hias",
       "pos": "verba",
       "makna": "Memperindah sesuatu dengan menambahkan ornamen atau unsur tertentu.",
-      "turunan": {}
+      "turunan": {
+        "berhias": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menghias": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihias": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hiasan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "menghiasi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dihiasi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "perhiasan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "hibur",
       "pos": "verba",
       "makna": "Membuat seseorang merasa senang atau terlepas sementara dari kesedihan.",
-      "turunan": {}
+      "turunan": {
+        "menghibur": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dihibur": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "hiburan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terhibur": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "penghibur": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "hidang",
       "pos": "verba",
       "makna": "Menyajikan makanan atau minuman untuk dinikmati.",
-      "turunan": {}
+      "turunan": {
+        "menghidangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihidangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "hidangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "hijau",
       "pos": "adjektiva",
       "makna": "Memiliki warna seperti daun yang segar.",
-      "turunan": {}
+      "turunan": {
+        "menghijau": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "menghijaukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dihijaukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kehijauan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penghijauan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "gerbang",
@@ -16155,7 +16723,20 @@
       "lemma": "gelisah",
       "pos": "adjektiva",
       "makna": "Merasa tidak tenang, cemas, atau resah.",
-      "turunan": {}
+      "turunan": {
+        "kegelisahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menggelisahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digelisahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "genit",
@@ -16167,7 +16748,16 @@
       "lemma": "gentar",
       "pos": "adjektiva",
       "makna": "Merasa takut atau kehilangan keberanian ketika menghadapi sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "menggentarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digentarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "gesit",
@@ -16179,19 +16769,50 @@
       "lemma": "getir",
       "pos": "adjektiva",
       "makna": "Memiliki rasa pahit yang tajam; dapat pula menggambarkan pengalaman yang menyedihkan.",
-      "turunan": {}
+      "turunan": {
+        "kegetiran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menggetirkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "giat",
       "pos": "adjektiva",
       "makna": "Rajin dan bersemangat dalam melakukan kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "kegiatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menggiatkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digiatkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penggiatan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "gugup",
       "pos": "adjektiva",
       "makna": "Merasa canggung atau tidak tenang sehingga sulit bertindak dengan lancar.",
-      "turunan": {}
+      "turunan": {
+        "kegugupan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "gurun",
@@ -16209,7 +16830,12 @@
       "lemma": "gelombang",
       "pos": "nomina",
       "makna": "Gerakan naik turun yang merambat, seperti pada air, atau rangkaian perubahan yang bergerak bertahap.",
-      "turunan": {}
+      "turunan": {
+        "bergelombang": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     }
   ]
 }
