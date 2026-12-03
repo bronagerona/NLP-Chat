@@ -153,71 +153,54 @@ def _evidence(fact):
     }
 
 
-def _cocok_setelah(frame, fact, facts):
-    """Pilih kejadian yang tepat sesudah fakta acuan dalam rangkaian yang sama."""
+def _cocok_temporal(frame, fact, facts):
+    """Pilih kejadian berdasarkan batasan sebelum/sesudah."""
     batasan = frame.get("batasan_temporal")
     if not isinstance(batasan, Mapping):
         return True
-    if batasan.get("relasi") != "setelah":
+    relasi = batasan.get("relasi")
+    if relasi not in {"setelah", "sebelum"}:
         return False
-
     acuan = _predicate_terms(batasan.get("acuan"))
     event = fact.get("event")
     provenance = fact.get("provenance")
-    if (
-        not acuan
-        or not isinstance(event, Mapping)
-        or event.get("relation_to_previous") != "urutan_waktu"
-        or not isinstance(event.get("sequence"), int)
-        or event["sequence"] < 2
-        or not isinstance(provenance, Mapping)
-    ):
+    if not acuan or not isinstance(event, Mapping) or not isinstance(provenance, Mapping):
         return False
-
-    giliran = provenance.get("turn")
+    sequence = event.get("sequence")
+    if not isinstance(sequence, int):
+        return False
+    if relasi == "setelah":
+        if sequence < 2 or event.get("relation_to_previous") != "urutan_waktu":
+            return False
+        sequence_acuan = sequence - 1
+    else:
+        sequence_acuan = sequence + 1
     proposition = _fact_proposition(fact)
-    subjek = (
-        proposition.get("subject", proposition.get("pelaku"))
-        if isinstance(proposition, Mapping) else None
-    )
+    subjek = proposition.get("subject", proposition.get("pelaku")) if isinstance(proposition, Mapping) else None
     participant = subjek.get("participant_id") if isinstance(subjek, Mapping) else None
-    subjek_terms = _terms(subjek)
-
+    giliran = provenance.get("turn")
     for kandidat in facts:
         if not isinstance(kandidat, Mapping):
             continue
-        kandidat_event = kandidat.get("event")
-        kandidat_provenance = kandidat.get("provenance")
-        kandidat_proposition = _fact_proposition(kandidat)
-        if (
-            not isinstance(kandidat_event, Mapping)
-            or not isinstance(kandidat_provenance, Mapping)
-            or not isinstance(kandidat_proposition, Mapping)
-            or kandidat_event.get("sequence") != event["sequence"] - 1
-            or kandidat_provenance.get("turn") != giliran
-        ):
+        ev = kandidat.get("event")
+        prov = kandidat.get("provenance")
+        prop = _fact_proposition(kandidat)
+        if not isinstance(ev, Mapping) or not isinstance(prov, Mapping) or not isinstance(prop, Mapping):
             continue
-
-        predikat_acuan = _predicate_terms(
-            kandidat_proposition.get("predicate", kandidat_proposition.get("predikat"))
-        )
+        if ev.get("sequence") != sequence_acuan or prov.get("turn") != giliran:
+            continue
+        if relasi == "sebelum" and ev.get("relation_to_previous") != "urutan_waktu":
+            continue
+        predikat_acuan = _predicate_terms(prop.get("predicate", prop.get("predikat")))
         if predikat_acuan != acuan:
             continue
-
-        subjek_acuan = kandidat_proposition.get(
-            "subject", kandidat_proposition.get("pelaku")
-        )
-        participant_acuan = (
-            subjek_acuan.get("participant_id")
-            if isinstance(subjek_acuan, Mapping) else None
-        )
-        terms_acuan = _terms(subjek_acuan)
+        subjek_acuan = prop.get("subject", prop.get("pelaku"))
+        participant_acuan = subjek_acuan.get("participant_id") if isinstance(subjek_acuan, Mapping) else None
         if participant or participant_acuan:
             if participant and participant == participant_acuan:
                 return True
-        elif subjek_terms and subjek_terms == terms_acuan:
+        elif _terms(subjek) and _terms(subjek) == _terms(subjek_acuan):
             return True
-
     return False
 
 
@@ -296,7 +279,7 @@ def bentuk_jawaban(snapshot):
             continue
         if not _matches(frame, fact):
             continue
-        if not _cocok_setelah(frame, fact, facts):
+        if not _cocok_temporal(frame, fact, facts):
             continue
         value = _fact_value(_fact_proposition(fact), relation)
         if value is not None:
