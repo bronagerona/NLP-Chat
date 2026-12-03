@@ -329,13 +329,23 @@
       "lemma": "apa",
       "pos": "tanya",
       "makna": "Kata tanya untuk menanyakan benda, hal, atau sesuatu yang belum diketahui.",
-      "turunan": {}
+      "turunan": {
+        "apa-apa": {
+          "pos": "pronomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "siapa",
       "pos": "tanya",
       "makna": "Kata tanya untuk menanyakan orang atau pihak.",
-      "turunan": {}
+      "turunan": {
+        "siapa-siapa": {
+          "pos": "pronomina",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "kapan",
@@ -352,7 +362,12 @@
       "lemma": "mana",
       "pos": "tanya",
       "makna": "Kata tanya untuk menanyakan pilihan atau tempat di antara beberapa kemungkinan.",
-      "turunan": {}
+      "turunan": {
+        "mana-mana": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "mengapa",
@@ -587,19 +602,54 @@
       "lemma": "selama",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan rentang waktu berlangsungnya suatu keadaan atau peristiwa.",
-      "turunan": {}
+      "turunan": {
+        "selamanya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "sekitar",
       "pos": "preposisi",
       "makna": "Kata depan yang menyatakan perkiraan jumlah atau letak di sekeliling sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "sekitarnya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "dekat",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan jarak yang tidak jauh dari sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mendekat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "mendekati": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "didekati": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pendekatan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "kedekatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "terdekat": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "satu",
@@ -952,7 +1002,12 @@
       "lemma": "semua",
       "pos": "numeralia",
       "makna": "Bilangan yang mencakup seluruh anggota tanpa terkecuali.",
-      "turunan": {}
+      "turunan": {
+        "semuanya": {
+          "pos": "pronomina",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "beberapa",
@@ -1373,7 +1428,12 @@
       "lemma": "agak",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan tingkat atau kadar yang sedikit.",
-      "turunan": {}
+      "turunan": {
+        "agak-agak": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "cukup",
@@ -1425,7 +1485,12 @@
       "lemma": "paling",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan tingkat tertinggi dalam suatu kelompok atau perbandingan.",
-      "turunan": {}
+      "turunan": {
+        "paling-paling": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "juga",
@@ -1443,7 +1508,12 @@
       "lemma": "cuma",
       "pos": "adverbia",
       "makna": "Bentuk percakapan dari kata yang membatasi sesuatu pada satu hal.",
-      "turunan": {}
+      "turunan": {
+        "cuma-cuma": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "selalu",
@@ -1573,7 +1643,12 @@
       "lemma": "nanti",
       "pos": "adverbia",
       "makna": "Kata yang menunjukkan waktu setelah saat berbicara.",
-      "turunan": {}
+      "turunan": {
+        "nanti-nanti": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "tadi",
@@ -1585,13 +1660,23 @@
       "lemma": "kemarin",
       "pos": "adverbia",
       "makna": "Kata yang menunjukkan satu hari sebelum hari ini.",
-      "turunan": {}
+      "turunan": {
+        "kemarin-kemarin": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "besok",
       "pos": "adverbia",
       "makna": "Kata yang menunjukkan satu hari setelah hari ini.",
-      "turunan": {}
+      "turunan": {
+        "besok-besok": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "lusa",
@@ -6469,7 +6554,12 @@
       "lemma": "langit",
       "pos": "nomina",
       "makna": "Ruang yang tampak membentang di atas permukaan bumi.",
-      "turunan": {}
+      "turunan": {
+        "melangit": {
+          "pos": "verba",
+          "pola": "me-"
+        }
+      }
     },
     {
       "lemma": "laut",
