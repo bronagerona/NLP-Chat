@@ -1,3 +1,4 @@
+
 ada
 adik
 aduh
@@ -444,6 +445,7 @@ sementara
 sempit
 semua
 senang
+sendiri
 sendok
 sentuh
 sepatu
