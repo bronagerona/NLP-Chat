@@ -1090,13 +1090,82 @@ def parse(hasil_morfologi):
 
     return _hasil("sebagian", unsur=unsur, alasan="Ada token tersisa yang tidak cocok dengan pola deklaratif dasar.")
 
-def parse_teks(teks, kamus):
-    """Jalankan pipeline tokenisasi sampai parser untuk satu teks."""
-    from src.morphological_analyzer import analisis_morfologi
+def _imbuhan_dari_pola(pola):
+    """Ambil petunjuk gramatikal minimum dari metadata turunan kamus."""
+    if not isinstance(pola, str):
+        return []
+    hasil = []
+    if pola.startswith(("di-", "diper-", "di-per-")):
+        hasil.append("prefiks di-")
+    if pola.startswith("ber-"):
+        hasil.append("prefiks ber-")
+    if pola.endswith("-kan"):
+        hasil.append("sufiks -kan")
+    elif pola.endswith("-i"):
+        hasil.append("sufiks -i")
+    return hasil
+
+
+def _analisis_kamus_langsung(teks, kamus):
+    """Petakan bentuk permukaan hanya melalui lemma/turunan yang terdaftar."""
     from src.normalizer import normalisasi
     from src.tokenizer import tokenisasi
 
     tokens_asli = tokenisasi(teks)
     tokens_normal = normalisasi(tokens_asli)
-    morfologi = analisis_morfologi(tokens_asli, tokens_normal, kamus)
-    return parse(morfologi)
+    turunan = getattr(kamus, "turunan", {})
+    hasil = []
+    indeks = 0
+
+    while indeks < len(tokens_asli):
+        asli = tokens_asli[indeks]
+        normal = tokens_normal[indeks]
+
+        # Reduplikasi hanya digabung jika bentuk lengkapnya tercatat di kamus.
+        if indeks + 2 < len(tokens_asli) and tokens_normal[indeks + 1] == "-":
+            bentuk_ulang = f"{normal}-{tokens_normal[indeks + 2]}"
+            data_ulang = turunan.get(bentuk_ulang)
+            if data_ulang is not None:
+                hasil.append({
+                    "kata": f"{asli}-{tokens_asli[indeks + 2]}",
+                    "token_normal": bentuk_ulang,
+                    "lemma": data_ulang["lemma"],
+                    "pos": data_ulang["pos"],
+                    "status_morfologi": "ditemukan",
+                    "jenis_morfologi": "reduplikasi_terdaftar",
+                    "imbuhan": ["reduplikasi penuh"],
+                })
+                indeks += 3
+                continue
+
+        if not normal or not normal[0].isalnum():
+            item = {"kata": asli, "token_normal": normal, "lemma": None,
+                    "pos": "tanda_baca", "status_morfologi": "bukan_kata",
+                    "jenis_morfologi": "tanda_baca", "imbuhan": []}
+        elif normal == "yang":
+            item = {"kata": asli, "token_normal": normal, "lemma": None,
+                    "pos": "partikel", "status_morfologi": "ditemukan",
+                    "jenis_morfologi": "penanda_struktural", "imbuhan": []}
+        elif normal in kamus:
+            item = {"kata": asli, "token_normal": normal, "lemma": normal,
+                    "pos": kamus[normal], "status_morfologi": "ditemukan",
+                    "jenis_morfologi": "kata_dasar", "imbuhan": []}
+        elif normal in turunan:
+            data = turunan[normal]
+            item = {"kata": asli, "token_normal": normal,
+                    "lemma": data["lemma"], "pos": data["pos"],
+                    "status_morfologi": "ditemukan",
+                    "jenis_morfologi": "turunan_terdaftar",
+                    "imbuhan": _imbuhan_dari_pola(data.get("pola"))}
+        else:
+            item = {"kata": asli, "token_normal": normal, "lemma": None,
+                    "pos": "unknown", "status_morfologi": "tidak_ditemukan",
+                    "jenis_morfologi": "belum_dikenali", "imbuhan": []}
+        hasil.append(item)
+        indeks += 1
+    return hasil
+
+
+def parse_teks(teks, kamus):
+    """Jalankan tokenisasi, pencocokan kamus langsung, lalu parser."""
+    return parse(_analisis_kamus_langsung(teks, kamus))
