@@ -16041,7 +16041,16 @@
       "lemma": "gotong",
       "pos": "verba",
       "makna": "Mengangkat atau membawa sesuatu bersama-sama.",
-      "turunan": {}
+      "turunan": {
+        "bergotong royong": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "digotong": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "goyang",
