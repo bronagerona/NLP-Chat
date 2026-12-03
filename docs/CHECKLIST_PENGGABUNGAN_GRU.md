@@ -216,3 +216,12 @@ Catatan ini merupakan rancangan untuk dipertimbangkan pada tahap integrasi GRU n
 - [x] Satu masukan dapat diproses sebagai beberapa kalimat mandiri secara berurutan; hasil yang ditampilkan berasal dari kalimat terakhir, sementara konteks kalimat sebelumnya tetap disimpan.
 - [ ] Tambahkan dan verifikasi fakta persona Joni hanya setelah fakta tersebut ditentukan secara eksplisit; tanpa fakta, pertanyaan tentang keadaan pribadi Joni harus tetap dijawab dengan batas pengetahuan yang jujur.
 - [ ] Uji percakapan terminal: pertanyaan tentang Joni, pernyataan pengguna diikuti pertanyaan kepada Joni, dan kesinambungan konteks setelah beberapa kalimat.
+
+
+## Perbaikan regresi percakapan — frasa tempat dan pertanyaan modal
+
+- [x] Parser memisahkan preposisi yang ditulis menempel pada nomina hanya jika kedua bagian sudah terdaftar di kamus; tidak menambah lemma baru.
+- [x] Semantic Interpreter menargetkan verba pelengkap pada pertanyaan objek modal, misalnya "Kamu mau makan apa?", dan tetap menyimpan verba modal secara terpisah.
+- [x] Tambahkan pengujian Parser, Semantic Interpreter, dan pipeline untuk "aku tidur dirumah", "dimana aku tidur?", serta pertanyaan objek pada konstruksi modal.
+- [ ] Verifikasi seluruh pengujian dan evaluasi melalui GitHub Actions.
+- [ ] Verifikasi ulang rangkaian percakapan melalui terminal setelah perubahan tersedia di perangkat pengguna.
