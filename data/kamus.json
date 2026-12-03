@@ -13693,7 +13693,20 @@
       "lemma": "berita",
       "pos": "nomina",
       "makna": "Informasi tentang peristiwa atau kejadian.",
-      "turunan": {}
+      "turunan": {
+        "memberitakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diberitakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pemberitaan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "berisik",
@@ -13705,61 +13718,207 @@
       "lemma": "bocor",
       "pos": "adjektiva",
       "makna": "Berlubang sehingga cairan atau udara dapat keluar.",
-      "turunan": {}
+      "turunan": {
+        "membocorkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibocorkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebocoran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "bohong",
       "pos": "adjektiva",
       "makna": "Tidak sesuai kenyataan atau sengaja mengatakan hal palsu.",
-      "turunan": {}
+      "turunan": {
+        "berbohong": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "pembohong": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "kebohongan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "boros",
       "pos": "adjektiva",
       "makna": "Menggunakan uang atau sumber daya secara berlebihan.",
-      "turunan": {}
+      "turunan": {
+        "memboroskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diboroskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pemborosan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "bukti",
       "pos": "nomina",
       "makna": "Sesuatu yang menunjukkan bahwa suatu hal benar atau terjadi.",
-      "turunan": {}
+      "turunan": {
+        "membuktikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibuktikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pembuktian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terbukti": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "bulu",
       "pos": "nomina",
       "makna": "Rambut halus yang tumbuh pada tubuh manusia atau hewan.",
-      "turunan": {}
+      "turunan": {
+        "berbulu": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "bunuh",
       "pos": "verba",
       "makna": "Menghilangkan nyawa makhluk hidup.",
-      "turunan": {}
+      "turunan": {
+        "membunuh": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibunuh": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pembunuh": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pembunuhan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terbunuh": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "busuk",
       "pos": "adjektiva",
       "makna": "Rusak dan berbau tidak sedap, biasanya karena pembusukan.",
-      "turunan": {}
+      "turunan": {
+        "membusuk": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "membusukkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibusukkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebusukan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "butir",
       "pos": "nomina",
       "makna": "Satuan benda kecil yang berbentuk bulat atau menyerupai biji.",
-      "turunan": {}
+      "turunan": {
+        "butiran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "sebutir": {
+          "pos": "numeralia",
+          "pola": "se-"
+        }
+      }
     },
     {
       "lemma": "cahaya",
       "pos": "nomina",
       "makna": "Sesuatu yang memungkinkan benda terlihat.",
-      "turunan": {}
+      "turunan": {
+        "bercahaya": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "campur",
       "pos": "verba",
       "makna": "Menggabungkan beberapa bahan atau hal menjadi satu.",
-      "turunan": {}
+      "turunan": {
+        "mencampur": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicampur": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "campuran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pencampur": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pencampuran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "bercampur": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mencampurkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dicampurkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "capai",
@@ -13777,67 +13936,222 @@
       "lemma": "cegah",
       "pos": "verba",
       "makna": "Menghalangi sesuatu agar tidak terjadi.",
-      "turunan": {}
+      "turunan": {
+        "mencegah": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicegah": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pencegah": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pencegahan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "tercegah": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "cek",
       "pos": "verba",
       "makna": "Memeriksa untuk memastikan keadaan atau kebenaran.",
-      "turunan": {}
+      "turunan": {
+        "mengecek": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicek": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pengecekan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "celaka",
       "pos": "adjektiva",
       "makna": "Mengalami atau berpotensi mengalami kemalangan.",
-      "turunan": {}
+      "turunan": {
+        "mencelakai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dicelakai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "mencelakakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "kecelakaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "cemas",
       "pos": "adjektiva",
       "makna": "Merasa khawatir atau gelisah.",
-      "turunan": {}
+      "turunan": {
+        "mencemaskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dicemaskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kecemasan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "cenderung",
       "pos": "verba",
       "makna": "Memiliki kecenderungan atau arah untuk melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "kecenderungan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "cerah",
       "pos": "adjektiva",
       "makna": "Terang dan tidak suram.",
-      "turunan": {}
+      "turunan": {
+        "mencerahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dicerahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pencerahan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "kecerahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "cerai",
       "pos": "verba",
       "makna": "Berpisah sebagai pasangan atau terlepas menjadi bagian-bagian.",
-      "turunan": {}
+      "turunan": {
+        "bercerai": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menceraikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diceraikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perceraian": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "cicil",
       "pos": "verba",
       "makna": "Membayar atau menyelesaikan sesuatu secara bertahap.",
-      "turunan": {}
+      "turunan": {
+        "mencicil": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicicil": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "cicilan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pencicilan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "cocok",
       "pos": "adjektiva",
       "makna": "Sesuai atau serasi dengan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mencocokkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dicocokkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kecocokan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "curiga",
       "pos": "adjektiva",
       "makna": "Merasa kurang percaya atau menduga ada sesuatu yang tidak benar.",
-      "turunan": {}
+      "turunan": {
+        "mencurigai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dicurigai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kecurigaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "dampak",
       "pos": "nomina",
       "makna": "Pengaruh atau akibat yang ditimbulkan oleh suatu hal.",
-      "turunan": {}
+      "turunan": {
+        "berdampak": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "terdampak": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "darurat",
@@ -13849,7 +14163,28 @@
       "lemma": "dasar",
       "pos": "nomina",
       "makna": "Bagian bawah atau landasan yang menjadi penopang sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mendasari": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "didasari": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "mendasarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didasarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "mendasar": {
+          "pos": "adjektiva",
+          "pola": "me-"
+        }
+      }
     },
     {
       "lemma": "demi",
@@ -13861,19 +14196,70 @@
       "lemma": "denda",
       "pos": "nomina",
       "makna": "Hukuman berupa pembayaran sejumlah uang.",
-      "turunan": {}
+      "turunan": {
+        "mendenda": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "didenda": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "derita",
       "pos": "nomina",
       "makna": "Keadaan mengalami kesusahan atau rasa sakit.",
-      "turunan": {}
+      "turunan": {
+        "menderita": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diderita": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "penderita": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penderitaan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "beban",
       "pos": "nomina",
       "makna": "Sesuatu yang harus ditanggung atau dipikul.",
-      "turunan": {}
+      "turunan": {
+        "membebani": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dibebani": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "membebankan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibebankan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "terbebani": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        "pembebanan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "benang",
@@ -13891,19 +14277,42 @@
       "lemma": "benjol",
       "pos": "adjektiva",
       "makna": "Mengalami pembengkakan atau tonjolan pada bagian tubuh.",
-      "turunan": {}
+      "turunan": {
+        "benjolan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "bentrok",
       "pos": "verba",
       "makna": "Bertentangan atau bertikai secara langsung.",
-      "turunan": {}
+      "turunan": {
+        "bentrokan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "bibit",
       "pos": "nomina",
       "makna": "Benih atau bahan awal untuk menumbuhkan tanaman.",
-      "turunan": {}
+      "turunan": {
+        "pembibitan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "membibitkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibibitkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "bidang",
@@ -13915,43 +14324,158 @@
       "lemma": "bingung",
       "pos": "adjektiva",
       "makna": "Tidak memahami keadaan sehingga sulit menentukan tindakan.",
-      "turunan": {}
+      "turunan": {
+        "membingungkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibingungkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebingungan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "bising",
       "pos": "adjektiva",
       "makna": "Penuh dengan suara keras yang mengganggu.",
-      "turunan": {}
+      "turunan": {
+        "kebisingan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "bisik",
       "pos": "verba",
       "makna": "Berbicara dengan suara sangat pelan.",
-      "turunan": {}
+      "turunan": {
+        "berbisik": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membisikkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibisikkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "bisikan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembisik": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "beku",
       "pos": "adjektiva",
       "makna": "Berubah menjadi padat karena suhu sangat rendah.",
-      "turunan": {}
+      "turunan": {
+        "membeku": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "membekukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibekukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebekuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "bekal",
       "pos": "nomina",
       "makna": "Barang atau persediaan yang dibawa untuk keperluan perjalanan atau kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "berbekal": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "membekali": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dibekali": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pembekalan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "belah",
       "pos": "verba",
       "makna": "Membagi atau memisahkan sesuatu menjadi dua bagian.",
-      "turunan": {}
+      "turunan": {
+        "membelah": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibelah": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "belahan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembelah": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pembelahan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terbelah": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "beres",
       "pos": "adjektiva",
       "makna": "Sudah selesai, rapi, atau tidak bermasalah.",
-      "turunan": {}
+      "turunan": {
+        "membereskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibereskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "beres-beres": {
+          "pos": "verba",
+          "pola": "ulang"
+        },
+        "pemberesan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "buruh",
@@ -13963,13 +14487,39 @@
       "lemma": "busa",
       "pos": "nomina",
       "makna": "Gelembung-gelembung kecil yang terbentuk pada permukaan cairan.",
-      "turunan": {}
+      "turunan": {
+        "berbusa": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "bujuk",
       "pos": "verba",
       "makna": "Membujuk seseorang agar bersedia melakukan atau menerima sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "membujuk": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibujuk": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bujukan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembujuk": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pembujukan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "bujur",
@@ -13987,7 +14537,24 @@
       "lemma": "bentak",
       "pos": "verba",
       "makna": "Berbicara dengan suara keras dan nada marah kepada seseorang.",
-      "turunan": {}
+      "turunan": {
+        "membentak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibentak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bentakan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembentak": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     }
   ]
 }
