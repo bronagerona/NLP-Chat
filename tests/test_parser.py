@@ -1267,6 +1267,21 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(berjumpa["status"], "cocok")
         self.assertEqual(berjumpa["pola"], "S-P-K")
 
+    def test_frasa_subjek_dengan_nomina_berurutan_dan_predikat_adjektiva(self):
+        hasil = self.analisis("Hasil iklan membingungkan.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P")
+        self.assertEqual(hasil["unsur"][0]["fungsi"], "S")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["hasil", "iklan"])
+        self.assertEqual(hasil["unsur"][1]["fungsi"], "P")
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["bingung"])
+
+    def test_frasa_nominal_berurutan_dengan_penunjuk(self):
+        hasil = self.analisis("Buku cerita itu bagus.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P")
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["buku", "cerita", "itu"])
+
 
 if __name__ == "__main__":
     unittest.main()
