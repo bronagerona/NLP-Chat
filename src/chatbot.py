@@ -1,5 +1,13 @@
 """Pipeline percakapan NLP-Chat yang menghubungkan seluruh modul inti."""
 
+import re
+
+
+def _pecah_kalimat(teks):
+    """Pisahkan kalimat mandiri dalam satu masukan tanpa mengubah tanda akhirnya."""
+    bagian = [item.strip() for item in re.split(r"(?<=[.!?])\s+", teks.strip()) if item.strip()]
+    return bagian
+
 from main import muat_record_kamus
 from main import proyeksi_kamus
 from src.answer_tool import hasilkan_respons
@@ -49,6 +57,21 @@ class Chatbot:
                 "semantik": None,
                 "giliran": self.konteks["giliran"],
             }
+
+        kalimat = _pecah_kalimat(teks)
+        if len(kalimat) > 1:
+            hasil_terakhir = None
+            for bagian in kalimat:
+                hasil_terakhir = self.kirim(
+                    bagian,
+                    variasi_realisasi=variasi_realisasi,
+                    speaker_id=speaker,
+                    addressee_id=addressee_id,
+                    fakta_karakter=fakta_karakter,
+                )
+            hasil_terakhir = dict(hasil_terakhir)
+            hasil_terakhir["jumlah_kalimat_diproses"] = len(kalimat)
+            return hasil_terakhir
 
         hasil_parser = parse_teks(teks, self.kamus)
         hasil_semantik = interpretasi_semantik(hasil_parser, self.record_kamus)
