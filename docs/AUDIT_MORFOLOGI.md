@@ -185,3 +185,38 @@ Bentuk reduplikasi menggunakan label pola internal `ulang`. Tidak ada lemma inti
 
 Perubahan kamus: commit `4b3c66f980043b988515808a3c884b7a18143533`.
 
+## Penyelesaian turunan lemma kosong — batch 3
+
+Batch ketiga menambahkan 19 bentuk turunan pada 14 lemma:
+
+- `dekat`: `mendekat`, `mendekati`, `didekati`, `pendekatan`, `kedekatan`, `terdekat`.
+- `langit`: `melangit`.
+- `selama`: `selamanya`.
+- `sekitar`: `sekitarnya`.
+- `semua`: `semuanya`.
+- `agak`: `agak-agak`.
+- `paling`: `paling-paling`.
+- `cuma`: `cuma-cuma`.
+- `kemarin`: `kemarin-kemarin`.
+- `besok`: `besok-besok`.
+- `nanti`: `nanti-nanti`.
+- `mana`: `mana-mana`.
+- `siapa`: `siapa-siapa`.
+- `apa`: `apa-apa`.
+
+Pola reduplikasi memakai label internal `ulang`; bentuk berklitik memakai label `-nya`. Tidak ada lemma inti yang ditambahkan.
+
+### Validasi setelah batch 3
+
+- Jumlah lemma inti: 551.
+- Lemma dengan turunan: 426.
+- Lemma tanpa turunan: 125.
+- Jumlah bentuk turunan: 1812.
+- Duplikasi lemma inti: 0.
+- Duplikasi bentuk turunan: 0.
+- Benturan dengan lemma inti: 0.
+- Turunan tanpa POS/pola: 0.
+- Entri inti tidak lengkap: 0.
+
+Perubahan kamus: commit `aab851a8a0b87d2f5ea1ceeeb9b14a36824ccb35`.
+
