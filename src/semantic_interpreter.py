@@ -8,7 +8,7 @@ _NEGASI_NON_LARANGAN = {"tidak", "tak", "belum", "bukan"}
 _PENANDA_ASPEK = {"sedang", "sudah", "masih", "pernah"}
 _KATA_WAKTU = {
     "sekarang", "kemarin", "besok", "nanti", "tadi", "dulu", "kapan",
-    "segera", "selalu", "sering", "jarang", "bila",
+    "segera", "selalu", "sering", "jarang", "bila", "setelah",
 }
 
 
@@ -239,7 +239,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_waktu", "pertanyaan_ya_tidak", "pertanyaan_alasan",
         "pertanyaan_cara", "pertanyaan_lokasi", "pertanyaan_tujuan",
         "pertanyaan_asal", "pertanyaan_jumlah", "pertanyaan_predikat",
-        "pertanyaan_pelengkap",
+        "pertanyaan_pelengkap", "pertanyaan_predikat_setelah",
     }
     target = {
         "pertanyaan_subjek": "pelaku",
@@ -254,6 +254,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_jumlah": "jumlah",
         "pertanyaan_predikat": "predikat",
         "pertanyaan_pelengkap": "pelengkap",
+        "pertanyaan_predikat_setelah": "predikat",
     }.get(jenis_kalimat)
 
     makna = {
@@ -272,6 +273,21 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
     }
     if target:
         makna["target_pertanyaan"] = target
+    if jenis_kalimat == "pertanyaan_predikat_setelah" and makna["keterangan"]:
+        keterangan_temporal = makna["keterangan"][0]
+        lemmas_temporal = keterangan_temporal.get("lemma", [])
+        kata_temporal = keterangan_temporal.get("kata", [])
+        if (
+            len(lemmas_temporal) > 1
+            and lemmas_temporal[0] == "setelah"
+        ):
+            makna["batasan_temporal"] = {
+                "relasi": "setelah",
+                "acuan": {
+                    "lemma": lemmas_temporal[1:],
+                    "kata": kata_temporal[1:],
+                },
+            }
     if jenis_kalimat == "pertanyaan_jumlah" and objek:
         lemmas_objek = _lemmas(objek)
         makna["kuantitas"] = {
