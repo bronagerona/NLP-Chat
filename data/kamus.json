@@ -185,7 +185,12 @@
       "lemma": "karena",
       "pos": "konjungsi",
       "makna": "Kata penghubung yang menyatakan sebab dari suatu keadaan atau peristiwa.",
-      "turunan": {}
+      "turunan": {
+        "karenanya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "jika",
@@ -269,19 +274,34 @@
       "lemma": "saat",
       "pos": "konjungsi",
       "makna": "Kata penghubung yang menghubungkan peristiwa dengan waktu terjadinya.",
-      "turunan": {}
+      "turunan": {
+        "saatnya": {
+          "pos": "nomina",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "setelah",
       "pos": "konjungsi",
       "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi sesudah peristiwa lain.",
-      "turunan": {}
+      "turunan": {
+        "setelahnya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "sebelum",
       "pos": "konjungsi",
       "makna": "Kata penghubung yang menandai bahwa suatu peristiwa terjadi lebih awal daripada peristiwa lain.",
-      "turunan": {}
+      "turunan": {
+        "sebelumnya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "namun",
@@ -305,7 +325,12 @@
       "lemma": "maka",
       "pos": "konjungsi",
       "makna": "Kata penghubung yang menandai akibat atau kesimpulan dari keadaan sebelumnya.",
-      "turunan": {}
+      "turunan": {
+        "makanya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "sementara",
@@ -317,13 +342,23 @@
       "lemma": "seperti",
       "pos": "preposisi",
       "makna": "Kata depan yang menyatakan kemiripan atau perbandingan dengan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "sepertinya": {
+          "pos": "adverbia",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "daripada",
       "pos": "preposisi",
       "makna": "Kata depan yang digunakan untuk membandingkan dua hal.",
-      "turunan": {}
+      "turunan": {
+        "daripadanya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "apa",
@@ -409,43 +444,78 @@
       "lemma": "dari",
       "pos": "preposisi",
       "makna": "Kata depan yang menandai asal, sumber, atau titik awal.",
-      "turunan": {}
+      "turunan": {
+        "darinya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "pada",
       "pos": "preposisi",
       "makna": "Kata depan yang menghubungkan keterangan dengan waktu, tempat, atau sasaran tertentu.",
-      "turunan": {}
+      "turunan": {
+        "padanya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "dengan",
       "pos": "preposisi",
       "makna": "Kata depan yang menandai penyertaan atau alat yang digunakan.",
-      "turunan": {}
+      "turunan": {
+        "dengannya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "oleh",
       "pos": "preposisi",
       "makna": "Kata depan yang menandai pelaku dalam kalimat pasif.",
-      "turunan": {}
+      "turunan": {
+        "olehnya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "tentang",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan pokok bahasan atau hal yang dibicarakan.",
-      "turunan": {}
+      "turunan": {
+        "tentangnya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "untuk",
       "pos": "preposisi",
       "makna": "Kata depan yang menandai tujuan atau peruntukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "untuknya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "bagi",
       "pos": "preposisi",
       "makna": "Kata depan yang menandai pihak yang menerima manfaat atau menjadi sasaran.",
-      "turunan": {}
+      "turunan": {
+        "baginya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "dalam",
@@ -551,7 +621,12 @@
       "lemma": "terhadap",
       "pos": "preposisi",
       "makna": "Kata depan yang menunjukkan arah sikap, tindakan, atau hubungan kepada sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "terhadapnya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "sampai",
@@ -590,7 +665,12 @@
       "lemma": "tanpa",
       "pos": "preposisi",
       "makna": "Kata depan yang menyatakan ketiadaan sesuatu yang biasanya menyertai.",
-      "turunan": {}
+      "turunan": {
+        "tanpanya": {
+          "pos": "preposisi",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "sejak",
