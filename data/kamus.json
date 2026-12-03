@@ -11193,10 +11193,6 @@
         "pembetulan": {
           "pos": "nomina",
           "pola": "pe-an"
-        },
-        "kebetulan": {
-          "pos": "adverbia",
-          "pola": "ke-an"
         }
       }
     },
@@ -11327,10 +11323,6 @@
         "penggajian": {
           "pos": "nomina",
           "pola": "pe-an"
-        },
-        "gajian": {
-          "pos": "nomina",
-          "pola": "-an"
         }
       }
     },
@@ -11373,10 +11365,6 @@
         "menggampangkan": {
           "pos": "verba",
           "pola": "me-kan"
-        },
-        "digampangkan": {
-          "pos": "verba",
-          "pola": "di-kan"
         }
       }
     },
@@ -11441,7 +11429,12 @@
       "lemma": "bantal",
       "pos": "nomina",
       "makna": "Benda empuk yang digunakan untuk menyangga kepala saat berbaring.",
-      "turunan": {}
+      "turunan": {
+        "bantalan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "bangku",
@@ -11582,7 +11575,20 @@
       "lemma": "beruntung",
       "pos": "adjektiva",
       "makna": "Mendapat keadaan atau hasil yang baik.",
-      "turunan": {}
+      "turunan": {
+        "keberuntungan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menguntungkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diuntungkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "biasa",
@@ -11615,12 +11621,7 @@
       "lemma": "bibir",
       "pos": "nomina",
       "makna": "Bagian tepi mulut manusia.",
-      "turunan": {
-        "berbibir": {
-          "pos": "adjektiva",
-          "pola": "ber-"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "biru",
@@ -11634,10 +11635,6 @@
         "kebiruan": {
           "pos": "adjektiva",
           "pola": "ke-an"
-        },
-        "membirukan": {
-          "pos": "verba",
-          "pola": "me-kan"
         }
       }
     },
@@ -11708,10 +11705,6 @@
         "mencerdaskan": {
           "pos": "verba",
           "pola": "me-kan"
-        },
-        "dicerdaskan": {
-          "pos": "verba",
-          "pola": "di-kan"
         },
         "kecerdasan": {
           "pos": "nomina",
@@ -11796,7 +11789,12 @@
       "lemma": "cokelat",
       "pos": "nomina",
       "makna": "Bahan makanan atau makanan yang dibuat dari biji kakao.",
-      "turunan": {}
+      "turunan": {
+        "kecokelatan": {
+          "pos": "adjektiva",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "cuaca",
@@ -11811,7 +11809,7 @@
       "turunan": {
         "mencuri": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "men-"
         },
         "dicuri": {
           "pos": "verba",
@@ -11828,10 +11826,6 @@
         "pencurian": {
           "pos": "nomina",
           "pola": "pe-an"
-        },
-        "tercuri": {
-          "pos": "verba",
-          "pola": "ter-"
         }
       }
     },
@@ -11852,7 +11846,7 @@
         },
         "mendamaikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "men-kan"
         },
         "didamaikan": {
           "pos": "verba",
@@ -11934,10 +11928,6 @@
         "didoakan": {
           "pos": "verba",
           "pola": "di-kan"
-        },
-        "pendoa": {
-          "pos": "nomina",
-          "pola": "pe-"
         }
       }
     },
