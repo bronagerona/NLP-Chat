@@ -59,6 +59,52 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["persona"]["peran"], "Jagoan Parser")
         self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
 
+    def test_pernyataan_dapat_ditanggapi_dengan_fakta_persona_yang_terkait(self):
+        bot = Chatbot()
+        fakta_jonI = {
+            "fact_id": "joni-makan-1",
+            "proposition": {
+                "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                "predicate": {
+                    "lemma": ["makan"], "kata": ["makan"],
+                    "negasi": ["tidak"], "polaritas": "negatif",
+                },
+                "object": None,
+                "complement": None,
+                "adjuncts": [],
+            },
+            "provenance": {"source": "persona", "entity_id": "joni"},
+            "certainty": "state",
+        }
+        hasil = bot.kirim("Aku makan nasi.", fakta_karakter=[fakta_jonI])
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Joni tidak makan.")
+        self.assertEqual(
+            hasil["rencana_respons"]["arah"],
+            "berbagi_fakta_persona_terkait",
+        )
+        self.assertEqual(
+            hasil["rencana_respons"]["penilaian"][1]["arah"],
+            "berbagi_fakta_persona_terkait",
+        )
+
+    def test_fakta_persona_tidak_dipakai_jika_topiknya_tidak_terkait(self):
+        bot = Chatbot()
+        fakta_jonI = {
+            "fact_id": "joni-tidur-1",
+            "proposition": {
+                "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                "predicate": {"lemma": ["tidur"], "kata": ["tidur"]},
+                "object": None,
+                "complement": None,
+                "adjuncts": [],
+            },
+            "provenance": {"source": "persona", "entity_id": "joni"},
+            "certainty": "state",
+        }
+        hasil = bot.kirim("Aku makan nasi.", fakta_karakter=[fakta_jonI])
+        self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
+
     def test_runtime_mengenali_turunan_langsung_dari_kamus_tanpa_analyzer(self):
         hasil = Chatbot().kirim("Aku menyanyikan lagu.")
         self.assertEqual(hasil["parser"], "cocok")
