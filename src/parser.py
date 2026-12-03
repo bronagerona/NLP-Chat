@@ -127,9 +127,10 @@ def _verba_transitif(item):
     if not isinstance(imbuhan, list):
         imbuhan = []
 
-    # Beberapa sufiks -kan mengubah valensi bentuk dasar intransitif.
-    if lemma in {"terbang", "tinggal", "selesai"}:
-        return any(isinstance(aturan, str) and "sufiks -kan" in aturan for aturan in imbuhan)
+    # Sufiks -kan pada bentuk verba terdaftar menandai kemampuan
+    # mengambil objek, termasuk pada pelengkap verbal konstruksi modal.
+    if any(isinstance(aturan, str) and "sufiks -kan" in aturan for aturan in imbuhan):
+        return True
 
     # Jumpa dasar dapat mengambil objek; bentuk ber- memakai konstruksi
     # intransitif/preposisional (berjumpa dengan ...).
@@ -1015,6 +1016,28 @@ def parse(hasil_morfologi):
             unsur.append(_unsur("Pel", bagian))
             if akhir == len(items):
                 return _hasil("cocok", "S-P-Pel", unsur)
+
+            # Pelengkap verbal transitif dapat diikuti objek, misalnya
+            # "ingin menyampaikan sesuatu". Valensi ditentukan dari bentuk
+            # verba yang dikenali, termasuk sufiks -kan yang terdaftar.
+            if (
+                len(bagian) == 1
+                and _pos(bagian[0]) == "verba"
+                and _verba_transitif(bagian[0])
+            ):
+                objek_pelengkap = _frasa_objek(items, akhir)
+                if objek_pelengkap is not None:
+                    akhir_o, bagian_o = objek_pelengkap
+                    unsur.append(_unsur("O", bagian_o))
+                    if akhir_o == len(items):
+                        return _hasil("cocok", "S-P-Pel-O", unsur)
+                    keterangan_o = _frasa_keterangan(items, akhir_o)
+                    if keterangan_o is not None:
+                        akhir_k, bagian_k = keterangan_o
+                        if akhir_k == len(items):
+                            unsur.append(_unsur("K", bagian_k))
+                            return _hasil("cocok", "S-P-Pel-O-K", unsur)
+
             # Keterangan dapat mengikuti pelengkap verbal pada konstruksi modal,
             # misalnya "harus menjemputku di rumah".
             keterangan = _frasa_keterangan(items, akhir)
