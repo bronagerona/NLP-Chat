@@ -1283,5 +1283,19 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["unsur"][0]["lemma"], ["buku", "cerita", "itu"])
 
 
+    def test_pertanyaan_tindakan_dengan_batasan_setelah(self):
+        hasil = self.analisis("Apa yang aku lakukan setelah makan?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_predikat_setelah")
+        self.assertEqual(hasil["pola"], "S-P-K")
+        self.assertEqual(
+            [unsur["fungsi"] for unsur in hasil["unsur"]],
+            ["S", "P", "K"],
+        )
+        self.assertEqual(hasil["unsur"][0]["lemma"], ["aku"])
+        self.assertEqual(hasil["unsur"][1]["lemma"], ["laku"])
+        self.assertEqual(hasil["unsur"][2]["lemma"], ["setelah", "makan"])
+
+
 if __name__ == "__main__":
     unittest.main()
