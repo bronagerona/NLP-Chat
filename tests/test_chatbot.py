@@ -627,6 +627,23 @@ class ChatInterfaceTests(unittest.TestCase):
         self.assertEqual(hasil["respons"], "jangan main ke hutan.")
 
 
+    def test_runtime_mengenali_kalimat_aku_berjalan_sendiri(self):
+        hasil = Chatbot().kirim("Aku berjalan sendiri.")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+
+    def test_runtime_mengenali_turunan_lemma_sendiri_tanpa_analyzer(self):
+        contoh = ("Aku berjalan sendirian.", "Aku menyendiri.", "Aku hidup dalam kesendirian.")
+        with patch(
+            "src.morphological_analyzer.analisis_morfologi",
+            side_effect=AssertionError("Analyzer tidak boleh dipanggil runtime"),
+        ):
+            for teks in contoh:
+                with self.subTest(teks=teks):
+                    hasil = Chatbot().kirim(teks)
+                    self.assertEqual(hasil["parser"], "cocok")
+                    self.assertEqual(hasil["semantik"], "lengkap")
+
 if __name__ == "__main__":
     unittest.main()
 
