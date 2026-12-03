@@ -638,6 +638,12 @@ class ChatInterfaceTests(unittest.TestCase):
                 self.assertEqual(hasil["semantik"], "lengkap")
                 self.assertEqual(hasil["respons"], respons)
 
+    def test_runtime_mengenali_ingin_menyampaikan_sesuatu(self):
+        hasil = Chatbot().kirim("Aku ingin menyampaikan sesuatu.")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["respons"], "Aku ingin menyampaikan sesuatu.")
+
     def test_runtime_mengenali_kalimat_aku_berjalan_sendiri(self):
         hasil = Chatbot().kirim("Aku berjalan sendiri.")
         self.assertEqual(hasil["parser"], "cocok")
