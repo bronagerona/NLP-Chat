@@ -2,12 +2,6 @@
 
 import re
 
-
-def _pecah_kalimat(teks):
-    """Pisahkan kalimat mandiri dalam satu masukan tanpa mengubah tanda akhirnya."""
-    bagian = [item.strip() for item in re.split(r"(?<=[.!?])\s+", teks.strip()) if item.strip()]
-    return bagian
-
 from main import muat_record_kamus
 from main import proyeksi_kamus
 from src.answer_tool import hasilkan_respons
@@ -15,6 +9,12 @@ from src.dialog_manager import konteks_baru, kelola_dialog, reset_konteks
 from src.intent_recognition import kenali_intent
 from src.parser import parse_teks
 from src.semantic_interpreter import interpretasi_semantik
+
+
+def _pecah_kalimat(teks):
+    """Pisahkan kalimat mandiri dalam satu masukan tanpa mengubah tanda akhirnya."""
+    bagian = [item.strip() for item in re.split(r"(?<=[.!?])\s+", teks.strip()) if item.strip()]
+    return bagian
 
 
 class Chatbot:
