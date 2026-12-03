@@ -84,7 +84,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["fungsi_ujaran"], "larangan")
-        self.assertEqual(hasil["respons"], "jangan nyanyi di dekat ku.")
+        self.assertEqual(hasil["respons"], "jangan menyanyi di dekat ku.")
 
     def test_sapaan_menghasilkan_respons(self):
         bot = Chatbot()
