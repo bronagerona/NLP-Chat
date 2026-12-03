@@ -930,15 +930,21 @@ def _frame_dari_proposisi_fakta(proposition):
         return None
     if not isinstance(pelaku, Mapping) or not isinstance(predikat, Mapping):
         return None
-    adjuncts = proposition.get("adjuncts", [])
+    adjuncts = proposition.get("adjuncts")
+    if not isinstance(adjuncts, list):
+        return None
+    for nama in ("object", "complement"):
+        nilai_peran = proposition.get(nama)
+        if nilai_peran is not None and not isinstance(nilai_peran, Mapping):
+            return None
     keterangan = []
-    if isinstance(adjuncts, list):
-        for adjunct in adjuncts:
-            if not isinstance(adjunct, Mapping):
-                continue
-            nilai = adjunct.get("value", adjunct.get("nilai"))
-            if isinstance(nilai, Mapping):
-                keterangan.append(deepcopy(dict(nilai)))
+    for adjunct in adjuncts:
+        if not isinstance(adjunct, Mapping):
+            return None
+        nilai = adjunct.get("value", adjunct.get("nilai"))
+        if not isinstance(nilai, Mapping):
+            return None
+        keterangan.append(deepcopy(dict(nilai)))
     return {
         "jenis": "pernyataan",
         "pelaku": deepcopy(dict(pelaku)),
