@@ -4206,6 +4206,10 @@
         "dibacakan": {
           "pos": "verba",
           "pola": "di-kan"
+        },
+        "membaca": {
+          "pos": "verba",
+          "pola": "me-"
         }
       }
     },
@@ -4268,6 +4272,10 @@
         "bermain": {
           "pos": "verba",
           "pola": "ber-"
+        },
+        "mempermainkan": {
+          "pos": "verba",
+          "pola": "memper-kan"
         }
       }
     },
@@ -6137,6 +6145,10 @@
         "didapat": {
           "pos": "verba",
           "pola": "di-"
+        },
+        "mendapat": {
+          "pos": "verba",
+          "pola": "me-"
         }
       }
     },
@@ -7856,6 +7868,10 @@
         "terhubung": {
           "pos": "verba",
           "pola": "ter-"
+        },
+        "menghubungi": {
+          "pos": "verba",
+          "pola": "me-i"
         }
       }
     },
@@ -8101,6 +8117,10 @@
         "dijemputkan": {
           "pos": "verba",
           "pola": "di-kan"
+        },
+        "menjemputku": {
+          "pos": "verba",
+          "pola": "me-ku"
         }
       }
     },
