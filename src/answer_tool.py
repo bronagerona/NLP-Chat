@@ -919,31 +919,147 @@ def bentuk_respons(
 
 
 
+def _buat_kandidat_respons(
+    snapshot, hasil_intent, hasil_semantik, hasil_dialog, hasil_jawaban=None
+):
+    """Bentuk rencana dari kemampuan yang benar-benar didukung pipeline."""
+    makna = (
+        hasil_dialog.get("makna")
+        if isinstance(hasil_dialog, Mapping) and hasil_dialog.get("makna") is not None
+        else hasil_semantik.get("makna") if isinstance(hasil_semantik, Mapping) else None
+    )
+    status_semantik = (
+        hasil_semantik.get("status") if isinstance(hasil_semantik, Mapping)
+        else "tidak_tersedia"
+    )
+    intent = hasil_intent.get("intent") if isinstance(hasil_intent, Mapping) else None
+    konteks = snapshot.get("dialog_context")
+    topik = (
+        konteks.get("topik_aktif") or konteks.get("topik")
+        if isinstance(konteks, Mapping) else None
+    )
+    ada_konteks = bool(topik or snapshot.get("available_facts"))
+    persona = snapshot.get("persona")
+    dimensi_dasar = {
+        "kesesuaian_ujaran": 0.9,
+        "dukungan_fakta": 0.9 if status_semantik == "lengkap" else 0.6,
+        "kesinambungan_topik": 0.8 if ada_konteks else 0.6,
+        "tujuan_giliran": 0.9,
+        "kecocokan_konteks": 0.9 if isinstance(persona, Mapping) else 0.7,
+    }
+
+    if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
+        if isinstance(hasil_jawaban, Mapping) and hasil_jawaban.get("status") == "jawaban_lengkap":
+            dimensi = dict(dimensi_dasar)
+            dimensi.update({"kesesuaian_ujaran": 1.0, "dukungan_fakta": 1.0})
+            return [{
+                "arah": "jawab_dengan_fakta",
+                "aksi": "realisasikan_proposisi",
+                "isi": deepcopy(hasil_jawaban.get("proposition")),
+                "bukti": deepcopy(hasil_jawaban.get("evidence", [])),
+                "persona": deepcopy(persona),
+                "layak": True,
+                "pelanggaran": [],
+                "dimensi": dimensi,
+            }]
+        dimensi = dict(dimensi_dasar)
+        dimensi.update({
+            "kesesuaian_ujaran": 1.0,
+            "dukungan_fakta": 1.0 if hasil_jawaban and hasil_jawaban.get("status") in {
+                "informasi_tidak_tersedia", "perlu_klarifikasi"
+            } else 0.7,
+            "tujuan_giliran": 0.95,
+        })
+        return [{
+            "arah": "klarifikasi_atau_abstain",
+            "aksi": "bentuk_respons_berdasarkan_batas_pengetahuan",
+            "isi": deepcopy(makna),
+            "status_jawaban": hasil_jawaban.get("status") if isinstance(hasil_jawaban, Mapping) else None,
+            "persona": deepcopy(persona),
+            "layak": True,
+            "pelanggaran": [],
+            "dimensi": dimensi,
+        }]
+
+    if intent == "fragmen_sosial":
+        dimensi = dict(dimensi_dasar)
+        dimensi.update({"kesesuaian_ujaran": 1.0, "tujuan_giliran": 0.8})
+        return [{
+            "arah": "akui_fungsi_sosial",
+            "aksi": "tanpa_balasan_leksikal",
+            "isi": deepcopy(makna),
+            "persona": deepcopy(persona),
+            "layak": True,
+            "pelanggaran": [],
+            "dimensi": dimensi,
+        }]
+
+    if isinstance(makna, Mapping) and status_semantik == "lengkap":
+        dimensi = dict(dimensi_dasar)
+        dimensi.update({"kesesuaian_ujaran": 1.0, "dukungan_fakta": 1.0})
+        return [{
+            "arah": "tanggapi_berdasarkan_makna",
+            "aksi": "realisasikan_frame_semantik",
+            "isi": deepcopy(makna),
+            "persona": deepcopy(persona),
+            "layak": True,
+            "pelanggaran": [],
+            "dimensi": dimensi,
+        }]
+
+    dimensi = dict(dimensi_dasar)
+    dimensi.update({"kesesuaian_ujaran": 0.8, "tujuan_giliran": 0.85})
+    return [{
+        "arah": "minta_klarifikasi",
+        "aksi": "klarifikasi_frame_yang_belum_lengkap",
+        "isi": deepcopy(makna),
+        "persona": deepcopy(persona),
+        "layak": True,
+        "pelanggaran": [],
+        "dimensi": dimensi,
+    }]
+
+
 def hasilkan_respons(
     snapshot, hasil_intent, hasil_semantik=None, hasil_dialog=None,
     variasi_realisasi=0,
 ):
-    """Satu pintu pembentukan seluruh respons percakapan melalui Answer Tool."""
+    """Rencanakan, nilai, pilih, lalu realisasikan respons melalui Answer Tool."""
     if not isinstance(snapshot, Mapping):
         raise TypeError("Snapshot Answer Tool harus berupa mapping.")
-    intent = hasil_intent.get("intent") if isinstance(hasil_intent, Mapping) else None
-    if isinstance(hasil_semantik, Mapping):
-        makna = hasil_semantik.get("makna")
-        if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
-            jawaban = bentuk_jawaban(snapshot)
-            if jawaban["status"] == "jawaban_lengkap":
-                respons = realisasikan_proposisi(jawaban)
-            else:
-                respons = bentuk_respons(
-                    hasil_intent, hasil_semantik, hasil_dialog,
-                    variasi_realisasi=variasi_realisasi,
-                )
-                respons["status"] = jawaban["status"]
-            respons["jawaban"] = jawaban
-            return respons
-    respons = bentuk_respons(
-        hasil_intent, hasil_semantik, hasil_dialog,
-        variasi_realisasi=variasi_realisasi,
+
+    makna = hasil_semantik.get("makna") if isinstance(hasil_semantik, Mapping) else None
+    jawaban = None
+    if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
+        jawaban = bentuk_jawaban(snapshot)
+
+    kandidat = _buat_kandidat_respons(
+        snapshot, hasil_intent, hasil_semantik, hasil_dialog, jawaban
     )
-    respons["jawaban"] = None
+    pemilihan = pilih_arah_respons(kandidat, mode="deterministik", ambang=0.5)
+    terpilih = pemilihan.get("kandidat")
+
+    if terpilih is None:
+        respons = bentuk_respons(
+            hasil_intent, hasil_semantik, hasil_dialog,
+            variasi_realisasi=variasi_realisasi,
+        )
+    elif terpilih["aksi"] == "realisasikan_proposisi":
+        respons = realisasikan_proposisi(jawaban)
+    else:
+        respons = bentuk_respons(
+            hasil_intent, hasil_semantik, hasil_dialog,
+            variasi_realisasi=variasi_realisasi,
+        )
+        if jawaban is not None:
+            respons["status"] = jawaban["status"]
+
+    respons["jawaban"] = jawaban
+    respons["rencana_respons"] = {
+        "status": pemilihan["status"],
+        "arah": terpilih.get("arah") if terpilih else None,
+        "skor": pemilihan.get("skor"),
+        "penilaian": pemilihan["penilaian"],
+        "mode": pemilihan["mode"],
+    }
     return respons
