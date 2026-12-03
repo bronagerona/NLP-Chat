@@ -973,6 +973,27 @@ def _frame_dari_proposisi_fakta(proposition):
     }
 
 
+def _topik_frame(frame):
+    """Ambil unsur topik semantik tanpa memasukkan subjek/peserta."""
+    if not isinstance(frame, Mapping):
+        return set()
+    topik = set(_predicate_terms(frame.get("predikat")))
+    for nama in ("objek", "pelengkap"):
+        topik.update(_terms(frame.get(nama)))
+    keterangan = frame.get("keterangan", [])
+    if isinstance(keterangan, list):
+        for unsur in keterangan:
+            topik.update(_terms(unsur))
+    adjuncts = frame.get("adjuncts", [])
+    if isinstance(adjuncts, list):
+        for adjunct in adjuncts:
+            if not isinstance(adjunct, Mapping):
+                continue
+            nilai = adjunct.get("value", adjunct.get("nilai"))
+            topik.update(_terms(nilai))
+    return topik
+
+
 def _kunci_fakta_persona(frame):
     """Identitas isi proposisi untuk deduplikasi dan pemeriksaan konflik."""
     predikat = frame.get("predikat")
@@ -1215,10 +1236,10 @@ def _buat_kandidat_respons(
         # eksternal secara eksplisit menunjuk Joni dan membahas predikat sama.
         if makna.get("jenis") == "pernyataan" and isinstance(persona, Mapping):
             nama_persona = str(persona.get("nama", "")).casefold()
-            predikat_pengguna = set(_predicate_terms(makna.get("predikat")))
+            topik_pengguna = _topik_frame(makna)
             fakta_persona = []
             facts = snapshot.get("available_facts", [])
-            if nama_persona and predikat_pengguna and isinstance(facts, list):
+            if nama_persona and topik_pengguna and isinstance(facts, list):
                 for fact in facts:
                     if not isinstance(fact, Mapping):
                         continue
@@ -1234,14 +1255,17 @@ def _buat_kandidat_respons(
                         continue
                     if nama_persona != identitas and nama_persona not in nama_subjek:
                         continue
-                    predikat_persona = set(_predicate_terms(
-                        proposition.get("predicate", proposition.get("predikat"))
-                    ))
-                    if not predikat_pengguna.intersection(predikat_persona):
-                        continue
                     frame_persona = _frame_dari_proposisi_fakta(proposition)
-                    if frame_persona is not None:
-                        fakta_persona.append((fact, frame_persona))
+                    if frame_persona is None:
+                        continue
+                    # Fakta persona dapat menanggapi pernyataan melalui
+                    # kesamaan topik pada predikat, objek, pelengkap, atau
+                    # keterangan; subjek tidak pernah menjadi dasar kecocokan.
+                    if not _topik_frame(makna).intersection(
+                        _topik_frame(frame_persona)
+                    ):
+                        continue
+                    fakta_persona.append((fact, frame_persona))
             # Deduplikasi fakta yang sama dan tolak seluruh kelompok bila
             # proposisi dengan subjek/predikat/argumen sama memiliki polaritas
             # yang bertentangan. Fakta berbeda yang saling melengkapi dapat
