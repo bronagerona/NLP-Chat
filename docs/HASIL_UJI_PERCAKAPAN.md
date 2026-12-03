@@ -1383,3 +1383,29 @@ Kamu:
 - Keluaran aktual: `Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan alasan terkait pulang; jawabannya tidak dapat dipastikan dari konteks saat ini.`
 - Penilaian: lulus. Sistem mengenali target pertanyaan sebagai alasan terkait tindakan `pulang` dan tidak mengarang alasan karena konteks belum memuat informasi pendukung.
 - Status: berhasil memahami pertanyaan dan melakukan abstensi yang tepat.
+
+
+## Uji P-berjalan-sendiri — Pengakuan keterangan sendiri
+
+**Tanggal:** 2026-12-03  
+**Fokus:** Kamus inti, pengenalan turunan langsung, dan pola kalimat S-P-K.  
+**Status uji interaktif:** Gagal pada percobaan awal; perbaikan kode dan uji otomatis ditambahkan. Uji interaktif ulang menunggu hasil pengguna.  
+
+### Transkrip aktual
+
+```text
+Kamu: aku berjalan sendiri
+Sistem: Saya belum mengenali pelaku dan tindakan atau keadaan. Bisa jelaskan bagian itu?
+```
+
+### Temuan
+
+- `aku` terdaftar sebagai pronomina.
+- `berjalan` terdaftar sebagai turunan verba dari lemma `jalan`.
+- `sendiri` belum terdaftar, sehingga token tersebut membuat parser tidak dapat menyelesaikan kalimat.
+
+### Perbaikan
+
+Menambahkan lemma `sendiri` dengan POS `adverbia` dan makna keadaan tanpa ditemani/bantuan orang lain. Turunan yang dicatat: `sendirian` (adverbia, `-an`), `menyendiri` (verba, `me-`), `kesendirian` (nomina, `ke-an`), dan `tersendiri` (adjektiva, `ter-`). Tidak ada lemma lain yang ditambahkan.
+
+Regression test pipeline ditambahkan untuk `Aku berjalan sendiri.` serta bentuk turunan. Hasil uji otomatis dan CI belum diverifikasi pada saat pencatatan ini.
