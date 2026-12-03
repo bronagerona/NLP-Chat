@@ -374,3 +374,8 @@ Pola `me-ku` menyatakan bentuk prefiks verbal yang diikuti enklitik `-ku`; bentu
 Analyzer tetap berada di luar runtime percakapan. Penyesuaian pada modul Analyzer hanya menjaga fungsi diagnostik mandiri dan pengujian kompatibilitas; Parser percakapan tidak memanggilnya.
 
 **Status CI:** LULUS pada workflow #1648, commit kode `59909b0da6a9d62295631d1fb31a379aa1e8cd21`. Validasi kamus, 509 unit tests, dan replay korpus Answer Tool seluruhnya berhasil.
+
+
+## Pembaruan jumlah lemma — 3 Desember 2026
+
+Atas persetujuan pengguna, lemma `sendiri` ditambahkan ke kamus inti dengan POS `adverbia`. Bentuk turunannya yang didaftarkan: `sendirian`, `menyendiri`, `kesendirian`, dan `tersendiri`, masing-masing dengan satu POS dan pola internal. Jumlah lemma inti kini 552 (sebelumnya 551); jumlah lemma yang memiliki turunan dan jumlah bentuk turunan bertambah sesuai empat bentuk baru. Daftar kata inti `data/daftar_kata_kamus.txt` juga diperbarui.
