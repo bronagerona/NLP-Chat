@@ -601,6 +601,48 @@ def _parse_pertanyaan_objek_depan(items, pertanyaan):
     return _hasil("cocok", "O-S-P", unsur, jenis="pertanyaan_objek")
 
 
+def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
+    """Kenali pertanyaan tindakan yang dibatasi kejadian sebelumnya.
+
+    Cakupan awal: apa yang + subjek + verba lakukan + setelah + verba.
+    """
+    if not pertanyaan or len(items) < 6:
+        return None
+    if (
+        _lemma(items[0]) != "apa" or _pos(items[0]) != "tanya"
+        or _lemma(items[1]) != "yang" or _pos(items[1]) != "partikel"
+    ):
+        return None
+
+    subjek = _frasa_nominal(items, 2)
+    if subjek is None:
+        return None
+    akhir_s, bagian_s = subjek
+    if akhir_s + 3 != len(items):
+        return None
+
+    predikat = items[akhir_s]
+    penanda_waktu = items[akhir_s + 1]
+    acuan_waktu = items[akhir_s + 2]
+    if (
+        _pos(predikat) != "verba" or _lemma(predikat) is None
+        or _lemma(penanda_waktu) != "setelah"
+        or _pos(penanda_waktu) != "konjungsi"
+        or _pos(acuan_waktu) != "verba" or _lemma(acuan_waktu) is None
+    ):
+        return None
+
+    unsur = [
+        _unsur("S", bagian_s),
+        _unsur("P", items[akhir_s:akhir_s + 1]),
+        _unsur("K", items[akhir_s + 1:]),
+    ]
+    return _hasil(
+        "cocok", "S-P-K", unsur,
+        jenis="pertanyaan_predikat_setelah",
+    )
+
+
 def _parse_pertanyaan_predikat(items, pertanyaan):
     """Kenali pertanyaan predikat setelah penanda aspek: S + aspek + apa."""
     if not pertanyaan or len(items) < 3:
@@ -844,6 +886,11 @@ def parse(hasil_morfologi):
     pertanyaan_subjek_yang = _parse_pertanyaan_subjek_yang(items, pertanyaan)
     if pertanyaan_subjek_yang is not None:
         return pertanyaan_subjek_yang
+
+    # Pertanyaan tindakan dengan batasan temporal: apa yang + S + P + setelah + V.
+    pertanyaan_predikat_setelah = _parse_pertanyaan_predikat_setelah(items, pertanyaan)
+    if pertanyaan_predikat_setelah is not None:
+        return pertanyaan_predikat_setelah
 
     # Pertanyaan objek dengan penanda depan: "apa yang + S + P".
     pertanyaan_objek_depan = _parse_pertanyaan_objek_depan(items, pertanyaan)
