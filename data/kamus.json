@@ -18063,6 +18063,30 @@
       "pos": "nomina",
       "makna": "Bagian tubuh dari bahu hingga pergelangan tangan.",
       "turunan": {}
+    },
+    {
+      "lemma": "maju",
+      "pos": "verba",
+      "makna": "Bergerak ke arah depan atau berkembang menuju keadaan yang lebih baik.",
+      "turunan": {}
+    },
+    {
+      "lemma": "matang",
+      "pos": "adjektiva",
+      "makna": "Sudah masak atau mencapai tahap perkembangan yang sempurna.",
+      "turunan": {}
+    },
+    {
+      "lemma": "mampu",
+      "pos": "adjektiva",
+      "makna": "Sanggup atau memiliki kemampuan untuk melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "muncul",
+      "pos": "verba",
+      "makna": "Tampak atau hadir setelah sebelumnya tidak terlihat atau tidak ada.",
+      "turunan": {}
     }
   ]
 }
