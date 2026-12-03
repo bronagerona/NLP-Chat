@@ -1062,6 +1062,20 @@ def parse(hasil_morfologi):
                 and _pos(bagian[0]) == "verba"
                 and _verba_transitif(bagian[0])
             ):
+                # Pada pertanyaan modal, "apa" dapat mengisi objek verba
+                # yang menjadi pelengkap, misalnya "Kamu mau makan apa?".
+                if (
+                    pertanyaan
+                    and akhir + 1 == len(items)
+                    and _lemma(items[akhir]) == "apa"
+                    and _pos(items[akhir]) == "tanya"
+                ):
+                    unsur.append(_unsur("O", items[akhir:]))
+                    return _hasil(
+                        "cocok", "S-P-Pel-O", unsur,
+                        jenis="pertanyaan_objek",
+                    )
+
                 objek_pelengkap = _frasa_objek(items, akhir)
                 if objek_pelengkap is not None:
                     akhir_o, bagian_o = objek_pelengkap
