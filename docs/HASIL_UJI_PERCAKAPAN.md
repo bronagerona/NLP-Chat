@@ -1335,3 +1335,14 @@ Kamu:
 - Modul `src/morphological_analyzer.py` tidak dihapus. Fungsi diagnostik mandiri `main.analisis` masih dapat memakainya secara lazy, di luar runtime percakapan.
 - Bentuk yang tidak tercatat di kamus kini tetap `unknown`; runtime tidak menebak lemma melalui aturan imbuhan/klitik. Reduplikasi hanya digabung jika bentuk lengkapnya terdaftar.
 - Status: perubahan kode dan regression test ditambahkan; pengujian otomatis/CI dan uji interaktif Termux belum dinyatakan lulus sampai hasilnya diverifikasi.
+
+
+## CI — Pemutusan Analyzer dan pencocokan turunan langsung (3 Desember 2026)
+
+**Temuan CI awal:** Workflow #1643 menemukan 14 kegagalan setelah Parser runtime dialihkan ke pencocokan langsung. Validasi kamus lulus; kegagalan Parser berkumpul pada bentuk permukaan yang belum tercatat, terutama `membaca`, `menghubungi`, `mendapat`, `menjemputku`, dan `mempermainkan`. Tes Analyzer diagnostik juga mengungkap ketidaksesuaian klasifikasi klitik serta ekspektasi POS lama untuk `kebaikan`.
+
+**Perbaikan yang dilakukan:** Lima bentuk permukaan dicatat pada lemma yang sudah ada, dengan POS dan pola eksplisit. Tidak ada lemma inti baru. POS `kebaikan` pada tes diagnostik diselaraskan dengan kamus sebagai `nomina`. Analyzer diagnostik diperbaiki untuk mengurai label pola berklitik dan mempertahankan rincian imbuhan berlapis. Regression test Chatbot ditambahkan untuk memastikan lima bentuk tersebut dikenali tanpa memanggil Analyzer.
+
+**CI setelah perbaikan:** Belum dinyatakan lulus. Run #1647 masih gagal pada satu tes klasifikasi `menjemputku` di Analyzer diagnostik; perbaikannya sudah dikirim pada commit `59909b0da6a9d62295631d1fb31a379aa1e8cd21`. Menunggu workflow pada commit terakhir.
+
+**Status Termux:** Belum diuji pengguna. Tidak ada klaim kelulusan interaktif.
