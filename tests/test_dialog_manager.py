@@ -497,3 +497,83 @@ class TestIdentitasPesertaDanFaktaEksternal(unittest.TestCase):
                 konteks_baru(), "Halo",
                 speaker_id="pemain-a", addressee_id="pemain-a",
             )
+
+
+    def test_klausa_berurutan_disimpan_sebagai_fakta_kejadian_terpisah(self):
+        hasil = kelola_dialog(konteks_baru(), "Aku makan nasi kemudian aku mandi.", {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "hubungan_antarklausa",
+                "hubungan": [
+                    {
+                        "konjungsi": None,
+                        "hubungan": "urutan_waktu",
+                        "makna": {
+                            "jenis": "pernyataan",
+                            "pelaku": {
+                                "jenis": "rujukan_pronominal",
+                                "lemma": ["aku"], "kata": ["Aku"],
+                            },
+                            "predikat": {
+                                "lemma": ["makan"], "polaritas": "positif",
+                                "negasi": [],
+                            },
+                            "objek": {
+                                "jenis": "entitas_nominal",
+                                "lemma": ["nasi"], "kata": ["nasi"],
+                            },
+                            "pelengkap": None, "keterangan": [],
+                        },
+                    },
+                    {
+                        "konjungsi": "kemudian",
+                        "hubungan": "urutan_waktu",
+                        "makna": {
+                            "jenis": "pernyataan",
+                            "pelaku": {
+                                "jenis": "rujukan_pronominal",
+                                "lemma": ["aku"], "kata": ["aku"],
+                            },
+                            "predikat": {
+                                "lemma": ["mandi"], "polaritas": "positif",
+                                "negasi": [],
+                            },
+                            "objek": None, "pelengkap": None, "keterangan": [],
+                        },
+                    },
+                ],
+            },
+        }, speaker_id="pemain-1")
+
+        fakta = hasil["fakta_tersedia"]
+        self.assertEqual(len(fakta), 2)
+        self.assertEqual(
+            [item["proposition"]["predicate"]["lemma"] for item in fakta],
+            [["makan"], ["mandi"]],
+        )
+        self.assertEqual(
+            [item["fact_id"] for item in fakta],
+            ["turn-1-event-1", "turn-1-event-2"],
+        )
+        self.assertEqual(fakta[0]["event"]["sequence"], 1)
+        self.assertIsNone(fakta[0]["event"]["relation_to_previous"])
+        self.assertEqual(fakta[1]["event"]["sequence"], 2)
+        self.assertEqual(fakta[1]["event"]["relation_to_previous"], "urutan_waktu")
+        self.assertEqual(fakta[1]["event"]["conjunction"], "kemudian")
+        self.assertEqual(
+            [item["provenance"]["turn"] for item in fakta],
+            [1, 1],
+        )
+
+    def test_klausa_pilihan_tidak_disimpan_sebagai_dua_fakta_pasti(self):
+        hasil = kelola_dialog(konteks_baru(), "Aku makan atau aku mandi.", {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "hubungan_antarklausa",
+                "hubungan": [
+                    {"hubungan": "pilihan", "makna": {"jenis": "pernyataan"}},
+                    {"hubungan": "pilihan", "makna": {"jenis": "pernyataan"}},
+                ],
+            },
+        })
+        self.assertEqual(hasil["fakta_tersedia"], [])
