@@ -417,5 +417,31 @@ class TestAnswerTool(unittest.TestCase):
         self.assertTrue(callable(bentuk_respons))
         self.assertTrue(callable(realisasikan_proposisi))
 
+    def test_hasilkan_respons_memakai_matriks_untuk_memilih_jawaban_berfakta(self):
+        from src.answer_tool import hasilkan_respons
+        snapshot = self.snapshot()
+        hasil = hasilkan_respons(
+            snapshot,
+            {"intent": "pertanyaan"},
+            snapshot["semantic_interpretation"],
+            {"status": "konteks_diperbarui", "makna": snapshot["semantic_interpretation"]["makna"]},
+        )
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Rumah.")
+        self.assertEqual(hasil["rencana_respons"]["arah"], "jawab_dengan_fakta")
+        self.assertEqual(hasil["rencana_respons"]["mode"], "deterministik")
+
+    def test_kandidat_klarifikasi_dipilih_jika_fakta_tidak_tersedia(self):
+        from src.answer_tool import hasilkan_respons
+        snapshot = self.snapshot(facts=[])
+        hasil = hasilkan_respons(
+            snapshot,
+            {"intent": "pertanyaan"},
+            snapshot["semantic_interpretation"],
+            {"status": "konteks_diperbarui", "makna": snapshot["semantic_interpretation"]["makna"]},
+        )
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertEqual(hasil["rencana_respons"]["arah"], "klarifikasi_atau_abstain")
+
 if __name__ == "__main__":
     unittest.main()
