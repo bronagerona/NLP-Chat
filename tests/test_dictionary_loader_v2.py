@@ -100,6 +100,35 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
         self.assertEqual(records["makan"]["turunan"]["makanan"]["pos"], "nomina")
         self.assertEqual(proyeksi_lemma_pos(records), {"makan": "verba"})
 
+    def test_validasi_menerima_turunan_berbentuk_frasa_dengan_spasi_normal(self):
+        data = {
+            "entries": [{
+                "lemma": "gotong",
+                "pos": "verba",
+                "makna": "Arti.",
+                "turunan": {
+                    "bergotong royong": {"pos": "verba", "pola": "ber-"},
+                    "digotong": {"pos": "verba", "pola": "di-"},
+                },
+            }]
+        }
+        records = validasi_data_kamus(data)
+        self.assertIn("bergotong royong", records["gotong"]["turunan"])
+        self.assertEqual(records["gotong"]["turunan"]["digotong"]["pola"], "di-")
+
+    def test_menolak_turunan_dengan_spasi_tidak_normal(self):
+        for bentuk in (" bergotong royong", "bergotong royong ", "bergotong  royong", "bergotong\\troyong"):
+            data = {
+                "entries": [{
+                    "lemma": "gotong",
+                    "pos": "verba",
+                    "makna": "Arti.",
+                    "turunan": {bentuk: {"pos": "verba", "pola": "ber-"}},
+                }]
+            }
+            with self.subTest(bentuk=bentuk), self.assertRaises(KesalahanKamusKanonis):
+                validasi_data_kamus({"entries": [entry]})
+
     def test_menolak_turunan_bertabrakan_dengan_lemma_atau_pos_tidak_valid(self):
         data = {
             "entries": [
