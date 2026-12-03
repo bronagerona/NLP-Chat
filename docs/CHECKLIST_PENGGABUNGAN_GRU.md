@@ -184,3 +184,25 @@ Tahap ini baru dikerjakan setelah Tahap 1–2 dinilai memadai.
 7. Dokumentasikan hasil akhir.
 
 > **Catatan status:** seluruh item tahap-tahap baru dimulai belum dicentang. Tahap audit GRU sebelumnya tidak dianggap sebagai persetujuan untuk memulai integrasi. Fokus pengerjaan saat ini adalah Answer Tool; integrasi GRU ditunda sampai tahap akhir.
+
+
+## Catatan pengembangan lanjutan — GRU sebagai fallback asynchronous
+
+Usulan arah pengembangan: GRU dapat digunakan sebagai **fallback asynchronous** ketika Answer Tool tidak berhasil menghasilkan respons yang layak. GRU bukan mesin utama dan tidak mengambil alih keputusan semantik atau perencanaan respons dari Answer Tool.
+
+Alur yang diusulkan:
+
+`Input pengguna → Parser → Semantic Interpreter + Dialog Manager → Answer Tool`
+
+- Jika Answer Tool berhasil menghasilkan respons yang layak, respons tersebut langsung digunakan dan GRU tidak dipanggil.
+- Jika Answer Tool mengalami fallback karena keterbatasan dalam membentuk respons alami, sistem meneruskan bahan yang relevan ke GRU secara asynchronous.
+- Fallback/abstain sementara dari Answer Tool tidak ditampilkan di chat selama proses GRU berlangsung.
+- GRU menghasilkan kandidat respons berdasarkan makna, konteks, fakta yang tersedia, dan identitas persona Joni.
+- Hasil GRU harus divalidasi agar tetap relevan, didukung fakta, dan tidak bertentangan dengan makna maupun konteks.
+- Jika hasil GRU lolos validasi, hanya hasil tersebut yang ditampilkan sebagai respons untuk giliran pengguna yang sama.
+- Jika GRU gagal, hasilnya kosong/tidak layak, atau melewati batas waktu, Answer Tool menggunakan mekanisme abstain atau klarifikasi sebagai hasil akhir.
+- Satu giliran pengguna hanya boleh menghasilkan satu respons final; proses asynchronous tidak boleh menyebabkan dua jawaban untuk giliran yang sama.
+
+Prioritas awal adalah fallback ketika Answer Tool memahami maksud dan konteks, tetapi belum mampu membentuk tanggapan alami. Fallback akibat kegagalan pemahaman tidak otomatis diserahkan kepada GRU karena GRU tidak boleh menebak maksud atau mengarang fakta yang tidak tersedia.
+
+Catatan ini merupakan rancangan untuk dipertimbangkan pada tahap integrasi GRU nanti. Belum mengubah implementasi runtime dan tidak mengubah prioritas saat ini: mematangkan Answer Tool terlebih dahulu.
