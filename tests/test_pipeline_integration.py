@@ -126,7 +126,7 @@ class PipelineIntegrationTests(unittest.TestCase):
         parse_teks("Aku membaca buku.", self.kamus)
 
         self.assertEqual(self.kamus, kamus_sebelum)
-        self.assertEqual(len(self.kamus), 551)
+        self.assertEqual(len(self.kamus), 552)
         self.assertNotIn("membaca", self.kamus)
         self.assertNotIn("mayur", self.kamus)
 
