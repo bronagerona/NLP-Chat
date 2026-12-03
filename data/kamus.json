@@ -13924,7 +13924,20 @@
       "lemma": "capai",
       "pos": "adjektiva",
       "makna": "Merasa lelah setelah melakukan kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "mencapai": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dicapai": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pencapaian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "cara",
