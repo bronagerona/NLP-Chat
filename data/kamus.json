@@ -15271,31 +15271,64 @@
       "lemma": "fakir",
       "pos": "nomina",
       "makna": "Orang yang sangat kekurangan atau tidak memiliki harta.",
-      "turunan": {}
+      "turunan": {
+        "kefakiran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "fanatik",
       "pos": "adjektiva",
       "makna": "Memiliki keyakinan atau kesukaan yang sangat kuat hingga sulit menerima pandangan lain.",
-      "turunan": {}
+      "turunan": {
+        "fanatisme": {
+          "pos": "nomina",
+          "pola": "-isme"
+        }
+      }
     },
     {
       "lemma": "fantasi",
       "pos": "nomina",
       "makna": "Khayalan atau gambaran yang dibentuk oleh pikiran.",
-      "turunan": {}
+      "turunan": {
+        "berfantasi": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "fantastis": {
+          "pos": "adjektiva",
+          "pola": "-is"
+        }
+      }
     },
     {
       "lemma": "farmasi",
       "pos": "nomina",
       "makna": "Bidang ilmu dan kegiatan yang berkaitan dengan obat.",
-      "turunan": {}
+      "turunan": {
+        "kefarmasian": {
+          "pos": "adjektiva",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "favorit",
       "pos": "nomina",
       "makna": "Orang atau benda yang paling disukai.",
-      "turunan": {}
+      "turunan": {
+        "memfavoritkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "difavoritkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "februari",
@@ -15307,13 +15340,23 @@
       "lemma": "feminin",
       "pos": "adjektiva",
       "makna": "Memiliki sifat atau ciri yang dianggap khas perempuan.",
-      "turunan": {}
+      "turunan": {
+        "femininitas": {
+          "pos": "nomina",
+          "pola": "-itas"
+        }
+      }
     },
     {
       "lemma": "fenomena",
       "pos": "nomina",
       "makna": "Peristiwa atau keadaan yang dapat diamati.",
-      "turunan": {}
+      "turunan": {
+        "fenomenal": {
+          "pos": "adjektiva",
+          "pola": "-al"
+        }
+      }
     },
     {
       "lemma": "feri",
@@ -15343,13 +15386,35 @@
       "lemma": "film",
       "pos": "nomina",
       "makna": "Karya gambar bergerak yang menyampaikan cerita atau informasi.",
-      "turunan": {}
+      "turunan": {
+        "memfilmkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "difilmkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perfilman": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "filter",
       "pos": "nomina",
       "makna": "Alat atau bahan untuk menyaring sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "memfilter": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "difilter": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "fisik",
@@ -15361,7 +15426,20 @@
       "lemma": "fitnah",
       "pos": "nomina",
       "makna": "Tuduhan atau perkataan bohong yang merugikan orang lain.",
-      "turunan": {}
+      "turunan": {
+        "memfitnah": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "difitnah": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pemfitnah": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "fitur",
@@ -15373,25 +15451,73 @@
       "lemma": "fleksibel",
       "pos": "adjektiva",
       "makna": "Mudah menyesuaikan diri atau dapat diubah sesuai kebutuhan.",
-      "turunan": {}
+      "turunan": {
+        "fleksibilitas": {
+          "pos": "nomina",
+          "pola": "-itas"
+        }
+      }
     },
     {
       "lemma": "fokus",
       "pos": "nomina",
       "makna": "Pusat perhatian atau titik utama.",
-      "turunan": {}
+      "turunan": {
+        "berfokus": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "memfokuskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "difokuskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "terfokus": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "formal",
       "pos": "adjektiva",
       "makna": "Sesuai dengan aturan atau tata cara resmi.",
-      "turunan": {}
+      "turunan": {
+        "memformalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diformalkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "formalitas": {
+          "pos": "nomina",
+          "pola": "-itas"
+        }
+      }
     },
     {
       "lemma": "format",
       "pos": "nomina",
       "makna": "Bentuk atau susunan penyajian suatu informasi.",
-      "turunan": {}
+      "turunan": {
+        "memformat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diformat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pemformatan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "forum",
@@ -15403,13 +15529,27 @@
       "lemma": "foto",
       "pos": "nomina",
       "makna": "Gambar yang dihasilkan dengan kamera.",
-      "turunan": {}
+      "turunan": {
+        "memfoto": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "difoto": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "fotografi",
       "pos": "nomina",
       "makna": "Kegiatan atau seni menghasilkan gambar dengan kamera.",
-      "turunan": {}
+      "turunan": {
+        "fotografis": {
+          "pos": "adjektiva",
+          "pola": "-is"
+        }
+      }
     },
     {
       "lemma": "fraksi",
@@ -15421,7 +15561,12 @@
       "lemma": "frekuensi",
       "pos": "nomina",
       "makna": "Jumlah kejadian atau getaran dalam selang waktu tertentu.",
-      "turunan": {}
+      "turunan": {
+        "berfrekuensi": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "frustrasi",
@@ -15433,13 +15578,39 @@
       "lemma": "fungsi",
       "pos": "nomina",
       "makna": "Kegunaan atau tugas suatu benda atau bagian.",
-      "turunan": {}
+      "turunan": {
+        "berfungsi": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "memfungsikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "difungsikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "fungsional": {
+          "pos": "adjektiva",
+          "pola": "-al"
+        }
+      }
     },
     {
       "lemma": "fundamental",
       "pos": "adjektiva",
       "makna": "Bersifat mendasar dan menjadi landasan.",
-      "turunan": {}
+      "turunan": {
+        "fundamentalisme": {
+          "pos": "nomina",
+          "pola": "-isme"
+        },
+        "fundamentalis": {
+          "pos": "adjektiva",
+          "pola": "-is"
+        }
+      }
     },
     {
       "lemma": "furnitur",
@@ -15451,7 +15622,20 @@
       "lemma": "gairah",
       "pos": "nomina",
       "makna": "Semangat atau keinginan kuat untuk melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "bergairah": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "menggairahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digairahkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "galak",
@@ -15475,19 +15659,74 @@
       "lemma": "ganteng",
       "pos": "adjektiva",
       "makna": "Berpenampilan menarik, biasanya untuk laki-laki.",
-      "turunan": {}
+      "turunan": {
+        "kegantengan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "gantung",
       "pos": "verba",
       "makna": "Menyangkutkan sesuatu pada tempat yang lebih tinggi.",
-      "turunan": {}
+      "turunan": {
+        "bergantung": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggantung": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digantung": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "tergantung": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        },
+        "gantungan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "menggantungkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digantungkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penggantung": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penggantungan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "garis",
       "pos": "nomina",
       "makna": "Coretan memanjang atau batas yang memisahkan dua bagian.",
-      "turunan": {}
+      "turunan": {
+        "bergaris": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "menggariskan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digariskan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "gas",
@@ -15499,19 +15738,58 @@
       "lemma": "gatal",
       "pos": "adjektiva",
       "makna": "Menimbulkan rasa ingin menggaruk pada kulit.",
-      "turunan": {}
+      "turunan": {
+        "kegatalan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "gatal-gatal": {
+          "pos": "adjektiva",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "gaul",
       "pos": "verba",
       "makna": "Bergaul atau menjalin hubungan dengan orang lain.",
-      "turunan": {}
+      "turunan": {
+        "bergaul": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "pergaulan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "gelar",
       "pos": "nomina",
       "makna": "Sebutan atau pangkat yang diberikan karena kedudukan atau pencapaian.",
-      "turunan": {}
+      "turunan": {
+        "bergelar": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggelar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "digelar": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "gelaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penggelaran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "garasi",
@@ -15529,7 +15807,24 @@
       "lemma": "gemar",
       "pos": "adjektiva",
       "makna": "Suka atau senang melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "menggemari": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "digemari": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kegemaran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "penggemar": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "gempa",
@@ -15541,19 +15836,74 @@
       "lemma": "genap",
       "pos": "adjektiva",
       "makna": "Bilangan yang habis dibagi dua tanpa sisa.",
-      "turunan": {}
+      "turunan": {
+        "menggenapkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digenapkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "penggenapan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "gengsi",
       "pos": "nomina",
       "makna": "Harga diri atau kehormatan yang berkaitan dengan pandangan orang lain.",
-      "turunan": {}
+      "turunan": {
+        "bergengsi": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "gengsian": {
+          "pos": "adjektiva",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "gerak",
       "pos": "nomina",
       "makna": "Perubahan posisi atau keadaan dari suatu tempat ke tempat lain.",
-      "turunan": {}
+      "turunan": {
+        "bergerak": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menggerakkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "digerakkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "gerakan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pergerakan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "penggerak": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penggerakan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "tergerak": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "gerimis",
