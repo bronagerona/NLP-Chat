@@ -127,7 +127,7 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
                 }]
             }
             with self.subTest(bentuk=bentuk), self.assertRaises(KesalahanKamusKanonis):
-                validasi_data_kamus({"entries": [entry]})
+                validasi_data_kamus(data)
 
     def test_menolak_turunan_bertabrakan_dengan_lemma_atau_pos_tidak_valid(self):
         data = {
