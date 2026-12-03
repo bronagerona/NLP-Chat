@@ -1343,6 +1343,6 @@ Kamu:
 
 **Perbaikan yang dilakukan:** Lima bentuk permukaan dicatat pada lemma yang sudah ada, dengan POS dan pola eksplisit. Tidak ada lemma inti baru. POS `kebaikan` pada tes diagnostik diselaraskan dengan kamus sebagai `nomina`. Analyzer diagnostik diperbaiki untuk mengurai label pola berklitik dan mempertahankan rincian imbuhan berlapis. Regression test Chatbot ditambahkan untuk memastikan lima bentuk tersebut dikenali tanpa memanggil Analyzer.
 
-**CI setelah perbaikan:** Belum dinyatakan lulus. Run #1647 masih gagal pada satu tes klasifikasi `menjemputku` di Analyzer diagnostik; perbaikannya sudah dikirim pada commit `59909b0da6a9d62295631d1fb31a379aa1e8cd21`. Menunggu workflow pada commit terakhir.
+**CI setelah perbaikan:** LULUS pada workflow #1648, commit kode `59909b0da6a9d62295631d1fb31a379aa1e8cd21`. Seluruh 509 unit tests, validasi kamus, dan replay korpus Answer Tool berhasil.
 
 **Status Termux:** Belum diuji pengguna. Tidak ada klaim kelulusan interaktif.
