@@ -1375,3 +1375,11 @@ Kamu:
 - Replay Answer Tool evaluation corpus: lulus.
 - Perbaikan mempertahankan bentuk asli predikat turunan, menormalkan kapitalisasi perintah, dan tetap menjaga realisasi aktif untuk frame yang dinormalisasi dari kalimat pasif.
 - Uji interaktif pengguna untuk `Aku membaca buku.` masih menunggu.
+
+
+### Uji interaktif 3 Desember 2026 — pertanyaan alasan tanpa konteks
+
+- Input: `mengapa engkau pulang?`
+- Keluaran aktual: `Informasi untuk menjawabnya belum tersedia. Target yang ditanyakan alasan terkait pulang; jawabannya tidak dapat dipastikan dari konteks saat ini.`
+- Penilaian: lulus. Sistem mengenali target pertanyaan sebagai alasan terkait tindakan `pulang` dan tidak mengarang alasan karena konteks belum memuat informasi pendukung.
+- Status: berhasil memahami pertanyaan dan melakukan abstensi yang tepat.
