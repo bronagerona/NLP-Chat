@@ -395,5 +395,21 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(hubungan[0]["makna"]["predikat"]["lemma"], ["makan"])
         self.assertEqual(hubungan[1]["makna"]["predikat"]["lemma"], ["lebih", "baik", "minum"])
 
+
+    def test_pertanyaan_tindakan_setelah_membentuk_batasan_temporal(self):
+        hasil = self.makna("Apa yang aku lakukan setelah makan?")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "pertanyaan")
+        self.assertEqual(makna["target_pertanyaan"], "predikat")
+        self.assertEqual(makna["pelaku"]["lemma"], ["aku"])
+        self.assertEqual(
+            makna["batasan_temporal"],
+            {
+                "relasi": "setelah",
+                "acuan": {"lemma": ["makan"], "kata": ["makan"]},
+            },
+        )
+
 if __name__ == "__main__":
     unittest.main()
