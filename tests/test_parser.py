@@ -1317,6 +1317,15 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "S-P-K")
         self.assertEqual(hasil["unsur"][2]["lemma"], ["sebelum", "mandi"])
 
+    def test_preposisi_dan_nomina_yang_ditulis_menempel_dikenali(self):
+        for teks in ("Aku tidur dirumah.", "Aku tidur di rumah."):
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], "S-P-K")
+                self.assertEqual(hasil["unsur"][2]["lemma"], ["di", "rumah"])
+
+
 
 if __name__ == "__main__":
     unittest.main()
