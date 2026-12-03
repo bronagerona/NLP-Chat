@@ -337,6 +337,11 @@ def _frasa_predikat(predikat):
     if not isinstance(predikat, Mapping):
         return []
     # Bentuk asli dipakai untuk realisasi; lemma tetap menjadi dasar analisis makna.
+    # Jika struktur semantik mengubah kalimat pasif menjadi susunan aktif,
+    # gunakan lemma agar bentuk pasif tidak ditempelkan pada pelaku.
+    if predikat.get("suara") == "pasif":
+        lemma = predikat.get("lemma")
+        return [str(item) for item in lemma] if isinstance(lemma, list) else []
     kata = predikat.get("kata")
     if isinstance(kata, list) and kata:
         return [str(item) for item in kata]
@@ -410,6 +415,8 @@ def _bentuk_klausa(
     predikat = _frasa_predikat(makna.get("predikat"))
     if not predikat:
         return None
+    if makna.get("jenis") == "perintah":
+        predikat = _kapitalisasi_peran(predikat, False)
     pelaku = [] if subjek_tersirat else _kapitalisasi_peran(
         _kata_peran(makna.get("pelaku")), kapital_pelaku
     )
