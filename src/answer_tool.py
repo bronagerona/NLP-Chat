@@ -1069,8 +1069,8 @@ def _buat_kandidat_respons(
 
     if isinstance(makna, Mapping) and status_semantik == "lengkap":
         dimensi = dict(dimensi_dasar)
-        dimensi.update({"kesesuaian_ujaran": 1.0, "dukungan_fakta": 1.0})
-        return [{
+        dimensi.update({"kesesuaian_ujaran": 1.0, "dukungan_fakta": 0.9})
+        kandidat = [{
             "arah": "tanggapi_berdasarkan_makna",
             "aksi": "realisasikan_frame_semantik",
             "isi": deepcopy(makna),
@@ -1079,6 +1079,59 @@ def _buat_kandidat_respons(
             "pelanggaran": [],
             "dimensi": dimensi,
         }]
+        # Pernyataan dapat ditanggapi dengan fakta persona hanya bila fakta
+        # eksternal secara eksplisit menunjuk Joni dan membahas predikat sama.
+        if makna.get("jenis") == "pernyataan" and isinstance(persona, Mapping):
+            nama_persona = str(persona.get("nama", "")).casefold()
+            predikat_pengguna = set(_predicate_terms(makna.get("predikat")))
+            fakta_persona = []
+            facts = snapshot.get("available_facts", [])
+            if nama_persona and predikat_pengguna and isinstance(facts, list):
+                for fact in facts:
+                    if not isinstance(fact, Mapping):
+                        continue
+                    provenance = fact.get("provenance")
+                    proposition = _fact_proposition(fact)
+                    if not isinstance(provenance, Mapping) or not isinstance(proposition, Mapping):
+                        continue
+                    sumber = provenance.get("source")
+                    subjek = proposition.get("subject", proposition.get("pelaku"))
+                    identitas = str(provenance.get("entity_id", "")).casefold()
+                    nama_subjek = set(_terms(subjek))
+                    if sumber in {"klaim_pembicara", "conversation"}:
+                        continue
+                    if nama_persona != identitas and nama_persona not in nama_subjek:
+                        continue
+                    predikat_persona = set(_predicate_terms(
+                        proposition.get("predicate", proposition.get("predikat"))
+                    ))
+                    if not predikat_pengguna.intersection(predikat_persona):
+                        continue
+                    frame_persona = _frame_dari_proposisi_fakta(proposition)
+                    if frame_persona is not None:
+                        fakta_persona.append((fact, frame_persona))
+            # Konflik persona tidak boleh diselesaikan dengan memilih fakta acak.
+            if len(fakta_persona) == 1:
+                fact, frame_persona = fakta_persona[0]
+                dimensi_persona = dict(dimensi_dasar)
+                dimensi_persona.update({
+                    "kesesuaian_ujaran": 0.95,
+                    "dukungan_fakta": 1.0,
+                    "kesinambungan_topik": 1.0,
+                    "tujuan_giliran": 1.0,
+                    "kecocokan_konteks": 1.0,
+                })
+                kandidat.append({
+                    "arah": "berbagi_fakta_persona_terkait",
+                    "aksi": "realisasikan_proposisi_kontekstual",
+                    "isi": deepcopy(frame_persona),
+                    "bukti": [_evidence(fact)],
+                    "persona": deepcopy(persona),
+                    "layak": True,
+                    "pelanggaran": [],
+                    "dimensi": dimensi_persona,
+                })
+        return kandidat
 
     dimensi = dict(dimensi_dasar)
     dimensi.update({"kesesuaian_ujaran": 0.8, "tujuan_giliran": 0.85})
