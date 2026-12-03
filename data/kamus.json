@@ -17440,6 +17440,264 @@
       "pos": "nomina",
       "makna": "Wadah yang dibuat dari anyaman atau bahan lain untuk membawa atau menyimpan barang.",
       "turunan": {}
+    },
+    {
+      "lemma": "labu",
+      "pos": "nomina",
+      "makna": "Buah berdaging lunak yang biasanya dimasak sebagai sayur.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lada",
+      "pos": "nomina",
+      "makna": "Bumbu dapur yang memiliki rasa pedas dan aroma khas.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lagak",
+      "pos": "nomina",
+      "makna": "Tingkah laku atau gaya seseorang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lahir",
+      "pos": "verba",
+      "makna": "Keluar dari kandungan sebagai tanda awal kehidupan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "laju",
+      "pos": "adjektiva",
+      "makna": "Bergerak atau berlangsung dengan cepat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "laku",
+      "pos": "nomina",
+      "makna": "Perbuatan atau tindakan yang dilakukan seseorang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lalai",
+      "pos": "adjektiva",
+      "makna": "Tidak memperhatikan sesuatu karena kurang hati-hati.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lalang",
+      "pos": "nomina",
+      "makna": "Rumput liar yang tumbuh tinggi dan sering dianggap gulma.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lancar",
+      "pos": "adjektiva",
+      "makna": "Berjalan atau berlangsung tanpa hambatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "landai",
+      "pos": "adjektiva",
+      "makna": "Tidak curam atau memiliki kemiringan yang kecil.",
+      "turunan": {}
+    },
+    {
+      "lemma": "langka",
+      "pos": "adjektiva",
+      "makna": "Jarang ditemukan atau jumlahnya sedikit.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lapis",
+      "pos": "nomina",
+      "makna": "Bagian atau susunan yang menutupi atau berada di atas bagian lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "larang",
+      "pos": "verba",
+      "makna": "Tidak mengizinkan seseorang melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "laris",
+      "pos": "adjektiva",
+      "makna": "Mudah terjual atau banyak diminati pembeli.",
+      "turunan": {}
+    },
+    {
+      "lemma": "larut",
+      "pos": "verba",
+      "makna": "Bercampur hingga menyatu dalam cairan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "latih",
+      "pos": "verba",
+      "makna": "Mengajari atau membiasakan seseorang agar memiliki keterampilan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "layak",
+      "pos": "adjektiva",
+      "makna": "Pantas atau memenuhi syarat untuk suatu tujuan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "layar",
+      "pos": "nomina",
+      "makna": "Bidang lebar pada kapal atau perangkat yang menampilkan gambar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lebah",
+      "pos": "nomina",
+      "makna": "Serangga yang menghasilkan madu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "leher",
+      "pos": "nomina",
+      "makna": "Bagian tubuh yang menghubungkan kepala dengan badan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lelah",
+      "pos": "adjektiva",
+      "makna": "Merasa letih setelah melakukan kegiatan atau pekerjaan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "leluasa",
+      "pos": "adjektiva",
+      "makna": "Bebas bergerak atau bertindak tanpa banyak batasan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lembap",
+      "pos": "adjektiva",
+      "makna": "Mengandung sedikit air atau terasa agak basah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lembut",
+      "pos": "adjektiva",
+      "makna": "Tidak keras atau kasar ketika disentuh.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lemak",
+      "pos": "nomina",
+      "makna": "Zat berminyak yang terdapat pada tubuh atau bahan makanan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lemari",
+      "pos": "nomina",
+      "makna": "Perabot berpintu atau bersusun untuk menyimpan barang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lengang",
+      "pos": "adjektiva",
+      "makna": "Sepi karena sedikit orang atau aktivitas.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lengkap",
+      "pos": "adjektiva",
+      "makna": "Memiliki semua bagian yang diperlukan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lentur",
+      "pos": "adjektiva",
+      "makna": "Mudah dibengkokkan tanpa patah atau rusak.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lereng",
+      "pos": "nomina",
+      "makna": "Bidang tanah yang miring pada sisi bukit atau gunung.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lesu",
+      "pos": "adjektiva",
+      "makna": "Tidak bertenaga atau kurang bersemangat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "letak",
+      "pos": "nomina",
+      "makna": "Tempat atau posisi sesuatu berada.",
+      "turunan": {}
+    },
+    {
+      "lemma": "licik",
+      "pos": "adjektiva",
+      "makna": "Pandai menggunakan cara yang tidak jujur untuk mencapai tujuan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "limbah",
+      "pos": "nomina",
+      "makna": "Sisa dari suatu proses yang tidak lagi digunakan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lingkar",
+      "pos": "nomina",
+      "makna": "Garis atau bentuk melengkung yang membatasi suatu bidang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lintas",
+      "pos": "verba",
+      "makna": "Bergerak atau berjalan melalui suatu tempat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "liur",
+      "pos": "nomina",
+      "makna": "Cairan yang dihasilkan kelenjar ludah di dalam mulut.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lobi",
+      "pos": "nomina",
+      "makna": "Ruang dekat pintu masuk gedung atau kegiatan memengaruhi pengambil keputusan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "logam",
+      "pos": "nomina",
+      "makna": "Bahan padat yang umumnya kuat, mengilap, dan dapat menghantarkan panas atau listrik.",
+      "turunan": {}
+    },
+    {
+      "lemma": "longgar",
+      "pos": "adjektiva",
+      "makna": "Tidak ketat atau memiliki ruang yang cukup.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lucu",
+      "pos": "adjektiva",
+      "makna": "Mengundang tawa atau terasa menggelikan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lembah",
+      "pos": "nomina",
+      "makna": "Daerah rendah di antara bukit atau gunung.",
+      "turunan": {}
+    },
+    {
+      "lemma": "lengan",
+      "pos": "nomina",
+      "makna": "Bagian tubuh dari bahu hingga pergelangan tangan.",
+      "turunan": {}
     }
   ]
 }
