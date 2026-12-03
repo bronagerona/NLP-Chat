@@ -68,7 +68,10 @@ def _salin_makna(makna):
     return hasil
 
 
-def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran, speaker_id):
+def _fakta_dari_pernyataan(
+    makna, status_semantik, teks, giliran, speaker_id,
+    fact_id=None, event=None,
+):
     """Simpan klaim deklaratif yang aman sebagai fakta ber-provenance."""
     if status_semantik != "lengkap" or not isinstance(makna, Mapping):
         return None
@@ -108,7 +111,7 @@ def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran, speaker_id):
         relasi = {"tempat": "lokasi"}.get(jenis, jenis)
         adjuncts.append({"relation": relasi, "value": deepcopy(dict(unsur))})
     return {
-        "fact_id": "turn-" + str(giliran),
+        "fact_id": fact_id or ("turn-" + str(giliran)),
         "proposition": {
             "subject": deepcopy(makna.get("pelaku")),
             "predicate": deepcopy(dict(predikat)),
@@ -123,6 +126,7 @@ def _fakta_dari_pernyataan(makna, status_semantik, teks, giliran, speaker_id):
             "text": teks,
         },
         "certainty": "dinyatakan_pembicara",
+        **({"event": deepcopy(dict(event))} if isinstance(event, Mapping) else {}),
     }
 
 
@@ -306,7 +310,47 @@ def kelola_dialog(
     baru["riwayat"].append(entri)
     baru["riwayat"] = baru["riwayat"][-_BATAS_RIWAYAT:]
 
-    fakta_baru = _fakta_dari_pernyataan(makna, status_semantik, teks, nomor, speaker_id)
+    fakta_baru = []
+    if (
+        status_semantik == "lengkap"
+        and isinstance(makna, Mapping)
+        and makna.get("jenis") == "hubungan_antarklausa"
+    ):
+        hubungan = makna.get("hubungan", [])
+        # Hanya klausa dalam hubungan urutan waktu yang dapat dipastikan
+        # sebagai kejadian terpisah dan berurutan. Hubungan pilihan/syarat
+        # tidak boleh diubah menjadi fakta yang seolah-olah semuanya terjadi.
+        if (
+            isinstance(hubungan, list)
+            and len(hubungan) >= 2
+            and all(
+                isinstance(klausa, Mapping)
+                and klausa.get("hubungan") == "urutan_waktu"
+                and isinstance(klausa.get("makna"), Mapping)
+                for klausa in hubungan
+            )
+        ):
+            for indeks, klausa in enumerate(hubungan, start=1):
+                fakta = _fakta_dari_pernyataan(
+                    klausa["makna"], "lengkap", teks, nomor, speaker_id,
+                    fact_id=f"turn-{nomor}-event-{indeks}",
+                    event={
+                        "sequence": indeks,
+                        "relation_to_previous": (
+                            klausa.get("hubungan") if indeks > 1 else None
+                        ),
+                        "conjunction": klausa.get("konjungsi"),
+                    },
+                )
+                if fakta is not None:
+                    fakta_baru.append(fakta)
+    else:
+        fakta = _fakta_dari_pernyataan(
+            makna, status_semantik, teks, nomor, speaker_id
+        )
+        if fakta is not None:
+            fakta_baru.append(fakta)
+
     fakta_aktif = [
         fakta for fakta in fakta_lama
         if isinstance(fakta, Mapping)
@@ -314,8 +358,7 @@ def kelola_dialog(
         and isinstance(fakta["provenance"].get("turn"), int)
         and fakta["provenance"]["turn"] >= nomor - _BATAS_RIWAYAT + 1
     ]
-    if fakta_baru is not None:
-        fakta_aktif.append(fakta_baru)
+    fakta_aktif.extend(fakta_baru)
     baru["fakta"] = fakta_aktif
 
     if hasil_semantik is None or status_semantik == "tidak_tersedia":
