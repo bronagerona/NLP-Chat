@@ -1,9 +1,7 @@
 import unittest
 
 from main import muat_kamus, muat_record_kamus
-from src.morphological_analyzer import analisis_morfologi
-from src.normalizer import normalisasi
-from src.tokenizer import tokenisasi
+from src.parser import _analisis_kamus_langsung
 
 
 class MainDictionaryLoaderTests(unittest.TestCase):
@@ -145,8 +143,7 @@ class MainDictionaryLoaderTests(unittest.TestCase):
     def test_kata_yang_hanya_muncul_di_gloss_tidak_menjadi_lemma(self):
         kamus = muat_kamus()
         self.assertNotIn("tunggal", kamus)  # muncul di gloss lemma "aku"
-        tokens = tokenisasi("tunggal")
-        hasil = analisis_morfologi(tokens, normalisasi(tokens), kamus)
+        hasil = _analisis_kamus_langsung("tunggal", kamus)
         self.assertEqual(hasil[0]["status_morfologi"], "tidak_ditemukan")
         self.assertEqual(hasil[0]["token_normal"], "tunggal")
 
