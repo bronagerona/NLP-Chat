@@ -28,6 +28,8 @@ def proyeksi_kamus(records):
                 "lemma": lemma,
                 "pos": data["pos"],
                 "pola": data["pola"],
+                **({"valensi": data["valensi"]} if "valensi" in data else {}),
+                **({"suara": data["suara"]} if "suara" in data else {}),
             }
     return KamusLeksikal(proyeksi_lemma_pos(records), indeks_turunan)
 
