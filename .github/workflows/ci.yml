@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+      - 'data/kamus.json'
+      - 'data/daftar_kata_kamus.txt'
   pull_request:
     branches: [main]
     paths-ignore:
