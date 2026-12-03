@@ -814,6 +814,13 @@ class ChatbotCompoundEventMemoryTests(unittest.TestCase):
         self.assertEqual(pernyataan["parser"], "cocok")
         self.assertEqual(pernyataan["semantik"], "lengkap")
         self.assertEqual(len(bot.konteks["fakta"]), 2)
+        self.assertEqual(
+            [
+                fakta["proposition"]["subject"]["participant_id"]
+                for fakta in bot.konteks["fakta"]
+            ],
+            ["pengguna", "pengguna"],
+        )
 
         pertanyaan = bot.kirim("Apa yang aku lakukan setelah makan?")
         self.assertEqual(pertanyaan["parser"], "cocok")
