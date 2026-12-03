@@ -373,4 +373,4 @@ Pola `me-ku` menyatakan bentuk prefiks verbal yang diikuti enklitik `-ku`; bentu
 
 Analyzer tetap berada di luar runtime percakapan. Penyesuaian pada modul Analyzer hanya menjaga fungsi diagnostik mandiri dan pengujian kompatibilitas; Parser percakapan tidak memanggilnya.
 
-**Status CI:** Perbaikan bentuk kamus dan regresi sudah dikirim. Satu run awal setelah penambahan masih menemukan klasifikasi klitik pada Analyzer diagnostik; klasifikasi tersebut kemudian diperbaiki. Hasil CI untuk commit terakhir masih menunggu verifikasi.
+**Status CI:** LULUS pada workflow #1648, commit kode `59909b0da6a9d62295631d1fb31a379aa1e8cd21`. Validasi kamus, 509 unit tests, dan replay korpus Answer Tool seluruhnya berhasil.
