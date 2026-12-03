@@ -11985,10 +11985,6 @@
           "pos": "adjektiva",
           "pola": "ber-"
         },
-        "mengabukan": {
-          "pos": "verba",
-          "pola": "me-kan"
-        },
         "pengabuan": {
           "pos": "nomina",
           "pola": "pe-an"
@@ -12003,10 +11999,6 @@
         "beracara": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "acara-acara": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -12106,10 +12098,6 @@
         "perakaran": {
           "pos": "nomina",
           "pola": "per-an"
-        },
-        "akar-akar": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -12163,12 +12151,7 @@
       "lemma": "alam",
       "pos": "nomina",
       "makna": "Segala sesuatu yang ada di sekitar manusia dan makhluk hidup.",
-      "turunan": {
-        "kealaman": {
-          "pos": "nomina",
-          "pola": "ke-an"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "alamat",
@@ -12178,10 +12161,6 @@
         "beralamat": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "mengalamatkan": {
-          "pos": "verba",
-          "pola": "me-kan"
         },
         "dialamatkan": {
           "pos": "verba",
@@ -12267,10 +12246,6 @@
           "pos": "nomina",
           "pola": "ke-an"
         },
-        "menganehkan": {
-          "pos": "verba",
-          "pola": "me-kan"
-        },
         "teraneh": {
           "pos": "adjektiva",
           "pola": "ter-"
@@ -12285,10 +12260,6 @@
         "keanggotaan": {
           "pos": "nomina",
           "pola": "ke-an"
-        },
-        "menganggotai": {
-          "pos": "verba",
-          "pola": "me-i"
         }
       }
     },
@@ -12370,10 +12341,6 @@
           "pos": "nomina",
           "pola": "-an"
         },
-        "pengapung": {
-          "pos": "nomina",
-          "pola": "pe-"
-        },
         "mengapungkan": {
           "pos": "verba",
           "pola": "me-kan"
@@ -12423,10 +12390,6 @@
         "berarus": {
           "pos": "adjektiva",
           "pola": "ber-"
-        },
-        "arus-arus": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -12496,10 +12459,6 @@
         "pengasuhan": {
           "pos": "nomina",
           "pola": "pe-an"
-        },
-        "terasuh": {
-          "pos": "verba",
-          "pola": "ter-"
         }
       }
     },
@@ -12511,14 +12470,6 @@
         "beratap": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "mengatapi": {
-          "pos": "verba",
-          "pola": "me-i"
-        },
-        "diatapi": {
-          "pos": "verba",
-          "pola": "di-i"
         }
       }
     },
@@ -12576,12 +12527,7 @@
       "lemma": "badai",
       "pos": "nomina",
       "makna": "Cuaca buruk dengan angin sangat kencang.",
-      "turunan": {
-        "badai-badai": {
-          "pos": "nomina",
-          "pola": "ulang"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "bahaya",
@@ -12760,7 +12706,7 @@
           "pola": "pe-an"
         },
         "terbantahkan": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ter-kan"
         }
       }
@@ -12772,7 +12718,7 @@
       "turunan": {
         "kebarat-baratan": {
           "pos": "adjektiva",
-          "pola": "ulang-an"
+          "pola": "ke-an"
         },
         "barat-baratan": {
           "pos": "adjektiva",
@@ -12800,10 +12746,6 @@
         "barisan": {
           "pos": "nomina",
           "pola": "-an"
-        },
-        "pembarisan": {
-          "pos": "nomina",
-          "pola": "pe-an"
         }
       }
     },
@@ -12815,10 +12757,6 @@
         "berbatang": {
           "pos": "verba",
           "pola": "ber-"
-        },
-        "batang-batang": {
-          "pos": "nomina",
-          "pola": "ulang"
         }
       }
     },
@@ -12928,10 +12866,6 @@
           "pos": "verba",
           "pola": "me-kan"
         },
-        "diberanikan": {
-          "pos": "verba",
-          "pola": "di-kan"
-        },
         "keberanian": {
           "pos": "nomina",
           "pola": "ke-an"
@@ -12955,10 +12889,6 @@
           "pos": "verba",
           "pola": "di-i"
         },
-        "pembiaya": {
-          "pos": "nomina",
-          "pola": "pe-"
-        },
         "pembiayaan": {
           "pos": "nomina",
           "pola": "pe-an"
@@ -12981,10 +12911,6 @@
         "dibeningkan": {
           "pos": "verba",
           "pola": "di-kan"
-        },
-        "kebeningan": {
-          "pos": "nomina",
-          "pola": "ke-an"
         }
       }
     },
@@ -12993,10 +12919,6 @@
       "pos": "adjektiva",
       "makna": "Tidak lurus atau melengkung dari bentuk semestinya.",
       "turunan": {
-        "membengkok": {
-          "pos": "verba",
-          "pola": "me-"
-        },
         "membengkokkan": {
           "pos": "verba",
           "pola": "me-kan"
