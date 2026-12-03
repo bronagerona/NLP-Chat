@@ -52,13 +52,13 @@ Urutan berikut menunjukkan urutan kerja teknis di dalam satu tahap: matrix diran
 
 - [ ] Petakan kemampuan Answer Tool yang sudah tersedia sebagai bahan integrasi, sambil mempertahankan perilaku yang telah benar.
 - [ ] Tetapkan masukan yang dinilai oleh matrix: hasil Parser, Semantic Interpreter, fakta, rujukan, dan konteks dari Dialog Manager.
-- [ ] Tetapkan apa yang akan dinilai: beberapa kandidat arah atau tujuan respons yang mungkin menjawab atau menanggapi ujaran pengguna.
-- [ ] Tetapkan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, dukungan fakta, kesinambungan topik, tujuan giliran, dan konteks percakapan.
-- [ ] Rancang matriks penilaian untuk membandingkan kandidat arah respons berdasarkan dimensi tersebut.
-- [ ] Tentukan bobot yang dapat dijelaskan, diuji, dan disesuaikan berdasarkan hasil pengujian.
-- [ ] Tetapkan batas kelayakan: singkirkan kandidat yang bertentangan dengan fakta, konteks, maksud, polaritas, pelaku, objek, atau relasi.
-- [ ] Terapkan pemilihan berbobot atau probabilitas terkendali hanya di antara kandidat yang lolos batas relevansi dan kebenaran.
-- [ ] Sediakan mode deterministik atau seed agar keputusan dapat diuji dan diulang.
+- [x] Tetapkan apa yang akan dinilai: beberapa kandidat arah atau tujuan respons yang mungkin menjawab atau menanggapi ujaran pengguna.
+- [x] Tetapkan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, dukungan fakta, kesinambungan topik, tujuan giliran, dan konteks percakapan.
+- [x] Rancang matriks penilaian untuk membandingkan kandidat arah respons berdasarkan dimensi tersebut.
+- [x] Tentukan bobot yang dapat dijelaskan, diuji, dan disesuaikan berdasarkan hasil pengujian.
+- [x] Tetapkan batas kelayakan: singkirkan kandidat yang bertentangan dengan fakta, konteks, maksud, polaritas, pelaku, objek, atau relasi.
+- [x] Terapkan pemilihan berbobot atau probabilitas terkendali hanya di antara kandidat yang lolos batas relevansi dan kebenaran.
+- [x] Sediakan mode deterministik atau seed agar keputusan dapat diuji dan diulang.
 
 **B. Bangun kemampuan Answer Tool dengan keputusan matrix sebagai fondasinya**
 
