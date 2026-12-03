@@ -63,7 +63,18 @@ def _fact_proposition(fact):
 def _fact_value(proposition, relation):
     # Predikat menjadi nilai jawaban saat pertanyaan menargetkan tindakan/keadaan.
     if relation == "predikat":
-        return proposition.get("predicate", proposition.get("predikat"))
+        predikat = proposition.get("predicate", proposition.get("predikat"))
+        objek = proposition.get("object", proposition.get("objek"))
+        if isinstance(predikat, Mapping) and isinstance(objek, Mapping):
+            kata_predikat = predikat.get("kata") or predikat.get("lemma") or []
+            kata_objek = objek.get("kata") or objek.get("lemma") or []
+            lemma_predikat = predikat.get("lemma") or []
+            lemma_objek = objek.get("lemma") or []
+            return {
+                "kata": list(kata_predikat) + list(kata_objek),
+                "lemma": list(lemma_predikat) + list(lemma_objek),
+            }
+        return predikat
 
     # Bentuk kontrak ternormalisasi untuk fakta baru.
     direct_key = {
