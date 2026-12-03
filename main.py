@@ -1,8 +1,7 @@
 from pathlib import Path
 
 from src.dictionary_loader_v2 import muat_record_kamus as _muat_record_kamus, proyeksi_lemma_pos
-from src.normalizer import normalisasi
-from src.tokenizer import tokenisasi
+from src.parser import _analisis_kamus_langsung
 
 KAMUS_PATH = Path(__file__).parent / "data" / "kamus.json"
 
@@ -39,12 +38,8 @@ def muat_kamus():
 
 
 def analisis(teks, kamus):
-    # Analyzer lama hanya dipertahankan untuk antarmuka diagnostik mandiri,
-    # bukan diimpor atau dipanggil oleh runtime percakapan.
-    from src.morphological_analyzer import analisis_morfologi
-    token_asli = tokenisasi(teks)
-    token_normal = normalisasi(token_asli)
-    return analisis_morfologi(token_asli, token_normal, kamus)
+    """Tampilkan pengenalan kata yang dilakukan Parser melalui kamus langsung."""
+    return _analisis_kamus_langsung(teks, kamus)
 
 
 def main():
