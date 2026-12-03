@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from src.dictionary_loader_v2 import muat_record_kamus as _muat_record_kamus, proyeksi_lemma_pos
-from src.morphological_analyzer import analisis_morfologi
 from src.normalizer import normalisasi
 from src.tokenizer import tokenisasi
 
@@ -21,21 +20,28 @@ class KamusLeksikal(dict):
         self.turunan = turunan
 
 
-def muat_kamus():
-    """Muat lemma inti dan indeks turunan dari satu file kamus kanonis."""
-    records = muat_record_kamus()
+def proyeksi_kamus(records):
+    """Bentuk indeks lemma dan turunan dari record kamus yang sama."""
     indeks_turunan = {}
     for lemma, record in records.items():
-        for bentuk, pos in record.get("turunan", {}).items():
+        for bentuk, data in record.get("turunan", {}).items():
             indeks_turunan[bentuk] = {
                 "lemma": lemma,
-                "pos": pos["pos"],
-                "pola": pos["pola"],
+                "pos": data["pos"],
+                "pola": data["pola"],
             }
     return KamusLeksikal(proyeksi_lemma_pos(records), indeks_turunan)
 
 
+def muat_kamus():
+    """Muat lemma inti dan turunan terdaftar dari satu file kamus kanonis."""
+    return proyeksi_kamus(muat_record_kamus())
+
+
 def analisis(teks, kamus):
+    # Analyzer lama hanya dipertahankan untuk antarmuka diagnostik mandiri,
+    # bukan diimpor atau dipanggil oleh runtime percakapan.
+    from src.morphological_analyzer import analisis_morfologi
     token_asli = tokenisasi(teks)
     token_normal = normalisasi(token_asli)
     return analisis_morfologi(token_asli, token_normal, kamus)
