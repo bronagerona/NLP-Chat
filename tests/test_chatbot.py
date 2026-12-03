@@ -62,6 +62,23 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["semantik"], "lengkap")
 
 
+    def test_runtime_mengenali_bentuk_turunan_terdaftar_tanpa_analyzer(self):
+        contoh = (
+            ("Aku membaca buku.", "cocok"),
+            ("Aku menghubungi teman.", "cocok"),
+            ("Aku mendapat uang.", "cocok"),
+            ("Aku mempermainkan orang.", "cocok"),
+            ("Anda harus menjemputku di rumah.", "cocok"),
+        )
+        with patch(
+            "src.morphological_analyzer.analisis_morfologi",
+            side_effect=AssertionError("Analyzer tidak boleh dipanggil runtime"),
+        ):
+            for teks, status in contoh:
+                with self.subTest(teks=teks):
+                    hasil = Chatbot().kirim(teks)
+                    self.assertEqual(hasil["parser"], status)
+
     def test_larangan_menyanyi_di_dekat_ku_diproses_pipeline(self):
         hasil = Chatbot().kirim("jangan menyanyi di dekat ku")
         self.assertEqual(hasil["parser"], "cocok")
