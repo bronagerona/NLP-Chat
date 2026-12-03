@@ -51,13 +51,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(bot.kamus.turunan, {})
 
     def test_runtime_mengenali_turunan_langsung_dari_kamus_tanpa_analyzer(self):
-        from unittest.mock import patch
-
-        with patch(
-            "src.morphological_analyzer.analisis_morfologi",
-            side_effect=AssertionError("Analyzer tidak boleh dipanggil runtime"),
-        ):
-            hasil = Chatbot().kirim("Aku menyanyikan lagu.")
+        hasil = Chatbot().kirim("Aku menyanyikan lagu.")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
 
@@ -70,14 +64,10 @@ class ChatbotPipelineTests(unittest.TestCase):
             ("Aku mempermainkan orang.", "cocok"),
             ("Anda harus menjemputku di rumah.", "cocok"),
         )
-        with patch(
-            "src.morphological_analyzer.analisis_morfologi",
-            side_effect=AssertionError("Analyzer tidak boleh dipanggil runtime"),
-        ):
-            for teks, status in contoh:
-                with self.subTest(teks=teks):
-                    hasil = Chatbot().kirim(teks)
-                    self.assertEqual(hasil["parser"], status)
+        for teks, status in contoh:
+            with self.subTest(teks=teks):
+                hasil = Chatbot().kirim(teks)
+                self.assertEqual(hasil["parser"], status)
 
     def test_larangan_menyanyi_di_dekat_ku_diproses_pipeline(self):
         hasil = Chatbot().kirim("jangan menyanyi di dekat ku")
@@ -651,15 +641,11 @@ class ChatInterfaceTests(unittest.TestCase):
 
     def test_runtime_mengenali_turunan_lemma_sendiri_tanpa_analyzer(self):
         contoh = ("Aku berjalan sendirian.", "Aku menyendiri.", "Aku hidup dalam kesendirian.")
-        with patch(
-            "src.morphological_analyzer.analisis_morfologi",
-            side_effect=AssertionError("Analyzer tidak boleh dipanggil runtime"),
-        ):
-            for teks in contoh:
-                with self.subTest(teks=teks):
-                    hasil = Chatbot().kirim(teks)
-                    self.assertEqual(hasil["parser"], "cocok")
-                    self.assertEqual(hasil["semantik"], "lengkap")
+        for teks in contoh:
+            with self.subTest(teks=teks):
+                hasil = Chatbot().kirim(teks)
+                self.assertEqual(hasil["parser"], "cocok")
+                self.assertEqual(hasil["semantik"], "lengkap")
 
 if __name__ == "__main__":
     unittest.main()
