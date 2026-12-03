@@ -42,31 +42,37 @@ Answer Tool harus tetap dapat bekerja tanpa GRU. GRU tidak menentukan fakta, mak
 
 ---
 
-## Tahap 1 — Pengembangan Answer Tool beserta matriks relevansi sejak awal
+## Tahap 1 — Pengembangan Answer Tool dan matriks relevansi sebagai satu kesatuan
 
-Pengembangan Answer Tool dan matriks relevansi dimulai secara bersamaan sebagai satu pekerjaan terpadu. **Tidak ada sub-tahap untuk membangun Answer Tool tanpa matriks terlebih dahulu, lalu menambahkan matriks belakangan.** Matriks relevansi merupakan mekanisme internal Answer Tool sejak perancangan awal, bukan tahap lanjutan atau modul yang ditempelkan setelah Answer Tool selesai.
+Answer Tool dan matriks relevansi dirancang serta dikembangkan bersama sejak pekerjaan dimulai. **Tidak ada tahap membangun Answer Tool tanpa matrix, dan tidak ada tahap menambahkan matrix setelah Answer Tool selesai.** Semua butir di bawah adalah bagian-bagian dari satu tahap pengembangan terpadu, bukan tahapan berurutan yang berdiri sendiri.
 
-Seluruh kemampuan perencanaan, penilaian relevansi, pemilihan isi, dan pembentukan respons dikembangkan sebagai satu kesatuan di dalam Answer Tool. Kemandirian Answer Tool yang dimaksud pada checklist ini adalah kemandirian dari GRU.
+Urutan berikut menunjukkan urutan kerja teknis di dalam satu tahap: matrix dirancang sebagai fondasi pengambilan keputusan Answer Tool, lalu seluruh kemampuan Answer Tool dibangun dengan menggunakan hasil penilaian matrix. Kemandirian Answer Tool berarti dapat bekerja tanpa GRU, bukan tanpa matrix.
 
-- [ ] Petakan kemampuan Answer Tool yang sudah tersedia dan pertahankan perilaku yang telah benar.
-- [ ] Rancang mekanisme perencanaan respons yang dimiliki Answer Tool.
-- [ ] Buat Answer Tool menentukan tujuan giliran percakapan berdasarkan hasil Parser, Semantic Interpreter, dan Dialog Manager.
-- [ ] Pisahkan penentuan isi jawaban dari cara isi tersebut diungkapkan dalam bahasa.
-- [ ] Pastikan Answer Tool dapat merespons pernyataan, pertanyaan, permintaan, tanggapan, dan ajakan melanjutkan percakapan.
-- [ ] Kembangkan kemampuan menjawab dan menanggapi tanpa sekadar mengulang kalimat pengguna.
-- [ ] Pastikan respons mempertimbangkan fakta dan konteks percakapan yang tersedia.
-- [ ] Tetapkan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, fakta dalam konteks, kesinambungan topik, dan tujuan giliran.
-- [ ] Rancang matriks atau mekanisme penilaian internal untuk membandingkan beberapa arah respons yang didukung konteks.
-- [ ] Tentukan bobot yang dapat dijelaskan dan diuji.
-- [ ] Terapkan probabilitas berbobot atau pengacakan terkendali hanya pada kandidat yang lolos batas relevansi dan kebenaran.
-- [ ] Singkirkan kandidat yang bertentangan dengan fakta, konteks, polaritas, atau maksud sebelum pemilihan.
-- [ ] Pastikan variasi tidak menciptakan fakta baru atau mengubah makna.
-- [ ] Sediakan mode deterministik atau seed untuk pengujian berulang.
-- [ ] Bandingkan hasil dengan dan tanpa mekanisme variasi untuk mengukur manfaatnya.
-- [ ] Tetapkan perilaku abstain atau klarifikasi ketika informasi tidak cukup.
-- [ ] Hindari template dialog dan bank respons; respons harus dibentuk berdasarkan tujuan, informasi, dan konteks aktual.
+**A. Rancang fondasi penilaian dan pemilihan dengan matrix**
 
-**Kriteria selesai:** Answer Tool sejak awal dibangun dengan perencanaan respons dan matriks relevansi sebagai satu kesatuan; ia mampu mengambil giliran percakapan secara wajar dengan variasi terkendali tanpa mengorbankan kebenaran semantik, serta dapat beroperasi tanpa bergantung pada GRU.
+- [ ] Petakan kemampuan Answer Tool yang sudah tersedia sebagai bahan integrasi, sambil mempertahankan perilaku yang telah benar.
+- [ ] Tetapkan masukan yang dinilai oleh matrix: hasil Parser, Semantic Interpreter, fakta, rujukan, dan konteks dari Dialog Manager.
+- [ ] Tetapkan apa yang akan dinilai: beberapa kandidat arah atau tujuan respons yang mungkin menjawab atau menanggapi ujaran pengguna.
+- [ ] Tetapkan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, dukungan fakta, kesinambungan topik, tujuan giliran, dan konteks percakapan.
+- [ ] Rancang matriks penilaian untuk membandingkan kandidat arah respons berdasarkan dimensi tersebut.
+- [ ] Tentukan bobot yang dapat dijelaskan, diuji, dan disesuaikan berdasarkan hasil pengujian.
+- [ ] Tetapkan batas kelayakan: singkirkan kandidat yang bertentangan dengan fakta, konteks, maksud, polaritas, pelaku, objek, atau relasi.
+- [ ] Terapkan pemilihan berbobot atau probabilitas terkendali hanya di antara kandidat yang lolos batas relevansi dan kebenaran.
+- [ ] Sediakan mode deterministik atau seed agar keputusan dapat diuji dan diulang.
+
+**B. Bangun kemampuan Answer Tool dengan keputusan matrix sebagai fondasinya**
+
+- [ ] Gunakan hasil penilaian dan pemilihan matrix untuk menentukan tujuan serta arah respons pada giliran percakapan.
+- [ ] Pastikan Answer Tool menentukan isi yang perlu disampaikan berdasarkan hasil pemahaman dan konteks, bukan sekadar menyalin input.
+- [ ] Pisahkan keputusan tentang isi respons dari proses mengungkapkannya dalam bahasa.
+- [ ] Pastikan Answer Tool dapat menjawab pertanyaan, menanggapi pernyataan, merespons permintaan, memberi reaksi, dan melanjutkan percakapan.
+- [ ] Kembangkan pembentukan respons alami berdasarkan arah dan isi yang telah dipilih.
+- [ ] Pastikan variasi respons tidak menciptakan fakta baru atau mengubah makna.
+- [ ] Tetapkan perilaku abstain atau meminta klarifikasi jika tidak ada kandidat yang cukup relevan atau informasi tidak memadai.
+- [ ] Hindari dialog template dan bank respons; respons dibentuk berdasarkan keputusan, informasi, dan konteks aktual.
+- [ ] Bandingkan hasil pemilihan deterministik dan variasi terkendali untuk mengukur manfaat tanpa mengorbankan ketepatan.
+
+**Kriteria selesai:** Answer Tool menggunakan matrix relevansi sebagai bagian inti proses pengambilan keputusan sejak awal; matrix membantu memilih arah respons yang relevan dan benar, lalu Answer Tool membentuk respons yang wajar. Seluruh kemampuan ini dapat berjalan tanpa GRU.
 
 ## Tahap 2 — Pengujian dan pematangan Answer Tool tanpa GRU
 
