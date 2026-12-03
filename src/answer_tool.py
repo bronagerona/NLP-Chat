@@ -279,9 +279,18 @@ def _matches(frame, fact):
     requested_subject = _terms(requested_subject_value)
     fact_subject = _terms(fact_subject_value)
     if frame.get("target_pertanyaan") != "pelaku":
-        if requested_participant or fact_participant:
-            if not requested_participant or requested_participant != fact_participant:
-                return False
+        if requested_participant:
+            if fact_participant:
+                if requested_participant != fact_participant:
+                    return False
+            else:
+                provenance = fact.get("provenance")
+                identitas_fakta = (
+                    provenance.get("entity_id")
+                    if isinstance(provenance, Mapping) else None
+                )
+                if identitas_fakta != requested_participant:
+                    return False
         elif requested_subject:
             if not fact_subject or requested_subject != fact_subject:
                 return False
