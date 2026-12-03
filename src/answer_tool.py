@@ -426,7 +426,12 @@ def _bentuk_klausa(
     analisis_predikat = makna.get("predikat")
     negasi = analisis_predikat.get("negasi", []) if isinstance(analisis_predikat, Mapping) else []
     negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
-    bagian_utama = pelaku + negasi + predikat + objek + pelengkap
+    # Pada pola S-P-Pel-O, objek melekat pada verba di dalam pelengkap,
+    # sehingga realisasinya harus mendahului objek setelah pelengkap verbal.
+    bagian_utama = (
+        pelaku + negasi + predikat + pelengkap + objek
+        if pelengkap else pelaku + negasi + predikat + objek
+    )
     if variasi_realisasi == 1 and keterangan:
         keterangan_depan = _kapitalisasi_peran(keterangan, True)
         return " ".join(keterangan_depan) + ", " + " ".join(bagian_utama)
