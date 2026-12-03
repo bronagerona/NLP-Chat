@@ -32,7 +32,7 @@ class PipelineCorpusTests(unittest.TestCase):
 
     def test_korpus_tidak_menjadi_sumber_entri_kamus(self):
         # Kata dalam korpus hanya bahan uji; kamus tetap sumber lema/POS.
-        self.assertEqual(len(self.kamus), 551)
+        self.assertEqual(len(self.kamus), 552)
         self.assertNotIn("membaca", self.kamus)
         self.assertNotIn("mayur", self.kamus)
 
