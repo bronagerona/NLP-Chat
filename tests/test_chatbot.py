@@ -51,6 +51,19 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(bot.kamus.turunan, {})
 
 
+    def test_satu_masukan_dapat_memproses_pernyataan_lalu_pertanyaan(self):
+        bot = Chatbot()
+        hasil = bot.kirim(
+            "Aku mau makan nasi. Kamu mau makan apa?",
+            addressee_id="joni",
+        )
+        self.assertEqual(hasil["jumlah_kalimat_diproses"], 2)
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["intent"], "pertanyaan")
+        self.assertNotIn("belum mengenali pelaku dan tindakan", hasil["respons"])
+        self.assertGreaterEqual(len(bot.konteks["fakta"]), 1)
+
     def test_persona_runtime_joni_dibawa_ke_snapshot_dan_rencana(self):
         bot = Chatbot()
         hasil = bot.kirim("Aku makan nasi.")
@@ -654,6 +667,27 @@ class ChatbotPipelineTests(unittest.TestCase):
 
  
 class ChatInterfaceTests(unittest.TestCase):
+    def test_antarmuka_mengarahkan_pesan_pengguna_kepada_joni(self):
+        class ChatbotPenerima:
+            def __init__(self):
+                self.panggilan = []
+
+            def kirim(self, teks, addressee_id=None):
+                self.panggilan.append((teks, addressee_id))
+                return {"respons": "Baik.", "fungsi_ujaran": None}
+
+            def reset(self):
+                pass
+
+        bot = ChatbotPenerima()
+        masukan = iter(["Di mana kamu tidur?", "keluar"])
+        jalankan(
+            chatbot=bot,
+            input_fn=lambda _: next(masukan),
+            output_fn=lambda _: None,
+        )
+        self.assertEqual(bot.panggilan, [("Di mana kamu tidur?", "joni")])
+
     def test_antarmuka_menerima_beberapa_pesan_dan_keluar(self):
         masukan = iter(["Halo", "Terima kasih", "keluar"])
         keluaran = []
