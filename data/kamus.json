@@ -16845,6 +16845,311 @@
           "pola": "ber-"
         }
       }
+    },
+    {
+      "lemma": "ide",
+      "pos": "nomina",
+      "makna": "Gagasan atau rancangan yang muncul dalam pikiran.",
+      "turunan": {}
+    },
+    {
+      "lemma": "identitas",
+      "pos": "nomina",
+      "makna": "Ciri atau tanda yang menunjukkan jati diri seseorang atau sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "izin",
+      "pos": "nomina",
+      "makna": "Persetujuan atau hak untuk melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "iklan",
+      "pos": "nomina",
+      "makna": "Pemberitahuan kepada masyarakat untuk menawarkan barang, jasa, atau informasi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ilmu",
+      "pos": "nomina",
+      "makna": "Pengetahuan yang diperoleh melalui pembelajaran dan pemahaman.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ilmiah",
+      "pos": "adjektiva",
+      "makna": "Berkaitan dengan ilmu pengetahuan atau berdasarkan cara kerja ilmu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "imajinasi",
+      "pos": "nomina",
+      "makna": "Kemampuan membayangkan sesuatu yang belum atau tidak sedang dilihat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "imbang",
+      "pos": "adjektiva",
+      "makna": "Berada dalam keadaan sebanding atau tidak berat sebelah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "impor",
+      "pos": "nomina",
+      "makna": "Pemasukan barang dari negara lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "industri",
+      "pos": "nomina",
+      "makna": "Kegiatan mengolah bahan menjadi barang yang memiliki nilai guna.",
+      "turunan": {}
+    },
+    {
+      "lemma": "individu",
+      "pos": "nomina",
+      "makna": "Orang perseorangan sebagai satu kesatuan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "informasi",
+      "pos": "nomina",
+      "makna": "Keterangan atau pemberitahuan tentang sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "injak",
+      "pos": "verba",
+      "makna": "Menekan atau memijak sesuatu dengan kaki.",
+      "turunan": {}
+    },
+    {
+      "lemma": "inspirasi",
+      "pos": "nomina",
+      "makna": "Gagasan atau dorongan yang membangkitkan semangat untuk berkarya.",
+      "turunan": {}
+    },
+    {
+      "lemma": "instan",
+      "pos": "adjektiva",
+      "makna": "Dapat disiapkan atau terjadi dalam waktu singkat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "intai",
+      "pos": "verba",
+      "makna": "Mengamati seseorang atau sesuatu secara diam-diam.",
+      "turunan": {}
+    },
+    {
+      "lemma": "intip",
+      "pos": "verba",
+      "makna": "Melihat secara diam-diam melalui celah atau dari tempat tersembunyi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jadwal",
+      "pos": "nomina",
+      "makna": "Daftar kegiatan atau rencana waktu pelaksanaan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jaring",
+      "pos": "nomina",
+      "makna": "Alat berupa anyaman tali atau benang untuk menangkap atau menahan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jasa",
+      "pos": "nomina",
+      "makna": "Layanan atau bantuan yang diberikan kepada orang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jatuh",
+      "pos": "verba",
+      "makna": "Bergerak turun karena kehilangan keseimbangan atau penyangga.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jempol",
+      "pos": "nomina",
+      "makna": "Ibu jari pada tangan atau kaki.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jerat",
+      "pos": "nomina",
+      "makna": "Alat atau cara untuk menangkap dengan mengikat atau menjerat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jernih",
+      "pos": "adjektiva",
+      "makna": "Bening dan tidak keruh; dapat pula berarti jelas.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jodoh",
+      "pos": "nomina",
+      "makna": "Pasangan hidup yang dianggap cocok.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jorok",
+      "pos": "adjektiva",
+      "makna": "Kotor dan tidak terawat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jujur",
+      "pos": "adjektiva",
+      "makna": "Berkata atau bertindak sesuai kenyataan dan tidak menipu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "judul",
+      "pos": "nomina",
+      "makna": "Nama atau kepala tulisan, buku, atau karya.",
+      "turunan": {}
+    },
+    {
+      "lemma": "juri",
+      "pos": "nomina",
+      "makna": "Orang yang menilai dan menentukan hasil dalam perlombaan atau pertandingan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kabut",
+      "pos": "nomina",
+      "makna": "Kumpulan titik air kecil yang melayang dekat permukaan tanah dan mengurangi jarak pandang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kaget",
+      "pos": "adjektiva",
+      "makna": "Terkejut karena sesuatu yang datang tiba-tiba.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kalimat",
+      "pos": "nomina",
+      "makna": "Susunan kata yang mengungkapkan pikiran atau maksud secara utuh.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kambing",
+      "pos": "nomina",
+      "makna": "Hewan ternak pemamah biak yang biasanya dipelihara untuk diambil daging atau susunya.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kampung",
+      "pos": "nomina",
+      "makna": "Permukiman atau kelompok rumah di luar kawasan perkotaan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kancing",
+      "pos": "nomina",
+      "makna": "Benda kecil untuk mengikat atau menutup pakaian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kandang",
+      "pos": "nomina",
+      "makna": "Tempat untuk mengurung atau memelihara hewan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kangen",
+      "pos": "adjektiva",
+      "makna": "Merasa rindu kepada seseorang atau sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kantong",
+      "pos": "nomina",
+      "makna": "Wadah kecil yang dapat digunakan untuk menyimpan atau membawa barang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "karakter",
+      "pos": "nomina",
+      "makna": "Sifat atau watak khas yang membedakan seseorang atau sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "karier",
+      "pos": "nomina",
+      "makna": "Perkembangan pekerjaan atau jabatan seseorang sepanjang hidupnya.",
+      "turunan": {}
+    },
+    {
+      "lemma": "karyawan",
+      "pos": "nomina",
+      "makna": "Orang yang bekerja pada suatu perusahaan atau lembaga.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kebal",
+      "pos": "adjektiva",
+      "makna": "Tidak mudah terkena pengaruh, gangguan, atau serangan tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kecap",
+      "pos": "nomina",
+      "makna": "Saus berwarna gelap yang dibuat dari kedelai atau bahan lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kecuali",
+      "pos": "preposisi",
+      "makna": "Kata depan yang menyatakan pengecualian dari sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kertas",
+      "pos": "nomina",
+      "makna": "Lembaran tipis yang dibuat dari serat dan digunakan untuk menulis atau membungkus.",
+      "turunan": {}
+    },
+    {
+      "lemma": "sempat",
+      "pos": "verba",
+      "makna": "Memiliki waktu atau kesempatan untuk melakukan sesuatu.",
+      "turunan": {
+        "kesempatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
+    },
+    {
+      "lemma": "khas",
+      "pos": "adjektiva",
+      "makna": "Memiliki ciri khusus yang membedakannya dari yang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "khusus",
+      "pos": "adjektiva",
+      "makna": "Dibuat atau ditujukan untuk tujuan atau keadaan tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "kilat",
+      "pos": "nomina",
+      "makna": "Cahaya terang yang tampak sesaat di langit ketika terjadi petir.",
+      "turunan": {}
+    },
+    {
+      "lemma": "keranjang",
+      "pos": "nomina",
+      "makna": "Wadah yang dibuat dari anyaman atau bahan lain untuk membawa atau menyimpan barang.",
+      "turunan": {}
     }
   ]
 }
