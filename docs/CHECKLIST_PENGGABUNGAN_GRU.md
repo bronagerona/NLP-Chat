@@ -62,7 +62,7 @@ Urutan berikut menunjukkan urutan kerja teknis di dalam satu tahap: matrix diran
 
 **B. Bangun kemampuan Answer Tool dengan keputusan matrix sebagai fondasinya**
 
-- [ ] Gunakan hasil penilaian dan pemilihan matrix untuk menentukan tujuan serta arah respons pada giliran percakapan.
+- [x] Gunakan hasil penilaian dan pemilihan matrix untuk menentukan tujuan serta arah respons pada giliran percakapan.
 - [ ] Pastikan Answer Tool menentukan isi yang perlu disampaikan berdasarkan hasil pemahaman dan konteks, bukan sekadar menyalin input.
 - [ ] Pisahkan keputusan tentang isi respons dari proses mengungkapkannya dalam bahasa.
 - [ ] Pastikan Answer Tool dapat menjawab pertanyaan, menanggapi pernyataan, merespons permintaan, memberi reaksi, dan melanjutkan percakapan.
