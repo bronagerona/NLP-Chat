@@ -1477,4 +1477,15 @@ CI awal menemukan satu regresi pada Answer Tool: frame semantik sudah menyimpan 
 
 
 **CI:** Workflow #1679 pada commit kode `6dd05dfa3d0319a649075806d982d3f0cccadcea` berhasil. Validasi kamus, seluruh unit test (516 tes), dan evaluasi Answer Tool lulus.  
-**Uji interaktif:** Menunggu pengujian ulang pengguna di Termux.
+**Uji interaktif pengguna (lulus):**
+
+```text
+Kamu: aku ingin menyampaikan sesuatu
+Sistem: Aku ingin menyampaikan sesuatu.
+Kamu: aku ingin menyampaikan
+Sistem: Aku ingin menyampaikan.
+Kamu: aku mau menyampaikan sesuatu
+Sistem: Aku mau menyampaikan sesuatu.
+```
+
+Ketiga variasi berhasil pada pengujian langsung di Termux. Bentuk permukaan kata dan urutan unsur kalimat dipertahankan.
