@@ -1208,7 +1208,7 @@
         },
         "pengasih": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "mengasihani": {
           "pos": "verba",
@@ -1693,7 +1693,7 @@
         },
         "pembaruan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terbaru": {
           "pos": "adjektiva",
@@ -1864,11 +1864,11 @@
         },
         "penentu": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penentuan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "ketentuan": {
           "pos": "nomina",
@@ -1897,7 +1897,7 @@
         },
         "pembenaran": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "kebenaran": {
           "pos": "nomina",
@@ -1971,11 +1971,11 @@
         },
         "penerus": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penerusan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -1994,7 +1994,7 @@
         },
         "pengembalian": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kembalian": {
           "pos": "nomina",
@@ -2036,7 +2036,7 @@
         },
         "pembesaran": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "kebesaran": {
           "pos": "nomina",
@@ -2067,7 +2067,7 @@
         },
         "pengecilan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terkecil": {
           "pos": "adjektiva",
@@ -2125,7 +2125,7 @@
         },
         "pemburukan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "keburukan": {
           "pos": "nomina",
@@ -2171,7 +2171,7 @@
         },
         "penjelekan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kejelekan": {
           "pos": "nomina",
@@ -2202,7 +2202,7 @@
         },
         "peninggian": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "ketinggian": {
           "pos": "nomina",
@@ -2295,7 +2295,7 @@
         },
         "pemendekan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terpendek": {
           "pos": "adjektiva",
@@ -2349,7 +2349,7 @@
         },
         "penyempitan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kesempitan": {
           "pos": "nomina",
@@ -2376,7 +2376,7 @@
         },
         "penebalan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "ketebalan": {
           "pos": "nomina",
@@ -2403,7 +2403,7 @@
         },
         "penipisan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "ketipisan": {
           "pos": "nomina",
@@ -2426,7 +2426,7 @@
         },
         "pemberatan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "keberatan": {
           "pos": "nomina",
@@ -2629,7 +2629,7 @@
         },
         "pemanasan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "kepanasan": {
           "pos": "nomina",
@@ -2660,7 +2660,7 @@
         },
         "pendinginan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kedinginan": {
           "pos": "nomina",
@@ -2687,7 +2687,7 @@
         },
         "penghangatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kehangatan": {
           "pos": "nomina",
@@ -2741,11 +2741,11 @@
         },
         "pengering": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengeringan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kekeringan": {
           "pos": "nomina",
@@ -2768,11 +2768,11 @@
         },
         "pembersih": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pembersihan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kebersihan": {
           "pos": "nomina",
@@ -2799,11 +2799,11 @@
         },
         "pengotor": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengotoran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -2868,11 +2868,11 @@
         },
         "penjelas": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penjelasan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kejelasan": {
           "pos": "nomina",
@@ -2940,11 +2940,11 @@
         },
         "pemanis": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemanisan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kemanisan": {
           "pos": "nomina",
@@ -2967,11 +2967,11 @@
         },
         "pengasin": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengasinan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "keasinan": {
           "pos": "nomina",
@@ -3082,7 +3082,7 @@
         },
         "pemarah": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         }
       }
     },
@@ -3113,7 +3113,7 @@
         },
         "penakut": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         }
       }
     },
@@ -3192,7 +3192,7 @@
         },
         "penyakit": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "kesakitan": {
           "pos": "nomina",
@@ -3215,11 +3215,11 @@
         },
         "penyehat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyehatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kesehatan": {
           "pos": "nomina",
@@ -3269,7 +3269,7 @@
         },
         "pembodohan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -3299,7 +3299,7 @@
         },
         "pemalas": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         }
       }
     },
@@ -3410,7 +3410,7 @@
         },
         "pemenuhan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "kepenuhan": {
           "pos": "nomina",
@@ -3437,7 +3437,7 @@
         },
         "pengosongan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kekosongan": {
           "pos": "nomina",
@@ -3636,7 +3636,7 @@
         },
         "pengamanan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "keamanan": {
           "pos": "nomina",
@@ -3667,7 +3667,7 @@
         },
         "penguatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kekuatan": {
           "pos": "nomina",
@@ -3729,7 +3729,7 @@
         },
         "penggelapan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "kegelapan": {
           "pos": "nomina",
@@ -3764,7 +3764,7 @@
         },
         "penerangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "keterangan": {
           "pos": "nomina",
@@ -4081,7 +4081,7 @@
         },
         "penglihatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "memperlihatkan": {
           "pos": "verba",
@@ -4147,11 +4147,11 @@
         },
         "pembicara": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "pembicaraan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -4193,7 +4193,7 @@
         },
         "pembaca": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "terbaca": {
           "pos": "verba",
@@ -4201,7 +4201,7 @@
         },
         "pembacaan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "dibacakan": {
           "pos": "verba",
@@ -4224,7 +4224,7 @@
         },
         "penulisan": {
           "pos": "nomina",
-          "pola": "pen-an"
+          "pola": "pe-an"
         },
         "menuliskan": {
           "pos": "verba",
@@ -4475,11 +4475,11 @@
         },
         "pembeli": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "pembelian": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terbeli": {
           "pos": "verba",
@@ -4510,11 +4510,11 @@
         },
         "penjual": {
           "pos": "nomina",
-          "pola": "pen-"
+          "pola": "pe-"
         },
         "penjualan": {
           "pos": "nomina",
-          "pola": "pen-an"
+          "pola": "pe-an"
         },
         "terjual": {
           "pos": "verba",
@@ -4545,11 +4545,11 @@
         },
         "pembayar": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "pembayaran": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terbayar": {
           "pos": "verba",
@@ -4611,11 +4611,11 @@
         },
         "pengambil": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengambilan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terambil": {
           "pos": "verba",
@@ -4669,7 +4669,7 @@
         },
         "pembawa": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "bawaan": {
           "pos": "nomina",
@@ -4704,11 +4704,11 @@
         },
         "pembuka": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "pembukaan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terbuka": {
           "pos": "verba",
@@ -4739,11 +4739,11 @@
         },
         "penutup": {
           "pos": "nomina",
-          "pola": "pen-"
+          "pola": "pe-"
         },
         "penutupan": {
           "pos": "nomina",
-          "pola": "pen-an"
+          "pola": "pe-an"
         },
         "tertutup": {
           "pos": "verba",
@@ -4813,7 +4813,7 @@
         },
         "pengeluaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -4975,11 +4975,11 @@
         },
         "pencari": {
           "pos": "nomina",
-          "pola": "pen-"
+          "pola": "pe-"
         },
         "pencarian": {
           "pos": "nomina",
-          "pola": "pen-an"
+          "pola": "pe-an"
         },
         "mencarikan": {
           "pos": "verba",
@@ -5138,11 +5138,11 @@
         },
         "pembuat": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "pembuatan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "membuatkan": {
           "pos": "verba",
@@ -5274,11 +5274,11 @@
         },
         "pemakai": {
           "pos": "nomina",
-          "pola": "pem-"
+          "pola": "pe-"
         },
         "pemakaian": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terpakai": {
           "pos": "verba",
@@ -5313,11 +5313,11 @@
         },
         "pengganti": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penggantian": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "berganti": {
           "pos": "verba",
@@ -6132,7 +6132,7 @@
         },
         "pendapatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "didapat": {
           "pos": "verba",
@@ -6273,7 +6273,7 @@
         },
         "pembukuan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "perbukuan": {
           "pos": "nomina",
@@ -6314,7 +6314,7 @@
         },
         "penamaan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "ternama": {
           "pos": "adjektiva",
@@ -6494,7 +6494,7 @@
       "turunan": {
         "pemuridan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -6562,7 +6562,7 @@
         },
         "pemasaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "pasaran": {
           "pos": "nomina",
@@ -6739,7 +6739,7 @@
         },
         "penghutanan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -6815,7 +6815,7 @@
         },
         "pengairan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "perairan": {
           "pos": "nomina",
@@ -6906,7 +6906,7 @@
         },
         "penganginan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -7155,7 +7155,7 @@
         },
         "pedaging": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         }
       }
     },
@@ -7216,11 +7216,11 @@
         },
         "peneluran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "petelur": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         }
       }
     },
@@ -7289,7 +7289,7 @@
         },
         "penggaraman": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -7312,7 +7312,7 @@
         },
         "penguangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -7339,7 +7339,7 @@
         },
         "penghargaan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -7579,11 +7579,11 @@
         },
         "pengajar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengajaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8341,7 +8341,7 @@
         },
         "pelipat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pelipatan": {
           "pos": "nomina",
@@ -8372,11 +8372,11 @@
         },
         "pengiris": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengirisan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "teriris": {
           "pos": "adjektiva",
@@ -8426,11 +8426,11 @@
         },
         "pemanggang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemanggangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8453,11 +8453,11 @@
         },
         "penjahit": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penjahitan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8484,11 +8484,11 @@
         },
         "pencicip": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pencicipan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8511,11 +8511,11 @@
         },
         "penghirup": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penghirupan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8538,11 +8538,11 @@
         },
         "pengunyah": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengunyahan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8565,11 +8565,11 @@
         },
         "penelan": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penelanan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertelan": {
           "pos": "adjektiva",
@@ -8596,11 +8596,11 @@
         },
         "pengaduk": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengadukan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8627,7 +8627,7 @@
         },
         "penuangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8654,11 +8654,11 @@
         },
         "pengangkat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengangkatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terangkat": {
           "pos": "adjektiva",
@@ -8685,11 +8685,11 @@
         },
         "pendorong": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pendorongan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terdorong": {
           "pos": "adjektiva",
@@ -8716,11 +8716,11 @@
         },
         "pelempar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pelemparan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terlempar": {
           "pos": "adjektiva",
@@ -8747,11 +8747,11 @@
         },
         "penangkap": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penangkapan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertangkap": {
           "pos": "adjektiva",
@@ -8778,11 +8778,11 @@
         },
         "pemukul": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemukulan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terpukul": {
           "pos": "adjektiva",
@@ -8809,11 +8809,11 @@
         },
         "penendang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penendangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -8836,11 +8836,11 @@
         },
         "pemeluk": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemelukan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terpeluk": {
           "pos": "adjektiva",
@@ -8867,11 +8867,11 @@
         },
         "pencium": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penciuman": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tercium": {
           "pos": "adjektiva",
@@ -8898,11 +8898,11 @@
         },
         "penyentuh": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyentuhan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tersentuh": {
           "pos": "adjektiva",
@@ -8929,11 +8929,11 @@
         },
         "pemegang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemegangan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terpegang": {
           "pos": "adjektiva",
@@ -8960,11 +8960,11 @@
         },
         "penekan": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penekanan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertekan": {
           "pos": "adjektiva",
@@ -8991,11 +8991,11 @@
         },
         "penggeser": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penggeseran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tergeser": {
           "pos": "adjektiva",
@@ -9022,11 +9022,11 @@
         },
         "pemutar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemutaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "berputar": {
           "pos": "verba",
@@ -9065,7 +9065,7 @@
         },
         "pembelokan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9127,11 +9127,11 @@
         },
         "penyewa": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyewaan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9158,11 +9158,11 @@
         },
         "penyebar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyebaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9185,11 +9185,11 @@
         },
         "penyusun": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyusunan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tersusun": {
           "pos": "adjektiva",
@@ -9220,11 +9220,11 @@
         },
         "penata": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penataan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertata": {
           "pos": "adjektiva",
@@ -9251,11 +9251,11 @@
         },
         "pengatur": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengaturan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "teratur": {
           "pos": "adjektiva",
@@ -9282,11 +9282,11 @@
         },
         "pengukur": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengukuran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terukur": {
           "pos": "adjektiva",
@@ -9313,11 +9313,11 @@
         },
         "penimbang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penimbangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertimbang": {
           "pos": "adjektiva",
@@ -9344,11 +9344,11 @@
         },
         "penyimak": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyimakan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9375,11 +9375,11 @@
         },
         "pengucap": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengucapan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9402,11 +9402,11 @@
         },
         "penyiram": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyiraman": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9429,11 +9429,11 @@
         },
         "penanam": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penanaman": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertanam": {
           "pos": "adjektiva",
@@ -9456,11 +9456,11 @@
         },
         "penuai": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penuaian": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9483,11 +9483,11 @@
         },
         "penggali": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penggalian": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9510,11 +9510,11 @@
         },
         "pembakar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pembakaran": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terbakar": {
           "pos": "adjektiva",
@@ -9541,11 +9541,11 @@
         },
         "penggoreng": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penggorengan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9568,11 +9568,11 @@
         },
         "pencetak": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pencetakan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tercetak": {
           "pos": "adjektiva",
@@ -9595,11 +9595,11 @@
         },
         "pencukur": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pencukuran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9618,11 +9618,11 @@
         },
         "penyikat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyikatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tersikat": {
           "pos": "adjektiva",
@@ -9680,11 +9680,11 @@
         },
         "pembongkar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pembongkaran": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         },
         "terbongkar": {
           "pos": "adjektiva",
@@ -9711,11 +9711,11 @@
         },
         "pemasang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemasangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terpasang": {
           "pos": "adjektiva",
@@ -9746,11 +9746,11 @@
         },
         "pencabut": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pencabutan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tercabut": {
           "pos": "adjektiva",
@@ -9777,11 +9777,11 @@
         },
         "pengikat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengikatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terikat": {
           "pos": "adjektiva",
@@ -9808,11 +9808,11 @@
         },
         "pengorek": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengorekan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9835,11 +9835,11 @@
         },
         "pemahat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemahatan": {
           "pos": "nomina",
-          "pola": "pem-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9862,11 +9862,11 @@
         },
         "penusuk": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penusukan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertusuk": {
           "pos": "adjektiva",
@@ -9893,11 +9893,11 @@
         },
         "pengetuk": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengetukan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terketuk": {
           "pos": "adjektiva",
@@ -9924,11 +9924,11 @@
         },
         "pengolah": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengolahan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -9951,7 +9951,7 @@
         },
         "penjilat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "terjilat": {
           "pos": "adjektiva",
@@ -9994,7 +9994,7 @@
         },
         "pengerjaan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -10046,7 +10046,7 @@
         },
         "penyantap": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "bersantap": {
           "pos": "verba",
@@ -10081,7 +10081,7 @@
         },
         "penyadaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tersadar": {
           "pos": "adjektiva",
@@ -10146,7 +10146,7 @@
         },
         "penyuratan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tersurat": {
           "pos": "adjektiva",
@@ -10276,11 +10276,11 @@
         },
         "penyendok": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyendokan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "sesendok": {
           "pos": "nomina",
@@ -10348,7 +10348,7 @@
         },
         "penelepon": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "perteleponan": {
           "pos": "nomina",
@@ -10495,11 +10495,11 @@
         },
         "pembuang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pembuangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terbuang": {
           "pos": "adjektiva",
@@ -10534,11 +10534,11 @@
         },
         "pengejar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengejaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terkejar": {
           "pos": "adjektiva",
@@ -10565,11 +10565,11 @@
         },
         "penerbang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penerbangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "menerbangi": {
           "pos": "verba",
@@ -10604,11 +10604,11 @@
         },
         "pengetik": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengetikan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -10627,11 +10627,11 @@
         },
         "penghapus": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penghapusan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terhapus": {
           "pos": "adjektiva",
@@ -10658,11 +10658,11 @@
         },
         "pengunduh": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengunduhan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terunduh": {
           "pos": "adjektiva",
@@ -10689,11 +10689,11 @@
         },
         "pengunggah": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pengunggahan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "terunggah": {
           "pos": "adjektiva",
@@ -10716,11 +10716,11 @@
         },
         "pemeriksa": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemeriksaan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "memeriksakan": {
           "pos": "verba",
@@ -10786,11 +10786,11 @@
         },
         "penyusul": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyusulan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tersusul": {
           "pos": "adjektiva",
@@ -10817,11 +10817,11 @@
         },
         "penukar": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penukaran": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "bertukar": {
           "pos": "verba",
@@ -10860,7 +10860,7 @@
         },
         "pemburu": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "perburuan": {
           "pos": "nomina",
@@ -10891,11 +10891,11 @@
         },
         "pemanjat": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "pemanjatan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -10918,11 +10918,11 @@
         },
         "penggulung": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penggulungan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tergulung": {
           "pos": "adjektiva",
@@ -10945,11 +10945,11 @@
         },
         "penyelam": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "penyelaman": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
@@ -10991,7 +10991,7 @@
         },
         "penajaman": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         },
         "tertajam": {
           "pos": "adjektiva",
@@ -11018,7 +11018,7 @@
         },
         "penumpulan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "pe-an"
         }
       }
     },
