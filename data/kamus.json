@@ -11169,7 +11169,7 @@
         },
         "membelakangi": {
           "pos": "verba",
-          "pola": "me-i"
+          "pola": "meN-i"
         },
         "dibelakangi": {
           "pos": "verba",
@@ -11184,7 +11184,7 @@
       "turunan": {
         "membetulkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dibetulkan": {
           "pos": "verba",
@@ -11192,7 +11192,7 @@
         },
         "pembetulan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11224,11 +11224,11 @@
       "turunan": {
         "mencair": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "meN-"
         },
         "mencairkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dicairkan": {
           "pos": "verba",
@@ -11236,7 +11236,7 @@
         },
         "pencairan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11251,7 +11251,7 @@
         },
         "menceritakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "diceritakan": {
           "pos": "verba",
@@ -11259,11 +11259,11 @@
         },
         "pencerita": {
           "pos": "nomina",
-          "pola": "pe-"
+          "pola": "peN-"
         },
         "penceritaan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11284,7 +11284,7 @@
         },
         "pendarahan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11299,7 +11299,7 @@
         },
         "mengedepankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dikedepankan": {
           "pos": "verba",
@@ -11314,7 +11314,7 @@
       "turunan": {
         "menggaji": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "meN-"
         },
         "digaji": {
           "pos": "verba",
@@ -11322,7 +11322,7 @@
         },
         "penggajian": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11333,7 +11333,7 @@
       "turunan": {
         "menggambar": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "meN-"
         },
         "digambar": {
           "pos": "verba",
@@ -11345,7 +11345,7 @@
         },
         "menggambarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "digambarkan": {
           "pos": "verba",
@@ -11353,7 +11353,7 @@
         },
         "penggambaran": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11364,7 +11364,7 @@
       "turunan": {
         "menggampangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         }
       }
     },
@@ -11375,7 +11375,7 @@
       "turunan": {
         "mengganggu": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "meN-"
         },
         "terganggu": {
           "pos": "verba",
@@ -11387,7 +11387,7 @@
         },
         "pengganggu": {
           "pos": "nomina",
-          "pola": "pe-"
+          "pola": "peN-"
         }
       }
     },
@@ -11398,7 +11398,7 @@
       "turunan": {
         "menggemukkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "digemukkan": {
           "pos": "verba",
@@ -11410,7 +11410,7 @@
         },
         "penggemukan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11465,7 +11465,7 @@
         },
         "membelanjakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dibelanjakan": {
           "pos": "verba",
@@ -11473,7 +11473,7 @@
         },
         "pembelanjaan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11484,7 +11484,7 @@
       "turunan": {
         "pembenihan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11499,7 +11499,7 @@
         },
         "membentuk": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "meN-"
         },
         "dibentuk": {
           "pos": "verba",
@@ -11511,11 +11511,11 @@
         },
         "pembentuk": {
           "pos": "nomina",
-          "pola": "pe-"
+          "pola": "peN-"
         },
         "pembentukan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         },
         "terbentuk": {
           "pos": "verba",
@@ -11540,7 +11540,7 @@
         },
         "memberangkatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "diberangkatkan": {
           "pos": "verba",
@@ -11548,7 +11548,7 @@
         },
         "pemberangkatan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11559,7 +11559,7 @@
       "turunan": {
         "memberhentikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "diberhentikan": {
           "pos": "verba",
@@ -11567,7 +11567,7 @@
         },
         "pemberhentian": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11582,7 +11582,7 @@
         },
         "menguntungkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "diuntungkan": {
           "pos": "verba",
@@ -11597,7 +11597,7 @@
       "turunan": {
         "membiasakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dibiasakan": {
           "pos": "verba",
@@ -11613,7 +11613,7 @@
         },
         "pembiasaan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11630,7 +11630,7 @@
       "turunan": {
         "membiru": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "meN-"
         },
         "kebiruan": {
           "pos": "adjektiva",
@@ -11655,7 +11655,7 @@
         },
         "membumbui": {
           "pos": "verba",
-          "pola": "me-i"
+          "pola": "meN-i"
         },
         "dibumbui": {
           "pos": "verba",
@@ -11670,7 +11670,7 @@
       "turunan": {
         "membutuhkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dibutuhkan": {
           "pos": "verba",
@@ -11704,7 +11704,7 @@
       "turunan": {
         "mencerdaskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "kecerdasan": {
           "pos": "nomina",
@@ -11712,7 +11712,7 @@
         },
         "pencerdasan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11723,11 +11723,11 @@
       "turunan": {
         "mencontoh": {
           "pos": "verba",
-          "pola": "me-"
+          "pola": "meN-"
         },
         "mencontohkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dicontohkan": {
           "pos": "verba",
@@ -11773,7 +11773,7 @@
         },
         "mencerminkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "dicerminkan": {
           "pos": "verba",
@@ -11781,7 +11781,7 @@
         },
         "pencerminan": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11809,7 +11809,7 @@
       "turunan": {
         "mencuri": {
           "pos": "verba",
-          "pola": "men-"
+          "pola": "meN-"
         },
         "dicuri": {
           "pos": "verba",
@@ -11821,11 +11821,11 @@
         },
         "pencuri": {
           "pos": "nomina",
-          "pola": "pe-"
+          "pola": "peN-"
         },
         "pencurian": {
           "pos": "nomina",
-          "pola": "pe-an"
+          "pola": "peN-an"
         }
       }
     },
@@ -11846,7 +11846,7 @@
         },
         "mendamaikan": {
           "pos": "verba",
-          "pola": "men-kan"
+          "pola": "meN-kan"
         },
         "didamaikan": {
           "pos": "verba",
@@ -11854,7 +11854,7 @@
         },
         "pendamai": {
           "pos": "nomina",
-          "pola": "pe-"
+          "pola": "peN-"
         },
         "perdamaian": {
           "pos": "nomina",
@@ -11873,7 +11873,7 @@
         },
         "mendandani": {
           "pos": "verba",
-          "pola": "me-i"
+          "pola": "meN-i"
         },
         "didandani": {
           "pos": "verba",
@@ -11896,7 +11896,7 @@
         },
         "mendiamkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "didiamkan": {
           "pos": "verba",
@@ -11923,7 +11923,7 @@
         },
         "mendoakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "meN-kan"
         },
         "didoakan": {
           "pos": "verba",
