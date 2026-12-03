@@ -11941,6 +11941,306 @@
           "pola": "ke-an"
         }
       }
+    },
+    {
+      "lemma": "abad",
+      "pos": "nomina",
+      "makna": "Masa seratus tahun.",
+      "turunan": {}
+    },
+    {
+      "lemma": "abadi",
+      "pos": "adjektiva",
+      "makna": "Berlangsung sangat lama dan tidak berakhir.",
+      "turunan": {}
+    },
+    {
+      "lemma": "abu",
+      "pos": "nomina",
+      "makna": "Sisa pembakaran berupa serbuk halus.",
+      "turunan": {}
+    },
+    {
+      "lemma": "acara",
+      "pos": "nomina",
+      "makna": "Kegiatan atau rangkaian kegiatan yang direncanakan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "adat",
+      "pos": "nomina",
+      "makna": "Aturan atau kebiasaan yang diwariskan dalam masyarakat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "adil",
+      "pos": "adjektiva",
+      "makna": "Tidak berat sebelah dan memperlakukan pihak secara layak.",
+      "turunan": {}
+    },
+    {
+      "lemma": "agama",
+      "pos": "nomina",
+      "makna": "Sistem kepercayaan dan peribadatan kepada Tuhan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "agung",
+      "pos": "adjektiva",
+      "makna": "Besar dan mulia.",
+      "turunan": {}
+    },
+    {
+      "lemma": "akar",
+      "pos": "nomina",
+      "makna": "Bagian tumbuhan yang biasanya tumbuh di dalam tanah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "akibat",
+      "pos": "nomina",
+      "makna": "Hasil atau dampak dari suatu tindakan atau peristiwa.",
+      "turunan": {}
+    },
+    {
+      "lemma": "aktif",
+      "pos": "adjektiva",
+      "makna": "Giat melakukan kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "alam",
+      "pos": "nomina",
+      "makna": "Segala sesuatu yang ada di sekitar manusia dan makhluk hidup.",
+      "turunan": {}
+    },
+    {
+      "lemma": "alamat",
+      "pos": "nomina",
+      "makna": "Keterangan tempat untuk menemukan seseorang atau sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ambisi",
+      "pos": "nomina",
+      "makna": "Keinginan kuat untuk mencapai sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ampun",
+      "pos": "nomina",
+      "makna": "Penghapusan hukuman atau kesalahan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ancam",
+      "pos": "verba",
+      "makna": "Menyatakan niat untuk mencelakakan atau merugikan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "aneh",
+      "pos": "adjektiva",
+      "makna": "Tidak biasa atau terasa ganjil.",
+      "turunan": {}
+    },
+    {
+      "lemma": "anggota",
+      "pos": "nomina",
+      "makna": "Orang atau bagian yang tergabung dalam suatu kelompok.",
+      "turunan": {}
+    },
+    {
+      "lemma": "angkut",
+      "pos": "verba",
+      "makna": "Membawa sesuatu dari satu tempat ke tempat lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "anjing",
+      "pos": "nomina",
+      "makna": "Mamalia berkaki empat yang umum dipelihara manusia.",
+      "turunan": {}
+    },
+    {
+      "lemma": "antre",
+      "pos": "verba",
+      "makna": "Menunggu giliran secara berurutan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "apung",
+      "pos": "verba",
+      "makna": "Berada di permukaan air atau cairan tanpa tenggelam.",
+      "turunan": {}
+    },
+    {
+      "lemma": "arah",
+      "pos": "nomina",
+      "makna": "Tujuan atau sisi yang menjadi orientasi gerak.",
+      "turunan": {}
+    },
+    {
+      "lemma": "arus",
+      "pos": "nomina",
+      "makna": "Gerakan mengalir dari air, udara, atau listrik.",
+      "turunan": {}
+    },
+    {
+      "lemma": "asah",
+      "pos": "verba",
+      "makna": "Menggosok sesuatu agar menjadi tajam atau halus.",
+      "turunan": {}
+    },
+    {
+      "lemma": "asli",
+      "pos": "adjektiva",
+      "makna": "Berasal dari sumber sebenarnya dan bukan tiruan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "asuh",
+      "pos": "verba",
+      "makna": "Merawat dan membimbing seseorang, terutama anak.",
+      "turunan": {}
+    },
+    {
+      "lemma": "atap",
+      "pos": "nomina",
+      "makna": "Bagian penutup paling atas pada bangunan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "awas",
+      "pos": "interjeksi",
+      "makna": "Seruan untuk mengingatkan agar berhati-hati.",
+      "turunan": {}
+    },
+    {
+      "lemma": "awet",
+      "pos": "adjektiva",
+      "makna": "Tahan lama dan tidak mudah rusak.",
+      "turunan": {}
+    },
+    {
+      "lemma": "badai",
+      "pos": "nomina",
+      "makna": "Cuaca buruk dengan angin sangat kencang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bahaya",
+      "pos": "nomina",
+      "makna": "Keadaan yang dapat menimbulkan celaka atau kerugian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bahu",
+      "pos": "nomina",
+      "makna": "Bagian tubuh yang menghubungkan lengan dengan badan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bakteri",
+      "pos": "nomina",
+      "makna": "Mikroorganisme bersel satu yang tidak memiliki inti sejati.",
+      "turunan": {}
+    },
+    {
+      "lemma": "balas",
+      "pos": "verba",
+      "makna": "Memberi tanggapan atau melakukan sesuatu sebagai jawaban.",
+      "turunan": {}
+    },
+    {
+      "lemma": "balik",
+      "pos": "verba",
+      "makna": "Berubah arah atau kembali ke posisi semula.",
+      "turunan": {}
+    },
+    {
+      "lemma": "banding",
+      "pos": "nomina",
+      "makna": "Perbandingan atau upaya meminta pemeriksaan ulang atas keputusan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bangga",
+      "pos": "adjektiva",
+      "makna": "Merasa senang dan hormat atas sesuatu yang dianggap baik.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bantah",
+      "pos": "verba",
+      "makna": "Menyatakan tidak setuju terhadap suatu pernyataan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "barat",
+      "pos": "nomina",
+      "makna": "Arah mata angin yang berlawanan dengan timur.",
+      "turunan": {}
+    },
+    {
+      "lemma": "baris",
+      "pos": "nomina",
+      "makna": "Susunan benda atau orang yang berjajar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "batang",
+      "pos": "nomina",
+      "makna": "Bagian utama tumbuhan yang menopang cabang dan daun.",
+      "turunan": {}
+    },
+    {
+      "lemma": "batas",
+      "pos": "nomina",
+      "makna": "Garis atau titik yang menjadi pemisah atau penentu akhir.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bayang",
+      "pos": "nomina",
+      "makna": "Bentuk gelap yang tampak akibat cahaya terhalang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bebas",
+      "pos": "adjektiva",
+      "makna": "Tidak terikat atau tidak berada dalam kekuasaan pihak lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "berani",
+      "pos": "adjektiva",
+      "makna": "Memiliki keberanian untuk menghadapi bahaya atau kesulitan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "biaya",
+      "pos": "nomina",
+      "makna": "Uang atau pengeluaran yang diperlukan untuk suatu keperluan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bening",
+      "pos": "adjektiva",
+      "makna": "Jernih dan dapat ditembus cahaya dengan jelas.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bengkok",
+      "pos": "adjektiva",
+      "makna": "Tidak lurus atau melengkung dari bentuk semestinya.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bensin",
+      "pos": "nomina",
+      "makna": "Bahan bakar cair yang digunakan pada mesin tertentu.",
+      "turunan": {}
     }
   ]
 }
