@@ -223,5 +223,5 @@ Catatan ini merupakan rancangan untuk dipertimbangkan pada tahap integrasi GRU n
 - [x] Parser memisahkan preposisi yang ditulis menempel pada nomina hanya jika kedua bagian sudah terdaftar di kamus; tidak menambah lemma baru.
 - [x] Semantic Interpreter menargetkan verba pelengkap pada pertanyaan objek modal, misalnya "Kamu mau makan apa?", dan tetap menyimpan verba modal secara terpisah.
 - [x] Tambahkan pengujian Parser, Semantic Interpreter, dan pipeline untuk "aku tidur dirumah", "dimana aku tidur?", serta pertanyaan objek pada konstruksi modal.
-- [ ] Verifikasi seluruh pengujian dan evaluasi melalui GitHub Actions.
+- [x] Verifikasi seluruh pengujian dan evaluasi melalui GitHub Actions (run 47230650227 berhasil).
 - [ ] Verifikasi ulang rangkaian percakapan melalui terminal setelah perubahan tersedia di perangkat pengguna.
