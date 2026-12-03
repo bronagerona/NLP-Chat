@@ -69,6 +69,7 @@ Urutan berikut menunjukkan urutan kerja teknis di dalam satu tahap: matrix diran
 - [x] Untuk pernyataan, sediakan arah berbagi satu atau beberapa fakta persona yang eksplisit, lengkap, terkait predikat ujaran, dan tidak saling bertentangan; fakta duplikat disatukan dan konflik polaritas meniadakan kandidat.
 - [x] Pisahkan keputusan tentang isi respons dari proses mengungkapkannya dalam bahasa.
 - [x] Klasifikasikan tujuan percakapan per giliran dan nilai peran kandidat berdasarkan kecocokannya dengan tujuan tersebut; simpan tujuan serta peran terpilih pada metadata rencana respons.
+- [x] Gunakan identitas peserta dan provenance fakta persona untuk menjawab pertanyaan yang secara eksplisit ditujukan kepada Joni, tanpa mengubah bentuk fakta sumber.
 - [ ] Pastikan Answer Tool dapat menjawab pertanyaan, menanggapi pernyataan, merespons permintaan, memberi reaksi, dan melanjutkan percakapan.
 - [ ] Kembangkan pembentukan respons alami berdasarkan arah dan isi yang telah dipilih.
 - [ ] Pastikan variasi respons tidak menciptakan fakta baru atau mengubah makna.
