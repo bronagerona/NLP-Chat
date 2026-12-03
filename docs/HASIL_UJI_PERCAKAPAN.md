@@ -1474,3 +1474,7 @@ Parser diperluas untuk menerima objek setelah pelengkap verbal transitif pada ko
 ### Koreksi realisasi urutan unsur
 
 CI awal menemukan satu regresi pada Answer Tool: frame semantik sudah menyimpan pelengkap verbal dan objek secara terpisah, tetapi realisasi mengurutkan objek sebelum pelengkap. Akibatnya terbentuk `Aku ingin sesuatu menyampaikan.` Perbaikan dilakukan pada Answer Tool agar ketika terdapat pelengkap verbal, urutannya menjadi predikat + pelengkap + objek. Ini mempertahankan urutan sintaksis pola `S-P-Pel-O`. Tes runtime tetap memeriksa keluaran `Aku ingin menyampaikan sesuatu.`.
+
+
+**CI:** Workflow #1679 pada commit kode `6dd05dfa3d0319a649075806d982d3f0cccadcea` berhasil. Validasi kamus, seluruh unit test (516 tes), dan evaluasi Answer Tool lulus.  
+**Uji interaktif:** Menunggu pengujian ulang pengguna di Termux.
