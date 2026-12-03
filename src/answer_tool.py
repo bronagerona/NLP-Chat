@@ -153,6 +153,74 @@ def _evidence(fact):
     }
 
 
+def _cocok_setelah(frame, fact, facts):
+    """Pilih kejadian yang tepat sesudah fakta acuan dalam rangkaian yang sama."""
+    batasan = frame.get("batasan_temporal")
+    if not isinstance(batasan, Mapping):
+        return True
+    if batasan.get("relasi") != "setelah":
+        return False
+
+    acuan = _predicate_terms(batasan.get("acuan"))
+    event = fact.get("event")
+    provenance = fact.get("provenance")
+    if (
+        not acuan
+        or not isinstance(event, Mapping)
+        or event.get("relation_to_previous") != "urutan_waktu"
+        or not isinstance(event.get("sequence"), int)
+        or event["sequence"] < 2
+        or not isinstance(provenance, Mapping)
+    ):
+        return False
+
+    giliran = provenance.get("turn")
+    proposition = _fact_proposition(fact)
+    subjek = (
+        proposition.get("subject", proposition.get("pelaku"))
+        if isinstance(proposition, Mapping) else None
+    )
+    participant = subjek.get("participant_id") if isinstance(subjek, Mapping) else None
+    subjek_terms = _terms(subjek)
+
+    for kandidat in facts:
+        if not isinstance(kandidat, Mapping):
+            continue
+        kandidat_event = kandidat.get("event")
+        kandidat_provenance = kandidat.get("provenance")
+        kandidat_proposition = _fact_proposition(kandidat)
+        if (
+            not isinstance(kandidat_event, Mapping)
+            or not isinstance(kandidat_provenance, Mapping)
+            or not isinstance(kandidat_proposition, Mapping)
+            or kandidat_event.get("sequence") != event["sequence"] - 1
+            or kandidat_provenance.get("turn") != giliran
+        ):
+            continue
+
+        predikat_acuan = _predicate_terms(
+            kandidat_proposition.get("predicate", kandidat_proposition.get("predikat"))
+        )
+        if predikat_acuan != acuan:
+            continue
+
+        subjek_acuan = kandidat_proposition.get(
+            "subject", kandidat_proposition.get("pelaku")
+        )
+        participant_acuan = (
+            subjek_acuan.get("participant_id")
+            if isinstance(subjek_acuan, Mapping) else None
+        )
+        terms_acuan = _terms(subjek_acuan)
+        if participant or participant_acuan:
+            if participant and participant == participant_acuan:
+                return True
+        elif subjek_terms and subjek_terms == terms_acuan:
+            return True
+
+    return False
+
+
 def bentuk_jawaban(snapshot):
     """Bentuk proposisi jawaban tanpa menghasilkan ujaran atau menebak fakta.
 
@@ -227,6 +295,8 @@ def bentuk_jawaban(snapshot):
         if not fact.get("fact_id") or not fact.get("provenance"):
             continue
         if not _matches(frame, fact):
+            continue
+        if not _cocok_setelah(frame, fact, facts):
             continue
         value = _fact_value(_fact_proposition(fact), relation)
         if value is not None:
