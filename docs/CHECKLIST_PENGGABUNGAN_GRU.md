@@ -43,17 +43,50 @@ GRU merupakan komponen pendukung yang dipanggil oleh Answer Tool. GRU tidak menj
 
 ## Tahap 1 — Audit kesiapan dan kontrak integrasi
 
-- [ ] Periksa titik masuk pipeline chatbot dan urutan pemanggilan modul aktual di branch utama.
-- [ ] Periksa antarmuka Answer Tool serta bentuk frame semantik dan konteks yang tersedia dari Semantic Interpreter dan Dialog Manager.
-- [ ] Petakan bagian Answer Tool yang saat ini merencanakan isi respons dan bagian yang membentuk realisasi bahasa.
-- [ ] Tetapkan kontrak internal agar Answer Tool dapat meminta bantuan realisasi bahasa dari GRU tanpa menyerahkan kendali jawaban kepada GRU.
-- [ ] Pastikan jalur integrasi tidak memanggil Morphological Analyzer yang telah dipensiunkan.
-- [ ] Catat artefak GRU yang dibutuhkan: checkpoint Epoch 2, berkas SentencePiece model, ukuran vocabulary, special token ID, serta konfigurasi embedding, hidden size, layer, dan dropout.
+- [x] Periksa titik masuk pipeline chatbot dan urutan pemanggilan modul aktual di branch utama.
+- [x] Periksa antarmuka Answer Tool serta bentuk frame semantik dan konteks yang tersedia dari Semantic Interpreter dan Dialog Manager.
+- [x] Petakan bagian Answer Tool yang saat ini merencanakan isi respons dan bagian yang membentuk realisasi bahasa.
+- [x] Tetapkan kontrak internal agar Answer Tool dapat meminta bantuan realisasi bahasa dari GRU tanpa menyerahkan kendali jawaban kepada GRU.
+- [x] Pastikan jalur integrasi tidak memanggil Morphological Analyzer yang telah dipensiunkan.
+- [x] Catat artefak GRU yang dibutuhkan: checkpoint Epoch 2, berkas SentencePiece model, ukuran vocabulary, special token ID, serta konfigurasi embedding, hidden size, layer, dan dropout.
 - [ ] Pastikan checkpoint dan tokenizer dapat dimuat bersama tanpa ketidaksesuaian ukuran vocabulary atau ID token.
 - [ ] Tetapkan lokasi artefak eksternal dan cara konfigurasi path tanpa menyimpan bobot model di repository.
-- [ ] Dokumentasikan kontrak masukan/keluaran Answer Tool dan GRU, termasuk informasi yang boleh dan tidak boleh diubah GRU.
+- [x] Dokumentasikan kontrak masukan/keluaran Answer Tool dan GRU, termasuk informasi yang boleh dan tidak boleh diubah GRU.
 
-**Kriteria selesai:** tanggung jawab Answer Tool dan GRU, titik integrasi, kontrak data, artefak model, tokenizer, serta batas perubahan telah diketahui dan terdokumentasi. Belum ada perubahan perilaku chatbot pada tahap audit ini.
+**Kriteria selesai:** tanggung jawab Answer Tool dan GRU, titik integrasi, kontrak data, artefak model, tokenizer, konfigurasi pemuatan, dan batas perubahan telah diketahui serta terdokumentasi. Belum ada perubahan perilaku chatbot pada tahap audit ini.
+
+### Hasil audit Tahap 1 — 4 Desember 2026
+
+**Temuan runtime aktual**
+
+1. Titik masuk sesi terminal adalah `src/chat_interface.py`, yang membuat `Chatbot` dan memanggil `Chatbot.kirim()`.
+2. Orkestrasi berada di `src/chatbot.py`. Urutan aktualnya: Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → penyusunan snapshot → `hasilkan_respons()` pada Answer Tool.
+3. Parser menjalankan tokenisasi, normalisasi, pencocokan lemma/turunan yang terdaftar di kamus, lalu parsing. Pengenalan turunan dilakukan melalui indeks turunan dari `data/kamus.json`; ini bukan pemanggilan Morphological Analyzer terpisah.
+4. Dialog Manager memperkaya frame dengan resolusi rujukan, konteks, fakta percakapan, dan provenance. Dialog Manager tidak membentuk kalimat balasan.
+5. Answer Tool sudah menjadi satu pintu pembentukan respons. Saat ini ia memiliki dua jalur utama: pertanyaan informasi menggunakan `bentuk_jawaban()` dan `realisasikan_proposisi()`; ujaran lain menggunakan `bentuk_respons()` dan realisasi berbasis frame/konteks.
+6. Realisasi saat ini masih berupa penyusunan frasa dari frame semantik. Variasi yang tersedia baru `variasi_realisasi=0/1`, bukan matriks relevansi atau pemilihan probabilistik.
+7. Belum ditemukan modul Morphological Analyzer dalam daftar berkas `src/`, dan rantai import runtime yang diperiksa tidak memanggil modul tersebut. Nama field seperti `status_morfologi` pada hasil Parser adalah metadata pengenalan bentuk kata, bukan bukti adanya analyzer terpisah.
+8. Ada ketidaksesuaian dokumentasi yang perlu dicatat: `docs/SPEC_ANSWER_TOOL_V2.md` masih menggambarkan Morphological Analyzer pada alur runtime, sedangkan kode runtime saat ini tidak memanggilnya. Spesifikasi itu belum diubah dalam tahap ini.
+
+**Kontrak integrasi konseptual Answer Tool–GRU**
+
+| Bagian | Pemilik | Kontrak |
+|---|---|---|
+| Rencana respons | Answer Tool | Menentukan tujuan giliran, isi inti yang hendak disampaikan, fakta/evidence yang boleh dipakai, konteks relevan, dan batas semantik. |
+| Pemilihan arah respons | Answer Tool | Menilai relevansi dan memilih arah respons yang layak. Matriks/probabilitas terkendali hanya bekerja di antara pilihan yang sudah lolos batas semantik. |
+| Masukan GRU | Answer Tool → GRU | Mengirim rencana dan bahan realisasi yang telah dipilih. GRU tidak diberi wewenang untuk menetapkan fakta atau mengubah maksud. |
+| Keluaran GRU | GRU → Answer Tool | Mengembalikan kandidat teks dan status generasi. Kandidat bukan jawaban final dan belum boleh langsung ditampilkan. |
+| Pemeriksaan dan keputusan akhir | Answer Tool | Memeriksa kesetiaan kandidat terhadap rencana, fakta, polaritas, peserta, objek, dan konteks; menerima, menolak, merealisasikan secara internal, atau abstain/klarifikasi. |
+
+Kontrak ini masih berupa batas tanggung jawab dan aliran data tingkat desain. Bentuk payload/serialisasi yang persis belum ditetapkan karena kemampuan checkpoint GRU dalam menerima representasi konteks belum diuji.
+
+**Kesiapan artefak**
+
+- Repository saat ini tidak memuat checkpoint GRU, berkas SentencePiece, maupun konfigurasi pelatihan GRU yang dapat diperiksa. Karena artefak memang direncanakan berada di luar repository, hal ini tidak dianggap sebagai kesalahan repository.
+- Keberadaan, lokasi, dan pasangan checkpoint Epoch 2 dengan tokenizer belum dapat diverifikasi dari repository. Kecocokan ukuran vocabulary, special token ID, embedding, hidden size, jumlah layer, dan dropout belum dapat diuji.
+- Lokasi eksternal dan mekanisme konfigurasi path belum ditentukan dalam kode. Tidak ada loader GRU atau kontrak pemuatan yang sudah terimplementasi.
+
+**Status Tahap 1:** audit struktur runtime dan pembagian tanggung jawab telah dilakukan; rancangan kontrak tingkat desain telah dicatat. Tahap 1 **belum ditutup** sampai artefak GRU beserta tokenizer dapat diidentifikasi dan dicocokkan, serta lokasi dan konfigurasi pemuatannya ditetapkan. Belum ada kode program atau perilaku chatbot yang diubah.
 
 ## Tahap 2 — Pemuat model dan modul penghubung GRU
 
