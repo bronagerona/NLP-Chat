@@ -349,3 +349,28 @@ Perubahan data pada rangkaian commit:
 - Audit ini tidak menambah lemma inti dan tidak mengubah makna lemma inti.
 - Validasi dilakukan langsung; GitHub Actions tidak dijalankan karena tidak diperlukan untuk audit data.
 
+
+
+## Audit bentuk permukaan untuk runtime tanpa Analyzer — 3 Desember 2026
+
+CI setelah pemutusan Analyzer dari runtime menemukan lima bentuk permukaan yang dipakai oleh regression test tetapi belum tercatat secara eksplisit pada peta turunan. Kelima bentuk ditambahkan pada lemma yang sudah ada, tanpa menambah lemma inti:
+
+- `baca` → `membaca` (POS `verba`, pola `me-`).
+- `hubung` → `menghubungi` (POS `verba`, pola `me-i`).
+- `dapat` → `mendapat` (POS `verba`, pola `me-`).
+- `jemput` → `menjemputku` (POS `verba`, pola `me-ku`).
+- `main` → `mempermainkan` (POS `verba`, pola `memper-kan`).
+
+Pola `me-ku` menyatakan bentuk prefiks verbal yang diikuti enklitik `-ku`; bentuk permukaannya dicatat utuh agar Parser runtime cukup melakukan pencocokan kamus langsung. Tidak ada pemotongan atau tebakan imbuhan di runtime.
+
+### Validasi data setelah penambahan
+
+- 551 lemma inti; jumlah tidak berubah.
+- 448 lemma memiliki turunan; 103 belum memiliki turunan.
+- 1.837 bentuk turunan (bertambah lima).
+- 48 jenis label pola internal.
+- Tidak ada duplikasi lemma/bentuk turunan, benturan lemma-turunan, atau metadata POS/pola yang kosong.
+
+Analyzer tetap berada di luar runtime percakapan. Penyesuaian pada modul Analyzer hanya menjaga fungsi diagnostik mandiri dan pengujian kompatibilitas; Parser percakapan tidak memanggilnya.
+
+**Status CI:** Perbaikan bentuk kamus dan regresi sudah dikirim. Satu run awal setelah penambahan masih menemukan klasifikasi klitik pada Analyzer diagnostik; klasifikasi tersebut kemudian diperbaiki. Hasil CI untuk commit terakhir masih menunggu verifikasi.
