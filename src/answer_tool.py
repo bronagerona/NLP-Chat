@@ -919,6 +919,34 @@ def bentuk_respons(
 
 
 
+def _frame_dari_proposisi_fakta(proposition):
+    """Bangun frame pernyataan hanya dari struktur fakta yang lengkap."""
+    if not isinstance(proposition, Mapping):
+        return None
+    pelaku = proposition.get("subject", proposition.get("pelaku"))
+    predikat = proposition.get("predicate", proposition.get("predikat"))
+    if not isinstance(pelaku, Mapping) or not isinstance(predikat, Mapping):
+        return None
+    adjuncts = proposition.get("adjuncts", [])
+    keterangan = []
+    if isinstance(adjuncts, list):
+        for adjunct in adjuncts:
+            if not isinstance(adjunct, Mapping):
+                continue
+            nilai = adjunct.get("value", adjunct.get("nilai"))
+            if isinstance(nilai, Mapping):
+                keterangan.append(deepcopy(dict(nilai)))
+    return {
+        "jenis": "pernyataan",
+        "pelaku": deepcopy(dict(pelaku)),
+        "predikat": deepcopy(dict(predikat)),
+        "objek": deepcopy(proposition.get("object", proposition.get("objek"))),
+        "pelengkap": deepcopy(proposition.get("complement", proposition.get("pelengkap"))),
+        "keterangan": keterangan,
+        "suara": proposition.get("voice", proposition.get("suara")),
+    }
+
+
 def _buat_kandidat_respons(
     snapshot, hasil_intent, hasil_semantik, hasil_dialog, hasil_jawaban=None
 ):
@@ -952,7 +980,7 @@ def _buat_kandidat_respons(
         if isinstance(hasil_jawaban, Mapping) and hasil_jawaban.get("status") == "jawaban_lengkap":
             dimensi = dict(dimensi_dasar)
             dimensi.update({"kesesuaian_ujaran": 1.0, "dukungan_fakta": 1.0})
-            return [{
+            kandidat = [{
                 "arah": "jawab_dengan_fakta",
                 "aksi": "realisasikan_proposisi",
                 "isi": deepcopy(hasil_jawaban.get("proposition")),
@@ -962,6 +990,42 @@ def _buat_kandidat_respons(
                 "pelanggaran": [],
                 "dimensi": dimensi,
             }]
+            # Arah kedua hanya dibuat jika bukti jawaban juga memuat proposisi
+            # lengkap yang dapat disampaikan sebagai pernyataan kontekstual.
+            evidence_ids = {
+                item.get("fact_id")
+                for item in hasil_jawaban.get("evidence", [])
+                if isinstance(item, Mapping) and item.get("fact_id")
+            }
+            facts = snapshot.get("available_facts", [])
+            if isinstance(facts, list):
+                for fact in facts:
+                    if not isinstance(fact, Mapping) or fact.get("fact_id") not in evidence_ids:
+                        continue
+                    frame_kontekstual = _frame_dari_proposisi_fakta(
+                        _fact_proposition(fact)
+                    )
+                    if frame_kontekstual is None:
+                        continue
+                    dimensi_kontekstual = dict(dimensi_dasar)
+                    dimensi_kontekstual.update({
+                        "kesesuaian_ujaran": 0.85,
+                        "dukungan_fakta": 1.0,
+                        "kesinambungan_topik": 0.95,
+                        "tujuan_giliran": 0.7,
+                    })
+                    kandidat.append({
+                        "arah": "jawab_dengan_proposisi_kontekstual",
+                        "aksi": "realisasikan_proposisi_kontekstual",
+                        "isi": deepcopy(frame_kontekstual),
+                        "bukti": [_evidence(fact)],
+                        "persona": deepcopy(persona),
+                        "layak": True,
+                        "pelanggaran": [],
+                        "dimensi": dimensi_kontekstual,
+                    })
+                    break
+            return kandidat
         dimensi = dict(dimensi_dasar)
         dimensi.update({
             "kesesuaian_ujaran": 1.0,
@@ -1034,6 +1098,17 @@ def _realisasikan_rencana_respons(
     aksi = rencana.get("aksi")
     if aksi == "realisasikan_proposisi":
         return realisasikan_proposisi(jawaban)
+    if aksi == "realisasikan_proposisi_kontekstual":
+        frame = rencana.get("isi")
+        teks = _bentuk_isi(frame)
+        if teks is not None:
+            return {
+                "status": "dihasilkan",
+                "intent": hasil_intent.get("intent"),
+                "fungsi_ujaran": _fungsi_ujaran(frame),
+                "respons": teks,
+                "alasan": "Proposisi utuh direalisasikan dari fakta pendukung yang sama.",
+            }
 
     respons = bentuk_respons(
         hasil_intent, hasil_semantik, hasil_dialog,
