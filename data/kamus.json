@@ -15260,6 +15260,306 @@
           "pola": "di-i"
         }
       }
+    },
+    {
+      "lemma": "fajar",
+      "pos": "nomina",
+      "makna": "Waktu ketika matahari mulai terbit; keadaan menjelang pagi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fakir",
+      "pos": "nomina",
+      "makna": "Orang yang sangat kekurangan atau tidak memiliki harta.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fanatik",
+      "pos": "adjektiva",
+      "makna": "Memiliki keyakinan atau kesukaan yang sangat kuat hingga sulit menerima pandangan lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fantasi",
+      "pos": "nomina",
+      "makna": "Khayalan atau gambaran yang dibentuk oleh pikiran.",
+      "turunan": {}
+    },
+    {
+      "lemma": "farmasi",
+      "pos": "nomina",
+      "makna": "Bidang ilmu dan kegiatan yang berkaitan dengan obat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "favorit",
+      "pos": "nomina",
+      "makna": "Orang atau benda yang paling disukai.",
+      "turunan": {}
+    },
+    {
+      "lemma": "februari",
+      "pos": "nomina",
+      "makna": "Bulan kedua dalam kalender Masehi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "feminin",
+      "pos": "adjektiva",
+      "makna": "Memiliki sifat atau ciri yang dianggap khas perempuan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fenomena",
+      "pos": "nomina",
+      "makna": "Peristiwa atau keadaan yang dapat diamati.",
+      "turunan": {}
+    },
+    {
+      "lemma": "feri",
+      "pos": "nomina",
+      "makna": "Kapal yang mengangkut penumpang atau kendaraan menyeberangi perairan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "festival",
+      "pos": "nomina",
+      "makna": "Perayaan atau acara khusus yang diselenggarakan untuk hiburan atau penghargaan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fiksi",
+      "pos": "nomina",
+      "makna": "Cerita rekaan yang berasal dari imajinasi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "figur",
+      "pos": "nomina",
+      "makna": "Sosok atau tokoh yang dikenal dalam suatu bidang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "film",
+      "pos": "nomina",
+      "makna": "Karya gambar bergerak yang menyampaikan cerita atau informasi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "filter",
+      "pos": "nomina",
+      "makna": "Alat atau bahan untuk menyaring sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fisik",
+      "pos": "nomina",
+      "makna": "Keadaan atau bentuk tubuh seseorang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fitnah",
+      "pos": "nomina",
+      "makna": "Tuduhan atau perkataan bohong yang merugikan orang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fitur",
+      "pos": "nomina",
+      "makna": "Bagian atau fungsi khusus yang dimiliki suatu benda atau layanan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fleksibel",
+      "pos": "adjektiva",
+      "makna": "Mudah menyesuaikan diri atau dapat diubah sesuai kebutuhan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fokus",
+      "pos": "nomina",
+      "makna": "Pusat perhatian atau titik utama.",
+      "turunan": {}
+    },
+    {
+      "lemma": "formal",
+      "pos": "adjektiva",
+      "makna": "Sesuai dengan aturan atau tata cara resmi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "format",
+      "pos": "nomina",
+      "makna": "Bentuk atau susunan penyajian suatu informasi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "forum",
+      "pos": "nomina",
+      "makna": "Tempat atau wadah untuk membahas suatu persoalan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "foto",
+      "pos": "nomina",
+      "makna": "Gambar yang dihasilkan dengan kamera.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fotografi",
+      "pos": "nomina",
+      "makna": "Kegiatan atau seni menghasilkan gambar dengan kamera.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fraksi",
+      "pos": "nomina",
+      "makna": "Kelompok anggota dalam lembaga perwakilan atau bagian dari suatu keseluruhan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "frekuensi",
+      "pos": "nomina",
+      "makna": "Jumlah kejadian atau getaran dalam selang waktu tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "frustrasi",
+      "pos": "nomina",
+      "makna": "Keadaan kecewa atau tertekan karena keinginan terhalang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fungsi",
+      "pos": "nomina",
+      "makna": "Kegunaan atau tugas suatu benda atau bagian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fundamental",
+      "pos": "adjektiva",
+      "makna": "Bersifat mendasar dan menjadi landasan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "furnitur",
+      "pos": "nomina",
+      "makna": "Perabot yang digunakan untuk melengkapi ruangan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gairah",
+      "pos": "nomina",
+      "makna": "Semangat atau keinginan kuat untuk melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "galak",
+      "pos": "adjektiva",
+      "makna": "Mudah marah atau bersikap keras terhadap orang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "galeri",
+      "pos": "nomina",
+      "makna": "Tempat untuk memamerkan karya seni atau benda tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ganjil",
+      "pos": "adjektiva",
+      "makna": "Tidak genap; terasa aneh atau tidak biasa.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ganteng",
+      "pos": "adjektiva",
+      "makna": "Berpenampilan menarik, biasanya untuk laki-laki.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gantung",
+      "pos": "verba",
+      "makna": "Menyangkutkan sesuatu pada tempat yang lebih tinggi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "garis",
+      "pos": "nomina",
+      "makna": "Coretan memanjang atau batas yang memisahkan dua bagian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gas",
+      "pos": "nomina",
+      "makna": "Zat yang bentuk dan volumenya mengikuti ruang tempatnya berada.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gatal",
+      "pos": "adjektiva",
+      "makna": "Menimbulkan rasa ingin menggaruk pada kulit.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gaul",
+      "pos": "verba",
+      "makna": "Bergaul atau menjalin hubungan dengan orang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gelar",
+      "pos": "nomina",
+      "makna": "Sebutan atau pangkat yang diberikan karena kedudukan atau pencapaian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "garasi",
+      "pos": "nomina",
+      "makna": "Bangunan atau ruang untuk menyimpan kendaraan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gelang",
+      "pos": "nomina",
+      "makna": "Perhiasan berbentuk lingkaran yang dikenakan pada pergelangan tangan atau kaki.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gemar",
+      "pos": "adjektiva",
+      "makna": "Suka atau senang melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gempa",
+      "pos": "nomina",
+      "makna": "Getaran atau guncangan pada permukaan bumi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "genap",
+      "pos": "adjektiva",
+      "makna": "Bilangan yang habis dibagi dua tanpa sisa.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gengsi",
+      "pos": "nomina",
+      "makna": "Harga diri atau kehormatan yang berkaitan dengan pandangan orang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gerak",
+      "pos": "nomina",
+      "makna": "Perubahan posisi atau keadaan dari suatu tempat ke tempat lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gerimis",
+      "pos": "nomina",
+      "makna": "Hujan yang turun sangat kecil dan ringan.",
+      "turunan": {}
     }
   ]
 }
