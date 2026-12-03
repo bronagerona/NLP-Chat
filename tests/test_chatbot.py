@@ -50,6 +50,15 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(bot.kamus, {"aku": "pronomina"})
         self.assertEqual(bot.kamus.turunan, {})
 
+
+    def test_persona_runtime_joni_dibawa_ke_snapshot_dan_rencana(self):
+        bot = Chatbot()
+        hasil = bot.kirim("Aku makan nasi.")
+        self.assertEqual(bot.persona, {"nama": "Joni", "peran": "Jagoan Parser"})
+        self.assertEqual(hasil["persona"]["nama"], "Joni")
+        self.assertEqual(hasil["persona"]["peran"], "Jagoan Parser")
+        self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
+
     def test_runtime_mengenali_turunan_langsung_dari_kamus_tanpa_analyzer(self):
         hasil = Chatbot().kirim("Aku menyanyikan lagu.")
         self.assertEqual(hasil["parser"], "cocok")
