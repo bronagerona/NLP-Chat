@@ -1233,7 +1233,8 @@ def _buat_kandidat_respons(
             "dimensi": dimensi,
         }]
         # Pernyataan dapat ditanggapi dengan fakta persona hanya bila fakta
-        # eksternal secara eksplisit menunjuk Joni dan membahas predikat sama.
+        # eksternal secara eksplisit menunjuk Joni dan berbagi unsur topik
+        # pada predikat, objek, pelengkap, atau keterangan.
         if makna.get("jenis") == "pernyataan" and isinstance(persona, Mapping):
             nama_persona = str(persona.get("nama", "")).casefold()
             topik_pengguna = _topik_frame(makna)
