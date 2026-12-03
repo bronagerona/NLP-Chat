@@ -227,7 +227,8 @@ class MorphologicalAnalyzerTests(unittest.TestCase):
     def test_konfiks_ke_an(self):
         hasil = analisis_token_morfologi("kebaikan", self.kamus)
         self.assertEqual(hasil["lemma"], "baik")
-        self.assertEqual(hasil["pos"], "adjektiva")
+        # POS mengikuti bentuk turunan eksplisit pada kamus: kebaikan adalah nomina.
+        self.assertEqual(hasil["pos"], "nomina")
 
     def test_kombinasi_prefiks_dan_sufiks(self):
         hasil = analisis_token_morfologi("pembacaan", self.kamus)
