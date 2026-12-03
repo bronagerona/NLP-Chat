@@ -66,6 +66,7 @@ Urutan berikut menunjukkan urutan kerja teknis di dalam satu tahap: matrix diran
 - [x] Gunakan hasil penilaian dan pemilihan matrix untuk menentukan tujuan serta arah respons pada giliran percakapan.
 - [x] Untuk pertanyaan faktual, sediakan kandidat jawaban ringkas dan kandidat proposisi utuh hanya jika bukti yang sama memuat struktur lengkap; keduanya memiliki jalur realisasi berbeda.
 - [ ] Pastikan Answer Tool menentukan isi yang perlu disampaikan berdasarkan hasil pemahaman dan konteks, bukan sekadar menyalin input.
+- [x] Untuk pernyataan, sediakan arah berbagi fakta persona yang eksplisit, terkait predikat ujaran, dan hanya dipilih jika fakta persona tunggal serta lengkap tersedia.
 - [x] Pisahkan keputusan tentang isi respons dari proses mengungkapkannya dalam bahasa.
 - [ ] Pastikan Answer Tool dapat menjawab pertanyaan, menanggapi pernyataan, merespons permintaan, memberi reaksi, dan melanjutkan percakapan.
 - [ ] Kembangkan pembentukan respons alami berdasarkan arah dan isi yang telah dipilih.
