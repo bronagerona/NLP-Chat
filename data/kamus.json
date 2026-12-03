@@ -14568,6 +14568,306 @@
           "pola": "pe-"
         }
       }
+    },
+    {
+      "lemma": "dagang",
+      "pos": "verba",
+      "makna": "Melakukan kegiatan jual beli barang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dahsyat",
+      "pos": "adjektiva",
+      "makna": "Sangat kuat, hebat, atau mengerikan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "daki",
+      "pos": "nomina",
+      "makna": "Kotoran yang melekat pada kulit atau permukaan tubuh.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dalang",
+      "pos": "nomina",
+      "makna": "Orang yang memainkan wayang atau mengatur tindakan dari belakang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dangkal",
+      "pos": "adjektiva",
+      "makna": "Tidak dalam; memiliki kedalaman yang kecil.",
+      "turunan": {}
+    },
+    {
+      "lemma": "debat",
+      "pos": "nomina",
+      "makna": "Pertukaran pendapat disertai alasan untuk mempertahankan pandangan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dedikasi",
+      "pos": "nomina",
+      "makna": "Pengabdian atau kesungguhan dalam melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dekorasi",
+      "pos": "nomina",
+      "makna": "Hiasan atau penataan untuk memperindah tempat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "delima",
+      "pos": "nomina",
+      "makna": "Buah berkulit keras dengan banyak biji berair.",
+      "turunan": {}
+    },
+    {
+      "lemma": "demonstrasi",
+      "pos": "nomina",
+      "makna": "Peragaan atau tindakan menyampaikan pendapat di muka umum.",
+      "turunan": {}
+    },
+    {
+      "lemma": "denah",
+      "pos": "nomina",
+      "makna": "Gambar yang menunjukkan letak atau susunan suatu tempat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dendam",
+      "pos": "nomina",
+      "makna": "Keinginan kuat untuk membalas perlakuan buruk.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dengki",
+      "pos": "adjektiva",
+      "makna": "Merasa tidak senang melihat keberuntungan orang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "deras",
+      "pos": "adjektiva",
+      "makna": "Mengalir atau bergerak dengan cepat dan kuat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "desak",
+      "pos": "verba",
+      "makna": "Mendorong atau meminta dengan kuat agar sesuatu segera dilakukan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "desain",
+      "pos": "nomina",
+      "makna": "Rancangan bentuk atau susunan suatu benda atau karya.",
+      "turunan": {}
+    },
+    {
+      "lemma": "deteksi",
+      "pos": "nomina",
+      "makna": "Proses menemukan atau mengetahui keberadaan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dialog",
+      "pos": "nomina",
+      "makna": "Percakapan antara dua orang atau lebih.",
+      "turunan": {}
+    },
+    {
+      "lemma": "diameter",
+      "pos": "nomina",
+      "makna": "Garis yang menghubungkan dua titik lingkaran melalui titik pusat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "diare",
+      "pos": "nomina",
+      "makna": "Gangguan pencernaan yang menyebabkan buang air besar encer dan sering.",
+      "turunan": {}
+    },
+    {
+      "lemma": "didik",
+      "pos": "verba",
+      "makna": "Memberi bimbingan dan pengajaran agar seseorang berkembang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "diet",
+      "pos": "nomina",
+      "makna": "Pengaturan pola makan untuk tujuan tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "digital",
+      "pos": "adjektiva",
+      "makna": "Berkaitan dengan pengolahan atau penyimpanan informasi dalam bentuk angka.",
+      "turunan": {}
+    },
+    {
+      "lemma": "diplomasi",
+      "pos": "nomina",
+      "makna": "Cara mengelola hubungan dan perundingan antara pihak atau negara.",
+      "turunan": {}
+    },
+    {
+      "lemma": "disiplin",
+      "pos": "nomina",
+      "makna": "Ketaatan pada aturan dan tata tertib.",
+      "turunan": {}
+    },
+    {
+      "lemma": "diskon",
+      "pos": "nomina",
+      "makna": "Potongan harga dari harga semula.",
+      "turunan": {}
+    },
+    {
+      "lemma": "diskusi",
+      "pos": "nomina",
+      "makna": "Pertukaran pendapat untuk membahas suatu persoalan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dosis",
+      "pos": "nomina",
+      "makna": "Takaran obat atau zat dalam satu kali pemberian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "drama",
+      "pos": "nomina",
+      "makna": "Cerita yang disajikan melalui dialog dan tindakan untuk dipentaskan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "duga",
+      "pos": "verba",
+      "makna": "Memperkirakan sesuatu berdasarkan tanda yang ada.",
+      "turunan": {}
+    },
+    {
+      "lemma": "duka",
+      "pos": "nomina",
+      "makna": "Kesedihan atau rasa susah karena kehilangan atau kemalangan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "duta",
+      "pos": "nomina",
+      "makna": "Orang yang mewakili negara, organisasi, atau kelompok.",
+      "turunan": {}
+    },
+    {
+      "lemma": "durasi",
+      "pos": "nomina",
+      "makna": "Lama waktu berlangsungnya kegiatan atau peristiwa.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dusta",
+      "pos": "nomina",
+      "makna": "Perkataan yang tidak benar atau kebohongan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "edisi",
+      "pos": "nomina",
+      "makna": "Terbitan atau versi tertentu dari suatu karya.",
+      "turunan": {}
+    },
+    {
+      "lemma": "editor",
+      "pos": "nomina",
+      "makna": "Orang yang menyunting tulisan atau bahan terbitan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "efek",
+      "pos": "nomina",
+      "makna": "Akibat atau pengaruh yang ditimbulkan oleh sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "efisien",
+      "pos": "adjektiva",
+      "makna": "Menghasilkan sesuatu dengan penggunaan waktu, tenaga, atau biaya secara hemat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "egois",
+      "pos": "adjektiva",
+      "makna": "Mementingkan diri sendiri tanpa memperhatikan orang lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ekonomi",
+      "pos": "nomina",
+      "makna": "Ilmu atau kegiatan yang berkaitan dengan produksi, distribusi, dan penggunaan barang serta jasa.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ekor",
+      "pos": "nomina",
+      "makna": "Bagian tubuh hewan yang memanjang dari belakang badan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ekspresi",
+      "pos": "nomina",
+      "makna": "Ungkapan pikiran atau perasaan melalui kata, wajah, atau tindakan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ekstrem",
+      "pos": "adjektiva",
+      "makna": "Berada pada tingkat atau keadaan yang sangat jauh dari biasa.",
+      "turunan": {}
+    },
+    {
+      "lemma": "emosional",
+      "pos": "adjektiva",
+      "makna": "Mudah dipengaruhi atau menunjukkan emosi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "energi",
+      "pos": "nomina",
+      "makna": "Kemampuan untuk melakukan kerja atau menghasilkan perubahan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "enggan",
+      "pos": "adjektiva",
+      "makna": "Tidak mau atau merasa berat untuk melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "enteng",
+      "pos": "adjektiva",
+      "makna": "Ringan atau tidak berat; mudah dilakukan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "episode",
+      "pos": "nomina",
+      "makna": "Bagian dari rangkaian cerita, siaran, atau kejadian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fakta",
+      "pos": "nomina",
+      "makna": "Hal atau keadaan yang benar-benar terjadi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "fasilitas",
+      "pos": "nomina",
+      "makna": "Sarana atau perlengkapan yang disediakan untuk membantu suatu kegiatan.",
+      "turunan": {}
     }
   ]
 }
