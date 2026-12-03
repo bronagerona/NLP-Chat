@@ -610,7 +610,7 @@ def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
         return None
     if (
         _lemma(items[0]) != "apa" or _pos(items[0]) != "tanya"
-        or _lemma(items[1]) != "yang" or _pos(items[1]) != "partikel"
+        or not _penanda_yang(items[1])
     ):
         return None
 
