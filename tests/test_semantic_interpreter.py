@@ -20,9 +20,17 @@ class SemanticInterpreterTests(unittest.TestCase):
         self.assertEqual(makna["pelaku"]["lemma"], ["aku"])
         self.assertEqual(makna["pelaku"]["makna"], ["Kata ganti diri orang pertama tunggal dalam percakapan akrab."])
         self.assertEqual(makna["predikat"]["lemma"], ["baca"])
+        self.assertEqual(makna["predikat"]["kata"], ["baca"])
         self.assertEqual(makna["predikat"]["kategori"], "tindakan")
         self.assertEqual(makna["predikat"]["makna"], ["Melihat dan memahami tulisan atau teks."])
         self.assertEqual(makna["objek"]["lemma"], ["buku"])
+
+    def test_predikat_turunan_mempertahankan_bentuk_asli_dan_lemma(self):
+        hasil = self.makna("Aku membaca buku.")
+        self.assertEqual(hasil["status"], "lengkap")
+        predikat = hasil["makna"]["predikat"]
+        self.assertEqual(predikat["lemma"], ["baca"])
+        self.assertEqual(predikat["kata"], ["membaca"])
 
     def test_predikat_adjektiva_diklasifikasikan_sebagai_keadaan(self):
         hasil = self.makna("Buku itu bagus.")
