@@ -991,6 +991,80 @@ def _kunci_fakta_persona(frame):
     return identitas, str(polaritas).casefold()
 
 
+def _tujuan_percakapan(makna, intent):
+    """Petakan fungsi giliran ke tujuan percakapan, bukan ke kalimat template."""
+    if intent == "sapaan":
+        return "membuka_interaksi"
+    if intent == "fragmen_sosial":
+        return "mengakui_fungsi_sosial"
+    if not isinstance(makna, Mapping):
+        return "memulihkan_pemahaman"
+
+    jenis = makna.get("jenis")
+    if jenis == "pertanyaan":
+        return "memenuhi_kebutuhan_informasi"
+    if jenis == "perintah":
+        jenis_perintah = makna.get("jenis_perintah")
+        if jenis_perintah == "permintaan":
+            return "menanggapi_permintaan"
+        if jenis_perintah == "larangan":
+            return "menanggapi_larangan"
+        return "menanggapi_perintah"
+    if jenis == "pernyataan":
+        return "menanggapi_pernyataan"
+    return "memulihkan_pemahaman"
+
+
+def _beri_tujuan_kandidat(kandidat, tujuan):
+    """Anotasi peran kandidat dan nilai kecocokannya dengan tujuan giliran."""
+    for item in kandidat:
+        aksi = item.get("aksi")
+        if aksi == "realisasikan_proposisi":
+            peran = "menjawab_informasi"
+        elif aksi == "realisasikan_proposisi_kontekstual":
+            peran = "memberi_informasi_kontekstual"
+        elif aksi == "realisasikan_beberapa_proposisi_kontekstual":
+            peran = "berbagi_fakta_persona"
+        elif aksi == "bentuk_respons_berdasarkan_batas_pengetahuan":
+            peran = "meminta_klarifikasi_atau_abstain"
+        elif aksi == "tanpa_balasan_leksikal":
+            peran = "mengakui_fungsi_sosial"
+        elif aksi == "realisasikan_frame_semantik":
+            peran = (
+                "menanggapi_perintah"
+                if tujuan in {
+                    "menanggapi_permintaan", "menanggapi_larangan",
+                    "menanggapi_perintah",
+                }
+                else "menanggapi_pernyataan"
+            )
+        else:
+            peran = "meminta_klarifikasi"
+
+        kecocokan = {
+            "memenuhi_kebutuhan_informasi": {
+                "menjawab_informasi": 1.0,
+                "memberi_informasi_kontekstual": 0.75,
+                "meminta_klarifikasi_atau_abstain": 0.95,
+            },
+            "menanggapi_pernyataan": {
+                "berbagi_fakta_persona": 1.0,
+                "menanggapi_pernyataan": 0.55,
+            },
+            "menanggapi_permintaan": {"menanggapi_perintah": 0.85},
+            "menanggapi_larangan": {"menanggapi_perintah": 0.85},
+            "menanggapi_perintah": {"menanggapi_perintah": 0.85},
+            "mengakui_fungsi_sosial": {"mengakui_fungsi_sosial": 1.0},
+            "membuka_interaksi": {"mengakui_fungsi_sosial": 1.0},
+        }
+        item["tujuan_percakapan"] = tujuan
+        item["peran_kandidat"] = peran
+        item["dimensi"]["tujuan_giliran"] = kecocokan.get(
+            tujuan, {}
+        ).get(peran, 0.5)
+    return kandidat
+
+
 def _buat_kandidat_respons(
     snapshot, hasil_intent, hasil_semantik, hasil_dialog, hasil_jawaban=None
 ):
@@ -1012,6 +1086,7 @@ def _buat_kandidat_respons(
     )
     ada_konteks = bool(topik or snapshot.get("available_facts"))
     persona = snapshot.get("persona")
+    tujuan = _tujuan_percakapan(makna, intent)
     dimensi_dasar = {
         "kesesuaian_ujaran": 0.9,
         "dukungan_fakta": 0.9 if status_semantik == "lengkap" else 0.6,
@@ -1078,7 +1153,7 @@ def _buat_kandidat_respons(
             } else 0.7,
             "tujuan_giliran": 0.95,
         })
-        return [{
+        return _beri_tujuan_kandidat([{
             "arah": "klarifikasi_atau_abstain",
             "aksi": "bentuk_respons_berdasarkan_batas_pengetahuan",
             "isi": deepcopy(makna),
@@ -1087,12 +1162,12 @@ def _buat_kandidat_respons(
             "layak": True,
             "pelanggaran": [],
             "dimensi": dimensi,
-        }]
+        }], tujuan)
 
     if intent == "fragmen_sosial":
         dimensi = dict(dimensi_dasar)
         dimensi.update({"kesesuaian_ujaran": 1.0, "tujuan_giliran": 0.8})
-        return [{
+        return _beri_tujuan_kandidat([{
             "arah": "akui_fungsi_sosial",
             "aksi": "tanpa_balasan_leksikal",
             "isi": deepcopy(makna),
@@ -1100,7 +1175,7 @@ def _buat_kandidat_respons(
             "layak": True,
             "pelanggaran": [],
             "dimensi": dimensi,
-        }]
+        }], tujuan)
 
     if isinstance(makna, Mapping) and status_semantik == "lengkap":
         dimensi = dict(dimensi_dasar)
@@ -1191,11 +1266,11 @@ def _buat_kandidat_respons(
                     "pelanggaran": [],
                     "dimensi": dimensi_persona,
                 })
-        return kandidat
+        return _beri_tujuan_kandidat(kandidat, tujuan)
 
     dimensi = dict(dimensi_dasar)
     dimensi.update({"kesesuaian_ujaran": 0.8, "tujuan_giliran": 0.85})
-    return [{
+    return _beri_tujuan_kandidat([{
         "arah": "minta_klarifikasi",
         "aksi": "klarifikasi_frame_yang_belum_lengkap",
         "isi": deepcopy(makna),
@@ -1203,7 +1278,7 @@ def _buat_kandidat_respons(
         "layak": True,
         "pelanggaran": [],
         "dimensi": dimensi,
-    }]
+    }], tujuan)
 
 
 def _realisasikan_rencana_respons(
@@ -1282,6 +1357,12 @@ def hasilkan_respons(
     )
     respons["jawaban"] = jawaban
     respons["rencana_respons"] = {
+        "tujuan_percakapan": (
+            terpilih.get("tujuan_percakapan") if terpilih else None
+        ),
+        "peran_kandidat": (
+            terpilih.get("peran_kandidat") if terpilih else None
+        ),
         "status": pemilihan["status"],
         "arah": terpilih.get("arah") if terpilih else None,
         "skor": pemilihan.get("skor"),
