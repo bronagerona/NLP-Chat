@@ -789,3 +789,20 @@ class ChatInterfaceParticipantTests(unittest.TestCase):
             any(baris.strip() == "Sistem: Buku." for baris in keluaran),
             keluaran,
         )
+
+
+class ChatbotCompoundEventMemoryTests(unittest.TestCase):
+    def test_pipeline_menyimpan_kedua_kejadian_dari_kalimat_berurutan(self):
+        bot = Chatbot()
+        hasil = bot.kirim("Aku makan nasi kemudian aku mandi.")
+
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        fakta = bot.konteks["fakta"]
+        self.assertEqual(len(fakta), 2)
+        self.assertEqual(
+            [item["proposition"]["predicate"]["lemma"] for item in fakta],
+            [["makan"], ["mandi"]],
+        )
+        self.assertEqual(fakta[1]["event"]["relation_to_previous"], "urutan_waktu")
+        self.assertEqual(fakta[1]["event"]["conjunction"], "kemudian")
