@@ -365,6 +365,30 @@ class TestAnswerTool(unittest.TestCase):
             },
         }
 
+    def test_kesinambungan_topik_tinggi_jika_predikat_masih_sama(self):
+        from src.answer_tool import _skor_kesinambungan_topik
+        makna = {"predikat": {"lemma": ["makan"]}}
+        self.assertEqual(
+            _skor_kesinambungan_topik(makna, ["makan"]),
+            1.0,
+        )
+
+    def test_kesinambungan_topik_turun_jika_predikat_berganti(self):
+        from src.answer_tool import _skor_kesinambungan_topik
+        makna = {"predikat": {"lemma": ["tidur"]}}
+        self.assertEqual(
+            _skor_kesinambungan_topik(makna, ["makan"]),
+            0.25,
+        )
+
+    def test_kesinambungan_topik_tidak_menganggap_fakta_lama_sebagai_topik_aktif(self):
+        from src.answer_tool import _skor_kesinambungan_topik
+        makna = {"predikat": {"lemma": ["tidur"]}}
+        self.assertEqual(
+            _skor_kesinambungan_topik(makna, None, ada_konteks=True),
+            0.6,
+        )
+
     def test_matriks_menghitung_skor_berdasarkan_bobot(self):
         kandidat = self._kandidat_matriks("jawab_pertanyaan")
         kandidat["dimensi"]["dukungan_fakta"] = 0.5
