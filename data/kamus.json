@@ -11,11 +11,14 @@
         },
         "mengadakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diadakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keadaan": {
           "pos": "nomina",
@@ -63,7 +66,8 @@
         },
         "diaduk": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "adukan": {
           "pos": "nomina",
@@ -140,7 +144,8 @@
         },
         "diajak": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "ajakan": {
           "pos": "nomina",
@@ -167,7 +172,8 @@
         },
         "diajar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "mengajarkan": {
           "pos": "verba",
@@ -175,7 +181,8 @@
         },
         "diajarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "belajar": {
           "pos": "verba",
@@ -260,11 +267,14 @@
       "turunan": {
         "mengamankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diamankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengamanan": {
           "pos": "nomina",
@@ -297,7 +307,8 @@
         },
         "diambil": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pengambil": {
           "pos": "nomina",
@@ -317,7 +328,8 @@
         },
         "diambilkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -332,11 +344,14 @@
         },
         "memperanakkan": {
           "pos": "verba",
-          "pola": "memper-kan"
+          "pola": "memper-kan",
+          "valensi": "transitif"
         },
         "diperanakkan": {
           "pos": "verba",
-          "pola": "diper-kan"
+          "pola": "diper-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "peranakan": {
           "pos": "nomina",
@@ -361,11 +376,14 @@
         },
         "menganginkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dianginkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penganginan": {
           "pos": "nomina",
@@ -384,7 +402,8 @@
         },
         "diangkat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "mengangkati": {
           "pos": "verba",
@@ -419,7 +438,8 @@
         },
         "diantar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "antaran": {
           "pos": "nomina",
@@ -439,7 +459,8 @@
         },
         "diantarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -501,11 +522,14 @@
       "turunan": {
         "mengasinkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diasinkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengasin": {
           "pos": "nomina",
@@ -567,7 +591,8 @@
         },
         "diatur": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "aturan": {
           "pos": "nomina",
@@ -622,7 +647,8 @@
       "turunan": {
         "dibaca": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "bacaan": {
           "pos": "nomina",
@@ -642,7 +668,8 @@
         },
         "dibacakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "membaca": {
           "pos": "verba",
@@ -693,11 +720,14 @@
       "turunan": {
         "membahagiakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibahagiakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebahagiaan": {
           "pos": "nomina",
@@ -764,7 +794,8 @@
         },
         "dibakar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "bakaran": {
           "pos": "nomina",
@@ -795,7 +826,8 @@
         },
         "dibangun": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "bangunan": {
           "pos": "nomina",
@@ -819,7 +851,8 @@
         },
         "dibangunkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -834,7 +867,8 @@
         },
         "dibantu": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "bantuan": {
           "pos": "nomina",
@@ -854,7 +888,8 @@
         },
         "dibantukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -951,7 +986,8 @@
         },
         "membasahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibasahi": {
           "pos": "verba",
@@ -959,7 +995,9 @@
         },
         "dibasahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebasahan": {
           "pos": "nomina",
@@ -982,11 +1020,14 @@
         },
         "membatukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibatukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "bebatuan": {
           "pos": "nomina",
@@ -1005,7 +1046,8 @@
         },
         "dibawa": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pembawa": {
           "pos": "nomina",
@@ -1025,7 +1067,8 @@
         },
         "dibawakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -1063,7 +1106,8 @@
         },
         "dibayar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pembayar": {
           "pos": "nomina",
@@ -1083,7 +1127,8 @@
         },
         "dibayarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -1100,11 +1145,14 @@
       "turunan": {
         "membedakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibedakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perbedaan": {
           "pos": "nomina",
@@ -1150,7 +1198,8 @@
         },
         "dibeli": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pembeli": {
           "pos": "nomina",
@@ -1170,7 +1219,8 @@
         },
         "dibelikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -1195,11 +1245,14 @@
         },
         "membelokkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibelokkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "belokan": {
           "pos": "nomina",
@@ -1229,11 +1282,14 @@
       "turunan": {
         "membenarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibenarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembenaran": {
           "pos": "nomina",
@@ -1256,7 +1312,8 @@
         },
         "dibenci": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "kebencian": {
           "pos": "nomina",
@@ -1292,11 +1349,14 @@
       "turunan": {
         "memberatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diberatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemberatan": {
           "pos": "nomina",
@@ -1323,7 +1383,8 @@
         },
         "diberi": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pemberi": {
           "pos": "nomina",
@@ -1339,7 +1400,8 @@
         },
         "diberikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -1350,11 +1412,14 @@
       "turunan": {
         "membersihkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibersihkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembersih": {
           "pos": "nomina",
@@ -1381,11 +1446,14 @@
         },
         "membesarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibesarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembesaran": {
           "pos": "nomina",
@@ -1423,11 +1491,14 @@
         },
         "membicarakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibicarakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembicara": {
           "pos": "nomina",
@@ -1456,7 +1527,8 @@
         },
         "dibilang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "bilangan": {
           "pos": "nomina",
@@ -1516,11 +1588,14 @@
         },
         "membodohkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibodohkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebodohan": {
           "pos": "nomina",
@@ -1550,11 +1625,14 @@
       "turunan": {
         "membolehkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibolehkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebolehan": {
           "pos": "nomina",
@@ -1562,7 +1640,9 @@
         },
         "diperbolehkan": {
           "pos": "verba",
-          "pola": "di-per-kan"
+          "pola": "di-per-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -1577,7 +1657,8 @@
         },
         "dibongkar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "bongkaran": {
           "pos": "nomina",
@@ -1604,11 +1685,14 @@
       "turunan": {
         "membosankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibosankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebosanan": {
           "pos": "nomina",
@@ -1627,7 +1711,8 @@
         },
         "membuahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "buah-buahan": {
           "pos": "nomina",
@@ -1646,7 +1731,8 @@
         },
         "dibuang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "buangan": {
           "pos": "nomina",
@@ -1670,7 +1756,8 @@
         },
         "dibuangi": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         }
       }
     },
@@ -1685,7 +1772,8 @@
         },
         "dibuat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "buatan": {
           "pos": "nomina",
@@ -1705,7 +1793,8 @@
         },
         "dibuatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -1720,7 +1809,8 @@
         },
         "dibuka": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pembuka": {
           "pos": "nomina",
@@ -1740,7 +1830,8 @@
         },
         "dibukakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -1762,11 +1853,14 @@
       "turunan": {
         "membukukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibukukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembukuan": {
           "pos": "nomina",
@@ -1808,11 +1902,14 @@
         },
         "membumikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibumikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebumian": {
           "pos": "nomina",
@@ -1831,11 +1928,14 @@
         },
         "membungakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibungakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perbungaan": {
           "pos": "nomina",
@@ -1854,7 +1954,8 @@
         },
         "diburu": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "buruan": {
           "pos": "nomina",
@@ -1927,7 +2028,8 @@
         },
         "dicabut": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "cabutan": {
           "pos": "nomina",
@@ -1992,7 +2094,8 @@
         },
         "dicari": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pencari": {
           "pos": "nomina",
@@ -2008,7 +2111,8 @@
         },
         "dicarikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -2023,7 +2127,8 @@
         },
         "dicatat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "catatan": {
           "pos": "nomina",
@@ -2043,7 +2148,8 @@
         },
         "dicatatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -2092,7 +2198,8 @@
         },
         "dicetak": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "cetakan": {
           "pos": "nomina",
@@ -2127,7 +2234,8 @@
         },
         "dicicipi": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "cicipan": {
           "pos": "nomina",
@@ -2154,7 +2262,8 @@
         },
         "dicintai": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "pencinta": {
           "pos": "nomina",
@@ -2181,7 +2290,8 @@
         },
         "dicium": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "ciuman": {
           "pos": "nomina",
@@ -2212,7 +2322,8 @@
         },
         "dicoba": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "percobaan": {
           "pos": "nomina",
@@ -2224,7 +2335,8 @@
         },
         "dicobakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "tercoba": {
           "pos": "verba",
@@ -2243,7 +2355,8 @@
         },
         "dicuci": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "cucian": {
           "pos": "nomina",
@@ -2263,7 +2376,8 @@
         },
         "dicucikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "tercuci": {
           "pos": "verba",
@@ -2305,7 +2419,8 @@
         },
         "dicukur": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pencukur": {
           "pos": "nomina",
@@ -2391,7 +2506,8 @@
         },
         "didapatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "pendapatan": {
           "pos": "nomina",
@@ -2399,7 +2515,8 @@
         },
         "didapat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "mendapat": {
           "pos": "verba",
@@ -2455,11 +2572,14 @@
         },
         "mendatangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didatangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kedatangan": {
           "pos": "nomina",
@@ -2574,7 +2694,8 @@
         },
         "didengar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "terdengar": {
           "pos": "verba",
@@ -2594,7 +2715,8 @@
         },
         "didengarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -2643,11 +2765,14 @@
         },
         "mendinginkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didinginkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pendinginan": {
           "pos": "nomina",
@@ -2676,7 +2801,8 @@
         },
         "didorong": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "dorongan": {
           "pos": "nomina",
@@ -2707,11 +2833,14 @@
         },
         "menduakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diduakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -2730,11 +2859,14 @@
         },
         "mendudukkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didudukkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kedudukan": {
           "pos": "nomina",
@@ -2862,11 +2994,14 @@
         },
         "menggagalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digagalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penggagal": {
           "pos": "nomina",
@@ -2891,7 +3026,8 @@
         },
         "digali": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "galian": {
           "pos": "nomina",
@@ -2918,7 +3054,8 @@
         },
         "diganti": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "gantian": {
           "pos": "nomina",
@@ -2946,7 +3083,8 @@
         },
         "digantikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -2965,7 +3103,8 @@
         },
         "menggaramkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "penggaraman": {
           "pos": "nomina",
@@ -2995,11 +3134,14 @@
         },
         "menggelapkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digelapkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penggelapan": {
           "pos": "nomina",
@@ -3033,11 +3175,14 @@
       "turunan": {
         "menggembirakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digembirakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kegembiraan": {
           "pos": "nomina",
@@ -3056,7 +3201,8 @@
         },
         "digeser": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "geseran": {
           "pos": "nomina",
@@ -3087,7 +3233,8 @@
         },
         "digoreng": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "gorengan": {
           "pos": "nomina",
@@ -3114,7 +3261,8 @@
         },
         "digosok": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "gosokan": {
           "pos": "nomina",
@@ -3168,7 +3316,8 @@
         },
         "digulung": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "gulungan": {
           "pos": "nomina",
@@ -3276,11 +3425,14 @@
         },
         "menghangatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihangatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penghangatan": {
           "pos": "nomina",
@@ -3309,7 +3461,8 @@
         },
         "dihapus": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penghapus": {
           "pos": "nomina",
@@ -3340,7 +3493,8 @@
         },
         "diharapkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "harapan": {
           "pos": "nomina",
@@ -3379,7 +3533,8 @@
         },
         "menghargakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "penghargaan": {
           "pos": "nomina",
@@ -3409,11 +3564,14 @@
       "turunan": {
         "mengharuskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diharuskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keharusan": {
           "pos": "nomina",
@@ -3472,11 +3630,14 @@
         },
         "menghidupkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihidupkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kehidupan": {
           "pos": "nomina",
@@ -3505,7 +3666,8 @@
         },
         "dihirup": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "hirupan": {
           "pos": "nomina",
@@ -3532,7 +3694,8 @@
         },
         "dihitung": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "hitungan": {
           "pos": "nomina",
@@ -3573,7 +3736,8 @@
         },
         "dihubungkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "hubungan": {
           "pos": "nomina",
@@ -3623,11 +3787,14 @@
       "turunan": {
         "menghutankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihutankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kehutanan": {
           "pos": "nomina",
@@ -3678,7 +3845,8 @@
         },
         "diikat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "ikatan": {
           "pos": "nomina",
@@ -3709,7 +3877,8 @@
         },
         "diikuti": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "pengikut": {
           "pos": "nomina",
@@ -3729,7 +3898,8 @@
         },
         "diikutsertakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -3767,7 +3937,8 @@
         },
         "diingat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "mengingatkan": {
           "pos": "verba",
@@ -3775,7 +3946,8 @@
         },
         "diingatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "ingatan": {
           "pos": "nomina",
@@ -3802,11 +3974,14 @@
       "turunan": {
         "menginginkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diinginkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keinginan": {
           "pos": "nomina",
@@ -3843,7 +4018,8 @@
         },
         "diiris": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "irisan": {
           "pos": "nomina",
@@ -3874,11 +4050,14 @@
         },
         "mengistirahatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diistirahatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "peristirahatan": {
           "pos": "nomina",
@@ -3903,11 +4082,14 @@
         },
         "dijadikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "menjadikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "kejadian": {
           "pos": "nomina",
@@ -3938,7 +4120,8 @@
         },
         "dijaga": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penjaga": {
           "pos": "nomina",
@@ -3958,7 +4141,8 @@
         },
         "dijagai": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         }
       }
     },
@@ -3973,7 +4157,8 @@
         },
         "dijahit": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "jahitan": {
           "pos": "nomina",
@@ -4008,11 +4193,14 @@
         },
         "menjalankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dijalankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perjalanan": {
           "pos": "nomina",
@@ -4053,11 +4241,14 @@
       "turunan": {
         "menjarangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dijarangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kejarangan": {
           "pos": "nomina",
@@ -4076,11 +4267,14 @@
         },
         "menjauhkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dijauhkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kejauhan": {
           "pos": "nomina",
@@ -4103,7 +4297,8 @@
         },
         "dijawab": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "jawaban": {
           "pos": "nomina",
@@ -4122,11 +4317,14 @@
       "turunan": {
         "menjelaskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dijelaskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penjelas": {
           "pos": "nomina",
@@ -4149,11 +4347,14 @@
       "turunan": {
         "menjelekkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dijelekkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penjelekan": {
           "pos": "nomina",
@@ -4180,7 +4381,8 @@
         },
         "dijemput": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "jemputan": {
           "pos": "nomina",
@@ -4200,7 +4402,8 @@
         },
         "dijemputkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "menjemputku": {
           "pos": "verba",
@@ -4236,7 +4439,8 @@
         },
         "dijilat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "jilatan": {
           "pos": "nomina",
@@ -4263,7 +4467,8 @@
         },
         "dijual": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penjual": {
           "pos": "nomina",
@@ -4283,7 +4488,8 @@
         },
         "dijualkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -4300,7 +4506,8 @@
       "turunan": {
         "berjumpa": {
           "pos": "verba",
-          "pola": "ber-"
+          "pola": "ber-",
+          "valensi": "intransitif"
         },
         "menjumpai": {
           "pos": "verba",
@@ -4308,7 +4515,8 @@
         },
         "dijumpai": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "perjumpaan": {
           "pos": "nomina",
@@ -4366,11 +4574,14 @@
       "turunan": {
         "mengalahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikalahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kekalahan": {
           "pos": "nomina",
@@ -4572,11 +4783,14 @@
         },
         "mengecilkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikecilkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengecilan": {
           "pos": "nomina",
@@ -4599,7 +4813,8 @@
         },
         "dikejar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "kejaran": {
           "pos": "nomina",
@@ -4636,11 +4851,14 @@
       "turunan": {
         "mengeluarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikeluarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keluaran": {
           "pos": "nomina",
@@ -4670,11 +4888,14 @@
       "turunan": {
         "mengembalikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikembalikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengembalian": {
           "pos": "nomina",
@@ -4703,7 +4924,8 @@
         },
         "dikenal": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "kenalan": {
           "pos": "nomina",
@@ -4723,7 +4945,8 @@
         },
         "dikenalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -4740,11 +4963,14 @@
       "turunan": {
         "mengenyangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikenyangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kekenyangan": {
           "pos": "nomina",
@@ -4774,11 +5000,14 @@
         },
         "mengeringkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikeringkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengering": {
           "pos": "nomina",
@@ -4805,11 +5034,14 @@
         },
         "mengerjakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikerjakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pekerja": {
           "pos": "nomina",
@@ -4821,11 +5053,14 @@
         },
         "mempekerjakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipekerjakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengerjaan": {
           "pos": "nomina",
@@ -4840,7 +5075,8 @@
       "turunan": {
         "mengesalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "kekesalan": {
           "pos": "nomina",
@@ -4859,7 +5095,8 @@
         },
         "diketik": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "ketikan": {
           "pos": "nomina",
@@ -4892,7 +5129,8 @@
         },
         "diketuk": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "ketukan": {
           "pos": "nomina",
@@ -4919,11 +5157,14 @@
       "turunan": {
         "mengkhawatirkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikhawatirkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kekhawatiran": {
           "pos": "nomina",
@@ -4948,7 +5189,8 @@
         },
         "dikirim": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "kiriman": {
           "pos": "nomina",
@@ -4968,7 +5210,8 @@
         },
         "dikirimkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "terkirim": {
           "pos": "verba",
@@ -5037,7 +5280,8 @@
         },
         "dikorek": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "korekan": {
           "pos": "nomina",
@@ -5060,11 +5304,14 @@
       "turunan": {
         "mengosongkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikosongkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengosongan": {
           "pos": "nomina",
@@ -5098,7 +5345,8 @@
         },
         "mengotorkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikotori": {
           "pos": "verba",
@@ -5131,11 +5379,14 @@
         },
         "menguatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikuatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penguatan": {
           "pos": "nomina",
@@ -5162,11 +5413,14 @@
         },
         "mengumpulkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikumpulkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kumpulan": {
           "pos": "nomina",
@@ -5201,7 +5455,8 @@
         },
         "dikunjungi": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "kunjungan": {
           "pos": "nomina",
@@ -5232,7 +5487,8 @@
         },
         "dikunyah": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "kunyahan": {
           "pos": "nomina",
@@ -5281,11 +5537,14 @@
         },
         "melagukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilagukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -5327,11 +5586,14 @@
         },
         "melambatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilambatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perlambatan": {
           "pos": "nomina",
@@ -5361,11 +5623,14 @@
       "turunan": {
         "melangsungkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilangsungkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "berlangsung": {
           "pos": "verba",
@@ -5399,11 +5664,14 @@
         },
         "melarikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilarikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pelari": {
           "pos": "nomina",
@@ -5449,11 +5717,14 @@
         },
         "melebarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilebarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pelebaran": {
           "pos": "nomina",
@@ -5472,11 +5743,14 @@
       "turunan": {
         "melebihkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilebihkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelebihan": {
           "pos": "nomina",
@@ -5499,11 +5773,14 @@
         },
         "melemahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilemahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pelemahan": {
           "pos": "nomina",
@@ -5530,7 +5807,8 @@
         },
         "dilempar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "lemparan": {
           "pos": "nomina",
@@ -5573,11 +5851,14 @@
         },
         "melewatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilewatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -5599,11 +5880,14 @@
       "turunan": {
         "melicinkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilicinkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelicinan": {
           "pos": "nomina",
@@ -5622,7 +5906,8 @@
         },
         "dilihat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "terlihat": {
           "pos": "verba",
@@ -5638,7 +5923,8 @@
         },
         "diperlihatkan": {
           "pos": "verba",
-          "pola": "diper-kan"
+          "pola": "diper-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -5672,7 +5958,8 @@
         },
         "dilipat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "melipatkan": {
           "pos": "verba",
@@ -5680,7 +5967,8 @@
         },
         "dilipatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "lipatan": {
           "pos": "nomina",
@@ -5711,7 +5999,8 @@
         },
         "dilupakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "terlupa": {
           "pos": "verba",
@@ -5755,11 +6044,14 @@
       "turunan": {
         "memaafkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimaafkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemaaf": {
           "pos": "nomina",
@@ -5771,7 +6063,8 @@
         },
         "maafkan": {
           "pos": "verba",
-          "pola": "-kan"
+          "pola": "-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -5782,11 +6075,14 @@
       "turunan": {
         "memahalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimahalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemahalan": {
           "pos": "nomina",
@@ -5805,7 +6101,8 @@
       "turunan": {
         "dimainkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "memainkan": {
           "pos": "verba",
@@ -5851,7 +6148,8 @@
         },
         "dimakan": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "makanan": {
           "pos": "nomina",
@@ -5940,11 +6238,14 @@
       "turunan": {
         "memandikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimandikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemandian": {
           "pos": "nomina",
@@ -5952,7 +6253,8 @@
         },
         "bermandikan": {
           "pos": "verba",
-          "pola": "ber-kan"
+          "pola": "ber-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -5963,11 +6265,14 @@
       "turunan": {
         "memaniskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimaniskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemanis": {
           "pos": "nomina",
@@ -6017,7 +6322,8 @@
         },
         "dimasak": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "masakan": {
           "pos": "nomina",
@@ -6037,7 +6343,8 @@
         },
         "dimasakkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "termasak": {
           "pos": "verba",
@@ -6056,11 +6363,14 @@
         },
         "mempermasalahkan": {
           "pos": "verba",
-          "pola": "memper-kan"
+          "pola": "memper-kan",
+          "valensi": "transitif"
         },
         "dipermasalahkan": {
           "pos": "verba",
-          "pola": "diper-kan"
+          "pola": "diper-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "permasalahan": {
           "pos": "nomina",
@@ -6089,11 +6399,14 @@
         },
         "memasukkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimasukkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemasukan": {
           "pos": "verba",
@@ -6122,11 +6435,14 @@
       "turunan": {
         "mematikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimatikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kematian": {
           "pos": "nomina",
@@ -6195,11 +6511,14 @@
       "turunan": {
         "memenangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimenangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemenangan": {
           "pos": "nomina",
@@ -6285,7 +6604,8 @@
         },
         "diminta": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "permintaan": {
           "pos": "nomina",
@@ -6297,7 +6617,8 @@
         },
         "dimintakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "memintakan": {
           "pos": "verba",
@@ -6316,7 +6637,8 @@
         },
         "diminum": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "minuman": {
           "pos": "nomina",
@@ -6335,11 +6657,14 @@
       "turunan": {
         "memiskinkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimiskinkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemiskinan": {
           "pos": "nomina",
@@ -6389,7 +6714,8 @@
         },
         "dimohon": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pemohon": {
           "pos": "nomina",
@@ -6448,11 +6774,14 @@
       "turunan": {
         "memudahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimudahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemudahan": {
           "pos": "nomina",
@@ -6475,7 +6804,8 @@
         },
         "dimulai": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "bermula": {
           "pos": "verba",
@@ -6498,11 +6828,14 @@
         },
         "memungkinkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimungkinkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -6513,11 +6846,14 @@
       "turunan": {
         "memurahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimurahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemurahan": {
           "pos": "nomina",
@@ -6555,11 +6891,14 @@
         },
         "menaikkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dinaikkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kenaikan": {
           "pos": "nomina",
@@ -6590,11 +6929,14 @@
         },
         "menamakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dinamakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penamaan": {
           "pos": "nomina",
@@ -6671,7 +7013,8 @@
         },
         "dinyanyikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "nyanyian": {
           "pos": "nomina",
@@ -6708,7 +7051,8 @@
         },
         "diolah": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "olahan": {
           "pos": "nomina",
@@ -6797,7 +7141,8 @@
         },
         "dipahami": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "pemahaman": {
           "pos": "nomina",
@@ -6824,7 +7169,8 @@
         },
         "dipahat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pahatan": {
           "pos": "nomina",
@@ -6847,7 +7193,9 @@
       "turunan": {
         "dipahitkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kepahitan": {
           "pos": "nomina",
@@ -6870,7 +7218,8 @@
         },
         "dipakai": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pakaian": {
           "pos": "nomina",
@@ -6894,7 +7243,8 @@
         },
         "dipakaikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -6920,11 +7270,14 @@
         },
         "memanaskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipanaskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemanasan": {
           "pos": "nomina",
@@ -6951,7 +7304,8 @@
         },
         "dipanggang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pemanggang": {
           "pos": "nomina",
@@ -6974,7 +7328,8 @@
         },
         "dipanggil": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "panggilan": {
           "pos": "nomina",
@@ -6998,7 +7353,8 @@
         },
         "dipanggilkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -7013,11 +7369,14 @@
         },
         "memanjangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipanjangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perpanjangan": {
           "pos": "nomina",
@@ -7044,7 +7403,8 @@
         },
         "dipanjat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "panjatan": {
           "pos": "nomina",
@@ -7082,7 +7442,8 @@
         },
         "diparkir": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "memarkirkan": {
           "pos": "verba",
@@ -7090,7 +7451,8 @@
         },
         "diparkirkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "parkiran": {
           "pos": "nomina",
@@ -7113,7 +7475,8 @@
         },
         "dipasang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pasangan": {
           "pos": "nomina",
@@ -7144,11 +7507,14 @@
       "turunan": {
         "memasarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipasarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemasaran": {
           "pos": "nomina",
@@ -7167,11 +7533,14 @@
       "turunan": {
         "memastikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipastikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kepastian": {
           "pos": "nomina",
@@ -7186,7 +7555,9 @@
       "turunan": {
         "dipedaskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kepedasan": {
           "pos": "nomina",
@@ -7209,7 +7580,8 @@
         },
         "dipegang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pegangan": {
           "pos": "nomina",
@@ -7240,7 +7612,8 @@
         },
         "dipeluk": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pelukan": {
           "pos": "nomina",
@@ -7271,11 +7644,14 @@
         },
         "memendekkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipendekkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemendekan": {
           "pos": "nomina",
@@ -7336,7 +7712,8 @@
         },
         "dipercayai": {
           "pos": "verba",
-          "pola": "di-per-i"
+          "pola": "di-per-i",
+          "suara": "pasif"
         },
         "kepercayaan": {
           "pos": "nomina",
@@ -7352,7 +7729,8 @@
         },
         "dipercayakan": {
           "pos": "verba",
-          "pola": "di-per-kan"
+          "pola": "di-per-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -7382,7 +7760,8 @@
         },
         "diperiksa": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pemeriksa": {
           "pos": "nomina",
@@ -7398,7 +7777,8 @@
         },
         "diperiksakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "terperiksa": {
           "pos": "adjektiva",
@@ -7424,11 +7804,14 @@
       "turunan": {
         "memerlukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diperlukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keperluan": {
           "pos": "nomina",
@@ -7474,7 +7857,8 @@
         },
         "dipikirkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "pemikir": {
           "pos": "nomina",
@@ -7501,7 +7885,8 @@
         },
         "dipilih": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pilihan": {
           "pos": "nomina",
@@ -7525,7 +7910,8 @@
         },
         "dipilihkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -7540,11 +7926,14 @@
         },
         "memindahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipindahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perpindahan": {
           "pos": "nomina",
@@ -7575,7 +7964,8 @@
         },
         "dipinjam": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pinjaman": {
           "pos": "nomina",
@@ -7595,7 +7985,8 @@
         },
         "dipinjami": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         }
       }
     },
@@ -7677,7 +8068,8 @@
         },
         "dipotong": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "potongan": {
           "pos": "nomina",
@@ -7712,7 +8104,8 @@
         },
         "dipukul": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "pukulan": {
           "pos": "nomina",
@@ -7745,11 +8138,14 @@
       "turunan": {
         "memulangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dipulangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "berpulang": {
           "pos": "verba",
@@ -7808,7 +8204,8 @@
         },
         "dipunyai": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "kepunyaan": {
           "pos": "nomina",
@@ -7831,7 +8228,8 @@
         },
         "diputar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "putaran": {
           "pos": "nomina",
@@ -7881,7 +8279,8 @@
         },
         "dirakit": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "rakitan": {
           "pos": "nomina",
@@ -7919,11 +8318,14 @@
       "turunan": {
         "meramaikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diramaikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keramaian": {
           "pos": "nomina",
@@ -7946,7 +8348,8 @@
         },
         "dirancang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "rancangan": {
           "pos": "nomina",
@@ -8003,7 +8406,8 @@
         },
         "dirawat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "perawatan": {
           "pos": "nomina",
@@ -8023,7 +8427,8 @@
         },
         "dirawati": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         }
       }
     },
@@ -8038,7 +8443,8 @@
         },
         "direbus": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "rebusan": {
           "pos": "nomina",
@@ -8065,11 +8471,14 @@
         },
         "merendahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "direndahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perendahan": {
           "pos": "nomina",
@@ -8092,11 +8501,14 @@
       "turunan": {
         "meringankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diringankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "peringanan": {
           "pos": "nomina",
@@ -8168,11 +8580,14 @@
         },
         "menyadarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disadarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kesadaran": {
           "pos": "nomina",
@@ -8214,11 +8629,14 @@
         },
         "menyakitkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disakitkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penyakit": {
           "pos": "nomina",
@@ -8245,11 +8663,14 @@
         },
         "menyamakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disamakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "persamaan": {
           "pos": "nomina",
@@ -8268,11 +8689,14 @@
       "turunan": {
         "menyampaikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disampaikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penyampai": {
           "pos": "nomina",
@@ -8311,7 +8735,8 @@
         },
         "disantap": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "santapan": {
           "pos": "nomina",
@@ -8342,11 +8767,14 @@
         },
         "menyatukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disatukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "persatuan": {
           "pos": "nomina",
@@ -8402,7 +8830,8 @@
         },
         "disebarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "sebaran": {
           "pos": "nomina",
@@ -8459,7 +8888,8 @@
         },
         "disebut": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "sebutan": {
           "pos": "nomina",
@@ -8479,7 +8909,8 @@
         },
         "disebutkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -8507,11 +8938,14 @@
       "turunan": {
         "menyedihkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disedihkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kesedihan": {
           "pos": "nomina",
@@ -8541,11 +8975,14 @@
       "turunan": {
         "menyegerakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disegerakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kesegeraan": {
           "pos": "nomina",
@@ -8560,11 +8997,14 @@
       "turunan": {
         "menyehatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disehatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penyehat": {
           "pos": "nomina",
@@ -8648,11 +9088,14 @@
         },
         "menyekolahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disekolahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "persekolahan": {
           "pos": "nomina",
@@ -8707,11 +9150,14 @@
       "turunan": {
         "menyelamatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diselamatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penyelamat": {
           "pos": "nomina",
@@ -8727,7 +9173,8 @@
         },
         "selamatkan": {
           "pos": "verba",
-          "pola": "-kan"
+          "pola": "-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -8738,11 +9185,14 @@
       "turunan": {
         "menyelesaikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diselesaikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penyelesaian": {
           "pos": "nomina",
@@ -8750,7 +9200,8 @@
         },
         "terselesaikan": {
           "pos": "verba",
-          "pola": "ter-kan"
+          "pola": "ter-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -8805,11 +9256,14 @@
         },
         "menyempitkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disempitkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penyempitan": {
           "pos": "nomina",
@@ -8839,11 +9293,14 @@
       "turunan": {
         "menyenangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disenangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kesenangan": {
           "pos": "nomina",
@@ -8924,7 +9381,8 @@
         },
         "disentuh": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "sentuhan": {
           "pos": "nomina",
@@ -8977,11 +9435,14 @@
         },
         "menyepikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disepikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -9094,7 +9555,8 @@
         },
         "disewa": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "menyewakan": {
           "pos": "verba",
@@ -9102,7 +9564,8 @@
         },
         "disewakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "sewaan": {
           "pos": "nomina",
@@ -9151,11 +9614,14 @@
       "turunan": {
         "menyibukkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disibukkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kesibukan": {
           "pos": "nomina",
@@ -9180,7 +9646,8 @@
         },
         "disikat": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penyikat": {
           "pos": "nomina",
@@ -9207,7 +9674,8 @@
         },
         "disimak": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "simakan": {
           "pos": "nomina",
@@ -9234,7 +9702,8 @@
         },
         "disimpan": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "simpanan": {
           "pos": "nomina",
@@ -9275,7 +9744,8 @@
         },
         "disiram": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "siraman": {
           "pos": "nomina",
@@ -9349,7 +9819,8 @@
         },
         "disukai": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "kesukaan": {
           "pos": "nomina",
@@ -9368,11 +9839,14 @@
       "turunan": {
         "menyulitkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disulitkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kesulitan": {
           "pos": "nomina",
@@ -9427,7 +9901,8 @@
         },
         "menyuratkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "suratan": {
           "pos": "nomina",
@@ -9462,11 +9937,14 @@
         },
         "menyusukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "disusukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "persusuan": {
           "pos": "nomina",
@@ -9485,7 +9963,8 @@
         },
         "disusul": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "susulan": {
           "pos": "nomina",
@@ -9516,7 +9995,8 @@
         },
         "disusun": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "susunan": {
           "pos": "nomina",
@@ -9553,7 +10033,8 @@
         },
         "diketahui": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "ketahuan": {
           "pos": "verba",
@@ -9580,7 +10061,8 @@
         },
         "menahunkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -9591,11 +10073,14 @@
       "turunan": {
         "menajamkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditajamkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "ketajaman": {
           "pos": "nomina",
@@ -9632,11 +10117,14 @@
         },
         "menakutkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditakutkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "ketakutan": {
           "pos": "nomina",
@@ -9670,7 +10158,8 @@
         },
         "ditanam": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tanaman": {
           "pos": "nomina",
@@ -9701,7 +10190,8 @@
         },
         "ditangkap": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tangkapan": {
           "pos": "nomina",
@@ -9747,7 +10237,8 @@
         },
         "ditanyakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "pertanyaan": {
           "pos": "nomina",
@@ -9759,7 +10250,8 @@
         },
         "ditanyai": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "menanyai": {
           "pos": "verba",
@@ -9796,11 +10288,14 @@
         },
         "menarikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditarikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "bertari": {
           "pos": "verba",
@@ -9819,7 +10314,8 @@
         },
         "ditaruh": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tertaruh": {
           "pos": "verba",
@@ -9853,7 +10349,8 @@
         },
         "ditata": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "menatanya": {
           "pos": "verba",
@@ -9888,11 +10385,14 @@
         },
         "menebalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditebalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penebalan": {
           "pos": "nomina",
@@ -9926,7 +10426,8 @@
         },
         "ditekan": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tekanan": {
           "pos": "nomina",
@@ -9957,7 +10458,8 @@
         },
         "ditelan": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "telanan": {
           "pos": "nomina",
@@ -10011,11 +10513,14 @@
         },
         "menelurkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditelurkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "peneluran": {
           "pos": "nomina",
@@ -10061,7 +10566,8 @@
         },
         "ditendang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tendangan": {
           "pos": "nomina",
@@ -10095,11 +10601,14 @@
       "turunan": {
         "menentukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditentukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penentu": {
           "pos": "nomina",
@@ -10130,11 +10639,14 @@
         },
         "menerangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diterangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penerangan": {
           "pos": "nomina",
@@ -10153,11 +10665,14 @@
       "turunan": {
         "menerbangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diterbangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penerbang": {
           "pos": "nomina",
@@ -10203,7 +10718,8 @@
         },
         "diterima": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penerima": {
           "pos": "nomina",
@@ -10222,11 +10738,14 @@
       "turunan": {
         "meneruskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diteruskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penerus": {
           "pos": "nomina",
@@ -10265,11 +10784,14 @@
         },
         "menidurkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditidurkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -10303,7 +10825,8 @@
         },
         "ditimbang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "timbangan": {
           "pos": "nomina",
@@ -10330,11 +10853,14 @@
       "turunan": {
         "meninggalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditinggalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "tertinggal": {
           "pos": "verba",
@@ -10369,11 +10895,14 @@
         },
         "meninggikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditinggikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "peninggian": {
           "pos": "nomina",
@@ -10400,11 +10929,14 @@
         },
         "menipiskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditipiskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penipisan": {
           "pos": "nomina",
@@ -10438,7 +10970,8 @@
         },
         "ditolak": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penolakan": {
           "pos": "nomina",
@@ -10469,7 +11002,8 @@
         },
         "ditolong": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penolong": {
           "pos": "nomina",
@@ -10492,7 +11026,8 @@
         },
         "ditonton": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tontonan": {
           "pos": "nomina",
@@ -10508,7 +11043,8 @@
         },
         "ditontonkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "menontonkan": {
           "pos": "verba",
@@ -10549,7 +11085,9 @@
         },
         "dituakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "ketua": {
           "pos": "nomina",
@@ -10576,7 +11114,8 @@
         },
         "dituai": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penuai": {
           "pos": "nomina",
@@ -10603,7 +11142,8 @@
         },
         "dituangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "tuangan": {
           "pos": "nomina",
@@ -10645,7 +11185,8 @@
         },
         "ditukar": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tukaran": {
           "pos": "nomina",
@@ -10673,7 +11214,8 @@
         },
         "ditukarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -10684,7 +11226,8 @@
       "turunan": {
         "ditulis": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tulisan": {
           "pos": "nomina",
@@ -10700,7 +11243,8 @@
         },
         "dituliskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "tertulis": {
           "pos": "verba",
@@ -10723,11 +11267,14 @@
         },
         "menumbuhkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditumbuhkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pertumbuhan": {
           "pos": "nomina",
@@ -10750,11 +11297,14 @@
       "turunan": {
         "menumpulkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "ditumpulkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "ketumpulan": {
           "pos": "nomina",
@@ -10777,7 +11327,8 @@
         },
         "ditunggu": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "menunggui": {
           "pos": "verba",
@@ -10785,7 +11336,8 @@
         },
         "ditunggui": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         },
         "penunggu": {
           "pos": "nomina",
@@ -10812,11 +11364,14 @@
         },
         "menurunkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diturunkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penurunan": {
           "pos": "nomina",
@@ -10843,7 +11398,8 @@
         },
         "ditusuk": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "tusukan": {
           "pos": "nomina",
@@ -10874,7 +11430,8 @@
         },
         "ditutup": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "penutup": {
           "pos": "nomina",
@@ -10894,7 +11451,8 @@
         },
         "ditutupi": {
           "pos": "verba",
-          "pola": "di-i"
+          "pola": "di-i",
+          "suara": "pasif"
         }
       }
     },
@@ -10905,11 +11463,14 @@
       "turunan": {
         "menguangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diuangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keuangan": {
           "pos": "nomina",
@@ -10936,7 +11497,8 @@
         },
         "diucapkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         },
         "ucapan": {
           "pos": "nomina",
@@ -10963,7 +11525,8 @@
         },
         "diukur": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "ukuran": {
           "pos": "nomina",
@@ -10994,7 +11557,8 @@
         },
         "diundang": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "undangan": {
           "pos": "nomina",
@@ -11014,7 +11578,8 @@
         },
         "diundangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "suara": "pasif"
         }
       }
     },
@@ -11029,7 +11594,8 @@
         },
         "diunduh": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "unduhan": {
           "pos": "nomina",
@@ -11060,7 +11626,8 @@
         },
         "diunggah": {
           "pos": "verba",
-          "pola": "di-"
+          "pola": "di-",
+          "suara": "pasif"
         },
         "unggahan": {
           "pos": "nomina",
@@ -11184,11 +11751,14 @@
       "turunan": {
         "membetulkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibetulkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembetulan": {
           "pos": "nomina",
@@ -11228,11 +11798,14 @@
         },
         "mencairkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dicairkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pencairan": {
           "pos": "nomina",
@@ -11251,11 +11824,14 @@
         },
         "menceritakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diceritakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pencerita": {
           "pos": "nomina",
@@ -11299,11 +11875,14 @@
         },
         "mengedepankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikedepankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -11345,11 +11924,14 @@
         },
         "menggambarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digambarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penggambaran": {
           "pos": "nomina",
@@ -11364,7 +11946,8 @@
       "turunan": {
         "menggampangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -11398,11 +11981,14 @@
       "turunan": {
         "menggemukkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digemukkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kegemukan": {
           "pos": "nomina",
@@ -11465,11 +12051,14 @@
         },
         "membelanjakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibelanjakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembelanjaan": {
           "pos": "nomina",
@@ -11540,11 +12129,14 @@
         },
         "memberangkatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diberangkatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemberangkatan": {
           "pos": "nomina",
@@ -11559,11 +12151,14 @@
       "turunan": {
         "memberhentikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diberhentikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemberhentian": {
           "pos": "nomina",
@@ -11582,11 +12177,14 @@
         },
         "menguntungkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diuntungkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -11597,11 +12195,14 @@
       "turunan": {
         "membiasakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibiasakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebiasaan": {
           "pos": "nomina",
@@ -11670,11 +12271,14 @@
       "turunan": {
         "membutuhkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibutuhkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebutuhan": {
           "pos": "nomina",
@@ -11704,7 +12308,8 @@
       "turunan": {
         "mencerdaskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "kecerdasan": {
           "pos": "nomina",
@@ -11727,11 +12332,14 @@
         },
         "mencontohkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dicontohkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "percontohan": {
           "pos": "nomina",
@@ -11773,11 +12381,14 @@
         },
         "mencerminkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dicerminkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pencerminan": {
           "pos": "nomina",
@@ -11846,11 +12457,14 @@
         },
         "mendamaikan": {
           "pos": "verba",
-          "pola": "men-kan"
+          "pola": "men-kan",
+          "valensi": "transitif"
         },
         "didamaikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pendamai": {
           "pos": "nomina",
@@ -11896,11 +12510,14 @@
         },
         "mendiamkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didiamkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "terdiam": {
           "pos": "verba",
@@ -11923,11 +12540,14 @@
         },
         "mendoakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didoakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -11964,11 +12584,14 @@
       "turunan": {
         "mengabadikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diabadikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keabadian": {
           "pos": "nomina",
@@ -12066,11 +12689,14 @@
       "turunan": {
         "mengagungkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diagungkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keagungan": {
           "pos": "nomina",
@@ -12112,11 +12738,14 @@
         },
         "mengakibatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diakibatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "akibatnya": {
           "pos": "nomina",
@@ -12131,11 +12760,14 @@
       "turunan": {
         "mengaktifkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diaktifkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengaktifan": {
           "pos": "nomina",
@@ -12164,7 +12796,9 @@
         },
         "dialamatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengalamatan": {
           "pos": "nomina",
@@ -12343,11 +12977,14 @@
         },
         "mengapungkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diapungkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -12362,11 +12999,14 @@
         },
         "mengarahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diarahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengarah": {
           "pos": "nomina",
@@ -12503,11 +13143,14 @@
       "turunan": {
         "mengawetkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diawetkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengawet": {
           "pos": "nomina",
@@ -12540,11 +13183,14 @@
         },
         "membahayakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibahayakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -12610,11 +13256,14 @@
         },
         "membalikkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibalikkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "terbalik": {
           "pos": "adjektiva",
@@ -12637,11 +13286,14 @@
       "turunan": {
         "membandingkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibandingkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perbandingan": {
           "pos": "nomina",
@@ -12668,11 +13320,14 @@
       "turunan": {
         "membanggakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibanggakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebanggaan": {
           "pos": "nomina",
@@ -12737,11 +13392,14 @@
         },
         "membariskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibariskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "barisan": {
           "pos": "nomina",
@@ -12814,11 +13472,14 @@
         },
         "membayangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibayangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "terbayang": {
           "pos": "verba",
@@ -12833,11 +13494,14 @@
       "turunan": {
         "membebaskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibebaskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebebasan": {
           "pos": "nomina",
@@ -12864,7 +13528,8 @@
       "turunan": {
         "memberanikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "keberanian": {
           "pos": "nomina",
@@ -12906,11 +13571,14 @@
       "turunan": {
         "membeningkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibeningkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -12921,11 +13589,14 @@
       "turunan": {
         "membengkokkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibengkokkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembengkokan": {
           "pos": "nomina",
@@ -12946,7 +13617,8 @@
       "turunan": {
         "mengacuhkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -13000,11 +13672,14 @@
         },
         "mengadukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diadukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -13066,11 +13741,14 @@
       "turunan": {
         "mengakrabkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diakrabkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keakraban": {
           "pos": "nomina",
@@ -13126,11 +13804,14 @@
         },
         "mengalirkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dialirkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "aliran": {
           "pos": "nomina",
@@ -13161,11 +13842,14 @@
       "turunan": {
         "mengandalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diandalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keandalan": {
           "pos": "nomina",
@@ -13236,11 +13920,14 @@
       "turunan": {
         "menganjurkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dianjurkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "anjuran": {
           "pos": "nomina",
@@ -13294,11 +13981,14 @@
         },
         "mengartikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diartikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "artinya": {
           "pos": "nomina",
@@ -13364,11 +14054,14 @@
       "turunan": {
         "mengasumsikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diasumsikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -13453,11 +14146,14 @@
       "turunan": {
         "membakukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibakukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembakuan": {
           "pos": "nomina",
@@ -13506,11 +14202,14 @@
       "turunan": {
         "membangkitkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibangkitkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebangkitan": {
           "pos": "nomina",
@@ -13591,11 +14290,14 @@
       "turunan": {
         "membatalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibatalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembatalan": {
           "pos": "nomina",
@@ -13633,11 +14335,14 @@
         },
         "membentangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibentangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "bentangan": {
           "pos": "nomina",
@@ -13696,11 +14401,14 @@
       "turunan": {
         "memberitakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diberitakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemberitaan": {
           "pos": "nomina",
@@ -13721,11 +14429,14 @@
       "turunan": {
         "membocorkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibocorkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebocoran": {
           "pos": "nomina",
@@ -13759,11 +14470,14 @@
       "turunan": {
         "memboroskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diboroskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pemborosan": {
           "pos": "nomina",
@@ -13778,11 +14492,14 @@
       "turunan": {
         "membuktikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibuktikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pembuktian": {
           "pos": "nomina",
@@ -13843,11 +14560,14 @@
         },
         "membusukkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibusukkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebusukan": {
           "pos": "nomina",
@@ -13912,11 +14632,14 @@
         },
         "mencampurkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dicampurkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -14006,7 +14729,8 @@
         },
         "mencelakakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "kecelakaan": {
           "pos": "nomina",
@@ -14021,11 +14745,14 @@
       "turunan": {
         "mencemaskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dicemaskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kecemasan": {
           "pos": "nomina",
@@ -14051,11 +14778,14 @@
       "turunan": {
         "mencerahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dicerahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pencerahan": {
           "pos": "nomina",
@@ -14078,11 +14808,14 @@
         },
         "menceraikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diceraikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perceraian": {
           "pos": "nomina",
@@ -14120,11 +14853,14 @@
       "turunan": {
         "mencocokkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dicocokkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kecocokan": {
           "pos": "nomina",
@@ -14187,11 +14923,14 @@
         },
         "mendasarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didasarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "mendasar": {
           "pos": "adjektiva",
@@ -14258,11 +14997,14 @@
         },
         "membebankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibebankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "terbebani": {
           "pos": "adjektiva",
@@ -14319,11 +15061,14 @@
         },
         "membibitkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibibitkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -14340,11 +15085,14 @@
       "turunan": {
         "membingungkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibingungkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebingungan": {
           "pos": "nomina",
@@ -14374,11 +15122,14 @@
         },
         "membisikkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibisikkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "bisikan": {
           "pos": "nomina",
@@ -14401,11 +15152,14 @@
         },
         "membekukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibekukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kebekuan": {
           "pos": "nomina",
@@ -14474,11 +15228,14 @@
       "turunan": {
         "membereskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dibereskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "beres-beres": {
           "pos": "verba",
@@ -14580,11 +15337,14 @@
         },
         "mendagangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didagangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "dagangan": {
           "pos": "nomina",
@@ -14635,11 +15395,14 @@
       "turunan": {
         "mendangkalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didangkalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kedangkalan": {
           "pos": "nomina",
@@ -14681,11 +15444,14 @@
       "turunan": {
         "mendedikasikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didedikasikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -14721,11 +15487,14 @@
         },
         "mendemonstrasikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didemonstrasikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -14790,11 +15559,14 @@
         },
         "mendesakkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didesakkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pendesak": {
           "pos": "nomina",
@@ -14946,11 +15718,14 @@
         },
         "mendisiplinkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didisiplinkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kedisiplinan": {
           "pos": "nomina",
@@ -14975,11 +15750,14 @@
         },
         "mendiskusikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didiskusikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -15047,11 +15825,14 @@
         },
         "mendukakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "didukakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kedukaan": {
           "pos": "nomina",
@@ -15134,11 +15915,14 @@
       "turunan": {
         "mengefisienkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diefisienkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -15186,11 +15970,14 @@
       "turunan": {
         "mengekspresikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diekspresikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -15322,11 +16109,14 @@
       "turunan": {
         "memfavoritkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "difavoritkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -15389,11 +16179,14 @@
       "turunan": {
         "memfilmkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "difilmkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perfilman": {
           "pos": "nomina",
@@ -15469,11 +16262,14 @@
         },
         "memfokuskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "difokuskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "terfokus": {
           "pos": "adjektiva",
@@ -15488,11 +16284,14 @@
       "turunan": {
         "memformalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diformalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "formalitas": {
           "pos": "nomina",
@@ -15585,11 +16384,14 @@
         },
         "memfungsikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "difungsikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "fungsional": {
           "pos": "adjektiva",
@@ -15629,11 +16431,14 @@
         },
         "menggairahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digairahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -15693,11 +16498,14 @@
         },
         "menggantungkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digantungkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penggantung": {
           "pos": "nomina",
@@ -15720,11 +16528,14 @@
         },
         "menggariskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digariskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -15839,11 +16650,14 @@
       "turunan": {
         "menggenapkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digenapkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penggenapan": {
           "pos": "nomina",
@@ -15877,11 +16691,14 @@
         },
         "menggerakkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digerakkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "gerakan": {
           "pos": "nomina",
@@ -15934,11 +16751,14 @@
         },
         "menggetarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digetarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "getaran": {
           "pos": "nomina",
@@ -16002,11 +16822,14 @@
         },
         "menggolongkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digolongkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "golongan": {
           "pos": "nomina",
@@ -16029,11 +16852,14 @@
         },
         "menggosipkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digosipkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -16063,11 +16889,14 @@
         },
         "menggoyangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digoyangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "goyangan": {
           "pos": "nomina",
@@ -16088,11 +16917,14 @@
       "turunan": {
         "menggugurkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digugurkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "guguran": {
           "pos": "nomina",
@@ -16119,11 +16951,14 @@
         },
         "menggulirkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digulirkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengguliran": {
           "pos": "nomina",
@@ -16142,11 +16977,14 @@
         },
         "menggunakan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digunakan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kegunaan": {
           "pos": "nomina",
@@ -16175,11 +17013,14 @@
       "turunan": {
         "menghabiskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihabiskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kehabisan": {
           "pos": "verba",
@@ -16225,7 +17066,8 @@
         },
         "menghadiahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihadiahi": {
           "pos": "verba",
@@ -16233,7 +17075,9 @@
         },
         "dihadiahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -16256,11 +17100,14 @@
         },
         "menghadirkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihadirkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -16283,11 +17130,14 @@
         },
         "menghafalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihafalkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penghafal": {
           "pos": "nomina",
@@ -16375,11 +17225,14 @@
       "turunan": {
         "menghaluskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihaluskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kehalusan": {
           "pos": "nomina",
@@ -16441,11 +17294,14 @@
       "turunan": {
         "menghancurkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihancurkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kehancuran": {
           "pos": "nomina",
@@ -16468,11 +17324,14 @@
       "turunan": {
         "menghanguskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihanguskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -16506,11 +17365,14 @@
       "turunan": {
         "mengharamkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diharamkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "keharaman": {
           "pos": "nomina",
@@ -16548,11 +17410,14 @@
         },
         "menghasilkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihasilkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penghasil": {
           "pos": "nomina",
@@ -16602,11 +17467,14 @@
         },
         "menghembuskan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihembuskan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "hembusan": {
           "pos": "nomina",
@@ -16683,11 +17551,14 @@
       "turunan": {
         "menghidangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihidangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "hidangan": {
           "pos": "nomina",
@@ -16706,11 +17577,14 @@
         },
         "menghijaukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dihijaukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kehijauan": {
           "pos": "nomina",
@@ -16739,11 +17613,14 @@
         },
         "menggelisahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digelisahkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -16760,11 +17637,14 @@
       "turunan": {
         "menggentarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digentarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -16785,7 +17665,8 @@
         },
         "menggetirkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -16800,11 +17681,14 @@
         },
         "menggiatkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "digiatkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "penggiatan": {
           "pos": "nomina",
@@ -16865,11 +17749,14 @@
       "turunan": {
         "mengizinkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diizinkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perizinan": {
           "pos": "nomina",
@@ -16884,11 +17771,14 @@
       "turunan": {
         "mengiklankan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diiklankan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pengiklan": {
           "pos": "nomina",
@@ -16954,11 +17844,14 @@
         },
         "menyeimbangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diseimbangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -17114,11 +18007,14 @@
         },
         "menjatuhkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dijatuhkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kejatuhan": {
           "pos": "nomina",
@@ -17180,11 +18076,14 @@
         },
         "menjodohkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dijodohkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "perjodohan": {
           "pos": "nomina",
@@ -17243,11 +18142,14 @@
       "turunan": {
         "mengagetkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikagetkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kekagetan": {
           "pos": "nomina",
@@ -17286,11 +18188,14 @@
       "turunan": {
         "mengandangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikandangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         }
       }
     },
@@ -17349,7 +18254,8 @@
         },
         "mengebalkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -17408,11 +18314,14 @@
       "turunan": {
         "mengkhususkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dikhususkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kekhususan": {
           "pos": "nomina",
@@ -17471,11 +18380,14 @@
       "turunan": {
         "melahirkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilahirkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelahiran": {
           "pos": "nomina",
@@ -17509,11 +18421,14 @@
         },
         "melakukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilakukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "pelaku": {
           "pos": "nomina",
@@ -17536,11 +18451,14 @@
       "turunan": {
         "melalaikan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilalaikan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelalaian": {
           "pos": "nomina",
@@ -17561,11 +18479,14 @@
       "turunan": {
         "melancarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilancarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelancaran": {
           "pos": "nomina",
@@ -17662,11 +18583,14 @@
       "turunan": {
         "melarutkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilarutkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "larutan": {
           "pos": "nomina",
@@ -17720,7 +18644,8 @@
         },
         "melayakkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -17762,7 +18687,8 @@
         },
         "melelahkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         }
       }
     },
@@ -17784,11 +18710,14 @@
       "turunan": {
         "melembapkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilembapkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelembapan": {
           "pos": "nomina",
@@ -17803,11 +18732,14 @@
       "turunan": {
         "melembutkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilembutkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelembutan": {
           "pos": "nomina",
@@ -17864,11 +18796,14 @@
       "turunan": {
         "melenturkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilenturkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelenturan": {
           "pos": "nomina",
@@ -17900,11 +18835,14 @@
       "turunan": {
         "meletakkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "diletakkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "peletakan": {
           "pos": "nomina",
@@ -18021,11 +18959,14 @@
       "turunan": {
         "melonggarkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dilonggarkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kelonggaran": {
           "pos": "nomina",
@@ -18044,7 +18985,8 @@
         },
         "melucukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "kelucuan": {
           "pos": "nomina",
@@ -18071,11 +19013,14 @@
       "turunan": {
         "memajukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimajukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemajuan": {
           "pos": "nomina",
@@ -18094,11 +19039,14 @@
       "turunan": {
         "mematangkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimatangkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kematangan": {
           "pos": "nomina",
@@ -18121,11 +19069,14 @@
         },
         "memampukan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimampukan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "ketidakmampuan": {
           "pos": "nomina",
@@ -18140,11 +19091,14 @@
       "turunan": {
         "memunculkan": {
           "pos": "verba",
-          "pola": "me-kan"
+          "pola": "me-kan",
+          "valensi": "transitif"
         },
         "dimunculkan": {
           "pos": "verba",
-          "pola": "di-kan"
+          "pola": "di-kan",
+          "valensi": "transitif",
+          "suara": "pasif"
         },
         "kemunculan": {
           "pos": "nomina",
