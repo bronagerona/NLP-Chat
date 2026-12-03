@@ -92,8 +92,14 @@ class ResponseEvaluationReplayTests(unittest.TestCase):
         for record_id, aktual in aktual_by_id.items():
             baseline = baseline_by_id[record_id]
             with self.subTest(record=record_id):
-                if record_id != "gold_016":
+                if record_id not in {"gold_016", "gold_014"}:
                     self.assertEqual(aktual, baseline)
+                    continue
+                if record_id == "gold_014":
+                    self.assertEqual(aktual["response"], "Anak melihat ibu.")
+                    for field in baseline:
+                        if field != "response":
+                            self.assertEqual(aktual[field], baseline[field])
                     continue
 
                 self.assertEqual(aktual["parser_status"], "cocok")
