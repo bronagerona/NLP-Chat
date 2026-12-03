@@ -242,3 +242,31 @@ Bentuk-bentuk ini dicatat pada lemma asal masing-masing dengan pola internal `-n
 
 Perubahan kamus: commit `a0d0e6fb01806e5dafe46914383db5158dc9669c`.
 
+## Penyelesaian turunan lemma kosong — batch 5
+
+Batch kelima menambahkan tujuh bentuk reduplikasi yang lazim:
+
+- `sana` → `sana-sini`.
+- `kalau` → `kalau-kalau`.
+- `bukan` → `bukan-bukan`.
+- `jangan` → `jangan-jangan`.
+- `belum` → `belum-belum`.
+- `sedang` → `sedang-sedang`.
+- `saja` → `saja-saja`.
+
+Semua memakai pola internal `ulang`. Bentuk yang hanya mungkin dibuat secara teoritis tetapi tidak lazim tidak dipaksakan.
+
+### Validasi setelah batch 5
+
+- Jumlah lemma inti: 551.
+- Lemma dengan turunan: 449.
+- Lemma tanpa turunan: 102.
+- Jumlah bentuk turunan: 1835.
+- Duplikasi lemma inti: 0.
+- Duplikasi bentuk turunan: 0.
+- Benturan dengan lemma inti: 0.
+- Turunan tanpa POS/pola: 0.
+- Entri inti tidak lengkap: 0.
+
+Perubahan kamus: commit `172e281f911df3fb438494ff4b292b6f914e4f98`.
+
