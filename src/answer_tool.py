@@ -336,6 +336,10 @@ def _kapitalisasi_peran(kata, kapital):
 def _frasa_predikat(predikat):
     if not isinstance(predikat, Mapping):
         return []
+    # Bentuk asli dipakai untuk realisasi; lemma tetap menjadi dasar analisis makna.
+    kata = predikat.get("kata")
+    if isinstance(kata, list) and kata:
+        return [str(item) for item in kata]
     lemma = predikat.get("lemma")
     return [str(item) for item in lemma] if isinstance(lemma, list) else []
 
