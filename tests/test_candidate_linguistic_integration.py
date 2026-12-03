@@ -20,9 +20,9 @@ class CandidateLinguisticIntegrationTests(unittest.TestCase):
         self.assertEqual(self.laporan["jumlah_diperiksa"], 50)
         self.assertEqual(self.laporan["status"], "LULUS")
 
-    def test_seluruh_kandidat_dikenali_morphological_analyzer_sebagai_lema(self):
-        self.assertEqual(self.laporan["morfologi_lulus"], 50)
-        self.assertTrue(all(x["morfologi"] == "LULUS" for x in self.laporan["hasil"]))
+    def test_seluruh_kandidat_terdaftar_dengan_pos_yang_benar(self):
+        self.assertEqual(self.laporan["kamus_lulus"], 50)
+        self.assertTrue(all(x["kamus"] == "LULUS" for x in self.laporan["hasil"]))
 
     def test_parser_menguji_kategori_yang_didukung_dan_menandai_batasannya(self):
         self.assertEqual(self.laporan["parser_lulus"], 48)
