@@ -18,6 +18,7 @@ class Chatbot:
         self.record_kamus = muat_record_kamus()
         self.kamus = kamus if kamus is not None else proyeksi_kamus(self.record_kamus)
         self.speaker_id = speaker_id
+        self.persona = {"nama": "Joni", "peran": "Jagoan Parser"}
         self.konteks = konteks_baru()
 
     def kirim(
@@ -71,6 +72,7 @@ class Chatbot:
             },
             "available_facts": hasil_dialog["fakta_tersedia"],
             "dialog_context": hasil_dialog,
+            "persona": dict(self.persona),
         }
         hasil_respons = hasilkan_respons(
             snapshot_jawaban, hasil_intent, hasil_semantik, hasil_dialog,
@@ -81,6 +83,8 @@ class Chatbot:
             "respons": hasil_respons["respons"],
             "status": hasil_respons["status"],
             "jawaban": hasil_jawaban,
+            "rencana_respons": hasil_respons.get("rencana_respons"),
+            "persona": dict(self.persona),
             "intent": hasil_intent["intent"],
             "fungsi_ujaran": hasil_respons["fungsi_ujaran"],
             "parser": hasil_parser["status"],
