@@ -14,7 +14,8 @@ Checklist ini adalah rencana kerja, bukan bukti bahwa seluruh tahap telah diimpl
 - [ ] Morphological Analyzer sudah dihapus dari sistem dan tidak termasuk dalam arsitektur maupun rencana integrasi saat ini.
 - [ ] Semantic Interpreter menangani pemahaman makna dan relasi semantik.
 - [ ] Dialog Manager menangani fakta, rujukan, provenance, dan konteks percakapan.
-- [ ] Answer Tool menerima hasil pemahaman dan konteks, lalu menentukan apa yang perlu disampaikan sebagai respons.
+- [x] Answer Tool menerima hasil pemahaman dan konteks, lalu menentukan apa yang perlu disampaikan sebagai respons.
+- [x] Identitas runtime chatbot ditetapkan sebagai Joni, Jagoan Parser, tanpa mengarang preferensi atau kebutuhan pribadi.
 - [ ] Answer Tool menjadi pemilik perencanaan respons, pemilihan isi, dan pembentukan jawaban.
 - [ ] Answer Tool tidak sekadar menyalin, mencerminkan, atau memparafrasekan input pengguna; ia harus mampu mengambil giliran percakapan secara relevan.
 - [ ] Tidak menggunakan dialog template, bank respons, atau pasangan pertanyaan-jawaban sebagai jalur utama maupun fallback.
