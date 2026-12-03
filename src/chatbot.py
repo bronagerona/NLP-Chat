@@ -52,30 +52,19 @@ class Chatbot:
 
         hasil_parser = parse_teks(teks, self.kamus)
         hasil_semantik = interpretasi_semantik(hasil_parser, self.record_kamus)
-        penerima = addressee_id
-        makna_input = hasil_semantik.get("makna")
-        if penerima is None and speaker != "joni" and isinstance(makna_input, dict):
-            for nama_peran in ("pelaku", "objek", "pelengkap"):
-                peran = makna_input.get(nama_peran)
-                if (
-                    isinstance(peran, dict)
-                    and peran.get("lemma") in (["kamu"], ["anda"], ["engkau"], ["kau"])
-                ):
-                    penerima = "joni"
-                    break
         hasil_intent = kenali_intent(
             teks, hasil_parser, hasil_semantik, giliran=self.konteks["giliran"]
         )
         hasil_dialog = kelola_dialog(
             self.konteks, teks, hasil_semantik, hasil_intent["intent"],
             speaker_id=speaker,
-            addressee_id=penerima,
+            addressee_id=addressee_id,
             fakta_karakter=fakta_karakter,
         )
         self.konteks = hasil_dialog["konteks"]
         snapshot_jawaban = {
             "turn": {
-                "text": teks, "speaker": speaker, "addressee": penerima,
+                "text": teks, "speaker": speaker, "addressee": addressee_id,
             },
             "semantic_interpretation": {
                 **hasil_semantik,
