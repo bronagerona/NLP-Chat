@@ -425,6 +425,18 @@ class SemanticInterpreterTests(unittest.TestCase):
                 "acuan": {"lemma": ["mandi"], "kata": ["mandi"]},
             },
         )
+    def test_pertanyaan_objek_pada_pelengkap_modal_menargetkan_verba_pelengkap(self):
+        hasil = self.makna("Kamu mau makan apa?")
+        self.assertEqual(hasil["status"], "lengkap")
+        makna = hasil["makna"]
+        self.assertEqual(makna["jenis"], "pertanyaan")
+        self.assertEqual(makna["target_pertanyaan"], "objek")
+        self.assertEqual(makna["predikat"]["lemma"], ["makan"])
+        self.assertEqual(makna["modal"]["lemma"], ["mau"])
+        self.assertEqual(makna["pelengkap"]["lemma"], ["makan"])
+        self.assertEqual(makna["objek"]["lemma"], ["apa"])
+
+
 
 if __name__ == "__main__":
     unittest.main()
