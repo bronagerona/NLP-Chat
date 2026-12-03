@@ -308,3 +308,44 @@ Perubahan kamus: commit `ca0e76e038d11cb9cee449b221d9ceaeb43bdb50`.
 
 Struktur data bersih setelah dua relasi turunan yang keliru dihapus. Audit linguistik untuk bentuk-bentuk yang jarang atau bergantung konteks—misalnya `pejalan`, `perotian`, `persayuran`, `dimaui`, dan `tertaruh`—masih perlu dilanjutkan secara bertahap. Tidak ada GitHub Actions yang dijalankan karena validasi ini dapat dilakukan langsung.
 
+## Audit menyeluruh lanjutan — 3 Desember 2026
+
+Seluruh 551 lemma ditinjau per rentang 50 entri, termasuk bentuk turunan, kecocokan lemma, POS, dan pola internal. Temuan yang cukup pasti langsung diperbaiki; bentuk yang masih bergantung konteks tidak diubah berdasarkan tebakan.
+
+### Koreksi isi dan POS
+
+- Menghapus `sana-sini` dari turunan `sana`: pasangan tetap dua kata berbeda, bukan turunan dari satu lemma.
+- Menghapus `beramah-tamah` dari turunan `ramah`: bentuk berpasangan dengan unsur `tamah`, bukan reduplikasi dari lemma yang sama.
+- Menghapus `beruang` dari turunan `uang`: bentuk yang paling dikenal adalah nomina nama hewan; pemetaan sebagai verba turunan `uang` berisiko salah mengklasifikasikan kata.
+- Memperbaiki POS menjadi `adjektiva` untuk `berbeda`, `berair`, `berbatu`, `berangin`, `berbintang`, `berdaging`, `bergula`, dan `bermasalah`.
+- Memperbaiki pola `penyatuan` dari `peng-an` menjadi `pe-an`.
+- Menyelaraskan lima pola yang sebelumnya tidak cocok dengan konvensi internal: `perebus`, `perakit`, dan `perancang` menjadi `pe-`; `perebusan` dan `perancangan` menjadi `per-an`.
+- Menyederhanakan 226 label variasi `peng-`, `pem-`, `pen-`, `peng-an`, `pem-an`, dan `pen-an` menjadi label internal yang lebih sederhana, yaitu `pe-` dan `pe-an`. Pengecualian khusus `pel-` dan `pel-an` tetap dipertahankan untuk keluarga `belajar/pelajar/pelajaran`.
+- Pola `per-an` tetap dipertahankan sebagai kategori tersendiri, sesuai konvensi proyek, misalnya `perjalanan`, `perancangan`, dan `perebusan`.
+
+Perubahan data pada rangkaian commit:
+- `ca0e76e038d11cb9cee449b221d9ceaeb43bdb50`
+- `5855c80039430259d7bd5d32ec8f6ad570f102dc`
+- `e8316aa2246756fe269544e95b298434d7832500`
+- `7b027bd9760a5cc5503ec18b2b9955b7e1569194`
+- `d38453ac4be9dcc852909b2fef83388ede25da27`
+
+### Validasi terbaru
+
+- 551 lemma inti.
+- 448 lemma memiliki turunan; 103 belum memiliki turunan.
+- 1.832 bentuk turunan.
+- 47 jenis label pola internal.
+- Tidak ada lemma inti duplikat.
+- Tidak ada bentuk turunan duplikat.
+- Tidak ada benturan turunan dengan lemma inti.
+- Tidak ada metadata POS/pola kosong atau POS di luar inventaris proyek.
+- Semua entri inti memiliki lemma, POS, makna, dan objek turunan yang valid.
+
+### Temuan yang masih perlu penanganan terpisah
+
+- Analyzer masih belum memberi uraian aturan spesifik untuk beberapa pola, terutama `ulang`, `-nya`, `se-`, dan `bel-`; pencocokan eksplisit kamus tetap mengembalikan lemma dan POS, tetapi penjelasan `imbuhan` dapat menjadi generik.
+- Bentuk seperti `dimaui`, `tertaruh`, `perotian`, `persayuran`, `berayam`, `penumpulan`, `kesegeraan`, dan `sepersembilan` masih ditahan untuk pemeriksaan kelaziman/konteks. Tidak dihapus hanya karena jarang.
+- Audit ini tidak menambah lemma inti dan tidak mengubah makna lemma inti.
+- Validasi dilakukan langsung; GitHub Actions tidak dijalankan karena tidak diperlukan untuk audit data.
+
