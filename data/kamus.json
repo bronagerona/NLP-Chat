@@ -143,7 +143,12 @@
       "lemma": "sana",
       "pos": "penunjuk",
       "makna": "Penunjuk tempat yang jauh dari pembicara dan lawan bicara.",
-      "turunan": {}
+      "turunan": {
+        "sana-sini": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "begini",
@@ -202,7 +207,12 @@
       "lemma": "kalau",
       "pos": "konjungsi",
       "makna": "Kata penghubung percakapan yang menyatakan syarat atau keadaan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "kalau-kalau": {
+          "pos": "konjungsi",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "apabila",
@@ -1352,19 +1362,34 @@
       "lemma": "bukan",
       "pos": "adverbia",
       "makna": "Kata yang menyangkal identitas atau penggolongan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "bukan-bukan": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "jangan",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan larangan untuk melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "jangan-jangan": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "belum",
       "pos": "adverbia",
       "makna": "Kata yang menyatakan bahwa sesuatu belum terjadi atau tercapai sampai saat ini.",
-      "turunan": {}
+      "turunan": {
+        "belum-belum": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "tak",
@@ -1400,7 +1425,12 @@
       "lemma": "saja",
       "pos": "partikel",
       "makna": "Partikel yang membatasi sesuatu pada hal yang disebutkan.",
-      "turunan": {}
+      "turunan": {
+        "saja-saja": {
+          "pos": "adverbia",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "aja",
@@ -1485,7 +1515,12 @@
       "lemma": "sedang",
       "pos": "adverbia",
       "makna": "Kata yang menandai bahwa suatu tindakan atau proses sedang berlangsung pada waktu yang dirujuk.",
-      "turunan": {}
+      "turunan": {
+        "sedang-sedang": {
+          "pos": "adjektiva",
+          "pola": "ulang"
+        }
+      }
     },
     {
       "lemma": "sangat",
