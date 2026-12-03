@@ -85,15 +85,17 @@ def _analisis_predikat(item, kamus_records=None):
     pos = _pos(item)
     negasi = [lemma for lemma in lemmas if lemma in _NEGASI]
     aspek = [lemma for lemma in lemmas if lemma in _PENANDA_ASPEK]
-    inti = [
-        lemma for lemma, kategori in zip(lemmas, pos)
+    indeks_inti = [
+        indeks for indeks, (lemma, kategori) in enumerate(zip(lemmas, pos))
         if lemma not in _NEGASI and lemma not in _PENANDA_ASPEK
         and kategori != "tanya"
     ]
-    pos_inti = [
-        kategori for lemma, kategori in zip(lemmas, pos)
-        if lemma not in _NEGASI and lemma not in _PENANDA_ASPEK
-        and kategori != "tanya"
+    inti = [lemmas[indeks] for indeks in indeks_inti]
+    pos_inti = [pos[indeks] for indeks in indeks_inti]
+    bentuk_asli = item.get("kata", [])
+    kata_inti = [
+        bentuk_asli[indeks] for indeks in indeks_inti
+        if indeks < len(bentuk_asli)
     ]
     if "jangan" in negasi:
         polaritas = "larangan"
@@ -113,6 +115,7 @@ def _analisis_predikat(item, kamus_records=None):
 
     return {
         "lemma": inti,
+        "kata": kata_inti,
         "kategori": kategori,
         "polaritas": polaritas,
         "negasi": negasi,
