@@ -15910,6 +15910,306 @@
       "pos": "nomina",
       "makna": "Hujan yang turun sangat kecil dan ringan.",
       "turunan": {}
+    },
+    {
+      "lemma": "gerobak",
+      "pos": "nomina",
+      "makna": "Kendaraan beroda dua atau lebih yang didorong atau ditarik untuk mengangkut barang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "getah",
+      "pos": "nomina",
+      "makna": "Cairan kental yang keluar dari tumbuhan tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "getar",
+      "pos": "verba",
+      "makna": "Bergerak berulang kali dengan cepat dalam gerakan kecil.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gigih",
+      "pos": "adjektiva",
+      "makna": "Tekun dan pantang menyerah dalam menghadapi kesulitan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gizi",
+      "pos": "nomina",
+      "makna": "Zat dari makanan yang dibutuhkan tubuh untuk tumbuh dan tetap sehat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "goda",
+      "pos": "verba",
+      "makna": "Mengajak atau membujuk seseorang melakukan sesuatu, sering kali dengan cara yang menarik.",
+      "turunan": {}
+    },
+    {
+      "lemma": "golong",
+      "pos": "verba",
+      "makna": "Memasukkan atau mengelompokkan sesuatu ke dalam kelompok tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gosip",
+      "pos": "nomina",
+      "makna": "Percakapan tentang kehidupan atau urusan orang lain yang belum tentu benar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gotong",
+      "pos": "verba",
+      "makna": "Mengangkat atau membawa sesuatu bersama-sama.",
+      "turunan": {}
+    },
+    {
+      "lemma": "goyang",
+      "pos": "verba",
+      "makna": "Bergerak ke kiri dan kanan atau ke berbagai arah secara tidak tetap.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gubuk",
+      "pos": "nomina",
+      "makna": "Rumah kecil dan sederhana, biasanya terbuat dari bahan yang sederhana.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gugur",
+      "pos": "verba",
+      "makna": "Jatuh atau lepas dari tempatnya; juga berarti meninggal dalam perjuangan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gulir",
+      "pos": "verba",
+      "makna": "Bergerak berputar sambil berpindah atau membuat sesuatu bergerak demikian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "guna",
+      "pos": "nomina",
+      "makna": "Manfaat atau kegunaan dari sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gurih",
+      "pos": "adjektiva",
+      "makna": "Memiliki rasa sedap yang khas, biasanya karena kandungan lemak atau bumbu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "habis",
+      "pos": "adjektiva",
+      "makna": "Tidak tersisa lagi atau sudah selesai digunakan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hadang",
+      "pos": "verba",
+      "makna": "Menghalangi atau menghentikan seseorang atau sesuatu yang sedang bergerak.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hadiah",
+      "pos": "nomina",
+      "makna": "Pemberian kepada seseorang sebagai penghargaan atau tanda perhatian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hadir",
+      "pos": "verba",
+      "makna": "Datang dan berada di suatu tempat atau dalam suatu kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hafal",
+      "pos": "adjektiva",
+      "makna": "Sudah melekat dalam ingatan sehingga dapat diingat kembali dengan tepat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hajar",
+      "pos": "verba",
+      "makna": "Memukul atau menyerang dengan keras.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hakim",
+      "pos": "nomina",
+      "makna": "Orang yang memimpin pemeriksaan dan memutus perkara di pengadilan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "halang",
+      "pos": "verba",
+      "makna": "Membuat sesuatu tidak dapat berlangsung atau bergerak dengan bebas.",
+      "turunan": {}
+    },
+    {
+      "lemma": "halus",
+      "pos": "adjektiva",
+      "makna": "Memiliki permukaan lembut atau tidak kasar; dapat pula berarti sopan dan lembut.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hama",
+      "pos": "nomina",
+      "makna": "Hewan atau organisme yang merusak tanaman atau mengganggu kegiatan manusia.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hambar",
+      "pos": "adjektiva",
+      "makna": "Tidak memiliki rasa yang kuat atau kurang sedap.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hambat",
+      "pos": "verba",
+      "makna": "Menahan atau memperlambat jalannya suatu proses atau kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hancur",
+      "pos": "verba",
+      "makna": "Rusak atau pecah menjadi bagian-bagian kecil.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hangus",
+      "pos": "adjektiva",
+      "makna": "Terbakar hingga menjadi hitam atau rusak karena panas.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hantam",
+      "pos": "verba",
+      "makna": "Memukul atau membentur dengan keras.",
+      "turunan": {}
+    },
+    {
+      "lemma": "haram",
+      "pos": "adjektiva",
+      "makna": "Dilarang menurut aturan atau keyakinan tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "harta",
+      "pos": "nomina",
+      "makna": "Barang atau kekayaan yang dimiliki seseorang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hasil",
+      "pos": "nomina",
+      "makna": "Sesuatu yang diperoleh dari usaha, proses, atau kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hemat",
+      "pos": "adjektiva",
+      "makna": "Berhati-hati menggunakan uang, waktu, tenaga, atau sumber daya agar tidak boros.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hembus",
+      "pos": "verba",
+      "makna": "Mengeluarkan atau mengalirkan udara dari mulut atau suatu sumber.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hias",
+      "pos": "verba",
+      "makna": "Memperindah sesuatu dengan menambahkan ornamen atau unsur tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hibur",
+      "pos": "verba",
+      "makna": "Membuat seseorang merasa senang atau terlepas sementara dari kesedihan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hidang",
+      "pos": "verba",
+      "makna": "Menyajikan makanan atau minuman untuk dinikmati.",
+      "turunan": {}
+    },
+    {
+      "lemma": "hijau",
+      "pos": "adjektiva",
+      "makna": "Memiliki warna seperti daun yang segar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gerbang",
+      "pos": "nomina",
+      "makna": "Pintu besar atau jalan masuk menuju suatu tempat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gelisah",
+      "pos": "adjektiva",
+      "makna": "Merasa tidak tenang, cemas, atau resah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "genit",
+      "pos": "adjektiva",
+      "makna": "Bersikap atau bertingkah laku untuk menarik perhatian, terutama dengan gaya menggoda.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gentar",
+      "pos": "adjektiva",
+      "makna": "Merasa takut atau kehilangan keberanian ketika menghadapi sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gesit",
+      "pos": "adjektiva",
+      "makna": "Bergerak atau bertindak dengan cepat dan tangkas.",
+      "turunan": {}
+    },
+    {
+      "lemma": "getir",
+      "pos": "adjektiva",
+      "makna": "Memiliki rasa pahit yang tajam; dapat pula menggambarkan pengalaman yang menyedihkan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "giat",
+      "pos": "adjektiva",
+      "makna": "Rajin dan bersemangat dalam melakukan kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gugup",
+      "pos": "adjektiva",
+      "makna": "Merasa canggung atau tidak tenang sehingga sulit bertindak dengan lancar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gurun",
+      "pos": "nomina",
+      "makna": "Wilayah sangat kering dengan curah hujan yang sedikit.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gurita",
+      "pos": "nomina",
+      "makna": "Hewan laut bertubuh lunak yang memiliki delapan lengan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "gelombang",
+      "pos": "nomina",
+      "makna": "Gerakan naik turun yang merambat, seperti pada air, atau rangkaian perubahan yang bergerak bertahap.",
+      "turunan": {}
     }
   ]
 }
