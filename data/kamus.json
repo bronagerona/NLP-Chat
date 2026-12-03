@@ -17457,31 +17457,96 @@
       "lemma": "lagak",
       "pos": "nomina",
       "makna": "Tingkah laku atau gaya seseorang.",
-      "turunan": {}
+      "turunan": {
+        "berlagak": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "lahir",
       "pos": "verba",
       "makna": "Keluar dari kandungan sebagai tanda awal kehidupan.",
-      "turunan": {}
+      "turunan": {
+        "melahirkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilahirkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelahiran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "laju",
       "pos": "adjektiva",
       "makna": "Bergerak atau berlangsung dengan cepat.",
-      "turunan": {}
+      "turunan": {
+        "melaju": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "kelajuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "laku",
       "pos": "nomina",
       "makna": "Perbuatan atau tindakan yang dilakukan seseorang.",
-      "turunan": {}
+      "turunan": {
+        "berlaku": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "melakukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilakukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pelaku": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "perilaku": {
+          "pos": "nomina",
+          "pola": "per-"
+        },
+        "kelakuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lalai",
       "pos": "adjektiva",
       "makna": "Tidak memperhatikan sesuatu karena kurang hati-hati.",
-      "turunan": {}
+      "turunan": {
+        "melalaikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilalaikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelalaian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lalang",
@@ -17493,31 +17558,96 @@
       "lemma": "lancar",
       "pos": "adjektiva",
       "makna": "Berjalan atau berlangsung tanpa hambatan.",
-      "turunan": {}
+      "turunan": {
+        "melancarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilancarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelancaran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "landai",
       "pos": "adjektiva",
       "makna": "Tidak curam atau memiliki kemiringan yang kecil.",
-      "turunan": {}
+      "turunan": {
+        "melandai": {
+          "pos": "verba",
+          "pola": "me-"
+        }
+      }
     },
     {
       "lemma": "langka",
       "pos": "adjektiva",
       "makna": "Jarang ditemukan atau jumlahnya sedikit.",
-      "turunan": {}
+      "turunan": {
+        "kelangkaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lapis",
       "pos": "nomina",
       "makna": "Bagian atau susunan yang menutupi atau berada di atas bagian lain.",
-      "turunan": {}
+      "turunan": {
+        "berlapis": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "melapisi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dilapisi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "lapisan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pelapis": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pelapisan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "larang",
       "pos": "verba",
       "makna": "Tidak mengizinkan seseorang melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "melarang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dilarang": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "larangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terlarang": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "laris",
@@ -17529,25 +17659,85 @@
       "lemma": "larut",
       "pos": "verba",
       "makna": "Bercampur hingga menyatu dalam cairan.",
-      "turunan": {}
+      "turunan": {
+        "melarutkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilarutkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "larutan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pelarut": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "latih",
       "pos": "verba",
       "makna": "Mengajari atau membiasakan seseorang agar memiliki keterampilan.",
-      "turunan": {}
+      "turunan": {
+        "melatih": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dilatih": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "latihan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pelatih": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pelatihan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terlatih": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "layak",
       "pos": "adjektiva",
       "makna": "Pantas atau memenuhi syarat untuk suatu tujuan.",
-      "turunan": {}
+      "turunan": {
+        "kelayakan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "melayakkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "layar",
       "pos": "nomina",
       "makna": "Bidang lebar pada kapal atau perangkat yang menampilkan gambar.",
-      "turunan": {}
+      "turunan": {
+        "berlayar": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "pelayaran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "lebah",
@@ -17565,31 +17755,76 @@
       "lemma": "lelah",
       "pos": "adjektiva",
       "makna": "Merasa letih setelah melakukan kegiatan atau pekerjaan.",
-      "turunan": {}
+      "turunan": {
+        "kelelahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "melelahkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "leluasa",
       "pos": "adjektiva",
       "makna": "Bebas bergerak atau bertindak tanpa banyak batasan.",
-      "turunan": {}
+      "turunan": {
+        "keleluasaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lembap",
       "pos": "adjektiva",
       "makna": "Mengandung sedikit air atau terasa agak basah.",
-      "turunan": {}
+      "turunan": {
+        "melembapkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilembapkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelembapan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lembut",
       "pos": "adjektiva",
       "makna": "Tidak keras atau kasar ketika disentuh.",
-      "turunan": {}
+      "turunan": {
+        "melembutkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilembutkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelembutan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lemak",
       "pos": "nomina",
       "makna": "Zat berminyak yang terdapat pada tubuh atau bahan makanan.",
-      "turunan": {}
+      "turunan": {
+        "berlemak": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "lemari",
@@ -17607,13 +17842,39 @@
       "lemma": "lengkap",
       "pos": "adjektiva",
       "makna": "Memiliki semua bagian yang diperlukan.",
-      "turunan": {}
+      "turunan": {
+        "melengkapi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dilengkapi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "kelengkapan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lentur",
       "pos": "adjektiva",
       "makna": "Mudah dibengkokkan tanpa patah atau rusak.",
-      "turunan": {}
+      "turunan": {
+        "melenturkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilenturkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelenturan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lereng",
@@ -17625,19 +17886,46 @@
       "lemma": "lesu",
       "pos": "adjektiva",
       "makna": "Tidak bertenaga atau kurang bersemangat.",
-      "turunan": {}
+      "turunan": {
+        "kelesuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "letak",
       "pos": "nomina",
       "makna": "Tempat atau posisi sesuatu berada.",
-      "turunan": {}
+      "turunan": {
+        "meletakkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diletakkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "peletakan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terletak": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "licik",
       "pos": "adjektiva",
       "makna": "Pandai menggunakan cara yang tidak jujur untuk mencapai tujuan.",
-      "turunan": {}
+      "turunan": {
+        "kelicikan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "limbah",
@@ -17649,13 +17937,47 @@
       "lemma": "lingkar",
       "pos": "nomina",
       "makna": "Garis atau bentuk melengkung yang membatasi suatu bidang.",
-      "turunan": {}
+      "turunan": {
+        "melingkar": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "melingkari": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dilingkari": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "lingkaran": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "lintas",
       "pos": "verba",
       "makna": "Bergerak atau berjalan melalui suatu tempat.",
-      "turunan": {}
+      "turunan": {
+        "melintas": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dilintasi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "lintasan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "perlintasan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "liur",
@@ -17667,7 +17989,24 @@
       "lemma": "lobi",
       "pos": "nomina",
       "makna": "Ruang dekat pintu masuk gedung atau kegiatan memengaruhi pengambil keputusan.",
-      "turunan": {}
+      "turunan": {
+        "melobi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dilobi": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pelobi": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pelobian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "logam",
@@ -17679,13 +18018,39 @@
       "lemma": "longgar",
       "pos": "adjektiva",
       "makna": "Tidak ketat atau memiliki ruang yang cukup.",
-      "turunan": {}
+      "turunan": {
+        "melonggarkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dilonggarkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kelonggaran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lucu",
       "pos": "adjektiva",
       "makna": "Mengundang tawa atau terasa menggelikan.",
-      "turunan": {}
+      "turunan": {
+        "melucu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "melucukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "kelucuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "lembah",
