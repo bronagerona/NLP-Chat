@@ -767,7 +767,7 @@ def _parse_pertanyaan_depan(items):
 
 
 def parse(hasil_morfologi):
-    """Parse satu kalimat dari keluaran Morphological Analyzer.
+    """Parse satu kalimat dari hasil pencocokan kata oleh Parser.
 
     Menghasilkan status 'cocok', 'sebagian', atau 'tidak_cocok'.
     Parser tidak menebak lemma/POS dan hanya menerapkan pola yang
