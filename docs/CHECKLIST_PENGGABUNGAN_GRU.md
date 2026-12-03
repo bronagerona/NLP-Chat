@@ -1,231 +1,179 @@
 # Checklist Penggabungan GRU
-## Integrasi GRU sebagai pendukung generasi bahasa di NLP-Chat
+## Pengembangan Answer Tool terlebih dahulu, integrasi GRU pada tahap akhir
 
-Dokumen ini menjadi peta kerja untuk mengintegrasikan model GRU bahasa Indonesia ke dalam NLP-Chat. Integrasi mengikuti pembagian tanggung jawab terbaru: **Answer Tool tetap menjadi mesin utama yang merencanakan, menentukan, dan membentuk respons percakapan. GRU berperan sebagai pendukung generasi bahasa**, bukan pengganti Answer Tool dan bukan pengambil keputusan semantik.
+Dokumen ini menjadi peta kerja pengembangan kemampuan percakapan NLP-Chat dan integrasi GRU. **Penggabungan GRU dilakukan pada tahap akhir**, setelah Answer Tool memiliki kemampuan merencanakan dan membentuk respons percakapan secara mandiri serta telah melalui pengujian.
 
-Checklist ini khusus untuk pekerjaan integrasi GRU. Dokumen ini tidak menggantikan checklist pengembangan NLP-Chat, tidak mengulang audit yang sudah selesai, dan tidak menyatakan integrasi telah terjadi sebelum implementasi serta pengujiannya benar-benar selesai.
+Answer Tool tetap menjadi mesin utama yang menentukan apa yang perlu dijawab dan menyusun respons. GRU kelak hanya menjadi pendukung realisasi bahasa, bukan pengganti Answer Tool dan bukan pengambil keputusan semantik.
 
-## Prinsip desain
+Checklist ini adalah rencana kerja, bukan bukti bahwa seluruh tahap telah diimplementasikan.
 
-- [ ] Answer Tool menjadi pemilik utama proses menjawab: menentukan tujuan respons, memilih informasi yang relevan, menyusun isi, dan memastikan respons menjawab giliran percakapan.
-- [ ] GRU membantu Answer Tool menghasilkan atau memperhalus realisasi bahasa agar respons lebih alami. GRU tidak mengambil alih pemahaman, penalaran semantik, pengelolaan konteks, atau keputusan tentang apa yang harus dijawab.
-- [ ] Parser tetap bertanggung jawab mengenali input dan membentuk hasil parsing; Parser bukan mesin pembentuk jawaban.
-- [ ] Semantic Interpreter menyediakan pemahaman makna dan relasi; Dialog Manager menyediakan fakta serta konteks percakapan yang tersimpan.
-- [ ] Answer Tool menggunakan informasi dari Semantic Interpreter dan Dialog Manager untuk merencanakan respons. GRU hanya menerima arahan dan bahan yang telah dipilih Answer Tool.
-- [ ] Matriks relevansi dapat digunakan di dalam Answer Tool untuk menilai hubungan antara maksud percakapan, konteks, fakta, dan arah respons yang mungkin.
-- [ ] Pemilihan variasi respons dapat memakai probabilitas berbobot atau pengacakan terkendali berdasarkan relevansi. Keacakan hanya memilih arah atau variasi yang sama-sama layak; tidak boleh mengacak fakta, makna, polaritas, pelaku, objek, atau kebenaran jawaban.
-- [ ] Perencanaan respons dan pemilihan informasi tetap dikendalikan Answer Tool. GRU tidak boleh menambahkan fakta atau mengubah maksud hanya demi kelancaran bahasa.
-- [ ] Keluaran GRU merupakan kandidat realisasi bahasa yang harus diperiksa terhadap rencana respons dan informasi sumber sebelum digunakan.
-- [ ] Jika GRU tidak tersedia, gagal, atau menghasilkan kandidat yang tidak sesuai, Answer Tool tetap menjadi jalur utama dan harus dapat melanjutkan dengan kemampuan internalnya atau memilih abstain/klarifikasi yang aman.
-- [ ] Tidak menggunakan template dialog, bank respons, atau pasangan pertanyaan-jawaban sebagai jalur utama maupun fallback percakapan. Respons harus dibentuk berdasarkan rencana dan konteks aktual.
-- [ ] Tidak memaksakan jawaban ketika informasi tidak cukup. Abstain atau meminta klarifikasi lebih baik daripada mengarang.
-- [ ] Checkpoint dan tokenizer harus berasal dari pelatihan yang sama dan cocok dengan konfigurasi model.
-- [ ] Bobot model dan berkas tokenizer tidak dimasukkan ke repository GitHub jika ukurannya membebani batas penyimpanan. Integrasi mendukung lokasi artefak eksternal yang dikonfigurasi.
-- [ ] Morphological Analyzer yang telah dipensiunkan tidak boleh disambungkan kembali ke runtime/pipeline tanpa keputusan terpisah.
-- [ ] Tidak ada perubahan kamus, POS, atau penambahan lemma hanya untuk membuat integrasi GRU bekerja.
-- [ ] Integrasi dilakukan bertahap dan tidak merusak perilaku NLP-Chat yang sudah lulus pengujian.
+## Prinsip dan pembagian tanggung jawab
 
-## Alur tanggung jawab yang dituju
+- [ ] Parser bertanggung jawab mengenali kata dan struktur input serta menghasilkan hasil parsing.
+- [ ] Parser mengenali bentuk turunan sebagai kata utuh berdasarkan data turunan yang tersedia di kamus. Parser tidak perlu menganalisis imbuhan atau membentuk turunan kata.
+- [ ] Morphological Analyzer sudah dihapus dari sistem dan tidak termasuk dalam arsitektur maupun rencana integrasi saat ini.
+- [ ] Semantic Interpreter menangani pemahaman makna dan relasi semantik.
+- [ ] Dialog Manager menangani fakta, rujukan, provenance, dan konteks percakapan.
+- [ ] Answer Tool menerima hasil pemahaman dan konteks, lalu menentukan apa yang perlu disampaikan sebagai respons.
+- [ ] Answer Tool menjadi pemilik perencanaan respons, pemilihan isi, dan pembentukan jawaban.
+- [ ] Answer Tool tidak sekadar menyalin, mencerminkan, atau memparafrasekan input pengguna; ia harus mampu mengambil giliran percakapan secara relevan.
+- [ ] Tidak menggunakan dialog template, bank respons, atau pasangan pertanyaan-jawaban sebagai jalur utama maupun fallback.
+- [ ] Tidak mengarang fakta. Jika informasi tidak cukup, Answer Tool memilih abstain atau meminta klarifikasi.
+- [ ] Matriks relevansi dan probabilitas berbobot/pengacakan terkendali boleh digunakan di dalam Answer Tool untuk memilih di antara arah respons yang sama-sama relevan dan didukung konteks.
+- [ ] Keacakan tidak boleh mengubah fakta, makna, polaritas, pelaku, objek, atau kebenaran jawaban.
+- [ ] GRU baru dipertimbangkan setelah Answer Tool matang dan pengujian kemampuan percakapannya memadai.
+- [ ] Saat kelak diintegrasikan, GRU hanya membantu realisasi bahasa dari rencana yang telah dibuat Answer Tool.
+- [ ] Tidak ada perubahan kamus, POS, atau penambahan lemma hanya demi membuat Answer Tool atau GRU bekerja.
+- [ ] Setiap tahap diuji dan tidak boleh merusak perilaku NLP-Chat yang sudah benar.
+
+## Alur arsitektur
 
 `Input pengguna → Parser → Semantic Interpreter + Dialog Manager → Answer Tool`
 
 Di dalam Answer Tool:
 
-`Rencana respons → Penilaian relevansi/matriks → Pemilihan arah respons terkendali → Penyusunan isi → GRU membantu realisasi bahasa → Pemeriksaan hasil → Respons`
+`Pemahaman hasil + konteks → Perencanaan respons → Penilaian relevansi → Pemilihan isi/arah respons → Pembentukan respons`
 
-Jika GRU tidak tersedia atau hasilnya tidak sesuai:
+**Pada tahap akhir saja**, GRU dapat membantu:
 
-`GRU gagal/hasil ditolak → Answer Tool membentuk respons dengan kemampuan internalnya atau abstain/klarifikasi aman`
+`Rencana respons Answer Tool → GRU membantu realisasi bahasa → Answer Tool memeriksa hasil → Respons`
 
-GRU merupakan komponen pendukung yang dipanggil oleh Answer Tool. GRU tidak menjadi jalur utama yang menentukan isi jawaban, dan tidak ada fallback berupa template dialog.
+Answer Tool harus tetap dapat bekerja tanpa GRU. GRU tidak menentukan fakta, maksud, atau keputusan jawaban.
 
 ---
 
-## Tahap 1 — Audit kesiapan dan kontrak integrasi
+## Tahap 1 — Pengembangan kemampuan inti Answer Tool
 
-- [x] Periksa titik masuk pipeline chatbot dan urutan pemanggilan modul aktual di branch utama.
-- [x] Periksa antarmuka Answer Tool serta bentuk frame semantik dan konteks yang tersedia dari Semantic Interpreter dan Dialog Manager.
-- [x] Petakan bagian Answer Tool yang saat ini merencanakan isi respons dan bagian yang membentuk realisasi bahasa.
-- [x] Tetapkan kontrak internal agar Answer Tool dapat meminta bantuan realisasi bahasa dari GRU tanpa menyerahkan kendali jawaban kepada GRU.
-- [x] Pastikan jalur integrasi tidak memanggil Morphological Analyzer yang telah dipensiunkan.
-- [x] Catat artefak GRU yang dibutuhkan: checkpoint Epoch 2, berkas SentencePiece model, ukuran vocabulary, special token ID, serta konfigurasi embedding, hidden size, layer, dan dropout.
-- [ ] Pastikan checkpoint dan tokenizer dapat dimuat bersama tanpa ketidaksesuaian ukuran vocabulary atau ID token.
-- [ ] Tetapkan lokasi artefak eksternal dan cara konfigurasi path tanpa menyimpan bobot model di repository.
-- [x] Dokumentasikan kontrak masukan/keluaran Answer Tool dan GRU, termasuk informasi yang boleh dan tidak boleh diubah GRU.
+- [ ] Petakan kemampuan Answer Tool yang sudah tersedia dan pertahankan perilaku yang telah benar.
+- [ ] Rancang mekanisme perencanaan respons yang dimiliki Answer Tool.
+- [ ] Buat Answer Tool menentukan tujuan giliran percakapan berdasarkan hasil Parser, Semantic Interpreter, dan Dialog Manager.
+- [ ] Pisahkan penentuan isi jawaban dari cara isi tersebut diungkapkan dalam bahasa.
+- [ ] Pastikan Answer Tool dapat merespons pernyataan, pertanyaan, permintaan, tanggapan, dan ajakan melanjutkan percakapan.
+- [ ] Kembangkan kemampuan menjawab dan menanggapi tanpa sekadar mengulang kalimat pengguna.
+- [ ] Pastikan respons mempertimbangkan fakta dan konteks percakapan yang tersedia.
+- [ ] Tetapkan perilaku abstain atau klarifikasi ketika informasi tidak cukup.
+- [ ] Hindari template dialog dan bank respons; respons harus dibentuk berdasarkan tujuan, informasi, dan konteks aktual.
 
-**Kriteria selesai:** tanggung jawab Answer Tool dan GRU, titik integrasi, kontrak data, artefak model, tokenizer, konfigurasi pemuatan, dan batas perubahan telah diketahui serta terdokumentasi. Belum ada perubahan perilaku chatbot pada tahap audit ini.
+**Kriteria selesai:** Answer Tool memiliki mekanisme perencanaan respons yang jelas dan mulai mampu mengambil giliran percakapan berdasarkan informasi yang sah, tanpa bergantung pada GRU.
 
-### Hasil audit Tahap 1 — 4 Desember 2026
+## Tahap 2 — Matriks relevansi dan pemilihan respons terkendali
 
-**Temuan runtime aktual**
+- [ ] Tentukan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, fakta dalam konteks, kesinambungan topik, dan tujuan giliran.
+- [ ] Rancang matriks atau mekanisme penilaian untuk membandingkan beberapa arah respons yang didukung konteks.
+- [ ] Tentukan bobot yang dapat dijelaskan dan diuji.
+- [ ] Terapkan probabilitas berbobot atau pengacakan terkendali hanya pada kandidat yang lolos batas relevansi dan kebenaran.
+- [ ] Singkirkan kandidat yang bertentangan dengan fakta, konteks, polaritas, atau maksud.
+- [ ] Pastikan variasi tidak menciptakan fakta baru atau mengubah makna.
+- [ ] Sediakan mode deterministik atau seed untuk pengujian berulang.
+- [ ] Bandingkan respons dengan dan tanpa mekanisme variasi untuk mengukur manfaatnya.
 
-1. Titik masuk sesi terminal adalah `src/chat_interface.py`, yang membuat `Chatbot` dan memanggil `Chatbot.kirim()`.
-2. Orkestrasi berada di `src/chatbot.py`. Urutan aktualnya: Parser → Semantic Interpreter → Intent Recognition → Dialog Manager → penyusunan snapshot → `hasilkan_respons()` pada Answer Tool.
-3. Parser menjalankan tokenisasi, normalisasi, pencocokan lemma/turunan yang terdaftar di kamus, lalu parsing. Pengenalan turunan dilakukan melalui indeks turunan dari `data/kamus.json`; ini bukan pemanggilan Morphological Analyzer terpisah.
-4. Dialog Manager memperkaya frame dengan resolusi rujukan, konteks, fakta percakapan, dan provenance. Dialog Manager tidak membentuk kalimat balasan.
-5. Answer Tool sudah menjadi satu pintu pembentukan respons. Saat ini ia memiliki dua jalur utama: pertanyaan informasi menggunakan `bentuk_jawaban()` dan `realisasikan_proposisi()`; ujaran lain menggunakan `bentuk_respons()` dan realisasi berbasis frame/konteks.
-6. Realisasi saat ini masih berupa penyusunan frasa dari frame semantik. Variasi yang tersedia baru `variasi_realisasi=0/1`, bukan matriks relevansi atau pemilihan probabilistik.
-7. Belum ditemukan modul Morphological Analyzer dalam daftar berkas `src/`, dan rantai import runtime yang diperiksa tidak memanggil modul tersebut. Nama field seperti `status_morfologi` pada hasil Parser adalah metadata pengenalan bentuk kata, bukan bukti adanya analyzer terpisah.
-8. Ada ketidaksesuaian dokumentasi yang perlu dicatat: `docs/SPEC_ANSWER_TOOL_V2.md` masih menggambarkan Morphological Analyzer pada alur runtime, sedangkan kode runtime saat ini tidak memanggilnya. Spesifikasi itu belum diubah dalam tahap ini.
+**Kriteria selesai:** pemilihan respons dapat dijelaskan dan diuji, menghasilkan variasi wajar, serta tidak mengorbankan kebenaran semantik.
 
-**Kontrak integrasi konseptual Answer Tool–GRU**
+## Tahap 3 — Pengujian dan pematangan Answer Tool tanpa GRU
 
-| Bagian | Pemilik | Kontrak |
-|---|---|---|
-| Rencana respons | Answer Tool | Menentukan tujuan giliran, isi inti yang hendak disampaikan, fakta/evidence yang boleh dipakai, konteks relevan, dan batas semantik. |
-| Pemilihan arah respons | Answer Tool | Menilai relevansi dan memilih arah respons yang layak. Matriks/probabilitas terkendali hanya bekerja di antara pilihan yang sudah lolos batas semantik. |
-| Masukan GRU | Answer Tool → GRU | Mengirim rencana dan bahan realisasi yang telah dipilih. GRU tidak diberi wewenang untuk menetapkan fakta atau mengubah maksud. |
-| Keluaran GRU | GRU → Answer Tool | Mengembalikan kandidat teks dan status generasi. Kandidat bukan jawaban final dan belum boleh langsung ditampilkan. |
-| Pemeriksaan dan keputusan akhir | Answer Tool | Memeriksa kesetiaan kandidat terhadap rencana, fakta, polaritas, peserta, objek, dan konteks; menerima, menolak, merealisasikan secara internal, atau abstain/klarifikasi. |
+- [ ] Uji percakapan satu giliran dan multi-giliran.
+- [ ] Uji pernyataan, pertanyaan, permintaan, tanggapan, negasi, rujukan, dan pergantian topik.
+- [ ] Uji apakah Answer Tool menjawab pertanyaan yang diajukan, bukan hanya mengulang input.
+- [ ] Uji apakah Answer Tool dapat memberi tanggapan atau melanjutkan percakapan secara relevan.
+- [ ] Uji kesinambungan konteks dan perilaku setelah reset.
+- [ ] Catat keberhasilan dan kegagalan dari pengujian percakapan nyata.
+- [ ] Perbaiki Answer Tool berdasarkan kegagalan yang teramati tanpa merusak kasus yang sudah lulus.
+- [ ] Pastikan respons tidak memakai template dialog atau bank respons.
+- [ ] Pastikan variasi respons tidak mengubah fakta dan makna.
+- [ ] Tetapkan kriteria kematangan Answer Tool sebelum pekerjaan GRU dimulai.
 
-Kontrak ini masih berupa batas tanggung jawab dan aliran data tingkat desain. Bentuk payload/serialisasi yang persis belum ditetapkan karena kemampuan checkpoint GRU dalam menerima representasi konteks belum diuji.
+**Kriteria selesai:** Answer Tool dapat bekerja secara mandiri dengan kualitas respons dan kesinambungan percakapan yang cukup stabil. Penggabungan GRU belum dilakukan pada tahap ini.
 
-**Kesiapan artefak**
+## Tahap 4 — Persiapan integrasi GRU (tahap akhir dimulai)
 
-- Repository saat ini tidak memuat checkpoint GRU, berkas SentencePiece, maupun konfigurasi pelatihan GRU yang dapat diperiksa. Karena artefak memang direncanakan berada di luar repository, hal ini tidak dianggap sebagai kesalahan repository.
-- Keberadaan, lokasi, dan pasangan checkpoint Epoch 2 dengan tokenizer belum dapat diverifikasi dari repository. Kecocokan ukuran vocabulary, special token ID, embedding, hidden size, jumlah layer, dan dropout belum dapat diuji.
-- Lokasi eksternal dan mekanisme konfigurasi path belum ditentukan dalam kode. Tidak ada loader GRU atau kontrak pemuatan yang sudah terimplementasi.
+Tahap ini baru dikerjakan setelah Tahap 1–3 dinilai memadai.
 
-**Status Tahap 1:** audit struktur runtime dan pembagian tanggung jawab telah dilakukan; rancangan kontrak tingkat desain telah dicatat. Tahap 1 **belum ditutup** sampai artefak GRU beserta tokenizer dapat diidentifikasi dan dicocokkan, serta lokasi dan konfigurasi pemuatannya ditetapkan. Belum ada kode program atau perilaku chatbot yang diubah.
+- [ ] Identifikasi checkpoint GRU Epoch 2 dan tokenizer SentencePiece yang menjadi pasangannya.
+- [ ] Verifikasi checkpoint dan tokenizer berasal dari pelatihan yang sama.
+- [ ] Cocokkan ukuran vocabulary dan special token ID.
+- [ ] Periksa konfigurasi embedding, hidden size, jumlah layer, dropout, dan bentuk state dictionary.
+- [ ] Tentukan lokasi artefak eksternal dan mekanisme konfigurasi path.
+- [ ] Jangan menyimpan bobot model berukuran besar di repository jika membebani penyimpanan.
+- [ ] Tentukan bentuk masukan dan keluaran GRU berdasarkan kemampuan checkpoint yang benar-benar diuji.
 
-## Tahap 2 — Pemuat model dan modul penghubung GRU
+**Kriteria selesai:** artefak model, tokenizer, konfigurasi, dan cara pemuatan telah terverifikasi. Belum ada perubahan perilaku chatbot hanya karena persiapan ini.
 
-- [ ] Buat modul penghubung GRU yang terpisah dari Parser, Semantic Interpreter, Dialog Manager, dan logika perencanaan Answer Tool.
-- [ ] Pastikan modul tersebut dipanggil oleh Answer Tool sebagai layanan pendukung realisasi bahasa, bukan sebagai pengendali percakapan.
-- [ ] Implementasikan pemuatan SentencePiece tokenizer dan checkpoint dari lokasi eksternal yang dikonfigurasi.
-- [ ] Validasi konfigurasi model saat pemuatan: ukuran vocabulary, special token, dimensi embedding, hidden size, jumlah layer, dan bentuk state dictionary.
-- [ ] Atur model ke mode evaluasi dan perangkat komputasi yang tersedia; sediakan penanganan jika GPU tidak tersedia.
-- [ ] Implementasikan fungsi generasi yang meneruskan hidden state secara benar pada setiap langkah generasi.
-- [ ] Terapkan batas panjang generasi dan parameter sampling yang dapat dikonfigurasi.
-- [ ] Tangani kegagalan file, tokenizer, checkpoint, perangkat, dan proses generasi tanpa membuat chatbot crash.
-- [ ] Uji modul GRU secara mandiri sebelum menghubungkannya ke Answer Tool.
+## Tahap 5 — Modul pemuat dan penghubung GRU
 
-**Kriteria selesai:** GRU dapat dimuat dan menghasilkan teks melalui modul terpisah; kegagalan atau ketidaktersediaan model dilaporkan dengan status yang jelas dan tidak menghentikan chatbot.
+- [ ] Buat modul GRU terpisah dari Parser, Semantic Interpreter, Dialog Manager, dan perencanaan Answer Tool.
+- [ ] Pastikan Answer Tool yang memanggil GRU sebagai pendukung realisasi bahasa.
+- [ ] Implementasikan pemuatan checkpoint dan tokenizer dari lokasi yang dikonfigurasi.
+- [ ] Validasi kecocokan vocabulary, token khusus, dimensi embedding, hidden size, jumlah layer, dan state dictionary.
+- [ ] Implementasikan generasi teks dan penanganan hidden state sesuai arsitektur model.
+- [ ] Atur batas panjang generasi dan parameter sampling.
+- [ ] Tangani kegagalan file, tokenizer, checkpoint, perangkat, atau proses generasi tanpa membuat chatbot crash.
+- [ ] Uji modul GRU secara mandiri sebelum dihubungkan ke Answer Tool.
 
-## Tahap 3 — Perencanaan respons oleh Answer Tool
+**Kriteria selesai:** modul GRU dapat dimuat dan menghasilkan kandidat teks secara mandiri, serta kegagalannya tidak menghentikan chatbot.
 
-- [ ] Tegaskan bahwa Answer Tool menerima hasil pemahaman dan konteks, lalu menentukan apa yang perlu disampaikan sebagai respons.
-- [ ] Rancang representasi rencana respons yang memuat tujuan giliran, informasi/fakta yang relevan, relasi semantik, dan batasan isi.
-- [ ] Pastikan rencana respons mempertimbangkan apakah pengguna sedang bertanya, menyatakan sesuatu, meminta sesuatu, atau mengajak percakapan berlanjut.
-- [ ] Pastikan Answer Tool dapat menentukan respons lanjutan yang relevan, bukan sekadar mengulang atau memparafrasekan input pengguna.
-- [ ] Pisahkan keputusan tentang isi jawaban dari keputusan tentang cara mengungkapkannya dalam bahasa.
-- [ ] Pastikan GRU menerima rencana dan bahan terpilih dari Answer Tool, bukan diminta menebak sendiri maksud percakapan dari input mentah.
-- [ ] Pastikan Answer Tool tidak mengandalkan dialog template atau bank respons untuk menentukan jawaban.
-- [ ] Tetapkan perilaku abstain atau klarifikasi ketika konteks dan informasi yang tersedia belum cukup.
+## Tahap 6 — Integrasi GRU sebagai pendukung realisasi bahasa
 
-**Kriteria selesai:** Answer Tool memiliki rencana respons yang dapat diuji secara terpisah dari realisasi bahasa, dan kepemilikan keputusan respons tetap berada pada Answer Tool.
+- [ ] Hubungkan GRU pada bagian realisasi bahasa yang dikendalikan Answer Tool.
+- [ ] Kirim hanya rencana respons dan bahan yang telah dipilih Answer Tool.
+- [ ] Jangan menyerahkan penentuan fakta, maksud, atau isi jawaban kepada GRU.
+- [ ] Uji format masukan sesuai kemampuan checkpoint; jangan mengasumsikan model memahami instruksi terstruktur tanpa bukti.
+- [ ] Uji apakah GRU mempertahankan informasi inti, maksud, polaritas, pelaku, objek, dan relasi.
+- [ ] Tangani keluaran kosong, berulang, terpotong, atau berisi token khusus yang tidak semestinya.
+- [ ] Pastikan Answer Tool tetap menjadi pengambil keputusan akhir atas kandidat GRU.
 
-## Tahap 4 — Matriks relevansi dan pemilihan variasi terkendali
+**Kriteria selesai:** GRU membantu mengungkapkan rencana respons Answer Tool dengan bahasa yang lebih alami tanpa mengambil alih keputusan jawaban.
 
-- [ ] Tentukan dimensi relevansi yang digunakan Answer Tool, misalnya kesesuaian dengan pertanyaan/permintaan, fakta dalam konteks, kesinambungan topik, dan tujuan giliran percakapan.
-- [ ] Rancang matriks atau mekanisme penilaian yang membantu membandingkan beberapa arah respons yang memang didukung konteks.
-- [ ] Tentukan bobot dan aturan pemilihan berdasarkan relevansi; bobot harus dapat diperiksa dan diuji, bukan angka acak tanpa dasar.
-- [ ] Terapkan probabilitas berbobot atau pengacakan terkendali hanya di antara kandidat yang memenuhi batas relevansi dan kebenaran.
-- [ ] Pastikan kandidat yang bertentangan dengan fakta, konteks, polaritas, atau maksud pengguna dikeluarkan sebelum proses pemilihan.
-- [ ] Pastikan variasi tidak mengubah fakta atau membuat jawaban yang tidak didukung hanya agar respons terdengar berbeda.
-- [ ] Sediakan mode deterministik atau seed yang dapat dikendalikan untuk pengujian berulang.
-- [ ] Uji bahwa input dan konteks yang sama dapat menghasilkan variasi yang wajar tanpa kehilangan konsistensi makna.
-- [ ] Bandingkan hasil pemilihan matriks dengan perilaku tanpa variasi untuk mengetahui apakah mekanisme ini benar-benar meningkatkan relevansi dan keluwesan.
+## Tahap 7 — Validasi hasil GRU dan pencegahan regresi
 
-**Kriteria selesai:** pemilihan variasi dapat dijelaskan, dibatasi oleh relevansi, dapat diuji ulang, dan tidak pernah mengubah kebenaran semantik.
+- [ ] Periksa kesesuaian kandidat GRU dengan rencana respons.
+- [ ] Periksa fakta, polaritas, negasi, pelaku, objek, dan hubungan antarklausa.
+- [ ] Tolak hasil yang menyimpang, ambigu, atau menambahkan informasi yang tidak tersedia.
+- [ ] Jika hasil GRU ditolak atau generasi gagal, kembalikan kendali kepada Answer Tool.
+- [ ] Pastikan Answer Tool dapat menggunakan kemampuan internalnya atau memilih abstain/klarifikasi tanpa GRU.
+- [ ] Jangan menggunakan template dialog atau bank respons sebagai fallback.
+- [ ] Jalankan unit test dan integration test yang relevan.
+- [ ] Uji ulang perilaku lama yang sudah benar dan perbaiki regresi yang ditemukan.
 
-## Tahap 5 — Generasi bahasa dengan bantuan GRU
+**Kriteria selesai:** hanya hasil GRU yang sesuai rencana dan batas semantik yang dapat digunakan; kegagalan GRU tidak melumpuhkan Answer Tool.
 
-- [ ] Hubungkan Answer Tool dengan modul GRU untuk merealisasikan rencana respons yang telah dipilih.
-- [ ] Berikan GRU informasi yang cukup untuk menyampaikan rencana respons, tanpa menyerahkan keputusan isi dan fakta kepadanya.
-- [ ] Uji format masukan yang sesuai dengan kemampuan GRU sebagai model generasi bahasa; jangan mengasumsikan GRU memahami instruksi terstruktur tanpa pengujian.
-- [ ] Tetapkan parameter generasi awal yang dapat diulang, termasuk temperature, top-k, dan batas token.
-- [ ] Tangani keluaran kosong, terlalu pendek, terpotong, berulang, atau berisi token khusus yang tidak semestinya.
-- [ ] Pastikan teks instruksi internal tidak bocor ke respons pengguna.
-- [ ] Uji apakah GRU mempertahankan informasi inti, maksud, polaritas, pelaku, objek, dan hubungan yang ditetapkan Answer Tool.
-- [ ] Catat hasil yang lebih alami, hasil yang menyimpang dari rencana, dan kasus ketika GRU tidak memberi peningkatan dibanding realisasi internal Answer Tool.
+## Tahap 8 — Evaluasi percakapan dan dokumentasi akhir
 
-**Kriteria selesai:** GRU membantu mengungkapkan rencana respons Answer Tool dengan bahasa yang lebih alami tanpa mengambil alih keputusan jawaban atau mengubah makna.
-
-## Tahap 6 — Pemeriksaan hasil dan jalur ketika GRU gagal
-
-- [ ] Periksa bahwa hasil GRU tetap sesuai dengan rencana respons yang diberikan Answer Tool.
-- [ ] Periksa bahwa hasil tidak membalik polaritas atau menghilangkan negasi penting.
-- [ ] Periksa kesesuaian pelaku, objek, predikat, dan hubungan antarklausa.
-- [ ] Periksa bahwa hasil tidak memperkenalkan nama, entitas, waktu, tempat, jumlah, atau fakta yang tidak tersedia.
-- [ ] Periksa relevansi hasil terhadap pertanyaan, permintaan, atau arah percakapan.
-- [ ] Tolak hasil yang ambigu, menyimpang, atau tidak dapat diverifikasi; jangan memaksakan status lolos.
-- [ ] Jika hasil GRU ditolak atau generasi gagal, kembalikan kendali ke Answer Tool untuk realisasi internal atau keputusan abstain/klarifikasi.
-- [ ] Pastikan tidak ada template dialog atau bank respons yang digunakan sebagai fallback.
-- [ ] Catat sumber realisasi (GRU atau kemampuan internal Answer Tool) dan alasan ketika bantuan GRU tidak digunakan.
-- [ ] Uji kasus bahasa yang lancar tetapi salah secara semantik, serta kasus yang benar secara semantik tetapi kurang alami.
-- [ ] Dokumentasikan batas pemeriksaan; validasi berbasis aturan tidak menjamin seluruh kesalahan makna dapat dideteksi.
-
-**Kriteria selesai:** Answer Tool hanya menggunakan hasil GRU yang sesuai dengan rencana dan batas semantik; kegagalan GRU tidak mematikan kemampuan Answer Tool untuk menjawab secara aman.
-
-## Tahap 7 — Integrasi ke chatbot tanpa regresi
-
-- [ ] Hubungkan pemanggilan GRU pada bagian realisasi bahasa yang dikendalikan Answer Tool.
-- [ ] Pertahankan Parser, Semantic Interpreter, Dialog Manager, dan Answer Tool sesuai tanggung jawab masing-masing.
-- [ ] Pastikan Parser tidak berubah menjadi mesin pembentuk jawaban dan GRU tidak berubah menjadi pengambil keputusan semantik.
-- [ ] Pastikan kegagalan GRU tidak menghentikan sesi percakapan atau merusak konteks Dialog Manager.
-- [ ] Pastikan perintah reset tetap membersihkan konteks sesuai perilaku sebelumnya.
-- [ ] Pastikan Answer Tool tetap dapat berjalan ketika checkpoint atau tokenizer tidak tersedia.
-- [ ] Jalankan unit test dan integration test yang sudah ada.
-- [ ] Perbaiki regresi berdasarkan hasil uji; jangan menghapus perilaku lama yang masih benar.
-- [ ] Pastikan perubahan tidak mengubah kamus, POS, atau mengaktifkan kembali Morphological Analyzer tanpa persetujuan.
-
-**Kriteria selesai:** GRU terintegrasi sebagai pendukung realisasi bahasa di bawah kendali Answer Tool, dan perilaku NLP-Chat yang telah ada tidak mengalami regresi.
-
-## Tahap 8 — Evaluasi percakapan terintegrasi
-
-- [ ] Susun skenario uji yang mencakup pernyataan, pertanyaan, permintaan, negasi, rujukan, percakapan multi-giliran, dan ajakan percakapan.
-- [ ] Bandingkan respons Answer Tool tanpa GRU dengan respons yang dibantu GRU pada skenario yang sama.
+- [ ] Bandingkan percakapan dengan Answer Tool tanpa GRU dan dengan bantuan GRU.
 - [ ] Nilai ketepatan semantik, relevansi, kemampuan menjawab, kesinambungan konteks, dan kelancaran bahasa secara terpisah.
-- [ ] Nilai apakah respons mengambil giliran percakapan secara wajar, bukan hanya mencerminkan kalimat pengguna.
-- [ ] Uji variasi respons dari matriks/probabilitas terkendali dan pastikan variasi tetap relevan serta konsisten secara makna.
-- [ ] Catat respons yang benar tetapi masih terasa kaku, respons yang alami tetapi tidak menjawab, dan respons yang menyimpang dari rencana.
-- [ ] Catat frekuensi penggunaan GRU, realisasi internal Answer Tool, penolakan hasil GRU, dan abstain/klarifikasi.
-- [ ] Pastikan tidak ada fakta rekaan yang lolos pada skenario uji yang dirancang untuk mengujinya.
-- [ ] Dokumentasikan keterbatasan berdasarkan hasil pengujian, bukan asumsi bahwa integrasi otomatis membuat percakapan alami.
-
-**Kriteria selesai:** evaluasi dapat diulang dan menunjukkan secara terpisah kontribusi GRU, kualitas perencanaan Answer Tool, pengaruh variasi terkendali, serta keterbatasan yang masih ada.
-
-## Tahap 9 — Dokumentasi dan keputusan lanjutan
-
-- [ ] Dokumentasikan cara menyiapkan tokenizer dan checkpoint di lingkungan runtime.
-- [ ] Dokumentasikan konfigurasi path artefak eksternal dan cara menjalankan chatbot dengan atau tanpa bantuan GRU.
+- [ ] Catat apakah respons mengambil giliran percakapan secara wajar, bukan sekadar mencerminkan input.
+- [ ] Catat respons yang benar tetapi kaku, respons yang lancar tetapi menyimpang, dan respons yang tidak menjawab.
 - [ ] Dokumentasikan pembagian tanggung jawab Parser, Semantic Interpreter, Dialog Manager, Answer Tool, dan GRU.
-- [ ] Dokumentasikan kontrak rencana respons, matriks relevansi, pemilihan variasi terkendali, dan pemeriksaan hasil GRU.
-- [ ] Perbarui rekap pengujian berdasarkan hasil CI dan uji percakapan terintegrasi.
-- [ ] Catat masalah yang perlu ditangani melalui perencanaan respons, mekanisme relevansi, realisasi GRU, validasi, atau pelatihan model; jangan mencampur semua masalah menjadi satu.
-- [ ] Tentukan langkah lanjutan berdasarkan hasil evaluasi, bukan asumsi bahwa GRU harus selalu digunakan.
+- [ ] Dokumentasikan konfigurasi artefak GRU dan cara menjalankan chatbot dengan atau tanpa GRU.
+- [ ] Perbarui rekap pengujian berdasarkan hasil CI dan pengujian percakapan.
+- [ ] Tentukan pengembangan lanjutan berdasarkan bukti pengujian.
 
-**Kriteria selesai:** dokumentasi dan hasil pengujian mencerminkan implementasi aktual; keputusan pengembangan selanjutnya didukung bukti pengujian.
+**Kriteria selesai:** kontribusi GRU dan kualitas Answer Tool dapat dinilai secara terpisah, dan dokumentasi sesuai implementasi aktual.
 
 ---
 
 ## Kriteria penerimaan akhir
 
-- [ ] Answer Tool tetap menjadi pemilik utama perencanaan dan pembentukan respons.
-- [ ] GRU dapat dipanggil Answer Tool sebagai pendukung realisasi bahasa, bukan sebagai mesin utama pengambil keputusan.
-- [ ] Checkpoint dan tokenizer yang cocok dapat dimuat dari lokasi eksternal.
-- [ ] Rencana respons dibangun dari pemahaman semantik dan konteks NLP-Chat yang sah.
-- [ ] Matriks relevansi dan pemilihan variasi terkendali, jika diimplementasikan, hanya memilih arah respons yang relevan dan benar.
-- [ ] Hasil GRU diperiksa terhadap rencana respons sebelum digunakan.
-- [ ] Hasil GRU yang menyimpang, bertentangan, atau mengarang fakta tidak diterima.
-- [ ] Answer Tool tetap dapat membentuk respons atau memilih abstain/klarifikasi ketika GRU gagal atau tidak tersedia.
-- [ ] Tidak ada template dialog atau bank respons sebagai jalur utama maupun fallback.
-- [ ] Integrasi tidak mengaktifkan kembali Morphological Analyzer dan tidak mengubah kamus/POS tanpa keputusan terpisah.
-- [ ] Integrasi tidak merusak perilaku NLP-Chat yang telah ada dan seluruh regresi lulus.
-- [ ] Evaluasi menunjukkan kontribusi GRU terhadap kelancaran bahasa tanpa mengorbankan ketepatan dan relevansi.
+- [ ] Parser mengenali turunan kata secara utuh berdasarkan data kamus; Morphological Analyzer tidak menjadi bagian sistem.
+- [ ] Answer Tool menjadi pemilik utama perencanaan, pemilihan isi, dan pembentukan respons.
+- [ ] Answer Tool mampu menjawab dan mengambil giliran percakapan secara relevan tanpa bergantung pada GRU.
+- [ ] Tidak ada dialog template atau bank respons sebagai jalur utama maupun fallback.
+- [ ] Matriks relevansi dan variasi terkendali, jika diterapkan, tidak mengubah fakta atau makna.
+- [ ] GRU baru diintegrasikan setelah Answer Tool matang dan pengujian mandirinya memadai.
+- [ ] GRU hanya membantu realisasi bahasa dan tidak mengambil keputusan semantik.
+- [ ] Kandidat GRU diperiksa sebelum ditampilkan.
+- [ ] Answer Tool tetap berfungsi ketika GRU tidak tersedia atau gagal.
+- [ ] Integrasi tidak mengubah kamus/POS tanpa keputusan terpisah dan tidak merusak perilaku yang sudah benar.
+- [ ] Pengujian regresi dan evaluasi percakapan menunjukkan hasil yang dapat dipertanggungjawabkan.
 
-## Urutan pengerjaan yang disarankan
+## Urutan pengerjaan
 
-1. Audit tanggung jawab modul dan kontrak Answer Tool–GRU.
-2. Pastikan checkpoint dan tokenizer cocok.
-3. Siapkan pemuat dan modul penghubung GRU yang terpisah.
-4. Pastikan Answer Tool memiliki rencana respons yang jelas.
-5. Rancang dan uji matriks relevansi serta variasi terkendali.
-6. Hubungkan GRU sebagai pendukung realisasi bahasa.
-7. Periksa hasil GRU dan pastikan Answer Tool tetap berfungsi tanpa GRU.
-8. Integrasikan ke chatbot setelah kontrak dan pemeriksaan jelas.
-9. Jalankan regresi serta evaluasi percakapan.
-10. Dokumentasikan hasil dan tentukan langkah lanjutan.
+1. Kembangkan kemampuan inti Answer Tool.
+2. Rancang matriks relevansi dan variasi respons terkendali.
+3. Uji dan matangkan Answer Tool tanpa GRU.
+4. Setelah Answer Tool siap, identifikasi dan verifikasi checkpoint serta tokenizer GRU.
+5. Siapkan modul pemuat dan penghubung GRU.
+6. Integrasikan GRU sebagai pendukung realisasi bahasa di bawah kendali Answer Tool.
+7. Validasi hasil, jalankan pengujian regresi, dan evaluasi percakapan.
+8. Dokumentasikan hasil akhir.
 
-> **Catatan status:** seluruh item pada dokumen ini sengaja dimulai belum dicentang. Item hanya boleh dicentang setelah pekerjaan, bukti pengujian, dan hasilnya benar-benar tersedia. Dokumen ini merupakan rencana integrasi, bukan bukti bahwa implementasi GRU telah dimulai atau selesai.
+> **Catatan status:** seluruh item tahap-tahap baru dimulai belum dicentang. Tahap audit GRU sebelumnya tidak dianggap sebagai persetujuan untuk memulai integrasi. Fokus pengerjaan saat ini adalah Answer Tool; integrasi GRU ditunda sampai tahap akhir.
