@@ -8,9 +8,6 @@ from src.parser import (
     parse,
     parse_teks,
 )
-from src.tokenizer import tokenisasi
-from src.normalizer import normalisasi
-from src.morphological_analyzer import analisis_morfologi
 
 
 
@@ -718,14 +715,13 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["pola"], "S-P")
 
     def test_unknown_tidak_dapat_dilewati(self):
-        tokens = tokenisasi("Aku tidur.")
-        normal = normalisasi(tokens)
-        morfologi = analisis_morfologi(tokens, normal, self.kamus)
-        morfologi.insert(1, {
-            "kata": "xyz", "lemma": None, "pos": "unknown",
-            "status_morfologi": "tidak_ditemukan",
-        })
-        hasil = parse(morfologi)
+        token_parser = [
+            {"kata": "Aku", "lemma": "aku", "pos": "pronomina"},
+            {"kata": "xyz", "lemma": None, "pos": "unknown",
+             "status_morfologi": "tidak_ditemukan"},
+            {"kata": "tidur", "lemma": "tidur", "pos": "verba"},
+        ]
+        hasil = parse(token_parser)
         self.assertEqual(hasil["status"], "sebagian")
         self.assertIsNone(hasil["pola"])
 
