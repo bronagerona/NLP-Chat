@@ -100,11 +100,10 @@ def validasi_data_kamus(data: Any) -> dict[str, dict[str, Any]]:
                     not isinstance(bentuk, str)
                     or not bentuk
                     or bentuk != bentuk.lower()
-                    or bentuk != bentuk.strip()
-                    or any(char.isspace() for char in bentuk)
+                    or bentuk != " ".join(bentuk.split())
                 ):
                     raise KesalahanKamusKanonis(
-                        f"Bentuk turunan pada {lokasi} harus satu token lowercase."
+                        f"Bentuk turunan pada {lokasi} harus lowercase dengan pemisah spasi tunggal."
                     )
                 if (
                     not isinstance(pos_turunan, dict)
