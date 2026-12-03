@@ -427,7 +427,7 @@ class TestAnswerTool(unittest.TestCase):
             {"status": "konteks_diperbarui", "makna": snapshot["semantic_interpretation"]["makna"]},
         )
         self.assertEqual(hasil["status"], "dihasilkan")
-        self.assertEqual(hasil["respons"], "Rumah.")
+        self.assertEqual(hasil["respons"], "Di rumah.")
         self.assertEqual(hasil["rencana_respons"]["arah"], "jawab_dengan_fakta")
         self.assertEqual(hasil["rencana_respons"]["mode"], "deterministik")
 
