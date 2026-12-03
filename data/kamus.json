@@ -16862,19 +16862,62 @@
       "lemma": "izin",
       "pos": "nomina",
       "makna": "Persetujuan atau hak untuk melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mengizinkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diizinkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perizinan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "iklan",
       "pos": "nomina",
       "makna": "Pemberitahuan kepada masyarakat untuk menawarkan barang, jasa, atau informasi.",
-      "turunan": {}
+      "turunan": {
+        "mengiklankan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diiklankan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pengiklan": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "periklanan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "ilmu",
       "pos": "nomina",
       "makna": "Pengetahuan yang diperoleh melalui pembelajaran dan pemahaman.",
-      "turunan": {}
+      "turunan": {
+        "berilmu": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "keilmuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "ilmuwan": {
+          "pos": "nomina",
+          "pola": "-wan"
+        }
+      }
     },
     {
       "lemma": "ilmiah",
@@ -16892,7 +16935,32 @@
       "lemma": "imbang",
       "pos": "adjektiva",
       "makna": "Berada dalam keadaan sebanding atau tidak berat sebelah.",
-      "turunan": {}
+      "turunan": {
+        "seimbang": {
+          "pos": "adjektiva",
+          "pola": "se-"
+        },
+        "keseimbangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "mengimbangi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diimbangi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "menyeimbangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diseimbangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "impor",
@@ -16922,7 +16990,20 @@
       "lemma": "injak",
       "pos": "verba",
       "makna": "Menekan atau memijak sesuatu dengan kaki.",
-      "turunan": {}
+      "turunan": {
+        "menginjak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diinjak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "terinjak": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "inspirasi",
@@ -16940,13 +17021,43 @@
       "lemma": "intai",
       "pos": "verba",
       "makna": "Mengamati seseorang atau sesuatu secara diam-diam.",
-      "turunan": {}
+      "turunan": {
+        "mengintai": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diintai": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pengintai": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengintaian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "intip",
       "pos": "verba",
       "makna": "Melihat secara diam-diam melalui celah atau dari tempat tersembunyi.",
-      "turunan": {}
+      "turunan": {
+        "mengintip": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diintip": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "intipan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "jadwal",
@@ -16958,19 +17069,70 @@
       "lemma": "jaring",
       "pos": "nomina",
       "makna": "Alat berupa anyaman tali atau benang untuk menangkap atau menahan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "menjaring": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijaring": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "jaringan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penjaring": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penjaringan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "jasa",
       "pos": "nomina",
       "makna": "Layanan atau bantuan yang diberikan kepada orang lain.",
-      "turunan": {}
+      "turunan": {
+        "berjasa": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "jatuh",
       "pos": "verba",
       "makna": "Bergerak turun karena kehilangan keseimbangan atau penyangga.",
-      "turunan": {}
+      "turunan": {
+        "terjatuh": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "menjatuhkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dijatuhkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kejatuhan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "menjatuhi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dijatuhi": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      }
     },
     {
       "lemma": "jempol",
@@ -16982,7 +17144,24 @@
       "lemma": "jerat",
       "pos": "nomina",
       "makna": "Alat atau cara untuk menangkap dengan mengikat atau menjerat.",
-      "turunan": {}
+      "turunan": {
+        "menjerat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dijerat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "jeratan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terjerat": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "jernih",
@@ -16994,7 +17173,24 @@
       "lemma": "jodoh",
       "pos": "nomina",
       "makna": "Pasangan hidup yang dianggap cocok.",
-      "turunan": {}
+      "turunan": {
+        "berjodoh": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "menjodohkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dijodohkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "perjodohan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "jorok",
@@ -17006,13 +17202,27 @@
       "lemma": "jujur",
       "pos": "adjektiva",
       "makna": "Berkata atau bertindak sesuai kenyataan dan tidak menipu.",
-      "turunan": {}
+      "turunan": {
+        "kejujuran": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "sejujurnya": {
+          "pos": "adverbia",
+          "pola": "se-nya"
+        }
+      }
     },
     {
       "lemma": "judul",
       "pos": "nomina",
       "makna": "Nama atau kepala tulisan, buku, atau karya.",
-      "turunan": {}
+      "turunan": {
+        "berjudul": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "juri",
@@ -17030,7 +17240,20 @@
       "lemma": "kaget",
       "pos": "adjektiva",
       "makna": "Terkejut karena sesuatu yang datang tiba-tiba.",
-      "turunan": {}
+      "turunan": {
+        "mengagetkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dikagetkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kekagetan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kalimat",
@@ -17060,19 +17283,42 @@
       "lemma": "kandang",
       "pos": "nomina",
       "makna": "Tempat untuk mengurung atau memelihara hewan.",
-      "turunan": {}
+      "turunan": {
+        "mengandangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dikandangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "kangen",
       "pos": "adjektiva",
       "makna": "Merasa rindu kepada seseorang atau sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "kangen-kangenan": {
+          "pos": "nomina",
+          "pola": "ulang-an"
+        }
+      }
     },
     {
       "lemma": "kantong",
       "pos": "nomina",
       "makna": "Wadah kecil yang dapat digunakan untuk menyimpan atau membawa barang.",
-      "turunan": {}
+      "turunan": {
+        "mengantongi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "dikantongi": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      }
     },
     {
       "lemma": "karakter",
@@ -17096,13 +17342,35 @@
       "lemma": "kebal",
       "pos": "adjektiva",
       "makna": "Tidak mudah terkena pengaruh, gangguan, atau serangan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "kekebalan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "mengebalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "kecap",
       "pos": "nomina",
       "makna": "Saus berwarna gelap yang dibuat dari kedelai atau bahan lain.",
-      "turunan": {}
+      "turunan": {
+        "mengecap": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dikecap": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "kecapan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "kecuali",
@@ -17137,13 +17405,35 @@
       "lemma": "khusus",
       "pos": "adjektiva",
       "makna": "Dibuat atau ditujukan untuk tujuan atau keadaan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "mengkhususkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dikhususkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kekhususan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "kilat",
       "pos": "nomina",
       "makna": "Cahaya terang yang tampak sesaat di langit ketika terjadi petir.",
-      "turunan": {}
+      "turunan": {
+        "berkilat": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kilatan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "keranjang",
