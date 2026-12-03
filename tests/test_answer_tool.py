@@ -33,6 +33,8 @@ def fakta(fact_id="f1", lokasi=("rumah",), predicate=("duduk",), subject=("aku",
         "proposition": {
             "subject": {"lemma": list(subject), "kata": list(subject)},
             "predicate": {"lemma": list(predicate)},
+            "object": None,
+            "complement": None,
             "adjuncts": [
                 {"relation": "lokasi", "value": {
                     "lemma": list(lokasi), "kata": ["di", *lokasi]
@@ -475,7 +477,7 @@ class TestAnswerTool(unittest.TestCase):
     def test_kandidat_kontekstual_tidak_dibuat_jika_fakta_tidak_lengkap(self):
         from src.answer_tool import _buat_kandidat_respons
         snapshot = self.snapshot()
-        snapshot["available_facts"][0]["proposition"]["subject"] = None
+        snapshot["available_facts"][0]["proposition"].pop("complement")
         jawaban = bentuk_jawaban(snapshot)
         kandidat = _buat_kandidat_respons(
             snapshot,
