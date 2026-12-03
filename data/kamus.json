@@ -11101,6 +11101,29 @@
       "pos": "konjungsi",
       "makna": "Kata penghubung yang menyatakan bahwa sesuatu tetap terjadi meskipun ada keadaan yang berlawanan.",
       "turunan": {}
+    },
+    {
+      "lemma": "sendiri",
+      "pos": "adverbia",
+      "makna": "Dalam keadaan tanpa ditemani atau tanpa bantuan orang lain.",
+      "turunan": {
+        "sendirian": {
+          "pos": "adverbia",
+          "pola": "-an"
+        },
+        "menyendiri": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "kesendirian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "tersendiri": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     }
   ]
 }
