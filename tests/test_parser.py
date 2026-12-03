@@ -1256,5 +1256,17 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil["klausa"][0]["unsur"][0]["lemma"], ["makan"])
         self.assertEqual(hasil["klausa"][1]["unsur"][0]["lemma"], ["lebih", "baik", "minum"])
 
+    def test_metadata_sintaksis_turunan_tidak_diambil_dari_pola(self):
+        aktif = self.analisis("Aku menerbangkan orang.")
+        self.assertEqual(aktif["status"], "cocok")
+        self.assertEqual(aktif["pola"], "S-P-O")
+        pasif = self.analisis("Orang diterbangkan oleh aku.")
+        self.assertEqual(pasif["status"], "cocok")
+        self.assertEqual(pasif["suara"], "pasif")
+        berjumpa = self.analisis("Aku berjumpa dengan teman.")
+        self.assertEqual(berjumpa["status"], "cocok")
+        self.assertEqual(berjumpa["pola"], "S-P-K")
+
+
 if __name__ == "__main__":
     unittest.main()
