@@ -443,5 +443,50 @@ class TestAnswerTool(unittest.TestCase):
         self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
         self.assertEqual(hasil["rencana_respons"]["arah"], "klarifikasi_atau_abstain")
 
+    def test_fakta_lengkap_membentuk_dua_arah_respons_yang_berbeda(self):
+        from src.answer_tool import (
+            _buat_kandidat_respons,
+            _realisasikan_rencana_respons,
+        )
+        snapshot = self.snapshot()
+        semantic = snapshot["semantic_interpretation"]
+        dialog = {
+            "status": "konteks_diperbarui",
+            "makna": semantic["makna"],
+        }
+        jawaban = bentuk_jawaban(snapshot)
+        kandidat = _buat_kandidat_respons(
+            snapshot, {"intent": "pertanyaan"}, semantic, dialog, jawaban
+        )
+
+        self.assertEqual(
+            [item["arah"] for item in kandidat],
+            ["jawab_dengan_fakta", "jawab_dengan_proposisi_kontekstual"],
+        )
+        self.assertEqual(kandidat[0]["bukti"], kandidat[1]["bukti"])
+        self.assertNotEqual(kandidat[0]["aksi"], kandidat[1]["aksi"])
+
+        kontekstual = _realisasikan_rencana_respons(
+            kandidat[1], jawaban, {"intent": "pertanyaan"}, semantic, dialog
+        )
+        self.assertEqual(kontekstual["status"], "dihasilkan")
+        self.assertEqual(kontekstual["respons"], "Aku duduk di rumah.")
+
+    def test_kandidat_kontekstual_tidak_dibuat_jika_fakta_tidak_lengkap(self):
+        from src.answer_tool import _buat_kandidat_respons
+        snapshot = self.snapshot()
+        snapshot["available_facts"][0]["proposition"]["subject"] = None
+        jawaban = bentuk_jawaban(snapshot)
+        kandidat = _buat_kandidat_respons(
+            snapshot,
+            {"intent": "pertanyaan"},
+            snapshot["semantic_interpretation"],
+            {"status": "konteks_diperbarui", "makna": snapshot["semantic_interpretation"]["makna"]},
+            jawaban,
+        )
+        self.assertEqual(len(kandidat), 1)
+        self.assertEqual(kandidat[0]["arah"], "jawab_dengan_fakta")
+
+
 if __name__ == "__main__":
     unittest.main()
