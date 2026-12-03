@@ -121,36 +121,18 @@ def _frasa_kuantitas(items, indeks):
 
 
 def _verba_transitif(item):
-    """Tentukan kemampuan mengambil O dari lemma dan imbuhan yang teruji."""
-    lemma = _lemma(item)
-    imbuhan = item.get("imbuhan", [])
-    if not isinstance(imbuhan, list):
-        imbuhan = []
-
-    # Sufiks -kan pada bentuk verba terdaftar menandai kemampuan
-    # mengambil objek, termasuk pada pelengkap verbal konstruksi modal.
-    if any(isinstance(aturan, str) and "sufiks -kan" in aturan for aturan in imbuhan):
+    """Tentukan kemampuan mengambil O dari metadata valensi atau lemma dasar."""
+    valensi = item.get("valensi")
+    if valensi == "transitif":
         return True
-
-    # Jumpa dasar dapat mengambil objek; bentuk ber- memakai konstruksi
-    # intransitif/preposisional (berjumpa dengan ...).
-    if lemma == "jumpa" and any(
-        isinstance(aturan, str) and "prefiks ber-" in aturan
-        for aturan in imbuhan
-    ):
+    if valensi == "intransitif":
         return False
-
-    return lemma in _VERBA_TRANSITIF_DASAR
+    return _lemma(item) in _VERBA_TRANSITIF_DASAR
 
 
 def _verba_pasif(item):
-    """Kenali pasif di- dari hasil morfologi dan valensi bentuknya."""
-    imbuhan = item.get("imbuhan", [])
-    return (
-        isinstance(imbuhan, list)
-        and any(isinstance(aturan, str) and "prefiks di-" in aturan for aturan in imbuhan)
-        and _verba_transitif(item)
-    )
+    """Kenali pasif hanya dari metadata sintaksis eksplisit."""
+    return item.get("suara") == "pasif" and _verba_transitif(item)
 
 
 def _frasa_pelengkap_modal(items, indeks, verba_modal):
@@ -1018,8 +1000,7 @@ def parse(hasil_morfologi):
                 return _hasil("cocok", "S-P-Pel", unsur)
 
             # Pelengkap verbal transitif dapat diikuti objek, misalnya
-            # "ingin menyampaikan sesuatu". Valensi ditentukan dari bentuk
-            # verba yang dikenali, termasuk sufiks -kan yang terdaftar.
+            # "ingin menyampaikan sesuatu". Valensi ditentukan dari metadata sintaksis verba yang dikenali.
             if (
                 len(bagian) == 1
                 and _pos(bagian[0]) == "verba"
@@ -1122,22 +1103,6 @@ def parse(hasil_morfologi):
 
     return _hasil("sebagian", unsur=unsur, alasan="Ada token tersisa yang tidak cocok dengan pola deklaratif dasar.")
 
-def _imbuhan_dari_pola(pola):
-    """Ambil petunjuk gramatikal minimum dari metadata turunan kamus."""
-    if not isinstance(pola, str):
-        return []
-    hasil = []
-    if pola.startswith(("di-", "diper-", "di-per-")):
-        hasil.append("prefiks di-")
-    if pola.startswith("ber-"):
-        hasil.append("prefiks ber-")
-    if pola.endswith("-kan"):
-        hasil.append("sufiks -kan")
-    elif pola.endswith("-i"):
-        hasil.append("sufiks -i")
-    return hasil
-
-
 def _analisis_kamus_langsung(teks, kamus):
     """Petakan bentuk permukaan hanya melalui lemma/turunan yang terdaftar."""
     from src.normalizer import normalisasi
@@ -1165,7 +1130,6 @@ def _analisis_kamus_langsung(teks, kamus):
                     "pos": data_ulang["pos"],
                     "status_morfologi": "ditemukan",
                     "jenis_morfologi": "reduplikasi_terdaftar",
-                    "imbuhan": ["reduplikasi penuh"],
                 })
                 indeks += 3
                 continue
@@ -1173,26 +1137,27 @@ def _analisis_kamus_langsung(teks, kamus):
         if not normal or not normal[0].isalnum():
             item = {"kata": asli, "token_normal": normal, "lemma": None,
                     "pos": "tanda_baca", "status_morfologi": "bukan_kata",
-                    "jenis_morfologi": "tanda_baca", "imbuhan": []}
+                    "jenis_morfologi": "tanda_baca"}
         elif normal == "yang":
             item = {"kata": asli, "token_normal": normal, "lemma": None,
                     "pos": "partikel", "status_morfologi": "ditemukan",
-                    "jenis_morfologi": "penanda_struktural", "imbuhan": []}
+                    "jenis_morfologi": "penanda_struktural"}
         elif normal in kamus:
             item = {"kata": asli, "token_normal": normal, "lemma": normal,
                     "pos": kamus[normal], "status_morfologi": "ditemukan",
-                    "jenis_morfologi": "kata_dasar", "imbuhan": []}
+                    "jenis_morfologi": "kata_dasar"}
         elif normal in turunan:
             data = turunan[normal]
             item = {"kata": asli, "token_normal": normal,
                     "lemma": data["lemma"], "pos": data["pos"],
                     "status_morfologi": "ditemukan",
                     "jenis_morfologi": "turunan_terdaftar",
-                    "imbuhan": _imbuhan_dari_pola(data.get("pola"))}
+                    **({"valensi": data["valensi"]} if "valensi" in data else {}),
+                    **({"suara": data["suara"]} if "suara" in data else {})}
         else:
             item = {"kata": asli, "token_normal": normal, "lemma": None,
                     "pos": "unknown", "status_morfologi": "tidak_ditemukan",
-                    "jenis_morfologi": "belum_dikenali", "imbuhan": []}
+                    "jenis_morfologi": "belum_dikenali"}
         hasil.append(item)
         indeks += 1
     return hasil
