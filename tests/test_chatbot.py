@@ -1072,3 +1072,32 @@ class ChatbotCompoundEventMemoryTests(unittest.TestCase):
             pertanyaan["jawaban"]["evidence"][0]["fact_id"],
             "turn-1-event-1",
         )
+
+
+class ConversationRegressionTests(unittest.TestCase):
+    def test_tidur_dirumah_dapat_disimpan_dan_dijawab(self):
+        bot = Chatbot()
+        pernyataan = bot.kirim("aku tidur dirumah")
+        self.assertEqual(pernyataan["parser"], "cocok")
+        self.assertEqual(pernyataan["semantik"], "lengkap")
+
+        pertanyaan = bot.kirim("dimana aku tidur?")
+        self.assertEqual(pertanyaan["parser"], "cocok")
+        self.assertEqual(pertanyaan["semantik"], "lengkap")
+        self.assertEqual(pertanyaan["status"], "dihasilkan")
+        self.assertEqual(pertanyaan["respons"], "Di rumah.")
+        self.assertEqual(pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"], ["di", "rumah"])
+
+    def test_pertanyaan_objek_modal_menargetkan_predikat_pelengkap(self):
+        bot = Chatbot()
+        hasil = bot.kirim(
+            "Aku mau makan nasi. Kamu mau makan apa?",
+            addressee_id="joni",
+        )
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["jawaban"]["status"], "informasi_tidak_tersedia")
+        self.assertEqual(hasil["jawaban"]["unknown_slots"], ["objek"])
+        self.assertEqual(hasil["rencana_respons"]["isi"]["predikat"]["lemma"], ["makan"])
+        self.assertIn("objek terkait makan", hasil["respons"])
+        self.assertNotIn("objek terkait mau", hasil["respons"])
