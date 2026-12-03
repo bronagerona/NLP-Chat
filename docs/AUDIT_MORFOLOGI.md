@@ -270,3 +270,41 @@ Semua memakai pola internal `ulang`. Bentuk yang hanya mungkin dibuat secara teo
 
 Perubahan kamus: commit `172e281f911df3fb438494ff4b292b6f914e4f98`.
 
+## Audit lanjutan isi kamus — pemeriksaan bentuk dan kecocokan Analyzer
+
+Pemeriksaan lanjutan dilakukan terhadap seluruh 1.835 bentuk turunan pada versi sebelum koreksi ini, dengan membandingkan bentuk permukaan, lemma induk, POS, label pola, dan perilaku pemrosesan tanda hubung pada Analyzer.
+
+### Koreksi bentuk yang bukan turunan lemma tunggal
+
+Dua entri dihapus dari peta turunan karena bukan bentuk turunan langsung dari lemma induknya dan tidak dapat diproses sebagai satu reduplikasi dari lemma yang sama oleh pipeline tokenisasi/Analyzer:
+
+- `sana-sini` dari lemma `sana`: merupakan pasangan tetap yang menggabungkan `sana` dan `sini`, bukan turunan dari `sana` saja.
+- `beramah-tamah` dari lemma `ramah`: bentuk berpasangan dengan unsur `tamah`; bukan reduplikasi langsung dari satu lemma `ramah`.
+
+Kedua bentuk tersebut tidak diubah menjadi lemma baru. Penghapusan hanya menghapus relasi turunan yang tidak tepat.
+
+Perubahan kamus: commit `ca0e76e038d11cb9cee449b221d9ceaeb43bdb50`.
+
+### Validasi struktural setelah koreksi
+
+- 551 lemma inti.
+- 448 lemma memiliki turunan; 103 belum memiliki turunan.
+- 1.833 bentuk turunan.
+- Tidak ada lemma inti duplikat.
+- Tidak ada bentuk turunan duplikat.
+- Tidak ada benturan bentuk turunan dengan lemma inti.
+- Tidak ada POS atau pola yang kosong/tidak dikenal dalam data.
+- Semua entri inti memiliki lemma, POS, makna, dan objek turunan yang valid.
+
+### Temuan kecocokan pola dengan Analyzer
+
+- Kamus menggunakan 53 label pola internal.
+- Pencocokan eksplisit bentuk turunan tetap menjadi jalur utama untuk mengembalikan lemma dan POS.
+- Fungsi fallback `_aturan_dari_pola` belum mengenali seluruh label pola. Beberapa label seperti `ulang`, `-nya`, `se-`, `se-nya`, `bel-`, dan `-an-nya` belum menghasilkan uraian aturan yang spesifik; sebagian pola gabungan hanya terbaca sebagian.
+- Ini tidak menyebabkan hilangnya pencocokan eksplisit bentuk turunan yang terdaftar, tetapi dapat membuat keterangan `imbuhan` generik atau tidak lengkap.
+- Label kelompok `pe-`, `peng-`, `pem-`, `pen-`, serta pola turunannya masih menunjukkan pemakaian yang belum sepenuhnya seragam. Label tidak dinormalisasi otomatis karena konvensi pola harus mengikuti aturan internal proyek, bukan aturan KBBI atau tebakan berdasarkan ejaan.
+
+### Status audit
+
+Struktur data bersih setelah dua relasi turunan yang keliru dihapus. Audit linguistik untuk bentuk-bentuk yang jarang atau bergantung konteks—misalnya `pejalan`, `perotian`, `persayuran`, `dimaui`, dan `tertaruh`—masih perlu dilanjutkan secara bertahap. Tidak ada GitHub Actions yang dijalankan karena validasi ini dapat dilakukan langsung.
+
