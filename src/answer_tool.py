@@ -956,6 +956,41 @@ def _frame_dari_proposisi_fakta(proposition):
     }
 
 
+def _kunci_fakta_persona(frame):
+    """Identitas isi proposisi untuk deduplikasi dan pemeriksaan konflik."""
+    predikat = frame.get("predikat")
+    polaritas = (
+        predikat.get("polaritas")
+        if isinstance(predikat, Mapping) else None
+    )
+    negasi = (
+        tuple(str(item).casefold() for item in predikat.get("negasi", []))
+        if isinstance(predikat, Mapping) and isinstance(predikat.get("negasi", []), list)
+        else ()
+    )
+    if polaritas is None:
+        polaritas = "negatif" if negasi else "positif"
+
+    adjuncts = []
+    for item in frame.get("keterangan", []):
+        if not isinstance(item, Mapping):
+            continue
+        adjuncts.append((
+            tuple(str(x) for x in item.get("relasi", item.get("relation", [])))
+            if isinstance(item.get("relasi", item.get("relation", [])), list)
+            else str(item.get("jenis", item.get("relation", ""))),
+            tuple(_terms(item)),
+        ))
+    identitas = (
+        tuple(_terms(frame.get("pelaku"))),
+        tuple(_predicate_terms(predikat)),
+        tuple(_terms(frame.get("objek"))),
+        tuple(_terms(frame.get("pelengkap"))),
+        tuple(sorted(adjuncts)),
+    )
+    return identitas, str(polaritas).casefold()
+
+
 def _buat_kandidat_respons(
     snapshot, hasil_intent, hasil_semantik, hasil_dialog, hasil_jawaban=None
 ):
@@ -1110,9 +1145,25 @@ def _buat_kandidat_respons(
                     frame_persona = _frame_dari_proposisi_fakta(proposition)
                     if frame_persona is not None:
                         fakta_persona.append((fact, frame_persona))
-            # Konflik persona tidak boleh diselesaikan dengan memilih fakta acak.
-            if len(fakta_persona) == 1:
-                fact, frame_persona = fakta_persona[0]
+            # Deduplikasi fakta yang sama dan tolak seluruh kelompok bila
+            # proposisi dengan subjek/predikat/argumen sama memiliki polaritas
+            # yang bertentangan. Fakta berbeda yang saling melengkapi dapat
+            # disampaikan sebagai beberapa kalimat mandiri.
+            fakta_unik = {}
+            konflik_persona = False
+            for fact, frame_persona in fakta_persona:
+                kunci, polaritas = _kunci_fakta_persona(frame_persona)
+                if kunci in fakta_unik:
+                    polaritas_lama = fakta_unik[kunci][2]
+                    if polaritas_lama != polaritas:
+                        konflik_persona = True
+                        break
+                    continue
+                fakta_unik[kunci] = (fact, frame_persona, polaritas)
+
+            if fakta_unik and not konflik_persona:
+                kumpulan = list(fakta_unik.values())
+                beberapa = len(kumpulan) > 1
                 dimensi_persona = dict(dimensi_dasar)
                 dimensi_persona.update({
                     "kesesuaian_ujaran": 0.95,
@@ -1122,10 +1173,19 @@ def _buat_kandidat_respons(
                     "kecocokan_konteks": 1.0,
                 })
                 kandidat.append({
-                    "arah": "berbagi_fakta_persona_terkait",
-                    "aksi": "realisasikan_proposisi_kontekstual",
-                    "isi": deepcopy(frame_persona),
-                    "bukti": [_evidence(fact)],
+                    "arah": (
+                        "berbagi_beberapa_fakta_persona_terkait"
+                        if beberapa else "berbagi_fakta_persona_terkait"
+                    ),
+                    "aksi": (
+                        "realisasikan_beberapa_proposisi_kontekstual"
+                        if beberapa else "realisasikan_proposisi_kontekstual"
+                    ),
+                    "isi": (
+                        [deepcopy(item[1]) for item in kumpulan]
+                        if beberapa else deepcopy(kumpulan[0][1])
+                    ),
+                    "bukti": [_evidence(item[0]) for item in kumpulan],
                     "persona": deepcopy(persona),
                     "layak": True,
                     "pelanggaran": [],
@@ -1171,6 +1231,22 @@ def _realisasikan_rencana_respons(
                 "respons": teks,
                 "alasan": "Proposisi utuh direalisasikan dari fakta pendukung yang sama.",
             }
+
+    if aksi == "realisasikan_beberapa_proposisi_kontekstual":
+        frames = rencana.get("isi")
+        if isinstance(frames, list) and len(frames) > 1:
+            kalimat = [_bentuk_isi(frame) for frame in frames]
+            if all(isinstance(teks, str) and teks.strip() for teks in kalimat):
+                return {
+                    "status": "dihasilkan",
+                    "intent": hasil_intent.get("intent"),
+                    "fungsi_ujaran": "pernyataan",
+                    "respons": " ".join(kalimat),
+                    "alasan": (
+                        "Beberapa proposisi persona yang lengkap dan tidak "
+                        "bertentangan direalisasikan sebagai kalimat terpisah."
+                    ),
+                }
 
     respons = bentuk_respons(
         hasil_intent, hasil_semantik, hasil_dialog,
