@@ -105,6 +105,48 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("Aku makan nasi.", fakta_karakter=[fakta_jonI])
         self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
 
+    def test_beberapa_fakta_persona_terkait_dapat_digabungkan(self):
+        bot = Chatbot()
+
+        def fakta(fact_id, aktivitas, negatif=False):
+            predikat = {"lemma": ["mau"], "kata": ["mau"]}
+            if negatif:
+                predikat.update({"negasi": ["tidak"], "polaritas": "negatif"})
+            else:
+                predikat.update({"negasi": [], "polaritas": "positif"})
+            return {
+                "fact_id": fact_id,
+                "proposition": {
+                    "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                    "predicate": predikat,
+                    "object": None,
+                    "complement": {
+                        "lemma": [aktivitas], "kata": [aktivitas],
+                    },
+                    "adjuncts": [],
+                },
+                "provenance": {"source": "persona", "entity_id": "joni"},
+                "certainty": "state",
+            }
+
+        hasil = bot.kirim(
+            "Aku mau makan nasi.",
+            fakta_karakter=[
+                fakta("joni-tidak-mau-makan", "makan", True),
+                fakta("joni-mau-minum", "minum"),
+            ],
+        )
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(
+            hasil["rencana_respons"]["arah"],
+            "berbagi_beberapa_fakta_persona_terkait",
+        )
+        self.assertEqual(
+            hasil["respons"],
+            "Joni tidak mau makan. Joni mau minum.",
+        )
+        self.assertEqual(len(hasil["rencana_respons"]["penilaian"]), 2)
+
     def test_fakta_persona_yang_bertentangan_tidak_dipilih(self):
         bot = Chatbot()
         def fakta(fact_id, negasi):
