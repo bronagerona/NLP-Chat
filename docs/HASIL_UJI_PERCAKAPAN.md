@@ -1357,3 +1357,11 @@ Kamu:
 - Perbaikan kode: frame predikat kini menyimpan bentuk asli sejajar dengan lemma; Answer Tool memakai bentuk asli saat menyusun ujaran dan tetap mempertahankan lemma untuk analisis semantik.
 - Regresi ditambahkan untuk `membaca`, `menyanyikan`, dan `bermain`.
 - Status verifikasi: menunggu CI dan uji ulang interaktif pengguna. Morphological Analyzer tetap tidak dipakai dalam runtime.
+
+
+### Tindak lanjut CI #1652
+
+- CI pada commit kode `77e6fbaae2f41e59a826d56b69f8b44511ab1d6f` gagal pada 9 pengujian.
+- Temuan: realisasi bentuk asli perlu mempertimbangkan suara kalimat. Frame pasif dinormalisasi menjadi susunan aktif, sehingga bentuk pasif tidak boleh dipakai begitu saja pada predikat aktif.
+- Perbaikan lanjutan: predikat pasif memakai lemma saat struktur diubah menjadi aktif; perintah menormalkan kapitalisasi awal predikat; uji larangan dan evaluasi gold disesuaikan untuk bentuk turunan asli.
+- Status: menunggu CI ulang.
