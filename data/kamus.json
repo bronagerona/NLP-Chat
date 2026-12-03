@@ -12943,7 +12943,12 @@
       "lemma": "acuh",
       "pos": "verba",
       "makna": "Memedulikan atau memperhatikan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mengacuhkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        }
+      }
     },
     {
       "lemma": "adaptasi",
