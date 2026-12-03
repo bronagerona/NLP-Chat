@@ -604,7 +604,7 @@ def _parse_pertanyaan_objek_depan(items, pertanyaan):
 def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
     """Kenali pertanyaan tindakan yang dibatasi kejadian sebelumnya.
 
-    Cakupan awal: apa yang + subjek + verba lakukan + setelah + verba.
+    Cakupan awal: apa yang + subjek + verba lakukan + setelah/sebelum + verba.
     """
     if not pertanyaan or len(items) < 6:
         return None
@@ -626,7 +626,7 @@ def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
     acuan_waktu = items[akhir_s + 2]
     if (
         _pos(predikat) != "verba" or _lemma(predikat) is None
-        or _lemma(penanda_waktu) != "setelah"
+        or _lemma(penanda_waktu) not in {"setelah", "sebelum"}
         or _pos(penanda_waktu) != "konjungsi"
         or _pos(acuan_waktu) != "verba" or _lemma(acuan_waktu) is None
     ):
@@ -639,7 +639,7 @@ def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
     ]
     return _hasil(
         "cocok", "S-P-K", unsur,
-        jenis="pertanyaan_predikat_setelah",
+        jenis=f"pertanyaan_predikat_{_lemma(penanda_waktu)}",
     )
 
 
@@ -887,10 +887,10 @@ def parse(hasil_morfologi):
     if pertanyaan_subjek_yang is not None:
         return pertanyaan_subjek_yang
 
-    # Pertanyaan tindakan dengan batasan temporal: apa yang + S + P + setelah + V.
-    pertanyaan_predikat_setelah = _parse_pertanyaan_predikat_setelah(items, pertanyaan)
-    if pertanyaan_predikat_setelah is not None:
-        return pertanyaan_predikat_setelah
+    # Pertanyaan tindakan dengan batasan temporal: apa yang + S + P + setelah/sebelum + V.
+    pertanyaan_predikat_temporal = _parse_pertanyaan_predikat_setelah(items, pertanyaan)
+    if pertanyaan_predikat_temporal is not None:
+        return pertanyaan_predikat_temporal
 
     # Pertanyaan objek dengan penanda depan: "apa yang + S + P".
     pertanyaan_objek_depan = _parse_pertanyaan_objek_depan(items, pertanyaan)
