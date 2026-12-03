@@ -506,7 +506,7 @@ class TestIdentitasPesertaDanFaktaEksternal(unittest.TestCase):
                 "jenis": "hubungan_antarklausa",
                 "hubungan": [
                     {
-                        "konjungsi": None,
+                        "konjungsi": "kemudian",
                         "hubungan": "urutan_waktu",
                         "makna": {
                             "jenis": "pernyataan",
