@@ -9,8 +9,8 @@ class DataKamusTests(unittest.TestCase):
     def setUpClass(cls):
         cls.kamus = muat_kamus()
 
-    def test_jumlah_entri_tepat_551(self):
-        self.assertEqual(len(self.kamus), 551)
+    def test_jumlah_entri_tepat_552(self):
+        self.assertEqual(len(self.kamus), 552)
 
     def test_setiap_entri_memiliki_satu_label_pos_string(self):
         self.assertTrue(all(isinstance(pos, str) for pos in self.kamus.values()))
