@@ -997,9 +997,18 @@ def parse(hasil_morfologi):
             alasan="Konstruksi pasif pada cakupan ini memerlukan agen eksplisit dengan penanda 'oleh'.",
         )
 
-    # Verba modal memerlukan pelengkap; pelengkap verbal/nominal
-    # dipisahkan dari predikat agar tidak keliru dibaca sebagai objek.
-    if _lemma(predikat) in _VERBA_MODAL_DENGAN_PELENGKAP:
+    # Verba modal memerlukan pelengkap; verba "suka" juga dapat
+    # mengambil pelengkap verbal, misalnya "suka menyendiri".
+    # Pelengkap dipisahkan dari predikat agar tidak keliru dibaca sebagai objek.
+    perlu_pelengkap_verbal = (
+        _lemma(predikat) in _VERBA_MODAL_DENGAN_PELENGKAP
+        or (
+            _lemma(predikat) == "suka"
+            and indeks < len(items)
+            and _pos(items[indeks]) == "verba"
+        )
+    )
+    if perlu_pelengkap_verbal:
         pelengkap = _frasa_pelengkap_modal(items, indeks, _lemma(predikat))
         if pelengkap is not None:
             akhir, bagian = pelengkap
