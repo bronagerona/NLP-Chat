@@ -143,12 +143,7 @@
       "lemma": "sana",
       "pos": "penunjuk",
       "makna": "Penunjuk tempat yang jauh dari pembicara dan lawan bicara.",
-      "turunan": {
-        "sana-sini": {
-          "pos": "adverbia",
-          "pola": "ulang"
-        }
-      }
+      "turunan": {}
     },
     {
       "lemma": "begini",
@@ -11058,10 +11053,6 @@
         "keramahan": {
           "pos": "nomina",
           "pola": "ke-an"
-        },
-        "beramah-tamah": {
-          "pos": "verba",
-          "pola": "ber-"
         }
       }
     },
