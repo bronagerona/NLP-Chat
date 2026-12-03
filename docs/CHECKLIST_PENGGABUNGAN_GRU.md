@@ -70,6 +70,7 @@ Urutan berikut menunjukkan urutan kerja teknis di dalam satu tahap: matrix diran
 - [x] Pisahkan keputusan tentang isi respons dari proses mengungkapkannya dalam bahasa.
 - [x] Klasifikasikan tujuan percakapan per giliran dan nilai peran kandidat berdasarkan kecocokannya dengan tujuan tersebut; simpan tujuan serta peran terpilih pada metadata rencana respons.
 - [x] Gunakan identitas peserta dan provenance fakta persona untuk menjawab pertanyaan yang secara eksplisit ditujukan kepada Joni, tanpa mengubah bentuk fakta sumber.
+- [x] Cocokkan fakta persona dengan topik pernyataan melalui predikat, objek, pelengkap, atau keterangan; jangan menjadikan kesamaan subjek saja sebagai dasar relevansi.
 - [ ] Pastikan Answer Tool dapat menjawab pertanyaan, menanggapi pernyataan, merespons permintaan, memberi reaksi, dan melanjutkan percakapan.
 - [ ] Kembangkan pembentukan respons alami berdasarkan arah dan isi yang telah dipilih.
 - [ ] Pastikan variasi respons tidak menciptakan fakta baru atau mengubah makna.
