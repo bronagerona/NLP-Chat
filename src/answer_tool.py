@@ -973,6 +973,21 @@ def _frame_dari_proposisi_fakta(proposition):
     }
 
 
+def _skor_kesinambungan_topik(makna, topik_aktif, ada_konteks=False):
+    """Nilai kesinambungan berdasarkan predikat aktif yang tersimpan Dialog Manager."""
+    if not isinstance(topik_aktif, list) or not topik_aktif:
+        return 0.6 if ada_konteks else 0.5
+    predikat_sekarang = set(_predicate_terms(
+        makna.get("predikat") if isinstance(makna, Mapping) else None
+    ))
+    topik_lama = {str(item).casefold() for item in topik_aktif}
+    if not predikat_sekarang:
+        return 0.6
+    if predikat_sekarang.intersection(topik_lama):
+        return 1.0
+    return 0.25
+
+
 def _topik_frame(frame):
     """Ambil unsur topik semantik tanpa memasukkan subjek/peserta."""
     if not isinstance(frame, Mapping):
@@ -1133,7 +1148,9 @@ def _buat_kandidat_respons(
     dimensi_dasar = {
         "kesesuaian_ujaran": 0.9,
         "dukungan_fakta": 0.9 if status_semantik == "lengkap" else 0.6,
-        "kesinambungan_topik": 0.8 if ada_konteks else 0.6,
+        "kesinambungan_topik": _skor_kesinambungan_topik(
+            makna, topik, ada_konteks=ada_konteks
+        ),
         "tujuan_giliran": 0.9,
         "kecocokan_konteks": 0.9 if isinstance(persona, Mapping) else 0.7,
     }
