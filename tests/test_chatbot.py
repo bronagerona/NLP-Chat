@@ -831,6 +831,34 @@ class ChatbotParticipantContractTests(unittest.TestCase):
         self.assertEqual(kedua["respons"], "Di rumah.")
         self.assertEqual(kedua["jawaban"]["evidence"][0]["fact_id"], "turn-1")
 
+    def test_kamu_merujuk_ke_joni_dan_fakta_personanya_dapat_menjawab(self):
+        bot = Chatbot()
+        hasil = bot.kirim(
+            "Di mana kamu tidur?",
+            fakta_karakter=[{
+                "fact_id": "joni-tidur-1",
+                "proposition": {
+                    "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                    "predicate": {"lemma": ["tidur"], "kata": ["tidur"]},
+                    "object": None,
+                    "complement": None,
+                    "adjuncts": [{
+                        "relation": "lokasi",
+                        "value": {"lemma": ["di", "rumah"], "kata": ["di", "rumah"]},
+                    }],
+                },
+                "provenance": {"source": "persona", "entity_id": "joni"},
+                "certainty": "state",
+            }],
+        )
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Di rumah.")
+        self.assertEqual(
+            hasil["jawaban"]["evidence"][0]["fact_id"], "joni-tidur-1"
+        )
+
     def test_fakta_karakter_eksternal_dapat_menjawab_pertanyaan_dengan_provenance(self):
         bot = Chatbot()
         hasil = bot.kirim(
