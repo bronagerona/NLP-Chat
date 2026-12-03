@@ -1326,3 +1326,12 @@ Kamu:
 **Evaluasi:** Lulus untuk kalimat yang diuji. Sistem menghubungkan klausa pertama dengan hubungan hasil menggunakan `jadi`, lalu mengenali larangan dengan predikat keadaan `sedih` dan mempertahankan partikel akhir `ya`. Uji interaktif ini membuktikan konstruksi tersebut pada sesi Termux pengguna; tidak menggeneralisasi seluruh penggunaan `jadi`, semua predikat keadaan, atau semua partikel akhir.
 
 **Status keseluruhan contoh:** Uji interaktif lulus dan CI run #1570 lulus pada commit `a8a7cf5d25b079a73ba7759e55b95d8b4727c9d3`. Kamus tidak diubah.
+
+
+## Pemutusan Morphological Analyzer dari runtime (3 Desember 2026)
+
+- Perubahan: `parse_teks` kini mencocokkan token langsung dengan lemma dan bentuk turunan yang terdaftar pada kamus kanonis. Parser menerima lemma dan POS dari entri kamus; pola turunan hanya dipakai sebagai petunjuk gramatikal minimum.
+- Runtime `Chatbot` membangun indeks lemma/turunan dari record kamus yang sama. Tidak ada lagi pemanggilan `analisis_morfologi` pada jalur percakapan.
+- Modul `src/morphological_analyzer.py` tidak dihapus. Fungsi diagnostik mandiri `main.analisis` masih dapat memakainya secara lazy, di luar runtime percakapan.
+- Bentuk yang tidak tercatat di kamus kini tetap `unknown`; runtime tidak menebak lemma melalui aturan imbuhan/klitik. Reduplikasi hanya digabung jika bentuk lengkapnya terdaftar.
+- Status: perubahan kode dan regression test ditambahkan; pengujian otomatis/CI dan uji interaktif Termux belum dinyatakan lulus sampai hasilnya diverifikasi.
