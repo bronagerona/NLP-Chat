@@ -795,7 +795,7 @@ class ChatInterfaceParticipantTests(unittest.TestCase):
             output_fn=keluaran.append,
         )
         self.assertTrue(
-            any(baris.strip() == "Sistem: Buku." for baris in keluaran),
+            any(baris.strip() == "Joni: Buku." for baris in keluaran),
             keluaran,
         )
 
