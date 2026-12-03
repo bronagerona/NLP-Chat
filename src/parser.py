@@ -54,7 +54,7 @@ def _bukan_kata(item):
 
 
 def _frasa_nominal(items, indeks):
-    """Ambil nomina/pronomina satu kata, atau nomina + penunjuk."""
+    """Ambil frasa nominal sederhana: rangkaian nomina/pronomina + penunjuk."""
     if indeks >= len(items):
         return None
     awal = items[indeks]
@@ -62,13 +62,22 @@ def _frasa_nominal(items, indeks):
         return None
 
     akhir = indeks + 1
-    if (
-        _pos(awal) == "nomina"
-        and akhir < len(items)
-        and _pos(items[akhir]) == "penunjuk"
-        and _lemma(items[akhir]) is not None
-    ):
-        akhir += 1
+    # Beberapa nomina berurutan dapat membentuk satu frasa nominal,
+    # misalnya "hasil iklan" atau "buku cerita". Jangan berhenti pada
+    # nomina pertama lalu keliru membacanya sebagai predikat.
+    if _pos(awal) == "nomina":
+        while (
+            akhir < len(items)
+            and _pos(items[akhir]) == "nomina"
+            and _lemma(items[akhir]) is not None
+        ):
+            akhir += 1
+        if (
+            akhir < len(items)
+            and _pos(items[akhir]) == "penunjuk"
+            and _lemma(items[akhir]) is not None
+        ):
+            akhir += 1
     return akhir, items[indeks:akhir]
 
 
