@@ -18068,25 +18068,101 @@
       "lemma": "maju",
       "pos": "verba",
       "makna": "Bergerak ke arah depan atau berkembang menuju keadaan yang lebih baik.",
-      "turunan": {}
+      "turunan": {
+        "memajukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimajukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kemajuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pemajuan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "matang",
       "pos": "adjektiva",
       "makna": "Sudah masak atau mencapai tahap perkembangan yang sempurna.",
-      "turunan": {}
+      "turunan": {
+        "mematangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimatangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kematangan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pematangan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "mampu",
       "pos": "adjektiva",
       "makna": "Sanggup atau memiliki kemampuan untuk melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "kemampuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "memampukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimampukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "ketidakmampuan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "muncul",
       "pos": "verba",
       "makna": "Tampak atau hadir setelah sebelumnya tidak terlihat atau tidak ada.",
-      "turunan": {}
+      "turunan": {
+        "memunculkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dimunculkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kemunculan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pemunculan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "bermunculan": {
+          "pos": "verba",
+          "pola": "ber-an"
+        },
+        "munculnya": {
+          "pos": "nomina",
+          "pola": "-nya"
+        }
+      }
     }
   ]
 }
