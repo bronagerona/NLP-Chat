@@ -412,7 +412,7 @@ def _bentuk_klausa(
     """Realisasikan satu frame klausa dari peran semantik yang tersedia."""
     if not isinstance(makna, Mapping):
         return None
-    predikat = _frasa_predikat(makna.get("predikat"))
+    predikat = _frasa_predikat(makna.get("predikat"), makna.get("suara"))
     if not predikat:
         return None
     if makna.get("jenis") == "perintah":
