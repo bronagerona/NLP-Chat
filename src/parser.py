@@ -1179,8 +1179,33 @@ def _analisis_kamus_langsung(teks, kamus):
     from src.tokenizer import tokenisasi
 
     tokens_asli = tokenisasi(teks)
-    tokens_normal = normalisasi(tokens_asli)
     turunan = getattr(kamus, "turunan", {})
+
+    # Pisahkan preposisi yang keliru ditulis menempel pada nomina,
+    # hanya jika kedua bagiannya memang terdaftar di kamus.
+    tokens_terurai = []
+    for token in tokens_asli:
+        normal = normalisasi([token])[0]
+        if normal not in kamus and normal not in turunan:
+            for preposisi in ("dari", "di", "ke"):
+                sisa = normal[len(preposisi):] if normal.startswith(preposisi) else ""
+                if (
+                    sisa
+                    and kamus.get(preposisi) == "preposisi"
+                    and (sisa in kamus or sisa in turunan)
+                ):
+                    tokens_terurai.extend((
+                        token[:len(preposisi)],
+                        token[len(preposisi):],
+                    ))
+                    break
+            else:
+                tokens_terurai.append(token)
+        else:
+            tokens_terurai.append(token)
+
+    tokens_asli = tokens_terurai
+    tokens_normal = normalisasi(tokens_asli)
     hasil = []
     indeks = 0
 
