@@ -160,23 +160,6 @@ def _validasi_fakta_karakter(fakta_karakter):
         if not isinstance(certainty, str) or not certainty.strip():
             raise ValueError("Setiap fakta karakter wajib memiliki certainty.")
         salinan = deepcopy(dict(fakta))
-        identitas = provenance.get("entity_id")
-        proposisi_salinan = salinan.get("proposition")
-        subjek = (
-            proposisi_salinan.get("subject", proposisi_salinan.get("pelaku"))
-            if isinstance(proposisi_salinan, Mapping) else None
-        )
-        lemma_subjek = (
-            [str(item).casefold() for item in subjek.get("lemma", [])]
-            if isinstance(subjek, Mapping) and isinstance(subjek.get("lemma"), list)
-            else []
-        )
-        if (
-            isinstance(identitas, str) and identitas.strip()
-            and isinstance(subjek, dict)
-            and identitas.casefold() in lemma_subjek
-        ):
-            subjek.setdefault("participant_id", identitas)
         ids.add(fact_id)
         hasil.append(salinan)
     return hasil
