@@ -42,7 +42,9 @@ Answer Tool harus tetap dapat bekerja tanpa GRU. GRU tidak menentukan fakta, mak
 
 ---
 
-## Tahap 1 — Pengembangan kemampuan inti Answer Tool
+## Tahap 1 — Pengembangan kemampuan Answer Tool
+
+Seluruh kemampuan perencanaan, penilaian relevansi, pemilihan isi, dan pembentukan respons dikembangkan sebagai satu kesatuan di dalam Answer Tool. Matriks relevansi bukan tahap atau modul terpisah dari Answer Tool; ia merupakan salah satu mekanisme internal yang dapat digunakan Answer Tool.
 
 - [ ] Petakan kemampuan Answer Tool yang sudah tersedia dan pertahankan perilaku yang telah benar.
 - [ ] Rancang mekanisme perencanaan respons yang dimiliki Answer Tool.
@@ -51,25 +53,20 @@ Answer Tool harus tetap dapat bekerja tanpa GRU. GRU tidak menentukan fakta, mak
 - [ ] Pastikan Answer Tool dapat merespons pernyataan, pertanyaan, permintaan, tanggapan, dan ajakan melanjutkan percakapan.
 - [ ] Kembangkan kemampuan menjawab dan menanggapi tanpa sekadar mengulang kalimat pengguna.
 - [ ] Pastikan respons mempertimbangkan fakta dan konteks percakapan yang tersedia.
+- [ ] Tetapkan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, fakta dalam konteks, kesinambungan topik, dan tujuan giliran.
+- [ ] Rancang matriks atau mekanisme penilaian internal untuk membandingkan beberapa arah respons yang didukung konteks.
+- [ ] Tentukan bobot yang dapat dijelaskan dan diuji.
+- [ ] Terapkan probabilitas berbobot atau pengacakan terkendali hanya pada kandidat yang lolos batas relevansi dan kebenaran.
+- [ ] Singkirkan kandidat yang bertentangan dengan fakta, konteks, polaritas, atau maksud sebelum pemilihan.
+- [ ] Pastikan variasi tidak menciptakan fakta baru atau mengubah makna.
+- [ ] Sediakan mode deterministik atau seed untuk pengujian berulang.
+- [ ] Bandingkan hasil dengan dan tanpa mekanisme variasi untuk mengukur manfaatnya.
 - [ ] Tetapkan perilaku abstain atau klarifikasi ketika informasi tidak cukup.
 - [ ] Hindari template dialog dan bank respons; respons harus dibentuk berdasarkan tujuan, informasi, dan konteks aktual.
 
-**Kriteria selesai:** Answer Tool memiliki mekanisme perencanaan respons yang jelas dan mulai mampu mengambil giliran percakapan berdasarkan informasi yang sah, tanpa bergantung pada GRU.
+**Kriteria selesai:** Answer Tool memiliki perencanaan respons dan mekanisme relevansi internal yang dapat diuji; ia mampu mengambil giliran percakapan secara wajar dengan variasi terkendali tanpa mengorbankan kebenaran semantik, serta tidak bergantung pada GRU.
 
-## Tahap 2 — Matriks relevansi dan pemilihan respons terkendali
-
-- [ ] Tentukan dimensi relevansi, seperti kesesuaian dengan ujaran pengguna, fakta dalam konteks, kesinambungan topik, dan tujuan giliran.
-- [ ] Rancang matriks atau mekanisme penilaian untuk membandingkan beberapa arah respons yang didukung konteks.
-- [ ] Tentukan bobot yang dapat dijelaskan dan diuji.
-- [ ] Terapkan probabilitas berbobot atau pengacakan terkendali hanya pada kandidat yang lolos batas relevansi dan kebenaran.
-- [ ] Singkirkan kandidat yang bertentangan dengan fakta, konteks, polaritas, atau maksud.
-- [ ] Pastikan variasi tidak menciptakan fakta baru atau mengubah makna.
-- [ ] Sediakan mode deterministik atau seed untuk pengujian berulang.
-- [ ] Bandingkan respons dengan dan tanpa mekanisme variasi untuk mengukur manfaatnya.
-
-**Kriteria selesai:** pemilihan respons dapat dijelaskan dan diuji, menghasilkan variasi wajar, serta tidak mengorbankan kebenaran semantik.
-
-## Tahap 3 — Pengujian dan pematangan Answer Tool tanpa GRU
+## Tahap 2 — Pengujian dan pematangan Answer Tool tanpa GRU
 
 - [ ] Uji percakapan satu giliran dan multi-giliran.
 - [ ] Uji pernyataan, pertanyaan, permintaan, tanggapan, negasi, rujukan, dan pergantian topik.
@@ -84,9 +81,9 @@ Answer Tool harus tetap dapat bekerja tanpa GRU. GRU tidak menentukan fakta, mak
 
 **Kriteria selesai:** Answer Tool dapat bekerja secara mandiri dengan kualitas respons dan kesinambungan percakapan yang cukup stabil. Penggabungan GRU belum dilakukan pada tahap ini.
 
-## Tahap 4 — Persiapan integrasi GRU (tahap akhir dimulai)
+## Tahap 3 — Persiapan integrasi GRU (tahap akhir dimulai)
 
-Tahap ini baru dikerjakan setelah Tahap 1–3 dinilai memadai.
+Tahap ini baru dikerjakan setelah Tahap 1–2 dinilai memadai.
 
 - [ ] Identifikasi checkpoint GRU Epoch 2 dan tokenizer SentencePiece yang menjadi pasangannya.
 - [ ] Verifikasi checkpoint dan tokenizer berasal dari pelatihan yang sama.
@@ -98,7 +95,7 @@ Tahap ini baru dikerjakan setelah Tahap 1–3 dinilai memadai.
 
 **Kriteria selesai:** artefak model, tokenizer, konfigurasi, dan cara pemuatan telah terverifikasi. Belum ada perubahan perilaku chatbot hanya karena persiapan ini.
 
-## Tahap 5 — Modul pemuat dan penghubung GRU
+## Tahap 4 — Modul pemuat dan penghubung GRU
 
 - [ ] Buat modul GRU terpisah dari Parser, Semantic Interpreter, Dialog Manager, dan perencanaan Answer Tool.
 - [ ] Pastikan Answer Tool yang memanggil GRU sebagai pendukung realisasi bahasa.
@@ -111,7 +108,7 @@ Tahap ini baru dikerjakan setelah Tahap 1–3 dinilai memadai.
 
 **Kriteria selesai:** modul GRU dapat dimuat dan menghasilkan kandidat teks secara mandiri, serta kegagalannya tidak menghentikan chatbot.
 
-## Tahap 6 — Integrasi GRU sebagai pendukung realisasi bahasa
+## Tahap 5 — Integrasi GRU sebagai pendukung realisasi bahasa
 
 - [ ] Hubungkan GRU pada bagian realisasi bahasa yang dikendalikan Answer Tool.
 - [ ] Kirim hanya rencana respons dan bahan yang telah dipilih Answer Tool.
@@ -123,7 +120,7 @@ Tahap ini baru dikerjakan setelah Tahap 1–3 dinilai memadai.
 
 **Kriteria selesai:** GRU membantu mengungkapkan rencana respons Answer Tool dengan bahasa yang lebih alami tanpa mengambil alih keputusan jawaban.
 
-## Tahap 7 — Validasi hasil GRU dan pencegahan regresi
+## Tahap 6 — Validasi hasil GRU dan pencegahan regresi
 
 - [ ] Periksa kesesuaian kandidat GRU dengan rencana respons.
 - [ ] Periksa fakta, polaritas, negasi, pelaku, objek, dan hubungan antarklausa.
@@ -136,7 +133,7 @@ Tahap ini baru dikerjakan setelah Tahap 1–3 dinilai memadai.
 
 **Kriteria selesai:** hanya hasil GRU yang sesuai rencana dan batas semantik yang dapat digunakan; kegagalan GRU tidak melumpuhkan Answer Tool.
 
-## Tahap 8 — Evaluasi percakapan dan dokumentasi akhir
+## Tahap 7 — Evaluasi percakapan dan dokumentasi akhir
 
 - [ ] Bandingkan percakapan dengan Answer Tool tanpa GRU dan dengan bantuan GRU.
 - [ ] Nilai ketepatan semantik, relevansi, kemampuan menjawab, kesinambungan konteks, dan kelancaran bahasa secara terpisah.
@@ -167,13 +164,12 @@ Tahap ini baru dikerjakan setelah Tahap 1–3 dinilai memadai.
 
 ## Urutan pengerjaan
 
-1. Kembangkan kemampuan inti Answer Tool.
-2. Rancang matriks relevansi dan variasi respons terkendali.
-3. Uji dan matangkan Answer Tool tanpa GRU.
-4. Setelah Answer Tool siap, identifikasi dan verifikasi checkpoint serta tokenizer GRU.
-5. Siapkan modul pemuat dan penghubung GRU.
-6. Integrasikan GRU sebagai pendukung realisasi bahasa di bawah kendali Answer Tool.
-7. Validasi hasil, jalankan pengujian regresi, dan evaluasi percakapan.
-8. Dokumentasikan hasil akhir.
+1. Kembangkan Answer Tool sebagai satu kesatuan, termasuk perencanaan respons, matriks relevansi, dan pemilihan variasi terkendali.
+2. Uji dan matangkan Answer Tool tanpa GRU.
+3. Setelah Answer Tool siap, identifikasi dan verifikasi checkpoint serta tokenizer GRU.
+4. Siapkan modul pemuat dan penghubung GRU.
+5. Integrasikan GRU sebagai pendukung realisasi bahasa di bawah kendali Answer Tool.
+6. Validasi hasil, jalankan pengujian regresi, dan evaluasi percakapan.
+7. Dokumentasikan hasil akhir.
 
 > **Catatan status:** seluruh item tahap-tahap baru dimulai belum dicentang. Tahap audit GRU sebelumnya tidak dianggap sebagai persetujuan untuk memulai integrasi. Fokus pengerjaan saat ini adalah Answer Tool; integrasi GRU ditunda sampai tahap akhir.
