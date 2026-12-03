@@ -12938,6 +12938,306 @@
       "pos": "nomina",
       "makna": "Bahan bakar cair yang digunakan pada mesin tertentu.",
       "turunan": {}
+    },
+    {
+      "lemma": "acuh",
+      "pos": "verba",
+      "makna": "Memedulikan atau memperhatikan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "adaptasi",
+      "pos": "nomina",
+      "makna": "Penyesuaian terhadap keadaan atau lingkungan baru.",
+      "turunan": {}
+    },
+    {
+      "lemma": "adu",
+      "pos": "verba",
+      "makna": "Mempertemukan dua pihak untuk bertanding atau dibandingkan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "emosi",
+      "pos": "nomina",
+      "makna": "Keadaan dan gejolak perasaan seseorang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "agresif",
+      "pos": "adjektiva",
+      "makna": "Cenderung menyerang atau bertindak keras.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ahli",
+      "pos": "nomina",
+      "makna": "Orang yang memiliki keahlian dalam bidang tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "akses",
+      "pos": "nomina",
+      "makna": "Jalan atau kesempatan untuk mencapai sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "akrab",
+      "pos": "adjektiva",
+      "makna": "Dekat dan memiliki hubungan yang baik.",
+      "turunan": {}
+    },
+    {
+      "lemma": "aksi",
+      "pos": "nomina",
+      "makna": "Tindakan atau perbuatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "akurat",
+      "pos": "adjektiva",
+      "makna": "Tepat dan sesuai dengan kenyataan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "alasan",
+      "pos": "nomina",
+      "makna": "Dasar atau sebab yang menjelaskan suatu tindakan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "alir",
+      "pos": "verba",
+      "makna": "Bergerak mengalir dari satu tempat ke tempat lain.",
+      "turunan": {}
+    },
+    {
+      "lemma": "alternatif",
+      "pos": "nomina",
+      "makna": "Pilihan lain sebagai pengganti.",
+      "turunan": {}
+    },
+    {
+      "lemma": "ambang",
+      "pos": "nomina",
+      "makna": "Batas atau tingkat permulaan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "andal",
+      "pos": "adjektiva",
+      "makna": "Dapat dipercaya dan diandalkan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "andil",
+      "pos": "nomina",
+      "makna": "Bagian atau sumbangan dalam suatu urusan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "aneka",
+      "pos": "adjektiva",
+      "makna": "Beragam atau bermacam-macam.",
+      "turunan": {}
+    },
+    {
+      "lemma": "angka",
+      "pos": "nomina",
+      "makna": "Lambang atau tanda untuk menyatakan bilangan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "angkasa",
+      "pos": "nomina",
+      "makna": "Ruang luas di luar permukaan bumi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "angsur",
+      "pos": "verba",
+      "makna": "Membayar atau melakukan sesuatu secara bertahap.",
+      "turunan": {}
+    },
+    {
+      "lemma": "anjur",
+      "pos": "verba",
+      "makna": "Mendorong atau menyarankan seseorang melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "antusias",
+      "pos": "adjektiva",
+      "makna": "Memiliki semangat dan minat yang besar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "apresiasi",
+      "pos": "nomina",
+      "makna": "Penghargaan atau penilaian terhadap sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "arena",
+      "pos": "nomina",
+      "makna": "Tempat berlangsungnya pertandingan atau kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "arti",
+      "pos": "nomina",
+      "makna": "Makna atau maksud suatu hal.",
+      "turunan": {}
+    },
+    {
+      "lemma": "artis",
+      "pos": "nomina",
+      "makna": "Orang yang berkarya atau tampil dalam bidang seni.",
+      "turunan": {}
+    },
+    {
+      "lemma": "asap",
+      "pos": "nomina",
+      "makna": "Kumpulan gas dan partikel hasil pembakaran.",
+      "turunan": {}
+    },
+    {
+      "lemma": "aset",
+      "pos": "nomina",
+      "makna": "Sesuatu yang memiliki nilai atau manfaat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "aspek",
+      "pos": "nomina",
+      "makna": "Sudut pandang atau bagian dari suatu persoalan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "aspirasi",
+      "pos": "nomina",
+      "makna": "Harapan, keinginan, atau cita-cita.",
+      "turunan": {}
+    },
+    {
+      "lemma": "asumsi",
+      "pos": "nomina",
+      "makna": "Anggapan yang diterima sementara sebagai dasar pemikiran.",
+      "turunan": {}
+    },
+    {
+      "lemma": "audit",
+      "pos": "nomina",
+      "makna": "Pemeriksaan terhadap catatan atau kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "awal",
+      "pos": "nomina",
+      "makna": "Bagian atau waktu yang menjadi permulaan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "awam",
+      "pos": "adjektiva",
+      "makna": "Belum memiliki pengetahuan khusus tentang suatu bidang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bakat",
+      "pos": "nomina",
+      "makna": "Kemampuan alami untuk melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bakti",
+      "pos": "nomina",
+      "makna": "Kesetiaan atau pengabdian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "baku",
+      "pos": "adjektiva",
+      "makna": "Sesuai dengan aturan atau standar yang ditetapkan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "balap",
+      "pos": "verba",
+      "makna": "Berlomba untuk mencapai tujuan lebih dahulu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bandel",
+      "pos": "adjektiva",
+      "makna": "Sulit diatur atau tidak mudah menurut.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bangkit",
+      "pos": "verba",
+      "makna": "Berdiri kembali atau pulih dari keadaan terpuruk.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bangsal",
+      "pos": "nomina",
+      "makna": "Ruangan besar untuk menampung orang atau kegiatan tertentu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "banting",
+      "pos": "verba",
+      "makna": "Melempar atau menjatuhkan dengan keras.",
+      "turunan": {}
+    },
+    {
+      "lemma": "barter",
+      "pos": "verba",
+      "makna": "Menukar barang tanpa menggunakan uang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "basmi",
+      "pos": "verba",
+      "makna": "Menghilangkan atau memusnahkan sesuatu sampai habis.",
+      "turunan": {}
+    },
+    {
+      "lemma": "batal",
+      "pos": "adjektiva",
+      "makna": "Tidak jadi dilaksanakan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "batin",
+      "pos": "nomina",
+      "makna": "Bagian dalam diri yang berkaitan dengan perasaan dan pikiran.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bentang",
+      "pos": "verba",
+      "makna": "Membuka atau menghamparkan sesuatu hingga terbentang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "berkah",
+      "pos": "nomina",
+      "makna": "Karunia atau kebaikan yang mendatangkan manfaat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "belenggu",
+      "pos": "nomina",
+      "makna": "Ikatan yang membatasi kebebasan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bengkel",
+      "pos": "nomina",
+      "makna": "Tempat memperbaiki atau merawat kendaraan dan mesin.",
+      "turunan": {}
     }
   ]
 }
