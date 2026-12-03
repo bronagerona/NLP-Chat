@@ -14987,7 +14987,12 @@
       "lemma": "dosis",
       "pos": "nomina",
       "makna": "Takaran obat atau zat dalam satu kali pemberian.",
-      "turunan": {}
+      "turunan": {
+        "berdosis": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "drama",
