@@ -1346,3 +1346,14 @@ Kamu:
 **CI setelah perbaikan:** LULUS pada workflow #1648, commit kode `59909b0da6a9d62295631d1fb31a379aa1e8cd21`. Seluruh 509 unit tests, validasi kamus, dan replay korpus Answer Tool berhasil.
 
 **Status Termux:** Belum diuji pengguna. Tidak ada klaim kelulusan interaktif.
+
+
+## Uji interaktif 3 Desember 2026 — bentuk turunan pada predikat
+
+- Input pengguna: `Aku membaca buku.`
+- Keluaran aktual: `Aku baca buku.`
+- Penilaian: gagal sebagian. Parser/semantik mengenali turunan sebagai lemma `baca`, tetapi Answer Tool merealisasikan lemma dan menghilangkan bentuk asli `membaca`.
+- Akar masalah: frame predikat Semantic Interpreter hanya menyimpan `lemma`, tidak menyimpan `kata` asli; Answer Tool membaca `lemma` untuk realisasi predikat.
+- Perbaikan kode: frame predikat kini menyimpan bentuk asli sejajar dengan lemma; Answer Tool memakai bentuk asli saat menyusun ujaran dan tetap mempertahankan lemma untuk analisis semantik.
+- Regresi ditambahkan untuk `membaca`, `menyanyikan`, dan `bermain`.
+- Status verifikasi: menunggu CI dan uji ulang interaktif pengguna. Morphological Analyzer tetap tidak dipakai dalam runtime.
