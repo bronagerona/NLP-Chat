@@ -208,3 +208,11 @@ Alur yang diusulkan:
 Prioritas awal adalah fallback ketika Answer Tool memahami maksud dan konteks, tetapi belum mampu membentuk tanggapan alami. Fallback akibat kegagalan pemahaman tidak otomatis diserahkan kepada GRU karena GRU tidak boleh menebak maksud atau mengarang fakta yang tidak tersedia.
 
 Catatan ini merupakan rancangan untuk dipertimbangkan pada tahap integrasi GRU nanti. Belum mengubah implementasi runtime dan tidak mengubah prioritas saat ini: mematangkan Answer Tool terlebih dahulu.
+
+
+## Catatan hasil pengujian percakapan — pemrosesan giliran dan identitas Joni
+
+- [x] Antarmuka terminal menetapkan Joni sebagai lawan bicara pengguna, bukan identitas sistem yang terpisah.
+- [x] Satu masukan dapat diproses sebagai beberapa kalimat mandiri secara berurutan; hasil yang ditampilkan berasal dari kalimat terakhir, sementara konteks kalimat sebelumnya tetap disimpan.
+- [ ] Tambahkan dan verifikasi fakta persona Joni hanya setelah fakta tersebut ditentukan secara eksplisit; tanpa fakta, pertanyaan tentang keadaan pribadi Joni harus tetap dijawab dengan batas pengetahuan yang jujur.
+- [ ] Uji percakapan terminal: pertanyaan tentang Joni, pernyataan pengguna diikuti pertanyaan kepada Joni, dan kesinambungan konteks setelah beberapa kalimat.
