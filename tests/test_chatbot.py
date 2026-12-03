@@ -48,6 +48,19 @@ class ChatbotPipelineTests(unittest.TestCase):
         muat.assert_called_once_with()
         self.assertIs(bot.record_kamus, records)
         self.assertEqual(bot.kamus, {"aku": "pronomina"})
+        self.assertEqual(bot.kamus.turunan, {})
+
+    def test_runtime_mengenali_turunan_langsung_dari_kamus_tanpa_analyzer(self):
+        from unittest.mock import patch
+
+        with patch(
+            "src.morphological_analyzer.analisis_morfologi",
+            side_effect=AssertionError("Analyzer tidak boleh dipanggil runtime"),
+        ):
+            hasil = Chatbot().kirim("Aku menyanyikan lagu.")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+
 
     def test_larangan_menyanyi_di_dekat_ku_diproses_pipeline(self):
         hasil = Chatbot().kirim("jangan menyanyi di dekat ku")
