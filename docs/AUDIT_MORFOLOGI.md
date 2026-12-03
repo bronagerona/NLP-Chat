@@ -220,3 +220,25 @@ Pola reduplikasi memakai label internal `ulang`; bentuk berklitik memakai label 
 
 Perubahan kamus: commit `aab851a8a0b87d2f5ea1ceeeb9b14a36824ccb35`.
 
+## Penyelesaian turunan lemma kosong — batch 4
+
+Batch keempat menambahkan 16 bentuk berklitik `-nya` yang lazim dipakai dari kata fungsi:
+
+`darinya`, `padanya`, `dengannya`, `olehnya`, `tentangnya`, `untuknya`, `baginya`, `terhadapnya`, `tanpanya`, `sepertinya`, `daripadanya`, `setelahnya`, `sebelumnya`, `karenanya`, `saatnya`, dan `makanya`.
+
+Bentuk-bentuk ini dicatat pada lemma asal masing-masing dengan pola internal `-nya`. Penambahan dibatasi pada bentuk yang lazim dan tidak diterapkan secara otomatis ke semua kata fungsi.
+
+### Validasi setelah batch 4
+
+- Jumlah lemma inti: 551.
+- Lemma dengan turunan: 442.
+- Lemma tanpa turunan: 109.
+- Jumlah bentuk turunan: 1828.
+- Duplikasi lemma inti: 0.
+- Duplikasi bentuk turunan: 0.
+- Benturan dengan lemma inti: 0.
+- Turunan tanpa POS/pola: 0.
+- Entri inti tidak lengkap: 0.
+
+Perubahan kamus: commit `a0d0e6fb01806e5dafe46914383db5158dc9669c`.
+
