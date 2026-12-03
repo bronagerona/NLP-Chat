@@ -167,10 +167,11 @@ def _cari_lemma_berantai(kata: str, kamus: Mapping[str, str], maks_lapis: int = 
             turunan = getattr(kamus, "turunan", {})
             if kandidat in turunan:
                 data_turunan = turunan[kandidat]
+                aturan_bentuk = _aturan_dari_pola(data_turunan["pola"], kandidat)
                 return (
                     data_turunan["lemma"],
                     data_turunan["pos"],
-                    aturan_terpakai + [aturan],
+                    aturan_terpakai + [aturan] + aturan_bentuk,
                     memakai_klitik or klitik,
                 )
             if kandidat not in sudah_dikunjungi and len(kandidat) < len(bentuk):
@@ -188,6 +189,7 @@ def _aturan_dari_pola(pola: str, bentuk: str) -> list[str]:
     """Ubah pola turunan kamus menjadi label yang dipakai parser."""
     aturan = []
     prefiks = (
+        ("memper", "prefiks memper-"),
         ("meny", "prefiks meny-"), ("meng", "prefiks meng-"),
         ("mem", "prefiks mem-"), ("men", "prefiks men-"),
         ("peny", "prefiks peny-"), ("peng", "prefiks peng-"),
