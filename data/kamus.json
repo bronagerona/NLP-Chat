@@ -8403,11 +8403,11 @@
         },
         "perebus": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "perebusan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "per-an"
         }
       }
     },
@@ -9649,7 +9649,7 @@
         },
         "perakit": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "perakitan": {
           "pos": "nomina",
@@ -10755,11 +10755,11 @@
         },
         "perancang": {
           "pos": "nomina",
-          "pola": "peng-"
+          "pola": "pe-"
         },
         "perancangan": {
           "pos": "nomina",
-          "pola": "peng-an"
+          "pola": "per-an"
         },
         "terancang": {
           "pos": "adjektiva",
