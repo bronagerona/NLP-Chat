@@ -186,8 +186,20 @@ def _cari_lemma_berantai(kata: str, kamus: Mapping[str, str], maks_lapis: int = 
     return None
 
 def _aturan_dari_pola(pola: str, bentuk: str) -> list[str]:
-    """Ubah pola turunan kamus menjadi label yang dipakai parser."""
+    """Ubah pola turunan kamus menjadi label imbuhan/klitik diagnostik."""
     aturan = []
+    pola_dasar = pola
+    klitik = None
+    for akhiran, label in (
+        ("-nya", "enklitik -nya"),
+        ("-ku", "enklitik -ku"),
+        ("-mu", "enklitik -mu"),
+    ):
+        if pola_dasar.endswith(akhiran):
+            pola_dasar = pola_dasar[:-len(akhiran)]
+            klitik = label
+            break
+
     prefiks = (
         ("memper", "prefiks memper-"),
         ("meny", "prefiks meny-"), ("meng", "prefiks meng-"),
@@ -200,7 +212,7 @@ def _aturan_dari_pola(pola: str, bentuk: str) -> list[str]:
         ("per", "prefiks per-"), ("me", "prefiks me-"),
     )
     for awal, label in prefiks:
-        if pola.startswith(awal):
+        if pola_dasar.startswith(awal):
             if awal in {"me", "men", "mem", "meng", "meny"}:
                 label = next(
                     (f"prefiks {p}-" for p in ("meny", "meng", "mem", "men", "me")
@@ -209,12 +221,14 @@ def _aturan_dari_pola(pola: str, bentuk: str) -> list[str]:
                 )
             aturan.append(label)
             break
-    if pola.endswith("kan"):
+    if pola_dasar.endswith("kan"):
         aturan.append("sufiks -kan")
-    elif pola.endswith("an"):
+    elif pola_dasar.endswith("an"):
         aturan.append("sufiks -an")
-    elif pola.endswith("i"):
+    elif pola_dasar.endswith("i"):
         aturan.append("sufiks -i")
+    if klitik:
+        aturan.append(klitik)
     return aturan or ["bentuk turunan terdaftar"]
 
 def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
@@ -274,7 +288,11 @@ def analisis_token_morfologi(token: str, kamus: Mapping[str, str]) -> dict:
             "lemma": data_turunan["lemma"],
             "pos": data_turunan["pos"],
             "status": "ditemukan",
-            "jenis": "kata_berimbuhan",
+            "jenis": (
+                "kata_berklitik"
+                if data_turunan["pola"].endswith(("-ku", "-mu", "-nya"))
+                else "kata_berimbuhan"
+            ),
             "imbuhan": aturan,
         }
 
