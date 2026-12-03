@@ -332,8 +332,23 @@ def kelola_dialog(
             )
         ):
             for indeks, klausa in enumerate(hubungan, start=1):
+                makna_klausa = klausa["makna"]
+                for nama_peran in ("pelaku", "objek", "pelengkap"):
+                    peran_klausa = makna_klausa.get(nama_peran)
+                    if not isinstance(peran_klausa, dict):
+                        continue
+                    lemmas_klausa = peran_klausa.get("lemma", [])
+                    if lemmas_klausa in (["aku"], ["saya"]):
+                        peran_klausa["participant_id"] = speaker_id
+                        peran_klausa["status_rujukan"] = "terselesaikan_dari_identitas"
+                    elif (
+                        lemmas_klausa in (["kamu"], ["anda"], ["engkau"], ["kau"])
+                        and addressee_id is not None
+                    ):
+                        peran_klausa["participant_id"] = addressee_id
+                        peran_klausa["status_rujukan"] = "terselesaikan_dari_identitas"
                 fakta = _fakta_dari_pernyataan(
-                    klausa["makna"], "lengkap", teks, nomor, speaker_id,
+                    makna_klausa, "lengkap", teks, nomor, speaker_id,
                     fact_id=f"turn-{nomor}-event-{indeks}",
                     event={
                         "sequence": indeks,
