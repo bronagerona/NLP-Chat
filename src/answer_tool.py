@@ -292,7 +292,15 @@ def _matches(frame, fact):
                 if identitas_fakta != requested_participant:
                     return False
         elif requested_subject:
-            if not fact_subject or requested_subject != fact_subject:
+            if requested_subject in (["kamu"], ["anda"], ["engkau"], ["kau"]):
+                provenance = fact.get("provenance")
+                identitas_fakta = (
+                    provenance.get("entity_id")
+                    if isinstance(provenance, Mapping) else None
+                )
+                if identitas_fakta != "joni" or fact_subject != ["joni"]:
+                    return False
+            elif not fact_subject or requested_subject != fact_subject:
                 return False
     else:
         # Untuk pertanyaan pelaku, subjek adalah slot yang dicari.
