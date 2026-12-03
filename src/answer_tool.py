@@ -1020,6 +1020,30 @@ def _buat_kandidat_respons(
     }]
 
 
+def _realisasikan_rencana_respons(
+    rencana, jawaban, hasil_intent, hasil_semantik, hasil_dialog,
+    variasi_realisasi=0,
+):
+    """Ubah rencana terpilih menjadi bahasa; tidak mengambil keputusan isi."""
+    if not isinstance(rencana, Mapping):
+        return bentuk_respons(
+            hasil_intent, hasil_semantik, hasil_dialog,
+            variasi_realisasi=variasi_realisasi,
+        )
+
+    aksi = rencana.get("aksi")
+    if aksi == "realisasikan_proposisi":
+        return realisasikan_proposisi(jawaban)
+
+    respons = bentuk_respons(
+        hasil_intent, hasil_semantik, hasil_dialog,
+        variasi_realisasi=variasi_realisasi,
+    )
+    if jawaban is not None:
+        respons["status"] = jawaban["status"]
+    return respons
+
+
 def hasilkan_respons(
     snapshot, hasil_intent, hasil_semantik=None, hasil_dialog=None,
     variasi_realisasi=0,
@@ -1039,21 +1063,10 @@ def hasilkan_respons(
     pemilihan = pilih_arah_respons(kandidat, mode="deterministik", ambang=0.5)
     terpilih = pemilihan.get("kandidat")
 
-    if terpilih is None:
-        respons = bentuk_respons(
-            hasil_intent, hasil_semantik, hasil_dialog,
-            variasi_realisasi=variasi_realisasi,
-        )
-    elif terpilih["aksi"] == "realisasikan_proposisi":
-        respons = realisasikan_proposisi(jawaban)
-    else:
-        respons = bentuk_respons(
-            hasil_intent, hasil_semantik, hasil_dialog,
-            variasi_realisasi=variasi_realisasi,
-        )
-        if jawaban is not None:
-            respons["status"] = jawaban["status"]
-
+    respons = _realisasikan_rencana_respons(
+        terpilih, jawaban, hasil_intent, hasil_semantik, hasil_dialog,
+        variasi_realisasi=variasi_realisasi,
+    )
     respons["jawaban"] = jawaban
     respons["rencana_respons"] = {
         "status": pemilihan["status"],
