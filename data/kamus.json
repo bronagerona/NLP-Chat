@@ -13688,6 +13688,306 @@
       "pos": "nomina",
       "makna": "Tempat memperbaiki atau merawat kendaraan dan mesin.",
       "turunan": {}
+    },
+    {
+      "lemma": "berita",
+      "pos": "nomina",
+      "makna": "Informasi tentang peristiwa atau kejadian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "berisik",
+      "pos": "adjektiva",
+      "makna": "Menghasilkan suara gaduh atau ramai.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bocor",
+      "pos": "adjektiva",
+      "makna": "Berlubang sehingga cairan atau udara dapat keluar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bohong",
+      "pos": "adjektiva",
+      "makna": "Tidak sesuai kenyataan atau sengaja mengatakan hal palsu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "boros",
+      "pos": "adjektiva",
+      "makna": "Menggunakan uang atau sumber daya secara berlebihan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bukti",
+      "pos": "nomina",
+      "makna": "Sesuatu yang menunjukkan bahwa suatu hal benar atau terjadi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bulu",
+      "pos": "nomina",
+      "makna": "Rambut halus yang tumbuh pada tubuh manusia atau hewan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bunuh",
+      "pos": "verba",
+      "makna": "Menghilangkan nyawa makhluk hidup.",
+      "turunan": {}
+    },
+    {
+      "lemma": "busuk",
+      "pos": "adjektiva",
+      "makna": "Rusak dan berbau tidak sedap, biasanya karena pembusukan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "butir",
+      "pos": "nomina",
+      "makna": "Satuan benda kecil yang berbentuk bulat atau menyerupai biji.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cahaya",
+      "pos": "nomina",
+      "makna": "Sesuatu yang memungkinkan benda terlihat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "campur",
+      "pos": "verba",
+      "makna": "Menggabungkan beberapa bahan atau hal menjadi satu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "capai",
+      "pos": "adjektiva",
+      "makna": "Merasa lelah setelah melakukan kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cara",
+      "pos": "nomina",
+      "makna": "Jalan atau metode untuk melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cegah",
+      "pos": "verba",
+      "makna": "Menghalangi sesuatu agar tidak terjadi.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cek",
+      "pos": "verba",
+      "makna": "Memeriksa untuk memastikan keadaan atau kebenaran.",
+      "turunan": {}
+    },
+    {
+      "lemma": "celaka",
+      "pos": "adjektiva",
+      "makna": "Mengalami atau berpotensi mengalami kemalangan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cemas",
+      "pos": "adjektiva",
+      "makna": "Merasa khawatir atau gelisah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cenderung",
+      "pos": "verba",
+      "makna": "Memiliki kecenderungan atau arah untuk melakukan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cerah",
+      "pos": "adjektiva",
+      "makna": "Terang dan tidak suram.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cerai",
+      "pos": "verba",
+      "makna": "Berpisah sebagai pasangan atau terlepas menjadi bagian-bagian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cicil",
+      "pos": "verba",
+      "makna": "Membayar atau menyelesaikan sesuatu secara bertahap.",
+      "turunan": {}
+    },
+    {
+      "lemma": "cocok",
+      "pos": "adjektiva",
+      "makna": "Sesuai atau serasi dengan sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "curiga",
+      "pos": "adjektiva",
+      "makna": "Merasa kurang percaya atau menduga ada sesuatu yang tidak benar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dampak",
+      "pos": "nomina",
+      "makna": "Pengaruh atau akibat yang ditimbulkan oleh suatu hal.",
+      "turunan": {}
+    },
+    {
+      "lemma": "darurat",
+      "pos": "adjektiva",
+      "makna": "Keadaan genting yang membutuhkan tindakan segera.",
+      "turunan": {}
+    },
+    {
+      "lemma": "dasar",
+      "pos": "nomina",
+      "makna": "Bagian bawah atau landasan yang menjadi penopang sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "demi",
+      "pos": "preposisi",
+      "makna": "Kata yang menyatakan tujuan, kepentingan, atau pengorbanan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "denda",
+      "pos": "nomina",
+      "makna": "Hukuman berupa pembayaran sejumlah uang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "derita",
+      "pos": "nomina",
+      "makna": "Keadaan mengalami kesusahan atau rasa sakit.",
+      "turunan": {}
+    },
+    {
+      "lemma": "beban",
+      "pos": "nomina",
+      "makna": "Sesuatu yang harus ditanggung atau dipikul.",
+      "turunan": {}
+    },
+    {
+      "lemma": "benang",
+      "pos": "nomina",
+      "makna": "Serat panjang yang dipintal untuk menjahit atau merajut.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bencana",
+      "pos": "nomina",
+      "makna": "Peristiwa yang menyebabkan kerusakan atau penderitaan besar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "benjol",
+      "pos": "adjektiva",
+      "makna": "Mengalami pembengkakan atau tonjolan pada bagian tubuh.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bentrok",
+      "pos": "verba",
+      "makna": "Bertentangan atau bertikai secara langsung.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bibit",
+      "pos": "nomina",
+      "makna": "Benih atau bahan awal untuk menumbuhkan tanaman.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bidang",
+      "pos": "nomina",
+      "makna": "Bagian atau wilayah tertentu dalam suatu ruang atau kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bingung",
+      "pos": "adjektiva",
+      "makna": "Tidak memahami keadaan sehingga sulit menentukan tindakan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bising",
+      "pos": "adjektiva",
+      "makna": "Penuh dengan suara keras yang mengganggu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bisik",
+      "pos": "verba",
+      "makna": "Berbicara dengan suara sangat pelan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "beku",
+      "pos": "adjektiva",
+      "makna": "Berubah menjadi padat karena suhu sangat rendah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bekal",
+      "pos": "nomina",
+      "makna": "Barang atau persediaan yang dibawa untuk keperluan perjalanan atau kegiatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "belah",
+      "pos": "verba",
+      "makna": "Membagi atau memisahkan sesuatu menjadi dua bagian.",
+      "turunan": {}
+    },
+    {
+      "lemma": "beres",
+      "pos": "adjektiva",
+      "makna": "Sudah selesai, rapi, atau tidak bermasalah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "buruh",
+      "pos": "nomina",
+      "makna": "Orang yang bekerja untuk orang lain dengan menerima upah.",
+      "turunan": {}
+    },
+    {
+      "lemma": "busa",
+      "pos": "nomina",
+      "makna": "Gelembung-gelembung kecil yang terbentuk pada permukaan cairan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bujuk",
+      "pos": "verba",
+      "makna": "Membujuk seseorang agar bersedia melakukan atau menerima sesuatu.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bujur",
+      "pos": "nomina",
+      "makna": "Garis khayal pada permukaan bumi yang menghubungkan kutub utara dan selatan.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bengong",
+      "pos": "verba",
+      "makna": "Melamun atau memandang kosong tanpa memperhatikan keadaan sekitar.",
+      "turunan": {}
+    },
+    {
+      "lemma": "bentak",
+      "pos": "verba",
+      "makna": "Berbicara dengan suara keras dan nada marah kepada seseorang.",
+      "turunan": {}
     }
   ]
 }
