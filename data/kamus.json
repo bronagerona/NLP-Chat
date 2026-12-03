@@ -3494,7 +3494,7 @@
           "pola": "per-an"
         },
         "berbeda": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         }
       }
@@ -6802,7 +6802,7 @@
       "makna": "Cairan bening yang dibutuhkan makhluk hidup untuk bertahan hidup.",
       "turunan": {
         "berair": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         },
         "mengairi": {
@@ -6851,7 +6851,7 @@
       "makna": "Benda padat keras yang terbentuk secara alami dari mineral.",
       "turunan": {
         "berbatu": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         },
         "membatu": {
@@ -6893,7 +6893,7 @@
       "makna": "Udara yang bergerak dari satu tempat ke tempat lain.",
       "turunan": {
         "berangin": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         },
         "menganginkan": {
@@ -6941,7 +6941,7 @@
       "makna": "Benda langit yang memancarkan cahaya sendiri.",
       "turunan": {
         "berbintang": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         },
         "membintangi": {
@@ -7150,7 +7150,7 @@
       "makna": "Bagian tubuh hewan yang dimakan sebagai bahan pangan.",
       "turunan": {
         "berdaging": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         },
         "pedaging": {
@@ -7257,7 +7257,7 @@
       "makna": "Bahan berasa manis yang digunakan untuk pemanis makanan atau minuman.",
       "turunan": {
         "bergula": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         },
         "gula-gula": {
@@ -7298,10 +7298,6 @@
       "pos": "nomina",
       "makna": "Alat tukar yang digunakan untuk membayar barang atau jasa.",
       "turunan": {
-        "beruang": {
-          "pos": "verba",
-          "pola": "ber-"
-        },
         "menguangkan": {
           "pos": "verba",
           "pola": "me-kan"
@@ -7531,7 +7527,7 @@
       "makna": "Hal atau keadaan yang memerlukan penyelesaian.",
       "turunan": {
         "bermasalah": {
-          "pos": "verba",
+          "pos": "adjektiva",
           "pola": "ber-"
         },
         "mempermasalahkan": {
