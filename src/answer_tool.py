@@ -925,6 +925,9 @@ def _frame_dari_proposisi_fakta(proposition):
         return None
     pelaku = proposition.get("subject", proposition.get("pelaku"))
     predikat = proposition.get("predicate", proposition.get("predikat"))
+    struktur_wajib = ("subject", "predicate", "object", "complement", "adjuncts")
+    if any(kunci not in proposition for kunci in struktur_wajib):
+        return None
     if not isinstance(pelaku, Mapping) or not isinstance(predikat, Mapping):
         return None
     adjuncts = proposition.get("adjuncts", [])
