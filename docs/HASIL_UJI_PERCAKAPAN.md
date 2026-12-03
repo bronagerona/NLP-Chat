@@ -1446,3 +1446,26 @@ Kamus sudah memetakan `menyendiri` ke lemma `sendiri` dengan POS `verba`. Kegaga
 Parser diperluas secara terbatas: predikat `suka` menerima pelengkap verbal, tetapi tetap mempertahankan pola objek nominal yang sudah ada, seperti `aku suka kopi`. Bentuk `menyendiri` tetap dipetakan ke lemma inti `sendiri`; tidak ada lemma baru yang ditambahkan.
 
 Tes regresi parser dan runtime ditambahkan untuk bentuk positif dan negatif, serta tes penjagaan agar `aku suka kopi` tetap dikenali sebagai S-P-O. Hasil CI dan uji interaktif ulang akan dicatat setelah tersedia.
+
+
+---
+
+## Uji P-003 — Pelengkap verbal diikuti objek: "ingin menyampaikan sesuatu"
+
+**Tanggal:** 2026-12-03  
+**Fokus:** Kelengkapan kamus dan dukungan pola Parser S-P-Pel-O.  
+**Status percakapan awal:** `Aku ingin menyampaikan.` lulus; `Aku ingin menyampaikan sesuatu.` gagal karena `sesuatu` belum terdaftar dan pola pelengkap verbal belum dapat diikuti objek.
+
+### Keputusan kamus
+
+Lemma inti baru yang disetujui: `suatu` (POS `numeralia`). Bentuk `sesuatu` dimasukkan sebagai turunan dari `suatu` dengan POS `pronomina` dan pola proyek `se-`. Tidak ada lemma inti `sesuatu` yang terpisah.
+
+### Perbaikan parser
+
+Parser diperluas untuk menerima objek setelah pelengkap verbal transitif pada konstruksi modal, sehingga pola `S-P-Pel-O` dapat dikenali. Verba turunan dengan pola `-kan` terdaftar diperlakukan sebagai verba yang dapat mengambil objek. Tes regresi juga memastikan bentuk pelengkap verbal sebelumnya tetap berjalan.
+
+### Tes regresi
+
+- `Aku ingin menyampaikan sesuatu.` → pola `S-P-Pel-O`, objek dipetakan ke lemma `suatu`.
+- Runtime mengharapkan respons mempertahankan bentuk permukaan `menyampaikan` dan `sesuatu`.
+- Hasil CI dan uji interaktif pengguna dicatat setelah tersedia.
