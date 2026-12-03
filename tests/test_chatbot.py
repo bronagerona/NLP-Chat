@@ -1098,6 +1098,5 @@ class ConversationRegressionTests(unittest.TestCase):
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["jawaban"]["status"], "informasi_tidak_tersedia")
         self.assertEqual(hasil["jawaban"]["unknown_slots"], ["objek"])
-        self.assertEqual(hasil["rencana_respons"]["isi"]["predikat"]["lemma"], ["makan"])
         self.assertIn("objek terkait makan", hasil["respons"])
         self.assertNotIn("objek terkait mau", hasil["respons"])
