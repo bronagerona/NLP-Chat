@@ -1,0 +1,36 @@
+name: NLP-Chat lexicon checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/kamus.json'
+      - 'data/daftar_kata_kamus.txt'
+      - 'src/dictionary_loader_v2.py'
+      - 'scripts/validate_kamus.py'
+      - 'tests/test_dictionary_loader_v2.py'
+      - '.github/workflows/lexicon.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/kamus.json'
+      - 'data/daftar_kata_kamus.txt'
+      - 'src/dictionary_loader_v2.py'
+      - 'scripts/validate_kamus.py'
+      - 'tests/test_dictionary_loader_v2.py'
+      - '.github/workflows/lexicon.yml'
+
+jobs:
+  validate-lexicon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate canonical lexicon
+        run: python scripts/validate_kamus.py
+      - name: Test dictionary loader rules
+        run: python -m unittest discover -s tests -p "test_dictionary_loader_v2.py" -v
