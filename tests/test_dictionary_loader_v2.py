@@ -117,7 +117,7 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
         self.assertEqual(records["gotong"]["turunan"]["digotong"]["pola"], "di-")
 
     def test_menolak_turunan_dengan_spasi_tidak_normal(self):
-        for bentuk in (" bergotong royong", "bergotong royong ", "bergotong  royong", "bergotong\\troyong"):
+        for bentuk in (" bergotong royong", "bergotong royong ", "bergotong  royong", "bergotong\troyong"):
             data = {
                 "entries": [{
                     "lemma": "gotong",
