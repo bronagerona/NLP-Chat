@@ -105,6 +105,32 @@ class ChatbotPipelineTests(unittest.TestCase):
         hasil = bot.kirim("Aku makan nasi.", fakta_karakter=[fakta_jonI])
         self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
 
+    def test_fakta_persona_yang_bertentangan_tidak_dipilih(self):
+        bot = Chatbot()
+        def fakta(fact_id, negasi):
+            predikat = {"lemma": ["makan"], "kata": ["makan"]}
+            if negasi:
+                predikat.update({"negasi": ["tidak"], "polaritas": "negatif"})
+            else:
+                predikat.update({"negasi": [], "polaritas": "positif"})
+            return {
+                "fact_id": fact_id,
+                "proposition": {
+                    "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                    "predicate": predikat,
+                    "object": None,
+                    "complement": None,
+                    "adjuncts": [],
+                },
+                "provenance": {"source": "persona", "entity_id": "joni"},
+                "certainty": "state",
+            }
+        hasil = bot.kirim(
+            "Aku makan nasi.",
+            fakta_karakter=[fakta("joni-makan-negatif", True), fakta("joni-makan-positif", False)],
+        )
+        self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
+
     def test_runtime_mengenali_turunan_langsung_dari_kamus_tanpa_analyzer(self):
         hasil = Chatbot().kirim("Aku menyanyikan lagu.")
         self.assertEqual(hasil["parser"], "cocok")
