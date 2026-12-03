@@ -3,7 +3,7 @@
 
 Dokumen ini menjadi peta kerja pengembangan kemampuan percakapan NLP-Chat dan integrasi GRU. **Penggabungan GRU dilakukan pada tahap akhir**, setelah Answer Tool memiliki kemampuan merencanakan dan membentuk respons percakapan secara mandiri serta telah melalui pengujian.
 
-Answer Tool tetap menjadi mesin utama yang menentukan apa yang perlu dijawab dan menyusun respons. GRU kelak hanya menjadi pendukung realisasi bahasa, bukan pengganti Answer Tool dan bukan pengambil keputusan semantik.
+Answer Tool tetap menjadi mesin utama yang menentukan apa yang perlu dijawab dan menyusun respons. Sejak awal pengembangannya, Answer Tool dibangun bersama mekanisme penilaian relevansi dan pemilihan isi; tidak ada fase Answer Tool mandiri yang mendahului matriks relevansi. Istilah “mandiri” berarti Answer Tool mampu bekerja tanpa GRU, bukan bekerja tanpa matriks relevansi. GRU kelak hanya menjadi pendukung realisasi bahasa, bukan pengganti Answer Tool dan bukan pengambil keputusan semantik.
 
 Checklist ini adalah rencana kerja, bukan bukti bahwa seluruh tahap telah diimplementasikan.
 
@@ -42,9 +42,11 @@ Answer Tool harus tetap dapat bekerja tanpa GRU. GRU tidak menentukan fakta, mak
 
 ---
 
-## Tahap 1 — Pengembangan kemampuan Answer Tool
+## Tahap 1 — Pengembangan Answer Tool beserta matriks relevansi sejak awal
 
-Seluruh kemampuan perencanaan, penilaian relevansi, pemilihan isi, dan pembentukan respons dikembangkan sebagai satu kesatuan di dalam Answer Tool. Matriks relevansi bukan tahap atau modul terpisah dari Answer Tool; ia merupakan salah satu mekanisme internal yang dapat digunakan Answer Tool.
+Pengembangan Answer Tool dan matriks relevansi dimulai secara bersamaan sebagai satu pekerjaan terpadu. **Tidak ada sub-tahap untuk membangun Answer Tool tanpa matriks terlebih dahulu, lalu menambahkan matriks belakangan.** Matriks relevansi merupakan mekanisme internal Answer Tool sejak perancangan awal, bukan tahap lanjutan atau modul yang ditempelkan setelah Answer Tool selesai.
+
+Seluruh kemampuan perencanaan, penilaian relevansi, pemilihan isi, dan pembentukan respons dikembangkan sebagai satu kesatuan di dalam Answer Tool. Kemandirian Answer Tool yang dimaksud pada checklist ini adalah kemandirian dari GRU.
 
 - [ ] Petakan kemampuan Answer Tool yang sudah tersedia dan pertahankan perilaku yang telah benar.
 - [ ] Rancang mekanisme perencanaan respons yang dimiliki Answer Tool.
@@ -64,7 +66,7 @@ Seluruh kemampuan perencanaan, penilaian relevansi, pemilihan isi, dan pembentuk
 - [ ] Tetapkan perilaku abstain atau klarifikasi ketika informasi tidak cukup.
 - [ ] Hindari template dialog dan bank respons; respons harus dibentuk berdasarkan tujuan, informasi, dan konteks aktual.
 
-**Kriteria selesai:** Answer Tool memiliki perencanaan respons dan mekanisme relevansi internal yang dapat diuji; ia mampu mengambil giliran percakapan secara wajar dengan variasi terkendali tanpa mengorbankan kebenaran semantik, serta tidak bergantung pada GRU.
+**Kriteria selesai:** Answer Tool sejak awal dibangun dengan perencanaan respons dan matriks relevansi sebagai satu kesatuan; ia mampu mengambil giliran percakapan secara wajar dengan variasi terkendali tanpa mengorbankan kebenaran semantik, serta dapat beroperasi tanpa bergantung pada GRU.
 
 ## Tahap 2 — Pengujian dan pematangan Answer Tool tanpa GRU
 
@@ -164,7 +166,7 @@ Tahap ini baru dikerjakan setelah Tahap 1–2 dinilai memadai.
 
 ## Urutan pengerjaan
 
-1. Kembangkan Answer Tool sebagai satu kesatuan, termasuk perencanaan respons, matriks relevansi, dan pemilihan variasi terkendali.
+1. Kembangkan Answer Tool dan matriks relevansi secara terpadu sejak awal, termasuk perencanaan respons, penilaian relevansi, pemilihan isi, dan variasi terkendali. Jangan membangun Answer Tool tanpa matriks untuk kemudian menambahkannya sebagai tahap berikutnya.
 2. Uji dan matangkan Answer Tool tanpa GRU.
 3. Setelah Answer Tool siap, identifikasi dan verifikasi checkpoint serta tokenizer GRU.
 4. Siapkan modul pemuat dan penghubung GRU.
