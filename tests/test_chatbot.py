@@ -80,6 +80,14 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["status"], "dihasilkan")
         self.assertEqual(hasil["respons"], "Joni tidak makan.")
         self.assertEqual(
+            hasil["rencana_respons"]["tujuan_percakapan"],
+            "menanggapi_pernyataan",
+        )
+        self.assertEqual(
+            hasil["rencana_respons"]["peran_kandidat"],
+            "berbagi_fakta_persona",
+        )
+        self.assertEqual(
             hasil["rencana_respons"]["arah"],
             "berbagi_fakta_persona_terkait",
         )
@@ -145,6 +153,10 @@ class ChatbotPipelineTests(unittest.TestCase):
             hasil["respons"],
             "Joni tidak mau makan. Joni mau minum.",
         )
+        self.assertEqual(
+            hasil["rencana_respons"]["peran_kandidat"],
+            "berbagi_fakta_persona",
+        )
         self.assertEqual(len(hasil["rencana_respons"]["penilaian"]), 2)
 
     def test_fakta_persona_yang_bertentangan_tidak_dipilih(self):
@@ -198,6 +210,14 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["fungsi_ujaran"], "larangan")
         self.assertEqual(hasil["respons"], "jangan menyanyi di dekat ku.")
+        self.assertEqual(
+            hasil["rencana_respons"]["tujuan_percakapan"],
+            "menanggapi_larangan",
+        )
+        self.assertEqual(
+            hasil["rencana_respons"]["peran_kandidat"],
+            "menanggapi_perintah",
+        )
 
     def test_sapaan_menghasilkan_respons(self):
         bot = Chatbot()
@@ -227,6 +247,14 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(jawaban["semantik"], "lengkap")
         self.assertEqual(jawaban["status"], "dihasilkan")
         self.assertEqual(jawaban["respons"], "Di rumah.")
+        self.assertEqual(
+            jawaban["rencana_respons"]["tujuan_percakapan"],
+            "memenuhi_kebutuhan_informasi",
+        )
+        self.assertEqual(
+            jawaban["rencana_respons"]["peran_kandidat"],
+            "menjawab_informasi",
+        )
         self.assertEqual(jawaban["jawaban"]["status"], "jawaban_lengkap")
         self.assertEqual(jawaban["jawaban"]["evidence"][0]["fact_id"], "turn-1")
         self.assertEqual(
