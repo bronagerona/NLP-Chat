@@ -2,6 +2,8 @@
 
 from collections.abc import Mapping
 from copy import deepcopy
+import math
+import random
 
 
 _TARGET_RELATION = {
@@ -18,6 +20,147 @@ _TARGET_RELATION = {
     "jumlah": "jumlah",
     "predikat": "predikat",
 }
+
+
+# Matriks relevansi: menilai arah respons, bukan memilih kalimat siap pakai.
+_DIMENSI_MATRIKS = (
+    "kesesuaian_ujaran",
+    "dukungan_fakta",
+    "kesinambungan_topik",
+    "tujuan_giliran",
+    "kecocokan_konteks",
+)
+_BOBOT_MATRIKS_DEFAULT = {
+    "kesesuaian_ujaran": 0.30,
+    "dukungan_fakta": 0.30,
+    "kesinambungan_topik": 0.15,
+    "tujuan_giliran": 0.15,
+    "kecocokan_konteks": 0.10,
+}
+
+
+def _bobot_matriks(bobot=None):
+    if bobot is None:
+        return dict(_BOBOT_MATRIKS_DEFAULT)
+    if not isinstance(bobot, Mapping):
+        raise TypeError("Bobot matriks harus berupa mapping.")
+    if set(bobot) - set(_DIMENSI_MATRIKS):
+        raise ValueError("Dimensi bobot matriks tidak dikenal.")
+    hasil = dict(_BOBOT_MATRIKS_DEFAULT)
+    hasil.update(bobot)
+    for nilai in hasil.values():
+        if isinstance(nilai, bool) or not isinstance(nilai, (int, float)):
+            raise TypeError("Setiap bobot matriks harus berupa angka.")
+        if not math.isfinite(nilai) or nilai < 0:
+            raise ValueError("Bobot matriks harus terbatas dan tidak negatif.")
+    if sum(hasil.values()) <= 0:
+        raise ValueError("Jumlah bobot matriks harus lebih besar dari nol.")
+    return hasil
+
+
+def nilai_matriks_relevansi(kandidat, bobot=None):
+    """Nilai satu arah respons; tidak membuat isi atau fakta baru."""
+    if not isinstance(kandidat, Mapping):
+        raise TypeError("Kandidat respons harus berupa mapping.")
+    arah = kandidat.get("arah")
+    if not isinstance(arah, str) or not arah.strip():
+        raise ValueError("Kandidat harus memiliki arah respons yang jelas.")
+    dimensi = kandidat.get("dimensi")
+    if not isinstance(dimensi, Mapping):
+        raise TypeError("Dimensi kandidat harus berupa mapping.")
+    if set(dimensi) != set(_DIMENSI_MATRIKS):
+        raise ValueError("Kandidat harus menyediakan tepat lima dimensi matriks.")
+
+    nilai_dimensi = {}
+    for nama in _DIMENSI_MATRIKS:
+        nilai = dimensi[nama]
+        if isinstance(nilai, bool) or not isinstance(nilai, (int, float)):
+            raise TypeError("Skor setiap dimensi harus berupa angka.")
+        if not math.isfinite(nilai) or not 0 <= nilai <= 1:
+            raise ValueError("Skor dimensi harus berada pada rentang 0 sampai 1.")
+        nilai_dimensi[nama] = float(nilai)
+
+    bobot_aktif = _bobot_matriks(bobot)
+    total_bobot = sum(bobot_aktif.values())
+    skor = sum(
+        nilai_dimensi[nama] * bobot_aktif[nama]
+        for nama in _DIMENSI_MATRIKS
+    ) / total_bobot
+
+    pelanggaran = kandidat.get("pelanggaran", [])
+    if not isinstance(pelanggaran, list):
+        raise TypeError("Pelanggaran kandidat harus berupa list.")
+    layak = kandidat.get("layak")
+    if not isinstance(layak, bool):
+        raise ValueError("Status kelayakan kandidat harus berupa boolean.")
+    alasan = []
+    if not layak:
+        alasan.append("Kandidat tidak lolos pemeriksaan kelayakan.")
+    if pelanggaran:
+        alasan.extend(str(item) for item in pelanggaran)
+
+    return {
+        "arah": arah,
+        "skor": skor,
+        "rincian": {
+            nama: {
+                "nilai": nilai_dimensi[nama],
+                "bobot": bobot_aktif[nama],
+                "kontribusi": nilai_dimensi[nama] * bobot_aktif[nama] / total_bobot,
+            }
+            for nama in _DIMENSI_MATRIKS
+        },
+        "layak": layak and not pelanggaran,
+        "alasan_penolakan": alasan,
+    }
+
+
+def pilih_arah_respons(
+    kandidat, mode="deterministik", seed=None, bobot=None, ambang=0.5
+):
+    """Pilih hanya kandidat yang lolos batas keras dan ambang relevansi."""
+    if not isinstance(kandidat, list):
+        raise TypeError("Daftar kandidat respons harus berupa list.")
+    if mode not in {"deterministik", "probabilistik"}:
+        raise ValueError("Mode pemilihan harus deterministik atau probabilistik.")
+    if seed is not None and type(seed) is not int:
+        raise TypeError("Seed harus berupa integer atau None.")
+    if isinstance(ambang, bool) or not isinstance(ambang, (int, float)):
+        raise TypeError("Ambang relevansi harus berupa angka.")
+    if not math.isfinite(ambang) or not 0 <= ambang <= 1:
+        raise ValueError("Ambang relevansi harus berada pada rentang 0 sampai 1.")
+
+    penilaian, lolos = [], []
+    for indeks, item in enumerate(kandidat):
+        hasil = nilai_matriks_relevansi(item, bobot=bobot)
+        penilaian.append({"indeks": indeks, **hasil})
+        if hasil["layak"] and hasil["skor"] >= ambang:
+            lolos.append((indeks, item, hasil["skor"]))
+
+    if not lolos:
+        return {
+            "status": "tidak_ada_kandidat_layak",
+            "kandidat": None,
+            "skor": None,
+            "penilaian": penilaian,
+            "mode": mode,
+        }
+
+    if mode == "deterministik":
+        indeks, terpilih, skor = max(lolos, key=lambda item: item[2])
+    else:
+        indeks, terpilih, skor = random.Random(seed).choices(
+            lolos, weights=[item[2] for item in lolos], k=1
+        )[0]
+    return {
+        "status": "terpilih",
+        "kandidat": deepcopy(terpilih),
+        "indeks": indeks,
+        "skor": skor,
+        "penilaian": penilaian,
+        "mode": mode,
+    }
+
 
 
 def _terms(value):
