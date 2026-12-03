@@ -182,6 +182,29 @@ class DictionaryLoaderV2Tests(unittest.TestCase):
             with self.subTest(lemma=lemma), self.assertRaises(KesalahanKamusKanonis):
                 validasi_data_kamus({"entries": [entry]})
 
+    def test_validasi_menerima_metadata_sintaksis_turunan(self):
+        data = {"entries": [{
+            "lemma": "terbang", "pos": "verba", "makna": "Bergerak di udara.",
+            "turunan": {
+                "menerbangkan": {"pos": "verba", "pola": "me-kan", "valensi": "transitif"},
+                "diterbangkan": {"pos": "verba", "pola": "di-kan", "valensi": "transitif", "suara": "pasif"},
+                "berjumpa": {"pos": "verba", "pola": "ber-", "valensi": "intransitif"},
+            },
+        }]}
+        records = validasi_data_kamus(data)
+        self.assertEqual(records["terbang"]["turunan"]["menerbangkan"]["valensi"], "transitif")
+        self.assertEqual(records["terbang"]["turunan"]["diterbangkan"]["suara"], "pasif")
+
+    def test_validasi_menolak_metadata_sintaksis_tidak_valid(self):
+        for metadata in (
+            {"pos": "verba", "pola": "me-kan", "valensi": "ambitransitif"},
+            {"pos": "nomina", "pola": "-an", "suara": "pasif"},
+            {"pos": "verba", "pola": "di-", "suara": "aktif"},
+        ):
+            data = {"entries": [{"lemma": "makan", "pos": "verba", "makna": "Arti.", "turunan": {"bentuk": metadata}}]}
+            with self.subTest(metadata=metadata), self.assertRaises(KesalahanKamusKanonis):
+                validasi_data_kamus(data)
+
 
 if __name__ == "__main__":
     unittest.main()
