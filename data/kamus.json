@@ -12949,13 +12949,59 @@
       "lemma": "adaptasi",
       "pos": "nomina",
       "makna": "Penyesuaian terhadap keadaan atau lingkungan baru.",
-      "turunan": {}
+      "turunan": {
+        "beradaptasi": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengadaptasi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diadaptasi": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "adu",
       "pos": "verba",
       "makna": "Mempertemukan dua pihak untuk bertanding atau dibandingkan.",
-      "turunan": {}
+      "turunan": {
+        "beradu": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengadu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diadu": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "aduan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengadu": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengaduan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "mengadukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diadukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "emosi",
@@ -12973,43 +13019,118 @@
       "lemma": "ahli",
       "pos": "nomina",
       "makna": "Orang yang memiliki keahlian dalam bidang tertentu.",
-      "turunan": {}
+      "turunan": {
+        "keahlian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "akses",
       "pos": "nomina",
       "makna": "Jalan atau kesempatan untuk mencapai sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mengakses": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diakses": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pengakses": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pengaksesan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "akrab",
       "pos": "adjektiva",
       "makna": "Dekat dan memiliki hubungan yang baik.",
-      "turunan": {}
+      "turunan": {
+        "mengakrabkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diakrabkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "keakraban": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "aksi",
       "pos": "nomina",
       "makna": "Tindakan atau perbuatan.",
-      "turunan": {}
+      "turunan": {
+        "beraksi": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "akurat",
       "pos": "adjektiva",
       "makna": "Tepat dan sesuai dengan kenyataan.",
-      "turunan": {}
+      "turunan": {
+        "keakuratan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "alasan",
       "pos": "nomina",
       "makna": "Dasar atau sebab yang menjelaskan suatu tindakan.",
-      "turunan": {}
+      "turunan": {
+        "beralasan": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "alir",
       "pos": "verba",
       "makna": "Bergerak mengalir dari satu tempat ke tempat lain.",
-      "turunan": {}
+      "turunan": {
+        "mengalir": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dialiri": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "mengalirkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dialirkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "aliran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengaliran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "alternatif",
@@ -13027,7 +13148,24 @@
       "lemma": "andal",
       "pos": "adjektiva",
       "makna": "Dapat dipercaya dan diandalkan.",
-      "turunan": {}
+      "turunan": {
+        "mengandalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diandalkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "keandalan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "andalan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "andil",
@@ -13039,7 +13177,16 @@
       "lemma": "aneka",
       "pos": "adjektiva",
       "makna": "Beragam atau bermacam-macam.",
-      "turunan": {}
+      "turunan": {
+        "beraneka": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        },
+        "keanekaragaman": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "angka",
@@ -13057,13 +13204,47 @@
       "lemma": "angsur",
       "pos": "verba",
       "makna": "Membayar atau melakukan sesuatu secara bertahap.",
-      "turunan": {}
+      "turunan": {
+        "mengangsur": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "angsuran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pengangsuran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "anjur",
       "pos": "verba",
       "makna": "Mendorong atau menyarankan seseorang melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "menganjurkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dianjurkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "anjuran": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penganjur": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "penganjuran": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "antusias",
@@ -13075,7 +13256,16 @@
       "lemma": "apresiasi",
       "pos": "nomina",
       "makna": "Penghargaan atau penilaian terhadap sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mengapresiasi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diapresiasi": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "arena",
@@ -13087,7 +13277,24 @@
       "lemma": "arti",
       "pos": "nomina",
       "makna": "Makna atau maksud suatu hal.",
-      "turunan": {}
+      "turunan": {
+        "berarti": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengartikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diartikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "artinya": {
+          "pos": "nomina",
+          "pola": "-nya"
+        }
+      }
     },
     {
       "lemma": "artis",
@@ -13099,7 +13306,28 @@
       "lemma": "asap",
       "pos": "nomina",
       "makna": "Kumpulan gas dan partikel hasil pembakaran.",
-      "turunan": {}
+      "turunan": {
+        "berasap": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengasapi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diasapi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pengasapan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "pengasap": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "aset",
@@ -13123,19 +13351,58 @@
       "lemma": "asumsi",
       "pos": "nomina",
       "makna": "Anggapan yang diterima sementara sebagai dasar pemikiran.",
-      "turunan": {}
+      "turunan": {
+        "mengasumsikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diasumsikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "audit",
       "pos": "nomina",
       "makna": "Pemeriksaan terhadap catatan atau kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "mengaudit": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diaudit": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pengauditan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "awal",
       "pos": "nomina",
       "makna": "Bagian atau waktu yang menjadi permulaan.",
-      "turunan": {}
+      "turunan": {
+        "berawal": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengawali": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "diawali": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "awalan": {
+          "pos": "nomina",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "awam",
@@ -13147,37 +13414,107 @@
       "lemma": "bakat",
       "pos": "nomina",
       "makna": "Kemampuan alami untuk melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "berbakat": {
+          "pos": "adjektiva",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "bakti",
       "pos": "nomina",
       "makna": "Kesetiaan atau pengabdian.",
-      "turunan": {}
+      "turunan": {
+        "berbakti": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "kebaktian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "baku",
       "pos": "adjektiva",
       "makna": "Sesuai dengan aturan atau standar yang ditetapkan.",
-      "turunan": {}
+      "turunan": {
+        "membakukan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibakukan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pembakuan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "balap",
       "pos": "verba",
       "makna": "Berlomba untuk mencapai tujuan lebih dahulu.",
-      "turunan": {}
+      "turunan": {
+        "membalap": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "balapan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembalap": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "bandel",
       "pos": "adjektiva",
       "makna": "Sulit diatur atau tidak mudah menurut.",
-      "turunan": {}
+      "turunan": {
+        "membandel": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "kebandelan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "bangkit",
       "pos": "verba",
       "makna": "Berdiri kembali atau pulih dari keadaan terpuruk.",
-      "turunan": {}
+      "turunan": {
+        "membangkitkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibangkitkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kebangkitan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pembangkit": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pembangkitan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "bangsal",
@@ -13189,7 +13526,24 @@
       "lemma": "banting",
       "pos": "verba",
       "makna": "Melempar atau menjatuhkan dengan keras.",
-      "turunan": {}
+      "turunan": {
+        "membanting": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibanting": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "bantingan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "terbanting": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "barter",
@@ -13201,37 +13555,123 @@
       "lemma": "basmi",
       "pos": "verba",
       "makna": "Menghilangkan atau memusnahkan sesuatu sampai habis.",
-      "turunan": {}
+      "turunan": {
+        "membasmi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibasmi": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "pembasmi": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pembasmian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "batal",
       "pos": "adjektiva",
       "makna": "Tidak jadi dilaksanakan.",
-      "turunan": {}
+      "turunan": {
+        "membatalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibatalkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pembatalan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "batin",
       "pos": "nomina",
       "makna": "Bagian dalam diri yang berkaitan dengan perasaan dan pikiran.",
-      "turunan": {}
+      "turunan": {
+        "membatin": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "kebatinan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "bentang",
       "pos": "verba",
       "makna": "Membuka atau menghamparkan sesuatu hingga terbentang.",
-      "turunan": {}
+      "turunan": {
+        "membentang": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "terbentang": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "membentangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "dibentangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "bentangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pembentangan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "berkah",
       "pos": "nomina",
       "makna": "Karunia atau kebaikan yang mendatangkan manfaat.",
-      "turunan": {}
+      "turunan": {
+        "diberkahi": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "keberkahan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "belenggu",
       "pos": "nomina",
       "makna": "Ikatan yang membatasi kebebasan.",
-      "turunan": {}
+      "turunan": {
+        "membelenggu": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dibelenggu": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "terbelenggu": {
+          "pos": "verba",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "bengkel",
