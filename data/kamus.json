@@ -13007,7 +13007,12 @@
       "lemma": "emosi",
       "pos": "nomina",
       "makna": "Keadaan dan gejolak perasaan seseorang.",
-      "turunan": {}
+      "turunan": {
+        "emosian": {
+          "pos": "adjektiva",
+          "pola": "-an"
+        }
+      }
     },
     {
       "lemma": "agresif",
