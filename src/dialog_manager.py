@@ -323,9 +323,10 @@ def kelola_dialog(
         if (
             isinstance(hubungan, list)
             and len(hubungan) >= 2
+            and hubungan[0].get("hubungan") == "urutan_waktu"
+            and hubungan[1].get("hubungan") == "utama"
             and all(
                 isinstance(klausa, Mapping)
-                and klausa.get("hubungan") == "urutan_waktu"
                 and isinstance(klausa.get("makna"), Mapping)
                 for klausa in hubungan
             )
@@ -337,9 +338,11 @@ def kelola_dialog(
                     event={
                         "sequence": indeks,
                         "relation_to_previous": (
-                            klausa.get("hubungan") if indeks > 1 else None
+                            hubungan[0].get("hubungan") if indeks > 1 else None
                         ),
-                        "conjunction": klausa.get("konjungsi"),
+                        "conjunction": (
+                            hubungan[0].get("konjungsi") if indeks > 1 else None
+                        ),
                     },
                 )
                 if fakta is not None:
