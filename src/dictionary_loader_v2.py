@@ -105,16 +105,22 @@ def validasi_data_kamus(data: Any) -> dict[str, dict[str, Any]]:
                     raise KesalahanKamusKanonis(
                         f"Bentuk turunan pada {lokasi} harus lowercase dengan pemisah spasi tunggal."
                     )
+                field_turunan = set(pos_turunan) if isinstance(pos_turunan, dict) else set()
+                field_diizinkan = {"pos", "pola", "valensi", "suara"}
                 if (
                     not isinstance(pos_turunan, dict)
-                    or set(pos_turunan) != {"pos", "pola"}
+                    or not {"pos", "pola"}.issubset(field_turunan)
+                    or not field_turunan.issubset(field_diizinkan)
                     or not isinstance(pos_turunan.get("pos"), str)
                     or pos_turunan["pos"] not in POS_VALID
                     or not isinstance(pos_turunan.get("pola"), str)
                     or not pos_turunan["pola"].strip()
+                    or ("valensi" in pos_turunan and pos_turunan["valensi"] not in {"transitif", "intransitif"})
+                    or ("suara" in pos_turunan and pos_turunan["suara"] != "pasif")
+                    or (("valensi" in pos_turunan or "suara" in pos_turunan) and pos_turunan["pos"] != "verba")
                 ):
                     raise KesalahanKamusKanonis(
-                        f"Turunan {bentuk!r} pada {lokasi} wajib memiliki POS dan pola yang valid."
+                        f"Turunan {bentuk!r} pada {lokasi} wajib memiliki POS dan pola valid; metadata sintaksis opsional hanya untuk verba."
                     )
             record["turunan"] = dict(turunan)
         records[lemma] = record
