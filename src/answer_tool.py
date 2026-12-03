@@ -333,13 +333,13 @@ def _kapitalisasi_peran(kata, kapital):
     return hasil
 
 
-def _frasa_predikat(predikat):
+def _frasa_predikat(predikat, suara=None):
     if not isinstance(predikat, Mapping):
         return []
     # Bentuk asli dipakai untuk realisasi; lemma tetap menjadi dasar analisis makna.
     # Jika struktur semantik mengubah kalimat pasif menjadi susunan aktif,
     # gunakan lemma agar bentuk pasif tidak ditempelkan pada pelaku.
-    if predikat.get("suara") == "pasif":
+    if suara == "pasif":
         lemma = predikat.get("lemma")
         return [str(item) for item in lemma] if isinstance(lemma, list) else []
     kata = predikat.get("kata")
@@ -366,7 +366,7 @@ def _klarifikasi(makna, konteks=None):
 
     if makna.get("jenis") == "pertanyaan":
         target = str(makna.get("target_pertanyaan") or "informasi").replace("_", " ")
-        predikat = _frasa_predikat(makna.get("predikat"))
+        predikat = _frasa_predikat(makna.get("predikat"), makna.get("suara"))
         topik = " ".join(predikat)
         if not topik and isinstance(konteks, Mapping):
             topik_konteks = konteks.get("topik")
