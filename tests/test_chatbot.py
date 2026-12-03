@@ -835,6 +835,7 @@ class ChatbotParticipantContractTests(unittest.TestCase):
         bot = Chatbot()
         hasil = bot.kirim(
             "Di mana kamu tidur?",
+            addressee_id="joni",
             fakta_karakter=[{
                 "fact_id": "joni-tidur-1",
                 "proposition": {
