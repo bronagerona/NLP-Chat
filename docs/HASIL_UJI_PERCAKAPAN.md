@@ -1469,3 +1469,8 @@ Parser diperluas untuk menerima objek setelah pelengkap verbal transitif pada ko
 - `Aku ingin menyampaikan sesuatu.` → pola `S-P-Pel-O`, objek dipetakan ke lemma `suatu`.
 - Runtime mengharapkan respons mempertahankan bentuk permukaan `menyampaikan` dan `sesuatu`.
 - Hasil CI dan uji interaktif pengguna dicatat setelah tersedia.
+
+
+### Koreksi realisasi urutan unsur
+
+CI awal menemukan satu regresi pada Answer Tool: frame semantik sudah menyimpan pelengkap verbal dan objek secara terpisah, tetapi realisasi mengurutkan objek sebelum pelengkap. Akibatnya terbentuk `Aku ingin sesuatu menyampaikan.` Perbaikan dilakukan pada Answer Tool agar ketika terdapat pelengkap verbal, urutannya menjadi predikat + pelengkap + objek. Ini mempertahankan urutan sintaksis pola `S-P-Pel-O`. Tes runtime tetap memeriksa keluaran `Aku ingin menyampaikan sesuatu.`.
