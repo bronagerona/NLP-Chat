@@ -32,7 +32,7 @@ class CandidateLinguisticIntegrationTests(unittest.TestCase):
         ))
 
     def test_seluruh_kandidat_sudah_terintegrasi_dengan_pos_yang_sesuai(self):
-        self.assertEqual(len(self.kamus), 551)
+        self.assertEqual(len(self.kamus), 552)
         for item in self.calon["calon_lema"]:
             self.assertEqual(self.kamus[item["lema"]], item["pos"])
         self.assertEqual(self.kamus, self.kamus_awal)
