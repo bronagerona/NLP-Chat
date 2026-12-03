@@ -14573,13 +14573,43 @@
       "lemma": "dagang",
       "pos": "verba",
       "makna": "Melakukan kegiatan jual beli barang.",
-      "turunan": {}
+      "turunan": {
+        "berdagang": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mendagangkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didagangkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "dagangan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pedagang": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "perdagangan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "dahsyat",
       "pos": "adjektiva",
       "makna": "Sangat kuat, hebat, atau mengerikan.",
-      "turunan": {}
+      "turunan": {
+        "kedahsyatan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "daki",
@@ -14591,31 +14621,88 @@
       "lemma": "dalang",
       "pos": "nomina",
       "makna": "Orang yang memainkan wayang atau mengatur tindakan dari belakang.",
-      "turunan": {}
+      "turunan": {
+        "pedalangan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "dangkal",
       "pos": "adjektiva",
       "makna": "Tidak dalam; memiliki kedalaman yang kecil.",
-      "turunan": {}
+      "turunan": {
+        "mendangkalkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didangkalkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kedangkalan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "debat",
       "pos": "nomina",
       "makna": "Pertukaran pendapat disertai alasan untuk mempertahankan pandangan.",
-      "turunan": {}
+      "turunan": {
+        "berdebat": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mendebat": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "didebat": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "perdebatan": {
+          "pos": "nomina",
+          "pola": "per-an"
+        },
+        "pendebat": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "dedikasi",
       "pos": "nomina",
       "makna": "Pengabdian atau kesungguhan dalam melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mendedikasikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didedikasikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "dekorasi",
       "pos": "nomina",
       "makna": "Hiasan atau penataan untuk memperindah tempat.",
-      "turunan": {}
+      "turunan": {
+        "mendekorasi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "didekorasi": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "delima",
@@ -14627,7 +14714,20 @@
       "lemma": "demonstrasi",
       "pos": "nomina",
       "makna": "Peragaan atau tindakan menyampaikan pendapat di muka umum.",
-      "turunan": {}
+      "turunan": {
+        "berdemonstrasi": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mendemonstrasikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didemonstrasikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "denah",
@@ -14639,13 +14739,31 @@
       "lemma": "dendam",
       "pos": "nomina",
       "makna": "Keinginan kuat untuk membalas perlakuan buruk.",
-      "turunan": {}
+      "turunan": {
+        "mendendam": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "pendendam": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "dengki",
       "pos": "adjektiva",
       "makna": "Merasa tidak senang melihat keberuntungan orang lain.",
-      "turunan": {}
+      "turunan": {
+        "kedengkian": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        },
+        "pendengki": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "deras",
@@ -14657,25 +14775,81 @@
       "lemma": "desak",
       "pos": "verba",
       "makna": "Mendorong atau meminta dengan kuat agar sesuatu segera dilakukan.",
-      "turunan": {}
+      "turunan": {
+        "mendesak": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "didesak": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "desakan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "mendesakkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didesakkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "pendesak": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "desain",
       "pos": "nomina",
       "makna": "Rancangan bentuk atau susunan suatu benda atau karya.",
-      "turunan": {}
+      "turunan": {
+        "mendesain": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "didesain": {
+          "pos": "verba",
+          "pola": "di-"
+        }
+      }
     },
     {
       "lemma": "deteksi",
       "pos": "nomina",
       "makna": "Proses menemukan atau mengetahui keberadaan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "mendeteksi": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dideteksi": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "terdeteksi": {
+          "pos": "verba",
+          "pola": "ter-"
+        },
+        "pendeteksian": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        }
+      }
     },
     {
       "lemma": "dialog",
       "pos": "nomina",
       "makna": "Percakapan antara dua orang atau lebih.",
-      "turunan": {}
+      "turunan": {
+        "berdialog": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "diameter",
@@ -14693,31 +14867,96 @@
       "lemma": "didik",
       "pos": "verba",
       "makna": "Memberi bimbingan dan pengajaran agar seseorang berkembang.",
-      "turunan": {}
+      "turunan": {
+        "mendidik": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "dididik": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "didikan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "pendidik": {
+          "pos": "nomina",
+          "pola": "pe-"
+        },
+        "pendidikan": {
+          "pos": "nomina",
+          "pola": "pe-an"
+        },
+        "terdidik": {
+          "pos": "adjektiva",
+          "pola": "ter-"
+        }
+      }
     },
     {
       "lemma": "diet",
       "pos": "nomina",
       "makna": "Pengaturan pola makan untuk tujuan tertentu.",
-      "turunan": {}
+      "turunan": {
+        "berdiet": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "digital",
       "pos": "adjektiva",
       "makna": "Berkaitan dengan pengolahan atau penyimpanan informasi dalam bentuk angka.",
-      "turunan": {}
+      "turunan": {
+        "digitalisasi": {
+          "pos": "nomina",
+          "pola": "-isasi"
+        },
+        "mendigitalisasi": {
+          "pos": "verba",
+          "pola": "me-isasi"
+        },
+        "didigitalisasi": {
+          "pos": "verba",
+          "pola": "di-isasi"
+        }
+      }
     },
     {
       "lemma": "diplomasi",
       "pos": "nomina",
       "makna": "Cara mengelola hubungan dan perundingan antara pihak atau negara.",
-      "turunan": {}
+      "turunan": {
+        "berdiplomasi": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "disiplin",
       "pos": "nomina",
       "makna": "Ketaatan pada aturan dan tata tertib.",
-      "turunan": {}
+      "turunan": {
+        "berdisiplin": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mendisiplinkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didisiplinkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kedisiplinan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "diskon",
@@ -14729,7 +14968,20 @@
       "lemma": "diskusi",
       "pos": "nomina",
       "makna": "Pertukaran pendapat untuk membahas suatu persoalan.",
-      "turunan": {}
+      "turunan": {
+        "berdiskusi": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mendiskusikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didiskusikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "dosis",
@@ -14741,37 +14993,111 @@
       "lemma": "drama",
       "pos": "nomina",
       "makna": "Cerita yang disajikan melalui dialog dan tindakan untuk dipentaskan.",
-      "turunan": {}
+      "turunan": {
+        "dramatisasi": {
+          "pos": "nomina",
+          "pola": "-isasi"
+        },
+        "mendramatisasi": {
+          "pos": "verba",
+          "pola": "me-isasi"
+        },
+        "didramatisasi": {
+          "pos": "verba",
+          "pola": "di-isasi"
+        }
+      }
     },
     {
       "lemma": "duga",
       "pos": "verba",
       "makna": "Memperkirakan sesuatu berdasarkan tanda yang ada.",
-      "turunan": {}
+      "turunan": {
+        "menduga": {
+          "pos": "verba",
+          "pola": "me-"
+        },
+        "diduga": {
+          "pos": "verba",
+          "pola": "di-"
+        },
+        "dugaan": {
+          "pos": "nomina",
+          "pola": "-an"
+        },
+        "penduga": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "duka",
       "pos": "nomina",
       "makna": "Kesedihan atau rasa susah karena kehilangan atau kemalangan.",
-      "turunan": {}
+      "turunan": {
+        "berduka": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mendukakan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "didukakan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        },
+        "kedukaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "duta",
       "pos": "nomina",
       "makna": "Orang yang mewakili negara, organisasi, atau kelompok.",
-      "turunan": {}
+      "turunan": {
+        "kedutaan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "durasi",
       "pos": "nomina",
       "makna": "Lama waktu berlangsungnya kegiatan atau peristiwa.",
-      "turunan": {}
+      "turunan": {
+        "berdurasi": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "dusta",
       "pos": "nomina",
       "makna": "Perkataan yang tidak benar atau kebohongan.",
-      "turunan": {}
+      "turunan": {
+        "berdusta": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mendustai": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "didustai": {
+          "pos": "verba",
+          "pola": "di-i"
+        },
+        "pendusta": {
+          "pos": "nomina",
+          "pola": "pe-"
+        }
+      }
     },
     {
       "lemma": "edisi",
@@ -14789,37 +15115,79 @@
       "lemma": "efek",
       "pos": "nomina",
       "makna": "Akibat atau pengaruh yang ditimbulkan oleh sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "berefek": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "efisien",
       "pos": "adjektiva",
       "makna": "Menghasilkan sesuatu dengan penggunaan waktu, tenaga, atau biaya secara hemat.",
-      "turunan": {}
+      "turunan": {
+        "mengefisienkan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diefisienkan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "egois",
       "pos": "adjektiva",
       "makna": "Mementingkan diri sendiri tanpa memperhatikan orang lain.",
-      "turunan": {}
+      "turunan": {
+        "keegoisan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "ekonomi",
       "pos": "nomina",
       "makna": "Ilmu atau kegiatan yang berkaitan dengan produksi, distribusi, dan penggunaan barang serta jasa.",
-      "turunan": {}
+      "turunan": {
+        "perekonomian": {
+          "pos": "nomina",
+          "pola": "per-an"
+        }
+      }
     },
     {
       "lemma": "ekor",
       "pos": "nomina",
       "makna": "Bagian tubuh hewan yang memanjang dari belakang badan.",
-      "turunan": {}
+      "turunan": {
+        "berekor": {
+          "pos": "verba",
+          "pola": "ber-"
+        },
+        "mengekor": {
+          "pos": "verba",
+          "pola": "me-"
+        }
+      }
     },
     {
       "lemma": "ekspresi",
       "pos": "nomina",
       "makna": "Ungkapan pikiran atau perasaan melalui kata, wajah, atau tindakan.",
-      "turunan": {}
+      "turunan": {
+        "mengekspresikan": {
+          "pos": "verba",
+          "pola": "me-kan"
+        },
+        "diekspresikan": {
+          "pos": "verba",
+          "pola": "di-kan"
+        }
+      }
     },
     {
       "lemma": "ekstrem",
@@ -14837,13 +15205,23 @@
       "lemma": "energi",
       "pos": "nomina",
       "makna": "Kemampuan untuk melakukan kerja atau menghasilkan perubahan.",
-      "turunan": {}
+      "turunan": {
+        "berenergi": {
+          "pos": "verba",
+          "pola": "ber-"
+        }
+      }
     },
     {
       "lemma": "enggan",
       "pos": "adjektiva",
       "makna": "Tidak mau atau merasa berat untuk melakukan sesuatu.",
-      "turunan": {}
+      "turunan": {
+        "keengganan": {
+          "pos": "nomina",
+          "pola": "ke-an"
+        }
+      }
     },
     {
       "lemma": "enteng",
@@ -14867,7 +15245,16 @@
       "lemma": "fasilitas",
       "pos": "nomina",
       "makna": "Sarana atau perlengkapan yang disediakan untuk membantu suatu kegiatan.",
-      "turunan": {}
+      "turunan": {
+        "memfasilitasi": {
+          "pos": "verba",
+          "pola": "me-i"
+        },
+        "difasilitasi": {
+          "pos": "verba",
+          "pola": "di-i"
+        }
+      }
     }
   ]
 }
