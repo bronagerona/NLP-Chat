@@ -1,0 +1,98 @@
+"""Realisasi komposisional Response Plan menjadi bahasa Indonesia.
+
+Modul ini hanya mengungkapkan isi semantik yang sudah dipilih Answer Tool.
+Ia tidak memilih kandidat, menambah fakta, atau menentukan tujuan dialog.
+"""
+
+from collections.abc import Mapping
+
+
+def _kata(peran):
+    if not isinstance(peran, Mapping):
+        if isinstance(peran, (str, int, float)):
+            return [str(peran)]
+        return []
+    if peran.get("status_rujukan") == "terselesaikan_dari_konteks":
+        rujukan = peran.get("rujukan")
+        if isinstance(rujukan, Mapping):
+            hasil = rujukan.get("kata") or rujukan.get("lemma")
+            if isinstance(hasil, list) and hasil:
+                return [str(item) for item in hasil if str(item).strip()]
+    hasil = peran.get("kata") or peran.get("lemma")
+    return (
+        [str(item) for item in hasil if str(item).strip()]
+        if isinstance(hasil, list) else []
+    )
+
+
+def _kapital(kata, awal):
+    hasil = list(kata)
+    if hasil:
+        hasil[0] = hasil[0][:1].upper() + hasil[0][1:] if awal else hasil[0][:1].lower() + hasil[0][1:]
+    return hasil
+
+
+def _predikat(peran, suara=None):
+    if not isinstance(peran, Mapping):
+        return []
+    bentuk = peran.get("lemma") if suara == "pasif" else (peran.get("kata") or peran.get("lemma"))
+    return [str(item) for item in bentuk if str(item).strip()] if isinstance(bentuk, list) else []
+
+
+def _frame_tunggal(frame, variasi=0):
+    """Bangun klausa sederhana; frame kompleks diserahkan ke fallback lama."""
+    if not isinstance(frame, Mapping):
+        return None
+    if frame.get("jenis") not in {"pernyataan", "perintah"}:
+        return None
+    if frame.get("hubungan") or frame.get("jenis") == "hubungan_antarklausa":
+        return None
+
+    predikat = _predikat(frame.get("predikat"), frame.get("suara"))
+    if not predikat:
+        return None
+    pelaku = _kapital(_kata(frame.get("pelaku")), True)
+    objek = _kapital(_kata(frame.get("objek")), False)
+    pelengkap = _kata(frame.get("pelengkap"))
+    keterangan = []
+    for unsur in frame.get("keterangan", []):
+        keterangan.extend(_kapital(_kata(unsur), False))
+    analisis = frame.get("predikat")
+    negasi = analisis.get("negasi", []) if isinstance(analisis, Mapping) else []
+    negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
+
+    if frame.get("jenis") == "perintah":
+        predikat = _kapital(predikat, False)
+    inti = pelaku + negasi + predikat + (pelengkap + objek if pelengkap else objek)
+    if not inti:
+        return None
+    if variasi == 1 and keterangan:
+        return " ".join(_kapital(keterangan, True)) + ", " + " ".join(inti) + "."
+    return " ".join(inti + keterangan) + "."
+
+
+def _jawaban_fakta(proposition):
+    if not isinstance(proposition, Mapping) or proposition.get("jenis") != "jawaban":
+        return None
+    nilai = proposition.get("nilai")
+    kata = _kata(nilai)
+    if not kata:
+        return None
+    return " ".join(_kapital(kata, True)) + "."
+
+
+def realisasikan_response_plan(response_plan, variasi=0):
+    """Kembalikan kalimat atau None bila tipe/struktur belum didukung."""
+    if not isinstance(response_plan, Mapping):
+        raise TypeError("Response Plan harus berupa mapping.")
+    if response_plan.get("status") != "siap_direalisasikan":
+        return None
+    jenis = response_plan.get("content_type")
+    isi = response_plan.get("content")
+    if jenis == "jawaban_berdasarkan_fakta":
+        return _jawaban_fakta(isi)
+    if jenis == "frame_semantik":
+        return _frame_tunggal(isi, variasi)
+    if jenis == "proposisi_kontekstual":
+        return _frame_tunggal(isi, variasi)
+    return None
