@@ -108,3 +108,8 @@ Jalur jawaban positif kini dapat menghasilkan satu Response Plan berisi beberapa
 ### Evaluasi relevansi fakta kontekstual
 
 Pemeriksaan relevansi sekarang membedakan kesamaan kata dari kesamaan peran semantik. Fakta dapat dikaitkan melalui predikat yang sama, unsur konten objek/pelengkap yang berpadanan, atau relasi modal pelengkap-ke-predikat; keterangan harus cocok jenis dan nilainya. Pengujian regresi memastikan fakta yang cocok pada objek/pelengkap tetap dapat digunakan dan kemiripan kata lintas peran tidak otomatis dianggap relevan.
+
+
+### Rantai kejadian temporal
+
+Skenario temporal kini mencakup pertanyaan dengan acuan eksplisit (“setelah makan”, “sebelum mandi”) dan acuan implisit (“Apa yang aku lakukan kemudian?”). Untuk bentuk implisit, Answer Tool memilih kejadian lanjutan dari rantai yang sama berdasarkan nomor urutan, giliran sumber, dan identitas peserta. Uji regresi memastikan kejadian kedua dapat dijawab tanpa menyebut predikat kejadian pertama. Cakupan ini belum berarti semua bentuk waktu atau urutan lintas giliran sudah didukung.
