@@ -920,8 +920,12 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
                 "cocok", "FRAGMEN-VERBAL",
                 [_unsur("K", items)], jenis="fragmen_verbal",
             )
-        objek = _frasa_objek(items, 1) if allow_verbal_fragment and _verba_transitif(items[0]) else None
-        if objek is not None and objek[0] == len(items):
+        sisa_dikenali = (
+            allow_verbal_fragment
+            and all(_lemma(item) is not None for item in items[1:])
+            and all(_pos(item) in {"nomina", "pronomina", "adjektiva"} for item in items[1:])
+        )
+        if sisa_dikenali:
             return _hasil(
                 "cocok", "FRAGMEN-VERBAL",
                 [_unsur("K", items)], jenis="fragmen_verbal",
