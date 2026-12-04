@@ -1,0 +1,71 @@
+# Matriks Evaluasi Percakapan — Tahap C
+
+**Status:** rancangan evaluasi bertahap; indikator permukaan sudah ditambahkan ke replay.  
+**Tujuan:** mengukur kemampuan dialog secara terpisah tanpa menjadikan teks korpus sebagai jawaban runtime.
+
+## 1. Prinsip evaluasi
+
+- Nilai keputusan dan isi respons, bukan kemiripan dengan satu kalimat contoh.
+- Pisahkan ketepatan makna, relevansi, grounding, peserta, konteks, dan mutu realisasi.
+- Gunakan kriteria semantik dan batas klaim; jangan menyimpan respons baku untuk ditiru.
+- Bedakan metrik otomatis yang objektif dari penilaian pragmatis yang membutuhkan anotasi.
+- Kegagalan satu dimensi tidak boleh disamarkan oleh skor gabungan.
+
+## 2. Matriks kemampuan
+
+| Kemampuan | Yang diperiksa | Bukti/ukuran | Status saat ini |
+|---|---|---|---|
+| Pemahaman masukan | Status parser dan interpretasi semantik | Kecocokan status dengan anotasi; kelak exact frame | Status tersedia; exact frame belum menyeluruh |
+| Kesinambungan konteks | Topik dan referen lintas giliran | Kecocokan target konteks dan hasil Dialog Manager | Sudah ada pemeriksaan topik/referen terbatas |
+| Jawaban faktual | Nilai yang diminta sesuai fakta | Proposisi, fact ID, provenance, certainty | Ada uji terarah; korpus utama belum cukup |
+| Klarifikasi | Slot yang ditanyakan memang belum diketahui | Unknown slot dibandingkan dengan sumber ketidakpastian | Belum lengkap |
+| Relevansi respons | Respons memberi kontribusi sesuai giliran sebelumnya | Kriteria semantik per kasus yang ditinjau | Belum dihitung otomatis |
+| Non-mirroring | Sistem tidak hanya mengulang masukan | Exact echo dan sinyal overlap token | Indikator permukaan baru tersedia |
+| Kesetiaan semantik | Tidak menambah/mengubah klaim | Kriteria batas isi dan perbandingan proposisi | Sebagian tersedia |
+| Sudut pandang peserta | Aku/kamu dan referen sesuai speaker/addressee | Identitas peserta dan referen hasil resolusi | Ada skenario tambahan |
+| Realisasi bahasa | Struktur gramatikal dan bentuk ujaran wajar | Uji realisasi struktural; penilaian manusia terpisah | Uji gramatikal ada; naturalness belum dinilai independen |
+| Abstensi | Tidak mengarang ketika bukti tidak ada/bertentangan | Status abstain/klarifikasi dan evidence kosong/konflik | Sudah memiliki uji faktual |
+
+## 3. Indikator pengulangan permukaan
+
+`scripts/evaluate_answer_tool.py` kini menghitung untuk setiap giliran:
+
+- `exact_echo`: token masukan dan respons sama setelah normalisasi kapitalisasi/tanda baca.
+- `response_token_overlap_ratio`: proporsi token respons yang juga muncul pada masukan.
+- `high_overlap_surface_signal`: respons memiliki minimal tiga token dan rasio overlap sekurangnya 0,8.
+- Ringkasan jumlah salinan persis, sinyal overlap tinggi, dan respons kosong.
+
+Indikator tersebut bukan skor kualitas:
+- Jawaban faktual yang sangat ringkas dapat memakai kata dari masukan dan tetap benar.
+- Pengulangan dapat terjadi karena konstruksi gramatikal yang sah.
+- Parafrasa dapat memiliki overlap rendah tetapi tetap tidak relevan.
+- Karena itu, overlap hanya menandai kasus untuk inspeksi; tidak otomatis menggagalkan respons.
+
+## 4. Kriteria relevansi yang harus dianotasi
+
+Setiap kasus evaluasi respons sebaiknya memiliki kriteria semantik berikut, tanpa menuliskan kalimat jawaban yang harus ditiru:
+
+- kontribusi yang diharapkan terhadap giliran sebelumnya;
+- informasi yang boleh dinyatakan;
+- informasi yang dilarang diasumsikan;
+- fakta/evidence yang harus dipakai bila respons faktual;
+- kondisi ketika klarifikasi atau abstensi diperlukan;
+- kondisi ketika tidak ada kontribusi leksikal yang dapat dibenarkan.
+
+Anotasi ini menilai ruang jawaban yang sah, bukan satu redaksi tunggal.
+
+## 5. Urutan implementasi
+
+1. Selesaikan pemeriksaan otomatis indikator pengulangan dan pastikan CI.
+2. Tambahkan pemeriksaan struktural grounding: setiap klaim faktual memiliki evidence.
+3. Tambahkan validasi slot klarifikasi terhadap sumber ketidakpastian.
+4. Perluas skenario pertukaran peserta, koreksi, penolakan, elipsis, dan pertanyaan lanjutan menggunakan anotasi semantik.
+5. Pisahkan penilaian relevansi dan naturalness dari metrik permukaan; jangan mengklaim otomatis bila belum ada evaluator yang valid.
+
+## 6. Batas
+
+- Tidak ada kalimat dialog template, bank jawaban, atau respons korpus yang dipindahkan ke runtime.
+- Tidak ada penilaian otomatis naturalness berdasarkan overlap token.
+- Korpus besar tetap offline; hasil turunan tidak boleh melewati 100 MB.
+- Penambahan kasus uji tidak boleh mengubah perilaku runtime kecuali perubahan algoritma terpisah memang dirancang dan diuji.
+
