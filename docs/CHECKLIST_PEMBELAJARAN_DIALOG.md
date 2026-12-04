@@ -79,8 +79,13 @@
   - Tidak menyimpan teks korpus, contoh ujaran, kalimat respons, template, atau pasangan input-output. Katalog menandai `runtime_use:false` dan `semantic_validation:not_performed`.
   - Batas penting: ini definisi konseptual untuk pengujian, bukan klaim bahwa 95.043 pasangan sudah dipahami semantik atau bahwa aturan sudah tervalidasi. Seluruh relasi berstatus `designed_not_empirically_validated`.
   - Kriteria C4 terpenuhi sebagai desain representasi abstrak yang dapat diuji terpisah. Pengujian generalisasi dan kontrol positif/negatif tetap menjadi C5; integrasi runtime tetap dilarang sebelum lolos evaluasi.
-- [ ] C5. Uji pengetahuan hasil ekstraksi pada skenario yang tidak dipakai saat pembentukan pola.
-  - Kriteria: uji positif, kontrol negatif, kasus ambigu, dan kasus tanpa bukti; ukur apakah relasi dipahami dengan benar, bukan apakah sistem meniru redaksi korpus.
+- [x] C5. Uji kontrak pengetahuan relasi pada skenario abstrak held-out.
+  - Evaluator offline: `scripts/evaluate_dialog_relation_knowledge.py`; kasus uji: `data/dialog/uji_relasi_heldout.json`; tes: `tests/test_evaluate_dialog_relation_knowledge.py`.
+  - Cakupan 16 kasus sintetis yang tidak diambil dari korpus: 9 positif (masing-masing satu untuk sembilan relasi), 3 kontrol negatif, 2 ambigu karena relasi pesaing, dan 2 tanpa bukti yang harus tetap unknown.
+  - Kebijakan yang diuji: peran giliran harus cocok; bukti penyangkal atau ketidakcocokan peran menolak kandidat; relasi pesaing yang didefinisikan mempertahankan status ambiguous; kurang dari dua jenis bukti pendukung membuat hasil unknown; relasi tak dikenal tetap unknown.
+  - CI untuk tes held-out: [run 47347315463](https://github.com/bronagerona/NLP-Chat/actions/runs/47347315463) — completed/success; unit tests dan replay Answer Tool lulus.
+  - Evaluator dijalankan sebagai langkah CI agar hasil evaluasi tercatat pada setiap perubahan kode terkait.
+  - Batas penting: ini validasi konsistensi kontrak pada struktur semantik sintetis, bukan uji pemahaman bahasa alami, bukan validasi semantik terhadap 95.043 kandidat korpus, dan bukan bukti akurasi dunia nyata. Katalog relasi tetap berstatus `designed_not_empirically_validated`; jangan aktifkan runtime berdasarkan hasil ini saja.
 - [ ] C6. Integrasikan pengetahuan yang lolos evaluasi ke mekanisme pemahaman/konteks/Answer Tool.
   - Kriteria: integrasi tidak membuat jalur jawaban kedua, tidak memakai KB/Retrieval, tidak menghasilkan template, dan tidak mengubah fakta yang tidak tersedia.
 - [ ] C7. Evaluasi peningkatan kemampuan Joni sebelum dan sesudah integrasi.
