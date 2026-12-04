@@ -108,6 +108,7 @@ class Chatbot:
             "status": hasil_respons["status"],
             "jawaban": hasil_jawaban,
             "rencana_respons": hasil_respons.get("rencana_respons"),
+            "response_plan": hasil_respons.get("response_plan"),
             "persona": dict(self.persona),
             "intent": hasil_intent["intent"],
             "fungsi_ujaran": hasil_respons["fungsi_ujaran"],
