@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from copy import deepcopy
 import random
 
+from src.response_plan import buat_response_plan
+
 
 _TARGET_RELATION = {
     "pelaku": "subjek",
@@ -1396,4 +1398,9 @@ def hasilkan_respons(
         "arah": terpilih.get("arah") if terpilih else None,
         "jumlah_kandidat": len(kandidat),
     }
+    # Kontrak baru yang netral dari detail aksi internal Answer Tool.
+    # Metadata lama dipertahankan agar pemanggil dan tes yang ada tetap kompatibel.
+    respons["response_plan"] = buat_response_plan(
+        terpilih, jumlah_kandidat=len(kandidat)
+    )
     return respons
