@@ -179,10 +179,35 @@ def fakta_status_operasional_joni():
     }
 
 
-def fakta_nama_joni():
-    """Fakta identitas nama Joni; nilai nama berasal dari model persona."""
+def fakta_nama_joni(persona=None):
+    """Fakta identitas lengkap dari nama dan peran dalam model persona."""
+    identitas = persona if isinstance(persona, Mapping) else PERSONA_JONI
+    nama = identitas.get("nama")
+    peran = identitas.get("peran")
+    if not isinstance(nama, str) or not nama.strip():
+        return None
+    if not isinstance(peran, str) or not peran.strip():
+        return None
+
+    kata_nama = nama.split()
+    kata_peran = peran.split()
+    nilai_nama = {
+        "lemma": [kata.casefold() for kata in kata_nama],
+        "kata": kata_nama,
+    }
+    nilai_peran = {
+        "lemma": [kata.casefold() for kata in kata_peran],
+        "kata": kata_peran,
+    }
+    nilai_identitas = {
+        "jenis": "identitas_persona",
+        "lemma": nilai_nama["lemma"] + nilai_peran["lemma"],
+        "kata": nilai_nama["kata"] + nilai_peran["kata"],
+        "nama": nilai_nama,
+        "peran": nilai_peran,
+    }
     return {
-        "fact_id": "persona-joni-nama",
+        "fact_id": "persona-joni-identitas-lengkap",
         "proposition": {
             "subject": {"lemma": ["joni"], "kata": ["Joni"]},
             "predicate": {
@@ -190,7 +215,7 @@ def fakta_nama_joni():
                 "kata": ["bernama"],
                 "polaritas": "positif",
             },
-            "object": {"lemma": ["joni"], "kata": ["Joni"]},
+            "object": nilai_identitas,
             "complement": None,
             "adjuncts": [],
         },
