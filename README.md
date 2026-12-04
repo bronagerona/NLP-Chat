@@ -34,6 +34,18 @@ Fokus pengembangannya meliputi:
 
 Integrasi game merupakan tujuan pengembangan berikutnya; README ini tidak menyatakan bahwa game atau integrasi tersebut sudah selesai.
 
+## Mesin neural lokal (opsional)
+
+Joni dapat memakai model GGUF lokal melalui `llama-server` sebagai pembangkit bahasa, sementara parser, interpretasi semantik, Dialog Manager, dan Answer Tool tetap berjalan di NLP-Chat. Adapter memakai pustaka standar Python dan API kompatibel OpenAI; tidak memerlukan SentencePiece, paket Python tambahan, atau kompilasi.
+
+Jalankan `llama-server` di satu sesi Termux, lalu jalankan antarmuka Joni di sesi lain:
+
+```bash
+JONI_NEURAL_ENDPOINT=http://127.0.0.1:8080/v1/chat/completions python -m src.chat_interface
+```
+
+Jika endpoint tidak diatur atau server gagal diakses, NLP-Chat otomatis memakai Answer Tool yang sudah ada. Perintah `reset` menghapus konteks dialog dan riwayat model untuk sesi tersebut. Model lokal tidak diunduh atau disimpan oleh proyek.
+
 ## Dokumen proyek
 
 - [Checklist Pembelajaran NLP-Chat](docs/CHECKLIST_PEMBELAJARAN_NLP_CHAT.md) — peta kemampuan percakapan, status pengujian, dan pengendali agar pengujian tidak berulang.
