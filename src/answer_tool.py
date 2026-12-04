@@ -1647,7 +1647,7 @@ def _buat_kandidat_respons(
                     frame_persona = _frame_dari_proposisi_fakta(proposition)
                     if frame_persona is None:
                         continue
-                    if not topik_pengguna.intersection(_topik_frame(frame_persona)):
+                    if not _frame_terkait_semantik(makna, frame_persona):
                         continue
                     fakta_persona.append((fact, frame_persona))
 
