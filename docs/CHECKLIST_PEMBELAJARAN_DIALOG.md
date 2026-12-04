@@ -63,15 +63,16 @@
   - Batas ukuran: seluruh folder kerja dihitung bersama; default maksimal 90 MiB (di bawah batas keras 100 MB). Jika ruang tidak cukup, output baru dibatalkan.
   - CI sukses setelah perbaikan tokenisasi dan deteksi penolakan: [run 47342410595](https://github.com/bronagerona/NLP-Chat/actions/runs/47342410595).
   - Eksekusi penuh pada 95.043 record selesai: 0 invalid; hipotesis relasi: acknowledging 10.019, clarification_request 6.789, correcting 124, denying 6.020, refusing 127, responding 12.531, topic_continuation 8.469, unknown 55.004. Status: candidate 44.079 dan unknown 55.004.
-  - Ukuran data relasi 1.206.347 byte; total folder kerja 30.024.776 byte (sekitar 28,6 MiB), di bawah batas 100 MB. `contains_dialog_text:false`, `runtime_use:false`.
-  - Batas: seluruh label tetap hipotesis berbasis sinyal permukaan, bukan relasi semantik yang sudah tervalidasi. Diagnostik C3 perlu ditinjau dari laporan penuh.
-- [ ] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
-  - Implementasi diagnostik awal menghitung rasio record dengan kandidat, unknown-only, multi-hipotesis, distribusi hipotesis, kekuatan bukti, dan frekuensi kode fitur. Tes awal: `tests/test_extract_dialog_relations.py`; CI awal sukses pada [run 47343655981](https://github.com/bronagerona/NLP-Chat/actions/runs/47343655981).
-  - Laporan eksekusi penuh pertama tersedia: 95.043 record, 0 invalid, 40.039 record berkandidat (42,13%), 55.004 unknown-only, 3.965 multi-hipotesis. Angka distribusi awal menghitung label unknown sebagai satu hipotesis untuk record unknown-only; karena itu field lama `single_hypothesis_records` tidak boleh dibaca sebagai jumlah record berkandidat dengan satu label.
-  - Diagnostik diperjelas pada commit `95d9c5f5a1e47b9a09ff1751ea13cdcd203b36e3` dan tes diperluas pada `f410398cb9c70fd9d40440d030a2b34bbf23150d`: laporan baru memisahkan distribusi hipotesis kandidat dari unknown, menghitung record kandidat tunggal/ganda, dan menghitung ko-kemunculan pasangan kategori relasi.
-  - CI untuk versi diagnostik yang diperjelas sedang berjalan: [run 47344980394](https://github.com/bronagerona/NLP-Chat/actions/runs/47344980394).
-  - Belum dicentang: setelah CI sukses, jalankan ulang extractor pada seluruh 95.043 kandidat lokal dan tinjau laporan baru. Keluaran lama akan diganti oleh extractor; korpus sumber dan file kandidat awal tidak diubah.
-  - Kriteria: jumlah per relasi/status, unknown/ambiguous, distribusi kandidat, overlap antarkategori, serta keterbatasan metode dilaporkan; tidak mengklaim akurasi semantik tanpa gold/evidence yang memadai.
+  - Ukuran data relasi 1.206.347 byte; total folder kerja 30.024.776 byte pada eksekusi pertama dan 30.025.553 byte setelah regenerasi laporan. Keduanya di bawah batas 100 MB. `contains_dialog_text:false`, `runtime_use:false`.
+  - Batas: seluruh label tetap hipotesis berbasis sinyal permukaan, bukan relasi semantik yang sudah tervalidasi.
+- [x] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
+  - Diagnostik melaporkan cakupan kandidat, unknown-only, distribusi kandidat tunggal/ganda, ko-kemunculan kategori, kekuatan bukti, dan frekuensi kode fitur. Tes: `tests/test_extract_dialog_relations.py`.
+  - CI sukses untuk perbaikan diagnostik: [run 47345115211](https://github.com/bronagerona/NLP-Chat/actions/runs/47345115211).
+  - Eksekusi ulang penuh dan pemeriksaan laporan lokal: 95.043 record dianalisis; 0 invalid; 40.039 record memiliki kandidat (42,13%); 55.004 unknown-only; 36.074 record memiliki satu kandidat; 3.965 record memiliki beberapa kandidat.
+  - Distribusi kandidat per record: 36.074 memiliki 1 kandidat, 3.890 memiliki 2 kandidat, dan 75 memiliki 3 kandidat. Ko-kemunculan terbesar adalah `responding+topic_continuation` sebanyak 1.878 record.
+  - Kekuatan bukti: 55.004 insufficient, 22.952 weak, 21.127 moderate. Kekuatan ini tidak terkalibrasi dan bukan probabilitas kebenaran.
+  - Keluaran terkompresi 1.206.347 byte; total folder lokal 30.025.553 byte (sekitar 28,6 MiB), di bawah batas 100 MB. `contains_dialog_text:false`; `runtime_use:false`.
+  - Kriteria terpenuhi: distribusi kandidat dipisahkan dari unknown; ketidakpastian dan ko-kemunculan dilaporkan; batas interpretasi eksplisit; tidak ada klaim akurasi semantik. Angka kandidat adalah indikator permukaan, bukan label gold atau bukti akurasi.
 - [ ] C4. Rancang representasi pengetahuan dialog ringkas yang dapat diuji terpisah dari korpus.
   - Kriteria: menyimpan pola/relasi abstrak dan kondisi penerapannya, bukan kalimat korpus atau pasangan ujaran mentah; ukuran seluruh keluaran tetap di bawah 100 MB.
 - [ ] C5. Uji pengetahuan hasil ekstraksi pada skenario yang tidak dipakai saat pembentukan pola.
