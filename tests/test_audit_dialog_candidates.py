@@ -3,7 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.audit_dialog_candidates import (\n    audit_candidates, pair_similarity, relation_candidates,\n)
+from scripts.audit_dialog_candidates import (
+    audit_candidates, pair_similarity, relation_candidates,
+)
 
 
 class DialogCandidateAuditTests(unittest.TestCase):
