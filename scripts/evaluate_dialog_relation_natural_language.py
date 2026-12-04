@@ -17,94 +17,20 @@ sys.path.insert(0, str(ROOT))
 from main import muat_kamus, muat_record_kamus
 from src.parser import parse_teks
 from src.semantic_interpreter import interpretasi_semantik
+from src.dialog_relation import frame_relasi_dari_semantik, uji_relasi_tertentu
 CASES_PATH = ROOT / "data/dialog/uji_relasi_bahasa_alami.json"
 
 
 def _frame(text: str, kamus: dict, records: dict) -> dict[str, Any]:
     parsed = parse_teks(text, kamus)
     semantic = interpretasi_semantik(parsed, records)
-    meaning = semantic.get("makna") or {}
-    predicate = meaning.get("predikat") or {}
-    subject = meaning.get("pelaku") or {}
-    obj = meaning.get("objek") or {}
-    return {
-        "parse_status": parsed.get("status"),
-        "semantic_status": semantic.get("status"),
-        "sentence_type": parsed.get("jenis_kalimat"),
-        "meaning_type": meaning.get("jenis"),
-        "question_target": meaning.get("target_pertanyaan"),
-        "subject": subject.get("lemma", []),
-        "predicate": predicate.get("lemma", []),
-        "object": obj.get("lemma", []),
-        "polarity": predicate.get("polaritas", "positive"),
-        "social_function": meaning.get("fungsi_sosial"),
-        "predicate_category": predicate.get("kategori"),
-    }
+    return frame_relasi_dari_semantik(
+        semantic, parsed.get("status"), parsed.get("jenis_kalimat")
+    )
 
 
 def _probe(kind: str, first: dict, second: dict) -> str:
-    if kind == "clarification_request":
-        if second["parse_status"] != "cocok" or second["meaning_type"] != "pertanyaan":
-            return "insufficient_evidence"
-        shared_predicate = bool(set(first["predicate"]).intersection(second["predicate"]))
-        asks_missing_complement = second["question_target"] in {"pelengkap", "objek"}
-        if first["semantic_status"] == "sebagian" and shared_predicate and asks_missing_complement:
-            return "context_dependent"
-        return "insufficient_evidence"
-    if first["parse_status"] != "cocok" or second["parse_status"] != "cocok":
-        return "not_parseable"
-    p1, p2 = set(first["predicate"]), set(second["predicate"])
-    s1, s2 = set(first["subject"]), set(second["subject"])
-    o1, o2 = set(first["object"]), set(second["object"])
-    same_predicate = bool(p1.intersection(p2))
-    same_object = bool(o1.intersection(o2))
-    if kind == "social_response":
-        if second["meaning_type"] != "tindakan_sosial":
-            return "rejected_structure"
-        if first["parse_status"] != "cocok":
-            return "insufficient_evidence"
-        social_cues = {
-            "ungkapan_terima_kasih": {"bantu"},
-            "ungkapan_permintaan_maaf": {"salah"},
-            "ungkapan_perpisahan": {"pergi"},
-        }
-        cues = social_cues.get(second["social_function"], set())
-        if cues.intersection(first["predicate"]):
-            return "context_dependent"
-        return "insufficient_evidence"
-    if kind == "acknowledging":
-        if first["parse_status"] != "cocok" or second["parse_status"] != "cocok":
-            return "insufficient_evidence"
-        if "jelas" in first["predicate"] and "paham" in second["predicate"]:
-            return "context_dependent"
-        return "insufficient_evidence"
-    if kind == "answering":
-        if first["meaning_type"] == "pertanyaan" and first["question_target"] == "objek" and same_predicate and o2:
-            return "candidate_structure"
-        return "rejected_structure"
-    if kind == "denying":
-        if first["sentence_type"] == "pertanyaan_ya_tidak" and same_predicate and second["polarity"] == "negatif":
-            return "candidate_structure"
-        return "rejected_structure"
-    if kind == "confirming":
-        if first["sentence_type"] == "pertanyaan_ya_tidak" and same_predicate and same_object and second["polarity"] != "negatif":
-            return "candidate_structure"
-        return "rejected_structure"
-    if kind == "correcting":
-        if same_predicate and s1.intersection(s2) and o1 and o2 and not same_object:
-            return "candidate_structure"
-        return "rejected_structure"
-    if kind == "topic_continuation":
-        if o1 and s2 and o1.intersection(s2):
-            return "candidate_structure"
-        return "rejected_structure"
-    if kind == "refusing_or_denying":
-        request_like = first["sentence_type"] in {"permintaan", "perintah_langsung"}
-        if request_like and same_predicate and same_object and second["polarity"] == "negatif":
-            return "ambiguous_structure"
-        return "rejected_structure"
-    return "unknown"
-
+    return uji_relasi_tertentu(kind, first, second)
 
 def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
     kamus = muat_kamus()
@@ -145,9 +71,9 @@ def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
             "Thanks and farewells are probed with narrow prior-turn cues (bantu, pergi). The apology-context example currently remains not_parseable because its first turn is not parsed as a complete clause.",
             "Acknowledgement is probed narrowly through an explanation cue (jelas) followed by an understanding cue (paham); this is not a general pragmatic classifier.",
             "A clarification probe remains context-dependent only when the first turn is semantically partial and the second asks for a missing complement under the same predicate; ordinary questions are not automatically labeled as clarification.",
-            "This evaluator is offline and is not imported by runtime chatbot modules.",
+            "The relation classifier is shared with runtime; this evaluator only measures it on synthetic held-out pairs.",
         ],
-        "runtime_use": False,
+        "runtime_use": False,\n        "classifier_shared_with_runtime": True,
         "contains_corpus_text": False,
         "contains_response_templates": False,
     }
