@@ -11,7 +11,7 @@ class AnalyzeDialogPatternsTests(unittest.TestCase):
     def test_aggregates_shapes_and_features_without_text(self):
         rows = [
             {"candidate_group": "g1", "utterances": ["Apa kabar?", "Baik."]},
-            {"candidate_group": "g2", "utterances": ["Aku tidak tahu.", "Kenapa?"]},
+            {"candidate_group": "g2", "utterances": ["Tidak tahu.", "Kenapa?"]},
             {"candidate_group": "g1", "utterances": ["Jika gagal,", "Mereka mati."]},
         ]
         stream = io.StringIO("\n".join(json.dumps(row) for row in rows))
