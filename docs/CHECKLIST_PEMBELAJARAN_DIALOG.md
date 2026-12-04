@@ -169,6 +169,33 @@
 
 Fase D selesai hanya jika jalur akses aktual terdokumentasi, pengetahuan yang dipilih benar-benar diakses oleh runtime, metrik pemanfaatan memiliki denominator yang jelas, evaluasi percakapan baru menunjukkan kontribusi yang terukur tanpa template, abstention tetap konservatif, dan batas penyimpanan/runtime dipatuhi. Jika hanya sebagian aset yang digunakan, laporkan cakupan sebenarnya—jangan mengklaim seluruh bank dialog telah dimanfaatkan.
 
+## Fase E — Pembelajaran massal berbasis struktur semantik
+
+**Tujuan fase:** mengubah pasangan kandidat dialog menjadi pola transisi struktural yang dipelajari otomatis melalui Parser dan Semantic Interpreter, bukan sekadar menghitung penanda permukaan.
+
+- [x] E1. Bangun learner batch offline yang mengagregasi pola struktur antargiliran.
+  - Implementasi: `scripts/learn_dialog_patterns.py`; tes: `tests/test_learn_dialog_patterns.py`.
+  - Setiap giliran dianalisis melalui Parser + Semantic Interpreter; keluaran mengagregasi bentuk semantik, target pertanyaan, polaritas, peran, dan fitur kesamaan lintas giliran.
+  - Keluaran tidak menyimpan teks dialog, lemma, item leksikal, atau kalimat jawaban; tidak membuat label relasi pragmatis yang dianggap benar.
+  - Artefak dibatasi maksimal 10 MiB dan seluruh folder kerja maksimal 90 MiB. Artefak berstatus `runtime_use:false`; belum dihubungkan ke runtime.
+  - CI PR #1 sukses pada run 47379493489; seluruh langkah validasi, unit test, evaluasi relasi, dan replay Answer Tool berhasil.
+  - Batas: kode dan tes sudah lolos CI, tetapi learner belum dijalankan pada 95.043 pasangan lokal. Belum ada jumlah pola hasil belajar yang boleh diklaim.
+
+- [ ] E2. Jalankan learner pada pasangan kandidat lokal yang sudah tersedia tanpa memproses ulang korpus mentah.
+  - Gunakan `~/indo_gru_learning/dialog_pairs.jsonl` sebagai input yang sudah diekstrak.
+  - Verifikasi jumlah record, cakupan Parser/Semantic Interpreter, jumlah pola yang dipertahankan, ukuran artefak, dan tidak adanya teks/lemma dalam keluaran.
+  - Jangan menyalin file sumber atau membuat folder hasil tambahan.
+
+- [ ] E3. Uji pola yang dipelajari pada percakapan baru dan kontrol negatif.
+  - Pisahkan data evaluasi dari pola yang dipakai untuk membangun artefak.
+  - Ukur apakah pola struktural membantu keputusan lintas giliran, termasuk kapan sistem harus abstain.
+  - Metadata/pola yang berhasil dimuat belum dihitung sebagai peningkatan kualitas jawaban.
+
+- [ ] E4. Integrasikan pengetahuan hasil belajar ke runtime hanya setelah E3 menunjukkan kontribusi yang terukur.
+  - Integrasi harus menggunakan fitur/struktur semantik, bukan teks mentah atau pencocokan kalimat.
+  - Tidak boleh menambah dialog template, bank jawaban, atau kalimat respons siap pakai.
+  - Audit biaya runtime dan total ukuran keluaran tetap wajib; batas keras 100 MB tidak berubah.
+
 ## Definisi selesai
 
 Pembelajaran dialog baru dianggap menghasilkan peningkatan kemampuan jika pola relasi berhasil diekstrak dengan evidence dan status ketidakpastian, direpresentasikan secara ringkas, lulus kontrol positif/negatif, diintegrasikan tanpa template, dan terbukti meningkatkan evaluasi Joni. Pemrosesan korpus dan laporan statistik saja **belum** memenuhi definisi ini.
