@@ -261,7 +261,33 @@ Kamu: ya. aku suka nasi
 Joni: Berarti kamu suka nasi.
 ```
 
-### 4.2 Menjelaskan batas kemampuan sensoris
+### 4.2 Variasi tanggapan terhadap pernyataan konsumsi
+
+**Tanggal:** 2026-12-04
+
+Kalimat yang sama menghasilkan variasi tanggapan:
+
+```text
+Kamu: aku makan nasi
+Joni: Enak tidak?
+Kamu: aku makan nasi
+Joni: Enak tidak?
+Kamu: aku makan nasi
+Joni: Kamu suka nasi?
+```
+
+### 4.3 Mengakui preferensi pengguna secara komposisional
+
+**Tanggal:** 2026-12-04
+
+```text
+Kamu: aku suka makan nasi
+Joni: Berarti kamu suka makan nasi.
+Kamu: aku suka minum air
+Joni: Berarti kamu suka minum air.
+```
+
+### 4.4 Menjelaskan batas kemampuan sensoris
 
 **Tanggal:** 2026-12-04
 
