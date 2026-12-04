@@ -1,3 +1,4 @@
+import gzip
 import io
 import json
 import tempfile
@@ -84,6 +85,10 @@ class ExtractDialogRelationsTests(unittest.TestCase):
             report = extract_file(source, output, max_total_bytes=2 * 1024 * 1024)
             self.assertEqual(report["records_analyzed"], 1)
             self.assertLessEqual(report["folder_total_bytes"], 2 * 1024 * 1024)
+            self.assertTrue((output / "dialog_relation_candidates.jsonl.gz").is_file())
+            with gzip.open(output / "dialog_relation_candidates.jsonl.gz", "rt", encoding="utf-8") as stream:
+                candidate = json.loads(stream.readline())
+            self.assertEqual(candidate["candidate_id"], "line-1")
             self.assertFalse(json.loads((output / "dialog_relation_report.json").read_text(encoding="utf-8"))["contains_dialog_text"])
 
 
