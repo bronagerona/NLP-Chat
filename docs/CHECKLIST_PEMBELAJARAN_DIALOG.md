@@ -62,7 +62,9 @@
   - Sinyal yang diperiksa mencakup bentuk tanya, penanda afirmasi/negasi, penanda koreksi, konteks permintaan + penolakan, pertanyaan klarifikasi, serta overlap leksikal untuk hipotesis kelanjutan topik. Sinyal hanya menghasilkan kandidat; status supported tidak pernah dikeluarkan oleh extractor ini.
   - Batas ukuran: seluruh folder kerja dihitung bersama; default maksimal 90 MiB (di bawah batas keras 100 MB). Jika ruang tidak cukup, output baru dibatalkan.
   - CI sukses setelah perbaikan tokenisasi dan deteksi penolakan: [run 47342410595](https://github.com/bronagerona/NLP-Chat/actions/runs/47342410595).
-  - Batas: extractor sudah diuji dengan fixture otomatis, tetapi belum dijalankan pada seluruh 95.043 kandidat lokal. C3 akan mengukur distribusi dan ketidakpastian setelah eksekusi korpus penuh.
+  - Eksekusi penuh pada 95.043 record selesai: 0 invalid; hipotesis relasi: acknowledging 10.019, clarification_request 6.789, correcting 124, denying 6.020, refusing 127, responding 12.531, topic_continuation 8.469, unknown 55.004. Status: candidate 44.079 dan unknown 55.004.
+  - Ukuran data relasi 1.206.347 byte; total folder kerja 30.024.776 byte (sekitar 28,6 MiB), di bawah batas 100 MB. `contains_dialog_text:false`, `runtime_use:false`.
+  - Batas: seluruh label tetap hipotesis berbasis sinyal permukaan, bukan relasi semantik yang sudah tervalidasi. Diagnostik C3 perlu ditinjau dari laporan penuh.
 - [ ] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
   - Implementasi diagnostik sudah ditambahkan ke `scripts/extract_dialog_relations.py`: rasio record dengan kandidat, record unknown-only, record multi-hipotesis sebagai proksi ambiguitas, distribusi jumlah hipotesis, kekuatan bukti, dan frekuensi kode fitur. Tes diagnostik ada di `tests/test_extract_dialog_relations.py`.
   - CI untuk tes diagnostik pada run [47343655981](https://github.com/bronagerona/NLP-Chat/actions/runs/47343655981) telah melewati seluruh unit test; replay evaluasi Answer Tool masih berjalan saat pembaruan ini.
