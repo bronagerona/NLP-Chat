@@ -12,7 +12,7 @@ _ACTION_TO_CONTENT = {
     "realisasikan_fragmen_semantik": "fragmen_semantik",
     "realisasikan_pertanyaan_penilaian": "konsep_penilaian",
     "realisasikan_pertanyaan_preferensi": "frame_preferensi",
-    "ajukan_pertanyaan_lanjutan": "tujuan_pertanyaan_lanjutan",
+    "ajukan_pertanyaan_lanjutan": "pertanyaan_tujuan",
     "bentuk_respons_berdasarkan_batas_pengetahuan": "batas_pengetahuan",
     "tanpa_balasan_leksikal": "fungsi_sosial",
     "klarifikasi_frame_yang_belum_lengkap": "frame_belum_lengkap",
