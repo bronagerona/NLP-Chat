@@ -5,6 +5,7 @@
   "contains_corpus_text": false,
   "contains_response_templates": false,
   "notes": [
+    "Social-response probes identify the social act but preserve the relation to the previous turn as context-dependent.",
     "All utterances are synthetic test inputs authored for parser/semantic evaluation, not copied from the source corpus.",
     "The probe outcome describes structural compatibility only; it does not certify the discourse relation.",
     "A complete parse is necessary for these probes but is not sufficient to infer speaker intent."
@@ -51,6 +52,13 @@
       "turn1": "Tolong baca buku!",
       "turn2": "Aku tidak baca buku.",
       "expected": "ambiguous_structure"
+    },
+    {
+      "case_id": "NL-SOCIAL-THANKS-01",
+      "probe": "social_response",
+      "turn1": "Aku bantu kamu.",
+      "turn2": "Terima kasih.",
+      "expected": "context_dependent"
     },
     {
       "case_id": "NL-NEG-CONTROL-01",
