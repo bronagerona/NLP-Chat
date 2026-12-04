@@ -156,3 +156,8 @@ Jika tidak ada fakta tambahan yang lolos, jawaban utama tetap digunakan. Mekanis
 ### Batas pencocokan objek dan pelengkap
 
 Pada pencarian fakta untuk pertanyaan, objek atau pelengkap yang eksplisit pada pertanyaan menjadi batas pencocokan ketika fakta juga menyimpan nilai pada slot tersebut. Jika keduanya tersedia tetapi berbeda, fakta tidak dianggap cocok. Jika fakta tidak menyimpan slot tersebut, ia masih dapat menjadi bukti umum selama batas lain cocok; sistem tidak menganggap slot yang tidak tercatat sebagai nilai yang diketahui.
+
+
+### Komposisi jawaban positif persona
+
+Pada pertanyaan yang ditujukan kepada Joni dan memiliki jawaban faktual positif, Answer Tool dapat menggabungkan beberapa fakta persona yang memiliki keterkaitan topik dengan pertanyaan. Semua fakta diubah menjadi frame semantik, sudut pandang subjek dipetakan ke orang pertama, dan setiap frame membawa bukti tersendiri. Komposisi hanya digunakan jika fakta yang menjadi dasar jawaban langsung termasuk dalam kumpulan fakta terkait dan terdapat lebih dari satu fakta yang lolos. Jika syarat ini tidak terpenuhi, jalur jawaban faktual sebelumnya dipertahankan.
