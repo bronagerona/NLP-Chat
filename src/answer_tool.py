@@ -1062,6 +1062,49 @@ def _kunci_fakta_persona(frame):
     return identitas, str(polaritas).casefold()
 
 
+
+def _fakta_persona_relevan(makna, snapshot, persona):
+    """Kumpulkan fakta persona bertopik sama tanpa menerima konflik isi."""
+    nama_persona = (
+        str(persona.get("nama", "")).casefold()
+        if isinstance(persona, Mapping) else ""
+    )
+    topik = _topik_frame(makna)
+    facts = snapshot.get("available_facts", [])
+    if not nama_persona or not topik or not isinstance(facts, list):
+        return []
+
+    fakta_terkait = []
+    for fact in facts:
+        if not isinstance(fact, Mapping):
+            continue
+        provenance = fact.get("provenance")
+        proposition = _fact_proposition(fact)
+        if not isinstance(provenance, Mapping) or not isinstance(proposition, Mapping):
+            continue
+        if provenance.get("source") in {"klaim_pembicara", "conversation"}:
+            continue
+        subject = proposition.get("subject", proposition.get("pelaku"))
+        identitas = str(provenance.get("entity_id", "")).casefold()
+        nama_subjek = set(_terms(subject))
+        if nama_persona != identitas and nama_persona not in nama_subjek:
+            continue
+        frame = _frame_dari_proposisi_fakta(proposition)
+        if frame is None or not topik.intersection(_topik_frame(frame)):
+            continue
+        fakta_terkait.append((fact, frame))
+
+    unik = {}
+    for fact, frame in fakta_terkait:
+        key, polarity = _kunci_fakta_persona(frame)
+        if key in unik:
+            if unik[key][2] != polarity:
+                return []
+            continue
+        unik[key] = (fact, frame, polarity)
+    return [(item[0], item[1]) for item in unik.values()]
+
+
 def _tujuan_percakapan(makna, intent):
     """Petakan fungsi giliran ke tujuan percakapan, bukan ke kalimat template."""
     if intent == "sapaan":
