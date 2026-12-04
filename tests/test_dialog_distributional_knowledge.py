@@ -47,10 +47,10 @@ class DistributionalLearnerTests(unittest.TestCase):
     def test_reader_scores_only_existing_hashed_associations(self):
         pair = ":".join(sorted((token_id("makan"), token_id("nasi"))))
         knowledge = {
-            "cross_turn": [{"token_pair": pair, "support": 7}]
+            "within_turn": [{"token_pair": pair, "support": 7}]
         }
         self.assertEqual(
-            association_support(["makan"], ["nasi"], knowledge), 7
+            association_support(["makan"], ["nasi"], knowledge, relation="within_turn"), 7
         )
         self.assertEqual(
             association_support(["tidur"], ["kantor"], knowledge), 0
