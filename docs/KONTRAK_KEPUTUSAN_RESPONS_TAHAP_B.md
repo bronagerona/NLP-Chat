@@ -161,3 +161,8 @@ Pada pencarian fakta untuk pertanyaan, objek atau pelengkap yang eksplisit pada 
 ### Komposisi jawaban positif persona
 
 Pada pertanyaan yang ditujukan kepada Joni dan memiliki jawaban faktual positif, Answer Tool dapat menggabungkan beberapa fakta persona yang memiliki keterkaitan topik dengan pertanyaan. Semua fakta diubah menjadi frame semantik, sudut pandang subjek dipetakan ke orang pertama, dan setiap frame membawa bukti tersendiri. Komposisi hanya digunakan jika fakta yang menjadi dasar jawaban langsung termasuk dalam kumpulan fakta terkait dan terdapat lebih dari satu fakta yang lolos. Jika syarat ini tidak terpenuhi, jalur jawaban faktual sebelumnya dipertahankan.
+
+
+### Keterkaitan fakta berdasarkan peran semantik
+
+Pemilihan fakta persona terkait tidak lagi memakai irisan token bebas. Keterkaitan diperiksa melalui kecocokan predikat dengan predikat, objek dengan objek, pelengkap dengan pelengkap, atau relasi modal ketika tindakan pada pelengkap menjadi predikat pada fakta terpisah. Keterangan juga harus cocok pada jenis dan nilainya. Kecocokan objek/pelengkap tetap dipertahankan karena merupakan relasi semantik yang sah; kata yang sama tetapi berpindah ke peran yang tidak berhubungan tidak cukup. Aturan yang sama berlaku ketika Joni menanggapi pernyataan pengguna maupun ketika menjawab pertanyaan tentang dirinya.
