@@ -53,6 +53,63 @@ def pair_similarity(left: str, right: str) -> tuple[bool, bool, float]:
     return False, ratio >= 0.88 and same_scale, ratio
 
 
+def _has_question_mark(text: str) -> bool:
+    return bool(re.search(r"[?？]\\s*$", text))
+
+
+SOCIAL_CUES = (
+    "hai",
+    "halo",
+    "hallo",
+    "selamat pagi",
+    "selamat siang",
+    "selamat sore",
+    "selamat malam",
+    "selamat natal",
+    "terima kasih",
+    "sama sama",
+    "senang bertemu",
+    "sampai jumpa",
+    "selamat tinggal",
+    "bersulang",
+)
+
+
+def _has_social_cue(text: str) -> bool:
+    normalized = " ".join(WORD_RE.findall(text.casefold()))
+    return any(
+        re.search(rf"(?<!\\w){re.escape(cue)}(?!\\w)", normalized)
+        for cue in SOCIAL_CUES
+    )
+
+
+def _is_perspective_shift(left: str, right: str) -> bool:
+    left_words = WORD_RE.findall(left.casefold())
+    right_words = WORD_RE.findall(right.casefold())
+    replacements = {"kau": "aku", "kamu": "aku", "aku": "kau"}
+    swapped_left = [replacements.get(word, word) for word in left_words]
+    swapped_right = [replacements.get(word, word) for word in right_words]
+    return swapped_left == right_words or swapped_right == left_words
+
+
+def relation_candidates(
+    left: str, right: str, exact: bool, near: bool
+) -> list[str]:
+    candidates: list[str] = []
+    question_echo = _has_question_mark(right) and (exact or near)
+    if question_echo:
+        candidates.append("confirmation_candidate")
+    if not exact and _has_social_cue(left) and _has_social_cue(right):
+        candidates.append("social_exchange_candidate")
+    if near and _is_perspective_shift(left, right):
+        candidates.append("perspective_shift_candidate")
+    if exact and not question_echo:
+        candidates.append("literal_repeat_candidate")
+    if near and not candidates:
+        candidates.append("unclassified_similarity_candidate")
+    return candidates
+
+
 def _fragment_like(text: str) -> bool:
     stripped = text.strip()
     return (
@@ -83,6 +140,7 @@ def audit_candidates(
     total = 0
     exact_internal = 0
     near_internal = 0
+    relation_counts: Counter[str] = Counter()
 
     with source.open("r", encoding="utf-8") as input_stream, flags_path.open(
         "w", encoding="utf-8"
@@ -113,6 +171,8 @@ def audit_candidates(
             ordered_pairs[(normalize(left), normalize(right))] += 1
 
             exact, near, similarity = pair_similarity(left, right)
+            relations = relation_candidates(left, right, exact, near)
+            relation_counts.update(relations)
             flags: list[str] = []
             if left_words <= short_word_limit or right_words <= short_word_limit:
                 flags.append("very_short_turn")
@@ -138,6 +198,7 @@ def audit_candidates(
                             "left_word_count": left_words,
                             "right_word_count": right_words,
                             "character_similarity": round(similarity, 4),
+                            "relation_candidates": relations,
                         },
                         ensure_ascii=False,
                     )
@@ -160,11 +221,13 @@ def audit_candidates(
         "left_turn_word_count_distribution": dict(left_lengths),
         "right_turn_word_count_distribution": dict(right_lengths),
         "review_flag_counts": dict(flag_counts),
+        "relation_candidate_counts": dict(relation_counts),
         "thresholds": {
             "very_short_turn_at_most_words": short_word_limit,
             "very_long_turn_over_words": long_word_limit,
             "near_identical_character_similarity": 0.88,
             "near_identical_word_count_difference_at_most": 1,
+            "relation_labels_are_heuristic": True,
         },
         "outputs": {
             "review_flags": str(flags_path),
