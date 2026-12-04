@@ -2,8 +2,6 @@
 
 from collections.abc import Mapping
 from copy import deepcopy
-import math
-import random
 
 
 _TARGET_RELATION = {
@@ -20,147 +18,6 @@ _TARGET_RELATION = {
     "jumlah": "jumlah",
     "predikat": "predikat",
 }
-
-
-# Matriks relevansi: menilai arah respons, bukan memilih kalimat siap pakai.
-_DIMENSI_MATRIKS = (
-    "kesesuaian_ujaran",
-    "dukungan_fakta",
-    "kesinambungan_topik",
-    "tujuan_giliran",
-    "kecocokan_konteks",
-)
-_BOBOT_MATRIKS_DEFAULT = {
-    "kesesuaian_ujaran": 0.30,
-    "dukungan_fakta": 0.30,
-    "kesinambungan_topik": 0.15,
-    "tujuan_giliran": 0.15,
-    "kecocokan_konteks": 0.10,
-}
-
-
-def _bobot_matriks(bobot=None):
-    if bobot is None:
-        return dict(_BOBOT_MATRIKS_DEFAULT)
-    if not isinstance(bobot, Mapping):
-        raise TypeError("Bobot matriks harus berupa mapping.")
-    if set(bobot) - set(_DIMENSI_MATRIKS):
-        raise ValueError("Dimensi bobot matriks tidak dikenal.")
-    hasil = dict(_BOBOT_MATRIKS_DEFAULT)
-    hasil.update(bobot)
-    for nilai in hasil.values():
-        if isinstance(nilai, bool) or not isinstance(nilai, (int, float)):
-            raise TypeError("Setiap bobot matriks harus berupa angka.")
-        if not math.isfinite(nilai) or nilai < 0:
-            raise ValueError("Bobot matriks harus terbatas dan tidak negatif.")
-    if sum(hasil.values()) <= 0:
-        raise ValueError("Jumlah bobot matriks harus lebih besar dari nol.")
-    return hasil
-
-
-def nilai_matriks_relevansi(kandidat, bobot=None):
-    """Nilai satu arah respons; tidak membuat isi atau fakta baru."""
-    if not isinstance(kandidat, Mapping):
-        raise TypeError("Kandidat respons harus berupa mapping.")
-    arah = kandidat.get("arah")
-    if not isinstance(arah, str) or not arah.strip():
-        raise ValueError("Kandidat harus memiliki arah respons yang jelas.")
-    dimensi = kandidat.get("dimensi")
-    if not isinstance(dimensi, Mapping):
-        raise TypeError("Dimensi kandidat harus berupa mapping.")
-    if set(dimensi) != set(_DIMENSI_MATRIKS):
-        raise ValueError("Kandidat harus menyediakan tepat lima dimensi matriks.")
-
-    nilai_dimensi = {}
-    for nama in _DIMENSI_MATRIKS:
-        nilai = dimensi[nama]
-        if isinstance(nilai, bool) or not isinstance(nilai, (int, float)):
-            raise TypeError("Skor setiap dimensi harus berupa angka.")
-        if not math.isfinite(nilai) or not 0 <= nilai <= 1:
-            raise ValueError("Skor dimensi harus berada pada rentang 0 sampai 1.")
-        nilai_dimensi[nama] = float(nilai)
-
-    bobot_aktif = _bobot_matriks(bobot)
-    total_bobot = sum(bobot_aktif.values())
-    skor = sum(
-        nilai_dimensi[nama] * bobot_aktif[nama]
-        for nama in _DIMENSI_MATRIKS
-    ) / total_bobot
-
-    pelanggaran = kandidat.get("pelanggaran", [])
-    if not isinstance(pelanggaran, list):
-        raise TypeError("Pelanggaran kandidat harus berupa list.")
-    layak = kandidat.get("layak")
-    if not isinstance(layak, bool):
-        raise ValueError("Status kelayakan kandidat harus berupa boolean.")
-    alasan = []
-    if not layak:
-        alasan.append("Kandidat tidak lolos pemeriksaan kelayakan.")
-    if pelanggaran:
-        alasan.extend(str(item) for item in pelanggaran)
-
-    return {
-        "arah": arah,
-        "skor": skor,
-        "rincian": {
-            nama: {
-                "nilai": nilai_dimensi[nama],
-                "bobot": bobot_aktif[nama],
-                "kontribusi": nilai_dimensi[nama] * bobot_aktif[nama] / total_bobot,
-            }
-            for nama in _DIMENSI_MATRIKS
-        },
-        "layak": layak and not pelanggaran,
-        "alasan_penolakan": alasan,
-    }
-
-
-def pilih_arah_respons(
-    kandidat, mode="deterministik", seed=None, bobot=None, ambang=0.5
-):
-    """Pilih hanya kandidat yang lolos batas keras dan ambang relevansi."""
-    if not isinstance(kandidat, list):
-        raise TypeError("Daftar kandidat respons harus berupa list.")
-    if mode not in {"deterministik", "probabilistik"}:
-        raise ValueError("Mode pemilihan harus deterministik atau probabilistik.")
-    if seed is not None and type(seed) is not int:
-        raise TypeError("Seed harus berupa integer atau None.")
-    if isinstance(ambang, bool) or not isinstance(ambang, (int, float)):
-        raise TypeError("Ambang relevansi harus berupa angka.")
-    if not math.isfinite(ambang) or not 0 <= ambang <= 1:
-        raise ValueError("Ambang relevansi harus berada pada rentang 0 sampai 1.")
-
-    penilaian, lolos = [], []
-    for indeks, item in enumerate(kandidat):
-        hasil = nilai_matriks_relevansi(item, bobot=bobot)
-        penilaian.append({"indeks": indeks, **hasil})
-        if hasil["layak"] and hasil["skor"] >= ambang:
-            lolos.append((indeks, item, hasil["skor"]))
-
-    if not lolos:
-        return {
-            "status": "tidak_ada_kandidat_layak",
-            "kandidat": None,
-            "skor": None,
-            "penilaian": penilaian,
-            "mode": mode,
-        }
-
-    if mode == "deterministik":
-        indeks, terpilih, skor = max(lolos, key=lambda item: item[2])
-    else:
-        indeks, terpilih, skor = random.Random(seed).choices(
-            lolos, weights=[item[2] for item in lolos], k=1
-        )[0]
-    return {
-        "status": "terpilih",
-        "kandidat": deepcopy(terpilih),
-        "indeks": indeks,
-        "skor": skor,
-        "penilaian": penilaian,
-        "mode": mode,
-    }
-
 
 
 def _terms(value):
@@ -973,21 +830,6 @@ def _frame_dari_proposisi_fakta(proposition):
     }
 
 
-def _skor_kesinambungan_topik(makna, topik_aktif, ada_konteks=False):
-    """Nilai kesinambungan berdasarkan predikat aktif yang tersimpan Dialog Manager."""
-    if not isinstance(topik_aktif, list) or not topik_aktif:
-        return 0.6 if ada_konteks else 0.5
-    predikat_sekarang = set(_predicate_terms(
-        makna.get("predikat") if isinstance(makna, Mapping) else None
-    ))
-    topik_lama = {str(item).casefold() for item in topik_aktif}
-    if not predikat_sekarang:
-        return 0.6
-    if predikat_sekarang.intersection(topik_lama):
-        return 1.0
-    return 0.25
-
-
 def _topik_frame(frame):
     """Ambil unsur topik semantik tanpa memasukkan subjek/peserta."""
     if not isinstance(frame, Mapping):
@@ -1069,7 +911,7 @@ def _tujuan_percakapan(makna, intent):
 
 
 def _beri_tujuan_kandidat(kandidat, tujuan):
-    """Anotasi peran kandidat dan nilai kecocokannya dengan tujuan giliran."""
+    """Anotasi tujuan percakapan dan peran yang dijalankan tiap kandidat."""
     for item in kandidat:
         aksi = item.get("aksi")
         if aksi == "realisasikan_proposisi":
@@ -1099,28 +941,43 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
         else:
             peran = "meminta_klarifikasi"
 
-        kecocokan = {
-            "memenuhi_kebutuhan_informasi": {
-                "menjawab_informasi": 1.0,
-                "memberi_informasi_kontekstual": 0.75,
-                "meminta_klarifikasi_atau_abstain": 0.95,
-            },
-            "menanggapi_pernyataan": {
-                "berbagi_fakta_persona": 1.0,
-                "menanggapi_pernyataan": 0.55,
-            },
-            "menanggapi_permintaan": {"menanggapi_perintah": 0.85},
-            "menanggapi_larangan": {"menanggapi_perintah": 0.85},
-            "menanggapi_perintah": {"menanggapi_perintah": 0.85},
-            "mengakui_fungsi_sosial": {"mengakui_fungsi_sosial": 1.0},
-            "membuka_interaksi": {"mengakui_fungsi_sosial": 1.0},
-        }
         item["tujuan_percakapan"] = tujuan
         item["peran_kandidat"] = peran
-        item["dimensi"]["tujuan_giliran"] = kecocokan.get(
-            tujuan, {}
-        ).get(peran, 0.5)
     return kandidat
+
+
+def _pilih_rencana_respons(kandidat):
+    """Pilih rencana di Answer Tool berdasarkan tujuan dan peran kandidat."""
+    if not isinstance(kandidat, list) or not kandidat:
+        return None
+
+    prioritas = {
+        "memenuhi_kebutuhan_informasi": {
+            "menjawab_informasi": 0,
+            "memberi_informasi_kontekstual": 1,
+            "meminta_klarifikasi_atau_abstain": 2,
+        },
+        "menanggapi_pernyataan": {
+            "berbagi_fakta_persona": 0,
+            "menanggapi_pernyataan": 1,
+        },
+        "menanggapi_permintaan": {"menanggapi_perintah": 0},
+        "menanggapi_larangan": {"menanggapi_perintah": 0},
+        "menanggapi_perintah": {"menanggapi_perintah": 0},
+        "mengakui_fungsi_sosial": {"mengakui_fungsi_sosial": 0},
+        "membuka_interaksi": {"mengakui_fungsi_sosial": 0},
+    }
+    urutan = []
+    for indeks, item in enumerate(kandidat):
+        if not isinstance(item, Mapping):
+            continue
+        tujuan = item.get("tujuan_percakapan")
+        peran = item.get("peran_kandidat")
+        nilai = prioritas.get(tujuan, {}).get(peran, 50)
+        urutan.append((nilai, indeks, item))
+    if not urutan:
+        return None
+    return deepcopy(min(urutan, key=lambda item: (item[0], item[1]))[2])
 
 
 def _buat_kandidat_respons(
@@ -1137,180 +994,28 @@ def _buat_kandidat_respons(
         else "tidak_tersedia"
     )
     intent = hasil_intent.get("intent") if isinstance(hasil_intent, Mapping) else None
-    konteks = snapshot.get("dialog_context")
-    topik = (
-        konteks.get("topik_aktif") or konteks.get("topik")
-        if isinstance(konteks, Mapping) else None
-    )
-    ada_konteks = bool(topik or snapshot.get("available_facts"))
     persona = snapshot.get("persona")
     tujuan = _tujuan_percakapan(makna, intent)
-    dimensi_dasar = {
-        "kesesuaian_ujaran": 0.9,
-        "dukungan_fakta": 0.9 if status_semantik == "lengkap" else 0.6,
-        "kesinambungan_topik": _skor_kesinambungan_topik(
-            makna, topik, ada_konteks=ada_konteks
-        ),
-        "tujuan_giliran": 0.9,
-        "kecocokan_konteks": 0.9 if isinstance(persona, Mapping) else 0.7,
-    }
-
     if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
         if isinstance(hasil_jawaban, Mapping) and hasil_jawaban.get("status") == "jawaban_lengkap":
-            dimensi = dict(dimensi_dasar)
-            dimensi.update({"kesesuaian_ujaran": 1.0, "dukungan_fakta": 1.0})
-            kandidat = [{
-                "arah": "jawab_dengan_fakta",
-                "aksi": "realisasikan_proposisi",
-                "isi": deepcopy(hasil_jawaban.get("proposition")),
-                "bukti": deepcopy(hasil_jawaban.get("evidence", [])),
-                "persona": deepcopy(persona),
-                "layak": True,
-                "pelanggaran": [],
-                "dimensi": dimensi,
-            }]
-            # Arah kedua hanya dibuat jika bukti jawaban juga memuat proposisi
-            # lengkap yang dapat disampaikan sebagai pernyataan kontekstual.
-            evidence_ids = {
-                item.get("fact_id")
-                for item in hasil_jawaban.get("evidence", [])
-                if isinstance(item, Mapping) and item.get("fact_id")
-            }
-            facts = snapshot.get("available_facts", [])
-            if isinstance(facts, list):
-                for fact in facts:
-                    if not isinstance(fact, Mapping) or fact.get("fact_id") not in evidence_ids:
-                        continue
-                    frame_kontekstual = _frame_dari_proposisi_fakta(
-                        _fact_proposition(fact)
-                    )
-                    if frame_kontekstual is None:
-                        continue
-                    dimensi_kontekstual = dict(dimensi_dasar)
-                    dimensi_kontekstual.update({
-                        "kesesuaian_ujaran": 0.85,
-                        "dukungan_fakta": 1.0,
-                        "kesinambungan_topik": 0.95,
-                        "tujuan_giliran": 0.7,
-                    })
                     kandidat.append({
                         "arah": "jawab_dengan_proposisi_kontekstual",
                         "aksi": "realisasikan_proposisi_kontekstual",
                         "isi": deepcopy(frame_kontekstual),
                         "bukti": [_evidence(fact)],
                         "persona": deepcopy(persona),
-                        "layak": True,
-                        "pelanggaran": [],
-                        "dimensi": dimensi_kontekstual,
                     })
                     break
             return _beri_tujuan_kandidat(kandidat, tujuan)
-        dimensi = dict(dimensi_dasar)
-        dimensi.update({
-            "kesesuaian_ujaran": 1.0,
-            "dukungan_fakta": 1.0 if hasil_jawaban and hasil_jawaban.get("status") in {
-                "informasi_tidak_tersedia", "perlu_klarifikasi"
-            } else 0.7,
-            "tujuan_giliran": 0.95,
-        })
         return _beri_tujuan_kandidat([{
             "arah": "klarifikasi_atau_abstain",
             "aksi": "bentuk_respons_berdasarkan_batas_pengetahuan",
             "isi": deepcopy(makna),
             "status_jawaban": hasil_jawaban.get("status") if isinstance(hasil_jawaban, Mapping) else None,
             "persona": deepcopy(persona),
-            "layak": True,
-            "pelanggaran": [],
-            "dimensi": dimensi,
         }], tujuan)
 
     if intent == "fragmen_sosial":
-        dimensi = dict(dimensi_dasar)
-        dimensi.update({"kesesuaian_ujaran": 1.0, "tujuan_giliran": 0.8})
-        return _beri_tujuan_kandidat([{
-            "arah": "akui_fungsi_sosial",
-            "aksi": "tanpa_balasan_leksikal",
-            "isi": deepcopy(makna),
-            "persona": deepcopy(persona),
-            "layak": True,
-            "pelanggaran": [],
-            "dimensi": dimensi,
-        }], tujuan)
-
-    if isinstance(makna, Mapping) and status_semantik == "lengkap":
-        dimensi = dict(dimensi_dasar)
-        dimensi.update({"kesesuaian_ujaran": 1.0, "dukungan_fakta": 0.9})
-        kandidat = [{
-            "arah": "tanggapi_berdasarkan_makna",
-            "aksi": "realisasikan_frame_semantik",
-            "isi": deepcopy(makna),
-            "persona": deepcopy(persona),
-            "layak": True,
-            "pelanggaran": [],
-            "dimensi": dimensi,
-        }]
-        # Pernyataan dapat ditanggapi dengan fakta persona hanya bila fakta
-        # eksternal secara eksplisit menunjuk Joni dan berbagi unsur topik
-        # pada predikat, objek, pelengkap, atau keterangan.
-        if makna.get("jenis") == "pernyataan" and isinstance(persona, Mapping):
-            nama_persona = str(persona.get("nama", "")).casefold()
-            topik_pengguna = _topik_frame(makna)
-            fakta_persona = []
-            facts = snapshot.get("available_facts", [])
-            if nama_persona and topik_pengguna and isinstance(facts, list):
-                for fact in facts:
-                    if not isinstance(fact, Mapping):
-                        continue
-                    provenance = fact.get("provenance")
-                    proposition = _fact_proposition(fact)
-                    if not isinstance(provenance, Mapping) or not isinstance(proposition, Mapping):
-                        continue
-                    sumber = provenance.get("source")
-                    subjek = proposition.get("subject", proposition.get("pelaku"))
-                    identitas = str(provenance.get("entity_id", "")).casefold()
-                    nama_subjek = set(_terms(subjek))
-                    if sumber in {"klaim_pembicara", "conversation"}:
-                        continue
-                    if nama_persona != identitas and nama_persona not in nama_subjek:
-                        continue
-                    frame_persona = _frame_dari_proposisi_fakta(proposition)
-                    if frame_persona is None:
-                        continue
-                    # Fakta persona dapat menanggapi pernyataan melalui
-                    # kesamaan topik pada predikat, objek, pelengkap, atau
-                    # keterangan; subjek tidak pernah menjadi dasar kecocokan.
-                    if not _topik_frame(makna).intersection(
-                        _topik_frame(frame_persona)
-                    ):
-                        continue
-                    fakta_persona.append((fact, frame_persona))
-            # Deduplikasi fakta yang sama dan tolak seluruh kelompok bila
-            # proposisi dengan subjek/predikat/argumen sama memiliki polaritas
-            # yang bertentangan. Fakta berbeda yang saling melengkapi dapat
-            # disampaikan sebagai beberapa kalimat mandiri.
-            fakta_unik = {}
-            konflik_persona = False
-            for fact, frame_persona in fakta_persona:
-                kunci, polaritas = _kunci_fakta_persona(frame_persona)
-                if kunci in fakta_unik:
-                    polaritas_lama = fakta_unik[kunci][2]
-                    if polaritas_lama != polaritas:
-                        konflik_persona = True
-                        break
-                    continue
-                fakta_unik[kunci] = (fact, frame_persona, polaritas)
-
-            if fakta_unik and not konflik_persona:
-                kumpulan = list(fakta_unik.values())
-                beberapa = len(kumpulan) > 1
-                dimensi_persona = dict(dimensi_dasar)
-                dimensi_persona.update({
-                    "kesesuaian_ujaran": 0.95,
-                    "dukungan_fakta": 1.0,
-                    "kesinambungan_topik": 1.0,
-                    "tujuan_giliran": 1.0,
-                    "kecocokan_konteks": 1.0,
-                })
                 kandidat.append({
                     "arah": (
                         "berbagi_beberapa_fakta_persona_terkait"
@@ -1326,22 +1031,14 @@ def _buat_kandidat_respons(
                     ),
                     "bukti": [_evidence(item[0]) for item in kumpulan],
                     "persona": deepcopy(persona),
-                    "layak": True,
-                    "pelanggaran": [],
-                    "dimensi": dimensi_persona,
                 })
         return _beri_tujuan_kandidat(kandidat, tujuan)
 
-    dimensi = dict(dimensi_dasar)
-    dimensi.update({"kesesuaian_ujaran": 0.8, "tujuan_giliran": 0.85})
     return _beri_tujuan_kandidat([{
         "arah": "minta_klarifikasi",
         "aksi": "klarifikasi_frame_yang_belum_lengkap",
         "isi": deepcopy(makna),
         "persona": deepcopy(persona),
-        "layak": True,
-        "pelanggaran": [],
-        "dimensi": dimensi,
     }], tujuan)
 
 
@@ -1412,8 +1109,7 @@ def hasilkan_respons(
     kandidat = _buat_kandidat_respons(
         snapshot, hasil_intent, hasil_semantik, hasil_dialog, jawaban
     )
-    pemilihan = pilih_arah_respons(kandidat, mode="deterministik", ambang=0.5)
-    terpilih = pemilihan.get("kandidat")
+    terpilih = _pilih_rencana_respons(kandidat)
 
     respons = _realisasikan_rencana_respons(
         terpilih, jawaban, hasil_intent, hasil_semantik, hasil_dialog,
@@ -1427,10 +1123,8 @@ def hasilkan_respons(
         "peran_kandidat": (
             terpilih.get("peran_kandidat") if terpilih else None
         ),
-        "status": pemilihan["status"],
+        "status": "terpilih" if terpilih else "tidak_ada_kandidat",
         "arah": terpilih.get("arah") if terpilih else None,
-        "skor": pemilihan.get("skor"),
-        "penilaian": pemilihan["penilaian"],
-        "mode": pemilihan["mode"],
+        "jumlah_kandidat": len(kandidat),
     }
     return respons
