@@ -5,7 +5,8 @@
   "contains_corpus_text": false,
   "contains_response_templates": false,
   "notes": [
-    "Social-response probes identify the social act but preserve the relation to the previous turn as context-dependent.",
+    "A thank-you is context-dependent only after a parsed help action; an unrelated prior statement is insufficient evidence.",
+    "Acknowledgement is probed narrowly with an explanation cue followed by an understanding cue; this does not generalize to all acknowledgements.",
     "Clarification probes require an unresolved partial frame plus a follow-up question targeting a missing complement under the same predicate; otherwise evidence remains insufficient.",
     "All utterances are synthetic test inputs authored for parser/semantic evaluation, not copied from the source corpus.",
     "The probe outcome describes structural compatibility only; it does not certify the discourse relation.",
@@ -60,6 +61,27 @@
       "turn1": "Aku bantu kamu.",
       "turn2": "Terima kasih.",
       "expected": "context_dependent"
+    },
+    {
+      "case_id": "NL-SOCIAL-THANKS-UNRELATED-01",
+      "probe": "social_response",
+      "turn1": "Aku tidur di rumah.",
+      "turn2": "Terima kasih.",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "NL-ACK-EXPLANATION-01",
+      "probe": "acknowledging",
+      "turn1": "Aku menjelaskan buku.",
+      "turn2": "Aku paham.",
+      "expected": "context_dependent"
+    },
+    {
+      "case_id": "NL-ACK-UNRELATED-01",
+      "probe": "acknowledging",
+      "turn1": "Aku tidur.",
+      "turn2": "Aku paham.",
+      "expected": "insufficient_evidence"
     },
     {
       "case_id": "NL-CLARIFY-MISSING-COMPLEMENT-01",
