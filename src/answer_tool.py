@@ -1252,6 +1252,14 @@ def _buat_kandidat_respons(
             "persona": deepcopy(persona),
         }], tujuan)
 
+    if intent == "fragmen_tujuan" and isinstance(makna, Mapping):
+        return _beri_tujuan_kandidat([{
+            "arah": "menjawab_dengan_fragmen_tujuan",
+            "aksi": "realisasikan_fragmen_semantik",
+            "isi": deepcopy(makna),
+            "persona": deepcopy(persona),
+        }], "menjawab_pertanyaan_tujuan")
+
     if intent == "fragmen_sosial":
         return _beri_tujuan_kandidat([{
             "arah": "akui_fungsi_sosial",
