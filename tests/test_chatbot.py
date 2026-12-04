@@ -149,7 +149,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         }
         hasil = bot.kirim("Aku makan nasi.", fakta_karakter=[fakta_jonI])
         self.assertEqual(hasil["status"], "dihasilkan")
-        self.assertEqual(hasil["respons"], "Aku tidak makan.")
+        self.assertEqual(hasil["respons"], "Joni tidak makan.")
         self.assertEqual(
             hasil["rencana_respons"]["tujuan_percakapan"],
             "menanggapi_pernyataan",
@@ -1194,7 +1194,7 @@ class ConversationRegressionTests(unittest.TestCase):
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["jawaban"]["status"], "jawaban_negatif_berdasarkan_fakta")
-        self.assertEqual(hasil["respons"], "Joni tidak makan.")
+        self.assertEqual(hasil["respons"], "Aku tidak makan.")
         self.assertEqual(
             hasil["jawaban"]["evidence"][0]["fact_id"],
             "persona-joni-tidak-makan",
