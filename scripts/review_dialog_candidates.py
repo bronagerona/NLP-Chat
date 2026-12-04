@@ -16,6 +16,7 @@ RELATION_LABELS = (
     "confirmation_candidate",
     "perspective_shift_candidate",
     "unclassified_similarity_candidate",
+    "social_exchange_candidate",
 )
 
 
@@ -126,7 +127,7 @@ def build_review_report(
         lines.append("Tidak ditemukan kandidat untuk kategori yang dipilih.")
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     counts["dialog_entries_written"] = total_written
-    counts["audit_rows_without_matching_pair"] = len(set(flags_by_line) - found)
+    counts["audit_rows_without_relation_candidate"] = len(set(flags_by_line) - found)
     return counts
 
 
