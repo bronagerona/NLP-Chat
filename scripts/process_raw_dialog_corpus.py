@@ -75,11 +75,14 @@ def process_corpus(
     output_dir: Path,
     limit: int | None = None,
     start_line: int = 1,
+    max_data_bytes: int = 90 * 1024 * 1024,
 ) -> dict[str, int | str | bool]:
     if limit is not None and limit < 1:
         raise ValueError("limit harus lebih besar dari nol.")
     if start_line < 1:
         raise ValueError("start_line harus minimal 1.")
+    if not 1 <= max_data_bytes <= 90 * 1024 * 1024:
+        raise ValueError("Batas data harus antara 1 dan 90 MiB.")
 
     output_dir.mkdir(parents=True, exist_ok=True)
     pairs_path = output_dir / "dialog_pairs.jsonl"
@@ -97,6 +100,9 @@ def process_corpus(
         "tab_lines": 0,
         "other_slash_lines": 0,
         "limit_reached": False,
+        "output_limit_reached": False,
+        "output_data_bytes": 0,
+        "max_data_bytes": max_data_bytes,
         "runtime_use": False,
     }
     group_counts: dict[str, int] = {}
@@ -139,9 +145,16 @@ def process_corpus(
                         "speaker_assignment": None,
                         "utterances": [left, right],
                         **classification,
-                        "source_text": line,
                     }
-                    pairs_stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    encoded_record = (
+                        json.dumps(record, ensure_ascii=False) + "\n"
+                    ).encode("utf-8")
+                    next_size = int(stats["output_data_bytes"]) + len(encoded_record)
+                    if next_size > max_data_bytes:
+                        stats["output_limit_reached"] = True
+                        break
+                    pairs_stream.write(encoded_record.decode("utf-8"))
+                    stats["output_data_bytes"] = next_size
                     stats["pair_candidates"] += 1
                 else:
                     stats["other_slash_lines"] += 1
@@ -151,7 +164,7 @@ def process_corpus(
                 stats["other_slash_lines"] += 1
 
     report = {
-        "report_version": "1.1",
+        "report_version": "1.2",
         "purpose": "offline_raw_corpus_inspection",
         **stats,
         "candidate_group_counts": group_counts,
@@ -169,12 +182,28 @@ def process_corpus(
             "Label klasifikasi adalah heuristik permukaan dan wajib diverifikasi.",
             "Baris lain tetap berada di korpus sumber dan tidak disalin atau dibuang.",
             "Hasil ini tidak boleh digunakan sebagai bank jawaban runtime.",
+            "source_text tidak disalin ulang agar ukuran keluaran lebih hemat.",
+            "Data utama dibatasi maksimal 90 MiB; seluruh keluaran proses maksimal 100 MiB.",
         ],
     }
     report_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    total_output_bytes = pairs_path.stat().st_size + report_path.stat().st_size
+    if total_output_bytes > 100 * 1024 * 1024:
+        pairs_path.unlink(missing_ok=True)
+        report_path.unlink(missing_ok=True)
+        raise ValueError("Batas keras 100 MiB terlampaui; keluaran proses dibatalkan.")
+    report["total_output_bytes"] = total_output_bytes
+    report_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    if pairs_path.stat().st_size + report_path.stat().st_size > 100 * 1024 * 1024:
+        pairs_path.unlink(missing_ok=True)
+        report_path.unlink(missing_ok=True)
+        raise ValueError("Batas keras 100 MiB terlampaui; keluaran proses dibatalkan.")
     return report
 
 
@@ -186,13 +215,19 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path.home() / "indo_gru_processed",
-        help="Folder hasil (default: ~/indo_gru_processed).",
+        default=Path.home() / "indo_gru_learning",
+        help="Satu folder hasil lokal (default: ~/indo_gru_learning).",
     )
     parser.add_argument(
         "--limit",
         type=int,
         help="Batasi jumlah baris yang diproses.",
+    )
+    parser.add_argument(
+        "--max-data-mb",
+        type=int,
+        default=90,
+        help="Batas data utama dalam MiB (1-90; default: 90).",
     )
     parser.add_argument(
         "--start-line",
@@ -207,7 +242,8 @@ def main() -> int:
 
     try:
         report = process_corpus(
-            args.source, args.output_dir, args.limit, args.start_line
+            args.source, args.output_dir, args.limit, args.start_line,
+            args.max_data_mb * 1024 * 1024
         )
     except (OSError, UnicodeError, ValueError) as error:
         print(f"GAGAL: {error}")
@@ -222,6 +258,8 @@ def main() -> int:
         "pipe_lines",
         "tab_lines",
         "blank_lines",
+        "output_data_bytes",
+        "output_limit_reached",
     ):
         print(f"{key}: {report[key]}")
     print("candidate_group_counts:")
