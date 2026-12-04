@@ -1127,8 +1127,56 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
         else:
             peran = "meminta_klarifikasi"
 
+        aksi = item.get("aksi")
+        if aksi == "realisasikan_proposisi":
+            kontribusi = "provide_requested_information"
+            dasar = "matched_fact_evidence"
+        elif aksi in {
+            "realisasikan_proposisi_kontekstual",
+            "realisasikan_beberapa_proposisi_kontekstual",
+        }:
+            kontribusi = "add_grounded_information"
+            dasar = "persona_or_context_fact_evidence"
+        elif aksi == "realisasikan_pengakuan_fakta_pengguna":
+            kontribusi = "acknowledge_understood_content"
+            dasar = "recognized_user_proposition"
+        elif aksi in {
+            "realisasikan_pertanyaan_penilaian",
+            "realisasikan_pertanyaan_preferensi",
+            "ajukan_pertanyaan_lanjutan",
+        }:
+            kontribusi = "continue_shared_topic"
+            dasar = "semantic_relation_or_goal"
+        elif aksi == "bentuk_respons_berdasarkan_batas_pengetahuan":
+            kontribusi = "handle_information_gap"
+            dasar = "missing_or_ambiguous_evidence"
+        elif aksi == "klarifikasi_frame_yang_belum_lengkap":
+            kontribusi = "request_missing_structure"
+            dasar = "incomplete_semantic_frame"
+        elif aksi == "tanpa_balasan_leksikal":
+            kontribusi = "no_lexical_contribution"
+            dasar = "social_function_without_lexical_content"
+        elif aksi == "realisasikan_alasan_batas_persona":
+            kontribusi = "explain_grounded_persona_boundary"
+            dasar = "persona_constraint_and_prior_context"
+        elif aksi == "realisasikan_fragmen_semantik":
+            kontribusi = "complete_contextual_fragment"
+            dasar = "pending_dialogue_question"
+        else:
+            kontribusi = "repeat_or_restate_input_meaning"
+            dasar = "current_semantic_frame_only"
+
         item["tujuan_percakapan"] = tujuan
         item["peran_kandidat"] = peran
+        item["contribution"] = kontribusi
+        item["decision_basis"] = {
+            "kind": dasar,
+            "evidence_ids": [
+                bukti.get("fact_id")
+                for bukti in item.get("bukti", [])
+                if isinstance(bukti, Mapping) and bukti.get("fact_id")
+            ],
+        }
     return kandidat
 
 
