@@ -21,9 +21,10 @@ DEFAULT_SOURCE = Path.home() / "indo_gru_learning" / "dialog_pairs.jsonl"
 DEFAULT_OUTPUT = Path.home() / "indo_gru_learning" / "dialog_distributional_knowledge.json"
 MAX_ARTIFACT_BYTES = 10 * 1024 * 1024
 MAX_FOLDER_BYTES = 90 * 1024 * 1024
-MAX_TOKENS_PER_TURN = 16
-MAX_PAIRS_PER_TURN = 120
-MAX_RETAINED_ASSOCIATIONS = 100_000
+MAX_TOKENS_PER_TURN = 12
+MAX_PAIRS_PER_TURN = 90
+MAX_UNIQUE_ASSOCIATIONS = 75_000
+MAX_RETAINED_ASSOCIATIONS = 50_000
 _TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
 
 
@@ -66,6 +67,19 @@ def _within_pairs(tokens: list[str]) -> set[str]:
     return pairs
 
 
+def _bounded_update(counter: Counter, pairs: set[str]) -> int:
+    """Batasi memori agregasi; pasangan baru di luar kapasitas dihitung terpisah."""
+    dropped = 0
+    for pair in pairs:
+        if pair in counter:
+            counter[pair] += 1
+        elif len(counter) < MAX_UNIQUE_ASSOCIATIONS:
+            counter[pair] = 1
+        else:
+            dropped += 1
+    return dropped
+
+
 def learn_stream(
     stream: TextIO,
     min_support: int = 3,
@@ -80,6 +94,8 @@ def learn_stream(
     within = Counter()
     cross = Counter()
     records = invalid = turns = tokens_seen = 0
+    within_dropped = cross_dropped = 0
+    unique_tokens = set()
 
     for raw in stream:
         if not raw.strip():
@@ -100,15 +116,17 @@ def learn_stream(
             records += 1
             turns += 2
             tokens_seen += len(first) + len(second)
-            within.update(_within_pairs(first))
-            within.update(_within_pairs(second))
+            unique_tokens.update(token_id(item) for item in first + second)
+            within_dropped += _bounded_update(
+                within, _within_pairs(first) | _within_pairs(second)
+            )
             # Pasangan lintas giliran hanyalah asosiasi pada batas record.
             # Bukan bukti adjacency, speaker, tanya-jawab, atau kausalitas.
             cross_pairs = {
                 _pair_key(left, right)
                 for left in first for right in second if left != right
             }
-            cross.update(cross_pairs)
+            cross_dropped += _bounded_update(cross, cross_pairs)
 
         except (json.JSONDecodeError, KeyError, TypeError, ValueError):
             invalid += 1
@@ -132,14 +150,17 @@ def learn_stream(
         "source_records_analyzed": records,
         "invalid_records": invalid,
         "turns_analyzed": turns,
-        "unique_tokens_observed": None,
+        "unique_tokens_observed": len(unique_tokens),
         "token_occurrences_observed": tokens_seen,
         "within_turn_unique_pairs": len(within),
         "cross_turn_unique_pairs": len(cross),
+        "within_turn_unique_pairs_not_tracked": within_dropped,
+        "cross_turn_unique_pairs_not_tracked": cross_dropped,
         "within_turn_retained": len(within_retained),
         "cross_turn_retained": len(cross_retained),
         "min_support": min_support,
         "max_associations_per_relation": max_associations,
+        "max_unique_pairs_tracked_per_relation": MAX_UNIQUE_ASSOCIATIONS,
         "within_turn": within_retained,
         "cross_turn": cross_retained,
         "supervision": "unsupervised_token_cooccurrence",
@@ -211,8 +232,10 @@ def main() -> int:
     print("PEMBELAJARAN DISTRIBUSIONAL SELESAI")
     for key in (
         "source_records_analyzed", "invalid_records", "turns_analyzed",
-        "token_occurrences_observed", "within_turn_unique_pairs",
-        "cross_turn_unique_pairs", "within_turn_retained",
+        "unique_tokens_observed", "token_occurrences_observed",
+        "within_turn_unique_pairs", "cross_turn_unique_pairs",
+        "within_turn_unique_pairs_not_tracked",
+        "cross_turn_unique_pairs_not_tracked", "within_turn_retained",
         "cross_turn_retained",
     ):
         print(f"{key}: {report[key]}")
