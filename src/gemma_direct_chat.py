@@ -125,7 +125,10 @@ class GemmaDirectChat:
             return 0
         prompt = (
             "Memori sebelumnya:\n"
-            + json.dumps(self.memory, ensure_ascii=False)
+            + json.dumps({
+                "facts": self.memory["facts"][-100:],
+                "topics": self.memory["topics"][-50:],
+            }, ensure_ascii=False)
             + "\n\nPercakapan sesi ini:\n"
             + json.dumps(conversation, ensure_ascii=False)
             + "\n\nPerbarui memori berdasarkan aturan. Keluarkan JSON saja."
