@@ -58,8 +58,8 @@ class RawDialogCorpusProcessorTests(unittest.TestCase):
         )
 
     def test_negation_is_only_a_surface_cue_not_a_refusal_label(self):
-        result = classify_pair("aku tidak ikut", "baik.")
-        self.assertEqual(result["candidate_group"], "possible_acknowledgement_or_confirmation")
+        result = classify_pair("tidak ikut", "mungkin.")
+        self.assertEqual(result["candidate_group"], "negation_cue_present")
         self.assertIn("negation_word_at_start_of_a_turn", result["surface_cues"])
 
     def test_start_line_and_limit_sample_a_later_range(self):
