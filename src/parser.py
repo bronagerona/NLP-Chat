@@ -1272,9 +1272,45 @@ def _analisis_kamus_langsung(teks, kamus):
                     **({"valensi": data["valensi"]} if "valensi" in data else {}),
                     **({"suara": data["suara"]} if "suara" in data else {})}
         else:
-            item = {"kata": asli, "token_normal": normal, "lemma": None,
-                    "pos": "unknown", "status_morfologi": "tidak_ditemukan",
-                    "jenis_morfologi": "belum_dikenali"}
+            # Klitik pronominal -ku, -mu, dan -nya dikenali secara produktif
+            # pada token yang dasarnya sudah dikenal kamus. Ini tidak menambah
+            # entri kamus dan tidak mengubah aturan untuk bentuk yang sudah
+            # terdaftar secara eksplisit.
+            dasar_klitik = None
+            for klitik in ("nya", "ku", "mu"):
+                if normal.endswith(klitik) and len(normal) > len(klitik):
+                    calon_dasar = normal[:-len(klitik)]
+                    if calon_dasar in kamus:
+                        dasar_klitik = {
+                            "lemma": calon_dasar,
+                            "pos": kamus[calon_dasar],
+                        }
+                        break
+                    if calon_dasar in turunan:
+                        data_dasar = turunan[calon_dasar]
+                        dasar_klitik = {
+                            "lemma": data_dasar["lemma"],
+                            "pos": data_dasar["pos"],
+                            **({"valensi": data_dasar["valensi"]} if "valensi" in data_dasar else {}),
+                            **({"suara": data_dasar["suara"]} if "suara" in data_dasar else {}),
+                        }
+                        break
+            if dasar_klitik is not None:
+                item = {
+                    "kata": asli,
+                    "token_normal": normal,
+                    "lemma": dasar_klitik["lemma"],
+                    "pos": dasar_klitik["pos"],
+                    "status_morfologi": "ditemukan",
+                    "jenis_morfologi": "klitik_pronominal",
+                    "bentuk_dasar": normal[:-3] if normal.endswith("nya") else normal[:-2],
+                    **({"valensi": dasar_klitik["valensi"]} if "valensi" in dasar_klitik else {}),
+                    **({"suara": dasar_klitik["suara"]} if "suara" in dasar_klitik else {}),
+                }
+            else:
+                item = {"kata": asli, "token_normal": normal, "lemma": None,
+                        "pos": "unknown", "status_morfologi": "tidak_ditemukan",
+                        "jenis_morfologi": "belum_dikenali"}
         hasil.append(item)
         indeks += 1
     return hasil
