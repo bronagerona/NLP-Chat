@@ -1253,6 +1253,19 @@ class ConversationRegressionTests(unittest.TestCase):
         self.assertEqual(lanjut["status"], "dihasilkan")
         self.assertEqual(lanjut["respons"], "Untuk belajar.")
 
+
+    def test_jawaban_tujuan_menerima_frasa_verbal_dengan_objek(self):
+        bot = Chatbot()
+        awal = bot.kirim("Aku pergi ke gunung.", addressee_id="joni")
+        self.assertEqual(awal["respons"], "Apa tujuan kamu pergi ke gunung?")
+
+        lanjut = bot.kirim("makan nasi", addressee_id="joni")
+        self.assertEqual(lanjut["parser"], "cocok")
+        self.assertEqual(lanjut["semantik"], "lengkap")
+        self.assertEqual(lanjut["intent"], "fragmen_tujuan")
+        self.assertEqual(lanjut["status"], "dihasilkan")
+        self.assertEqual(lanjut["respons"], "Makan nasi.")
+
     def test_jawaban_tujuan_verbal_tanpa_untuk_dikenali_dari_konteks(self):
         bot = Chatbot()
         awal = bot.kirim("Aku pergi ke gunung.", addressee_id="joni")
