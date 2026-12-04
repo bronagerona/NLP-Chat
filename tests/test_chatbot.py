@@ -69,6 +69,21 @@ class ChatbotPipelineTests(unittest.TestCase):
             "persona-joni-tidak-makan",
         )
 
+    def test_pertanyaan_kemampuan_melihat_dijawab_dari_batas_fisik_joni(self):
+        hasil = Chatbot().kirim(
+            "Kamu bisa melihat benda di sekitarmu?", addressee_id="joni"
+        )
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Aku tidak bisa melihat.")
+        self.assertEqual(
+            hasil["jawaban"]["status"], "jawaban_negatif_berdasarkan_fakta"
+        )
+        self.assertEqual(
+            hasil["jawaban"]["evidence"][0]["fact_id"],
+            "persona-joni-tidak-bisa-lihat",
+        )
     def test_satu_masukan_dapat_memproses_pernyataan_lalu_pertanyaan(self):
         bot = Chatbot()
         hasil = bot.kirim(
