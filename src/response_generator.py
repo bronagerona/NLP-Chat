@@ -113,6 +113,11 @@ def realisasikan_response_plan(response_plan, variasi=0):
         frame = {"jenis": "pernyataan", **isi} if isinstance(isi, Mapping) else None
         klausa = _frame_tunggal(frame)
         return klausa[:-1] + "?" if klausa else None
+    if jenis == "pengakuan_fakta_pengguna":
+        klausa = _frame_tunggal(isi, variasi)
+        if klausa:
+            return "Berarti " + klausa[:1].lower() + klausa[1:]
+        return None
     if jenis == "frame_semantik":
         return _frame_tunggal(isi, variasi)
     if jenis == "fragmen_semantik":
