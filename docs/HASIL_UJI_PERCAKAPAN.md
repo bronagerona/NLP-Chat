@@ -1489,3 +1489,119 @@ Sistem: Aku mau menyampaikan sesuatu.
 ```
 
 Ketiga variasi berhasil pada pengujian langsung di Termux. Bentuk permukaan kata dan urutan unsur kalimat dipertahankan.
+
+---
+
+## Rekap dialog berhasil yang diingat — 4 Desember 2026
+
+Bagian ini mengarsipkan keberhasilan percakapan dari pengujian interaktif yang telah dilaporkan dalam percakapan pengembangan. Transkrip yang tersedia dicatat sebagai bukti perilaku pada pola yang diuji; rekap ini bukan pengganti hasil CI atau regression test. Contoh yang sudah tercatat pada bagian sebelumnya tidak perlu dianggap sebagai pengujian baru.
+
+### Uji P-berikutnya — Batas kemampuan persona dan pertanyaan alasan eliptis
+
+**Tanggal:** 2026-12-04  
+**Fokus:** Joni menjawab pertanyaan tentang kemampuan sensorisnya, lalu menjelaskan alasan berdasarkan jawaban sebelumnya.  
+**Status uji interaktif:** Lulus menurut transkrip pengguna.  
+**Status CI kode terkait:** Sukses pada commit `97e2543168840c9cd624ce3225b332aec581f517`, workflow run [47302623497](https://github.com/bronagerona/NLP-Chat/actions/runs/47302623497).
+
+**Transkrip aktual Termux:**
+
+```text
+Kamu: kamu suka nasi?
+Joni: Aku tidak bisa mencicipi nasi.
+Kamu: kenapa?
+Joni: Karena aku perangkat lunak dan tidak memiliki tubuh fisik untuk mencicipi makanan.
+Kamu:
+```
+
+**Evaluasi:**
+
+- Joni tidak mengaku memiliki selera atau pengalaman mencicipi makanan.
+- Pertanyaan eliptis `kenapa?` dihubungkan dengan jawaban Joni tepat sebelumnya.
+- Alasan dijelaskan berdasarkan fakta persona, bukan fakta rekaan atau template dialog.
+- Keberhasilan ini membuktikan kesinambungan konteks untuk pertanyaan alasan eliptis pada kasus tersebut; tidak otomatis membuktikan semua bentuk pertanyaan alasan.
+
+### Rekap dialog faktual dan kesinambungan percakapan yang telah berhasil
+
+Contoh berikut berasal dari hasil uji interaktif yang pernah dilaporkan selama pengembangan. Dicatat ringkas agar keberhasilan perilaku tidak hilang ketika fokus pengembangan berpindah.
+
+**1. Mengambil objek dari fakta sebelumnya**
+
+```text
+Kamu: Aku makan nasi.
+Joni: Aku makan nasi.
+Kamu: Apa yang aku makan?
+Joni: Nasi.
+```
+
+**2. Mengambil lokasi dari fakta sebelumnya**
+
+```text
+Kamu: Aku tidur di rumah.
+Joni: Aku tidur di rumah.
+Kamu: Di mana aku tidur?
+Joni: Di rumah.
+```
+
+**3. Mengambil pelaku dari fakta sebelumnya**
+
+```text
+Kamu: Ibu membaca buku.
+Joni: Ibu membaca buku.
+Kamu: Siapa yang membaca buku?
+Joni: Ibu.
+```
+
+**4. Mengambil tindakan setelah peristiwa lain**
+
+```text
+Kamu: Aku makan nasi kemudian aku mandi.
+Joni: Aku makan nasi kemudian aku mandi.
+Kamu: Apa yang aku lakukan setelah makan?
+Joni: Mandi.
+Kamu: Apa yang aku lakukan sebelum mandi?
+Joni: Makan nasi.
+```
+
+**5. Menjawab pertanyaan tentang pelengkap keinginan**
+
+```text
+Kamu: Aku ingin menyampaikan sesuatu.
+Joni: Aku ingin menyampaikan sesuatu.
+Kamu: Aku ingin menyampaikan.
+Joni: Aku ingin menyampaikan.
+Kamu: Aku mau menyampaikan sesuatu.
+Joni: Aku mau menyampaikan sesuatu.
+```
+
+**6. Menanggapi preferensi pengguna setelah pengguna menyatakannya**
+
+```text
+Kamu: Aku makan nasi.
+Joni: Enak tidak?
+Kamu: Ya. Aku suka nasi.
+Joni: Berarti kamu suka nasi.
+```
+
+**7. Menjawab pertanyaan tentang kebutuhan makan Joni tanpa mengarang pengalaman manusia**
+
+Contoh respons yang pernah dihasilkan dalam pengujian Answer Tool:
+
+```text
+Kamu: Aku mau makan nasi. Kamu mau makan apa?
+Joni: Aku tidak makan seperti manusia. Tapi aku penasaran, kamu biasanya minum apa saat makan nasi?
+```
+
+Contoh respons alternatif yang juga pernah tercatat:
+
+```text
+Kamu: Aku mau makan nasi. Kamu mau makan apa?
+Joni: Aku tidak makan seperti manusia, tetapi aku bisa menemanimu ngobrol. Kamu suka minum apa?
+```
+
+**Catatan evaluasi rekap:**
+
+- Contoh-contoh di atas adalah keberhasilan pada pola percakapan tertentu, bukan klaim bahwa Joni sudah mampu melakukan percakapan bebas tanpa batas.
+- Dua respons pada contoh nomor 7 merupakan alternatif yang pernah muncul, bukan satu transkrip sesi yang harus terjadi berurutan.
+- Dialog pertanyaan objek, lokasi, pelaku, dan rangkaian sebelum/sesudah juga memiliki catatan uji dan validasi tersendiri pada bagian dokumen sebelumnya.
+- Pertahankan perbedaan antara bukti percakapan langsung, hasil tes otomatis, dan status CI. Jangan menyimpulkan uji interaktif baru hanya dari CI yang hijau.
+
