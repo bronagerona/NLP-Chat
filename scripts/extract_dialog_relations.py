@@ -12,6 +12,7 @@ import json
 import os
 import re
 from collections import Counter
+from itertools import combinations
 from pathlib import Path
 from typing import TextIO
 
@@ -195,6 +196,7 @@ def _update_quality_metrics(record: dict[str, object], metrics: dict[str, object
     distribution = metrics["hypotheses_per_record"]
     distribution[str(count)] += 1
     labels = [str(item["relation_type"]) for item in relations]
+    candidate_labels = [str(item["relation_type"]) for item in relations if item["status"] == "candidate"]
     statuses = [str(item["status"]) for item in relations]
     if labels and all(label == "unknown" for label in labels):
         metrics["unknown_only_records"] += 1
@@ -202,8 +204,15 @@ def _update_quality_metrics(record: dict[str, object], metrics: dict[str, object
         metrics["multiple_hypothesis_records"] += 1
     else:
         metrics["single_hypothesis_records"] += 1
-    if any(status == "candidate" for status in statuses):
+    if candidate_labels:
         metrics["records_with_candidate"] += 1
+        metrics["candidate_hypotheses_per_record"][str(len(candidate_labels))] += 1
+        if len(candidate_labels) > 1:
+            metrics["multiple_candidate_records"] += 1
+        else:
+            metrics["single_candidate_records"] += 1
+        for first, second in combinations(sorted(set(candidate_labels)), 2):
+            metrics["relation_cooccurrence_counts"][f"{first}+{second}"] += 1
     for item in relations:
         reliability = item["reliability"]
         metrics["evidence_strength_counts"][str(reliability["evidence_strength"])] += 1
@@ -218,8 +227,12 @@ def _quality_summary(metrics: dict[str, object], records_analyzed: int) -> dict[
         "candidate_record_rate_percent": round(100 * with_candidate / records_analyzed, 2) if records_analyzed else 0.0,
         "unknown_only_records": int(metrics["unknown_only_records"]),
         "multiple_hypothesis_records": int(metrics["multiple_hypothesis_records"]),
-        "single_hypothesis_records": int(metrics["single_hypothesis_records"]),
-        "hypotheses_per_record": dict(sorted(metrics["hypotheses_per_record"].items(), key=lambda item: int(item[0]))),
+        "single_hypothesis_records_including_unknown": int(metrics["single_hypothesis_records"]),
+        "hypotheses_per_record_including_unknown": dict(sorted(metrics["hypotheses_per_record"].items(), key=lambda item: int(item[0]))),
+        "candidate_hypotheses_per_record": dict(sorted(metrics["candidate_hypotheses_per_record"].items(), key=lambda item: int(item[0]))),
+        "single_candidate_records": int(metrics["single_candidate_records"]),
+        "multiple_candidate_records": int(metrics["multiple_candidate_records"]),
+        "relation_cooccurrence_counts": dict(sorted(metrics["relation_cooccurrence_counts"].items())),
         "evidence_strength_counts": dict(sorted(metrics["evidence_strength_counts"].items())),
         "evidence_feature_counts": dict(sorted(metrics["evidence_feature_counts"].items())),
         "reliability_assessment": "uncalibrated_surface_proxy_not_accuracy",
@@ -233,7 +246,10 @@ def _new_quality_metrics() -> dict[str, object]:
         "unknown_only_records": 0,
         "multiple_hypothesis_records": 0,
         "single_hypothesis_records": 0,
-        "hypotheses_per_record": Counter(),
+        "candidate_hypotheses_per_record": Counter(),
+        "single_candidate_records": 0,
+        "multiple_candidate_records": 0,
+        "relation_cooccurrence_counts": Counter(),
         "evidence_strength_counts": Counter(),
         "evidence_feature_counts": Counter(),
     }
