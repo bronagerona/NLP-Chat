@@ -220,6 +220,7 @@ class Chatbot:
         return {
             "respons": hasil_respons["respons"],
             "status": hasil_respons["status"],
+            "generator": hasil_respons.get("generator", "answer_tool"),
             "jawaban": hasil_jawaban,
             "rencana_respons": hasil_respons.get("rencana_respons"),
             "response_plan": hasil_respons.get("response_plan"),
