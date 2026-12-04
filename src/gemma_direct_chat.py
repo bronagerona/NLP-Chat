@@ -1,8 +1,8 @@
 """Percakapan langsung dengan Gemma dan pembelajaran memori Joni.
 
 Jalur ini melewati parser/Answer Tool agar percakapan bebas tidak tertunda
-oleh pipeline Joni. Transkrip hanya disimpan di memori sesi; yang persisten
-hanya hasil ekstraksi pengetahuan terstruktur.
+oleh pipeline Joni. Transkrip hanya disimpan sementara di memori sesi;
+yang persisten hanya hasil ekstraksi pengetahuan terstruktur.
 """
 import json
 import os
@@ -91,8 +91,13 @@ class GemmaDirectChat:
     def _memory_context(self):
         if not self.memory["facts"] and not self.memory["topics"]:
             return ""
-        return "\n\nMemori ringkas dari percakapan sebelumnya (gunakan secara kritis):\n" + json.dumps(
-            self.memory, ensure_ascii=False, separators=(",", ":")
+        compact = {
+            "facts": self.memory["facts"][-60:],
+            "topics": self.memory["topics"][-30:],
+        }
+        return (
+            "\n\nMemori ringkas dari percakapan sebelumnya (gunakan secara kritis):\n"
+            + json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
         )
 
     def chat(self, text):
@@ -103,16 +108,25 @@ class GemmaDirectChat:
         messages.extend(self.history)
         messages.append({"role": "user", "content": text})
         answer = self._request(messages, max_tokens=256)
-        pair = [\n            {"role": "user", "content": text},\n            {"role": "assistant", "content": answer},\n        ]\n        self.history.extend(pair)\n        self.session_transcript.extend(pair)\n        self.history = self.history[-12:]\n        self.session_transcript = self.session_transcript[-80:]\n        return answer
+        pair = [
+            {"role": "user", "content": text},
+            {"role": "assistant", "content": answer},
+        ]
+        self.history.extend(pair)
+        self.session_transcript.extend(pair)
+        self.history = self.history[-12:]
+        self.session_transcript = self.session_transcript[-80:]
+        return answer
 
     def learn(self):
         """Ekstrak memori dari sesi; tidak menyimpan transkrip mentah."""
-        if not self.session_transcript:\n            return 0\n        conversation = self.session_transcript
+        if not self.session_transcript:
+            return 0
         prompt = (
             "Memori sebelumnya:\n"
             + json.dumps(self.memory, ensure_ascii=False)
             + "\n\nPercakapan sesi ini:\n"
-            + json.dumps(conversation, ensure_ascii=False)
+            + json.dumps(self.session_transcript, ensure_ascii=False)
             + "\n\nPerbarui memori berdasarkan aturan. Keluarkan JSON saja."
         )
         raw = self._request(
@@ -126,7 +140,6 @@ class GemmaDirectChat:
         try:
             learned = json.loads(raw)
         except json.JSONDecodeError:
-            # Beberapa model membungkus JSON dengan pagar markdown.
             cleaned = raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
             learned = json.loads(cleaned)
         if not isinstance(learned, dict):
@@ -172,7 +185,9 @@ class GemmaDirectChat:
         self.memory["facts"] = self.memory["facts"][-_MAX_FACTS:]
         self.memory["topics"] = self.memory["topics"][-_MAX_TOPICS:]
         self._save_memory()
-        self.history.clear()\n        self.session_transcript.clear()\n        return added
+        self.history.clear()
+        self.session_transcript.clear()
+        return added
 
     def _save_memory(self):
         payload = json.dumps(self.memory, ensure_ascii=False, indent=2) + "\n"
@@ -184,7 +199,9 @@ class GemmaDirectChat:
         temporary.write_bytes(encoded)
         temporary.replace(self.memory_path)
 
-    def reset_session(self):\n        self.history.clear()\n        self.session_transcript.clear()
+    def reset_session(self):
+        self.history.clear()
+        self.session_transcript.clear()
 
 
 def jalankan(input_fn=input, output_fn=print, chat=None):
@@ -212,7 +229,7 @@ def jalankan(input_fn=input, output_fn=print, chat=None):
             except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
                 output_fn("Gemma tidak dapat menjawab: " + str(error))
     finally:
-        if bot.history:
+        if bot.session_transcript:
             try:
                 count = bot.learn()
                 output_fn(f"Joni mempelajari {count} pengetahuan baru.")
