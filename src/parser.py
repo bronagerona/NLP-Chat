@@ -848,27 +848,6 @@ def parse(hasil_morfologi):
             [_unsur("K", items)], jenis="fragmen_tujuan",
         )
 
-    # Fragmen verbal dapat berupa predikat tunggal atau frasa predikat
-    # dengan objek, misalnya "mandi" dan "makan nasi". Fungsi pragmatisnya
-    # (termasuk jawaban tujuan) ditentukan dari konteks percakapan.
-    if (
-        len(items) >= 1
-        and _pos(items[0]) == "verba"
-        and _lemma(items[0]) is not None
-        and tanda_akhir in {None, ".", "!"}
-    ):
-        if len(items) == 1:
-            return _hasil(
-                "cocok", "FRAGMEN-VERBAL",
-                [_unsur("K", items)], jenis="fragmen_verbal",
-            )
-        objek = _frasa_objek(items, 1) if _verba_transitif(items[0]) else None
-        if objek is not None and objek[0] == len(items):
-            return _hasil(
-                "cocok", "FRAGMEN-VERBAL",
-                [_unsur("K", items)], jenis="fragmen_verbal",
-            )
-
     perbandingan = _parse_perbandingan(items)
     if perbandingan is not None:
         return perbandingan
@@ -926,6 +905,27 @@ def parse(hasil_morfologi):
     perintah = _parse_perintah(items, tanda_akhir)
     if perintah is not None:
         return perintah
+
+    # Fragmen verbal dapat berupa predikat tunggal atau frasa predikat
+    # dengan objek, misalnya "mandi" dan "makan nasi". Fungsi pragmatisnya
+    # (termasuk jawaban tujuan) ditentukan dari konteks percakapan.
+    if (
+        len(items) >= 1
+        and _pos(items[0]) == "verba"
+        and _lemma(items[0]) is not None
+        and tanda_akhir in {None, ".", "!"}
+    ):
+        if len(items) == 1:
+            return _hasil(
+                "cocok", "FRAGMEN-VERBAL",
+                [_unsur("K", items)], jenis="fragmen_verbal",
+            )
+        objek = _frasa_objek(items, 1) if _verba_transitif(items[0]) else None
+        if objek is not None and objek[0] == len(items):
+            return _hasil(
+                "cocok", "FRAGMEN-VERBAL",
+                [_unsur("K", items)], jenis="fragmen_verbal",
+            )
 
     # Pertanyaan pelaku dengan penanda depan: "siapa yang + P + O".
     pertanyaan_subjek_yang = _parse_pertanyaan_subjek_yang(items, pertanyaan)
