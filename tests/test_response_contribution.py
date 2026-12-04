@@ -280,6 +280,52 @@ class ResponseContributionTests(unittest.TestCase):
         )
         self.assertEqual(hasil[0]["arah"], "jawab_dengan_fakta")
 
+    def test_relevansi_fakta_memerlukan_kecocokan_peran_predikat(self):
+        from src.answer_tool import _frame_terkait_semantik
+
+        pertanyaan = {
+            "predikat": {"lemma": ["suka"]},
+            "objek": {"lemma": ["nasi"]},
+            "pelengkap": None,
+            "keterangan": [],
+        }
+        fakta_hanya_berbagi_objek = {
+            "predikat": {"lemma": ["makan"]},
+            "objek": {"lemma": ["nasi"]},
+            "pelengkap": None,
+            "keterangan": [],
+        }
+        fakta_dengan_predikat_sama = {
+            "predikat": {"lemma": ["suka"]},
+            "objek": {"lemma": ["bubur"]},
+            "pelengkap": None,
+            "keterangan": [],
+        }
+
+        self.assertFalse(
+            _frame_terkait_semantik(pertanyaan, fakta_hanya_berbagi_objek)
+        )
+        self.assertTrue(
+            _frame_terkait_semantik(pertanyaan, fakta_dengan_predikat_sama)
+        )
+
+    def test_relevansi_fakta_mengenali_tindakan_dalam_pelengkap_modal(self):
+        from src.answer_tool import _frame_terkait_semantik
+
+        pertanyaan = {
+            "predikat": {"lemma": ["mau"]},
+            "objek": None,
+            "pelengkap": {"lemma": ["makan"]},
+            "keterangan": [],
+        }
+        fakta_tindakan = {
+            "predikat": {"lemma": ["makan"]},
+            "objek": None,
+            "pelengkap": None,
+            "keterangan": [],
+        }
+        self.assertTrue(_frame_terkait_semantik(pertanyaan, fakta_tindakan))
+
     def test_rencana_kosong_tidak_menciptakan_kontribusi(self):
         plan = buat_response_plan(None)
         self.assertIsNone(plan["contribution"])
