@@ -147,3 +147,25 @@ Pengaman:
 - Hanya label dan nomor baris sumber yang disimpan; teks korpus tetap berada di file lokal hasil pemrosesan.
 - Berkas anotasi tetap lokal dan tidak dikomit ke GitHub.
 - Anotasi ini belum otomatis menjadi data runtime atau bukti bahwa Joni sudah memiliki kemampuan tersebut.
+
+## Analisis massal otomatis tanpa penilaian per dialog
+
+Untuk analisis awal seluruh hasil ekstraksi lokal, gunakan satu kali:
+
+```bash
+python scripts/analyze_dialog_patterns.py
+```
+
+Skrip membaca `~/indo_gru_learning/dialog_pairs.jsonl` secara streaming dan menulis satu laporan agregat ke `~/indo_gru_learning/dialog_pattern_report.json`. Tidak ada prompt penilaian manusia, tidak ada teks dialog yang disalin ke laporan, dan tidak ada jawaban atau template yang dibuat.
+
+Laporan menghitung:
+- bentuk pasangan berdasarkan tanda tanya pada kedua giliran;
+- distribusi panjang tuturan;
+- tingkat tumpang tindih kosakata antargiliran;
+- kemunculan awal negasi, kata pengakuan, dan kata tanya;
+- ringkasan fitur menurut kelompok kandidat permukaan.
+
+Semua hitungan adalah petunjuk statistik, bukan label semantik atau bukti bahwa dua tuturan merupakan percakapan yang saling berhubungan. Hasil tetap lokal; hanya laporan agregat tanpa teks dialog yang boleh dipertimbangkan untuk dibagikan. Batas laporan 5 MiB, sehingga tetap jauh di bawah batas total hasil pembelajaran 100 MB.
+
+Tahap ini menggantikan penilaian manual berulang untuk eksplorasi awal. Perbaikan algoritma Joni tetap harus didasarkan pada temuan yang dapat diuji, bukan menganggap frekuensi permukaan sebagai pemahaman bahasa.
+
