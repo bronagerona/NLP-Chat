@@ -222,3 +222,11 @@ Catatan ini merupakan rancangan untuk dipertimbangkan pada tahap integrasi GRU n
 ## Keputusan arsitektur — Matrix dihapus
 
 Matrix, pembobotan dimensi, skor relevansi, dan pemilihan probabilistik dihapus dari Answer Tool. Keputusan arah respons kini menjadi tanggung jawab langsung Answer Tool berdasarkan tujuan percakapan, peran kandidat, fakta pendukung, dan konteks. Keputusan ini tidak mengubah pembagian tugas Parser, Semantic Interpreter, atau Dialog Manager, dan tidak memulai integrasi GRU.
+
+
+## Perbaikan pertanyaan tindakan dengan acuan temporal lengkap
+
+- [x] Parser menerima acuan temporal berupa verba saja maupun verba transitif beserta objeknya, misalnya "setelah makan" dan "setelah makan nasi".
+- [x] Answer Tool mencocokkan acuan dengan predikat serta objek kejadian yang tersimpan; acuan "makan nasi" tidak disamakan dengan kejadian yang objeknya berbeda.
+- [x] Uji percakapan "Aku makan nasi kemudian aku mandi" → "Apa yang aku lakukan setelah makan nasi?" menghasilkan jawaban berbasis fakta "Mandi.".
+- [x] Pengujian Parser, pipeline percakapan, validasi kamus, dan evaluasi Answer Tool berhasil pada GitHub Actions run 47234493033.
