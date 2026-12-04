@@ -111,3 +111,10 @@ Audit kualitas juga mencatat `relation_candidates` untuk pasangan yang identik a
 
 Label dapat muncul lebih dari satu pada satu pasangan. Semua label merupakan petunjuk permukaan, bukan anotasi semantik atau keputusan bahwa dialog tersebut benar. Contohnya, tanda tanya dapat menunjukkan konfirmasi, tetapi konteks percakapan tetap diperlukan untuk memastikannya. Penanda ini hanya untuk audit offline; tidak menjadi template, bank jawaban, atau perilaku runtime Joni.
 
+
+
+## Pemeriksaan isi kandidat secara lokal
+
+Skrip `scripts/review_dialog_candidates.py` menggabungkan `dialog_pairs.jsonl` dan `candidate_audit_flags.jsonl` yang tersedia di perangkat pengguna, lalu menulis laporan teks lokal yang mengelompokkan isi dialog menurut `relation_candidates`. Skrip mendukung pemilihan satu kategori dan pembatasan jumlah entri per kategori. Laporan memuat nomor baris sumber, penanda audit, serta dua tuturan untuk pemeriksaan manusia.
+
+Laporan ini dapat memuat teks korpus. Simpan hanya di perangkat lokal; jangan commit, unggah, atau bagikan tanpa memastikan hak dan lisensi sumber korpus. Skrip hanya membaca kedua berkas masukan dan tidak mengubah korpus, hasil ekstraksi, maupun keluaran audit. Laporan bukan bank jawaban dan tidak digunakan oleh runtime Joni.
