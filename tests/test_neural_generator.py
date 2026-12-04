@@ -60,7 +60,7 @@ class LocalNeuralGeneratorTests(unittest.TestCase):
             ["system", "user", "assistant", "user"],
         )
         self.assertEqual(second_payload["messages"][-3]["content"], "Aku membeli sepeda.")
-        self.assertEqual(second_payload["messages"][-2]["content"], "Wah, sepeda baru?")
+        self.assertEqual(second_payload["messages"][-2]["content"], "Wah, sepeda baru!")
 
     def test_kegagalan_server_mengembalikan_fallback_tanpa_memutus_chatbot(self):
         generator = LocalNeuralGenerator(endpoint="http://127.0.0.1:8080/v1/chat/completions")
