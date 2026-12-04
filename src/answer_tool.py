@@ -1179,6 +1179,21 @@ def _buat_kandidat_respons(
                 frame_negatif = _frame_dari_proposisi_fakta(_fact_proposition(fact))
                 if frame_negatif is None:
                     continue
+                # Jawaban kepada "kamu" memakai sudut pandang persona: Joni -> aku.
+                pelaku_pertanyaan = makna.get("pelaku")
+                if (
+                    isinstance(pelaku_pertanyaan, Mapping)
+                    and _terms(pelaku_pertanyaan) in (
+                        ["kamu"], ["kau"], ["anda"], ["engkau"]
+                    )
+                ):
+                    frame_negatif["pelaku"] = {
+                        "jenis": "rujukan_pronominal",
+                        "lemma": ["aku"],
+                        "kata": ["Aku"],
+                        "participant_id": "joni",
+                        "status_rujukan": "terselesaikan_dari_identitas",
+                    }
                 return _beri_tujuan_kandidat([{
                     "arah": "menjawab_dengan_fakta_negatif_persona",
                     "aksi": "realisasikan_proposisi_kontekstual",
