@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <random>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
@@ -41,23 +42,39 @@ class Gru {
     require("output.bias",16000);
   }
 
-  std::vector<int> generate(const std::vector<int>& prompt, int max_new) const {
+  std::vector<int> generate(const std::vector<int>& prompt, int max_new,
+                            float temperature, int top_k) const {
     if(prompt.empty()) return {};
+    if(temperature <= 0.0f) throw std::runtime_error("temperature must be > 0");
+    if(top_k < 1) top_k = 1;
+    if(top_k > 16000) top_k = 16000;
     std::vector<float> h0(256,0.0f), h1(256,0.0f);
     for(int token:prompt) step(token,h0,h1);
     std::vector<int> generated;
+    std::mt19937 rng(std::random_device{}());
     for(int n=0;n<max_new;n++) {
       const auto& ow=get("output.weight").data;
       const auto& ob=get("output.bias").data;
-      int best=0; float bestv=-std::numeric_limits<float>::infinity();
+      std::vector<std::pair<float,int>> candidates;
+      candidates.reserve(16000);
       for(int v=0;v<16000;v++) {
-        float s=ob[v]; const size_t base=static_cast<size_t>(v)*256;
-        for(int j=0;j<256;j++) s += ow[base+j]*h1[j];
-        if(s>bestv) { bestv=s; best=v; }
+        if(v==0 || (v==3 && n<2)) continue; // Avoid PAD and premature empty answers.
+        float score=ob[v]; const size_t base=static_cast<size_t>(v)*256;
+        for(int j=0;j<256;j++) score += ow[base+j]*h1[j];
+        candidates.emplace_back(score / temperature, v);
       }
-      if(best==3) break;
-      generated.push_back(best);
-      step(best,h0,h1);
+      const int keep=std::min(top_k,static_cast<int>(candidates.size()));
+      std::partial_sort(candidates.begin(),candidates.begin()+keep,candidates.end(),
+        [](const auto& a,const auto& b){ return a.first>b.first; });
+      candidates.resize(keep);
+      const float max_score=candidates.front().first;
+      std::vector<double> weights; weights.reserve(candidates.size());
+      for(const auto& item:candidates) weights.push_back(std::exp(item.first-max_score));
+      std::discrete_distribution<int> distribution(weights.begin(),weights.end());
+      const int next=candidates[distribution(rng)].second;
+      if(next==3) break;
+      generated.push_back(next);
+      step(next,h0,h1);
     }
     return generated;
   }
@@ -104,10 +121,12 @@ class Gru {
 int main(int argc,char** argv) {
   try {
     if(argc<3) {
-      std::cerr<<"Usage: joni-gru <tokenizer.model> <weights.bin> [max_new_tokens]\n";
+      std::cerr<<"Usage: joni-gru <tokenizer.model> <weights.bin> [max_new_tokens] [temperature] [top_k]\n";
       return 2;
     }
     int max_new=argc>3?std::stoi(argv[3]):40;
+    float temperature=argc>4?std::stof(argv[4]):0.9f;
+    int top_k=argc>5?std::stoi(argv[5]):30;
     sentencepiece::SentencePieceProcessor sp;
     auto status=sp.Load(argv[1]);
     if(!status.ok()) throw std::runtime_error("Tokenizer load failed: "+status.ToString());
@@ -121,7 +140,7 @@ int main(int argc,char** argv) {
       std::vector<int> ids;
       status=sp.Encode(input,&ids);
       if(!status.ok()) { std::cerr<<"Tokenization failed: "<<status.ToString()<<"\n"; continue; }
-      auto out=model.generate(ids,max_new);
+      auto out=model.generate(ids,max_new,temperature,top_k);
       std::string answer;
       status=sp.Decode(out,&answer);
       if(!status.ok()) throw std::runtime_error("Decode failed: "+status.ToString());
