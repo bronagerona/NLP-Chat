@@ -11,7 +11,7 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
         cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
         report = evaluate(cases)
         self.assertEqual(report["cases_evaluated"], 7)
-        self.assertEqual(report["cases_failed"], 0)
+        self.assertEqual(report["cases_failed"], 0, report["results"])
         self.assertEqual(report["pass_rate_percent"], 100.0)
         self.assertFalse(report["runtime_use"])
         self.assertFalse(report["contains_corpus_text"])
