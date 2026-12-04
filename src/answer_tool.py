@@ -1376,19 +1376,20 @@ def _realisasikan_rencana_respons(
 
     if aksi == "realisasikan_beberapa_proposisi_kontekstual":
         frames = rencana.get("isi")
-        if isinstance(frames, list) and len(frames) > 1:
-            kalimat = [_bentuk_isi(frame) for frame in frames]
-            if all(isinstance(teks, str) and teks.strip() for teks in kalimat):
-                return {
-                    "status": "dihasilkan",
-                    "intent": hasil_intent.get("intent"),
-                    "fungsi_ujaran": "pernyataan",
-                    "respons": " ".join(kalimat),
-                    "alasan": (
-                        "Beberapa proposisi persona yang lengkap dan tidak "
-                        "bertentangan direalisasikan sebagai kalimat terpisah."
-                    ),
-                }
+        teks = realisasikan_response_plan(
+            buat_response_plan(rencana), variasi=variasi_realisasi
+        )
+        if teks is not None:
+            return {
+                "status": "dihasilkan",
+                "intent": hasil_intent.get("intent"),
+                "fungsi_ujaran": "pernyataan",
+                "respons": teks,
+                "alasan": (
+                    "Beberapa proposisi semantik direalisasikan secara "
+                    "komposisional dari fakta pendukung yang sama."
+                ),
+            }
 
     respons = bentuk_respons(
         hasil_intent, hasil_semantik, hasil_dialog,
