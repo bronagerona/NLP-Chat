@@ -103,9 +103,16 @@ class ChatbotPipelineTests(unittest.TestCase):
     def test_persona_runtime_joni_dibawa_ke_snapshot_dan_rencana(self):
         bot = Chatbot()
         hasil = bot.kirim("Aku makan nasi.")
-        self.assertEqual(bot.persona, {"nama": "Joni", "peran": "Jagoan Parser"})
-        self.assertEqual(hasil["persona"]["nama"], "Joni")
-        self.assertEqual(hasil["persona"]["peran"], "Jagoan Parser")
+        self.assertEqual(bot.persona["nama"], "Joni")
+        self.assertEqual(bot.persona["peran"], "Jagoan Parser")
+        self.assertEqual(bot.persona["wujud"], "perangkat_lunak")
+        self.assertFalse(bot.persona["memiliki_tubuh_fisik"])
+        self.assertIn("memproses_bahasa", bot.persona["kemampuan"])
+        self.assertIn(
+            "tidak_melakukan_aktivitas_yang_memerlukan_tubuh_fisik",
+            bot.persona["batasan"],
+        )
+        self.assertEqual(hasil["persona"], bot.persona)
         self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
 
     def test_pernyataan_dengan_tujuan_memicu_pertanyaan_lanjutan_relevan(self):
