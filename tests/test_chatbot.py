@@ -72,6 +72,28 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["persona"]["peran"], "Jagoan Parser")
         self.assertEqual(hasil["rencana_respons"]["arah"], "tanggapi_berdasarkan_makna")
 
+    def test_pernyataan_dengan_tujuan_memicu_pertanyaan_lanjutan_relevan(self):
+        hasil = Chatbot().kirim("Aku pergi ke pasar.", addressee_id="joni")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Untuk apa kamu pergi ke pasar?")
+        self.assertEqual(
+            hasil["rencana_respons"]["peran_kandidat"],
+            "mengembangkan_percakapan",
+        )
+        self.assertEqual(
+            hasil["rencana_respons"]["arah"],
+            "mengembangkan_percakapan_dari_tujuan",
+        )
+
+    def test_pernyataan_tanpa_tujuan_tidak_mengarang_pertanyaan_lanjutan(self):
+        hasil = Chatbot().kirim("Aku makan nasi.", addressee_id="joni")
+        self.assertNotEqual(
+            hasil["rencana_respons"]["arah"],
+            "mengembangkan_percakapan_dari_tujuan",
+        )
+
     def test_pernyataan_dapat_ditanggapi_dengan_fakta_persona_yang_terkait(self):
         bot = Chatbot()
         fakta_jonI = {
