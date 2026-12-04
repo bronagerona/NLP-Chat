@@ -147,12 +147,12 @@ def _matches(frame, fact):
     if frame.get("target_pertanyaan") not in {"objek", "pelaku"}:
         requested_object = _terms(frame.get("objek"))
         fact_object = _fact_terms(proposition, "object") or _fact_terms(proposition, "objek")
-        if requested_object and requested_object != fact_object:
+        if requested_object and fact_object and requested_object != fact_object:
             return False
     if frame.get("target_pertanyaan") != "pelengkap":
         requested_complement = _terms(frame.get("pelengkap"))
         fact_complement = _fact_terms(proposition, "complement") or _fact_terms(proposition, "pelengkap")
-        if requested_complement and requested_complement != fact_complement:
+        if requested_complement and fact_complement and requested_complement != fact_complement:
             return False
 
     requested_subject_value = frame.get("pelaku")
