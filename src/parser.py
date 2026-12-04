@@ -848,6 +848,19 @@ def parse(hasil_morfologi):
             [_unsur("K", items)], jenis="fragmen_tujuan",
         )
 
+    # Jawaban verbal satu kata dikenali sebagai fragmen; makna pragmatisnya
+    # (misalnya tujuan) baru ditentukan dari konteks percakapan.
+    if (
+        len(items) == 1
+        and _pos(items[0]) == "verba"
+        and _lemma(items[0]) is not None
+        and tanda_akhir in {None, ".", "!"}
+    ):
+        return _hasil(
+            "cocok", "FRAGMEN-VERBAL",
+            [_unsur("K", items)], jenis="fragmen_verbal",
+        )
+
     perbandingan = _parse_perbandingan(items)
     if perbandingan is not None:
         return perbandingan
