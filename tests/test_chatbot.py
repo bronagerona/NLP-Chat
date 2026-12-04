@@ -931,6 +931,23 @@ class ChatInterfaceTests(unittest.TestCase):
                 self.assertEqual(hasil["parser"], "cocok")
                 self.assertEqual(hasil["semantik"], "lengkap")
 
+    def test_preferensi_pengguna_diakui_dari_sudut_pandang_lawan_bicara(self):
+        bot = Chatbot()
+        pembuka = bot.kirim("Aku makan nasi.", addressee_id="joni")
+        self.assertEqual(pembuka["respons"], "Enak tidak?")
+
+        hasil = bot.kirim("Ya. Aku suka nasi.", addressee_id="joni")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["respons"], "Berarti kamu suka nasi.")
+        self.assertEqual(
+            hasil["rencana_respons"]["arah"], "mengakui_fakta_pengguna"
+        )
+        self.assertEqual(
+            hasil["rencana_respons"]["peran_kandidat"], "mengakui_fakta_pengguna"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
 
