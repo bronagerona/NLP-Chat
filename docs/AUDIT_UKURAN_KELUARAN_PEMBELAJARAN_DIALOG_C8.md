@@ -21,14 +21,19 @@ Korpus sumber asli `~/storage/downloads/indo_gru_corpus.txt` (sekitar 422 MB) ad
 
 Pengukuran repository diambil dari Git tree `main` pada commit `ce1e3274507d3fa79bb71d6ea663a7b29fd75aea`, dengan 163 file dan tanpa tree terpotong. Ukuran folder lokal memakai pengukuran terakhir yang tersedia dari eksekusi penuh di Termux; sesi ini tidak memiliki akses langsung untuk mengukur ulang filesystem Termux.
 
-## GitHub Actions artifacts di luar ruang lingkup
+## Pembersihan GitHub Actions artifacts
 
-Repository memiliki 57 Actions artifacts dengan total 235.927.191 byte. Seluruhnya berasal dari workflow lain, bukan pembelajaran dialog:
-- 9 artefak `gru-android-weights-v1`: 229.466.529 byte, dari workflow ekspor bobot GRU.
-- 2 artefak `joni-gru-android-arm64`: 6.305.958 byte, dari workflow build runtime GRU.
-- 46 artefak `laporan-lexicon-admission`: 154.704 byte, dari workflow penerimaan kamus.
+Sebelum pembersihan, terdapat 57 Actions artifacts dengan total 235.927.191 byte:
+- 9 artefak `gru-android-weights-v1`: 229.466.529 byte.
+- 2 artefak `joni-gru-android-arm64`: 6.305.958 byte.
+- 46 artefak `laporan-lexicon-admission`: 154.704 byte.
 
-Artefak tersebut tidak dimasukkan ke total C8 karena bukan keluaran pembelajaran dialog. Jika batas 100 MB dimaksudkan berlaku untuk seluruh Actions artifacts repository, bukan hanya keluaran pembelajaran dialog, total artifacts itu sendiri sudah melampaui batas. Audit ini tidak menghapus artefak apa pun.
+Pembersihan berhasil melalui workflow sementara [run 47369695633](https://github.com/bronagerona/NLP-Chat/actions/runs/47369695633). Sebanyak 55 artefak duplikat/laporan regenerable dihapus:
+- 8 salinan bobot GRU Epoch 2 yang berulang dihapus; satu artefak bobot dipertahankan tanpa perubahan.
+- 1 build Android lama dihapus; build sampling Android terbaru dipertahankan.
+- 46 laporan Lexicon Admission lama dihapus karena dapat dibuat ulang dari workflow.
+
+Sesudah pembersihan, tersisa 2 artifacts dengan total **28.665.132 byte (27,33 MiB)**. Penghematan terukur: **207.262.059 byte (sekitar 197,65 MiB)**. Workflow pembersihan sementara juga dihapus dari repository setelah sukses. Tidak ada file sumber, bobot Epoch 2 yang dipertahankan, atau build Android terbaru yang diubah.
 
 ## Kesimpulan
 
