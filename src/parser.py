@@ -834,6 +834,18 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
     if _bukan_kata(items[-1]):
         return _hasil("sebagian", alasan="Rangkaian tanda baca akhir belum didukung.")
 
+    # Pertanyaan alasan eliptis merujuk pada ujaran sebelumnya.
+    if (
+        len(items) == 1
+        and _lemma(items[0]) in {"kenapa", "mengapa"}
+        and _pos(items[0]) == "tanya"
+        and pertanyaan
+    ):
+        return _hasil(
+            "cocok", "FRAGMEN-PERTANYAAN-ALASAN",
+            [_unsur("K", items)], jenis="pertanyaan_alasan_eliptis",
+        )
+
     # Fragmen tujuan sebagai jawaban ringkas, misalnya "Untuk belajar."
     if (
         len(items) >= 2
