@@ -20,11 +20,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Android SDK and NDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android NDK
-        run: sdkmanager "ndk;26.3.11579264"
+        run: |
+          export ANDROID_SDK_ROOT="\${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "ndk;26.3.11579264"
 
       - name: Get SentencePiece source
         run: |
@@ -39,7 +39,7 @@ jobs:
 
       - name: Configure Android ARM64 build
         run: |
-          NDK="$ANDROID_SDK_ROOT/ndk/26.3.11579264"
+          NDK="\${ANDROID_HOME:-/usr/local/lib/android/sdk}/ndk/26.3.11579264"
           cmake -S . -B build-android \
             -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
@@ -64,16 +64,16 @@ jobs:
           cp indo_gru_bpe_full.model dist/joni-gru-android/
           cat > dist/joni-gru-android/README.txt <<'EOF'
           Joni GRU Epoch 2 - Android ARM64
-          
+
           Files:
           - joni-gru: standalone ARM64 executable; SentencePiece is statically linked.
           - indo_gru_bpe_full.model: tokenizer model used during Epoch 2 training.
           - Copy gru_epoch2_weights.bin from NLP-Chat/models/gru_epoch2/ into this folder.
-          
+
           Run in Termux:
           chmod +x joni-gru
           ./joni-gru indo_gru_bpe_full.model gru_epoch2_weights.bin
-          
+
           No PyTorch or SentencePiece package installation is required on the phone.
           EOF
           cd dist && zip -r joni-gru-android-arm64.zip joni-gru-android
