@@ -834,6 +834,32 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
     if _bukan_kata(items[-1]):
         return _hasil("sebagian", alasan="Rangkaian tanda baca akhir belum didukung.")
 
+    # Pertanyaan sosial "apa kabar?" menanyakan keadaan lawan bicara.
+    if (
+        pertanyaan and len(items) == 2
+        and _lemma(items[0]) == "apa" and _pos(items[0]) == "tanya"
+        and _lemma(items[1]) == "kabar" and _pos(items[1]) == "nomina"
+    ):
+        return _hasil(
+            "cocok", "TANYA-KABAR",
+            [_unsur("T", items[:1]), _unsur("S", items[1:])],
+            jenis="pertanyaan_kabar",
+        )
+
+    # "Siapa namamu?" adalah pertanyaan identitas dengan klitik posesif -mu.
+    if (
+        pertanyaan and len(items) == 2
+        and _lemma(items[0]) == "siapa" and _pos(items[0]) == "tanya"
+        and _lemma(items[1]) == "nama" and _pos(items[1]) == "nomina"
+        and items[1].get("jenis_morfologi") == "klitik_pronominal"
+        and str(items[1].get("token_normal", "")).endswith("mu")
+    ):
+        return _hasil(
+            "cocok", "TANYA-IDENTITAS",
+            [_unsur("T", items[:1]), _unsur("S", items[1:])],
+            jenis="pertanyaan_identitas",
+        )
+
     # Pertanyaan alasan eliptis merujuk pada ujaran sebelumnya.
     if (
         len(items) == 1
