@@ -54,7 +54,7 @@ def pair_similarity(left: str, right: str) -> tuple[bool, bool, float]:
 
 
 def _has_question_mark(text: str) -> bool:
-    return bool(re.search(r"[?？]\\s*$", text))
+    return bool(re.search(r"[?？]\s*$", text))
 
 
 SOCIAL_CUES = (
