@@ -1092,7 +1092,7 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
             "realisasikan_pertanyaan_preferensi",
         }:
             peran = "mengembangkan_percakapan"
-        elif aksi == "realisasikan_frame_semantik":
+        elif aksi in {"realisasikan_frame_semantik", "realisasikan_fragmen_semantik"}:
             peran = (
                 "menanggapi_perintah"
                 if tujuan in {
