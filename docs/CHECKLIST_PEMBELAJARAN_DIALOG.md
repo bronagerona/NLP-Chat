@@ -66,10 +66,12 @@
   - Ukuran data relasi 1.206.347 byte; total folder kerja 30.024.776 byte (sekitar 28,6 MiB), di bawah batas 100 MB. `contains_dialog_text:false`, `runtime_use:false`.
   - Batas: seluruh label tetap hipotesis berbasis sinyal permukaan, bukan relasi semantik yang sudah tervalidasi. Diagnostik C3 perlu ditinjau dari laporan penuh.
 - [ ] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
-  - Implementasi diagnostik sudah ditambahkan ke `scripts/extract_dialog_relations.py`: rasio record dengan kandidat, record unknown-only, record multi-hipotesis sebagai proksi ambiguitas, distribusi jumlah hipotesis, kekuatan bukti, dan frekuensi kode fitur. Tes diagnostik ada di `tests/test_extract_dialog_relations.py`.
-  - CI untuk tes diagnostik pada run [47343655981](https://github.com/bronagerona/NLP-Chat/actions/runs/47343655981) telah melewati seluruh unit test; replay evaluasi Answer Tool masih berjalan saat pembaruan ini.
-  - Belum dicentang: extractor belum dijalankan ulang pada seluruh 95.043 kandidat lokal dengan versi diagnostik terbaru. C3 baru selesai setelah laporan penuh tersedia dan ditinjau.
-  - Kriteria: jumlah per relasi/status, jumlah unknown/ambiguous, overlap antarkategori, serta keterbatasan metode dilaporkan; tidak mengklaim akurasi semantik tanpa gold/evidence yang memadai.
+  - Implementasi diagnostik awal menghitung rasio record dengan kandidat, unknown-only, multi-hipotesis, distribusi hipotesis, kekuatan bukti, dan frekuensi kode fitur. Tes awal: `tests/test_extract_dialog_relations.py`; CI awal sukses pada [run 47343655981](https://github.com/bronagerona/NLP-Chat/actions/runs/47343655981).
+  - Laporan eksekusi penuh pertama tersedia: 95.043 record, 0 invalid, 40.039 record berkandidat (42,13%), 55.004 unknown-only, 3.965 multi-hipotesis. Angka distribusi awal menghitung label unknown sebagai satu hipotesis untuk record unknown-only; karena itu field lama `single_hypothesis_records` tidak boleh dibaca sebagai jumlah record berkandidat dengan satu label.
+  - Diagnostik diperjelas pada commit `95d9c5f5a1e47b9a09ff1751ea13cdcd203b36e3` dan tes diperluas pada `f410398cb9c70fd9d40440d030a2b34bbf23150d`: laporan baru memisahkan distribusi hipotesis kandidat dari unknown, menghitung record kandidat tunggal/ganda, dan menghitung ko-kemunculan pasangan kategori relasi.
+  - CI untuk versi diagnostik yang diperjelas sedang berjalan: [run 47344980394](https://github.com/bronagerona/NLP-Chat/actions/runs/47344980394).
+  - Belum dicentang: setelah CI sukses, jalankan ulang extractor pada seluruh 95.043 kandidat lokal dan tinjau laporan baru. Keluaran lama akan diganti oleh extractor; korpus sumber dan file kandidat awal tidak diubah.
+  - Kriteria: jumlah per relasi/status, unknown/ambiguous, distribusi kandidat, overlap antarkategori, serta keterbatasan metode dilaporkan; tidak mengklaim akurasi semantik tanpa gold/evidence yang memadai.
 - [ ] C4. Rancang representasi pengetahuan dialog ringkas yang dapat diuji terpisah dari korpus.
   - Kriteria: menyimpan pola/relasi abstrak dan kondisi penerapannya, bukan kalimat korpus atau pasangan ujaran mentah; ukuran seluruh keluaran tetap di bawah 100 MB.
 - [ ] C5. Uji pengetahuan hasil ekstraksi pada skenario yang tidak dipakai saat pembentukan pola.
