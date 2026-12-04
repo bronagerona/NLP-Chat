@@ -3,6 +3,8 @@
 from collections.abc import Mapping
 from copy import deepcopy
 
+from src.dialog_relation import analisis_relasi_antargiliran, frame_relasi_dari_semantik
+
 
 _BATAS_RIWAYAT = 10
 
@@ -167,7 +169,7 @@ def _validasi_fakta_karakter(fakta_karakter):
 
 def kelola_dialog(
     konteks, teks, hasil_semantik=None, intent=None, speaker_id="pengguna",
-    addressee_id=None, fakta_karakter=None,
+    addressee_id=None, fakta_karakter=None, parser_status=None,
 ):
     """Perbarui konteks dari satu giliran dan tautkan rujukan yang jelas.
 
@@ -201,6 +203,23 @@ def kelola_dialog(
     nomor = baru["giliran"] + 1
     makna = _salin_makna(hasil_semantik.get("makna") if hasil_semantik else None)
     status_semantik = hasil_semantik.get("status") if hasil_semantik else None
+    frame_relasi = frame_relasi_dari_semantik(
+        hasil_semantik, parser_status, 
+        hasil_semantik.get("jenis_kalimat") if isinstance(hasil_semantik, Mapping) else None,
+    )
+    giliran_sebelumnya = baru["riwayat"][-1] if baru["riwayat"] else None
+    relasi_sebelumnya = (
+        analisis_relasi_antargiliran(
+            giliran_sebelumnya.get("frame_relasi"), frame_relasi
+        )
+        if isinstance(giliran_sebelumnya, Mapping)
+        and isinstance(giliran_sebelumnya.get("frame_relasi"), Mapping)
+        else {
+            "status": "insufficient_evidence",
+            "candidates": [],
+            "evidence": [],
+        }
+    )
     if isinstance(makna, dict):
         for nama in ("pelaku", "objek", "pelengkap"):
             peran = makna.get(nama)
@@ -307,6 +326,7 @@ def kelola_dialog(
         "status_semantik": status_semantik,
         "speaker_id": speaker_id,
         "addressee_id": addressee_id,
+        "frame_relasi": frame_relasi,
     }
     baru["riwayat"].append(entri)
     baru["riwayat"] = baru["riwayat"][-_BATAS_RIWAYAT:]
@@ -402,4 +422,5 @@ def kelola_dialog(
         "topik_aktif": baru["topik_aktif"],
         "konteks_terkait": konteks_terkait,
         "fakta_tersedia": fakta_tersedia,
+        "relasi_dengan_giliran_sebelumnya": relasi_sebelumnya,
     }
