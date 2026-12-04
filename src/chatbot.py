@@ -94,8 +94,17 @@ class Chatbot:
             )
             and addressee_id == "joni"
         )
+        aksi_modal_saat_ini = makna_saat_ini.get("pelengkap") if isinstance(makna_saat_ini, dict) else None
+        pertanyaan_konfirmasi = (
+            isinstance(makna_saat_ini, dict)
+            and makna_saat_ini.get("target_pertanyaan") == "konfirmasi"
+            and isinstance(aksi_modal_saat_ini, dict)
+            and aksi_modal_saat_ini.get("jenis") == "pelengkap_verbal"
+        )
         fakta_persona_bawaan = (
-            fakta_batasan_fisik_joni(predikat_saat_ini, modal=modal_saat_ini)
+            fakta_batasan_fisik_joni(aksi_modal_saat_ini, modal=predikat_saat_ini)
+            if pertanyaan_kepada_joni and pertanyaan_konfirmasi
+            else fakta_batasan_fisik_joni(predikat_saat_ini)
             if pertanyaan_kepada_joni else None
         )
         if fakta_persona_bawaan is not None:
