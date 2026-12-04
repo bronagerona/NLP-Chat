@@ -7,6 +7,7 @@ gold annotator. It never stores utterance text or assigns speaker identities.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import re
@@ -286,9 +287,9 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
     if not 1 <= max_total_bytes <= 90 * 1024 * 1024:
         raise ValueError("Batas total folder harus antara 1 dan 90 MiB.")
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "dialog_relation_candidates.jsonl"
+    output_path = output_dir / "dialog_relation_candidates.jsonl.gz"
     report_path = output_dir / "dialog_relation_report.json"
-    temp_path = output_dir / ".dialog_relation_candidates.jsonl.tmp"
+    temp_path = output_dir / ".dialog_relation_candidates.jsonl.gz.tmp"
     report_temp = output_dir / ".dialog_relation_report.json.tmp"
     excluded = {output_path, report_path, temp_path, report_temp}
     existing_bytes = _folder_bytes(output_dir, excluded)
@@ -303,7 +304,7 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
     analyzed = 0
     written = 0
     try:
-        with source.open("r", encoding="utf-8", errors="replace") as input_stream, temp_path.open("w", encoding="utf-8") as output_stream:
+        with source.open("r", encoding="utf-8", errors="replace") as input_stream, gzip.open(temp_path, "wt", encoding="utf-8", compresslevel=9, newline="") as output_stream:
             for line_no, raw in enumerate(input_stream, start=1):
                 if not raw.strip():
                     continue
@@ -320,11 +321,12 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
                 except (json.JSONDecodeError, KeyError, TypeError, ValueError):
                     invalid += 1
                     continue
-                encoded = (json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-                if written + len(encoded) > available - 1024 * 1024:
+                encoded = json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n"
+                output_stream.write(encoded)
+                written += len(encoded.encode("utf-8"))
+                # Check the compressed temporary file, not its expanded JSON size.
+                if temp_path.stat().st_size > available - 1024 * 1024:
                     raise ValueError("Batas total folder 90 MiB akan terlampaui; hasil baru dibatalkan.")
-                output_stream.write(encoded.decode("utf-8"))
-                written += len(encoded)
                 analyzed += 1
                 _update_quality_metrics(record, quality_metrics)
                 for candidate in record["candidate_relations"]:
@@ -350,8 +352,12 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
             "runtime_use": False,
             "contains_dialog_text": False,
         }
+        compressed_bytes = temp_path.stat().st_size
+        report["output_data_bytes_uncompressed"] = written
+        report["output_data_bytes_compressed"] = compressed_bytes
+        report["output_format"] = "gzip_jsonl"
         report_bytes = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-        if written + len(report_bytes) > available:
+        if compressed_bytes + len(report_bytes) > available:
             raise ValueError("Laporan membuat batas total folder 90 MiB terlampaui.")
         report_temp.write_bytes(report_bytes)
         os.replace(temp_path, output_path)
@@ -360,7 +366,7 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
             output_path.unlink(missing_ok=True)
             report_path.unlink(missing_ok=True)
             raise ValueError("Audit akhir menemukan folder melebihi batas 90 MiB.")
-        report["output_data_bytes"] = written
+        report["output_data_bytes"] = compressed_bytes
         report["output_report_bytes"] = len(report_bytes)
         report["folder_total_bytes"] = _folder_bytes(output_dir, set())
         return report
