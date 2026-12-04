@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bronagerona/NLP-Chat/blob/main/data/dialog/skema_relasi_dialog.json",
+  "title": "NLP-Chat Offline Inter-turn Relation Record",
+  "description": "Skema untuk merepresentasikan kandidat hubungan dua giliran secara offline. Tidak menyimpan teks ujaran dan tidak menjadi sumber jawaban runtime.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "purpose",
+    "runtime_use",
+    "contains_dialog_text",
+    "candidate_id",
+    "source",
+    "turns",
+    "speaker_assignment",
+    "candidate_relations",
+    "extraction"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "purpose": {
+      "const": "offline_inter_turn_relation_analysis"
+    },
+    "runtime_use": {
+      "const": false
+    },
+    "contains_dialog_text": {
+      "const": false
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "corpus_line",
+        "delimiter_basis"
+      ],
+      "properties": {
+        "corpus_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "delimiter_basis": {
+          "const": "single_dot_slash_separator"
+        },
+        "source_record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "utterance_present"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "utterance_present": {
+            "const": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "speaker_assignment": {
+      "type": "object",
+      "required": [
+        "status",
+        "first_turn_speaker",
+        "second_turn_speaker"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unresolved",
+            "partially_resolved",
+            "resolved_with_evidence"
+          ]
+        },
+        "first_turn_speaker": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "second_turn_speaker": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidate_relations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "relation_type",
+          "status",
+          "reliability",
+          "evidence"
+        ],
+        "properties": {
+          "relation_type": {
+            "enum": [
+              "answering",
+              "responding",
+              "correcting",
+              "refusing",
+              "confirming",
+              "topic_continuation",
+              "acknowledging",
+              "denying",
+              "clarification_request",
+              "unknown"
+            ]
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "supported",
+              "rejected",
+              "unknown",
+              "ambiguous"
+            ]
+          },
+          "reliability": {
+            "type": "object",
+            "required": [
+              "evidence_strength",
+              "calibration",
+              "supporting_evidence_count",
+              "contradicting_evidence_count"
+            ],
+            "properties": {
+              "evidence_strength": {
+                "enum": [
+                  "insufficient",
+                  "weak",
+                  "moderate",
+                  "strong"
+                ]
+              },
+              "calibration": {
+                "const": "uncalibrated"
+              },
+              "supporting_evidence_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "contradicting_evidence_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "turn_index",
+                "feature_code",
+                "polarity"
+              ],
+              "properties": {
+                "turn_index": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2
+                },
+                "feature_code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "polarity": {
+                  "enum": [
+                    "supports",
+                    "contradicts",
+                    "neutral"
+                  ]
+                },
+                "observed": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "alternative_relation_types": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "answering",
+                "responding",
+                "correcting",
+                "refusing",
+                "confirming",
+                "topic_continuation",
+                "acknowledging",
+                "denying",
+                "clarification_request",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "required": [
+        "method_id",
+        "method_version",
+        "signals_only",
+        "human_verified"
+      ],
+      "properties": {
+        "method_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signals_only": {
+          "const": true
+        },
+        "human_verified": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
