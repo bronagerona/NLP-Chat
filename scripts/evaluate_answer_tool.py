@@ -30,7 +30,7 @@ def _token_kunci(teks):
     """Normalisasi permukaan untuk diagnostik pengulangan, bukan analisis makna."""
     if not isinstance(teks, str):
         return []
-    return re.findall(r"[^\\W_]+", teks.casefold(), flags=re.UNICODE)
+    return re.findall(r"[^\W_]+", teks.casefold(), flags=re.UNICODE)
 
 
 def diagnostik_pengulangan(teks_masukan, teks_respons):
