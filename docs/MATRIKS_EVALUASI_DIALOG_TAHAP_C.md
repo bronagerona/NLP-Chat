@@ -93,3 +93,8 @@ Ini adalah perbaikan keputusan kandidat, bukan bukti bahwa seluruh respons sudah
 Answer Tool kini dapat membentuk satu kandidat jawaban dari beberapa fakta persona yang bertopik terkait, termasuk setelah ditemukan jawaban negatif utama. Pemilihan fakta memeriksa identitas persona, irisan topik, kelengkapan frame, deduplikasi, dan konflik polaritas. Setiap proposisi membawa ID bukti sendiri.
 
 Uji otomatis memakai fakta persona buatan yang eksplisit (bukan dialog template) untuk memastikan dua proposisi dapat digabungkan dan sudut pandang Joni menjadi orang pertama. Ini belum membuktikan seluruh jawaban percakapan menjadi alami; evaluasi runtime dan cakupan relevansi masih perlu diperluas.
+
+
+### Pemeriksaan kecocokan slot semantik
+
+Pencocokan fakta untuk pertanyaan predikat kini ikut memeriksa objek dan pelengkap yang disebut secara eksplisit. Perbedaan nilai yang sama-sama tercatat pada pertanyaan dan fakta akan menolak kecocokan. Fakta yang tidak mencatat objek/pelengkap tetap dapat mendukung klaim umum, tetapi tidak mengisi slot yang hilang.
