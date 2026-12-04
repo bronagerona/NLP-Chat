@@ -235,10 +235,10 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
     analisis_p = _analisis_predikat(predikat, kamus_records) if predikat else None
     analisis_modal = None
     jenis_kalimat = hasil_parser.get("jenis_kalimat")
-    # Pada "Kamu mau makan apa?", objek yang ditanyakan milik verba
-    # dalam Pel (makan), bukan milik verba modal utama (mau).
+    # Pada konstruksi modal, tindakan berada di Pel; modal tetap
+    # disimpan terpisah, baik untuk pertanyaan objek maupun ya/tidak.
     if (
-        jenis_kalimat == "pertanyaan_objek"
+        jenis_kalimat in {"pertanyaan_objek", "pertanyaan_ya_tidak"}
         and pelengkap is not None
         and "verba" in _pos(pelengkap)
     ):
