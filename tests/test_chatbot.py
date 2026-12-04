@@ -962,6 +962,30 @@ class ChatInterfaceTests(unittest.TestCase):
         )
 
 
+class PersonaQuestionRegressionTests(unittest.TestCase):
+    def test_apa_kabar_dijawab_dari_fakta_status_operasional_persona(self):
+        hasil = Chatbot().kirim("Apa kabar?", addressee_id="joni")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Berfungsi.")
+        self.assertEqual(
+            hasil["jawaban"]["evidence"][0]["fact_id"],
+            "persona-joni-berfungsi",
+        )
+
+    def test_siapa_namamu_dijawab_dari_fakta_identitas_persona(self):
+        hasil = Chatbot().kirim("Siapa namamu?", addressee_id="joni")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Joni.")
+        self.assertEqual(
+            hasil["jawaban"]["evidence"][0]["fact_id"],
+            "persona-joni-nama",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
 
