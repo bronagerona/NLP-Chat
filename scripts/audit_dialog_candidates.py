@@ -189,7 +189,7 @@ def audit_candidates(
 
             for flag in flags:
                 flag_counts[flag] += 1
-            if flags:
+            if flags or relations:
                 flags_stream.write(
                     json.dumps(
                         {
@@ -237,6 +237,7 @@ def audit_candidates(
             "Audit hanya menandai ciri bentuk; tidak menetapkan makna atau fungsi dialog.",
             "Pasangan identik atau mirip bukan otomatis duplikasi yang salah.",
             "Penanda fragmen adalah petunjuk pemeriksaan manual, bukan keputusan.",
+            "Baris relasi kandidat ikut ditulis meskipun tidak memiliki penanda kualitas.",
             "Tidak ada teks kandidat yang dijadikan jawaban runtime.",
             "Korpus sumber tidak diubah.",
         ],
