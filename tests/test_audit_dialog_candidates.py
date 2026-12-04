@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.audit_dialog_candidates import audit_candidates, pair_similarity
+from scripts.audit_dialog_candidates import (\n    audit_candidates, pair_similarity, relation_candidates,\n)
 
 
 class DialogCandidateAuditTests(unittest.TestCase):
@@ -57,6 +57,44 @@ class DialogCandidateAuditTests(unittest.TestCase):
                 )
             )
             self.assertFalse(report["runtime_use"])
+            self.assertIn("literal_repeat_candidate", report["relation_candidate_counts"])
+            self.assertIn("relation_candidates", flags[0])
+
+
+    def test_classifies_surface_relation_candidates_conservatively(self):
+        self.assertEqual(
+            relation_candidates("julia", "julia?", True, False),
+            ["confirmation_candidate"],
+        )
+        self.assertEqual(
+            relation_candidates("bersulang", "bersulang.", True, False),
+            ["literal_repeat_candidate"],
+        )
+        self.assertEqual(
+            relation_candidates(
+                "kau tidak tahu", "aku tidak tahu", False, True
+            ),
+            ["perspective_shift_candidate"],
+        )
+        self.assertEqual(
+            relation_candidates(
+                "hai, selamat pagi", "selamat pagi", False, True
+            ),
+            ["social_exchange_candidate"],
+        )
+        self.assertEqual(
+            relation_candidates("ada sesuatu", "oh, ada sesuatu", False, True),
+            ["unclassified_similarity_candidate"],
+        )
+        self.assertEqual(
+            relation_candidates(
+                "aku tidak pernah ke florida",
+                "kau tidak pernah ke florida?",
+                False,
+                True,
+            ),
+            ["confirmation_candidate", "perspective_shift_candidate"],
+        )
 
     def test_rejects_malformed_candidate_record(self):
         with tempfile.TemporaryDirectory() as temp_dir:
