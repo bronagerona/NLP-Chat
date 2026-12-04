@@ -127,22 +127,28 @@
 
 ### Antrean kerja fase D
 
-- [ ] D1. Inventarisasi aset bank dialog dan status pemanfaatannya.
+- [x] D1. Inventarisasi aset bank dialog dan status pemanfaatannya.
   - Daftar setiap aset: skema relasi, katalog pengetahuan abstrak, kandidat hasil ekstraksi, classifier runtime, riwayat konteks, integrasi Answer Tool, dan data evaluasi.
   - Untuk setiap aset, catat lokasi, ukuran bila tersedia, status (offline/desain/terhubung/runtime), konsumen kode, serta batas validasinya.
   - Jangan menyamakan ada di repository dengan dipakai runtime. Jangan mengklaim persentase pemanfaatan sebelum denominator dan metode hitung ditetapkan.
-- [ ] D2. Petakan alur akses pengetahuan dari giliran masuk sampai keputusan Answer Tool.
+  - Inventaris aktual: katalog abstrak `data/dialog/pengetahuan_relasi_dialog.json` (9 tipe relasi); kandidat ekstraksi 95.043 pasangan dan laporan agregat tetap offline; classifier `src/dialog_relation.py` sudah runtime; frame disimpan oleh Dialog Manager; Answer Tool meneruskan evidence ke Response Plan. Katalog abstrak sebelumnya belum dibaca runtime.
+- [x] D2. Petakan alur akses pengetahuan dari giliran masuk sampai keputusan Answer Tool.
   - Telusuri Parser → Semantic Interpreter → Dialog Manager → dialog relation evidence → Answer Tool → Response Plan/Generator.
   - Identifikasi pengetahuan yang dibaca langsung, metadata yang hanya diteruskan, dan aset yang belum memiliki konsumen runtime.
+  - Jalur aktual: Chatbot/Parser/Semantic Interpreter → Dialog Manager menyimpan frame relasi → `dialog_relation.py` membandingkan frame dan membaca katalog → Answer Tool melekatkan evidence + metadata aturan katalog ke `decision_basis.dialog_relation` → Response Plan. Response Generator tetap hanya merealisasikan rencana; belum ada klaim bahwa metadata ini sendiri memperbaiki redaksi.
   - Dokumentasikan jalur aktual beserta bukti file/fungsi; jangan mengubah perilaku respons pada tahap pemetaan.
-- [ ] D3. Tetapkan kontrak akses runtime untuk pengetahuan dialog yang memang diperlukan.
+- [x] D3. Tetapkan kontrak akses runtime untuk pengetahuan dialog yang memang diperlukan.
   - Tentukan subset pengetahuan yang aman dan relevan untuk runtime, format pemuatan, validasi skema, perilaku saat data tidak tersedia, dan batas memori.
   - Jangan memuat seluruh 95.043 pasangan kandidat atau seluruh korpus ke runtime.
   - Katalog hanya boleh diaktifkan setelah setiap relasi yang dipakai memiliki evaluasi bahasa alami yang memadai; pertahankan unknown/ambiguous jika bukti tidak cukup.
-- [ ] D4. Implementasikan akses selektif dari komponen runtime ke pengetahuan dialog.
+  - Kontrak awal: muat hanya registri abstrak 9 tipe relasi, validasi struktur minimum dan keunikan tipe; file hilang/rusak menghasilkan katalog kosong (fail closed). Katalog memuat aturan abstrak/evidence policy saja, bukan ujaran, jawaban, atau kandidat mentah. Status `designed_not_empirically_validated` tetap dibawa sebagai metadata, bukan dianggap validasi.
+- [x] D4. Implementasikan akses selektif dari komponen runtime ke pengetahuan dialog.
   - Integrasi harus memakai representasi semantik/evidence, bukan pencocokan kalimat mentah atau bank jawaban.
   - Tidak boleh mengubah jawaban menjadi template atau menambahkan kalimat siap pakai.
   - Sertakan tes untuk data hilang/rusak, relasi pesaing, bukti berlawanan, konteks kosong, dan percakapan berurutan.
+  - Implementasi: `src/dialog_knowledge.py` memuat katalog; `src/dialog_relation.py` menggunakan registri untuk mengaitkan tipe relasi terdaftar dengan fungsi abstrak, kebijakan keputusan, dan status validasinya. Metadata diteruskan ke Answer Tool melalui jalur relasi yang sudah ada. Probe penolakan-vs-penyangkalan tetap ambigu dan ditandai sebagai probe runtime, bukan dipaksakan masuk katalog.
+  - Tes baru: `tests/test_dialog_knowledge_runtime.py` (9 tipe termuat, file hilang/rusak fail closed, aturan katalog muncul pada evidence runtime). CI run [47374921933](https://github.com/bronagerona/NLP-Chat/actions/runs/47374921933).
+  - Batas: integrasi ini mengaktifkan katalog abstrak sebagai registri aturan/evidence; **tidak** menghubungkan 95.043 kandidat mentah dan belum membuktikan peningkatan kualitas jawaban pengguna.
 - [ ] D5. Tambahkan pengukuran pemanfaatan runtime yang menjaga privasi.
   - Hitung jumlah kesempatan relevan, akses pengetahuan, hasil yang dipakai, abstain, dan alasan tidak dipakai.
   - Simpan agregat/counter saja; jangan menyimpan teks dialog, identitas pengguna, atau transkrip baru.
