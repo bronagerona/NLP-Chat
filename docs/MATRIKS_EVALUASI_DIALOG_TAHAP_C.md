@@ -79,3 +79,10 @@ Kandidat Answer Tool kini membawa:
 - `decision_basis.evidence_ids`: ID fakta pendukung yang dibawa kandidat.
 
 Response Plan meneruskan metadata ini. Dengan demikian evaluator dan audit dapat membedakan respons yang menjawab informasi, menambah fakta berbukti, mengakui isi, melanjutkan topik, menangani kekurangan informasi, menanggapi instruksi, atau hanya merealisasikan ulang frame masukan. Klasifikasi ini belum mengubah pemilihan kandidat dan tidak boleh dibaca sebagai penilaian relevansi otomatis.
+
+
+### Pemilihan kandidat kontribusi (Tahap D)
+
+Answer Tool kini tidak hanya memberi label kontribusi. Pemilih kandidat menerapkan urutan: prioritas tujuan/peran, peringkat kontribusi, kemudian jumlah bukti yang terhubung. Pengulangan makna masukan kalah dari kontribusi yang lebih berguna pada prioritas tujuan yang sama. Bila tidak ada alternatif, kandidat pengulangan tetap menjadi fallback agar sistem tidak membuang satu-satunya rencana yang tersedia. Pengacakan dibatasi pada kandidat yang benar-benar setara.
+
+Ini adalah perbaikan keputusan kandidat, bukan bukti bahwa seluruh respons sudah alami. Evaluasi berikutnya tetap perlu memeriksa kualitas respons yang benar-benar dihasilkan.
