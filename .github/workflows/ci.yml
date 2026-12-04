@@ -31,5 +31,7 @@ jobs:
       - name: Run unit tests
         timeout-minutes: 10
         run: python -m unittest discover -s tests -v
+      - name: Evaluate held-out dialog relation knowledge
+        run: python scripts/evaluate_dialog_relation_knowledge.py
       - name: Replay Answer Tool evaluation corpus
         run: python scripts/evaluate_answer_tool.py
