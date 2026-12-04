@@ -1209,19 +1209,42 @@ def _pilih_rencana_respons(kandidat):
         "mengakui_fungsi_sosial": {"mengakui_fungsi_sosial": 0},
         "membuka_interaksi": {"mengakui_fungsi_sosial": 0},
     }
+    peringkat_kontribusi = {
+        "provide_requested_information": 0,
+        "add_grounded_information": 1,
+        "explain_grounded_persona_boundary": 2,
+        "respond_to_instruction": 3,
+        "continue_shared_topic": 4,
+        "acknowledge_understood_content": 5,
+        "complete_contextual_fragment": 6,
+        "handle_information_gap": 7,
+        "request_missing_structure": 8,
+        "no_lexical_contribution": 9,
+        "repeat_or_restate_input_meaning": 10,
+    }
     urutan = []
     for indeks, item in enumerate(kandidat):
         if not isinstance(item, Mapping):
             continue
         tujuan = item.get("tujuan_percakapan")
         peran = item.get("peran_kandidat")
-        nilai = prioritas.get(tujuan, {}).get(peran, 50)
-        urutan.append((nilai, indeks, item))
+        nilai_tujuan = prioritas.get(tujuan, {}).get(peran, 50)
+        kontribusi = peringkat_kontribusi.get(item.get("contribution"), 50)
+        dasar = item.get("decision_basis")
+        bukti = (
+            len(dasar.get("evidence_ids", []))
+            if isinstance(dasar, Mapping)
+            and isinstance(dasar.get("evidence_ids"), list)
+            else 0
+        )
+        # Tujuan tetap utama; pada tujuan setara, pilih kontribusi yang
+        # lebih bermakna dan lebih kuat dukungan faktanya.
+        urutan.append(((nilai_tujuan, kontribusi, -bukti), indeks, item))
     if not urutan:
         return None
     nilai_terbaik = min(item[0] for item in urutan)
     setara = [item[2] for item in urutan if item[0] == nilai_terbaik]
-    # Acak hanya tindakan yang sama-sama relevan dan setara prioritasnya.
+    # Acak hanya kandidat yang setara pada tujuan, kontribusi, dan bukti.
     return deepcopy(random.choice(setara))
 
 
@@ -1630,6 +1653,8 @@ def hasilkan_respons(
         ),
         "status": "terpilih" if terpilih else "tidak_ada_kandidat",
         "arah": terpilih.get("arah") if terpilih else None,
+        "contribution": terpilih.get("contribution") if terpilih else None,
+        "decision_basis": deepcopy(terpilih.get("decision_basis")) if terpilih else None,
         "jumlah_kandidat": len(kandidat),
     }
     # Kontrak baru yang netral dari detail aksi internal Answer Tool.
