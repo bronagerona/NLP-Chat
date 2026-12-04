@@ -21,6 +21,7 @@ _TARGET_RELATION = {
     "cara": "cara",
     "jumlah": "jumlah",
     "predikat": "predikat",
+    "konfirmasi": "predikat",
 }
 
 
@@ -168,7 +169,7 @@ def _matches(frame, fact):
         # Predikat dan objek yang disebut tetap menjadi penyaring fakta.
         requested_object = _terms(frame.get("objek"))
         fact_object = _fact_terms(proposition, "object") or _fact_terms(proposition, "objek")
-        if requested_object and requested_object != fact_object:
+        if frame.get("target_pertanyaan") != "konfirmasi" and requested_object and requested_object != fact_object:
             return False
     return True
 
@@ -330,7 +331,7 @@ def bentuk_jawaban(snapshot):
                 or bool(predikat_fakta.get("negasi"))
             )
         )
-        if target == "objek" and negatif:
+        if target in {"objek", "konfirmasi"} and negatif:
             fakta_negatif.append(fact)
             continue
         value = _fact_value(proposition, relation)
