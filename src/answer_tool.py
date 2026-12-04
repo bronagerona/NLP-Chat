@@ -1111,6 +1111,8 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
             "realisasikan_pertanyaan_preferensi",
         }:
             peran = "mengembangkan_percakapan"
+        elif aksi == "realisasikan_pengakuan_fakta_pengguna":
+            peran = "mengakui_fakta_pengguna"
         elif aksi in {"realisasikan_frame_semantik", "realisasikan_fragmen_semantik"}:
             peran = (
                 "menanggapi_perintah"
@@ -1142,7 +1144,8 @@ def _pilih_rencana_respons(kandidat):
         "menanggapi_pernyataan": {
             "berbagi_fakta_persona": 0,
             "mengembangkan_percakapan": 1,
-            "menanggapi_pernyataan": 2,
+            "mengakui_fakta_pengguna": 2,
+            "menanggapi_pernyataan": 3,
         },
         "menanggapi_permintaan": {"menanggapi_perintah": 0},
         "menanggapi_larangan": {"menanggapi_perintah": 0},
@@ -1295,6 +1298,29 @@ def _buat_kandidat_respons(
             "persona": deepcopy(persona),
         }]
         if makna.get("jenis") == "pernyataan":
+            pelaku = makna.get("pelaku")
+            turn = snapshot.get("turn")
+            speaker = turn.get("speaker") if isinstance(turn, Mapping) else None
+            if (
+                isinstance(pelaku, Mapping)
+                and _terms(pelaku) in (["aku"], ["saya"])
+                and pelaku.get("participant_id") == speaker
+                and isinstance(speaker, str)
+            ):
+                frame_pengakuan = deepcopy(makna)
+                frame_pengakuan["pelaku"] = {
+                    "jenis": "rujukan_pronominal",
+                    "lemma": ["kamu"],
+                    "kata": ["kamu"],
+                    "participant_id": speaker,
+                    "status_rujukan": "terselesaikan_dari_identitas",
+                }
+                kandidat.append({
+                    "arah": "mengakui_fakta_pengguna",
+                    "aksi": "realisasikan_pengakuan_fakta_pengguna",
+                    "isi": frame_pengakuan,
+                    "persona": deepcopy(persona),
+                })
             kandidat.extend(_kandidat_tanggapan_konsumsi(makna, snapshot))
             pertanyaan_lanjutan = _pertanyaan_lanjutan_tujuan(makna, snapshot)
             if pertanyaan_lanjutan:
@@ -1389,6 +1415,7 @@ def _realisasikan_rencana_respons(
 
     aksi = rencana.get("aksi")
     if aksi in {
+        "realisasikan_pengakuan_fakta_pengguna",
         "realisasikan_pertanyaan_penilaian",
         "realisasikan_pertanyaan_preferensi",
         "ajukan_pertanyaan_lanjutan",
