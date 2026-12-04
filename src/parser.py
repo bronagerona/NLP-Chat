@@ -1063,7 +1063,10 @@ def parse(hasil_morfologi):
             akhir, bagian = pelengkap
             unsur.append(_unsur("Pel", bagian))
             if akhir == len(items):
-                return _hasil("cocok", "S-P-Pel", unsur)
+                return _hasil(
+                    "cocok", "S-P-Pel", unsur,
+                    jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif",
+                )
 
             # Pelengkap verbal transitif dapat diikuti objek, misalnya
             # "ingin menyampaikan sesuatu". Valensi ditentukan dari metadata sintaksis verba yang dikenali.
@@ -1091,13 +1094,19 @@ def parse(hasil_morfologi):
                     akhir_o, bagian_o = objek_pelengkap
                     unsur.append(_unsur("O", bagian_o))
                     if akhir_o == len(items):
-                        return _hasil("cocok", "S-P-Pel-O", unsur)
+                        return _hasil(
+                            "cocok", "S-P-Pel-O", unsur,
+                            jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif",
+                        )
                     keterangan_o = _frasa_keterangan(items, akhir_o)
                     if keterangan_o is not None:
                         akhir_k, bagian_k = keterangan_o
                         if akhir_k == len(items):
                             unsur.append(_unsur("K", bagian_k))
-                            return _hasil("cocok", "S-P-Pel-O-K", unsur)
+                            return _hasil(
+                                "cocok", "S-P-Pel-O-K", unsur,
+                                jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif",
+                            )
 
             # Keterangan dapat mengikuti pelengkap verbal pada konstruksi modal,
             # misalnya "harus menjemputku di rumah".
@@ -1106,7 +1115,10 @@ def parse(hasil_morfologi):
                 akhir_k, bagian_k = keterangan
                 if akhir_k == len(items):
                     unsur.append(_unsur("K", bagian_k))
-                    return _hasil("cocok", "S-P-Pel-K", unsur)
+                    return _hasil(
+                        "cocok", "S-P-Pel-K", unsur,
+                        jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif",
+                    )
             return _hasil("sebagian", unsur=unsur, alasan="Token setelah pelengkap modal belum didukung.")
         return _hasil("sebagian", unsur=unsur, alasan="Predikat modal memerlukan pelengkap verbal atau nominal yang didukung.")
 
