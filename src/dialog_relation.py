@@ -1,0 +1,163 @@
+"""Analisis relasi antargiliran berbasis frame semantik yang konservatif.
+
+Status hanya menyatakan kecocokan struktur/evidence; bukan kepastian maksud pragmatis.
+Modul ini tidak menghasilkan respons dan tidak menyimpan teks dialog.
+"""
+from collections.abc import Mapping
+
+
+_JENIS_UJI = (
+    "answering",
+    "denying",
+    "confirming",
+    "correcting",
+    "topic_continuation",
+    "refusing_or_denying",
+    "social_response",
+    "acknowledging",
+    "clarification_request",
+)
+
+
+def frame_relasi_dari_semantik(hasil_semantik, parser_status, sentence_type=None):
+    """Proyeksikan hasil parser/semantik menjadi fitur relasi tanpa teks ujaran."""
+    semantic = hasil_semantik if isinstance(hasil_semantik, Mapping) else {}
+    meaning = semantic.get("makna")
+    meaning = meaning if isinstance(meaning, Mapping) else {}
+    predicate = meaning.get("predikat")
+    predicate = predicate if isinstance(predicate, Mapping) else {}
+    subject = meaning.get("pelaku")
+    subject = subject if isinstance(subject, Mapping) else {}
+    obj = meaning.get("objek")
+    obj = obj if isinstance(obj, Mapping) else {}
+    return {
+        "parse_status": parser_status,
+        "semantic_status": semantic.get("status"),
+        "sentence_type": sentence_type or semantic.get("jenis_kalimat"),
+        "meaning_type": meaning.get("jenis"),
+        "question_target": meaning.get("target_pertanyaan"),
+        "subject": list(subject.get("lemma", [])),
+        "predicate": list(predicate.get("lemma", [])),
+        "object": list(obj.get("lemma", [])),
+        "polarity": predicate.get("polaritas", "positive"),
+        "social_function": meaning.get("fungsi_sosial"),
+    }
+
+
+def _probe(kind, first, second):
+    if kind == "clarification_request":
+        if second["parse_status"] != "cocok" or second["meaning_type"] != "pertanyaan":
+            return "insufficient_evidence", []
+        shared = bool(set(first["predicate"]).intersection(second["predicate"]))
+        missing_slot = second["question_target"] in {"pelengkap", "objek"}
+        if first["semantic_status"] == "sebagian" and shared and missing_slot:
+            return "context_dependent", ["incomplete_prior_frame", "shared_predicate", "targeted_missing_slot"]
+        return "insufficient_evidence", []
+
+    if first["parse_status"] != "cocok" or second["parse_status"] != "cocok":
+        return "not_parseable", []
+
+    p1, p2 = set(first["predicate"]), set(second["predicate"])
+    s1, s2 = set(first["subject"]), set(second["subject"])
+    o1, o2 = set(first["object"]), set(second["object"])
+    same_predicate = bool(p1.intersection(p2))
+    same_object = bool(o1.intersection(o2))
+
+    if kind == "social_response":
+        if second["meaning_type"] != "tindakan_sosial":
+            return "rejected_structure", []
+        social_cues = {
+            "ungkapan_terima_kasih": {"bantu"},
+            "ungkapan_permintaan_maaf": {"salah"},
+            "ungkapan_perpisahan": {"pergi"},
+        }
+        cues = social_cues.get(second["social_function"], set())
+        if cues.intersection(first["predicate"]):
+            return "context_dependent", ["recognized_social_function", "matching_prior_context_cue"]
+        return "insufficient_evidence", ["recognized_social_function"]
+
+    if kind == "acknowledging":
+        if "jelas" in first["predicate"] and "paham" in second["predicate"]:
+            return "context_dependent", ["explanation_context", "understanding_act"]
+        return "insufficient_evidence", []
+
+    if kind == "answering":
+        if first["meaning_type"] == "pertanyaan" and first["question_target"] == "objek" and same_predicate and o2:
+            return "candidate_structure", ["question_target_object", "shared_predicate", "supplied_object"]
+        return "rejected_structure", []
+
+    if kind == "denying":
+        if first["sentence_type"] == "pertanyaan_ya_tidak" and same_predicate and second["polarity"] == "negatif":
+            return "candidate_structure", ["yes_no_question", "shared_predicate", "negative_stance"]
+        return "rejected_structure", []
+
+    if kind == "confirming":
+        if first["sentence_type"] == "pertanyaan_ya_tidak" and same_predicate and same_object and second["polarity"] != "negatif":
+            return "candidate_structure", ["yes_no_question", "shared_predicate", "matching_object", "non_negative_stance"]
+        return "rejected_structure", []
+
+    if kind == "correcting":
+        if same_predicate and s1.intersection(s2) and o1 and o2 and not same_object:
+            return "candidate_structure", ["shared_predicate", "shared_subject", "replacement_object"]
+        return "rejected_structure", []
+
+    if kind == "topic_continuation":
+        if o1 and s2 and o1.intersection(s2):
+            return "candidate_structure", ["prior_object_reused_as_current_subject"]
+        return "rejected_structure", []
+
+    if kind == "refusing_or_denying":
+        request_like = first["sentence_type"] in {"permintaan", "perintah_langsung"}
+        if request_like and same_predicate and same_object and second["polarity"] == "negatif":
+            return "ambiguous_structure", ["prior_request", "matching_predicate", "matching_object", "negative_stance"]
+        return "rejected_structure", []
+
+    return "unknown", []
+
+
+def uji_relasi_tertentu(kind, first, second):
+    """Kembalikan status probe tunggal; dipakai evaluator dan tes runtime."""
+    if not isinstance(first, Mapping) or not isinstance(second, Mapping):
+        return "insufficient_evidence"
+    status, _ = _probe(kind, first, second)
+    return status
+
+
+def analisis_relasi_antargiliran(first, second):
+    """Hasilkan kandidat relasi dengan status ketidakpastian dan jenis bukti."""
+    if not isinstance(first, Mapping) or not isinstance(second, Mapping):
+        return {
+            "status": "insufficient_evidence",
+            "candidates": [],
+            "evidence": [],
+        }
+
+    candidates = []
+    for kind in _JENIS_UJI:
+        status, evidence = _probe(kind, first, second)
+        if status not in {"candidate_structure", "context_dependent", "ambiguous_structure"}:
+            continue
+        relation = "responding" if kind == "social_response" else kind
+        if kind == "refusing_or_denying":
+            relation = "refusing_or_denying"
+        candidates.append({
+            "relation_type": relation,
+            "status": status,
+            "evidence_kinds": evidence,
+            "scope": "narrow_structural_probe",
+        })
+
+    if len(candidates) > 1:
+        status = "ambiguous_structure"
+    elif candidates:
+        status = candidates[0]["status"]
+    elif first.get("parse_status") != "cocok" or second.get("parse_status") != "cocok":
+        status = "not_parseable"
+    else:
+        status = "insufficient_evidence"
+
+    return {
+        "status": status,
+        "candidates": candidates,
+        "evidence": [kind for item in candidates for kind in item["evidence_kinds"]],
+    }
