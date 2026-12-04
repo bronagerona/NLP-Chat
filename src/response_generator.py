@@ -93,6 +93,13 @@ def realisasikan_response_plan(response_plan, variasi=0):
         return _jawaban_fakta(isi)
     if jenis == "frame_semantik":
         return _frame_tunggal(isi, variasi)
+    if jenis == "fragmen_semantik":
+        if not isinstance(isi, Mapping) or isi.get("jenis") != "fragmen_tujuan":
+            return None
+        bagian = []
+        for unsur in isi.get("keterangan", []):
+            bagian.extend(_kata(unsur))
+        return " ".join(_kapital(bagian, True)) + "." if bagian else None
     if jenis == "proposisi_kontekstual":
         return _frame_tunggal(isi, variasi)
     if jenis == "kumpulan_proposisi":
