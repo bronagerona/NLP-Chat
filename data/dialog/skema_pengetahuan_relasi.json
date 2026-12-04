@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bronagerona/NLP-Chat/blob/main/data/dialog/skema_pengetahuan_relasi.json",
+  "title": "Compact Offline Dialog Relation Knowledge",
+  "description": "Schema for abstract inter-turn relation knowledge. No dialogue text, utterance examples, response strings, or runtime activation.",
+  "type": "object",
+  "required": [
+    "knowledge_version",
+    "purpose",
+    "runtime_use",
+    "contains_dialog_text",
+    "contains_response_text",
+    "source_scope",
+    "relation_rules",
+    "global_constraints"
+  ],
+  "properties": {
+    "knowledge_version": {
+      "const": "1.0"
+    },
+    "purpose": {
+      "const": "abstract_dialog_relation_knowledge"
+    },
+    "runtime_use": {
+      "const": false
+    },
+    "contains_dialog_text": {
+      "const": false
+    },
+    "contains_response_text": {
+      "const": false
+    },
+    "source_scope": {
+      "type": "object",
+      "required": [
+        "corpus_candidate_count",
+        "extraction_method",
+        "semantic_validation"
+      ],
+      "properties": {
+        "corpus_candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extraction_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_validation": {
+          "enum": [
+            "not_performed",
+            "partially_evaluated",
+            "evaluated"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationRule"
+      }
+    },
+    "global_constraints": {
+      "type": "object",
+      "required": [
+        "speaker_identity_required_when_relevant",
+        "preserve_unknown",
+        "preserve_multiple_hypotheses",
+        "no_surface_only_gold_label",
+        "no_response_generation"
+      ],
+      "properties": {
+        "speaker_identity_required_when_relevant": {
+          "const": true
+        },
+        "preserve_unknown": {
+          "const": true
+        },
+        "preserve_multiple_hypotheses": {
+          "const": true
+        },
+        "no_surface_only_gold_label": {
+          "const": true
+        },
+        "no_response_generation": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "relationRule": {
+      "type": "object",
+      "required": [
+        "relation_type",
+        "abstract_function",
+        "turn1_role",
+        "turn2_role",
+        "semantic_requirements",
+        "supporting_evidence_kinds",
+        "counter_evidence_kinds",
+        "ambiguity_with",
+        "decision_policy",
+        "validation_status"
+      ],
+      "properties": {
+        "relation_type": {
+          "enum": [
+            "answering",
+            "responding",
+            "correcting",
+            "refusing",
+            "confirming",
+            "topic_continuation",
+            "acknowledging",
+            "denying",
+            "clarification_request"
+          ]
+        },
+        "abstract_function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "turn1_role": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "turn2_role": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "semantic_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supporting_evidence_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counter_evidence_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ambiguity_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision_policy": {
+          "enum": [
+            "candidate_only",
+            "require_semantic_alignment",
+            "abstain_on_conflict"
+          ]
+        },
+        "validation_status": {
+          "enum": [
+            "designed_not_empirically_validated",
+            "partially_validated",
+            "validated_on_held_out_set"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
