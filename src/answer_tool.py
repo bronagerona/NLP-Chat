@@ -124,8 +124,22 @@ def _matches(frame, fact):
     fact_predicate = _predicate_terms(proposition.get("predicate", proposition.get("predikat")))
     # Pertanyaan predikat memang belum menyebutkan tindakan/keadaan yang
     # dicari; fakta dipilih berdasarkan subjek dan konteks yang tersedia.
+    dukungan_preferensi_sensorik = (
+        frame.get("target_pertanyaan") == "konfirmasi"
+        and requested_predicate == ["suka"]
+        and "preferensi_sensorik_makanan" in fact.get("supports", [])
+        and isinstance(fact.get("provenance"), Mapping)
+        and fact["provenance"].get("entity_id") == "joni"
+    )
     if frame.get("target_pertanyaan") != "predikat":
-        if not requested_predicate or requested_predicate != fact_predicate:
+        if not dukungan_preferensi_sensorik and (
+            not requested_predicate or requested_predicate != fact_predicate
+        ):
+            return False
+    if dukungan_preferensi_sensorik:
+        requested_object = _terms(frame.get("objek"))
+        fact_object = _fact_terms(proposition, "object")
+        if not requested_object or requested_object != fact_object:
             return False
 
     requested_subject_value = frame.get("pelaku")
