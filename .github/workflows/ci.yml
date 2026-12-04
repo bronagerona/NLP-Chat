@@ -33,5 +33,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Evaluate held-out dialog relation knowledge
         run: python scripts/evaluate_dialog_relation_knowledge.py
+      - name: Evaluate natural-language dialog relation probes
+        run: python scripts/evaluate_dialog_relation_natural_language.py
       - name: Replay Answer Tool evaluation corpus
         run: python scripts/evaluate_answer_tool.py
