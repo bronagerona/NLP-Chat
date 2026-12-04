@@ -64,6 +64,9 @@
   - CI sukses setelah perbaikan tokenisasi dan deteksi penolakan: [run 47342410595](https://github.com/bronagerona/NLP-Chat/actions/runs/47342410595).
   - Batas: extractor sudah diuji dengan fixture otomatis, tetapi belum dijalankan pada seluruh 95.043 kandidat lokal. C3 akan mengukur distribusi dan ketidakpastian setelah eksekusi korpus penuh.
 - [ ] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
+  - Implementasi diagnostik sudah ditambahkan ke `scripts/extract_dialog_relations.py`: rasio record dengan kandidat, record unknown-only, record multi-hipotesis sebagai proksi ambiguitas, distribusi jumlah hipotesis, kekuatan bukti, dan frekuensi kode fitur. Tes diagnostik ada di `tests/test_extract_dialog_relations.py`.
+  - CI untuk tes diagnostik pada run [47343655981](https://github.com/bronagerona/NLP-Chat/actions/runs/47343655981) telah melewati seluruh unit test; replay evaluasi Answer Tool masih berjalan saat pembaruan ini.
+  - Belum dicentang: extractor belum dijalankan ulang pada seluruh 95.043 kandidat lokal dengan versi diagnostik terbaru. C3 baru selesai setelah laporan penuh tersedia dan ditinjau.
   - Kriteria: jumlah per relasi/status, jumlah unknown/ambiguous, overlap antarkategori, serta keterbatasan metode dilaporkan; tidak mengklaim akurasi semantik tanpa gold/evidence yang memadai.
 - [ ] C4. Rancang representasi pengetahuan dialog ringkas yang dapat diuji terpisah dari korpus.
   - Kriteria: menyimpan pola/relasi abstrak dan kondisi penerapannya, bukan kalimat korpus atau pasangan ujaran mentah; ukuran seluruh keluaran tetap di bawah 100 MB.
