@@ -103,3 +103,8 @@ Pencocokan fakta untuk pertanyaan predikat kini ikut memeriksa objek dan pelengk
 ### Jawaban positif persona multi-fakta
 
 Jalur jawaban positif kini dapat menghasilkan satu Response Plan berisi beberapa proposisi persona ketika pertanyaan ditujukan kepada Joni dan lebih dari satu fakta terkait ditemukan. Tiap proposisi dipertahankan sebagai struktur semantik dan dilengkapi ID bukti. Jika tidak ada fakta tambahan, jawaban positif tetap memakai jalur lama. Pengujian mencakup penggabungan dua fakta positif serta pembatasan agar mekanisme ini tidak dipakai untuk pertanyaan yang ditujukan kepada peserta lain.
+
+
+### Evaluasi relevansi fakta kontekstual
+
+Pemeriksaan relevansi sekarang membedakan kesamaan kata dari kesamaan peran semantik. Fakta dapat dikaitkan melalui predikat, objek, pelengkap yang cocok pada perannya, atau relasi modal pelengkap-ke-predikat; keterangan harus cocok jenis dan nilainya. Pengujian regresi memastikan fakta yang cocok pada objek/pelengkap tetap dapat digunakan dan kemiripan kata lintas peran tidak otomatis dianggap relevan.
