@@ -792,6 +792,22 @@ def realisasikan_proposisi(hasil_jawaban):
 
     if not isinstance(proposition, Mapping) or proposition.get("jenis") != "jawaban":
         raise ValueError("Proposisi jawaban lengkap tidak valid.")
+
+    teks = realisasikan_response_plan({
+        "status": "siap_direalisasikan",
+        "content_type": "jawaban_berdasarkan_fakta",
+        "content": proposition,
+    })
+    if teks is not None:
+        return {
+            "status": "dihasilkan",
+            "fungsi_ujaran": "jawaban",
+            "respons": teks,
+            "proposition": proposition,
+            "evidence": list(evidence) if isinstance(evidence, list) else [],
+            "alasan": None,
+        }
+
     nilai = proposition.get("nilai")
     if isinstance(nilai, Mapping):
         kata = _kata_peran(nilai)
