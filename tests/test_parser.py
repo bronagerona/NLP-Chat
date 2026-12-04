@@ -29,6 +29,14 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil_bermain["pola"], "S-P")
         self.assertEqual(hasil_bermain["unsur"][1]["lemma"], ["main"])
 
+    def test_modal_penglihatan_dengan_bentuk_kepemilikan_sekitarmu(self):
+        hasil = self.analisis("Kamu bisa melihat benda di sekitarmu?")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_ya_tidak")
+        self.assertEqual(hasil["pola"], "S-P-Pel-O-K")
+        unsur = {item["fungsi"]: item for item in hasil["unsur"]}
+        self.assertEqual(unsur["Pel"]["lemma"], ["lihat"])
+        self.assertEqual(unsur["K"]["lemma"], ["di", "sekitar"])
     def test_penanda_aspek_sebelum_predikat_verbal(self):
         contoh = {
             "Ibu sedang makan.": ["sedang", "makan"],
