@@ -122,6 +122,14 @@ class DialogRelationRuntimeTests(unittest.TestCase):
         )
         relation = result["response_plan"]["decision_basis"]["dialog_relation"]
         self.assertEqual(relation["status"], "context_dependent")
+        self.assertEqual(
+            relation["candidates"][0]["knowledge_source"],
+            "dialog_relation_catalog",
+        )
+        self.assertEqual(
+            relation["candidates"][0]["knowledge_rule"]["decision_policy"],
+            "abstain_on_conflict",
+        )
         self.assertIsNone(result["respons"])
         self.assertEqual(result["status"], "dikenali_tanpa_respons")
 
