@@ -50,8 +50,15 @@ class LocalNeuralGeneratorTests(unittest.TestCase):
         second_payload = json.loads(second_request.data.decode("utf-8"))
         self.assertEqual(first_request.full_url, "http://127.0.0.1:8080/v1/chat/completions")
         self.assertEqual(first_payload["messages"][-1]["content"], "Aku membeli sepeda.")
-        self.assertIn("verified_facts", first_payload["messages"][1]["content"])
-        self.assertEqual(second_payload["messages"][-3]["role"], "user")
+        self.assertEqual(
+            [message["role"] for message in first_payload["messages"]],
+            ["system", "user"],
+        )
+        self.assertIn("verified_facts", first_payload["messages"][0]["content"])
+        self.assertEqual(
+            [message["role"] for message in second_payload["messages"]],
+            ["system", "user", "assistant", "user"],
+        )
         self.assertEqual(second_payload["messages"][-3]["content"], "Aku membeli sepeda.")
         self.assertEqual(second_payload["messages"][-2]["content"], "Wah, sepeda baru!")
 
