@@ -75,6 +75,15 @@ def _jawaban_fakta(proposition):
     if not isinstance(proposition, Mapping) or proposition.get("jenis") != "jawaban":
         return None
     nilai = proposition.get("nilai")
+    if isinstance(nilai, Mapping) and nilai.get("jenis") == "identitas_persona":
+        nama = _kata(nilai.get("nama"))
+        peran = _kata(nilai.get("peran"))
+        if not nama or not peran:
+            return None
+        return (
+            "Aku " + " ".join(_kapital(nama, True))
+            + ", " + " ".join(_kapital(peran, True)) + "."
+        )
     kata = _kata(nilai)
     if not kata:
         return None
