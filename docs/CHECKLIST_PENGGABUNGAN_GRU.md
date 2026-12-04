@@ -230,3 +230,11 @@ Matrix, pembobotan dimensi, skor relevansi, dan pemilihan probabilistik dihapus 
 - [x] Answer Tool mencocokkan acuan dengan predikat serta objek kejadian yang tersimpan; acuan "makan nasi" tidak disamakan dengan kejadian yang objeknya berbeda.
 - [x] Uji percakapan "Aku makan nasi kemudian aku mandi" → "Apa yang aku lakukan setelah makan nasi?" menghasilkan jawaban berbasis fakta "Mandi.".
 - [x] Pengujian Parser, pipeline percakapan, validasi kamus, dan evaluasi Answer Tool berhasil pada GitHub Actions run 47234493033.
+
+
+## Pengembangan Answer Tool — pertanyaan lanjutan berbasis tujuan
+- [x] Answer Tool dapat mengubah keterangan tujuan yang benar-benar disebut dalam pernyataan menjadi pertanyaan lanjutan yang relevan.
+- [x] Pergeseran pronomina "aku" menjadi "kamu" hanya dilakukan ketika identitas lawan bicara tersedia secara eksplisit pada giliran percakapan.
+- [x] Pertanyaan lanjutan disusun dari subjek, predikat, dan keterangan tujuan pada makna; bukan diambil dari bank dialog atau fakta persona rekaan.
+- [x] Fakta persona Joni yang relevan tetap memiliki prioritas di atas pertanyaan lanjutan.
+- [ ] Uji percakapan terminal untuk memastikan respons lanjutan terasa alami pada variasi pernyataan dan tidak mengganggu jawaban faktual.
