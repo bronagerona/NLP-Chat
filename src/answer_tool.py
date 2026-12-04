@@ -1090,7 +1090,17 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
     """Anotasi tujuan percakapan dan peran yang dijalankan tiap kandidat."""
     for item in kandidat:
         aksi = item.get("aksi")
-        if aksi == "realisasikan_proposisi":
+        if aksi == "realisasikan_alasan_batas_persona":
+        plan = buat_response_plan(rencana)
+        teks = realisasikan_response_plan(plan, variasi=variasi_realisasi)
+        if teks is not None:
+            return {
+                "status": "dihasilkan", "intent": hasil_intent.get("intent"),
+                "fungsi_ujaran": "jawaban", "respons": teks,
+                "alasan": "Alasan diturunkan dari batas persona dan aktivitas pada respons sebelumnya.",
+            }
+
+    if aksi == "realisasikan_proposisi":
             peran = "menjawab_informasi"
         elif item.get("arah") in {
             "berbagi_fakta_persona_terkait",
@@ -1111,6 +1121,8 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
             "realisasikan_pertanyaan_preferensi",
         }:
             peran = "mengembangkan_percakapan"
+        elif aksi == "realisasikan_alasan_batas_persona":
+            peran = "memberi_informasi_kontekstual"
         elif aksi == "realisasikan_pengakuan_fakta_pengguna":
             peran = "mengakui_fakta_pengguna"
         elif aksi in {"realisasikan_frame_semantik", "realisasikan_fragmen_semantik"}:
@@ -1274,6 +1286,36 @@ def _buat_kandidat_respons(
             "persona": deepcopy(persona),
         }], tujuan)
 
+    if (
+        isinstance(makna, Mapping)
+        and makna.get("jenis") == "pertanyaan"
+        and makna.get("target_pertanyaan") == "alasan"
+        and makna.get("eliptis") is True
+    ):
+        sebelumnya = snapshot.get("previous_assistant_response")
+        isi_sebelumnya = sebelumnya.get("content") if isinstance(sebelumnya, Mapping) else None
+        persona_sekarang = snapshot.get("persona")
+        if (
+            isinstance(sebelumnya, Mapping)
+            and sebelumnya.get("content_type") == "proposisi_kontekstual"
+            and isinstance(isi_sebelumnya, Mapping)
+            and isinstance(isi_sebelumnya.get("pelengkap"), Mapping)
+            and _terms(isi_sebelumnya.get("pelengkap")) == ["cicip"]
+            and isinstance(persona_sekarang, Mapping)
+            and persona_sekarang.get("wujud") == "perangkat_lunak"
+            and persona_sekarang.get("memiliki_tubuh_fisik") is False
+        ):
+            return _beri_tujuan_kandidat([{
+                "arah": "menjelaskan_batas_kemampuan_persona",
+                "aksi": "realisasikan_alasan_batas_persona",
+                "isi": {
+                    "persona": deepcopy(persona_sekarang),
+                    "aktivitas": deepcopy(isi_sebelumnya.get("pelengkap")),
+                },
+                "bukti": [deepcopy(isi_sebelumnya)],
+                "persona": deepcopy(persona_sekarang),
+            }], "memenuhi_kebutuhan_informasi")
+
     if intent == "fragmen_tujuan" and isinstance(makna, Mapping):
         return _beri_tujuan_kandidat([{
             "arah": "menjawab_dengan_fragmen_tujuan",
@@ -1419,6 +1461,7 @@ def _realisasikan_rencana_respons(
     aksi = rencana.get("aksi")
     if aksi in {
         "realisasikan_pengakuan_fakta_pengguna",
+        "realisasikan_alasan_batas_persona",
         "realisasikan_pertanyaan_penilaian",
         "realisasikan_pertanyaan_preferensi",
         "ajukan_pertanyaan_lanjutan",
