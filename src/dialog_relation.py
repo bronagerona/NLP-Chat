@@ -41,6 +41,19 @@ def frame_relasi_dari_semantik(hasil_semantik, parser_status, sentence_type=None
         "subject": list(subject.get("lemma", [])),
         "predicate": list(predicate.get("lemma", [])),
         "object": list(obj.get("lemma", [])),
+        "complement": list(
+            meaning.get("pelengkap", {}).get("lemma", [])
+            if isinstance(meaning.get("pelengkap"), Mapping) else []
+        ),
+        "adjuncts": [
+            {
+                "type": item.get("jenis"),
+                "lemmas": list(item.get("lemma", [])),
+            }
+            for item in meaning.get("keterangan", [])
+            if isinstance(item, Mapping) and item.get("jenis")
+        ] if isinstance(meaning.get("keterangan", []), list) else [],
+        "quantity": bool(meaning.get("kuantitas")),
         "polarity": predicate.get("polaritas", "positive"),
         "social_function": meaning.get("fungsi_sosial"),
     }
@@ -84,9 +97,66 @@ def _probe(kind, first, second):
         return "insufficient_evidence", []
 
     if kind == "answering":
-        if first["meaning_type"] == "pertanyaan" and first["question_target"] == "objek" and same_predicate and o2:
-            return "candidate_structure", ["question_target_object", "shared_predicate", "supplied_object"]
-        return "rejected_structure", []
+        target = first.get("question_target")
+        if first.get("meaning_type") != "pertanyaan":
+            return "rejected_structure", []
+
+        slot_roles = {
+            "pelaku": ("subject",),
+            "objek": ("object",),
+            "predikat": ("predicate",),
+            "pelengkap": ("complement",),
+            "waktu": ("adjunct:waktu", "adjunct:waktu_atau_lokasi"),
+            "lokasi": ("adjunct:tempat", "adjunct:waktu_atau_lokasi"),
+            "alasan": ("adjunct:alasan",),
+            "cara": ("adjunct:cara",),
+            "tujuan": ("adjunct:tujuan",),
+            "asal": ("adjunct:asal",),
+            "jumlah": ("quantity",),
+        }
+        allowed = slot_roles.get(target, ())
+        supplied = set()
+        if second.get("subject"):
+            supplied.add("subject")
+        if second.get("predicate"):
+            supplied.add("predicate")
+        if second.get("object"):
+            supplied.add("object")
+        if second.get("complement"):
+            supplied.add("complement")
+        if second.get("quantity"):
+            supplied.add("quantity")
+        for adjunct in second.get("adjuncts", []):
+            if isinstance(adjunct, Mapping) and adjunct.get("type"):
+                supplied.add("adjunct:" + str(adjunct["type"]))
+
+        matched = next((role for role in allowed if role in supplied), None)
+        if matched is None:
+            return "rejected_structure", []
+
+        evidence = ["requested_slot_supplied"]
+        if target == "predikat":
+            if s1 and not s1.intersection(s2):
+                return "rejected_structure", []
+            if s1.intersection(s2):
+                evidence.append("shared_subject")
+        else:
+            if p1 and not same_predicate:
+                return "rejected_structure", []
+            if same_predicate:
+                evidence.append("shared_predicate")
+            # If the question provides a non-target object, preserve it as
+            # a contextual anchor (e.g. "Who read the book?").
+            if target == "pelaku" and o1 and not o1.intersection(o2):
+                return "rejected_structure", []
+            if target == "pelaku" and o1.intersection(o2):
+                evidence.append("shared_object")
+            if target == "objek" and s1 and s1.intersection(s2):
+                evidence.append("shared_subject")
+        if not any(item in evidence for item in ("shared_predicate", "shared_subject", "shared_object")):
+            return "rejected_structure", []
+        evidence.append("supplied_" + matched.replace(":", "_"))
+        return "candidate_structure", evidence
 
     if kind == "denying":
         if first["sentence_type"] == "pertanyaan_ya_tidak" and same_predicate and second["polarity"] == "negatif":
