@@ -974,16 +974,19 @@ class PersonaQuestionRegressionTests(unittest.TestCase):
             "persona-joni-berfungsi",
         )
 
-    def test_siapa_namamu_dijawab_dari_fakta_identitas_persona(self):
+    def test_siapa_namamu_memperkenalkan_nama_dan_peran_persona(self):
         hasil = Chatbot().kirim("Siapa namamu?", addressee_id="joni")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["status"], "dihasilkan")
-        self.assertEqual(hasil["respons"], "Joni.")
+        self.assertEqual(hasil["respons"], "Aku Joni, Jagoan Parser.")
         self.assertEqual(
             hasil["jawaban"]["evidence"][0]["fact_id"],
-            "persona-joni-nama",
+            "persona-joni-identitas-lengkap",
         )
+        nilai = hasil["jawaban"]["proposition"]["nilai"]
+        self.assertEqual(nilai["nama"]["lemma"], ["joni"])
+        self.assertEqual(nilai["peran"]["lemma"], ["jagoan", "parser"])
 
 
 if __name__ == "__main__":
