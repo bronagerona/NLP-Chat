@@ -82,4 +82,5 @@ class DialogGeneralizationLearnerTests(unittest.TestCase):
         self.assertEqual(report["patterns_retained"], 0)
 
 
-if __result
+if __name__ == "__main__":
+    unittest.main()
