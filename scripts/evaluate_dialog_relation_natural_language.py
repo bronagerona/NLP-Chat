@@ -7,14 +7,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from main import muat_kamus, muat_record_kamus
 from src.parser import parse_teks
 from src.semantic_interpreter import interpretasi_semantik
-
-ROOT = Path(__file__).resolve().parents[1]
 CASES_PATH = ROOT / "data/dialog/uji_relasi_bahasa_alami.json"
 
 
