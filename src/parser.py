@@ -618,7 +618,7 @@ def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
     if subjek is None:
         return None
     akhir_s, bagian_s = subjek
-    if akhir_s + 3 != len(items):
+    if akhir_s + 3 > len(items):
         return None
 
     predikat = items[akhir_s]
@@ -632,10 +632,20 @@ def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
     ):
         return None
 
+    # Acuan temporal boleh berupa verba saja atau verba transitif beserta
+    # objeknya, misalnya "setelah makan" / "setelah makan nasi".
+    akhir_acuan = akhir_s + 3
+    if _verba_transitif(acuan_waktu):
+        objek_acuan = _frasa_objek(items, akhir_acuan)
+        if objek_acuan is not None:
+            akhir_acuan, _ = objek_acuan
+    if akhir_acuan != len(items):
+        return None
+
     unsur = [
         _unsur("S", bagian_s),
         _unsur("P", items[akhir_s:akhir_s + 1]),
-        _unsur("K", items[akhir_s + 1:]),
+        _unsur("K", items[akhir_s + 1:akhir_acuan]),
     ]
     return _hasil(
         "cocok", "S-P-K", unsur,
