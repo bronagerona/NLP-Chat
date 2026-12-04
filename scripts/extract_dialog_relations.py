@@ -187,11 +187,63 @@ def classify_relation_pair(left: str, right: str, source_line: int) -> dict[str,
     }
 
 
+def _update_quality_metrics(record: dict[str, object], metrics: dict[str, object]) -> None:
+    relations = record["candidate_relations"]
+    assert isinstance(relations, list)
+    count = len(relations)
+    distribution = metrics["hypotheses_per_record"]
+    distribution[str(count)] += 1
+    labels = [str(item["relation_type"]) for item in relations]
+    statuses = [str(item["status"]) for item in relations]
+    if labels and all(label == "unknown" for label in labels):
+        metrics["unknown_only_records"] += 1
+    if count > 1:
+        metrics["multiple_hypothesis_records"] += 1
+    else:
+        metrics["single_hypothesis_records"] += 1
+    if any(status == "candidate" for status in statuses):
+        metrics["records_with_candidate"] += 1
+    for item in relations:
+        reliability = item["reliability"]
+        metrics["evidence_strength_counts"][str(reliability["evidence_strength"])] += 1
+        for evidence in item["evidence"]:
+            metrics["evidence_feature_counts"][str(evidence["feature_code"])] += 1
+
+
+def _quality_summary(metrics: dict[str, object], records_analyzed: int) -> dict[str, object]:
+    with_candidate = int(metrics["records_with_candidate"])
+    return {
+        "records_with_candidate": with_candidate,
+        "candidate_record_rate_percent": round(100 * with_candidate / records_analyzed, 2) if records_analyzed else 0.0,
+        "unknown_only_records": int(metrics["unknown_only_records"]),
+        "multiple_hypothesis_records": int(metrics["multiple_hypothesis_records"]),
+        "single_hypothesis_records": int(metrics["single_hypothesis_records"]),
+        "hypotheses_per_record": dict(sorted(metrics["hypotheses_per_record"].items(), key=lambda item: int(item[0]))),
+        "evidence_strength_counts": dict(sorted(metrics["evidence_strength_counts"].items())),
+        "evidence_feature_counts": dict(sorted(metrics["evidence_feature_counts"].items())),
+        "reliability_assessment": "uncalibrated_surface_proxy_not_accuracy",
+        "interpretation": "Candidate rate, ambiguity proxy, and evidence strength describe extractor signals only; they do not measure semantic correctness or calibrated confidence.",
+    }
+
+
+def _new_quality_metrics() -> dict[str, object]:
+    return {
+        "records_with_candidate": 0,
+        "unknown_only_records": 0,
+        "multiple_hypothesis_records": 0,
+        "single_hypothesis_records": 0,
+        "hypotheses_per_record": Counter(),
+        "evidence_strength_counts": Counter(),
+        "evidence_feature_counts": Counter(),
+    }
+
+
 def extract_stream(stream: TextIO) -> tuple[list[dict[str, object]], dict[str, object]]:
     """Small-input helper for tests; production uses extract_file streaming."""
     records: list[dict[str, object]] = []
     relation_counts: Counter[str] = Counter()
     status_counts: Counter[str] = Counter()
+    quality_metrics = _new_quality_metrics()
     invalid = 0
     for line_no, raw in enumerate(stream, start=1):
         if not raw.strip():
@@ -207,6 +259,7 @@ def extract_stream(stream: TextIO) -> tuple[list[dict[str, object]], dict[str, o
             source_line = int(row.get("source_line", line_no))
             record = classify_relation_pair(left, right, source_line)
             records.append(record)
+            _update_quality_metrics(record, quality_metrics)
             for candidate in record["candidate_relations"]:
                 relation_counts[str(candidate["relation_type"])] += 1
                 status_counts[str(candidate["status"])] += 1
@@ -217,6 +270,7 @@ def extract_stream(stream: TextIO) -> tuple[list[dict[str, object]], dict[str, o
         "invalid_records": invalid,
         "relation_hypothesis_counts": dict(sorted(relation_counts.items())),
         "relation_status_counts": dict(sorted(status_counts.items())),
+        "quality_diagnostics": _quality_summary(quality_metrics, len(records)),
     }
 
 
@@ -244,6 +298,7 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
 
     relation_counts: Counter[str] = Counter()
     status_counts: Counter[str] = Counter()
+    quality_metrics = _new_quality_metrics()
     invalid = 0
     analyzed = 0
     written = 0
@@ -271,6 +326,7 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
                 output_stream.write(encoded.decode("utf-8"))
                 written += len(encoded)
                 analyzed += 1
+                _update_quality_metrics(record, quality_metrics)
                 for candidate in record["candidate_relations"]:
                     relation_counts[str(candidate["relation_type"])] += 1
                     status_counts[str(candidate["status"])] += 1
@@ -282,6 +338,7 @@ def extract_file(source: Path, output_dir: Path, max_total_bytes: int = 90 * 102
             "invalid_records": invalid,
             "relation_hypothesis_counts": dict(sorted(relation_counts.items())),
             "relation_status_counts": dict(sorted(status_counts.items())),
+            "quality_diagnostics": _quality_summary(quality_metrics, analyzed),
             "interpretation_limits": [
                 "Semua relasi otomatis adalah hipotesis berbasis sinyal permukaan, bukan label semantik gold.",
                 "Status supported tidak dikeluarkan oleh extractor heuristik ini.",
