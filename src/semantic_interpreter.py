@@ -388,16 +388,15 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         keterangan_temporal = makna["keterangan"][0]
         lemmas_temporal = keterangan_temporal.get("lemma", [])
         kata_temporal = keterangan_temporal.get("kata", [])
-        if (
-            len(lemmas_temporal) > 1
-            and lemmas_temporal[0] in {"setelah", "sebelum"}
-        ):
+        if lemmas_temporal and lemmas_temporal[0] in {"setelah", "sebelum", "kemudian"}:
+            relasi_temporal = "setelah" if lemmas_temporal[0] == "kemudian" else lemmas_temporal[0]
             makna["batasan_temporal"] = {
-                "relasi": lemmas_temporal[0],
-                "acuan": {
-                    "lemma": lemmas_temporal[1:],
-                    "kata": kata_temporal[1:],
-                },
+                "relasi": relasi_temporal,
+                "acuan": (
+                    {"lemma": lemmas_temporal[1:], "kata": kata_temporal[1:]}
+                    if len(lemmas_temporal) > 1 else None
+                ),
+                "mode": "kejadian_berikutnya" if lemmas_temporal[0] == "kemudian" else "acuan_eksplisit",
             }
     if jenis_kalimat == "pertanyaan_jumlah" and objek:
         lemmas_objek = _lemmas(objek)
