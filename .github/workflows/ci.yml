@@ -35,5 +35,7 @@ jobs:
         run: python scripts/evaluate_dialog_relation_knowledge.py
       - name: Evaluate natural-language dialog relation probes
         run: python scripts/evaluate_dialog_relation_natural_language.py
+      - name: Compare dialog relation capability before and after runtime integration
+        run: python scripts/evaluate_dialog_relation_runtime.py
       - name: Replay Answer Tool evaluation corpus
         run: python scripts/evaluate_answer_tool.py
