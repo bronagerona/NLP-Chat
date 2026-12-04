@@ -983,7 +983,7 @@ def _pilih_rencana_respons(kandidat):
 def _buat_kandidat_respons(
     snapshot, hasil_intent, hasil_semantik, hasil_dialog, hasil_jawaban=None
 ):
-    """Bentuk rencana dari kemampuan yang benar-benar didukung pipeline."""
+    """Bentuk rencana respons hanya dari makna, fakta, dan konteks tersedia."""
     makna = (
         hasil_dialog.get("makna")
         if isinstance(hasil_dialog, Mapping) and hasil_dialog.get("makna") is not None
@@ -996,8 +996,37 @@ def _buat_kandidat_respons(
     intent = hasil_intent.get("intent") if isinstance(hasil_intent, Mapping) else None
     persona = snapshot.get("persona")
     tujuan = _tujuan_percakapan(makna, intent)
+
     if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
-        if isinstance(hasil_jawaban, Mapping) and hasil_jawaban.get("status") == "jawaban_lengkap":
+        if (
+            isinstance(hasil_jawaban, Mapping)
+            and hasil_jawaban.get("status") == "jawaban_lengkap"
+        ):
+            kandidat = [{
+                "arah": "jawab_dengan_fakta",
+                "aksi": "realisasikan_proposisi",
+                "isi": deepcopy(hasil_jawaban.get("proposition")),
+                "bukti": deepcopy(hasil_jawaban.get("evidence", [])),
+                "persona": deepcopy(persona),
+            }]
+            evidence_ids = {
+                item.get("fact_id")
+                for item in hasil_jawaban.get("evidence", [])
+                if isinstance(item, Mapping) and item.get("fact_id")
+            }
+            facts = snapshot.get("available_facts", [])
+            if isinstance(facts, list):
+                for fact in facts:
+                    if (
+                        not isinstance(fact, Mapping)
+                        or fact.get("fact_id") not in evidence_ids
+                    ):
+                        continue
+                    frame_kontekstual = _frame_dari_proposisi_fakta(
+                        _fact_proposition(fact)
+                    )
+                    if frame_kontekstual is None:
+                        continue
                     kandidat.append({
                         "arah": "jawab_dengan_proposisi_kontekstual",
                         "aksi": "realisasikan_proposisi_kontekstual",
@@ -1007,15 +1036,79 @@ def _buat_kandidat_respons(
                     })
                     break
             return _beri_tujuan_kandidat(kandidat, tujuan)
+
         return _beri_tujuan_kandidat([{
             "arah": "klarifikasi_atau_abstain",
             "aksi": "bentuk_respons_berdasarkan_batas_pengetahuan",
             "isi": deepcopy(makna),
-            "status_jawaban": hasil_jawaban.get("status") if isinstance(hasil_jawaban, Mapping) else None,
+            "status_jawaban": (
+                hasil_jawaban.get("status")
+                if isinstance(hasil_jawaban, Mapping) else None
+            ),
             "persona": deepcopy(persona),
         }], tujuan)
 
     if intent == "fragmen_sosial":
+        return _beri_tujuan_kandidat([{
+            "arah": "akui_fungsi_sosial",
+            "aksi": "tanpa_balasan_leksikal",
+            "isi": deepcopy(makna),
+            "persona": deepcopy(persona),
+        }], tujuan)
+
+    if isinstance(makna, Mapping) and status_semantik == "lengkap":
+        kandidat = [{
+            "arah": "tanggapi_berdasarkan_makna",
+            "aksi": "realisasikan_frame_semantik",
+            "isi": deepcopy(makna),
+            "persona": deepcopy(persona),
+        }]
+        if makna.get("jenis") == "pernyataan" and isinstance(persona, Mapping):
+            nama_persona = str(persona.get("nama", "")).casefold()
+            topik_pengguna = _topik_frame(makna)
+            fakta_persona = []
+            facts = snapshot.get("available_facts", [])
+            if nama_persona and topik_pengguna and isinstance(facts, list):
+                for fact in facts:
+                    if not isinstance(fact, Mapping):
+                        continue
+                    provenance = fact.get("provenance")
+                    proposition = _fact_proposition(fact)
+                    if (
+                        not isinstance(provenance, Mapping)
+                        or not isinstance(proposition, Mapping)
+                    ):
+                        continue
+                    sumber = provenance.get("source")
+                    subjek = proposition.get("subject", proposition.get("pelaku"))
+                    identitas = str(provenance.get("entity_id", "")).casefold()
+                    nama_subjek = set(_terms(subjek))
+                    if sumber in {"klaim_pembicara", "conversation"}:
+                        continue
+                    if nama_persona != identitas and nama_persona not in nama_subjek:
+                        continue
+                    frame_persona = _frame_dari_proposisi_fakta(proposition)
+                    if frame_persona is None:
+                        continue
+                    if not topik_pengguna.intersection(_topik_frame(frame_persona)):
+                        continue
+                    fakta_persona.append((fact, frame_persona))
+
+            fakta_unik = {}
+            konflik_persona = False
+            for fact, frame_persona in fakta_persona:
+                kunci, polaritas = _kunci_fakta_persona(frame_persona)
+                if kunci in fakta_unik:
+                    polaritas_lama = fakta_unik[kunci][2]
+                    if polaritas_lama != polaritas:
+                        konflik_persona = True
+                        break
+                    continue
+                fakta_unik[kunci] = (fact, frame_persona, polaritas)
+
+            if fakta_unik and not konflik_persona:
+                kumpulan = list(fakta_unik.values())
+                beberapa = len(kumpulan) > 1
                 kandidat.append({
                     "arah": (
                         "berbagi_beberapa_fakta_persona_terkait"
@@ -1097,7 +1190,7 @@ def hasilkan_respons(
     snapshot, hasil_intent, hasil_semantik=None, hasil_dialog=None,
     variasi_realisasi=0,
 ):
-    """Rencanakan, nilai, pilih, lalu realisasikan respons melalui Answer Tool."""
+    """Rencanakan, pilih, lalu realisasikan respons melalui Answer Tool."""
     if not isinstance(snapshot, Mapping):
         raise TypeError("Snapshot Answer Tool harus berupa mapping.")
 
