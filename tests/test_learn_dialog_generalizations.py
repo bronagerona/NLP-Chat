@@ -51,7 +51,7 @@ class DialogGeneralizationLearnerTests(unittest.TestCase):
             {"utterances": ["question", "answer"]},
         ]
         source = io.StringIO("\n".join(json.dumps(row) for row in rows))
-        report = learn_stream(source, self._analyze, relation_analyzer=self._classifier)
+        report = learn_stream(source, self._analyze, min_support=3, relation_analyzer=self._classifier)
         self.assertEqual(report["source_records_analyzed"], 3)
         self.assertEqual(report["weakly_labeled_records"], 3)
         self.assertEqual(report["patterns_retained"], 1)
