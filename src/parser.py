@@ -834,6 +834,20 @@ def parse(hasil_morfologi):
     if _bukan_kata(items[-1]):
         return _hasil("sebagian", alasan="Rangkaian tanda baca akhir belum didukung.")
 
+    # Fragmen tujuan sebagai jawaban ringkas, misalnya "Untuk belajar."
+    if (
+        len(items) >= 2
+        and _lemma(items[0]) == "untuk"
+        and _pos(items[0]) == "preposisi"
+        and all(_lemma(item) is not None for item in items[1:])
+        and all(_pos(item) in {"verba", "nomina", "adjektiva", "adverbia"} for item in items[1:])
+        and tanda_akhir in {None, ".", "!"}
+    ):
+        return _hasil(
+            "cocok", "FRAGMEN-TUJUAN",
+            [_unsur("K", items)], jenis="fragmen_tujuan",
+        )
+
     perbandingan = _parse_perbandingan(items)
     if perbandingan is not None:
         return perbandingan
