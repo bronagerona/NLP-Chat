@@ -93,53 +93,23 @@ Setiap catatan menyimpan `surface_cues` dan status `heuristic_unverified`. Label
 Pemroses juga mendukung `--start-line` agar sampel dari bagian berbeda korpus dapat dibandingkan tanpa harus memproses seluruh berkas. `--limit` membatasi banyaknya baris yang dibaca mulai dari titik tersebut.
 
 
-## Audit kualitas kandidat dialog mentah
+## Proses korpus lokal dengan batas ukuran
 
-Skrip \`scripts/audit_dialog_candidates.py\` memeriksa hasil JSONL ekstraksi secara streaming. Audit menghasilkan statistik panjang ujaran, pasangan berulang (berdasarkan teks yang dinormalisasi), pasangan dengan dua giliran identik/mirip, serta penanda untuk ujaran sangat pendek/panjang atau kemungkinan fragmen.
+Pemroses tunggal yang digunakan adalah `scripts/process_raw_dialog_corpus.py`. Jalankan hanya satu kali pada korpus asli, dengan satu folder keluaran lokal:
 
-Audit ini hanya menyaring bahan untuk pemeriksaan manual. Kemiripan tidak berarti duplikasi yang salah, dan tanda fragmen tidak membuktikan bahwa ujaran tidak lengkap. Laporan agregat tidak menyalin teks dialog; berkas penanda menyimpan nomor baris, alasan peninjauan (bila ada), jumlah kata, skor kemiripan, dan label relasi kandidat. Pasangan yang memiliki label relasi tetap ditulis meskipun tidak memiliki penanda kualitas. Sumber tidak diubah dan seluruh keluaran tetap offline dengan \`runtime_use: false\`.
+```bash
+python scripts/process_raw_dialog_corpus.py ~/storage/downloads/indo_gru_corpus.txt
+```
 
-## Petunjuk relasi kandidat dari kemiripan ujaran
+Hasil disimpan di `~/indo_gru_learning/`. Tidak perlu membuat sampel 100k/500k/1m/10m dan tidak perlu menjalankan skrip audit atau laporan peninjauan kandidat sebagai rangkaian tahap.
 
-Audit kualitas juga mencatat `relation_candidates` untuk pasangan yang identik atau mirip. Label yang tersedia adalah:
+Pengaman ukuran:
+- Data utama maksimal 90 MiB secara default; dapat diturunkan dengan `--max-data-mb`, tetapi tidak dapat dinaikkan di atas 90 MiB.
+- Sebelum setiap rekaman ditulis, pemroses menghitung ukuran byte rekaman berikutnya. Jika batas akan terlampaui, proses berhenti tanpa menulis rekaman tersebut.
+- Setelah laporan dibuat, ukuran gabungan semua keluaran proses diperiksa lagi. Jika melewati 100 MiB, keluaran proses dibatalkan.
+- Teks sumber tidak disalin ulang sebagai `source_text`, sehingga setiap tuturan hanya disimpan sekali.
+- `--limit` dan `--start-line` tetap tersedia untuk pembatasan baris bila memang diperlukan; keduanya bukan alasan untuk membuat banyak folder sampel.
 
-- `literal_repeat_candidate`: kedua giliran sama setelah normalisasi.
-- `confirmation_candidate`: giliran kedua berbentuk pertanyaan dan mirip dengan giliran pertama.
-- `perspective_shift_candidate`: terdapat perubahan pronomina orang pertama/kedua dengan susunan kata lain yang hampir sama.
-- `social_exchange_candidate`: kedua giliran memuat penanda sosial yang dikenali, misalnya sapaan atau ungkapan kesopanan.
-- `unclassified_similarity_candidate`: pasangan mirip tetapi belum cocok dengan petunjuk di atas.
+Pasangan dengan pemisah `./` tetap berstatus `candidate_unverified`. Pemisah tersebut tidak membuktikan bahwa dua bagian adalah giliran dua pembicara. Identitas pembicara tidak ditebak. Hasil ekstraksi ini hanya bahan lokal untuk peninjauan dan belum menjadi pengetahuan Joni.
 
-Label dapat muncul lebih dari satu pada satu pasangan. Semua label merupakan petunjuk permukaan, bukan anotasi semantik atau keputusan bahwa dialog tersebut benar. Contohnya, tanda tanya dapat menunjukkan konfirmasi, tetapi konteks percakapan tetap diperlukan untuk memastikannya. Penanda ini hanya untuk audit offline; tidak menjadi template, bank jawaban, atau perilaku runtime Joni.
-
-
-
-## Pemeriksaan isi kandidat secara lokal
-
-Skrip `scripts/review_dialog_candidates.py` menggabungkan `dialog_pairs.jsonl` dan `candidate_audit_flags.jsonl` yang tersedia di perangkat pengguna, lalu menulis laporan teks lokal yang mengelompokkan isi dialog menurut `relation_candidates`, termasuk kandidat relasi sosial yang tidak memiliki penanda kualitas lain. Skrip mendukung pemilihan satu kategori dan pembatasan jumlah entri per kategori. Laporan memuat nomor baris sumber, penanda audit (atau tanda `-` bila tidak ada), serta dua tuturan untuk pemeriksaan manusia. Ringkasan `audit_rows_without_relation_candidate` menghitung baris berkas audit yang tidak memiliki label relasi yang ditampilkan; angka ini bukan jumlah pasangan yang hilang dari korpus.
-
-Laporan ini dapat memuat teks korpus. Simpan hanya di perangkat lokal; jangan commit, unggah, atau bagikan tanpa memastikan hak dan lisensi sumber korpus. Skrip hanya membaca kedua berkas masukan dan tidak mengubah korpus, hasil ekstraksi, maupun keluaran audit. Laporan bukan bank jawaban dan tidak digunakan oleh runtime Joni.
-
-## Aturan operasional baru: batas hasil 100 MB
-
-Batas keras seluruh hasil turunan dari satu proses pembelajaran korpus adalah **100 MB**. Untuk memberi ruang bagi laporan dan metadata, keluaran data utama ditargetkan maksimal **90 MB**. Proses wajib memeriksa batas sebelum menulis setiap rekaman; tidak boleh menulis melewati batas.
-
-Ketentuan kerja:
-- Korpus asli tetap satu-satunya sumber dan tidak pernah diubah.
-- Tidak membuat rangkaian folder sampel 100k, 500k, 1m, dan 10m.
-- Tidak menjalankan audit berulang sebagai tahap wajib. Pemeriksaan dilakukan hanya jika ada pertanyaan teknis tertentu.
-- Hasil turunan disimpan dalam satu lokasi kerja lokal, bukan di repositori GitHub.
-- Hanya anotasi kemampuan yang sudah ditinjau yang boleh menjadi data pembelajaran/evaluasi proyek. Kandidat hasil pemisahan teks tidak otomatis dianggap dialog benar.
-- Hasil pembelajaran runtime harus berupa struktur pengetahuan ringkas, bukan salinan kalimat korpus atau bank jawaban.
-- Sebelum proses menghasilkan data, perkiraan ukuran dan batas maksimum harus jelas. Jika batas tercapai, proses berhenti dengan status yang terbaca.
-
-Batas 100 MB berlaku untuk seluruh artefak hasil pembelajaran yang disimpan, bukan untuk ukuran korpus sumber. Korpus 422 MB tetap boleh berada di penyimpanan sumber tanpa digandakan.
-
-## Urutan kerja yang disederhanakan
-
-1. Tetapkan satu proses ekstraksi terkontrol dengan batas ukuran keluaran.
-2. Pilih sejumlah contoh dari keseluruhan sumber untuk ditinjau; jangan menganggap pemisah teks sebagai bukti bahwa dua ujaran berasal dari dua pembicara.
-3. Anotasi relasi dan kemampuan dialog yang benar-benar didukung konteks.
-4. Gunakan anotasi untuk memperluas evaluasi Answer Tool dan memperbaiki mekanisme umum.
-5. Simpan hanya struktur pengetahuan/evaluasi yang diperlukan; hapus keluaran sementara setelah hasil terpilih tersimpan.
-
-Tidak ada target jumlah audit. Audit bukan tahapan pembelajaran dan tidak boleh menjadi pekerjaan berulang tanpa pertanyaan yang jelas.
+Korpus sumber tidak diubah, tidak disalin ke GitHub, dan tidak dipakai sebagai bank jawaban runtime. Hanya anotasi kemampuan yang sudah ditinjau manusia yang dapat dipertimbangkan untuk evaluasi. Tidak ada jawaban atau dialog template yang dibuat dari korpus.
