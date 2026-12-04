@@ -553,6 +553,20 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertNotIn("terkait makan", hasil["respons"])
         self.assertIn("belum tersedia", hasil["respons"])
 
+    def test_kenapa_eliptis_menjelaskan_batas_persona_dari_respons_sebelumnya(self):
+        bot = Chatbot()
+        hasil_awal = bot.kirim("Kamu suka nasi?", addressee_id="joni")
+        self.assertEqual(hasil_awal["respons"], "Aku tidak bisa mencicipi nasi.")
+
+        hasil = bot.kirim("Kenapa?")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(
+            hasil["respons"],
+            "Karena aku perangkat lunak dan tidak memiliki tubuh fisik untuk mencicipi makanan.",
+        )
+        self.assertEqual(hasil["fungsi_ujaran"], "jawaban")
+
     def test_pertanyaan_eliptis_tanpa_konteks_tidak_menebak_topik(self):
         hasil = Chatbot().kirim("Kenapa?")
         self.assertNotIn("terkait makan", hasil["respons"])
