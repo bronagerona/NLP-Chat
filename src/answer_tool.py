@@ -1040,6 +1040,51 @@ def _topik_frame(frame):
     return topik
 
 
+def _frame_terkait_semantik(pertanyaan, fakta):
+    """Uji keterkaitan berdasarkan peran semantik, bukan irisan kata bebas."""
+    if not isinstance(pertanyaan, Mapping) or not isinstance(fakta, Mapping):
+        return False
+
+    predikat_tanya = _predicate_terms(pertanyaan.get("predikat"))
+    predikat_fakta = _predicate_terms(fakta.get("predikat"))
+    objek_tanya = _terms(pertanyaan.get("objek"))
+    objek_fakta = _terms(fakta.get("objek"))
+    pelengkap_tanya = _terms(pertanyaan.get("pelengkap"))
+    pelengkap_fakta = _terms(fakta.get("pelengkap"))
+
+    if predikat_tanya and predikat_tanya == predikat_fakta:
+        return True
+    if objek_tanya and objek_tanya == objek_fakta:
+        return True
+    if pelengkap_tanya and pelengkap_tanya == pelengkap_fakta:
+        return True
+
+    # Tindakan pada pelengkap dapat menjadi predikat pada fakta terpisah.
+    if pelengkap_tanya and pelengkap_tanya == predikat_fakta:
+        return True
+    if predikat_tanya and predikat_tanya == pelengkap_fakta:
+        return True
+
+    keterangan_tanya = pertanyaan.get("keterangan", [])
+    keterangan_fakta = fakta.get("keterangan", [])
+    if isinstance(keterangan_tanya, list) and isinstance(keterangan_fakta, list):
+        for unsur_tanya in keterangan_tanya:
+            if not isinstance(unsur_tanya, Mapping):
+                continue
+            for unsur_fakta in keterangan_fakta:
+                if not isinstance(unsur_fakta, Mapping):
+                    continue
+                jenis = unsur_tanya.get("jenis")
+                if (
+                    jenis
+                    and jenis == unsur_fakta.get("jenis")
+                    and _terms(unsur_tanya)
+                    and _terms(unsur_tanya) == _terms(unsur_fakta)
+                ):
+                    return True
+    return False
+
+
 def _kunci_fakta_persona(frame):
     """Identitas isi proposisi untuk deduplikasi dan pemeriksaan konflik."""
     predikat = frame.get("predikat")
@@ -1082,9 +1127,8 @@ def _fakta_persona_relevan(makna, snapshot, persona):
         str(persona.get("nama", "")).casefold()
         if isinstance(persona, Mapping) else ""
     )
-    topik = _topik_frame(makna)
     facts = snapshot.get("available_facts", [])
-    if not nama_persona or not topik or not isinstance(facts, list):
+    if not nama_persona or not _topik_frame(makna) or not isinstance(facts, list):
         return []
 
     fakta_terkait = []
@@ -1103,7 +1147,7 @@ def _fakta_persona_relevan(makna, snapshot, persona):
         if nama_persona != identitas and nama_persona not in nama_subjek:
             continue
         frame = _frame_dari_proposisi_fakta(proposition)
-        if frame is None or not topik.intersection(_topik_frame(frame)):
+        if frame is None or not _frame_terkait_semantik(makna, frame):
             continue
         fakta_terkait.append((fact, frame))
 
