@@ -1,6 +1,8 @@
 name: Export GRU epoch-2 Android weights
 
 on:
+  push:
+    branches: [gru-android-runtime]
   workflow_dispatch:
 
 permissions:
