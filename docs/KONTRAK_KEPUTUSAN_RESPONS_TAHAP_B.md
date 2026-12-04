@@ -166,3 +166,8 @@ Pada pertanyaan yang ditujukan kepada Joni dan memiliki jawaban faktual positif,
 ### Keterkaitan fakta berdasarkan peran semantik
 
 Pemilihan fakta persona terkait tidak lagi memakai irisan token bebas. Keterkaitan diperiksa melalui kecocokan predikat dengan predikat, objek/pelengkap sebagai unsur konten yang dapat saling berpadanan, atau relasi modal ketika tindakan pada pelengkap menjadi predikat pada fakta terpisah. Keterangan juga harus cocok pada jenis dan nilainya. Kecocokan objek/pelengkap tetap dipertahankan karena merupakan relasi semantik yang sah; kata yang sama tetapi berpindah ke peran yang tidak berhubungan tidak cukup. Aturan yang sama berlaku ketika Joni menanggapi pernyataan pengguna maupun ketika menjawab pertanyaan tentang dirinya.
+
+
+### Pertanyaan kejadian lanjutan tanpa acuan eksplisit
+
+Parser dan Answer Tool mendukung pertanyaan seperti “Apa yang aku lakukan kemudian?” ketika konteks menyimpan rantai kejadian berurutan. Penanda “kemudian” menjadi batasan untuk mengambil kejadian setelah kejadian sebelumnya dalam rantai yang sama. Pemilihan tetap dibatasi oleh urutan kejadian, giliran sumber, dan identitas pelaku; tidak mengambil tindakan dari giliran atau peserta lain. Bentuk ini melengkapi pertanyaan yang menyebut acuan secara eksplisit seperti “setelah makan” dan “sebelum mandi”.
