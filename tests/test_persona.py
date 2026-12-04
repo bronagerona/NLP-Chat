@@ -47,6 +47,15 @@ class PersonaJoniTests(unittest.TestCase):
             fakta["proposition"]["predicate"]["negasi"], ["tidak"]
         )
 
+    def test_batas_kemampuan_modal_menghasilkan_fakta_tidak_bisa(self):
+        fakta = fakta_batasan_fisik_joni(
+            {"lemma": ["lihat"], "kata": ["melihat"], "makna": ["Melihat dengan mata."]},
+            modal={"lemma": ["bisa"], "kata": ["bisa"]},
+        )
+        self.assertEqual(fakta["fact_id"], "persona-joni-tidak-bisa-lihat")
+        self.assertEqual(fakta["proposition"]["predicate"]["lemma"], ["bisa"])
+        self.assertEqual(fakta["proposition"]["predicate"]["negasi"], ["tidak"])
+        self.assertEqual(fakta["proposition"]["complement"]["lemma"], ["lihat"])
     def test_predikat_tanpa_bukti_semantik_tidak_diberi_fakta_negatif(self):
         self.assertIsNone(
             fakta_batasan_fisik_joni({
