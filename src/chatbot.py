@@ -81,24 +81,28 @@ class Chatbot:
         makna_saat_ini = hasil_semantik.get("makna") if isinstance(hasil_semantik, dict) else None
         pelaku_saat_ini = makna_saat_ini.get("pelaku") if isinstance(makna_saat_ini, dict) else None
         predikat_saat_ini = makna_saat_ini.get("predikat") if isinstance(makna_saat_ini, dict) else None
-        pertanyaan_makan_kepada_joni = (
+        predikat_konsumsi = (
+            predikat_saat_ini.get("lemma", [])
+            if isinstance(predikat_saat_ini, dict) else []
+        )
+        pertanyaan_konsumsi_kepada_joni = (
             isinstance(makna_saat_ini, dict)
             and makna_saat_ini.get("jenis") == "pertanyaan"
             and isinstance(pelaku_saat_ini, dict)
             and pelaku_saat_ini.get("lemma") in (
                 ["kamu"], ["kau"], ["anda"], ["engkau"]
             )
-            and isinstance(predikat_saat_ini, dict)
-            and predikat_saat_ini.get("lemma") == ["makan"]
+            and predikat_konsumsi in (["makan"], ["minum"])
         )
         fakta_karakter_efektif = fakta_karakter
-        if pertanyaan_makan_kepada_joni:
+        if pertanyaan_konsumsi_kepada_joni:
+            verba = predikat_konsumsi[0]
             fakta_persona_bawaan = {
-                "fact_id": "persona-joni-tidak-makan",
+                "fact_id": f"persona-joni-tidak-{verba}",
                 "proposition": {
                     "subject": {"lemma": ["joni"], "kata": ["Joni"]},
                     "predicate": {
-                        "lemma": ["makan"], "kata": ["makan"],
+                        "lemma": [verba], "kata": [verba],
                         "negasi": ["tidak"], "polaritas": "negatif",
                     },
                     "object": None,
@@ -112,16 +116,16 @@ class Chatbot:
                 fakta_karakter_efektif = [fakta_persona_bawaan]
             elif isinstance(fakta_karakter, list):
                 fakta_karakter_efektif = list(fakta_karakter)
-                ada_fakta_makan_joni = any(
+                ada_fakta_verba_joni = any(
                     isinstance(item, dict)
                     and isinstance(item.get("provenance"), dict)
                     and item["provenance"].get("entity_id") == "joni"
                     and isinstance(item.get("proposition"), dict)
                     and isinstance(item["proposition"].get("predicate"), dict)
-                    and item["proposition"]["predicate"].get("lemma") == ["makan"]
+                    and item["proposition"]["predicate"].get("lemma") == [verba]
                     for item in fakta_karakter_efektif
                 )
-                if not ada_fakta_makan_joni:
+                if not ada_fakta_verba_joni:
                     fakta_karakter_efektif.append(fakta_persona_bawaan)
         hasil_dialog = kelola_dialog(
             self.konteks, teks, hasil_semantik, hasil_intent["intent"],
