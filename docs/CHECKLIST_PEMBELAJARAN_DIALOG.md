@@ -181,17 +181,26 @@ Fase D selesai hanya jika jalur akses aktual terdokumentasi, pengetahuan yang di
   - CI PR #1 sukses pada run 47379493489; seluruh langkah validasi, unit test, evaluasi relasi, dan replay Answer Tool berhasil.
   - Batas: kode dan tes sudah lolos CI, tetapi learner belum dijalankan pada 95.043 pasangan lokal. Belum ada jumlah pola hasil belajar yang boleh diklaim.
 
-- [ ] E2. Jalankan learner pada pasangan kandidat lokal yang sudah tersedia tanpa memproses ulang korpus mentah.
-  - Gunakan `~/indo_gru_learning/dialog_pairs.jsonl` sebagai input yang sudah diekstrak.
-  - Verifikasi jumlah record, cakupan Parser/Semantic Interpreter, jumlah pola yang dipertahankan, ukuran artefak, dan tidak adanya teks/lemma dalam keluaran.
-  - Jangan menyalin file sumber atau membuat folder hasil tambahan.
+- [x] E2. Jalankan learner pada pasangan kandidat lokal yang sudah tersedia tanpa memproses ulang korpus mentah.
+  - Input: `~/indo_gru_learning/dialog_pairs.jsonl`; learner dijalankan pengguna di Termux pada 2026-12-04, tanpa memproses ulang korpus mentah.
+  - Hasil: 95.043 record dianalisis; 0 invalid; 2.337 pola unik; 721 pola dipertahankan; total support pola yang dipertahankan 93.113.
+  - Cakupan: 13.516 dari 190.086 giliran berstatus parseable dan 13.516 berstatus semantik lengkap (sekitar 7,11%); status lengkap bukan bukti akurasi semantik.
+  - Artefak lokal: `~/indo_gru_learning/dialog_learned_patterns.json`, 1.083.553 byte; `runtime_use:false`, tanpa teks dialog atau item leksikal.
+  - Catatan hitungan: `patterns_below_min_support_records_suppressed: 1930` adalah jumlah support/record dari pola yang tersaring, bukan jumlah pola yang tersaring. Jumlah pola tersaring adalah 2.337 - 721 = 1.616.
+  - Batas: support 93.113 adalah jumlah kemunculan pola, bukan jumlah dialog unik; satu record dapat mendukung lebih dari satu pola.
 
-- [ ] E3. Uji pola yang dipelajari pada percakapan baru dan kontrol negatif.
+- [ ] E3. Audit deskriptif 47 pola dengan kedua giliran berstatus semantik lengkap.
+  - Implementasi: `scripts/audit_learned_dialog_patterns.py`; tes: `tests/test_audit_learned_dialog_patterns.py`.
+  - Audit menguraikan distribusi jenis makna, tipe kalimat, kategori predikat, bentuk subjek/objek/pelengkap, polaritas, target pertanyaan, overlap lemma lintas giliran, dan 10 pola teratas berdasarkan support.
+  - Jalankan lokal pada artefak hasil E2; audit hanya deskriptif, tidak menyimpulkan kebenaran pragmatis dan tidak mengubah runtime.
+  - CI menguji fungsi audit pada fixture sintetis; hasil audit aktual 47 pola masih menunggu dijalankan lokal.
+
+- [ ] E4. Uji pola yang dipelajari pada percakapan baru dan kontrol negatif.
   - Pisahkan data evaluasi dari pola yang dipakai untuk membangun artefak.
   - Ukur apakah pola struktural membantu keputusan lintas giliran, termasuk kapan sistem harus abstain.
   - Metadata/pola yang berhasil dimuat belum dihitung sebagai peningkatan kualitas jawaban.
 
-- [ ] E4. Integrasikan pengetahuan hasil belajar ke runtime hanya setelah E3 menunjukkan kontribusi yang terukur.
+- [ ] E5. Integrasikan pengetahuan hasil belajar ke runtime hanya setelah E4 menunjukkan kontribusi yang terukur.
   - Integrasi harus menggunakan fitur/struktur semantik, bukan teks mentah atau pencocokan kalimat.
   - Tidak boleh menambah dialog template, bank jawaban, atau kalimat respons siap pakai.
   - Audit biaya runtime dan total ukuran keluaran tetap wajib; batas keras 100 MB tidak berubah.
