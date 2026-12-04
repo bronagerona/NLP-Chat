@@ -10,7 +10,7 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
         report = evaluate(cases)
-        self.assertEqual(report["cases_evaluated"], 14)
+        self.assertEqual(report["cases_evaluated"], 18)
         self.assertEqual(report["cases_failed"], 0, report["results"])
         self.assertEqual(report["pass_rate_percent"], 100.0)
         self.assertFalse(report["runtime_use"])
@@ -58,6 +58,23 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
             "NL-CLARIFY-COMPLETE-CONTROL-01",
             "NL-CLARIFY-UNRELATED-QUESTION-01",
         )))
+
+
+    def test_apology_and_farewell_are_distinct_context_dependent_social_functions(self):
+        root = Path(__file__).resolve().parents[1]
+        cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
+        report = evaluate(cases)
+        results = {item["case_id"]: item for item in report["results"]}
+        expected = {
+            "NL-SOCIAL-APOLOGY-CONTEXT-01": "context_dependent",
+            "NL-SOCIAL-APOLOGY-UNRELATED-01": "insufficient_evidence",
+            "NL-SOCIAL-FAREWELL-CONTEXT-01": "context_dependent",
+            "NL-SOCIAL-FAREWELL-UNRELATED-01": "insufficient_evidence",
+        }
+        for case_id, status in expected.items():
+            with self.subTest(case_id=case_id):
+                self.assertEqual(results[case_id]["predicted_structural_status"], status)
+                self.assertTrue(results[case_id]["passed"])
 
     def test_negative_control_rejects_unrelated_negative_predicate(self):
         root = Path(__file__).resolve().parents[1]
