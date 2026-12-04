@@ -121,3 +121,29 @@ Perintah ini membaca `~/indo_gru_learning/dialog_pairs.jsonl`, memilih maksimal 
 Pasangan dengan pemisah `./` tetap berstatus `candidate_unverified`. Pemisah tersebut tidak membuktikan bahwa dua bagian adalah giliran dua pembicara. Identitas pembicara tidak ditebak. Hasil ekstraksi ini hanya bahan lokal untuk peninjauan dan belum menjadi pengetahuan Joni.
 
 Korpus sumber tidak diubah, tidak disalin ke GitHub, dan tidak dipakai sebagai bank jawaban runtime. Hanya anotasi kemampuan yang sudah ditinjau manusia yang dapat dipertimbangkan untuk evaluasi. Tidak ada jawaban atau dialog template yang dibuat dari korpus.
+
+
+## Anotasi kandidat secara lokal
+
+Setelah melihat sampel awal, kandidat dapat ditinjau satu per satu dengan:
+
+```bash
+python scripts/annotate_dialog_candidates.py
+```
+
+Alat ini membaca `~/indo_gru_learning/dialog_pairs.jsonl` dan menyimpan label minimal ke satu file lokal, `~/indo_gru_learning/dialog_annotations.jsonl`. Teks percakapan tidak disalin ke file anotasi. Identitas pembicara tidak ditebak.
+
+Penilaian awal:
+- `related`: dua tuturan tampak memiliki hubungan dialog.
+- `unrelated`: dua tuturan tidak berkaitan.
+- `uncertain`: konteks tidak cukup untuk memutuskan.
+
+Jika `related`, pilih satu jenis relasi semantik: jawaban, pertanyaan lanjutan, pengakuan/penerimaan, koreksi, penolakan, pertukaran sosial, atau lainnya. Kategori ini adalah label analisis, bukan kalimat respons atau template.
+
+Pengaman:
+- Secara default hanya mengambil maksimal tiga kandidat per kelompok.
+- Kandidat yang sudah dianotasi dilewati pada sesi berikutnya.
+- Hasil anotasi dibatasi maksimal 5 MiB dan diperiksa sebelum setiap penulisan.
+- Hanya label dan nomor baris sumber yang disimpan; teks korpus tetap berada di file lokal hasil pemrosesan.
+- Berkas anotasi tetap lokal dan tidak dikomit ke GitHub.
+- Anotasi ini belum otomatis menjadi data runtime atau bukti bahwa Joni sudah memiliki kemampuan tersebut.
