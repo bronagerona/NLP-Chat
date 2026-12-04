@@ -10,7 +10,7 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
         report = evaluate(cases)
-        self.assertEqual(report["cases_evaluated"], 11)
+        self.assertEqual(report["cases_evaluated"], 14)
         self.assertEqual(report["cases_failed"], 0, report["results"])
         self.assertEqual(report["pass_rate_percent"], 100.0)
         self.assertFalse(report["runtime_use"])
@@ -24,6 +24,26 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
         social = next(item for item in report["results"] if item["case_id"] == "NL-SOCIAL-THANKS-01")
         self.assertEqual(social["predicted_structural_status"], "context_dependent")
         self.assertTrue(social["passed"])
+
+    def test_social_thanks_requires_help_context(self):
+        root = Path(__file__).resolve().parents[1]
+        cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
+        report = evaluate(cases)
+        results = {item["case_id"]: item for item in report["results"]}
+        self.assertEqual(results["NL-SOCIAL-THANKS-01"]["predicted_structural_status"], "context_dependent")
+        self.assertEqual(results["NL-SOCIAL-THANKS-UNRELATED-01"]["predicted_structural_status"], "insufficient_evidence")
+        self.assertTrue(results["NL-SOCIAL-THANKS-01"]["passed"])
+        self.assertTrue(results["NL-SOCIAL-THANKS-UNRELATED-01"]["passed"])
+
+    def test_acknowledgement_probe_is_narrow_and_context_dependent(self):
+        root = Path(__file__).resolve().parents[1]
+        cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
+        report = evaluate(cases)
+        results = {item["case_id"]: item for item in report["results"]}
+        self.assertEqual(results["NL-ACK-EXPLANATION-01"]["predicted_structural_status"], "context_dependent")
+        self.assertEqual(results["NL-ACK-UNRELATED-01"]["predicted_structural_status"], "insufficient_evidence")
+        self.assertTrue(results["NL-ACK-EXPLANATION-01"]["passed"])
+        self.assertTrue(results["NL-ACK-UNRELATED-01"]["passed"])
 
     def test_clarification_requires_unresolved_slot_and_matching_question(self):
         root = Path(__file__).resolve().parents[1]
