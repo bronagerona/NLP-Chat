@@ -135,7 +135,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["status"], "dihasilkan")
-        self.assertEqual(hasil["respons"], "Untuk apa kamu pergi ke pasar?")
+        self.assertEqual(hasil["respons"], "Apa tujuan kamu pergi ke pasar?")
         self.assertEqual(
             hasil["rencana_respons"]["peran_kandidat"],
             "mengembangkan_percakapan",
@@ -1244,7 +1244,7 @@ class ConversationRegressionTests(unittest.TestCase):
         bot = Chatbot()
         awal = bot.kirim("Aku pergi ke kampusmu.", addressee_id="joni")
         self.assertEqual(awal["parser"], "cocok")
-        self.assertEqual(awal["respons"], "Untuk apa kamu pergi ke kampusmu?")
+        self.assertEqual(awal["respons"], "Apa tujuan kamu pergi ke kampusmu?")
 
         lanjut = bot.kirim("Untuk belajar.", addressee_id="joni")
         self.assertEqual(lanjut["parser"], "cocok")
@@ -1256,7 +1256,7 @@ class ConversationRegressionTests(unittest.TestCase):
     def test_jawaban_tujuan_verbal_tanpa_untuk_dikenali_dari_konteks(self):
         bot = Chatbot()
         awal = bot.kirim("Aku pergi ke gunung.", addressee_id="joni")
-        self.assertEqual(awal["respons"], "Untuk apa kamu pergi ke gunung?")
+        self.assertEqual(awal["respons"], "Apa tujuan kamu pergi ke gunung?")
 
         lanjut = bot.kirim("mandi", addressee_id="joni")
         self.assertEqual(lanjut["parser"], "cocok")
