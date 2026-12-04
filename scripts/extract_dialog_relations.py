@@ -246,6 +246,7 @@ def _new_quality_metrics() -> dict[str, object]:
         "unknown_only_records": 0,
         "multiple_hypothesis_records": 0,
         "single_hypothesis_records": 0,
+        "hypotheses_per_record": Counter(),
         "candidate_hypotheses_per_record": Counter(),
         "single_candidate_records": 0,
         "multiple_candidate_records": 0,
