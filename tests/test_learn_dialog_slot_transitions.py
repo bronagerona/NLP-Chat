@@ -49,7 +49,7 @@ class DialogSlotTransitionLearnerTests(unittest.TestCase):
         stream = io.StringIO(json.dumps({"utterances": ["question", "bad"]}))
         report = learn_stream(stream, analyze)
         self.assertEqual(report["coverage"]["slot_compatible_pairs"], 0)
-        self.assertEqual(report["slot_transitions_retained"], [])
+        self.assertEqual(report["slot_transitions_retained"], 0)
 
     def test_temporal_and_adjunct_targets_are_role_specific(self):
         from scripts.learn_dialog_slot_transitions import _question_slot_matches
