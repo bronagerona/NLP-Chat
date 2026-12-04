@@ -231,6 +231,65 @@ class TestAnswerTool(unittest.TestCase):
         self.assertEqual(hasil["unknown_slots"], ["objek"])
         self.assertEqual(hasil["evidence"], [])
 
+    def test_pertanyaan_predikat_mengabaikan_fakta_dengan_objek_berbeda(self):
+        frame = {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pertanyaan",
+                "target_pertanyaan": "predikat",
+                "pelaku": {"lemma": ["ibu"], "kata": ["Ibu"]},
+                "predikat": {"lemma": ["baca"], "kata": ["baca"]},
+                "objek": {"lemma": ["surat"], "kata": ["surat"]},
+                "pelengkap": None,
+                "keterangan": [],
+            },
+        }
+        sumber = {
+            "fact_id": "f-ibu-baca-buku",
+            "proposition": {
+                "subject": {"lemma": ["ibu"], "kata": ["Ibu"]},
+                "predicate": {"lemma": ["baca"], "kata": ["baca"]},
+                "object": {"lemma": ["buku"], "kata": ["buku"]},
+                "complement": None,
+                "adjuncts": [],
+            },
+            "provenance": {"source": "conversation", "turn_id": 1},
+            "certainty": "asserted",
+        }
+        hasil = bentuk_jawaban(self.snapshot(frame=frame, facts=[sumber]))
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["proposition"])
+
+    def test_pertanyaan_predikat_menerima_objek_yang_sesuai(self):
+        frame = {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pertanyaan",
+                "target_pertanyaan": "predikat",
+                "pelaku": {"lemma": ["ibu"], "kata": ["Ibu"]},
+                "predikat": {"lemma": ["baca"], "kata": ["baca"]},
+                "objek": {"lemma": ["buku"], "kata": ["buku"]},
+                "pelengkap": None,
+                "keterangan": [],
+            },
+        }
+        sumber = {
+            "fact_id": "f-ibu-baca-buku",
+            "proposition": {
+                "subject": {"lemma": ["ibu"], "kata": ["Ibu"]},
+                "predicate": {"lemma": ["baca"], "kata": ["baca"]},
+                "object": {"lemma": ["buku"], "kata": ["buku"]},
+                "complement": None,
+                "adjuncts": [],
+            },
+            "provenance": {"source": "conversation", "turn_id": 1},
+            "certainty": "asserted",
+        }
+        hasil = bentuk_jawaban(self.snapshot(frame=frame, facts=[sumber]))
+        self.assertEqual(hasil["status"], "jawaban_lengkap")
+        self.assertEqual(hasil["proposition"]["nilai"]["lemma"], ["baca", "buku"])
+        self.assertEqual(hasil["evidence"][0]["fact_id"], "f-ibu-baca-buku")
+
     def test_pertanyaan_predikat_mengambil_tindakan_dari_fakta_percakapan(self):
         from src.answer_tool import realisasikan_proposisi
 
