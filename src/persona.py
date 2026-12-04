@@ -1,6 +1,7 @@
 """Model pengetahuan identitas dan batas kemampuan persona Joni."""
 
 from collections.abc import Mapping
+from copy import deepcopy
 
 
 PERSONA_JONI = {
@@ -105,4 +106,53 @@ def fakta_batasan_fisik_joni(predikat, modal=None):
         },
         "provenance": {"source": "persona", "entity_id": "joni"},
         "certainty": "state",
+    }
+
+def fakta_batasan_selera_makanan_joni(predikat, objek, lexicon):
+    """Nyatakan batas sensorik Joni saat ditanya preferensi makanan/minuman."""
+    if not isinstance(predikat, Mapping) or predikat.get("lemma") != ["suka"]:
+        return None
+    if not isinstance(objek, Mapping):
+        return None
+    lemmas_objek = objek.get("lemma")
+    if not isinstance(lemmas_objek, list) or not lemmas_objek:
+        return None
+    if not isinstance(lexicon, Mapping):
+        return None
+    record = lexicon.get(lemmas_objek[0])
+    definisi = record.get("makna", "") if isinstance(record, Mapping) else ""
+    if not isinstance(definisi, str) or not any(
+        petunjuk in definisi.casefold() for petunjuk in ("makanan", "minuman")
+    ):
+        return None
+    record_cicip = lexicon.get("cicip")
+    if not isinstance(record_cicip, Mapping):
+        return None
+
+    kata_objek = objek.get("kata") or lemmas_objek
+    return {
+        "fact_id": "persona-joni-tidak-bisa-mencicipi-" + str(lemmas_objek[0]),
+        "proposition": {
+            "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+            "predicate": {
+                "lemma": ["bisa"], "kata": ["bisa"],
+                "negasi": ["tidak"], "polaritas": "negatif",
+            },
+            "object": {
+                "lemma": list(lemmas_objek),
+                "kata": list(kata_objek),
+                "jenis": objek.get("jenis", "entitas_nominal"),
+                "makna": deepcopy(objek.get("makna", [])),
+            },
+            "complement": {
+                "lemma": ["cicip"],
+                "kata": ["mencicipi"],
+                "jenis": "pelengkap_verbal",
+                "makna": [record_cicip.get("makna")],
+            },
+            "adjuncts": [],
+        },
+        "provenance": {"source": "persona", "entity_id": "joni"},
+        "certainty": "state",
+        "supports": ["preferensi_sensorik_makanan"],
     }
