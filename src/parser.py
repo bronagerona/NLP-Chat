@@ -809,7 +809,7 @@ def _parse_pertanyaan_depan(items):
     return _hasil("cocok", "K-S-P", unsur, jenis=jenis)
 
 
-def parse(hasil_morfologi):
+def parse(hasil_morfologi, allow_verbal_fragment=False):
     """Parse satu kalimat dari hasil pencocokan kata oleh Parser.
 
     Menghasilkan status 'cocok', 'sebagian', atau 'tidak_cocok'.
@@ -920,7 +920,7 @@ def parse(hasil_morfologi):
                 "cocok", "FRAGMEN-VERBAL",
                 [_unsur("K", items)], jenis="fragmen_verbal",
             )
-        objek = _frasa_objek(items, 1) if _verba_transitif(items[0]) else None
+        objek = _frasa_objek(items, 1) if allow_verbal_fragment and _verba_transitif(items[0]) else None
         if objek is not None and objek[0] == len(items):
             return _hasil(
                 "cocok", "FRAGMEN-VERBAL",
@@ -1351,6 +1351,9 @@ def _analisis_kamus_langsung(teks, kamus):
     return hasil
 
 
-def parse_teks(teks, kamus):
+def parse_teks(teks, kamus, allow_verbal_fragment=False):
     """Jalankan tokenisasi, pencocokan kamus langsung, lalu parser."""
-    return parse(_analisis_kamus_langsung(teks, kamus))
+    return parse(
+        _analisis_kamus_langsung(teks, kamus),
+        allow_verbal_fragment=allow_verbal_fragment,
+    )
