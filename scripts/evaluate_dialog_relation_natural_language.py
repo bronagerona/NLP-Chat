@@ -142,7 +142,7 @@ def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
             "Structural compatibility is not confirmation of a discourse relation or speaker intention.",
             "Parser and semantic-interpreter success does not itself prove the Answer Tool can classify the relation.",
             "The current probe suite covers six structural relation families, context-dependent thanks/apology/farewell and clarification probes, and controls; it does not cover all nine catalog relations.",
-            "Thanks, apologies, and farewells are probed separately with narrow prior-turn cues (bantu, salah, pergi); unrelated prior statements remain insufficient evidence.",
+            "Thanks and farewells are probed with narrow prior-turn cues (bantu, pergi). The apology-context example currently remains not_parseable because its first turn is not parsed as a complete clause.",
             "Acknowledgement is probed narrowly through an explanation cue (jelas) followed by an understanding cue (paham); this is not a general pragmatic classifier.",
             "A clarification probe remains context-dependent only when the first turn is semantically partial and the second asks for a missing complement under the same predicate; ordinary questions are not automatically labeled as clarification.",
             "This evaluator is offline and is not imported by runtime chatbot modules.",
