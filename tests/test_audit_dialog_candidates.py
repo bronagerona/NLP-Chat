@@ -30,6 +30,7 @@ class DialogCandidateAuditTests(unittest.TestCase):
                 {"source_line": 11, "utterances": ["halo, apa kabar", "baik, terima kasih"]},
                 {"source_line": 12, "utterances": ["halo, apa kabar", "baik, terima kasih"]},
                 {"source_line": 13, "utterances": ["aku pergi,", "...karena hujan"]},
+                {"source_line": 14, "utterances": ["hai, selamat pagi", "selamat pagi"]},
             ]
             source.write_text(
                 "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
@@ -61,6 +62,9 @@ class DialogCandidateAuditTests(unittest.TestCase):
             self.assertFalse(report["runtime_use"])
             self.assertIn("literal_repeat_candidate", report["relation_candidate_counts"])
             self.assertIn("relation_candidates", flags[0])
+            social_row = next(row for row in flags if row["source_line"] == 14)
+            self.assertEqual(social_row["flags"], [])
+            self.assertEqual(social_row["relation_candidates"], ["social_exchange_candidate"])
 
 
     def test_classifies_surface_relation_candidates_conservatively(self):
