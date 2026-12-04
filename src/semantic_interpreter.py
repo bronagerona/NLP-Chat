@@ -218,6 +218,26 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             "alasan": None,
         }
 
+    if hasil_parser.get("jenis_kalimat") == "fragmen_verbal":
+        keterangan = _unsur(hasil_parser, "K")
+        lemmas = _lemmas(keterangan)
+        if len(lemmas) != 1:
+            return {
+                "status": "tidak_tersedia",
+                "jenis_kalimat": "fragmen_verbal",
+                "makna": None,
+                "alasan": "Fragmen verbal harus memuat satu predikat yang dikenali.",
+            }
+        return {
+            "status": "lengkap",
+            "jenis_kalimat": "fragmen_verbal",
+            "makna": {
+                "jenis": "fragmen_verbal",
+                "keterangan": _keterangan(keterangan, kamus_records),
+            },
+            "alasan": None,
+        }
+
     if "klausa" in hasil_parser:
         klausa_semantik = []
         for klausa in hasil_parser["klausa"]:
