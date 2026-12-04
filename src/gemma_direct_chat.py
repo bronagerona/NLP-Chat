@@ -45,6 +45,7 @@ class GemmaDirectChat:
         )
         self.timeout = timeout
         self.history = []
+        self.session_transcript = []
         self.memory = self._load_memory()
 
     def _load_memory(self):
@@ -102,17 +103,11 @@ class GemmaDirectChat:
         messages.extend(self.history)
         messages.append({"role": "user", "content": text})
         answer = self._request(messages, max_tokens=256)
-        self.history.extend([
-            {"role": "user", "content": text},
-            {"role": "assistant", "content": answer},
-        ])
-        return answer
+        pair = [\n            {"role": "user", "content": text},\n            {"role": "assistant", "content": answer},\n        ]\n        self.history.extend(pair)\n        self.session_transcript.extend(pair)\n        self.history = self.history[-12:]\n        self.session_transcript = self.session_transcript[-80:]\n        return answer
 
     def learn(self):
         """Ekstrak memori dari sesi; tidak menyimpan transkrip mentah."""
-        if not self.history:
-            return 0
-        conversation = self.history
+        if not self.session_transcript:\n            return 0\n        conversation = self.session_transcript
         prompt = (
             "Memori sebelumnya:\n"
             + json.dumps(self.memory, ensure_ascii=False)
@@ -164,7 +159,7 @@ class GemmaDirectChat:
             if key in known:
                 continue
             self.memory["facts"].append({
-                "content": content.strip(),
+                "content": content.strip()[:500],
                 "category": category.strip()[:80],
                 "source": source,
                 "confidence": confidence,
@@ -177,8 +172,7 @@ class GemmaDirectChat:
         self.memory["facts"] = self.memory["facts"][-_MAX_FACTS:]
         self.memory["topics"] = self.memory["topics"][-_MAX_TOPICS:]
         self._save_memory()
-        self.history.clear()
-        return added
+        self.history.clear()\n        self.session_transcript.clear()\n        return added
 
     def _save_memory(self):
         payload = json.dumps(self.memory, ensure_ascii=False, indent=2) + "\n"
@@ -190,8 +184,7 @@ class GemmaDirectChat:
         temporary.write_bytes(encoded)
         temporary.replace(self.memory_path)
 
-    def reset_session(self):
-        self.history.clear()
+    def reset_session(self):\n        self.history.clear()\n        self.session_transcript.clear()
 
 
 def jalankan(input_fn=input, output_fn=print, chat=None):
