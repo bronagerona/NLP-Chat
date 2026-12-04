@@ -9,7 +9,11 @@ from src.answer_tool import hasilkan_respons
 from src.dialog_manager import konteks_baru, kelola_dialog, reset_konteks
 from src.intent_recognition import kenali_intent
 from src.parser import parse_teks
-from src.persona import PERSONA_JONI, fakta_batasan_fisik_joni
+from src.persona import (
+    PERSONA_JONI,
+    fakta_batasan_fisik_joni,
+    fakta_batasan_selera_makanan_joni,
+)
 from src.semantic_interpreter import interpretasi_semantik
 
 
@@ -98,6 +102,7 @@ class Chatbot:
         pelaku_saat_ini = makna_saat_ini.get("pelaku") if isinstance(makna_saat_ini, dict) else None
         predikat_saat_ini = makna_saat_ini.get("predikat") if isinstance(makna_saat_ini, dict) else None
         modal_saat_ini = makna_saat_ini.get("modal") if isinstance(makna_saat_ini, dict) else None
+        objek_saat_ini = makna_saat_ini.get("objek") if isinstance(makna_saat_ini, dict) else None
         fakta_karakter_efektif = fakta_karakter
         pertanyaan_kepada_joni = (
             isinstance(makna_saat_ini, dict)
@@ -121,6 +126,10 @@ class Chatbot:
             else fakta_batasan_fisik_joni(predikat_saat_ini)
             if pertanyaan_kepada_joni else None
         )
+        if fakta_persona_bawaan is None and pertanyaan_kepada_joni and pertanyaan_konfirmasi:
+            fakta_persona_bawaan = fakta_batasan_selera_makanan_joni(
+                predikat_saat_ini, objek_saat_ini, self.record_kamus
+            )
         if fakta_persona_bawaan is not None:
             if fakta_karakter is None:
                 fakta_karakter_efektif = [fakta_persona_bawaan]
