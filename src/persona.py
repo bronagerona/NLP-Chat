@@ -156,3 +156,44 @@ def fakta_batasan_selera_makanan_joni(predikat, objek, lexicon):
         "certainty": "state",
         "supports": ["preferensi_sensorik_makanan"],
     }
+
+ 
+
+def fakta_status_operasional_joni():
+    """Fakta keadaan operasional Joni sebagai sistem perangkat lunak."""
+    return {
+        "fact_id": "persona-joni-berfungsi",
+        "proposition": {
+            "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+            "predicate": {
+                "lemma": ["berfungsi"],
+                "kata": ["berfungsi"],
+                "polaritas": "positif",
+            },
+            "object": None,
+            "complement": None,
+            "adjuncts": [],
+        },
+        "provenance": {"source": "persona", "entity_id": "joni"},
+        "certainty": "state",
+    }
+
+
+def fakta_nama_joni():
+    """Fakta identitas nama Joni; nilai nama berasal dari model persona."""
+    return {
+        "fact_id": "persona-joni-nama",
+        "proposition": {
+            "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+            "predicate": {
+                "lemma": ["bernama"],
+                "kata": ["bernama"],
+                "polaritas": "positif",
+            },
+            "object": {"lemma": ["joni"], "kata": ["Joni"]},
+            "complement": None,
+            "adjuncts": [],
+        },
+        "provenance": {"source": "persona", "entity_id": "joni"},
+        "certainty": "state",
+    }
