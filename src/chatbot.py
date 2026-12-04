@@ -17,6 +17,7 @@ from src.persona import (
     fakta_nama_joni,
 )
 from src.semantic_interpreter import interpretasi_semantik
+from src.neural_generator import LocalNeuralGenerator
 
 
 def _pecah_kalimat(teks):
@@ -28,7 +29,7 @@ def _pecah_kalimat(teks):
 class Chatbot:
     """Satu sesi chatbot; antarmuka terminal berada di modul terpisah."""
 
-    def __init__(self, kamus=None, speaker_id="pengguna"):
+    def __init__(self, kamus=None, speaker_id="pengguna", neural_endpoint=None):
         if not isinstance(speaker_id, str) or not speaker_id.strip():
             raise ValueError("Identitas pembicara harus berupa string non-kosong.")
         self.record_kamus = muat_record_kamus()
@@ -36,6 +37,7 @@ class Chatbot:
         self.speaker_id = speaker_id
         self.persona = deepcopy(PERSONA_JONI)
         self.konteks = konteks_baru()
+        self.neural_generator = LocalNeuralGenerator(endpoint=neural_endpoint)
 
     def kirim(
         self, teks, variasi_realisasi=0, speaker_id=None, addressee_id=None,
@@ -180,6 +182,26 @@ class Chatbot:
             snapshot_jawaban, hasil_intent, hasil_semantik, hasil_dialog,
             variasi_realisasi=variasi_realisasi,
         )
+        konteks_neural = {
+            "persona": deepcopy(self.persona),
+            "intent": hasil_intent.get("intent"),
+            "semantic_interpretation": snapshot_jawaban["semantic_interpretation"],
+            "available_facts": hasil_dialog.get("fakta_tersedia", []),
+            "answer_tool": hasil_respons.get("jawaban"),
+            "response_plan": hasil_respons.get("response_plan"),
+            "dialog_history": self.konteks.get("riwayat", []),
+        }
+        respons_neural = self.neural_generator.generate(
+            teks,
+            konteks_neural,
+            fallback_response=hasil_respons.get("respons"),
+        )
+        if respons_neural is not None:
+            hasil_respons["respons"] = respons_neural
+            hasil_respons["status"] = "dihasilkan"
+            hasil_respons["generator"] = "neural"
+        else:
+            hasil_respons["generator"] = "answer_tool"
         # Pertanyaan lanjutan dari Answer Tool menjadi konteks pragmatis
         # untuk satu balasan berikutnya. Konteks lama dikonsumsi satu kali.
         if pertanyaan_tertunda == "tujuan":
@@ -198,6 +220,7 @@ class Chatbot:
         return {
             "respons": hasil_respons["respons"],
             "status": hasil_respons["status"],
+            "generator": hasil_respons.get("generator", "answer_tool"),
             "jawaban": hasil_jawaban,
             "rencana_respons": hasil_respons.get("rencana_respons"),
             "response_plan": hasil_respons.get("response_plan"),
@@ -211,3 +234,4 @@ class Chatbot:
 
     def reset(self):
         self.konteks = reset_konteks(self.konteks)
+        self.neural_generator.reset()
