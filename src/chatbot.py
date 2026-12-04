@@ -75,9 +75,13 @@ class Chatbot:
             hasil_terakhir["jumlah_kalimat_diproses"] = len(kalimat)
             return hasil_terakhir
 
-        hasil_parser = parse_teks(teks, self.kamus)
-        hasil_semantik = interpretasi_semantik(hasil_parser, self.record_kamus)
         pertanyaan_tertunda = self.konteks.get("pertanyaan_tertunda")
+        hasil_parser = parse_teks(
+            teks,
+            self.kamus,
+            allow_verbal_fragment=pertanyaan_tertunda == "tujuan",
+        )
+        hasil_semantik = interpretasi_semantik(hasil_parser, self.record_kamus)
         if (
             pertanyaan_tertunda == "tujuan"
             and hasil_parser.get("jenis_kalimat") == "fragmen_verbal"
