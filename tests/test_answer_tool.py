@@ -260,6 +260,35 @@ class TestAnswerTool(unittest.TestCase):
         self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
         self.assertIsNone(hasil["proposition"])
 
+    def test_pertanyaan_predikat_mengabaikan_fakta_dengan_pelengkap_berbeda(self):
+        frame = {
+            "status": "lengkap",
+            "makna": {
+                "jenis": "pertanyaan",
+                "target_pertanyaan": "predikat",
+                "pelaku": {"lemma": ["joni"], "kata": ["Joni"]},
+                "predikat": {"lemma": ["mau"], "kata": ["mau"]},
+                "objek": None,
+                "pelengkap": {"lemma": ["minum"], "kata": ["minum"]},
+                "keterangan": [],
+            },
+        }
+        sumber = {
+            "fact_id": "f-joni-mau-makan",
+            "proposition": {
+                "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                "predicate": {"lemma": ["mau"], "kata": ["mau"]},
+                "object": None,
+                "complement": {"lemma": ["makan"], "kata": ["makan"]},
+                "adjuncts": [],
+            },
+            "provenance": {"source": "persona", "entity_id": "joni"},
+            "certainty": "state",
+        }
+        hasil = bentuk_jawaban(self.snapshot(frame=frame, facts=[sumber]))
+        self.assertEqual(hasil["status"], "informasi_tidak_tersedia")
+        self.assertIsNone(hasil["proposition"])
+
     def test_pertanyaan_predikat_menerima_objek_yang_sesuai(self):
         frame = {
             "status": "lengkap",
