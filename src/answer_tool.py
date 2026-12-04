@@ -1304,6 +1304,7 @@ def _buat_kandidat_respons(
             if (
                 isinstance(pelaku, Mapping)
                 and _terms(pelaku) in (["aku"], ["saya"])
+                and _predicate_terms(makna.get("predikat")) == ["suka"]
                 and pelaku.get("participant_id") == speaker
                 and isinstance(speaker, str)
             ):
