@@ -1224,7 +1224,11 @@ class ConversationRegressionTests(unittest.TestCase):
 
 
     def test_pertanyaan_preferensi_makanan_dijawab_dengan_batas_sensorik_joni(self):
-        hasil = Chatbot().kirim("Kamu suka nasi?", addressee_id="joni")
+        bot = Chatbot()
+        pembuka = bot.kirim("Aku makan nasi.", addressee_id="joni")
+        self.assertEqual(pembuka["respons"], "Enak tidak?")
+
+        hasil = bot.kirim("Kamu suka nasi?", addressee_id="joni")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["jawaban"]["status"], "jawaban_negatif_berdasarkan_fakta")
