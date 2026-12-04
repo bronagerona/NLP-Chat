@@ -34,8 +34,8 @@
     {
       "case_id": "NL-CORRECT-01",
       "probe": "correcting",
-      "turn1": "Budi membeli sepeda.",
-      "turn2": "Budi membeli motor.",
+      "turn1": "Aku makan nasi.",
+      "turn2": "Aku makan roti.",
       "expected": "candidate_structure"
     },
     {
