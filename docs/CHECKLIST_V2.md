@@ -650,6 +650,8 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
   - [ ] 8.6.12 Ekstrak pengetahuan pola dialog dari korpus secara offline dan evaluasi manfaatnya bagi Joni.
     - Tujuan: mengubah kandidat korpus menjadi representasi relasi dialog yang ringkas, memiliki evidence/ketidakpastian, dan terbukti meningkatkan kemampuan; bukan membuat bank jawaban.
     - Detail antrean dan status pekerjaan: [CHECKLIST_PEMBELAJARAN_DIALOG.md](CHECKLIST_PEMBELAJARAN_DIALOG.md).
+    - Selesai sebagian: desain kontrak relasi antargiliran C1 tersedia di `data/dialog/skema_relasi_dialog.json` dan `docs/DESAIN_SKEMA_RELASI_DIALOG.md`. Taksonomi mencakup answering, responding, correcting, refusing, confirming, topic_continuation, acknowledging, denying, clarification_request, dan unknown; status/evidence/provenance serta speaker unresolved juga ditetapkan.
+    - Masih terbuka: implementasi ekstraksi otomatis, pengukuran keandalan, pengetahuan ringkas, pengujian, integrasi, evaluasi peningkatan Joni, dan audit batas ukuran.
     - Kriteria: ekstraksi otomatis; tidak ada anotasi manual satu per satu; korpus mentah tidak disalin/diubah; tidak ada dialog template atau model neural runtime; semua keluaran pembelajaran maksimal 100 MB (target data utama maksimal 90 MiB); hasil ekstraksi lulus kontrol positif/negatif sebelum integrasi; peningkatan Joni dibuktikan melalui evaluasi sebelum/sesudah.
   - Kriteria induk: Answer Tool mampu menyusun jawaban karakter secara dinamis dari makna dan informasi yang tersedia; jawaban tidak berasal dari template, bank dialog, skrip, atau fallback ujaran siap pakai; seluruh tes dan CI terkait lulus. Jika kriteria belum tercapai, integrasi game tidak boleh dimulai.
 
