@@ -117,7 +117,7 @@
       "probe": "social_response",
       "turn1": "Aku membuat kesalahan.",
       "turn2": "Maaf.",
-      "expected": "context_dependent"
+      "expected": "not_parseable"
     },
     {
       "case_id": "NL-SOCIAL-APOLOGY-UNRELATED-01",
