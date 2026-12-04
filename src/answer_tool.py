@@ -1198,6 +1198,36 @@ def _buat_kandidat_respons(
     persona = snapshot.get("persona")
     tujuan = _tujuan_percakapan(makna, intent)
 
+    if (
+        isinstance(makna, Mapping)
+        and makna.get("jenis") == "pertanyaan"
+        and makna.get("target_pertanyaan") == "alasan"
+        and makna.get("eliptis") is True
+    ):
+        sebelumnya = snapshot.get("previous_assistant_response")
+        isi_sebelumnya = sebelumnya.get("content") if isinstance(sebelumnya, Mapping) else None
+        persona_sekarang = snapshot.get("persona")
+        if (
+            isinstance(sebelumnya, Mapping)
+            and sebelumnya.get("content_type") == "proposisi_kontekstual"
+            and isinstance(isi_sebelumnya, Mapping)
+            and isinstance(isi_sebelumnya.get("pelengkap"), Mapping)
+            and _terms(isi_sebelumnya.get("pelengkap")) == ["cicip"]
+            and isinstance(persona_sekarang, Mapping)
+            and persona_sekarang.get("wujud") == "perangkat_lunak"
+            and persona_sekarang.get("memiliki_tubuh_fisik") is False
+        ):
+            return _beri_tujuan_kandidat([{
+                "arah": "menjelaskan_batas_kemampuan_persona",
+                "aksi": "realisasikan_alasan_batas_persona",
+                "isi": {
+                    "persona": deepcopy(persona_sekarang),
+                    "aktivitas": deepcopy(isi_sebelumnya.get("pelengkap")),
+                },
+                "bukti": [deepcopy(isi_sebelumnya)],
+                "persona": deepcopy(persona_sekarang),
+            }], "memenuhi_kebutuhan_informasi")
+
     if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
         if (
             isinstance(hasil_jawaban, Mapping)
@@ -1285,36 +1315,6 @@ def _buat_kandidat_respons(
             ),
             "persona": deepcopy(persona),
         }], tujuan)
-
-    if (
-        isinstance(makna, Mapping)
-        and makna.get("jenis") == "pertanyaan"
-        and makna.get("target_pertanyaan") == "alasan"
-        and makna.get("eliptis") is True
-    ):
-        sebelumnya = snapshot.get("previous_assistant_response")
-        isi_sebelumnya = sebelumnya.get("content") if isinstance(sebelumnya, Mapping) else None
-        persona_sekarang = snapshot.get("persona")
-        if (
-            isinstance(sebelumnya, Mapping)
-            and sebelumnya.get("content_type") == "proposisi_kontekstual"
-            and isinstance(isi_sebelumnya, Mapping)
-            and isinstance(isi_sebelumnya.get("pelengkap"), Mapping)
-            and _terms(isi_sebelumnya.get("pelengkap")) == ["cicip"]
-            and isinstance(persona_sekarang, Mapping)
-            and persona_sekarang.get("wujud") == "perangkat_lunak"
-            and persona_sekarang.get("memiliki_tubuh_fisik") is False
-        ):
-            return _beri_tujuan_kandidat([{
-                "arah": "menjelaskan_batas_kemampuan_persona",
-                "aksi": "realisasikan_alasan_batas_persona",
-                "isi": {
-                    "persona": deepcopy(persona_sekarang),
-                    "aktivitas": deepcopy(isi_sebelumnya.get("pelengkap")),
-                },
-                "bukti": [deepcopy(isi_sebelumnya)],
-                "persona": deepcopy(persona_sekarang),
-            }], "memenuhi_kebutuhan_informasi")
 
     if intent == "fragmen_tujuan" and isinstance(makna, Mapping):
         return _beri_tujuan_kandidat([{
