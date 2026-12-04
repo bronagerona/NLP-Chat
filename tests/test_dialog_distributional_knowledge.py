@@ -40,7 +40,7 @@ class DistributionalLearnerTests(unittest.TestCase):
             {"utterances": ["aku makan nasi", "kamu minum air"]}
             for _ in range(5)
         ]
-        stream = io.StringIO("\\n".join(json.dumps(row) for row in rows))
+        stream = io.StringIO("\n".join(json.dumps(row) for row in rows))
         report = learn_stream(stream, min_support=3)
         self.assertEqual(report["training_records"], 4)
         self.assertEqual(report["heldout_records"], 1)
