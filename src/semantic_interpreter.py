@@ -198,6 +198,26 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             "alasan": None,
         }
 
+    if hasil_parser.get("jenis_kalimat") == "fragmen_tujuan":
+        keterangan = _unsur(hasil_parser, "K")
+        lemmas = _lemmas(keterangan)
+        if len(lemmas) < 2 or lemmas[0] != "untuk":
+            return {
+                "status": "tidak_tersedia",
+                "jenis_kalimat": "fragmen_tujuan",
+                "makna": None,
+                "alasan": "Fragmen tujuan tidak memiliki isi yang dikenali.",
+            }
+        return {
+            "status": "lengkap",
+            "jenis_kalimat": "fragmen_tujuan",
+            "makna": {
+                "jenis": "fragmen_tujuan",
+                "keterangan": _keterangan(keterangan, kamus_records),
+            },
+            "alasan": None,
+        }
+
     if "klausa" in hasil_parser:
         klausa_semantik = []
         for klausa in hasil_parser["klausa"]:
