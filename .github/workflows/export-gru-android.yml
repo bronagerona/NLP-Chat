@@ -1,0 +1,47 @@
+name: Export GRU epoch-2 Android weights
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU-only PyTorch for one-time conversion
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Download the published epoch-2 checkpoint
+        run: |
+          curl --fail --location --retry 3 \
+            "https://github.com/bronagerona/NLP-Chat/releases/download/gru-v1/indo_gru_epoch2.pt" \
+            --output indo_gru_epoch2.pt
+
+      - name: Export and validate model weights
+        run: |
+          python tools/export_gru_checkpoint.py \
+            --checkpoint indo_gru_epoch2.pt \
+            --output-dir dist
+
+      - name: Upload Android runtime weights
+        uses: actions/upload-artifact@v4
+        with:
+          name: gru-android-weights-v1
+          path: |
+            dist/gru_epoch2_weights.bin
+            dist/gru_epoch2_manifest.json
+          if-no-files-found: error
+          retention-days: 30
