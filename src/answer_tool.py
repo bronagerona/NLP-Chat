@@ -5,6 +5,7 @@ from copy import deepcopy
 import random
 
 from src.response_plan import buat_response_plan
+from src.response_generator import realisasikan_response_plan
 
 
 _TARGET_RELATION = {
@@ -1327,9 +1328,27 @@ def _realisasikan_rencana_respons(
 
     if aksi == "realisasikan_proposisi":
         return realisasikan_proposisi(jawaban)
+    if aksi == "realisasikan_frame_semantik":
+        plan = buat_response_plan(rencana)
+        teks = realisasikan_response_plan(
+            plan, variasi=variasi_realisasi
+        )
+        if teks is not None:
+            frame = rencana.get("isi")
+            return {
+                "status": "dihasilkan",
+                "intent": hasil_intent.get("intent"),
+                "fungsi_ujaran": _fungsi_ujaran(frame),
+                "respons": teks,
+                "alasan": "Frame semantik direalisasikan oleh Response Generator.",
+            }
     if aksi == "realisasikan_proposisi_kontekstual":
         frame = rencana.get("isi")
-        teks = _bentuk_isi(frame)
+        teks = realisasikan_response_plan(
+            buat_response_plan(rencana), variasi=variasi_realisasi
+        )
+        if teks is None:
+            teks = _bentuk_isi(frame)
         if teks is not None:
             return {
                 "status": "dihasilkan",
