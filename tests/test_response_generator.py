@@ -31,6 +31,22 @@ class ResponseGeneratorTests(unittest.TestCase):
         }
         self.assertEqual(realisasikan_response_plan(plan), "Aku makan nasi.")
 
+    def test_merealisasikan_pertanyaan_tujuan_dari_struktur_semantik(self):
+        plan = {
+            "status": "siap_direalisasikan",
+            "content_type": "pertanyaan_tujuan",
+            "content": {
+                "jenis": "pertanyaan_tujuan",
+                "pelaku": {"kata": ["kamu"], "lemma": ["kamu"]},
+                "predikat": {"kata": ["pergi"], "lemma": ["pergi"]},
+                "tujuan": {"kata": ["ke", "gunung"], "lemma": ["ke", "gunung"]},
+            },
+        }
+        self.assertEqual(
+            realisasikan_response_plan(plan),
+            "Apa tujuan kamu pergi ke gunung?",
+        )
+
     def test_tidak_mengarang_untuk_konten_yang_belum_didukung(self):
         plan = {
             "status": "siap_direalisasikan",
