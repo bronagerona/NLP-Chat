@@ -66,7 +66,7 @@ class ExtractDialogRelationsTests(unittest.TestCase):
             {"source_line": 31, "utterances": ["Kamu sudah makan?", "Iya."]},
             {"source_line": 32, "utterances": ["Langit biru.", "Kucing tidur."]},
         ]
-        _, report = extract_stream(io.StringIO("\\n".join(json.dumps(row) for row in rows)))
+        _, report = extract_stream(io.StringIO("\n".join(json.dumps(row) for row in rows)))
         quality = report["quality_diagnostics"]
         self.assertEqual(report["records_analyzed"], 3)
         self.assertGreaterEqual(quality["multiple_hypothesis_records"], 1)
