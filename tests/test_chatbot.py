@@ -64,6 +64,24 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertNotIn("belum mengenali pelaku dan tindakan", hasil["respons"])
         self.assertGreaterEqual(len(bot.konteks["fakta"]), 1)
 
+    def test_answer_tool_memilih_tindakan_percakapan_dari_makna_kamus(self):
+        from unittest.mock import patch
+        bot = Chatbot()
+        with patch("src.answer_tool.random.choice", side_effect=lambda items: items[0]):
+            hasil = bot.kirim("Aku makan nasi.", addressee_id="joni")
+        self.assertEqual(hasil["parser"], "cocok")
+        self.assertEqual(hasil["semantik"], "lengkap")
+        self.assertEqual(hasil["rencana_respons"]["arah"], "menanyakan_penilaian_rasa")
+        self.assertEqual(hasil["respons"], "Enak tidak?")
+
+    def test_answer_tool_dapat_memilih_tindakan_preferensi_tanpa_template_dialog(self):
+        from unittest.mock import patch
+        bot = Chatbot()
+        with patch("src.answer_tool.random.choice", side_effect=lambda items: items[-1]):
+            hasil = bot.kirim("Aku makan nasi.", addressee_id="joni")
+        self.assertEqual(hasil["rencana_respons"]["arah"], "menanyakan_preferensi_objek")
+        self.assertEqual(hasil["respons"], "Kamu suka nasi?")
+
     def test_persona_runtime_joni_dibawa_ke_snapshot_dan_rencana(self):
         bot = Chatbot()
         hasil = bot.kirim("Aku makan nasi.")
