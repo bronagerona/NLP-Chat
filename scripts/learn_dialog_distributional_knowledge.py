@@ -98,6 +98,10 @@ def learn_stream(
     within_dropped = cross_dropped = 0
     holdout_within_dropped = holdout_cross_dropped = 0
     unique_tokens = set()
+    within_token_turn_frequency = Counter()
+    cross_first_frequency = Counter()
+    cross_second_frequency = Counter()
+    training_turns = 0
     holdout_within = Counter()
     holdout_cross = Counter()
 
@@ -128,7 +132,12 @@ def learn_stream(
                 holdout_within_dropped += _bounded_update(holdout_within, within_pairs)
             else:
                 train_records += 1
+                training_turns += 2
                 within_dropped += _bounded_update(within, within_pairs)
+                within_token_turn_frequency.update(token_id(item) for item in first)
+                within_token_turn_frequency.update(token_id(item) for item in second)
+                cross_first_frequency.update(token_id(item) for item in first)
+                cross_second_frequency.update(token_id(item) for item in second)
             # Pasangan lintas giliran hanyalah asosiasi pada batas record.
             # Bukan bukti adjacency, speaker, tanya-jawab, atau kausalitas.
             cross_pairs = {
@@ -178,7 +187,7 @@ def learn_stream(
     within_evaluation = evaluate_holdout(holdout_within, within)
     cross_evaluation = evaluate_holdout(holdout_cross, cross)
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "artifact_type": "hashed_distributional_associations",
         "source_records_analyzed": records,
         "training_records": train_records,
@@ -188,6 +197,10 @@ def learn_stream(
         "turns_analyzed": turns,
         "unique_tokens_observed": len(unique_tokens),
         "token_occurrences_observed": tokens_seen,
+        "training_turns": training_turns,
+        "within_token_turn_frequency": dict(sorted(within_token_turn_frequency.items())),
+        "cross_first_frequency": dict(sorted(cross_first_frequency.items())),
+        "cross_second_frequency": dict(sorted(cross_second_frequency.items())),
         "within_turn_unique_pairs_tracked": len(within),
         "cross_turn_unique_pairs_tracked": len(cross),
         "within_turn_unique_pairs_not_tracked": within_dropped,
@@ -209,6 +222,7 @@ def learn_stream(
         "limitations": [
             "A record boundary does not prove speaker identity or conversational adjacency.",
             "Co-occurrence is an association signal, not a semantic relation or factual claim.",
+            "Association scores are normalized statistical evidence, not semantic confidence.",
             "The artifact must be evaluated on held-out examples before it can influence answer selection.",
         ],
     }
