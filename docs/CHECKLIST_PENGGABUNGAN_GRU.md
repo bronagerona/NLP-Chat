@@ -238,3 +238,14 @@ Matrix, pembobotan dimensi, skor relevansi, dan pemilihan probabilistik dihapus 
 - [x] Pertanyaan lanjutan disusun dari subjek, predikat, dan keterangan tujuan pada makna; bukan diambil dari bank dialog atau fakta persona rekaan.
 - [x] Fakta persona Joni yang relevan tetap memiliki prioritas di atas pertanyaan lanjutan.
 - [ ] Uji percakapan terminal untuk memastikan respons lanjutan terasa alami pada variasi pernyataan dan tidak mengganggu jawaban faktual.
+
+
+## Pengembangan Answer Tool — pemilihan tindakan respons dari makna kamus
+
+- [x] Tambahkan kandidat tindakan percakapan untuk pernyataan konsumsi berdasarkan predikat dan makna leksikal objek.
+- [x] Kamus memasok makna lemma; tidak menyimpan kalimat dialog atau bank respons.
+- [x] Sediakan dua tindakan respons yang dibentuk secara struktural: menanyakan penilaian rasa dan menanyakan preferensi terhadap objek.
+- [x] Pilih secara acak hanya di antara kandidat tindakan yang relevan dan setara prioritasnya; fakta persona dan jawaban faktual tetap memiliki prioritas.
+- [x] Teruskan record kamus ke snapshot Answer Tool agar keputusan relevansi dapat memakai makna leksikal yang tersedia.
+- [ ] Uji melalui terminal: "Aku makan nasi." dan amati variasi respons pada beberapa giliran.
+- [ ] Perluas jenis tindakan percakapan secara bertahap berdasarkan relasi dan makna yang benar-benar tersedia di kamus; jangan menambah template dialog.
