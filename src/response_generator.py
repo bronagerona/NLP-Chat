@@ -106,6 +106,12 @@ def realisasikan_response_plan(response_plan, variasi=0):
         return _jawaban_fakta(isi)
     if jenis == "pertanyaan_tujuan":
         return _pertanyaan_tujuan(isi)
+    if jenis == "konsep_penilaian":
+        adjektiva = _kata(isi.get("adjektiva")) if isinstance(isi, Mapping) else []
+        return " ".join(_kapital(adjektiva, True)) + " tidak?" if adjektiva else None
+    if jenis == "frame_preferensi":
+        klausa = _frame_tunggal(isi)
+        return klausa[:-1] + "?" if klausa else None
     if jenis == "frame_semantik":
         return _frame_tunggal(isi, variasi)
     if jenis == "fragmen_semantik":
