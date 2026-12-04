@@ -107,7 +107,9 @@
   - Laporan: `docs/AUDIT_UKURAN_KELUARAN_PEMBELAJARAN_DIALOG_C8.md`.
   - Folder kerja lokal pada pengukuran terakhir: 30.025.553 byte. Seluruh repository `main` (163 file, dihitung sebagai batas atas konservatif) berukuran 2.417.330 byte.
   - Total konservatif: 32.442.883 byte (30,94 MiB), di bawah target 90 MiB dan batas keras 100 MB. Korpus sumber sekitar 422 MB tidak diduplikasi dan tidak dihitung sebagai keluaran.
-  - GitHub Actions artifacts yang ditemukan (GRU Android dan laporan lexicon admission) berasal dari workflow lain, bukan pembelajaran dialog; dicatat terpisah dan tidak dihapus. Jika batas 100 MB hendak diterapkan ke seluruh artifacts repository, perlu keputusan cakupan tersendiri karena artifacts tersebut berjumlah 235.927.191 byte.
+  - Pembersihan Actions artifacts berhasil pada [run 47369695633](https://github.com/bronagerona/NLP-Chat/actions/runs/47369695633): 55 artefak duplikat/laporan regenerable dihapus. Satu artefak bobot Epoch 2 dan build Android sampling terbaru dipertahankan tanpa perubahan.
+  - Ukuran Actions artifacts turun dari 235.927.191 byte menjadi 28.665.132 byte (27,33 MiB); penghematan 207.262.059 byte (sekitar 197,65 MiB). Seluruh 46 laporan Lexicon Admission lama dan 8 salinan bobot duplikat serta satu build Android lama dihapus.
+  - Workflow pembersihan sementara dihapus setelah berhasil. Laporan audit C8 diperbarui.
   - Batas verifikasi: folder lokal memakai pengukuran terakhir yang tercatat, bukan pengukuran langsung baru pada perangkat. Jika ada keluaran baru setelah pengukuran itu, audit perlu diulang.
 
 ## Definisi selesai
