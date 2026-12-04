@@ -103,8 +103,12 @@
   - Status pasca-integrasi: 5 candidate_structure, 4 context_dependent, 1 ambiguous_structure, 7 insufficient_evidence, dan 1 not_parseable. Seluruh 18/18 status sesuai ekspektasi konservatif probe.
   - CI sukses [run 47368694411](https://github.com/bronagerona/NLP-Chat/actions/runs/47368694411): 619 unit test, 16/16 kasus abstrak, 18/18 probe bahasa alami, evaluasi C7, dan replay Answer Tool berhasil. Tidak ditemukan regresi pada rangkaian tersebut.
   - Batas: yang meningkat adalah ketersediaan metadata evidence relasi, bukan naturalness respons. Isi/redaksi jawaban tidak diubah oleh C6 sehingga peningkatan kualitas kalimat belum diukur dan tidak diklaim. Skenario sintetis bukan bukti akurasi dunia nyata atau validasi seluruh katalog relasi.
-- [ ] C8. Audit total ukuran seluruh keluaran pembelajaran.
-  - Kriteria: total semua artefak turunan maksimal 100 MB; target data utama maksimal 90 MiB; tidak ada duplikasi korpus sumber.
+- [x] C8. Audit ukuran seluruh keluaran pembelajaran dialog.
+  - Laporan: `docs/AUDIT_UKURAN_KELUARAN_PEMBELAJARAN_DIALOG_C8.md`.
+  - Folder kerja lokal pada pengukuran terakhir: 30.025.553 byte. Seluruh repository `main` (163 file, dihitung sebagai batas atas konservatif) berukuran 2.417.330 byte.
+  - Total konservatif: 32.442.883 byte (30,94 MiB), di bawah target 90 MiB dan batas keras 100 MB. Korpus sumber sekitar 422 MB tidak diduplikasi dan tidak dihitung sebagai keluaran.
+  - GitHub Actions artifacts yang ditemukan (GRU Android dan laporan lexicon admission) berasal dari workflow lain, bukan pembelajaran dialog; dicatat terpisah dan tidak dihapus. Jika batas 100 MB hendak diterapkan ke seluruh artifacts repository, perlu keputusan cakupan tersendiri karena artifacts tersebut berjumlah 235.927.191 byte.
+  - Batas verifikasi: folder lokal memakai pengukuran terakhir yang tercatat, bukan pengukuran langsung baru pada perangkat. Jika ada keluaran baru setelah pengukuran itu, audit perlu diulang.
 
 ## Definisi selesai
 
