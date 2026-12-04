@@ -144,3 +144,10 @@ Khusus `repeat_or_restate_input_meaning`, metadata menyatakan bahwa dasar respon
 Pemilihan kandidat kini menggunakan urutan bertingkat: (1) kesesuaian tujuan dan peran percakapan, (2) jenis kontribusi, lalu (3) jumlah ID bukti yang tersedia. Kandidat yang hanya mengulang frame masukan ditempatkan di bawah kandidat yang menjawab, menambah informasi berbukti, atau melanjutkan topik. Pengacakan hanya berlaku bila ketiganya setara.
 
 Pengulangan tetap dapat dipilih bila memang satu-satunya kandidat yang tersedia. Mekanisme ini tidak membuat fakta atau kalimat baru; ia hanya memilih di antara kandidat yang sudah dibentuk Answer Tool.
+
+
+### Komposisi jawaban dari beberapa fakta persona
+
+Pada pertanyaan yang sudah memiliki jawaban negatif berbukti, Answer Tool dapat memeriksa fakta persona lain yang bertopik semantik terkait. Fakta tambahan hanya digabungkan bila identitas persona cocok, fakta dapat diubah menjadi frame lengkap, topiknya beririsan, dan tidak ditemukan konflik polaritas pada proposisi yang sama. Frame dan ID bukti dibawa bersama ke Response Plan; Response Generator hanya merealisasikan kumpulan proposisi tersebut.
+
+Jika tidak ada fakta tambahan yang lolos, jawaban utama tetap digunakan. Mekanisme ini tidak menyimpulkan preferensi, keinginan, atau aktivitas yang tidak tercatat sebagai fakta.
