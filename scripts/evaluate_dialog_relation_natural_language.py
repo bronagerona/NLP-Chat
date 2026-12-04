@@ -59,11 +59,17 @@ def _probe(kind: str, first: dict, second: dict) -> str:
     same_predicate = bool(p1.intersection(p2))
     same_object = bool(o1.intersection(o2))
     if kind == "social_response":
-        if second["meaning_type"] != "tindakan_sosial" or second["social_function"] != "ungkapan_terima_kasih":
+        if second["meaning_type"] != "tindakan_sosial":
             return "rejected_structure"
         if first["parse_status"] != "cocok":
             return "insufficient_evidence"
-        if "bantu" in first["predicate"]:
+        social_cues = {
+            "ungkapan_terima_kasih": {"bantu"},
+            "ungkapan_permintaan_maaf": {"salah"},
+            "ungkapan_perpisahan": {"pergi"},
+        }
+        cues = social_cues.get(second["social_function"], set())
+        if cues.intersection(first["predicate"]):
             return "context_dependent"
         return "insufficient_evidence"
     if kind == "acknowledging":
@@ -135,8 +141,8 @@ def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
             "Synthetic Indonesian test utterances are not source-corpus samples.",
             "Structural compatibility is not confirmation of a discourse relation or speaker intention.",
             "Parser and semantic-interpreter success does not itself prove the Answer Tool can classify the relation.",
-            "The current probe suite covers six structural relation families, context-dependent social and clarification probes, and controls; it does not cover all nine catalog relations.",
-            "A thank-you is treated as context-dependent only when the prior parsed predicate contains the help cue bantu; unrelated prior statements remain insufficient evidence.",
+            "The current probe suite covers six structural relation families, context-dependent thanks/apology/farewell and clarification probes, and controls; it does not cover all nine catalog relations.",
+            "Thanks, apologies, and farewells are probed separately with narrow prior-turn cues (bantu, salah, pergi); unrelated prior statements remain insufficient evidence.",
             "Acknowledgement is probed narrowly through an explanation cue (jelas) followed by an understanding cue (paham); this is not a general pragmatic classifier.",
             "A clarification probe remains context-dependent only when the first turn is semantically partial and the second asks for a missing complement under the same predicate; ordinary questions are not automatically labeled as clarification.",
             "This evaluator is offline and is not imported by runtime chatbot modules.",
