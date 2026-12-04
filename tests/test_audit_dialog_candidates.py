@@ -30,7 +30,7 @@ class DialogCandidateAuditTests(unittest.TestCase):
                 {"source_line": 11, "utterances": ["halo, apa kabar", "baik, terima kasih"]},
                 {"source_line": 12, "utterances": ["halo, apa kabar", "baik, terima kasih"]},
                 {"source_line": 13, "utterances": ["aku pergi,", "...karena hujan"]},
-                {"source_line": 14, "utterances": ["hai, selamat pagi", "selamat pagi"]},
+                {"source_line": 14, "utterances": ["selamat pagi", "terima kasih"]},
             ]
             source.write_text(
                 "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
@@ -39,7 +39,7 @@ class DialogCandidateAuditTests(unittest.TestCase):
 
             report = audit_candidates(source, output)
 
-            self.assertEqual(report["records_audited"], 4)
+            self.assertEqual(report["records_audited"], 5)
             self.assertEqual(report["duplicate_pair_groups"], 1)
             self.assertEqual(report["duplicate_pair_records_beyond_first"], 1)
             self.assertEqual(report["internally_identical_turn_pairs"], 1)
