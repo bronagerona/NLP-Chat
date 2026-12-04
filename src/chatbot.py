@@ -77,6 +77,16 @@ class Chatbot:
 
         hasil_parser = parse_teks(teks, self.kamus)
         hasil_semantik = interpretasi_semantik(hasil_parser, self.record_kamus)
+        pertanyaan_tertunda = self.konteks.get("pertanyaan_tertunda")
+        if (
+            pertanyaan_tertunda == "tujuan"
+            and hasil_parser.get("jenis_kalimat") == "fragmen_verbal"
+            and isinstance(hasil_semantik.get("makna"), dict)
+        ):
+            # "Mandi" dijawab sebagai tujuan karena giliran sebelumnya
+            # memang menanyakan "Untuk apa ...?", bukan karena tebakan leksikal.
+            hasil_semantik["jenis_kalimat"] = "fragmen_tujuan"
+            hasil_semantik["makna"]["jenis"] = "fragmen_tujuan"
         hasil_intent = kenali_intent(
             teks, hasil_parser, hasil_semantik, giliran=self.konteks["giliran"]
         )
@@ -148,6 +158,17 @@ class Chatbot:
             snapshot_jawaban, hasil_intent, hasil_semantik, hasil_dialog,
             variasi_realisasi=variasi_realisasi,
         )
+        # Pertanyaan lanjutan dari Answer Tool menjadi konteks pragmatis
+        # untuk satu balasan berikutnya. Konteks lama dikonsumsi satu kali.
+        if pertanyaan_tertunda == "tujuan":
+            self.konteks["pertanyaan_tertunda"] = None
+        respons_teks = hasil_respons.get("respons")
+        if (
+            hasil_respons.get("fungsi_ujaran") == "pertanyaan"
+            and isinstance(respons_teks, str)
+            and respons_teks.casefold().startswith("untuk apa ")
+        ):
+            self.konteks["pertanyaan_tertunda"] = "tujuan"
         hasil_jawaban = hasil_respons.get("jawaban")
         return {
             "respons": hasil_respons["respons"],
