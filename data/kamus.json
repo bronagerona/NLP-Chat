@@ -19126,6 +19126,24 @@
           "pola": "-nya"
         }
       }
+    },
+    {
+      "lemma": "joni",
+      "pos": "nomina",
+      "makna": "Nama diri persona percakapan Joni dalam proyek NLP-Chat.",
+      "turunan": {}
+    },
+    {
+      "lemma": "jagoan",
+      "pos": "nomina",
+      "makna": "Orang yang ahli, unggul, atau diandalkan dalam suatu bidang.",
+      "turunan": {}
+    },
+    {
+      "lemma": "parser",
+      "pos": "nomina",
+      "makna": "Komponen perangkat lunak yang menganalisis susunan atau struktur masukan untuk mengenali unsur-unsur bahasa atau data.",
+      "turunan": {}
     }
   ]
 }
