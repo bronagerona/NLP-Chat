@@ -1144,8 +1144,8 @@ def _pilih_rencana_respons(kandidat):
         "menanggapi_pernyataan": {
             "berbagi_fakta_persona": 0,
             "mengembangkan_percakapan": 1,
-            "mengakui_fakta_pengguna": 2,
-            "menanggapi_pernyataan": 3,
+            "mengakui_fakta_pengguna": 0,
+            "menanggapi_pernyataan": 2,
         },
         "menanggapi_permintaan": {"menanggapi_perintah": 0},
         "menanggapi_larangan": {"menanggapi_perintah": 0},
@@ -1301,8 +1301,10 @@ def _buat_kandidat_respons(
             pelaku = makna.get("pelaku")
             turn = snapshot.get("turn")
             speaker = turn.get("speaker") if isinstance(turn, Mapping) else None
+            addressee = turn.get("addressee") if isinstance(turn, Mapping) else None
             if (
-                isinstance(pelaku, Mapping)
+                addressee == "joni"
+                and isinstance(pelaku, Mapping)
                 and _terms(pelaku) in (["aku"], ["saya"])
                 and _predicate_terms(makna.get("predikat")) == ["suka"]
                 and pelaku.get("participant_id") == speaker
