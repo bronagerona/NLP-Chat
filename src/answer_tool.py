@@ -1090,17 +1090,7 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
     """Anotasi tujuan percakapan dan peran yang dijalankan tiap kandidat."""
     for item in kandidat:
         aksi = item.get("aksi")
-        if aksi == "realisasikan_alasan_batas_persona":
-        plan = buat_response_plan(rencana)
-        teks = realisasikan_response_plan(plan, variasi=variasi_realisasi)
-        if teks is not None:
-            return {
-                "status": "dihasilkan", "intent": hasil_intent.get("intent"),
-                "fungsi_ujaran": "jawaban", "respons": teks,
-                "alasan": "Alasan diturunkan dari batas persona dan aktivitas pada respons sebelumnya.",
-            }
-
-    if aksi == "realisasikan_proposisi":
+        if aksi == "realisasikan_proposisi":
             peran = "menjawab_informasi"
         elif item.get("arah") in {
             "berbagi_fakta_persona_terkait",
@@ -1475,6 +1465,16 @@ def _realisasikan_rencana_respons(
                 "fungsi_ujaran": "pertanyaan",
                 "respons": teks,
                 "alasan": "Pertanyaan direalisasikan dari kontrak semantik oleh Response Generator.",
+            }
+
+    if aksi == "realisasikan_alasan_batas_persona":
+        plan = buat_response_plan(rencana)
+        teks = realisasikan_response_plan(plan, variasi=variasi_realisasi)
+        if teks is not None:
+            return {
+                "status": "dihasilkan", "intent": hasil_intent.get("intent"),
+                "fungsi_ujaran": "jawaban", "respons": teks,
+                "alasan": "Alasan diturunkan dari batas persona dan aktivitas pada respons sebelumnya.",
             }
 
     if aksi == "realisasikan_proposisi":
