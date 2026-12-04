@@ -184,8 +184,55 @@ def learn_stream(
             "unique_pairs_not_tracked": holdout_within_dropped if heldout is holdout_within else holdout_cross_dropped,
         }
 
+    def evaluate_score_buckets(heldout: Counter, trained: Counter, relation: str) -> dict:
+        """Uji apakah lift training memeringkat pasangan yang berulang di held-out."""
+        buckets = {
+            "lift_below_1": {"unique_pairs": 0, "occurrences": 0},
+            "lift_1_to_2": {"unique_pairs": 0, "occurrences": 0},
+            "lift_2_to_5": {"unique_pairs": 0, "occurrences": 0},
+            "lift_5_or_more": {"unique_pairs": 0, "occurrences": 0},
+        }
+        scored_unique = scored_occurrences = 0
+        for pair, occurrences in heldout.items():
+            support = trained.get(pair, 0)
+            if support < min_support:
+                continue
+            a, b = pair.split(":")
+            if relation == "within_turn":
+                fa = within_token_turn_frequency.get(a, 0)
+                fb = within_token_turn_frequency.get(b, 0)
+                expected = (fa * fb) / training_turns if training_turns else 0
+            else:
+                expected = (
+                    cross_first_frequency.get(a, 0) * cross_second_frequency.get(b, 0)
+                    + cross_first_frequency.get(b, 0) * cross_second_frequency.get(a, 0)
+                ) / train_records if train_records else 0
+            if expected <= 0:
+                continue
+            lift = support / expected
+            if lift < 1:
+                key = "lift_below_1"
+            elif lift < 2:
+                key = "lift_1_to_2"
+            elif lift < 5:
+                key = "lift_2_to_5"
+            else:
+                key = "lift_5_or_more"
+            buckets[key]["unique_pairs"] += 1
+            buckets[key]["occurrences"] += occurrences
+            scored_unique += 1
+            scored_occurrences += occurrences
+        return {
+            "scored_unique_pairs": scored_unique,
+            "scored_pair_occurrences": scored_occurrences,
+            "buckets": buckets,
+            "interpretation": "descriptive_heldout_recurrence_by_training_lift_not_semantic_accuracy",
+        }
+
     within_evaluation = evaluate_holdout(holdout_within, within)
     cross_evaluation = evaluate_holdout(holdout_cross, cross)
+    within_lift_evaluation = evaluate_score_buckets(holdout_within, within, "within_turn")
+    cross_lift_evaluation = evaluate_score_buckets(holdout_cross, cross, "cross_turn")
     return {
         "schema_version": "1.1",
         "artifact_type": "hashed_distributional_associations",
@@ -207,6 +254,8 @@ def learn_stream(
         "cross_turn_unique_pairs_not_tracked": cross_dropped,
         "within_turn_holdout_evaluation": within_evaluation,
         "cross_turn_holdout_evaluation": cross_evaluation,
+        "within_turn_holdout_lift_evaluation": within_lift_evaluation,
+        "cross_turn_holdout_lift_evaluation": cross_lift_evaluation,
         "within_turn_retained": len(within_retained),
         "cross_turn_retained": len(cross_retained),
         "min_support": min_support,
@@ -294,6 +343,8 @@ def main() -> int:
         print(f"{key}: {report[key]}")
     print(f"within_turn_holdout_evaluation: {report['within_turn_holdout_evaluation']}")
     print(f"cross_turn_holdout_evaluation: {report['cross_turn_holdout_evaluation']}")
+    print(f"within_turn_holdout_lift_evaluation: {report['within_turn_holdout_lift_evaluation']}")
+    print(f"cross_turn_holdout_lift_evaluation: {report['cross_turn_holdout_lift_evaluation']}")
     print(f"artifact_bytes: {size}")
     print(f"artifact: {args.output}")
     print("runtime_use: false")

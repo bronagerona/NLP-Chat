@@ -50,6 +50,15 @@ class DistributionalLearnerTests(unittest.TestCase):
             report["cross_turn_holdout_evaluation"]["occurrence_coverage"], 0
         )
         self.assertFalse(report["runtime_use"])
+        within_lift = report["within_turn_holdout_lift_evaluation"]
+        cross_lift = report["cross_turn_holdout_lift_evaluation"]
+        self.assertGreater(within_lift["scored_pair_occurrences"], 0)
+        self.assertGreater(cross_lift["scored_pair_occurrences"], 0)
+        self.assertEqual(
+            within_lift["interpretation"],
+            "descriptive_heldout_recurrence_by_training_lift_not_semantic_accuracy",
+        )
+        self.assertIn("lift_2_to_5", within_lift["buckets"])
 
     def test_rejects_malformed_records_without_stopping_stream(self):
         stream = io.StringIO(
