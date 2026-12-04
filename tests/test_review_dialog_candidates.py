@@ -17,6 +17,7 @@ class DialogCandidateReviewTests(unittest.TestCase):
                 {"source_line": 10, "utterances": ["julia", "julia?"]},
                 {"source_line": 11, "utterances": ["kau tidak tahu", "aku tidak tahu"]},
                 {"source_line": 12, "utterances": ["halo", "halo"]},
+                {"source_line": 13, "utterances": ["hai, selamat pagi", "selamat pagi"]},
             ]
             flag_rows = [
                 {
@@ -34,6 +35,11 @@ class DialogCandidateReviewTests(unittest.TestCase):
                     "flags": ["turns_identical_after_normalization"],
                     "relation_candidates": ["literal_repeat_candidate"],
                 },
+                {
+                    "source_line": 13,
+                    "flags": [],
+                    "relation_candidates": ["social_exchange_candidate"],
+                },
             ]
             pairs.write_text(
                 "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in pair_rows),
@@ -47,10 +53,12 @@ class DialogCandidateReviewTests(unittest.TestCase):
             counts = build_review_report(pairs, flags, output)
             report = output.read_text(encoding="utf-8")
 
-            self.assertEqual(counts["dialog_entries_written"], 3)
+            self.assertEqual(counts["dialog_entries_written"], 4)
             self.assertIn("julia  →  julia?", report)
             self.assertIn("kau tidak tahu  →  aku tidak tahu", report)
             self.assertIn("## literal_repeat_candidate (1)", report)
+            self.assertIn("## social_exchange_candidate (1)", report)
+            self.assertIn("hai, selamat pagi  →  selamat pagi", report)
             self.assertFalse("runtime_use: true" in report)
 
     def test_filters_one_category_and_limit(self):
