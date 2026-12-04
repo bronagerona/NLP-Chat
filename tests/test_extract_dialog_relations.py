@@ -74,6 +74,12 @@ class ExtractDialogRelationsTests(unittest.TestCase):
         self.assertEqual(quality["unknown_only_records"], 1)
         self.assertEqual(quality["reliability_assessment"], "uncalibrated_surface_proxy_not_accuracy")
         self.assertIn("answering", report["relation_hypothesis_counts"])
+        self.assertIn("candidate_hypotheses_per_record", quality)
+        self.assertIn("relation_cooccurrence_counts", quality)
+        self.assertEqual(
+            quality["single_candidate_records"] + quality["multiple_candidate_records"],
+            quality["records_with_candidate"],
+        )
         self.assertNotIn("Baik", json.dumps(report))
 
     def test_file_output_respects_folder_size_cap(self):
