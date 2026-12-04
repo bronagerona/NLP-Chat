@@ -73,8 +73,12 @@
   - Kekuatan bukti: 55.004 insufficient, 22.952 weak, 21.127 moderate. Kekuatan ini tidak terkalibrasi dan bukan probabilitas kebenaran.
   - Keluaran terkompresi 1.206.347 byte; total folder lokal 30.025.553 byte (sekitar 28,6 MiB), di bawah batas 100 MB. `contains_dialog_text:false`; `runtime_use:false`.
   - Kriteria terpenuhi: distribusi kandidat dipisahkan dari unknown; ketidakpastian dan ko-kemunculan dilaporkan; batas interpretasi eksplisit; tidak ada klaim akurasi semantik. Angka kandidat adalah indikator permukaan, bukan label gold atau bukti akurasi.
-- [ ] C4. Rancang representasi pengetahuan dialog ringkas yang dapat diuji terpisah dari korpus.
-  - Kriteria: menyimpan pola/relasi abstrak dan kondisi penerapannya, bukan kalimat korpus atau pasangan ujaran mentah; ukuran seluruh keluaran tetap di bawah 100 MB.
+- [x] C4. Rancang representasi pengetahuan dialog ringkas yang dapat diuji terpisah dari korpus.
+  - Skema: `data/dialog/skema_pengetahuan_relasi.json`; katalog abstrak: `data/dialog/pengetahuan_relasi_dialog.json`; penjelasan desain: `docs/DESAIN_PENGETAHUAN_RELASI_DIALOG_RINGKAS.md`.
+  - Sembilan relasi didefinisikan melalui fungsi abstrak, peran Turn 1/Turn 2, persyaratan semantik, bukti pendukung, bukti penyangkal, potensi ambiguitas, dan kebijakan keputusan.
+  - Tidak menyimpan teks korpus, contoh ujaran, kalimat respons, template, atau pasangan input-output. Katalog menandai `runtime_use:false` dan `semantic_validation:not_performed`.
+  - Batas penting: ini definisi konseptual untuk pengujian, bukan klaim bahwa 95.043 pasangan sudah dipahami semantik atau bahwa aturan sudah tervalidasi. Seluruh relasi berstatus `designed_not_empirically_validated`.
+  - Kriteria C4 terpenuhi sebagai desain representasi abstrak yang dapat diuji terpisah. Pengujian generalisasi dan kontrol positif/negatif tetap menjadi C5; integrasi runtime tetap dilarang sebelum lolos evaluasi.
 - [ ] C5. Uji pengetahuan hasil ekstraksi pada skenario yang tidak dipakai saat pembentukan pola.
   - Kriteria: uji positif, kontrol negatif, kasus ambigu, dan kasus tanpa bukti; ukur apakah relasi dipahami dengan benar, bukan apakah sistem meniru redaksi korpus.
 - [ ] C6. Integrasikan pengetahuan yang lolos evaluasi ke mekanisme pemahaman/konteks/Answer Tool.
