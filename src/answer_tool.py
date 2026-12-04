@@ -1416,6 +1416,18 @@ def _realisasikan_rencana_respons(
 
     if aksi == "realisasikan_proposisi":
         return realisasikan_proposisi(jawaban)
+    if aksi == "realisasikan_fragmen_semantik":
+        teks = realisasikan_response_plan(
+            buat_response_plan(rencana), variasi=variasi_realisasi
+        )
+        if teks is not None:
+            return {
+                "status": "dihasilkan",
+                "intent": hasil_intent.get("intent"),
+                "fungsi_ujaran": "jawaban",
+                "respons": teks,
+                "alasan": "Fragmen tujuan direalisasikan dari makna yang dikenali.",
+            }
     if aksi == "realisasikan_frame_semantik":
         plan = buat_response_plan(rencana)
         teks = realisasikan_response_plan(
