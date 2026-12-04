@@ -130,3 +130,10 @@ Jangan menggabungkan seluruh dimensi menjadi satu skor tanpa pelaporan terpisah.
 ## 10. Status
 
 Ini adalah spesifikasi kontrak yang dituju, bukan klaim bahwa seluruh field sudah diimplementasikan. Implementasi harus mengikuti sumber data yang benar-benar tersedia. Field tanpa dasar tidak boleh diisi dengan nilai rekaan.
+
+
+## Metadata kontribusi pada implementasi awal
+
+Implementasi awal kini menambahkan `contribution` dan `decision_basis` pada kandidat dan Response Plan. Metadata ini membedakan jawaban berbukti, informasi kontekstual berbukti, pengakuan, kelanjutan topik, penanganan kekosongan informasi, respons instruksi, dan realisasi yang hanya mengulang makna frame masukan. `decision_basis.evidence_ids` membawa ID bukti yang memang disediakan kandidat.
+
+Khusus `repeat_or_restate_input_meaning`, metadata menyatakan bahwa dasar respons hanya frame semantik saat ini. Ini **bukan** bukti bahwa respons tersebut relevan dan bukan berarti perilakunya sudah dihapus. Tahap berikutnya harus menggunakan metadata ini untuk mengembangkan keputusan kontribusi tanpa mengarang konten atau mematikan jawaban faktual yang sudah benar.
