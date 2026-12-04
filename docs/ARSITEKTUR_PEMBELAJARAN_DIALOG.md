@@ -13,7 +13,7 @@ Pembelajaran dialog dipisahkan dari kamus. Kamus tetap menjadi sumber pengenalan
 3. Korpus hanya diproses secara offline di lingkungan pengembangan/GitHub Actions.
 4. Korpus bukan bank kalimat untuk dipanggil sebagai jawaban saat runtime.
 5. Tidak membuat dialog template, skrip percakapan, atau mesin pembentuk jawaban kedua.
-6. Answer Tool tetap menjadi satu-satunya pemilik keputusan dan pembentukan jawaban alami.
+6. Answer Tool menjadi satu-satunya pemilik keputusan respons; `src/response_generator.py` hanya merealisasikan Response Plan menjadi bahasa dan tidak boleh mengambil keputusan dialog atau menambah konten semantik.
 7. Parser, Semantic Interpreter, dan Dialog Manager tetap memegang tanggung jawab masing-masing.
 8. Tidak boleh mengarang fakta atau menganggap satu contoh sebagai bukti kemampuan umum.
 9. Tidak ada perubahan kode runtime pada tahap perancangan ini.
@@ -169,3 +169,12 @@ Semua hitungan adalah petunjuk statistik, bukan label semantik atau bukti bahwa 
 
 Tahap ini menggantikan penilaian manual berulang untuk eksplorasi awal. Perbaikan algoritma Joni tetap harus didasarkan pada temuan yang dapat diuji, bukan menganggap frekuensi permukaan sebagai pemahaman bahasa.
 
+
+
+## Pemisahan keputusan dan realisasi respons
+
+Implementasi aktual memisahkan dua tanggung jawab:
+- `src/answer_tool.py`: memahami kebutuhan informasi, membentuk dan memilih kandidat respons, menetapkan tujuan/peran, serta menentukan isi dan evidence.
+- `src/response_generator.py`: menyusun Response Plan yang sudah diputuskan menjadi bahasa Indonesia. Modul ini tidak boleh menentukan tujuan percakapan, memilih fakta, atau menambahkan sikap/konten baru.
+
+Kontrak rancangan berikutnya dijelaskan dalam `docs/KONTRAK_KEPUTUSAN_RESPONS_TAHAP_B.md`. Audit implementasi saat ini ada di `docs/AUDIT_ANSWER_TOOL_TAHAP_A.md`.
