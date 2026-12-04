@@ -10,7 +10,7 @@ class TestDiagnostikPengulangan(unittest.TestCase):
         self.assertEqual(hasil["response_token_overlap_ratio"], 1.0)
         self.assertTrue(hasil["high_overlap_surface_signal"])
 
-    def test_membedakan_jawaban_ringkas_dari_salina_penuh(self):
+    def test_membedakan_jawaban_ringkas_dari_salinan_penuh(self):
         hasil = diagnostik_pengulangan("alpha beta gamma delta", "delta")
         self.assertFalse(hasil["exact_echo"])
         self.assertEqual(hasil["response_token_overlap_ratio"], 1.0)
