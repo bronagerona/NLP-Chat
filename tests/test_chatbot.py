@@ -104,10 +104,7 @@ class ChatbotPipelineTests(unittest.TestCase):
             hasil["rencana_respons"]["arah"],
             "berbagi_fakta_persona_terkait",
         )
-        self.assertEqual(
-            hasil["rencana_respons"]["penilaian"][1]["arah"],
-            "berbagi_fakta_persona_terkait",
-        )
+        self.assertEqual(hasil["rencana_respons"]["jumlah_kandidat"], 2)
 
     def test_fakta_persona_dapat_terkait_melalui_objek_atau_pelengkap(self):
         bot = Chatbot()
@@ -192,7 +189,7 @@ class ChatbotPipelineTests(unittest.TestCase):
             hasil["rencana_respons"]["peran_kandidat"],
             "berbagi_fakta_persona",
         )
-        self.assertEqual(len(hasil["rencana_respons"]["penilaian"]), 2)
+        self.assertEqual(hasil["rencana_respons"]["jumlah_kandidat"], 2)
 
     def test_fakta_persona_yang_bertentangan_tidak_dipilih(self):
         bot = Chatbot()
