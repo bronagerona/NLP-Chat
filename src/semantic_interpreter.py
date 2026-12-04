@@ -168,6 +168,18 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             "alasan": hasil_parser.get("alasan"),
         }
 
+    if hasil_parser.get("jenis_kalimat") == "pertanyaan_alasan_eliptis":
+        return {
+            "status": "lengkap",
+            "jenis_kalimat": "pertanyaan_alasan_eliptis",
+            "makna": {
+                "jenis": "pertanyaan", "target_pertanyaan": "alasan",
+                "eliptis": True, "pelaku": None, "predikat": None,
+                "objek": None, "pelengkap": None, "keterangan": [],
+            },
+            "alasan": None,
+        }
+
     if hasil_parser.get("jenis_kalimat") == "fragmen_sosial":
         bukti = hasil_parser.get("bukti_leksikal", [])
         lemmas = [item.get("lemma") for item in bukti if isinstance(item, Mapping)]
