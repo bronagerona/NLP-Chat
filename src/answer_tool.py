@@ -1806,6 +1806,27 @@ def _realisasikan_rencana_respons(
     return respons
 
 
+def _lekatkan_relasi_dialog(kandidat, hasil_dialog):
+    """Bawa hasil analisis antargiliran sebagai evidence keputusan, bukan konten jawaban."""
+    relasi = (
+        hasil_dialog.get("relasi_dengan_giliran_sebelumnya")
+        if isinstance(hasil_dialog, Mapping) else None
+    )
+    if not isinstance(relasi, Mapping):
+        return kandidat
+    if not relasi.get("candidates"):
+        return kandidat
+    for item in kandidat:
+        if not isinstance(item, dict):
+            continue
+        dasar = item.get("decision_basis")
+        if not isinstance(dasar, dict):
+            dasar = {}
+            item["decision_basis"] = dasar
+        dasar["dialog_relation"] = deepcopy(dict(relasi))
+    return kandidat
+
+
 def hasilkan_respons(
     snapshot, hasil_intent, hasil_semantik=None, hasil_dialog=None,
     variasi_realisasi=0,
@@ -1822,6 +1843,7 @@ def hasilkan_respons(
     kandidat = _buat_kandidat_respons(
         snapshot, hasil_intent, hasil_semantik, hasil_dialog, jawaban
     )
+    kandidat = _lekatkan_relasi_dialog(kandidat, hasil_dialog)
     terpilih = _pilih_rencana_respons(kandidat)
 
     respons = _realisasikan_rencana_respons(
