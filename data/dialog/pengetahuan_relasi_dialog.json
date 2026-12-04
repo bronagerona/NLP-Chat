@@ -1,0 +1,315 @@
+{
+  "knowledge_version": "1.0",
+  "purpose": "abstract_dialog_relation_knowledge",
+  "runtime_use": false,
+  "contains_dialog_text": false,
+  "contains_response_text": false,
+  "source_scope": {
+    "corpus_candidate_count": 95043,
+    "extraction_method": "extract_dialog_relations.py; surface-signal hypothesis extraction",
+    "semantic_validation": "not_performed",
+    "notes": [
+      "The corpus separator does not establish a real conversational turn pair or speaker change.",
+      "The extracted corpus statistics are coverage diagnostics, not semantic gold labels.",
+      "These relation definitions are an architectural abstraction, not claims learned or validated from the corpus."
+    ]
+  },
+  "relation_rules": [
+    {
+      "relation_type": "answering",
+      "abstract_function": "Turn 2 supplies information requested by Turn 1.",
+      "turn1_role": [
+        "information_request"
+      ],
+      "turn2_role": [
+        "requested_information"
+      ],
+      "semantic_requirements": [
+        "The requested information slot must be identifiable.",
+        "The content supplied by Turn 2 must match the requested slot and relevant referent.",
+        "The response must be grounded in available content."
+      ],
+      "supporting_evidence_kinds": [
+        "recognized_question_or_request_act",
+        "slot_match",
+        "referent_match",
+        "grounded_content"
+      ],
+      "counter_evidence_kinds": [
+        "slot_mismatch",
+        "referent_mismatch",
+        "unrelated_content",
+        "missing_required_evidence"
+      ],
+      "ambiguity_with": [
+        "responding",
+        "topic_continuation",
+        "clarification_request"
+      ],
+      "decision_policy": "require_semantic_alignment",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "responding",
+      "abstract_function": "Turn 2 is pragmatically connected to Turn 1 without enough evidence for a narrower relation.",
+      "turn1_role": [
+        "statement",
+        "question",
+        "request",
+        "social_act"
+      ],
+      "turn2_role": [
+        "contextually_related_contribution"
+      ],
+      "semantic_requirements": [
+        "A meaningful contextual link between turns must be established.",
+        "Do not use lexical overlap alone as proof."
+      ],
+      "supporting_evidence_kinds": [
+        "shared_referent",
+        "compatible_discourse_act",
+        "contextual_dependency"
+      ],
+      "counter_evidence_kinds": [
+        "unrelated_referents",
+        "contradictory_context",
+        "surface_overlap_only"
+      ],
+      "ambiguity_with": [
+        "answering",
+        "acknowledging",
+        "topic_continuation"
+      ],
+      "decision_policy": "abstain_on_conflict",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "correcting",
+      "abstract_function": "Turn 2 revises or rejects a specific content element, assumption, or reference in Turn 1.",
+      "turn1_role": [
+        "assertion",
+        "question_with_presupposition",
+        "proposal"
+      ],
+      "turn2_role": [
+        "content_revision"
+      ],
+      "semantic_requirements": [
+        "The target content in Turn 1 must be identifiable.",
+        "Turn 2 must provide incompatible replacement or explicit revision evidence."
+      ],
+      "supporting_evidence_kinds": [
+        "shared_target_reference",
+        "replacement_value",
+        "explicit_revision_act"
+      ],
+      "counter_evidence_kinds": [
+        "unrelated_new_topic",
+        "mere_disagreement_without_target",
+        "ambiguous_target"
+      ],
+      "ambiguity_with": [
+        "denying",
+        "responding"
+      ],
+      "decision_policy": "require_semantic_alignment",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "refusing",
+      "abstract_function": "Turn 2 declines an identifiable request, invitation, or proposal from Turn 1.",
+      "turn1_role": [
+        "request",
+        "invitation",
+        "proposal"
+      ],
+      "turn2_role": [
+        "decline_act"
+      ],
+      "semantic_requirements": [
+        "A request-like act in Turn 1 must be recognized.",
+        "The decline in Turn 2 must target that act."
+      ],
+      "supporting_evidence_kinds": [
+        "recognized_request_act",
+        "target_alignment",
+        "decline_semantics"
+      ],
+      "counter_evidence_kinds": [
+        "negation_without_request",
+        "inability_statement_without_decline",
+        "unrelated_negative_fact"
+      ],
+      "ambiguity_with": [
+        "denying",
+        "responding"
+      ],
+      "decision_policy": "require_semantic_alignment",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "confirming",
+      "abstract_function": "Turn 2 endorses a proposition or interpretation made salient in Turn 1.",
+      "turn1_role": [
+        "proposition",
+        "yes_no_question",
+        "confirmation_check"
+      ],
+      "turn2_role": [
+        "endorsement"
+      ],
+      "semantic_requirements": [
+        "The proposition being confirmed must be recoverable.",
+        "Turn 2 must endorse that proposition rather than merely acknowledge receipt."
+      ],
+      "supporting_evidence_kinds": [
+        "proposition_alignment",
+        "affirmative_stance",
+        "confirmation_act"
+      ],
+      "counter_evidence_kinds": [
+        "acknowledgement_only",
+        "qualified_or_uncertain_stance",
+        "different_proposition"
+      ],
+      "ambiguity_with": [
+        "acknowledging",
+        "answering"
+      ],
+      "decision_policy": "require_semantic_alignment",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "topic_continuation",
+      "abstract_function": "Turn 2 extends the same discourse topic without necessarily answering or confirming Turn 1.",
+      "turn1_role": [
+        "topic_introduction",
+        "topic_contribution"
+      ],
+      "turn2_role": [
+        "related_topic_contribution"
+      ],
+      "semantic_requirements": [
+        "A shared discourse referent or topic relation must be established.",
+        "The relation must be stronger than incidental word overlap."
+      ],
+      "supporting_evidence_kinds": [
+        "shared_entity_or_event",
+        "semantic_topic_relation",
+        "contextual_link"
+      ],
+      "counter_evidence_kinds": [
+        "homonym_or_incidental_overlap",
+        "different_referents",
+        "topic_shift"
+      ],
+      "ambiguity_with": [
+        "responding",
+        "answering"
+      ],
+      "decision_policy": "require_semantic_alignment",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "acknowledging",
+      "abstract_function": "Turn 2 signals receipt or recognition of Turn 1 without necessarily endorsing its truth.",
+      "turn1_role": [
+        "information",
+        "assertion",
+        "request"
+      ],
+      "turn2_role": [
+        "receipt_or_recognition_act"
+      ],
+      "semantic_requirements": [
+        "The acknowledged prior contribution must be identifiable.",
+        "Do not infer agreement or truth endorsement from acknowledgement alone."
+      ],
+      "supporting_evidence_kinds": [
+        "recognition_act",
+        "prior_turn_reference"
+      ],
+      "counter_evidence_kinds": [
+        "explicit_disagreement",
+        "unrelated_affirmative_content"
+      ],
+      "ambiguity_with": [
+        "confirming",
+        "responding"
+      ],
+      "decision_policy": "abstain_on_conflict",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "denying",
+      "abstract_function": "Turn 2 rejects the truth or validity of a proposition in Turn 1.",
+      "turn1_role": [
+        "assertion",
+        "yes_no_question",
+        "presupposition"
+      ],
+      "turn2_role": [
+        "negative_stance"
+      ],
+      "semantic_requirements": [
+        "The proposition being denied must be identifiable.",
+        "Negation must scope over that proposition, not an unrelated clause."
+      ],
+      "supporting_evidence_kinds": [
+        "proposition_alignment",
+        "negative_stance",
+        "negation_scope"
+      ],
+      "counter_evidence_kinds": [
+        "negation_in_unrelated_clause",
+        "refusal_of_request",
+        "negative_fact_without_prior_target"
+      ],
+      "ambiguity_with": [
+        "refusing",
+        "correcting"
+      ],
+      "decision_policy": "require_semantic_alignment",
+      "validation_status": "designed_not_empirically_validated"
+    },
+    {
+      "relation_type": "clarification_request",
+      "abstract_function": "Turn 2 requests missing or disambiguating information needed to interpret Turn 1.",
+      "turn1_role": [
+        "underspecified_request",
+        "ambiguous_reference",
+        "incomplete_information"
+      ],
+      "turn2_role": [
+        "targeted_information_request"
+      ],
+      "semantic_requirements": [
+        "A specific missing or ambiguous element in Turn 1 must be identified.",
+        "The clarification must target that element."
+      ],
+      "supporting_evidence_kinds": [
+        "identified_missing_slot",
+        "ambiguous_referent",
+        "targeted_clarification_act"
+      ],
+      "counter_evidence_kinds": [
+        "unrelated_question",
+        "new_topic_question",
+        "no_identifiable_gap"
+      ],
+      "ambiguity_with": [
+        "responding",
+        "topic_continuation"
+      ],
+      "decision_policy": "require_semantic_alignment",
+      "validation_status": "designed_not_empirically_validated"
+    }
+  ],
+  "global_constraints": {
+    "speaker_identity_required_when_relevant": true,
+    "preserve_unknown": true,
+    "preserve_multiple_hypotheses": true,
+    "no_surface_only_gold_label": true,
+    "no_response_generation": true
+  }
+}
