@@ -1,0 +1,82 @@
+# Checklist Pembelajaran Dialog dari Korpus
+
+**Tujuan:** mengubah korpus percakapan mentah menjadi pengetahuan pola dialog yang teruji dan dapat meningkatkan kemampuan Joni. Dokumen ini mencatat pekerjaan yang benar-benar selesai dan antrean berikutnya. Setiap butir hanya boleh dicentang setelah implementasi/artefak, kriteria penerimaan, dan bukti verifikasi tersedia.
+
+## Aturan wajib
+
+1. Kerjakan checkbox kosong pertama dari atas ke bawah.
+2. Jangan mencentang pekerjaan yang baru dirancang, belum diuji, atau hanya sebagian selesai.
+3. Korpus mentah adalah bahan analisis offline, bukan bank jawaban, kamus, atau data runtime.
+4. Jangan membuat dialog template, daftar balasan, skrip, atau pemetaan pola ke kalimat karakter. Tidak ada pengecualian tanpa izin eksplisit pengguna.
+5. Jangan meminta anotasi/penilaian manual satu per satu terhadap puluhan ribu dialog. Utamakan analisis otomatis dan evaluasi agregat.
+6. Tidak menggunakan model neural saat runtime. Pengetahuan yang diekstrak harus berupa struktur/relasi ringkas, bukan kumpulan teks dialog.
+7. **Batas keras seluruh keluaran pembelajaran: maksimal 100 MB.** Target data utama maksimal 90 MiB agar tersedia ruang untuk metadata dan laporan. Keluaran turunan disimpan dalam satu folder kerja lokal; jangan membuat salinan korpus atau banyak folder sampel.
+8. Jangan mengubah korpus sumber asli.
+9. Setiap klaim hubungan dialog harus menyimpan dasar/evidence dan tingkat kepastian; kandidat yang belum pasti tetap unknown/ambiguous, bukan dipaksa menjadi label benar.
+
+## Status hasil yang sudah dicapai
+
+### A. Persiapan dan ekstraksi korpus
+
+- [x] A1. Identifikasi korpus sumber lokal dan pertahankan file asli tanpa perubahan.
+  - Sumber: `~/storage/downloads/indo_gru_corpus.txt`.
+  - Ukuran saat pemrosesan: sekitar 422 MB; 10.825.630 baris.
+- [x] A2. Buat pemroses streaming yang tidak memuat seluruh korpus ke RAM dan tidak menggandakan teks sumber.
+  - Implementasi: `scripts/process_raw_dialog_corpus.py`.
+- [x] A3. Ekstrak kandidat pasangan berdasarkan satu delimiter `./` tanpa menganggapnya sebagai bukti pasti dua pembicara atau hubungan dialog.
+  - Hasil: 95.043 kandidat pasangan; 1.512 baris ambigu; 2.160 baris berpemisah pipe; 82 baris berpemisah tab.
+  - Identitas pembicara tidak ditebak dan ditetapkan null.
+- [x] A4. Terapkan batas ukuran keluaran dan simpan hasil di satu folder kerja lokal.
+  - Folder: `~/indo_gru_learning`.
+  - File data utama: 28.813.013 byte (sekitar 27,5 MiB).
+  - `output_limit_reached: false`; `runtime_use: false`.
+  - Keluaran ini masih berupa kandidat yang belum terverifikasi, bukan 95.043 dialog terkonfirmasi.
+
+### B. Analisis agregat otomatis
+
+- [x] B1. Buat analyzer streaming untuk menghitung bentuk permukaan pasangan tanpa menyalin teks dialog ke laporan.
+  - Implementasi: `scripts/analyze_dialog_patterns.py`.
+- [x] B2. Uji analyzer dan perbaiki regresi fixture.
+  - Tes: `tests/test_analyze_dialog_patterns.py`.
+  - CI sukses: [run 47331324779](https://github.com/bronagerona/NLP-Chat/actions/runs/47331324779).
+- [x] B3. Hasilkan laporan agregat dan simpan artefak ringkas di repository.
+  - Laporan: `reports/dialog_pattern_report.json`.
+  - 95.043 record dianalisis; 0 record tidak valid.
+  - 19.320 pasangan memiliki giliran kedua berbentuk pertanyaan; 75.723 tidak ditandai sebagai pasangan pertanyaan.
+  - Fitur agregat: 10.019 giliran kedua diawali kemungkinan pengakuan/konfirmasi; 12.068 record memiliki penanda negasi pada pembukaan salah satu giliran.
+  - Laporan menyatakan `contains_dialog_text: false` dan `runtime_use: false`.
+- [x] B4. Dokumentasikan batas interpretasi statistik.
+  - Tanda tanya bukan bukti hubungan tanya-jawab; kemiripan kata bukan bukti kesamaan makna; identitas pembicara, makna, dan jawaban tidak ditebak.
+
+## Antrean kerja aktif — kerjakan berurutan
+
+- [ ] C1. Tetapkan skema representasi relasi dialog yang akan diekstrak.
+  - Kriteria: bedakan fungsi tiap giliran dan hubungan antargiliran; dukung status pasti, kandidat, unknown, dan ambiguous; simpan petunjuk/evidence serta provenance; skema tidak memuat kalimat jawaban siap pakai.
+  - Contoh jenis relasi yang boleh dianalisis: menjawab, menanggapi, mengonfirmasi, menyangkal, mengoreksi, meminta klarifikasi, melanjutkan topik, atau hubungan yang belum dapat ditentukan. Ini kategori analisis, bukan pemetaan ke respons karakter.
+- [ ] C2. Implementasikan ekstraksi otomatis kandidat relasi berdasarkan fitur linguistik dan struktur yang dapat dibuktikan.
+  - Kriteria: pemrosesan streaming; tidak mengasumsikan identitas speaker; kandidat lemah tidak dipromosikan menjadi fakta; tidak ada penyalinan teks dialog ke laporan agregat.
+- [ ] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
+  - Kriteria: jumlah per relasi/status, jumlah unknown/ambiguous, overlap antarkategori, serta keterbatasan metode dilaporkan; tidak mengklaim akurasi semantik tanpa gold/evidence yang memadai.
+- [ ] C4. Rancang representasi pengetahuan dialog ringkas yang dapat diuji terpisah dari korpus.
+  - Kriteria: menyimpan pola/relasi abstrak dan kondisi penerapannya, bukan kalimat korpus atau pasangan ujaran mentah; ukuran seluruh keluaran tetap di bawah 100 MB.
+- [ ] C5. Uji pengetahuan hasil ekstraksi pada skenario yang tidak dipakai saat pembentukan pola.
+  - Kriteria: uji positif, kontrol negatif, kasus ambigu, dan kasus tanpa bukti; ukur apakah relasi dipahami dengan benar, bukan apakah sistem meniru redaksi korpus.
+- [ ] C6. Integrasikan pengetahuan yang lolos evaluasi ke mekanisme pemahaman/konteks/Answer Tool.
+  - Kriteria: integrasi tidak membuat jalur jawaban kedua, tidak memakai KB/Retrieval, tidak menghasilkan template, dan tidak mengubah fakta yang tidak tersedia.
+- [ ] C7. Evaluasi peningkatan kemampuan Joni sebelum dan sesudah integrasi.
+  - Kriteria: bandingkan skenario dan metrik yang sama; catat peningkatan, regresi, dan batas kemampuan; CI harus sukses dan tidak ada klaim belajar yang tidak didukung.
+- [ ] C8. Audit total ukuran seluruh keluaran pembelajaran.
+  - Kriteria: total semua artefak turunan maksimal 100 MB; target data utama maksimal 90 MiB; tidak ada duplikasi korpus sumber.
+
+## Definisi selesai
+
+Pembelajaran dialog baru dianggap menghasilkan peningkatan kemampuan jika pola relasi berhasil diekstrak dengan evidence dan status ketidakpastian, direpresentasikan secara ringkas, lulus kontrol positif/negatif, diintegrasikan tanpa template, dan terbukti meningkatkan evaluasi Joni. Pemrosesan korpus dan laporan statistik saja **belum** memenuhi definisi ini.
+
+## Referensi teknis
+
+- Pemroses korpus: `scripts/process_raw_dialog_corpus.py`
+- Analyzer pola: `scripts/analyze_dialog_patterns.py`
+- Tes analyzer: `tests/test_analyze_dialog_patterns.py`
+- Laporan agregat: `reports/dialog_pattern_report.json`
+- Arsitektur pembelajaran: `docs/ARSITEKTUR_PEMBELAJARAN_DIALOG.md`
+- Peta pengembangan respons: `docs/ROADMAP_JONI_NATURAL_RESPONSE.md`
