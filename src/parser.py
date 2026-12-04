@@ -602,11 +602,12 @@ def _parse_pertanyaan_objek_depan(items, pertanyaan):
 
 
 def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
-    """Kenali pertanyaan tindakan yang dibatasi kejadian sebelumnya.
+    """Kenali pertanyaan tindakan dengan acuan eksplisit atau kelanjutan urutan.
 
-    Cakupan awal: apa yang + subjek + verba lakukan + setelah/sebelum + verba.
+    Bentuk: apa yang + subjek + verba + setelah/sebelum + verba,
+    atau apa yang + subjek + verba + kemudian.
     """
-    if not pertanyaan or len(items) < 6:
+    if not pertanyaan or len(items) < 5:
         return None
     if (
         _lemma(items[0]) != "apa" or _pos(items[0]) != "tanya"
@@ -623,33 +624,42 @@ def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
 
     predikat = items[akhir_s]
     penanda_waktu = items[akhir_s + 1]
-    acuan_waktu = items[akhir_s + 2]
+    acuan_waktu = items[akhir_s + 2] if akhir_s + 2 < len(items) else None
+    relasi_waktu = _lemma(penanda_waktu)
     if (
         _pos(predikat) != "verba" or _lemma(predikat) is None
-        or _lemma(penanda_waktu) not in {"setelah", "sebelum"}
+        or relasi_waktu not in {"setelah", "sebelum", "kemudian"}
         or _pos(penanda_waktu) != "konjungsi"
-        or _pos(acuan_waktu) != "verba" or _lemma(acuan_waktu) is None
     ):
         return None
 
-    # Acuan temporal boleh berupa verba saja atau verba transitif beserta
-    # objeknya, misalnya "setelah makan" / "setelah makan nasi".
-    akhir_acuan = akhir_s + 3
-    if _verba_transitif(acuan_waktu):
-        objek_acuan = _frasa_objek(items, akhir_acuan)
-        if objek_acuan is not None:
-            akhir_acuan, _ = objek_acuan
-    if akhir_acuan != len(items):
-        return None
+    if relasi_waktu == "kemudian":
+        # "Kemudian" tanpa verba acuan meminta kejadian berikutnya dalam
+        # rantai temporal yang sudah dinyatakan, bukan kejadian sembarang.
+        if akhir_s + 2 != len(items):
+            return None
+        akhir_acuan = akhir_s + 2
+    else:
+        if acuan_waktu is None or _pos(acuan_waktu) != "verba" or _lemma(acuan_waktu) is None:
+            return None
+        # Acuan boleh berupa verba saja atau verba beserta objeknya.
+        akhir_acuan = akhir_s + 3
+        if _verba_transitif(acuan_waktu):
+            objek_acuan = _frasa_objek(items, akhir_acuan)
+            if objek_acuan is not None:
+                akhir_acuan, _ = objek_acuan
+        if akhir_acuan != len(items):
+            return None
 
     unsur = [
         _unsur("S", bagian_s),
         _unsur("P", items[akhir_s:akhir_s + 1]),
         _unsur("K", items[akhir_s + 1:akhir_acuan]),
     ]
+    jenis_relasi = "setelah" if relasi_waktu == "kemudian" else relasi_waktu
     return _hasil(
         "cocok", "S-P-K", unsur,
-        jenis=f"pertanyaan_predikat_{_lemma(penanda_waktu)}",
+        jenis=f"pertanyaan_predikat_{jenis_relasi}",
     )
 
 
