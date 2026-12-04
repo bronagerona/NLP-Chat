@@ -6,6 +6,7 @@ This is an evidence report, not an automatic natural-language quality score.
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -23,6 +24,33 @@ def _load(path):
     with path.open("r", encoding="utf-8") as stream:
         return json.load(stream)
 
+
+
+def _token_kunci(teks):
+    """Normalisasi permukaan untuk diagnostik pengulangan, bukan analisis makna."""
+    if not isinstance(teks, str):
+        return []
+    return re.findall(r"[^\\W_]+", teks.casefold(), flags=re.UNICODE)
+
+
+def diagnostik_pengulangan(teks_masukan, teks_respons):
+    """Ukur salinan persis dan proporsi token respons yang muncul pada masukan."""
+    masukan = _token_kunci(teks_masukan)
+    respons = _token_kunci(teks_respons)
+    if not respons:
+        return {
+            "exact_echo": False,
+            "response_token_overlap_ratio": 0.0,
+            "high_overlap_surface_signal": False,
+        }
+    token_masukan = set(masukan)
+    overlap = sum(token in token_masukan for token in respons) / len(respons)
+    exact_echo = bool(masukan) and masukan == respons
+    return {
+        "exact_echo": exact_echo,
+        "response_token_overlap_ratio": round(overlap, 4),
+        "high_overlap_surface_signal": len(respons) >= 3 and overlap >= 0.8,
+    }
 
 def replay_gold_corpus():
     corpus = _load(CORPUS)
@@ -42,6 +70,9 @@ def replay_gold_corpus():
     topic_checks = 0
     topic_matches = 0
     topic_mismatches = []
+    exact_echo_count = 0
+    high_overlap_count = 0
+    empty_response_count = 0
 
     for session in corpus["sesi"]:
         bot = Chatbot()
@@ -85,6 +116,10 @@ def replay_gold_corpus():
                     })
 
             evidence = answer.get("evidence", []) if isinstance(answer, dict) else []
+            echo = diagnostik_pengulangan(turn["teks"], result.get("respons"))
+            exact_echo_count += int(echo["exact_echo"])
+            high_overlap_count += int(echo["high_overlap_surface_signal"])
+            empty_response_count += int(not _token_kunci(result.get("respons")))
             records.append({
                 "id": annotation.get("id", session["id"] + "_" + str(turn_id)),
                 "session_id": session["id"],
@@ -96,6 +131,7 @@ def replay_gold_corpus():
                 "semantic_status_matches_corpus": semantic_match,
                 "response_status": result["status"],
                 "response": result["respons"],
+                "surface_repetition_diagnostics": echo,
                 "answer_status": answer_status,
                 "evidence_fact_ids": [
                     item.get("fact_id") for item in evidence
@@ -126,6 +162,13 @@ def replay_gold_corpus():
             "complete_factual_answers": factual_answers,
             "complete_answers_with_proposition_and_evidence": factual_answers_with_evidence,
             "complete_answers_missing_proposition_or_evidence": factual_answers_without_evidence,
+        },
+        "surface_repetition": {
+            "exact_echo_count": exact_echo_count,
+            "high_overlap_surface_signal_count": high_overlap_count,
+            "empty_response_count": empty_response_count,
+            "cases": len(records),
+            "interpretation": "Indikator permukaan saja; overlap tinggi bukan bukti respons tidak relevan dan bukan skor naturalness.",
         },
         "topic_continuity": {
             "cases_with_gold_topic_or_explicit_no_topic": topic_checks,
