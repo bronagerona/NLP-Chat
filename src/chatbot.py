@@ -135,7 +135,7 @@ class Chatbot:
             if jenis_khusus == "pertanyaan_kabar":
                 fakta_persona_bawaan = fakta_status_operasional_joni()
             elif jenis_khusus == "pertanyaan_identitas":
-                fakta_persona_bawaan = fakta_nama_joni()
+                fakta_persona_bawaan = fakta_nama_joni(self.persona)
         if fakta_persona_bawaan is not None:
             if fakta_karakter is None:
                 fakta_karakter_efektif = [fakta_persona_bawaan]
