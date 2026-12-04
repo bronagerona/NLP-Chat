@@ -1135,6 +1135,8 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
         aksi = item.get("aksi")
         if aksi == "realisasikan_proposisi":
             peran = "menjawab_informasi"
+        elif item.get("arah") == "jawab_dengan_beberapa_fakta_persona":
+            peran = "menjawab_informasi"
         elif item.get("arah") in {
             "berbagi_fakta_persona_terkait",
             "berbagi_beberapa_fakta_persona_terkait",
@@ -1174,6 +1176,9 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
         if aksi == "realisasikan_proposisi":
             kontribusi = "provide_requested_information"
             dasar = "matched_fact_evidence"
+        elif item.get("arah") == "jawab_dengan_beberapa_fakta_persona":
+            kontribusi = "provide_requested_information"
+            dasar = "matched_persona_fact_evidence"
         elif aksi in {
             "realisasikan_proposisi_kontekstual",
             "realisasikan_beberapa_proposisi_kontekstual",
