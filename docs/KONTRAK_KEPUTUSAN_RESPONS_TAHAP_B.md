@@ -137,3 +137,10 @@ Ini adalah spesifikasi kontrak yang dituju, bukan klaim bahwa seluruh field suda
 Implementasi awal kini menambahkan `contribution` dan `decision_basis` pada kandidat dan Response Plan. Metadata ini membedakan jawaban berbukti, informasi kontekstual berbukti, pengakuan, kelanjutan topik, penanganan kekosongan informasi, respons instruksi, dan realisasi yang hanya mengulang makna frame masukan. `decision_basis.evidence_ids` membawa ID bukti yang memang disediakan kandidat.
 
 Khusus `repeat_or_restate_input_meaning`, metadata menyatakan bahwa dasar respons hanya frame semantik saat ini. Ini **bukan** bukti bahwa respons tersebut relevan dan bukan berarti perilakunya sudah dihapus. Tahap berikutnya harus menggunakan metadata ini untuk mengembangkan keputusan kontribusi tanpa mengarang konten atau mematikan jawaban faktual yang sudah benar.
+
+
+### Pemilihan kandidat berdasarkan kontribusi
+
+Pemilihan kandidat kini menggunakan urutan bertingkat: (1) kesesuaian tujuan dan peran percakapan, (2) jenis kontribusi, lalu (3) jumlah ID bukti yang tersedia. Kandidat yang hanya mengulang frame masukan ditempatkan di bawah kandidat yang menjawab, menambah informasi berbukti, atau melanjutkan topik. Pengacakan hanya berlaku bila ketiganya setara.
+
+Pengulangan tetap dapat dipilih bila memang satu-satunya kandidat yang tersedia. Mekanisme ini tidak membuat fakta atau kalimat baru; ia hanya memilih di antara kandidat yang sudah dibentuk Answer Tool.
