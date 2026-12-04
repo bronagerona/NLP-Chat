@@ -1446,27 +1446,43 @@ def _buat_kandidat_respons(
                 for item in hasil_jawaban.get("evidence", [])
                 if isinstance(item, Mapping) and item.get("fact_id")
             }
-            facts = snapshot.get("available_facts", [])
-            if isinstance(facts, list):
-                for fact in facts:
-                    if (
-                        not isinstance(fact, Mapping)
-                        or fact.get("fact_id") not in evidence_ids
-                    ):
-                        continue
-                    frame_kontekstual = _frame_dari_proposisi_fakta(
-                        _fact_proposition(fact)
-                    )
-                    if frame_kontekstual is None:
-                        continue
-                    kandidat.append({
-                        "arah": "jawab_dengan_proposisi_kontekstual",
-                        "aksi": "realisasikan_proposisi_kontekstual",
-                        "isi": deepcopy(frame_kontekstual),
-                        "bukti": [_evidence(fact)],
+            turn = snapshot.get("turn")
+            pelaku_pertanyaan = makna.get("pelaku")
+            ditujukan_ke_persona = (
+                isinstance(turn, Mapping)
+                and turn.get("addressee") == "joni"
+                and isinstance(pelaku_pertanyaan, Mapping)
+                and _terms(pelaku_pertanyaan) in (
+                    ["kamu"], ["kau"], ["anda"], ["engkau"]
+                )
+            )
+            if ditujukan_ke_persona:
+                fakta_terkait = _fakta_persona_relevan(
+                    makna, snapshot, persona
+                )
+                frames = []
+                bukti = []
+                for fact, frame in fakta_terkait:
+                    frame_joni = deepcopy(frame)
+                    frame_joni["pelaku"] = {
+                        "jenis": "rujukan_pronominal",
+                        "lemma": ["aku"],
+                        "kata": ["Aku"],
+                        "participant_id": "joni",
+                        "status_rujukan": "terselesaikan_dari_identitas",
+                    }
+                    frames.append(frame_joni)
+                    bukti.append(_evidence(fact))
+                if len(frames) > 1 and evidence_ids.intersection(
+                    item.get("fact_id") for item in bukti
+                ):
+                    return _beri_tujuan_kandidat([{
+                        "arah": "jawab_dengan_beberapa_fakta_persona",
+                        "aksi": "realisasikan_beberapa_proposisi_kontekstual",
+                        "isi": frames,
+                        "bukti": bukti,
                         "persona": deepcopy(persona),
-                    })
-                    break
+                    }], tujuan)
             return _beri_tujuan_kandidat(kandidat, tujuan)
 
         return _beri_tujuan_kandidat([{
