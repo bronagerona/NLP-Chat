@@ -50,9 +50,12 @@
 
 ## Antrean kerja aktif — kerjakan berurutan
 
-- [ ] C1. Tetapkan skema representasi relasi dialog yang akan diekstrak.
-  - Kriteria: bedakan fungsi tiap giliran dan hubungan antargiliran; dukung status pasti, kandidat, unknown, dan ambiguous; simpan petunjuk/evidence serta provenance; skema tidak memuat kalimat jawaban siap pakai.
-  - Contoh jenis relasi yang boleh dianalisis: menjawab, menanggapi, mengonfirmasi, menyangkal, mengoreksi, meminta klarifikasi, melanjutkan topik, atau hubungan yang belum dapat ditentukan. Ini kategori analisis, bukan pemetaan ke respons karakter.
+- [x] C1. Tetapkan skema representasi relasi dialog yang akan diekstrak.
+  - Skema: `data/dialog/skema_relasi_dialog.json`; desain dan definisi operasional: `docs/DESAIN_SKEMA_RELASI_DIALOG.md`.
+  - Taksonomi eksplisit: menjawab, menanggapi, mengoreksi, menolak, mengonfirmasi, melanjutkan topik, mengakui, menyangkal, meminta klarifikasi, dan unknown.
+  - Kriteria terpenuhi: status candidate/supported/rejected/unknown/ambiguous; kekuatan bukti dan bukti berlawanan; kalibrasi ditandai uncalibrated; provenance baris sumber; speaker unresolved/null secara default; tidak ada field teks dialog; runtime_use=false.
+  - Batas: ini penyelesaian desain kontrak saja. Belum ada klaim extractor berjalan, akurasi relasi, atau peningkatan kemampuan Joni. C2–C5 tetap antrean berikutnya.
+  - Bukti commit skema `0a4820168414f8694e770ca82d8b3b2b97b12eba`; desain `4e99b69c210ac699e85aeadcf514b15fd20942fe`.
 - [ ] C2. Implementasikan ekstraksi otomatis kandidat relasi berdasarkan fitur linguistik dan struktur yang dapat dibuktikan.
   - Kriteria: pemrosesan streaming; tidak mengasumsikan identitas speaker; kandidat lemah tidak dipromosikan menjadi fakta; tidak ada penyalinan teks dialog ke laporan agregat.
 - [ ] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
