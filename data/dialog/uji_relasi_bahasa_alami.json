@@ -10,7 +10,8 @@
     "Clarification probes require an unresolved partial frame plus a follow-up question targeting a missing complement under the same predicate; otherwise evidence remains insufficient.",
     "All utterances are synthetic test inputs authored for parser/semantic evaluation, not copied from the source corpus.",
     "The probe outcome describes structural compatibility only; it does not certify the discourse relation.",
-    "A complete parse is necessary for these probes but is not sufficient to infer speaker intent."
+    "A complete parse is necessary for these probes but is not sufficient to infer speaker intent.",
+    "Apology and farewell are probed as distinct social functions with context cues (a fault cue for apology, a departure cue for farewell); unrelated prior statements remain insufficient evidence."
   ],
   "cases": [
     {
@@ -110,6 +111,34 @@
       "turn1": "Kamu makan?",
       "turn2": "Aku tidak tidur.",
       "expected": "rejected_structure"
+    },
+    {
+      "case_id": "NL-SOCIAL-APOLOGY-CONTEXT-01",
+      "probe": "social_response",
+      "turn1": "Aku salah.",
+      "turn2": "Maaf.",
+      "expected": "context_dependent"
+    },
+    {
+      "case_id": "NL-SOCIAL-APOLOGY-UNRELATED-01",
+      "probe": "social_response",
+      "turn1": "Aku tidur.",
+      "turn2": "Maaf.",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "NL-SOCIAL-FAREWELL-CONTEXT-01",
+      "probe": "social_response",
+      "turn1": "Aku pergi.",
+      "turn2": "Sampai jumpa.",
+      "expected": "context_dependent"
+    },
+    {
+      "case_id": "NL-SOCIAL-FAREWELL-UNRELATED-01",
+      "probe": "social_response",
+      "turn1": "Aku makan nasi.",
+      "turn2": "Sampai jumpa.",
+      "expected": "insufficient_evidence"
     }
   ]
 }
