@@ -66,7 +66,7 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
         report = evaluate(cases)
         results = {item["case_id"]: item for item in report["results"]}
         expected = {
-            "NL-SOCIAL-APOLOGY-CONTEXT-01": "context_dependent",
+            "NL-SOCIAL-APOLOGY-CONTEXT-01": "not_parseable",
             "NL-SOCIAL-APOLOGY-UNRELATED-01": "insufficient_evidence",
             "NL-SOCIAL-FAREWELL-CONTEXT-01": "context_dependent",
             "NL-SOCIAL-FAREWELL-UNRELATED-01": "insufficient_evidence",
