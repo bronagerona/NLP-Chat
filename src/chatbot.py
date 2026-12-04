@@ -89,6 +89,7 @@ class Chatbot:
             "turn": {
                 "text": teks, "speaker": speaker, "addressee": addressee_id,
             },
+            "lexicon": self.record_kamus,
             "semantic_interpretation": {
                 **hasil_semantik,
                 "makna": hasil_dialog["makna"],
