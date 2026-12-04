@@ -56,6 +56,37 @@ class PersonaJoniTests(unittest.TestCase):
         self.assertEqual(fakta["proposition"]["predicate"]["lemma"], ["bisa"])
         self.assertEqual(fakta["proposition"]["predicate"]["negasi"], ["tidak"])
         self.assertEqual(fakta["proposition"]["complement"]["lemma"], ["lihat"])
+    def test_preferensi_makanan_diarahkan_ke_batas_sensorik_joni(self):
+        from src.persona import fakta_batasan_selera_makanan_joni
+        from main import muat_record_kamus
+
+        lexicon = muat_record_kamus()
+        fakta = fakta_batasan_selera_makanan_joni(
+            {"lemma": ["suka"]},
+            {
+                "lemma": ["nasi"], "kata": ["nasi"],
+                "jenis": "entitas_nominal",
+            },
+            lexicon,
+        )
+        self.assertEqual(
+            fakta["proposition"]["predicate"]["negasi"], ["tidak"]
+        )
+        self.assertEqual(
+            fakta["proposition"]["complement"]["lemma"], ["cicip"]
+        )
+        self.assertEqual(fakta["supports"], ["preferensi_sensorik_makanan"])
+
+    def test_preferensi_non_makanan_tidak_diberi_fakta_sensorik(self):
+        from src.persona import fakta_batasan_selera_makanan_joni
+
+        fakta = fakta_batasan_selera_makanan_joni(
+            {"lemma": ["suka"]},
+            {"lemma": ["matematika"], "kata": ["matematika"]},
+            {"matematika": {"makna": "Ilmu tentang bilangan."}, "cicip": {"makna": "Mencicipi."}},
+        )
+        self.assertIsNone(fakta)
+
     def test_predikat_tanpa_bukti_semantik_tidak_diberi_fakta_negatif(self):
         self.assertIsNone(
             fakta_batasan_fisik_joni({
