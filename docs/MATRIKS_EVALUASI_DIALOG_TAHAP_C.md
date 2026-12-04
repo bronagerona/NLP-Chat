@@ -20,7 +20,7 @@
 | Jawaban faktual | Nilai yang diminta sesuai fakta | Proposisi, fact ID, provenance, certainty | Ada uji terarah; korpus utama belum cukup |
 | Klarifikasi | Slot yang ditanyakan memang belum diketahui | Unknown slot dibandingkan dengan sumber ketidakpastian | Belum lengkap |
 | Relevansi respons | Respons memberi kontribusi sesuai giliran sebelumnya | Kriteria semantik per kasus yang ditinjau | Belum dihitung otomatis |
-| Non-mirroring | Sistem tidak hanya mengulang masukan | Exact echo dan sinyal overlap token | Indikator permukaan baru tersedia |
+| Non-mirroring | Sistem tidak hanya mengulang masukan | Exact echo, overlap token, serta metadata kontribusi kandidat | Diagnostik permukaan dan klasifikasi kontribusi kandidat tersedia; penekanan kandidat pengulangan belum diterapkan |
 | Kesetiaan semantik | Tidak menambah/mengubah klaim | Kriteria batas isi dan perbandingan proposisi | Sebagian tersedia |
 | Sudut pandang peserta | Aku/kamu dan referen sesuai speaker/addressee | Identitas peserta dan referen hasil resolusi | Ada skenario tambahan |
 | Realisasi bahasa | Struktur gramatikal dan bentuk ujaran wajar | Uji realisasi struktural; penilaian manusia terpisah | Uji gramatikal ada; naturalness belum dinilai independen |
@@ -69,3 +69,13 @@ Anotasi ini menilai ruang jawaban yang sah, bukan satu redaksi tunggal.
 - Korpus besar tetap offline; hasil turunan tidak boleh melewati 100 MB.
 - Penambahan kasus uji tidak boleh mengubah perilaku runtime kecuali perubahan algoritma terpisah memang dirancang dan diuji.
 
+
+
+## Metadata keputusan kontribusi (Tahap D awal)
+
+Kandidat Answer Tool kini membawa:
+- `contribution`: fungsi kontribusi yang diklaim kandidat;
+- `decision_basis.kind`: kategori dasar keputusan;
+- `decision_basis.evidence_ids`: ID fakta pendukung yang dibawa kandidat.
+
+Response Plan meneruskan metadata ini. Dengan demikian evaluator dan audit dapat membedakan respons yang menjawab informasi, menambah fakta berbukti, mengakui isi, melanjutkan topik, menangani kekurangan informasi, menanggapi instruksi, atau hanya merealisasikan ulang frame masukan. Klasifikasi ini belum mengubah pemilihan kandidat dan tidak boleh dibaca sebagai penilaian relevansi otomatis.
