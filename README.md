@@ -46,6 +46,28 @@ JONI_NEURAL_ENDPOINT=http://127.0.0.1:8080/v1/chat/completions python -m src.cha
 
 Jika endpoint tidak diatur atau server gagal diakses, NLP-Chat otomatis memakai Answer Tool yang sudah ada. Perintah `reset` menghapus konteks dialog dan riwayat model untuk sesi tersebut. Model lokal tidak diunduh atau disimpan oleh proyek.
 
+
+### Percakapan langsung dengan Gemma dan pembelajaran Joni
+
+Untuk ngobrol langsung dengan Gemma tanpa melewati parser, Dialog Manager, dan
+Answer Tool setiap giliran, jalankan:
+
+```bash
+JONI_NEURAL_ENDPOINT=http://127.0.0.1:8080/v1/chat/completions python -m src.gemma_direct_chat
+```
+
+Gemma menangani percakapan secara langsung. Saat sesi ditutup dengan `keluar`
+atau Ctrl+C, Joni meminta Gemma mengekstrak fakta, preferensi, keputusan, dan
+topik yang layak diingat. Hanya hasil terstruktur yang disimpan; transkrip
+percakapan mentah tidak ditulis ke disk. Memori berada di
+`~/.nlp-chat/conversation_memory.json`, dibatasi hingga 90 MiB, dan dimasukkan
+secara ringkas ke konteks percakapan berikutnya. Perintah `reset` menghapus
+konteks sesi berjalan, bukan memori yang sudah dipelajari.
+
+Ini adalah pembelajaran memori eksternal, bukan fine-tuning atau perubahan
+bobot Gemma. Gemma tetap menjadi model percakapan; Joni menggunakan pengetahuan
+yang diekstrak untuk memberi konteks pada sesi berikutnya.
+
 ## Dokumen proyek
 
 - [Checklist Pembelajaran NLP-Chat](docs/CHECKLIST_PEMBELAJARAN_NLP_CHAT.md) — peta kemampuan percakapan, status pengujian, dan pengendali agar pengujian tidak berulang.
