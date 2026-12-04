@@ -113,6 +113,20 @@ def realisasikan_response_plan(response_plan, variasi=0):
         frame = {"jenis": "pernyataan", **isi} if isinstance(isi, Mapping) else None
         klausa = _frame_tunggal(frame)
         return klausa[:-1] + "?" if klausa else None
+    if jenis == "alasan_batas_persona":
+        if not isinstance(isi, Mapping):
+            return None
+        persona = isi.get("persona")
+        aktivitas = isi.get("aktivitas")
+        if (
+            not isinstance(persona, Mapping)
+            or persona.get("wujud") != "perangkat_lunak"
+            or persona.get("memiliki_tubuh_fisik") is not False
+            or not isinstance(aktivitas, Mapping)
+            or aktivitas.get("lemma") != ["cicip"]
+        ):
+            return None
+        return "Karena aku perangkat lunak dan tidak memiliki tubuh fisik untuk mencicipi makanan."
     if jenis == "pengakuan_fakta_pengguna":
         klausa = _frame_tunggal(isi, variasi)
         if klausa:
