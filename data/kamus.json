@@ -19144,6 +19144,12 @@
       "pos": "nomina",
       "makna": "Komponen perangkat lunak yang menganalisis susunan atau struktur masukan untuk mengenali unsur-unsur bahasa atau data.",
       "turunan": {}
+    },
+    {
+      "lemma": "kabar",
+      "pos": "nomina",
+      "makna": "Berita atau informasi tentang keadaan seseorang atau sesuatu.",
+      "turunan": {}
     }
   ]
 }
