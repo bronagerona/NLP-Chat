@@ -45,6 +45,17 @@ class ResponseContributionTests(unittest.TestCase):
             plan["decision_basis"]["kind"], "semantic_relation_or_goal"
         )
 
+    def test_perintah_diklasifikasikan_sebagai_tanggapan_instruksi(self):
+        kandidat = [{
+            "aksi": "realisasikan_frame_semantik",
+            "isi": {"jenis": "perintah", "predikat": {"lemma": ["baca"]}},
+        }]
+        hasil = _beri_tujuan_kandidat(kandidat, "menanggapi_perintah")
+        self.assertEqual(hasil[0]["contribution"], "respond_to_instruction")
+        self.assertEqual(
+            hasil[0]["decision_basis"]["kind"], "recognized_instruction_frame"
+        )
+
     def test_rencana_kosong_tidak_menciptakan_kontribusi(self):
         plan = buat_response_plan(None)
         self.assertIsNone(plan["contribution"])
