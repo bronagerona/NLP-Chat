@@ -79,10 +79,15 @@ class LocalNeuralGenerator:
         """Hasilkan jawaban; None berarti adapter nonaktif atau gagal."""
         if not self.endpoint:
             return None
-        messages = [{"role": "system", "content": _SYSTEM_PROMPT}]
+        # llama.cpp's Gemma template accepts one system message, then
+        # strictly alternating user/assistant turns. Keep the system prompt
+        # and structured context together so they are not parsed as two
+        # consecutive system messages.
+        system_content = _SYSTEM_PROMPT
         context_message = self._context_message(context)
         if context_message:
-            messages.append({"role": "system", "content": context_message})
+            system_content += "\n\n" + context_message
+        messages = [{"role": "system", "content": system_content}]
         messages.extend(self._history)
         messages.append({"role": "user", "content": user_text})
         payload = {
