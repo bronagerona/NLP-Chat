@@ -50,7 +50,7 @@ class DistributionalLearnerTests(unittest.TestCase):
             "cross_turn": [{"token_pair": pair, "support": 7}]
         }
         self.assertEqual(
-            association_support(["makan"], ["nasi"], knowledge), 7
+            association_support(["makan"], ["nasi"], knowledge, relation="within_turn"), 7
         )
         self.assertEqual(
             association_support(["tidur"], ["kantor"], knowledge), 0
