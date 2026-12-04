@@ -81,6 +81,19 @@ def _jawaban_fakta(proposition):
     return " ".join(_kapital(kata, True)) + "."
 
 
+def _pertanyaan_tujuan(content):
+    """Realisasikan pertanyaan tujuan dari struktur semantik, bukan teks siap pakai."""
+    if not isinstance(content, Mapping):
+        return None
+    subjek = _kapital(_kata(content.get("pelaku")), False)
+    predikat = _predikat(content.get("predikat"), content.get("suara"))
+    tujuan = _kata(content.get("tujuan"))
+    if not subjek or not predikat or not tujuan:
+        return None
+    klausa = " ".join(subjek + predikat + tujuan)
+    return "Apa tujuan " + klausa + "?"
+
+
 def realisasikan_response_plan(response_plan, variasi=0):
     """Kembalikan kalimat atau None bila tipe/struktur belum didukung."""
     if not isinstance(response_plan, Mapping):
@@ -91,6 +104,8 @@ def realisasikan_response_plan(response_plan, variasi=0):
     isi = response_plan.get("content")
     if jenis == "jawaban_berdasarkan_fakta":
         return _jawaban_fakta(isi)
+    if jenis == "pertanyaan_tujuan":
+        return _pertanyaan_tujuan(isi)
     if jenis == "frame_semantik":
         return _frame_tunggal(isi, variasi)
     if jenis == "fragmen_semantik":
