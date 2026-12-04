@@ -2,6 +2,7 @@
 
 from collections.abc import Mapping
 from copy import deepcopy
+import random
 
 
 _TARGET_RELATION = {
@@ -443,6 +444,56 @@ def _frasa_keterangan(keterangan):
         # posisi depan kalimat harus dinormalkan menjadi huruf kecil.
         hasil.extend(_kapitalisasi_peran(_kata_peran(unsur), False))
     return hasil
+
+
+def _kandidat_tanggapan_konsumsi(makna, snapshot):
+    """Bentuk tindakan respons dari relasi konsumsi dan makna leksikal objek.
+
+    Kamus hanya memasok makna kata. Kandidat menyimpan fungsi komunikatif,
+    bukan kalimat dialog siap pakai.
+    """
+    if not isinstance(makna, Mapping) or makna.get("jenis") != "pernyataan":
+        return []
+    predikat = _predicate_terms(makna.get("predikat"))
+    objek = makna.get("objek")
+    lemma_objek = _terms(objek)
+    if not lemma_objek or predikat not in (["makan"], ["minum"]):
+        return []
+
+    turn = snapshot.get("turn")
+    lexicon = snapshot.get("lexicon")
+    if not isinstance(turn, Mapping) or not turn.get("addressee"):
+        return []
+    if not isinstance(lexicon, Mapping):
+        return []
+    record_objek = lexicon.get(lemma_objek[0])
+    makna_objek = record_objek.get("makna", "") if isinstance(record_objek, Mapping) else ""
+    if not isinstance(makna_objek, str) or not any(
+        kata in makna_objek.casefold() for kata in ("makanan", "minuman")
+    ):
+        return []
+
+    kandidat = []
+    if isinstance(lexicon.get("enak"), Mapping) and isinstance(lexicon.get("tidak"), Mapping):
+        kandidat.append({
+            "arah": "menanyakan_penilaian_rasa",
+            "aksi": "realisasikan_pertanyaan_penilaian",
+            "isi": {"adjektiva": {"lemma": ["enak"], "kata": ["enak"]}},
+            "persona": deepcopy(snapshot.get("persona")),
+        })
+
+    if isinstance(lexicon.get("suka"), Mapping):
+        kandidat.append({
+            "arah": "menanyakan_preferensi_objek",
+            "aksi": "realisasikan_pertanyaan_preferensi",
+            "isi": {
+                "pelaku": {"lemma": ["kamu"], "kata": ["kamu"]},
+                "predikat": {"lemma": ["suka"], "kata": ["suka"]},
+                "objek": deepcopy(objek),
+            },
+            "persona": deepcopy(snapshot.get("persona")),
+        })
+    return kandidat
 
 
 def _pertanyaan_lanjutan_tujuan(makna, snapshot):
@@ -989,7 +1040,11 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
             peran = "meminta_klarifikasi_atau_abstain"
         elif aksi == "tanpa_balasan_leksikal":
             peran = "mengakui_fungsi_sosial"
-        elif aksi == "ajukan_pertanyaan_lanjutan":
+        elif aksi in {
+            "ajukan_pertanyaan_lanjutan",
+            "realisasikan_pertanyaan_penilaian",
+            "realisasikan_pertanyaan_preferensi",
+        }:
             peran = "mengembangkan_percakapan"
         elif aksi == "realisasikan_frame_semantik":
             peran = (
@@ -1040,7 +1095,10 @@ def _pilih_rencana_respons(kandidat):
         urutan.append((nilai, indeks, item))
     if not urutan:
         return None
-    return deepcopy(min(urutan, key=lambda item: (item[0], item[1]))[2])
+    nilai_terbaik = min(item[0] for item in urutan)
+    setara = [item[2] for item in urutan if item[0] == nilai_terbaik]
+    # Acak hanya tindakan yang sama-sama relevan dan setara prioritasnya.
+    return deepcopy(random.choice(setara))
 
 
 def _buat_kandidat_respons(
@@ -1127,6 +1185,7 @@ def _buat_kandidat_respons(
             "persona": deepcopy(persona),
         }]
         if makna.get("jenis") == "pernyataan":
+            kandidat.extend(_kandidat_tanggapan_konsumsi(makna, snapshot))
             pertanyaan_lanjutan = _pertanyaan_lanjutan_tujuan(makna, snapshot)
             if pertanyaan_lanjutan:
                 kandidat.append({
@@ -1219,6 +1278,37 @@ def _realisasikan_rencana_respons(
         )
 
     aksi = rencana.get("aksi")
+    if aksi == "realisasikan_pertanyaan_penilaian":
+        isi = rencana.get("isi")
+        adjektiva = _kata_peran(isi.get("adjektiva")) if isinstance(isi, Mapping) else []
+        if adjektiva:
+            return {
+                "status": "dihasilkan",
+                "intent": hasil_intent.get("intent"),
+                "fungsi_ujaran": "pertanyaan",
+                "respons": " ".join(_kapitalisasi_peran(adjektiva, True)) + " tidak?",
+                "alasan": "Pertanyaan penilaian dibentuk dari konsep rasa pada kamus.",
+            }
+
+    if aksi == "realisasikan_pertanyaan_preferensi":
+        isi = rencana.get("isi")
+        if isinstance(isi, Mapping):
+            klausa = _bentuk_klausa({
+                "jenis": "pernyataan",
+                "pelaku": isi.get("pelaku"),
+                "predikat": isi.get("predikat"),
+                "objek": isi.get("objek"),
+                "keterangan": [],
+            })
+            if klausa:
+                return {
+                    "status": "dihasilkan",
+                    "intent": hasil_intent.get("intent"),
+                    "fungsi_ujaran": "pertanyaan",
+                    "respons": klausa + "?",
+                    "alasan": "Pertanyaan preferensi dibentuk dari peran semantik dan aturan klausa.",
+                }
+
     if aksi == "ajukan_pertanyaan_lanjutan":
         pertanyaan = rencana.get("isi")
         if isinstance(pertanyaan, str) and pertanyaan.strip():
