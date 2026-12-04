@@ -98,3 +98,8 @@ Uji otomatis memakai fakta persona buatan yang eksplisit (bukan dialog template)
 ### Pemeriksaan kecocokan slot semantik
 
 Pencocokan fakta untuk pertanyaan predikat kini ikut memeriksa objek dan pelengkap yang disebut secara eksplisit. Perbedaan nilai yang sama-sama tercatat pada pertanyaan dan fakta akan menolak kecocokan. Fakta yang tidak mencatat objek/pelengkap tetap dapat mendukung klaim umum, tetapi tidak mengisi slot yang hilang.
+
+
+### Jawaban positif persona multi-fakta
+
+Jalur jawaban positif kini dapat menghasilkan satu Response Plan berisi beberapa proposisi persona ketika pertanyaan ditujukan kepada Joni dan lebih dari satu fakta terkait ditemukan. Tiap proposisi dipertahankan sebagai struktur semantik dan dilengkapi ID bukti. Jika tidak ada fakta tambahan, jawaban positif tetap memakai jalur lama. Pengujian mencakup penggabungan dua fakta positif serta pembatasan agar mekanisme ini tidak dipakai untuk pertanyaan yang ditujukan kepada peserta lain.
