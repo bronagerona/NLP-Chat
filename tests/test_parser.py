@@ -19,6 +19,12 @@ class ParserTests(unittest.TestCase):
     def analisis(self, teks):
         return parse_teks(teks, self.kamus)
 
+    def test_pertanyaan_ya_tidak_dengan_objek_nominal_dikenali(self):
+        hasil = parse_teks("Kamu suka nasi?", muat_kamus())
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P-O")
+        self.assertEqual(hasil["jenis_kalimat"], "pertanyaan_ya_tidak")
+
     def test_pola_sp(self):
         hasil = self.analisis("Aku tidur.")
         self.assertEqual(hasil["status"], "cocok")
