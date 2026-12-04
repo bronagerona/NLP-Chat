@@ -78,7 +78,7 @@ SOCIAL_CUES = (
 def _has_social_cue(text: str) -> bool:
     normalized = " ".join(WORD_RE.findall(text.casefold()))
     return any(
-        re.search(rf"(?<!\\w){re.escape(cue)}(?!\\w)", normalized)
+        re.search(rf"(?<!\w){re.escape(cue)}(?!\w)", normalized)
         for cue in SOCIAL_CUES
     )
 
