@@ -65,6 +65,11 @@ Keterbatasan:
 - GitHub Actions **NLP-Chat checks**, run [46806638759](https://github.com/bronagerona/NLP-Chat/actions/runs/46806638759): **SUCCESS**.
 - Korpus: 22 giliran; status Parser 22/22 dan status semantik 22/22 cocok dengan label korpus.
 - Kamus tetap 550 lema / 12 POS dan tidak diubah.
-- Tidak ada KB/Retrieval runtime, dialog template, bank dialog, atau Response Generator yang ditambahkan.
+- Tidak ada KB/Retrieval runtime, dialog template, atau bank dialog. Realia­si bahasa aktual berada di `src/response_generator.py` sebagai tahap subordinat setelah keputusan Answer Tool.
 
 **Kesimpulan:** evaluasi awal selesai dan keterbatasan terukur telah dicatat. Ini bukan pernyataan bahwa Answer Tool sudah menghasilkan dialog karakter alami untuk semua jenis ujaran.
+
+
+## Diagnostik pengulangan permukaan (Tahap C)
+
+Replay kini juga melaporkan `surface_repetition`: jumlah respons yang merupakan salinan token persis, jumlah sinyal overlap token tinggi, dan jumlah respons kosong. Setiap giliran menyertakan rincian `surface_repetition_diagnostics`. Ukuran ini hanya diagnostik permukaan, bukan skor relevansi atau naturalness. Definisi dan batas interpretasinya ada di `docs/MATRIKS_EVALUASI_DIALOG_TAHAP_C.md`.
