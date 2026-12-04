@@ -1,6 +1,7 @@
 """Pipeline percakapan NLP-Chat yang menghubungkan seluruh modul inti."""
 
 import re
+from copy import deepcopy
 
 from main import muat_record_kamus
 from main import proyeksi_kamus
@@ -27,7 +28,7 @@ class Chatbot:
         self.record_kamus = muat_record_kamus()
         self.kamus = kamus if kamus is not None else proyeksi_kamus(self.record_kamus)
         self.speaker_id = speaker_id
-        self.persona = {"nama": PERSONA_JONI["nama"], "peran": PERSONA_JONI["peran"]}
+        self.persona = deepcopy(PERSONA_JONI)
         self.konteks = konteks_baru()
 
     def kirim(
@@ -131,7 +132,7 @@ class Chatbot:
             },
             "available_facts": hasil_dialog["fakta_tersedia"],
             "dialog_context": hasil_dialog,
-            "persona": dict(self.persona),
+            "persona": deepcopy(self.persona),
         }
         hasil_respons = hasilkan_respons(
             snapshot_jawaban, hasil_intent, hasil_semantik, hasil_dialog,
