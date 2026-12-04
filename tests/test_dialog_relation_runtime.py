@@ -134,5 +134,74 @@ class DialogRelationRuntimeTests(unittest.TestCase):
         self.assertEqual(result["status"], "dikenali_tanpa_respons")
 
 
+    def test_answering_matches_requested_subject_slot(self):
+        first = self._turn({
+            "jenis": "pertanyaan",
+            "target_pertanyaan": "pelaku",
+            "predikat": {"lemma": ["baca"], "polaritas": "positif"},
+            "objek": {"lemma": ["buku"]},
+        }, sentence_type="pertanyaan_subjek")
+        second = self._turn({
+            "jenis": "pernyataan",
+            "pelaku": {"lemma": ["ibu"]},
+            "predikat": {"lemma": ["baca"], "polaritas": "positif"},
+            "objek": {"lemma": ["buku"]},
+        })
+        relation = analisis_relasi_antargiliran(first, second)
+        self.assertEqual(relation["status"], "candidate_structure")
+        self.assertEqual(relation["candidates"][0]["relation_type"], "answering")
+        self.assertIn("supplied_subject", relation["candidates"][0]["evidence_kinds"])
+
+    def test_answering_matches_complement_and_adjunct_slots(self):
+        cases = (
+            (
+                {"jenis": "pertanyaan", "target_pertanyaan": "pelengkap",
+                 "predikat": {"lemma": ["memberi"]}},
+                {"jenis": "pernyataan", "predikat": {"lemma": ["memberi"]},
+                 "pelengkap": {"lemma": ["teman"]}},
+                "supplied_complement",
+            ),
+            (
+                {"jenis": "pertanyaan", "target_pertanyaan": "waktu",
+                 "predikat": {"lemma": ["pergi"]}},
+                {"jenis": "pernyataan", "predikat": {"lemma": ["pergi"]},
+                 "keterangan": [{"jenis": "waktu", "lemma": ["besok"]}]},
+                "supplied_adjunct_waktu",
+            ),
+        )
+        for question, answer, evidence in cases:
+            with self.subTest(target=question["target_pertanyaan"]):
+                relation = analisis_relasi_antargiliran(
+                    self._turn(question, sentence_type="pertanyaan"),
+                    self._turn(answer),
+                )
+                self.assertEqual(relation["status"], "candidate_structure")
+                self.assertIn(evidence, relation["candidates"][0]["evidence_kinds"])
+
+    def test_answering_rejects_slot_without_contextual_alignment(self):
+        first = self._turn({
+            "jenis": "pertanyaan",
+            "target_pertanyaan": "objek",
+            "predikat": {"lemma": ["makan"]},
+        }, sentence_type="pertanyaan_objek")
+        second = self._turn({
+            "jenis": "pernyataan",
+            "pelaku": {"lemma": ["ibu"]},
+            "predikat": {"lemma": ["membaca"]},
+            "objek": {"lemma": ["buku"]},
+        })
+        relation = analisis_relasi_antargiliran(first, second)
+        self.assertEqual(relation["status"], "insufficient_evidence")
+        self.assertEqual(relation["candidates"], [])
+
+    def test_frame_projection_preserves_nonlexical_semantic_roles(self):
+        frame = self._turn({
+            "jenis": "pernyataan",
+            "pelengkap": {"lemma": ["teman"]},
+            "keterangan": [{"jenis": "tempat", "lemma": ["rumah"]}],
+        })
+        self.assertEqual(frame["complement"], ["teman"])
+        self.assertEqual(frame["adjuncts"], [{"type": "tempat", "lemmas": ["rumah"]}])
+
 if __name__ == "__main__":
     unittest.main()
