@@ -900,6 +900,11 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
     if perbandingan is not None:
         return perbandingan
 
+    # Pertanyaan tindakan dengan batasan temporal: apa yang + S + P + setelah/sebelum + V.
+    pertanyaan_predikat_temporal = _parse_pertanyaan_predikat_setelah(items, pertanyaan)
+    if pertanyaan_predikat_temporal is not None:
+        return pertanyaan_predikat_temporal
+
     majemuk = _parse_majemuk(items, tanda_akhir)
     if majemuk is not None:
         return majemuk
@@ -983,11 +988,6 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
     pertanyaan_subjek_yang = _parse_pertanyaan_subjek_yang(items, pertanyaan)
     if pertanyaan_subjek_yang is not None:
         return pertanyaan_subjek_yang
-
-    # Pertanyaan tindakan dengan batasan temporal: apa yang + S + P + setelah/sebelum + V.
-    pertanyaan_predikat_temporal = _parse_pertanyaan_predikat_setelah(items, pertanyaan)
-    if pertanyaan_predikat_temporal is not None:
-        return pertanyaan_predikat_temporal
 
     # Pertanyaan objek dengan penanda depan: "apa yang + S + P".
     pertanyaan_objek_depan = _parse_pertanyaan_objek_depan(items, pertanyaan)
