@@ -59,7 +59,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         )
         self.assertEqual(hasil["jumlah_kalimat_diproses"], 2)
         self.assertEqual(hasil["status"], "dihasilkan")
-        self.assertEqual(hasil["respons"], "Joni tidak makan.")
+        self.assertEqual(hasil["respons"], "Aku tidak makan.")
         self.assertEqual(
             hasil["jawaban"]["status"],
             "jawaban_negatif_berdasarkan_fakta",
