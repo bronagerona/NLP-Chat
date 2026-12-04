@@ -110,6 +110,71 @@ class ResponseContributionTests(unittest.TestCase):
         terpilih = _pilih_rencana_respons(kandidat)
         self.assertEqual(terpilih["arah"], "tanggapi_berdasarkan_makna")
 
+    def test_jawaban_negatif_dapat_dilengkapi_fakta_persona_terkait(self):
+        from src.answer_tool import _buat_kandidat_respons
+
+        def fakta(fact_id, predicate, complement=None, negative=False):
+            predikat = {"lemma": [predicate], "kata": [predicate]}
+            if negative:
+                predikat.update({"negasi": ["tidak"], "polaritas": "negatif"})
+            return {
+                "fact_id": fact_id,
+                "proposition": {
+                    "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                    "predicate": predikat,
+                    "object": None,
+                    "complement": complement,
+                    "adjuncts": [],
+                },
+                "provenance": {"source": "persona", "entity_id": "joni"},
+                "certainty": "state",
+            }
+
+        fakta_makan = fakta("joni-tidak-makan", "makan", negative=True)
+        fakta_minum = fakta(
+            "joni-mau-minum", "mau",
+            {"lemma": ["minum"], "kata": ["minum"]},
+        )
+        makna = {
+            "jenis": "pertanyaan",
+            "target_pertanyaan": "predikat",
+            "pelaku": {"lemma": ["kamu"], "kata": ["kamu"]},
+            "predikat": {"lemma": ["mau"], "kata": ["mau"]},
+            "objek": None,
+            "pelengkap": {"lemma": ["makan"], "kata": ["makan"]},
+            "keterangan": [],
+        }
+        snapshot = {
+            "persona": {"nama": "Joni", "wujud": "perangkat_lunak"},
+            "available_facts": [fakta_makan, fakta_minum],
+        }
+        hasil = _buat_kandidat_respons(
+            snapshot,
+            {"intent": "pertanyaan"},
+            {"status": "lengkap", "makna": makna},
+            {"makna": makna},
+            {
+                "status": "jawaban_negatif_berdasarkan_fakta",
+                "evidence": [{"fact_id": "joni-tidak-makan"}],
+            },
+        )
+
+        self.assertEqual(len(hasil), 1)
+        self.assertEqual(
+            hasil[0]["arah"], "jawab_dengan_beberapa_fakta_persona"
+        )
+        self.assertEqual(
+            hasil[0]["contribution"], "provide_requested_information"
+        )
+        self.assertEqual(len(hasil[0]["isi"]), 2)
+        self.assertEqual(
+            [item["fact_id"] for item in hasil[0]["bukti"]],
+            ["joni-tidak-makan", "joni-mau-minum"],
+        )
+        self.assertTrue(
+            all(frame["pelaku"]["lemma"] == ["aku"] for frame in hasil[0]["isi"])
+        )
+
     def test_rencana_kosong_tidak_menciptakan_kontribusi(self):
         plan = buat_response_plan(None)
         self.assertIsNone(plan["contribution"])
