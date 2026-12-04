@@ -59,6 +59,22 @@ class ExtractDialogRelationsTests(unittest.TestCase):
         self.assertNotIn("Buku", json.dumps(report))
         self.assertNotIn("Buku", json.dumps(records))
 
+
+    def test_quality_diagnostics_report_uncertainty_without_claiming_accuracy(self):
+        rows = [
+            {"source_line": 30, "utterances": ["Apa kabar?", "Baik."]},
+            {"source_line": 31, "utterances": ["Kamu sudah makan?", "Iya."]},
+            {"source_line": 32, "utterances": ["Langit biru.", "Kucing tidur."]},
+        ]
+        _, report = extract_stream(io.StringIO("\\n".join(json.dumps(row) for row in rows)))
+        quality = report["quality_diagnostics"]
+        self.assertEqual(report["records_analyzed"], 3)
+        self.assertGreaterEqual(quality["multiple_hypothesis_records"], 1)
+        self.assertEqual(quality["unknown_only_records"], 1)
+        self.assertEqual(quality["reliability_assessment"], "uncalibrated_surface_proxy_not_accuracy")
+        self.assertIn("answering", report["relation_hypothesis_counts"])
+        self.assertNotIn("Baik", json.dumps(report))
+
     def test_file_output_respects_folder_size_cap(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
