@@ -13,10 +13,8 @@ from pathlib import Path
 
 RELATION_LABELS = (
     "literal_repeat_candidate",
-    "social_exchange_candidate",
     "confirmation_candidate",
     "perspective_shift_candidate",
-    "social_exchange_candidate",
     "unclassified_similarity_candidate",
 )
 
