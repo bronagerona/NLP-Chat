@@ -98,3 +98,16 @@ Pemroses juga mendukung `--start-line` agar sampel dari bagian berbeda korpus da
 Skrip \`scripts/audit_dialog_candidates.py\` memeriksa hasil JSONL ekstraksi secara streaming. Audit menghasilkan statistik panjang ujaran, pasangan berulang (berdasarkan teks yang dinormalisasi), pasangan dengan dua giliran identik/mirip, serta penanda untuk ujaran sangat pendek/panjang atau kemungkinan fragmen.
 
 Audit ini hanya menyaring bahan untuk pemeriksaan manual. Kemiripan tidak berarti duplikasi yang salah, dan tanda fragmen tidak membuktikan bahwa ujaran tidak lengkap. Laporan agregat tidak menyalin teks dialog; berkas penanda hanya menyimpan nomor baris, alasan peninjauan, jumlah kata, dan skor kemiripan. Sumber tidak diubah dan seluruh keluaran tetap offline dengan \`runtime_use: false\`.
+
+## Petunjuk relasi kandidat dari kemiripan ujaran
+
+Audit kualitas juga mencatat `relation_candidates` untuk pasangan yang identik atau mirip. Label yang tersedia adalah:
+
+- `literal_repeat_candidate`: kedua giliran sama setelah normalisasi.
+- `confirmation_candidate`: giliran kedua berbentuk pertanyaan dan mirip dengan giliran pertama.
+- `perspective_shift_candidate`: terdapat perubahan pronomina orang pertama/kedua dengan susunan kata lain yang hampir sama.
+- `social_exchange_candidate`: kedua giliran memuat penanda sosial yang dikenali, misalnya sapaan atau ungkapan kesopanan.
+- `unclassified_similarity_candidate`: pasangan mirip tetapi belum cocok dengan petunjuk di atas.
+
+Label dapat muncul lebih dari satu pada satu pasangan. Semua label merupakan petunjuk permukaan, bukan anotasi semantik atau keputusan bahwa dialog tersebut benar. Contohnya, tanda tanya dapat menunjukkan konfirmasi, tetapi konteks percakapan tetap diperlukan untuk memastikannya. Penanda ini hanya untuk audit offline; tidak menjadi template, bank jawaban, atau perilaku runtime Joni.
+
