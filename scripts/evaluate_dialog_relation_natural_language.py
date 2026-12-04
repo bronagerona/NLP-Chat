@@ -73,7 +73,8 @@ def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
             "A clarification probe remains context-dependent only when the first turn is semantically partial and the second asks for a missing complement under the same predicate; ordinary questions are not automatically labeled as clarification.",
             "The relation classifier is shared with runtime; this evaluator only measures it on synthetic held-out pairs.",
         ],
-        "runtime_use": False,\n        "classifier_shared_with_runtime": True,
+        "runtime_use": False,
+        "classifier_shared_with_runtime": True,
         "contains_corpus_text": False,
         "contains_response_templates": False,
     }
