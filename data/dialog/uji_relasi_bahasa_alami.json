@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "purpose": "synthetic_indonesian_natural_language_relation_probes",
+  "runtime_use": false,
+  "contains_corpus_text": false,
+  "contains_response_templates": false,
+  "notes": [
+    "All utterances are synthetic test inputs authored for parser/semantic evaluation, not copied from the source corpus.",
+    "The probe outcome describes structural compatibility only; it does not certify the discourse relation.",
+    "A complete parse is necessary for these probes but is not sufficient to infer speaker intent."
+  ],
+  "cases": [
+    {
+      "case_id": "NL-ANSWER-01",
+      "probe": "answering",
+      "turn1": "Kamu baca apa?",
+      "turn2": "Aku baca buku.",
+      "expected": "candidate_structure"
+    },
+    {
+      "case_id": "NL-DENY-01",
+      "probe": "denying",
+      "turn1": "Kamu makan?",
+      "turn2": "Aku tidak makan.",
+      "expected": "candidate_structure"
+    },
+    {
+      "case_id": "NL-CONFIRM-01",
+      "probe": "confirming",
+      "turn1": "Kamu suka nasi?",
+      "turn2": "Aku suka nasi.",
+      "expected": "candidate_structure"
+    },
+    {
+      "case_id": "NL-CORRECT-01",
+      "probe": "correcting",
+      "turn1": "Budi membeli sepeda.",
+      "turn2": "Budi membeli motor.",
+      "expected": "candidate_structure"
+    },
+    {
+      "case_id": "NL-TOPIC-01",
+      "probe": "topic_continuation",
+      "turn1": "Aku baca buku.",
+      "turn2": "Buku itu bagus.",
+      "expected": "candidate_structure"
+    },
+    {
+      "case_id": "NL-AMBIG-REFUSE-DENY-01",
+      "probe": "refusing_or_denying",
+      "turn1": "Tolong baca buku!",
+      "turn2": "Aku tidak baca buku.",
+      "expected": "ambiguous_structure"
+    },
+    {
+      "case_id": "NL-NEG-CONTROL-01",
+      "probe": "denying",
+      "turn1": "Kamu makan?",
+      "turn2": "Aku tidak tidur.",
+      "expected": "rejected_structure"
+    }
+  ]
+}
