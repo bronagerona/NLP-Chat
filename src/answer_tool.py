@@ -219,8 +219,12 @@ def _cocok_temporal(frame, fact, facts):
             continue
         if relasi == "sebelum" and ev.get("relation_to_previous") != "urutan_waktu":
             continue
-        predikat_acuan = _predicate_terms(prop.get("predicate", prop.get("predikat")))
-        if predikat_acuan != acuan:
+        predikat_fakta = _predicate_terms(prop.get("predicate", prop.get("predikat")))
+        objek_fakta = _fact_terms(prop, "object") or _fact_terms(prop, "objek")
+        # Acuan dapat menyebut verba saja atau verba beserta objeknya.
+        # Pencocokan gabungan mencegah "makan nasi" dianggap sama dengan
+        # kejadian "makan roti", tanpa merusak pertanyaan lama "setelah makan".
+        if acuan not in (predikat_fakta, predikat_fakta + objek_fakta):
             continue
         subjek_acuan = prop.get("subject", prop.get("pelaku"))
         participant_acuan = subjek_acuan.get("participant_id") if isinstance(subjek_acuan, Mapping) else None
