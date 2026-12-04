@@ -12,6 +12,7 @@ from scripts.learn_dialog_distributional_knowledge import (
 from src.dialog_distributional_knowledge import (
     association_support,
     load_knowledge,
+    score_association,
     token_id,
 )
 
@@ -70,6 +71,36 @@ class DistributionalLearnerTests(unittest.TestCase):
         self.assertEqual(
             association_support(["tidur"], ["kantor"], knowledge), 0
         )
+
+    def test_scores_association_against_marginal_frequency(self):
+        pair = ":".join(sorted((token_id("makan"), token_id("nasi"))))
+        knowledge = {
+            "within_turn": [{"token_pair": pair, "support": 4}],
+            "cross_turn": [{"token_pair": pair, "support": 4}],
+            "within_token_turn_frequency": {
+                token_id("makan"): 8,
+                token_id("nasi"): 5,
+            },
+            "cross_first_frequency": {
+                token_id("makan"): 6,
+                token_id("nasi"): 1,
+            },
+            "cross_second_frequency": {
+                token_id("makan"): 1,
+                token_id("nasi"): 5,
+            },
+            "training_turns": 10,
+            "training_records": 10,
+        }
+        within = score_association(["makan"], ["nasi"], knowledge, "within_turn")
+        cross = score_association(["makan"], ["nasi"], knowledge, "cross_turn")
+        self.assertTrue(within["available"])
+        self.assertEqual(within["expected_support"], 4.0)
+        self.assertEqual(within["lift"], 1.0)
+        self.assertEqual(within["pmi_bits"], 0.0)
+        self.assertAlmostEqual(cross["expected_support"], 3.1)
+        self.assertGreater(cross["lift"], 1.0)
+        self.assertEqual(cross["evidence_type"], "statistical_cooccurrence_only")
 
     def test_reader_rejects_unknown_or_oversized_artifact(self):
         with tempfile.TemporaryDirectory() as folder:
