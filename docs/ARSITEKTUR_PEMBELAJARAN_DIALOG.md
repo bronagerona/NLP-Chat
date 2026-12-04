@@ -110,6 +110,14 @@ Pengaman ukuran:
 - Teks sumber tidak disalin ulang sebagai `source_text`, sehingga setiap tuturan hanya disimpan sekali.
 - `--limit` dan `--start-line` tetap tersedia untuk pembatasan baris bila memang diperlukan; keduanya bukan alasan untuk membuat banyak folder sampel.
 
+Sebelum menyusun anotasi, lihat contoh kecil yang seimbang dari tiap kelompok tanpa membuat salinan data:
+
+```bash
+python scripts/preview_dialog_candidates.py
+```
+
+Perintah ini membaca `~/indo_gru_learning/dialog_pairs.jsonl`, memilih maksimal tiga contoh acak per kelompok secara deterministik, lalu menampilkannya di terminal. Tidak ada berkas baru yang dibuat dan korpus hasil ekstraksi tidak diubah. Jika perlu melihat lebih banyak contoh, gunakan `--per-group 5`; jangan menjalankan audit berulang.
+
 Pasangan dengan pemisah `./` tetap berstatus `candidate_unverified`. Pemisah tersebut tidak membuktikan bahwa dua bagian adalah giliran dua pembicara. Identitas pembicara tidak ditebak. Hasil ekstraksi ini hanya bahan lokal untuk peninjauan dan belum menjadi pengetahuan Joni.
 
 Korpus sumber tidak diubah, tidak disalin ke GitHub, dan tidak dipakai sebagai bank jawaban runtime. Hanya anotasi kemampuan yang sudah ditinjau manusia yang dapat dipertimbangkan untuk evaluasi. Tidak ada jawaban atau dialog template yang dibuat dari korpus.
