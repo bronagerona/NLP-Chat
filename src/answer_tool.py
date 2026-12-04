@@ -1451,7 +1451,6 @@ def _realisasikan_rencana_respons(
     aksi = rencana.get("aksi")
     if aksi in {
         "realisasikan_pengakuan_fakta_pengguna",
-        "realisasikan_alasan_batas_persona",
         "realisasikan_pertanyaan_penilaian",
         "realisasikan_pertanyaan_preferensi",
         "ajukan_pertanyaan_lanjutan",
