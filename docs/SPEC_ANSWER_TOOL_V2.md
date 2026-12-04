@@ -1,7 +1,8 @@
 # Spesifikasi Answer Tool v2
 
 **Status:** spesifikasi implementasi aktual, 2 Desember 2026.  
-**Pemilik tunggal pembentukan respons:** `src/answer_tool.py`.  
+**Pemilik keputusan respons:** `src/answer_tool.py`.  
+**Realisasi bahasa aktual:** `src/response_generator.py`, dipanggil oleh Answer Tool.  
 **Bukan:** rencana menambah generator kedua, dialog template, bank dialog, Knowledge Base, atau Retrieval.
 
 ## 1. Tujuan dan batas tanggung jawab
@@ -19,7 +20,7 @@ Answer Tool tidak:
 - memuat kamus (tanggung jawab Dictionary Loader);
 - mencari fakta dari internet, KB, atau Retrieval;
 - memilih balasan dari template, bank dialog, skrip, atau pemetaan intent-ke-kalimat;
-- menyerahkan realisasi bahasa ke Response Generator terpisah.
+- membiarkan Response Generator mengambil keputusan dialog atau menambah konten semantik.
 
 ## 2. Alur runtime
 
@@ -41,7 +42,7 @@ Masukan
   -> Chat Interface menampilkan hasil
 ```
 
-Chatbot adalah orkestrator. Semua respons runtime melewati Answer Tool. Tidak ada jalur pembentukan respons kedua.
+Chatbot adalah orkestrator. Semua keputusan respons melewati Answer Tool. Modul Response Generator adalah tahap realisasi subordinat, bukan pemilik keputusan kedua.
 
 ## 3. Kontrak pemanggilan Chatbot
 
@@ -134,9 +135,9 @@ Membentuk respons dari frame semantik dan konteks. Intent berfungsi sebagai meta
 
 ### `hasilkan_respons(snapshot, hasil_intent, hasil_semantik, hasil_dialog, variasi_realisasi=0)`
 
-Satu pintu pembentukan seluruh respons:
+Satu pintu keputusan respons:
 - pertanyaan informasi → `bentuk_jawaban`; jika lengkap → `realisasikan_proposisi`; selain itu → jalur klarifikasi/abstention;
-- ujaran lain → `bentuk_respons`.
+- ujaran lain → kandidat respons dipilih Answer Tool lalu direalisasikan oleh `src/response_generator.py`.
 
 ## 6. Kebijakan grounding dan abstention
 
@@ -161,7 +162,7 @@ Satu pintu pembentukan seluruh respons:
 
 ## 8. Bukti implementasi dan batas saat ini
 
-- Migrasi Response Generator ke Answer Tool dan pengalihan Chatbot telah selesai; Response Generator terpisah sudah dihapus.
+- `src/response_generator.py` masih ada dan dipanggil dari `src/answer_tool.py`; karena itu realisasi bahasa belum berada seluruhnya di dalam file Answer Tool. Keputusan kandidat tetap dimiliki Answer Tool.
 - Kontrak identitas peserta/fakta eksternal telah diuji pada skenario pergantian speaker/addressee dan fakta dunia eksternal.
 - Tes unit, kontrak, regresi, dan integrasi: CI run [46806310271](https://github.com/bronagerona/NLP-Chat/actions/runs/46806310271), **437 tes lulus**.
 - Replay korpus evaluasi dan skenario tambahan: CI run [46806638759](https://github.com/bronagerona/NLP-Chat/actions/runs/46806638759), **SUCCESS**.
