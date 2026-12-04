@@ -37,5 +37,6 @@ Integrasi game merupakan tujuan pengembangan berikutnya; README ini tidak menyat
 ## Dokumen proyek
 
 - [Checklist Pembelajaran NLP-Chat](docs/CHECKLIST_PEMBELAJARAN_NLP_CHAT.md) — peta kemampuan percakapan, status pengujian, dan pengendali agar pengujian tidak berulang.
+- [Checklist Pembelajaran Dialog](docs/CHECKLIST_PEMBELAJARAN_DIALOG.md) — tahapan pengembangan, integrasi, evaluasi, dan pengukuran pemanfaatan bank dialog Joni.
 - [Hasil Uji Percakapan](docs/HASIL_UJI_PERCAKAPAN.md) — transkrip aktual, evaluasi, akar masalah, perbaikan, regression test, dan bukti CI.
 - `docs/CHECKLIST_V2.md` dan `docs/REKAP_PENGUJIAN_V2.md` — arsip historis, bukan panduan kerja aktif.
