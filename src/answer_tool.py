@@ -1348,34 +1348,70 @@ def _buat_kandidat_respons(
                 for item in hasil_jawaban.get("evidence", [])
                 if isinstance(item, Mapping) and item.get("fact_id")
             }
-            for fact in snapshot.get("available_facts", []):
-                if not isinstance(fact, Mapping) or fact.get("fact_id") not in evidence_ids:
-                    continue
-                frame_negatif = _frame_dari_proposisi_fakta(_fact_proposition(fact))
-                if frame_negatif is None:
-                    continue
-                # Jawaban kepada "kamu" memakai sudut pandang persona: Joni -> aku.
-                pelaku_pertanyaan = makna.get("pelaku")
-                if (
-                    isinstance(pelaku_pertanyaan, Mapping)
-                    and _terms(pelaku_pertanyaan) in (
-                        ["kamu"], ["kau"], ["anda"], ["engkau"]
+            fakta_jawaban = next(
+                (
+                    fact for fact in snapshot.get("available_facts", [])
+                    if isinstance(fact, Mapping)
+                    and fact.get("fact_id") in evidence_ids
+                ),
+                None,
+            )
+            if fakta_jawaban is not None:
+                frame_jawaban = _frame_dari_proposisi_fakta(
+                    _fact_proposition(fakta_jawaban)
+                )
+                if frame_jawaban is not None:
+                    # Jawaban kepada "kamu" memakai sudut pandang persona: Joni -> aku.
+                    pelaku_pertanyaan = makna.get("pelaku")
+                    ditujukan_ke_persona = (
+                        isinstance(pelaku_pertanyaan, Mapping)
+                        and _terms(pelaku_pertanyaan) in (
+                            ["kamu"], ["kau"], ["anda"], ["engkau"]
+                        )
                     )
-                ):
-                    frame_negatif["pelaku"] = {
-                        "jenis": "rujukan_pronominal",
-                        "lemma": ["aku"],
-                        "kata": ["Aku"],
-                        "participant_id": "joni",
-                        "status_rujukan": "terselesaikan_dari_identitas",
-                    }
-                return _beri_tujuan_kandidat([{
-                    "arah": "menjawab_dengan_fakta_negatif_persona",
-                    "aksi": "realisasikan_proposisi_kontekstual",
-                    "isi": deepcopy(frame_negatif),
-                    "bukti": [_evidence(fact)],
-                    "persona": deepcopy(persona),
-                }], tujuan)
+                    if ditujukan_ke_persona:
+                        frame_jawaban["pelaku"] = {
+                            "jenis": "rujukan_pronominal",
+                            "lemma": ["aku"],
+                            "kata": ["Aku"],
+                            "participant_id": "joni",
+                            "status_rujukan": "terselesaikan_dari_identitas",
+                        }
+
+                    frames = [frame_jawaban]
+                    bukti = [_evidence(fakta_jawaban)]
+                    if ditujukan_ke_persona:
+                        for fact, frame in _fakta_persona_relevan(
+                            makna, snapshot, persona
+                        ):
+                            if fact.get("fact_id") in evidence_ids:
+                                continue
+                            frame_tambahan = deepcopy(frame)
+                            frame_tambahan["pelaku"] = {
+                                "jenis": "rujukan_pronominal",
+                                "lemma": ["aku"],
+                                "kata": ["Aku"],
+                                "participant_id": "joni",
+                                "status_rujukan": "terselesaikan_dari_identitas",
+                            }
+                            frames.append(frame_tambahan)
+                            bukti.append(_evidence(fact))
+
+                    if len(frames) > 1:
+                        return _beri_tujuan_kandidat([{
+                            "arah": "jawab_dengan_beberapa_fakta_persona",
+                            "aksi": "realisasikan_beberapa_proposisi_kontekstual",
+                            "isi": deepcopy(frames),
+                            "bukti": bukti,
+                            "persona": deepcopy(persona),
+                        }], tujuan)
+                    return _beri_tujuan_kandidat([{
+                        "arah": "menjawab_dengan_fakta_negatif_persona",
+                        "aksi": "realisasikan_proposisi_kontekstual",
+                        "isi": deepcopy(frame_jawaban),
+                        "bukti": bukti,
+                        "persona": deepcopy(persona),
+                    }], tujuan)
         if (
             isinstance(hasil_jawaban, Mapping)
             and hasil_jawaban.get("status") == "jawaban_lengkap"
