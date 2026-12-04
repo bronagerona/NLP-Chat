@@ -187,7 +187,7 @@ def learn_stream(
     within_evaluation = evaluate_holdout(holdout_within, within)
     cross_evaluation = evaluate_holdout(holdout_cross, cross)
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "artifact_type": "hashed_distributional_associations",
         "source_records_analyzed": records,
         "training_records": train_records,
