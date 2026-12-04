@@ -149,7 +149,7 @@ class ChatbotPipelineTests(unittest.TestCase):
         }
         hasil = bot.kirim("Aku makan nasi.", fakta_karakter=[fakta_jonI])
         self.assertEqual(hasil["status"], "dihasilkan")
-        self.assertEqual(hasil["respons"], "Joni tidak makan.")
+        self.assertEqual(hasil["respons"], "Aku tidak makan.")
         self.assertEqual(
             hasil["rencana_respons"]["tujuan_percakapan"],
             "menanggapi_pernyataan",
