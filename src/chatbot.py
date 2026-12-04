@@ -83,6 +83,7 @@ class Chatbot:
         makna_saat_ini = hasil_semantik.get("makna") if isinstance(hasil_semantik, dict) else None
         pelaku_saat_ini = makna_saat_ini.get("pelaku") if isinstance(makna_saat_ini, dict) else None
         predikat_saat_ini = makna_saat_ini.get("predikat") if isinstance(makna_saat_ini, dict) else None
+        modal_saat_ini = makna_saat_ini.get("modal") if isinstance(makna_saat_ini, dict) else None
         fakta_karakter_efektif = fakta_karakter
         pertanyaan_kepada_joni = (
             isinstance(makna_saat_ini, dict)
@@ -94,7 +95,7 @@ class Chatbot:
             and addressee_id == "joni"
         )
         fakta_persona_bawaan = (
-            fakta_batasan_fisik_joni(predikat_saat_ini)
+            fakta_batasan_fisik_joni(predikat_saat_ini, modal=modal_saat_ini)
             if pertanyaan_kepada_joni else None
         )
         if fakta_persona_bawaan is not None:
