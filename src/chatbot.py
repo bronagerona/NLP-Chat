@@ -159,6 +159,7 @@ class Chatbot:
             speaker_id=speaker,
             addressee_id=addressee_id,
             fakta_karakter=fakta_karakter_efektif,
+            parser_status=hasil_parser.get("status"),
         )
         self.konteks = hasil_dialog["konteks"]
         snapshot_jawaban = {
