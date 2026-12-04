@@ -145,6 +145,7 @@ class Chatbot:
                 )
                 if not ada_fakta_predikat_joni:
                     fakta_karakter_efektif.append(fakta_persona_bawaan)
+        resposta_anterior = self.konteks.get("respons_terakhir")
         hasil_dialog = kelola_dialog(
             self.konteks, teks, hasil_semantik, hasil_intent["intent"],
             speaker_id=speaker,
@@ -164,6 +165,7 @@ class Chatbot:
             "available_facts": hasil_dialog["fakta_tersedia"],
             "dialog_context": hasil_dialog,
             "persona": deepcopy(self.persona),
+            "previous_assistant_response": deepcopy(resposta_anterior),
         }
         hasil_respons = hasilkan_respons(
             snapshot_jawaban, hasil_intent, hasil_semantik, hasil_dialog,
@@ -180,6 +182,9 @@ class Chatbot:
             == "pertanyaan_tujuan"
         ):
             self.konteks["pertanyaan_tertunda"] = "tujuan"
+        self.konteks["respons_terakhir"] = deepcopy(
+            hasil_respons.get("response_plan")
+        )
         hasil_jawaban = hasil_respons.get("jawaban")
         return {
             "respons": hasil_respons["respons"],
