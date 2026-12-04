@@ -97,8 +97,12 @@
   - Integrasi ini menambahkan evidence ke konteks dan rencana keputusan, tetapi belum mengubah redaksi atau isi respons. Dampak terhadap kualitas jawaban belum diklaim dan menjadi sasaran C7.
   - Tes integrasi: `tests/test_dialog_relation_runtime.py`; evaluator bahasa alami menggunakan classifier yang sama dengan runtime. CI sukses [run 47368198219](https://github.com/bronagerona/NLP-Chat/actions/runs/47368198219): 618 unit test, 16/16 kasus abstrak, 18/18 probe bahasa alami, dan replay Answer Tool berhasil.
   - Batas: hasil structural/context-dependent bukan kepastian pragmatis; katalog sembilan relasi secara keseluruhan belum tervalidasi empiris.
-- [ ] C7. Evaluasi peningkatan kemampuan Joni sebelum dan sesudah integrasi.
-  - Kriteria: bandingkan skenario dan metrik yang sama; catat peningkatan, regresi, dan batas kemampuan; CI harus sukses dan tidak ada klaim belajar yang tidak didukung.
+- [x] C7. Evaluasi dampak kemampuan relasi Joni sebelum dan sesudah integrasi.
+  - Evaluator: `scripts/evaluate_dialog_relation_runtime.py`; tes: `tests/test_evaluate_dialog_relation_runtime.py`; laporan: `docs/EVALUASI_DAMPAK_INTEGRASI_RELASI_DIALOG_C7.md`.
+  - Perbandingan memakai 18 skenario sintetis yang sama. Baseline sebelum C6 belum menyediakan metadata relasi antargiliran (0/18); sesudah integrasi, 10/18 kasus memiliki kandidat relasi dengan evidence.
+  - Status pasca-integrasi: 5 candidate_structure, 4 context_dependent, 1 ambiguous_structure, 7 insufficient_evidence, dan 1 not_parseable. Seluruh 18/18 status sesuai ekspektasi konservatif probe.
+  - CI sukses [run 47368694411](https://github.com/bronagerona/NLP-Chat/actions/runs/47368694411): 619 unit test, 16/16 kasus abstrak, 18/18 probe bahasa alami, evaluasi C7, dan replay Answer Tool berhasil. Tidak ditemukan regresi pada rangkaian tersebut.
+  - Batas: yang meningkat adalah ketersediaan metadata evidence relasi, bukan naturalness respons. Isi/redaksi jawaban tidak diubah oleh C6 sehingga peningkatan kualitas kalimat belum diukur dan tidak diklaim. Skenario sintetis bukan bukti akurasi dunia nyata atau validasi seluruh katalog relasi.
 - [ ] C8. Audit total ukuran seluruh keluaran pembelajaran.
   - Kriteria: total semua artefak turunan maksimal 100 MB; target data utama maksimal 90 MiB; tidak ada duplikasi korpus sumber.
 
