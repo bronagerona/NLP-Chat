@@ -110,7 +110,8 @@ def realisasikan_response_plan(response_plan, variasi=0):
         adjektiva = _kata(isi.get("adjektiva")) if isinstance(isi, Mapping) else []
         return " ".join(_kapital(adjektiva, True)) + " tidak?" if adjektiva else None
     if jenis == "frame_preferensi":
-        klausa = _frame_tunggal(isi)
+        frame = {"jenis": "pernyataan", **isi} if isinstance(isi, Mapping) else None
+        klausa = _frame_tunggal(frame)
         return klausa[:-1] + "?" if klausa else None
     if jenis == "frame_semantik":
         return _frame_tunggal(isi, variasi)
