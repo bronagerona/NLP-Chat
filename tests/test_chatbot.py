@@ -1229,6 +1229,28 @@ class ChatbotCompoundEventMemoryTests(unittest.TestCase):
         )
 
 
+    def test_pertanyaan_kemudian_mengambil_kejadian_berikutnya_tanpa_acuan(self):
+        bot = Chatbot()
+        pernyataan = bot.kirim("Aku makan nasi kemudian aku mandi.")
+        self.assertEqual(pernyataan["parser"], "cocok")
+        self.assertEqual(pernyataan["semantik"], "lengkap")
+
+        pertanyaan = bot.kirim("Apa yang aku lakukan kemudian?")
+        self.assertEqual(pertanyaan["parser"], "cocok")
+        self.assertEqual(pertanyaan["semantik"], "lengkap")
+        self.assertEqual(pertanyaan["intent"], "pertanyaan")
+        self.assertEqual(pertanyaan["status"], "dihasilkan")
+        self.assertEqual(pertanyaan["respons"], "Mandi.")
+        self.assertEqual(
+            pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"],
+            ["mandi"],
+        )
+        self.assertEqual(
+            pertanyaan["jawaban"]["evidence"][0]["fact_id"],
+            "turn-1-event-2",
+        )
+
+
     def test_pertanyaan_tindakan_sebelum_mengambil_kejadian_sebelumnya(self):
         bot = Chatbot()
         pernyataan = bot.kirim("Aku makan nasi kemudian aku mandi.")
