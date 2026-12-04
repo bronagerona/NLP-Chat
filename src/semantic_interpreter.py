@@ -180,6 +180,51 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             "alasan": None,
         }
 
+    if hasil_parser.get("jenis_kalimat") in {"pertanyaan_kabar", "pertanyaan_identitas"}:
+        # Kedua bentuk ini merujuk pada lawan bicara, yang ditentukan oleh
+        # identitas peserta pada giliran percakapan.
+        pelaku = {
+            "lemma": ["kamu"],
+            "kata": ["kamu"],
+            "jenis": "rujukan_pronominal",
+            "status_rujukan": "belum_ditentukan",
+            "makna": ["Kata ganti untuk orang yang diajak berbicara."],
+        }
+        if hasil_parser.get("jenis_kalimat") == "pertanyaan_kabar":
+            makna = {
+                "jenis": "pertanyaan",
+                "target_pertanyaan": "predikat",
+                "pelaku": pelaku,
+                "predikat": None,
+                "objek": None,
+                "pelengkap": None,
+                "keterangan": [],
+            }
+        else:
+            makna = {
+                "jenis": "pertanyaan",
+                "target_pertanyaan": "objek",
+                "pelaku": pelaku,
+                "predikat": {
+                    "lemma": ["bernama"],
+                    "kata": ["bernama"],
+                    "kategori": "identitas",
+                    "polaritas": "positif",
+                    "negasi": [],
+                    "aspek": [],
+                    "makna": [],
+                },
+                "objek": None,
+                "pelengkap": None,
+                "keterangan": [],
+            }
+        return {
+            "status": "lengkap",
+            "jenis_kalimat": hasil_parser.get("jenis_kalimat"),
+            "makna": makna,
+            "alasan": None,
+        }
+
     if hasil_parser.get("jenis_kalimat") == "fragmen_sosial":
         bukti = hasil_parser.get("bukti_leksikal", [])
         lemmas = [item.get("lemma") for item in bukti if isinstance(item, Mapping)]
