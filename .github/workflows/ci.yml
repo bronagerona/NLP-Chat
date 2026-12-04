@@ -35,6 +35,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_audit_learned_dialog_patterns.py' -v
       - name: Test mass dialog generalization learner
         run: python -m unittest discover -s tests -p 'test_learn_dialog_generalizations.py' -v
+      - name: Test semantic slot transition learner
+        run: python -m unittest discover -s tests -p 'test_learn_dialog_slot_transitions.py' -v
       - name: Evaluate held-out dialog relation knowledge
         run: python scripts/evaluate_dialog_relation_knowledge.py
       - name: Evaluate natural-language dialog relation probes
