@@ -177,3 +177,17 @@ Keterbatasan yang sudah terukur:
 - naturalness belum memiliki anotasi independen atau skor resmi.
 
 **Spesifikasi ini mendokumentasikan implementasi yang benar-benar ada; bukan klaim bahwa semua keterbatasan telah diselesaikan.**
+
+
+## 11. Evidence relasi antargiliran
+
+Dialog Manager menyimpan proyeksi frame relasi dari tiap giliran dalam riwayat sesi dan membandingkan giliran baru dengan giliran sebelumnya melalui `src/dialog_relation.py`. Proyeksi ini berisi status parse/semantik, tipe kalimat, lemma subjek/predikat/objek, polaritas, target pertanyaan, dan fungsi sosial; teks ujaran tidak disalin ke objek relasi.
+
+Hasil klasifikasi membawa:
+- status konservatif: `candidate_structure`, `context_dependent`, `ambiguous_structure`, `insufficient_evidence`, atau `not_parseable`;
+- kandidat relasi yang sempit dan jenis evidence yang memicunya;
+- tidak ada inferensi identitas pembicara dari teks atau dari statistik korpus.
+
+Answer Tool meneruskan hasil tersebut ke `decision_basis.dialog_relation` pada Response Plan yang sama. Relasi tidak membuat jalur respons baru, tidak mengganti fakta, tidak mengubah isi/redaksi respons, dan tidak mengakses KB/Retrieval. Metadata ini menyediakan konteks evidence bagi keputusan berikutnya; dampak terhadap kualitas respons belum diklaim dan harus diukur pada evaluasi C7.
+
+Classifier yang sama dipakai oleh evaluator bahasa alami, sehingga probe CI menguji implementasi yang benar-benar dipakai runtime. Cakupannya masih sempit: hasil probe struktural atau context-dependent bukan bukti kepastian pragmatis dan tidak memvalidasi seluruh sembilan kategori katalog.
