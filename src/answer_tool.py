@@ -1483,6 +1483,27 @@ def _buat_kandidat_respons(
                         "bukti": bukti,
                         "persona": deepcopy(persona),
                     }], tujuan)
+            facts = snapshot.get("available_facts", [])
+            if isinstance(facts, list):
+                for fact in facts:
+                    if (
+                        not isinstance(fact, Mapping)
+                        or fact.get("fact_id") not in evidence_ids
+                    ):
+                        continue
+                    frame_kontekstual = _frame_dari_proposisi_fakta(
+                        _fact_proposition(fact)
+                    )
+                    if frame_kontekstual is None:
+                        continue
+                    kandidat.append({
+                        "arah": "jawab_dengan_proposisi_kontekstual",
+                        "aksi": "realisasikan_proposisi_kontekstual",
+                        "isi": deepcopy(frame_kontekstual),
+                        "bukti": [_evidence(fact)],
+                        "persona": deepcopy(persona),
+                    })
+                    break
             return _beri_tujuan_kandidat(kandidat, tujuan)
 
         return _beri_tujuan_kandidat([{
