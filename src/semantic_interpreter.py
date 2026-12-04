@@ -396,7 +396,10 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
                     {"lemma": lemmas_temporal[1:], "kata": kata_temporal[1:]}
                     if len(lemmas_temporal) > 1 else None
                 ),
-                "mode": "kejadian_berikutnya" if lemmas_temporal[0] == "kemudian" else "acuan_eksplisit",
+                **(
+                    {"mode": "kejadian_berikutnya"}
+                    if lemmas_temporal[0] == "kemudian" else {}
+                ),
             }
     if jenis_kalimat == "pertanyaan_jumlah" and objek:
         lemmas_objek = _lemmas(objek)
