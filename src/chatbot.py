@@ -78,42 +78,51 @@ class Chatbot:
         hasil_intent = kenali_intent(
             teks, hasil_parser, hasil_semantik, giliran=self.konteks["giliran"]
         )
-        fakta_persona_bawaan = {
-            "fact_id": "persona-joni-tidak-makan",
-            "proposition": {
-                "subject": {"lemma": ["joni"], "kata": ["Joni"]},
-                "predicate": {
-                    "lemma": ["makan"], "kata": ["makan"],
-                    "negasi": ["tidak"], "polaritas": "negatif",
-                },
-                "object": None,
-                "complement": None,
-                "adjuncts": [],
-            },
-            "provenance": {"source": "persona", "entity_id": "joni"},
-            "certainty": "state",
-        }
-        if fakta_karakter is None:
-            fakta_karakter_efektif = [fakta_persona_bawaan]
-        elif isinstance(fakta_karakter, list):
-            fakta_karakter_efektif = list(fakta_karakter)
-            ada_fakta_makan_joni = any(
-                isinstance(item, dict)
-                and isinstance(item.get("provenance"), dict)
-                and item["provenance"].get("entity_id") == "joni"
-                and isinstance(item.get("proposition"), dict)
-                and (
-                    item["proposition"].get("predicate", {}).get("lemma")
-                    if isinstance(item["proposition"].get("predicate"), dict)
-                    else []
-                ) == ["makan"]
-                for item in fakta_karakter_efektif
+        makna_saat_ini = hasil_semantik.get("makna") if isinstance(hasil_semantik, dict) else None
+        pelaku_saat_ini = makna_saat_ini.get("pelaku") if isinstance(makna_saat_ini, dict) else None
+        predikat_saat_ini = makna_saat_ini.get("predikat") if isinstance(makna_saat_ini, dict) else None
+        pertanyaan_makan_kepada_joni = (
+            isinstance(makna_saat_ini, dict)
+            and makna_saat_ini.get("jenis") == "pertanyaan"
+            and isinstance(pelaku_saat_ini, dict)
+            and pelaku_saat_ini.get("lemma") in (
+                ["kamu"], ["kau"], ["anda"], ["engkau"]
             )
-            if not ada_fakta_makan_joni:
-                fakta_karakter_efektif.append(fakta_persona_bawaan)
-        else:
-            fakta_karakter_efektif = fakta_karakter
-
+            and isinstance(predikat_saat_ini, dict)
+            and predikat_saat_ini.get("lemma") == ["makan"]
+        )
+        fakta_karakter_efektif = fakta_karakter
+        if pertanyaan_makan_kepada_joni:
+            fakta_persona_bawaan = {
+                "fact_id": "persona-joni-tidak-makan",
+                "proposition": {
+                    "subject": {"lemma": ["joni"], "kata": ["Joni"]},
+                    "predicate": {
+                        "lemma": ["makan"], "kata": ["makan"],
+                        "negasi": ["tidak"], "polaritas": "negatif",
+                    },
+                    "object": None,
+                    "complement": None,
+                    "adjuncts": [],
+                },
+                "provenance": {"source": "persona", "entity_id": "joni"},
+                "certainty": "state",
+            }
+            if fakta_karakter is None:
+                fakta_karakter_efektif = [fakta_persona_bawaan]
+            elif isinstance(fakta_karakter, list):
+                fakta_karakter_efektif = list(fakta_karakter)
+                ada_fakta_makan_joni = any(
+                    isinstance(item, dict)
+                    and isinstance(item.get("provenance"), dict)
+                    and item["provenance"].get("entity_id") == "joni"
+                    and isinstance(item.get("proposition"), dict)
+                    and isinstance(item["proposition"].get("predicate"), dict)
+                    and item["proposition"]["predicate"].get("lemma") == ["makan"]
+                    for item in fakta_karakter_efektif
+                )
+                if not ada_fakta_makan_joni:
+                    fakta_karakter_efektif.append(fakta_persona_bawaan)
         hasil_dialog = kelola_dialog(
             self.konteks, teks, hasil_semantik, hasil_intent["intent"],
             speaker_id=speaker,
