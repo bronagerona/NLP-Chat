@@ -56,8 +56,13 @@
   - Kriteria terpenuhi: status candidate/supported/rejected/unknown/ambiguous; kekuatan bukti dan bukti berlawanan; kalibrasi ditandai uncalibrated; provenance baris sumber; speaker unresolved/null secara default; tidak ada field teks dialog; runtime_use=false.
   - Batas: ini penyelesaian desain kontrak saja. Belum ada klaim extractor berjalan, akurasi relasi, atau peningkatan kemampuan Joni. C2–C5 tetap antrean berikutnya.
   - Bukti commit skema `0a4820168414f8694e770ca82d8b3b2b97b12eba`; desain `4e99b69c210ac699e85aeadcf514b15fd20942fe`.
-- [ ] C2. Implementasikan ekstraksi otomatis kandidat relasi berdasarkan fitur linguistik dan struktur yang dapat dibuktikan.
-  - Kriteria: pemrosesan streaming; tidak mengasumsikan identitas speaker; kandidat lemah tidak dipromosikan menjadi fakta; tidak ada penyalinan teks dialog ke laporan agregat.
+- [x] C2. Implementasikan ekstraksi otomatis kandidat relasi berdasarkan fitur linguistik dan struktur yang dapat dibuktikan.
+  - Implementasi: `scripts/extract_dialog_relations.py`; tes: `tests/test_extract_dialog_relations.py`.
+  - Keluaran lokal dalam folder yang sama: `dialog_relation_candidates.jsonl` dan `dialog_relation_report.json`; tidak menyalin teks ujaran, tidak menebak speaker, dan tidak menyentuh korpus asli.
+  - Sinyal yang diperiksa mencakup bentuk tanya, penanda afirmasi/negasi, penanda koreksi, konteks permintaan + penolakan, pertanyaan klarifikasi, serta overlap leksikal untuk hipotesis kelanjutan topik. Sinyal hanya menghasilkan kandidat; status supported tidak pernah dikeluarkan oleh extractor ini.
+  - Batas ukuran: seluruh folder kerja dihitung bersama; default maksimal 90 MiB (di bawah batas keras 100 MB). Jika ruang tidak cukup, output baru dibatalkan.
+  - CI sukses setelah perbaikan tokenisasi dan deteksi penolakan: [run 47342410595](https://github.com/bronagerona/NLP-Chat/actions/runs/47342410595).
+  - Batas: extractor sudah diuji dengan fixture otomatis, tetapi belum dijalankan pada seluruh 95.043 kandidat lokal. C3 akan mengukur distribusi dan ketidakpastian setelah eksekusi korpus penuh.
 - [ ] C3. Ukur cakupan dan ketidakpastian hasil ekstraksi secara agregat.
   - Kriteria: jumlah per relasi/status, jumlah unknown/ambiguous, overlap antarkategori, serta keterbatasan metode dilaporkan; tidak mengklaim akurasi semantik tanpa gold/evidence yang memadai.
 - [ ] C4. Rancang representasi pengetahuan dialog ringkas yang dapat diuji terpisah dari korpus.
