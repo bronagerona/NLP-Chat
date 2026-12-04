@@ -62,7 +62,7 @@ class ExtractDialogRelationsTests(unittest.TestCase):
 
     def test_quality_diagnostics_report_uncertainty_without_claiming_accuracy(self):
         rows = [
-            {"source_line": 30, "utterances": ["Apa kabar?", "Baik."]},
+            {"source_line": 30, "utterances": ["Apa kabar tentang cuaca?", "Cuaca baik."]},
             {"source_line": 31, "utterances": ["Kamu sudah makan?", "Iya."]},
             {"source_line": 32, "utterances": ["Langit biru.", "Kucing tidur."]},
         ]
