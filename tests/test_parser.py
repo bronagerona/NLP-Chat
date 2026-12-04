@@ -29,6 +29,26 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(hasil_bermain["pola"], "S-P")
         self.assertEqual(hasil_bermain["unsur"][1]["lemma"], ["main"])
 
+    def test_klitik_pronominal_produktif_pada_berbagai_posisi(self):
+        contoh = (
+            ("Bukuku bagus.", "S-P", "buku"),
+            ("Aku membaca bukumu.", "S-P-O", "buku"),
+            ("Aku melihat temannya.", "S-P-O", "teman"),
+            ("Aku menyimpan makanannya.", "S-P-O", "makan"),
+            ("Aku tinggal di rumahmu.", "S-P-K", "rumah"),
+        )
+        for teks, pola, lemma_dasar in contoh:
+            with self.subTest(teks=teks):
+                hasil = self.analisis(teks)
+                self.assertEqual(hasil["status"], "cocok")
+                self.assertEqual(hasil["pola"], pola)
+                unsur = next(
+                    bagian for bagian in hasil["unsur"]
+                    if bagian["fungsi"] in {"S", "O", "K"}
+                    and lemma_dasar in bagian["lemma"]
+                )
+                self.assertIn(lemma_dasar, unsur["lemma"])
+
     def test_modal_penglihatan_dengan_bentuk_kepemilikan_sekitarmu(self):
         hasil = self.analisis("Kamu bisa melihat benda di sekitarmu?")
         self.assertEqual(hasil["status"], "cocok")
