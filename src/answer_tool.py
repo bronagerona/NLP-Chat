@@ -1047,16 +1047,10 @@ def _frame_terkait_semantik(pertanyaan, fakta):
 
     predikat_tanya = _predicate_terms(pertanyaan.get("predikat"))
     predikat_fakta = _predicate_terms(fakta.get("predikat"))
-    objek_tanya = _terms(pertanyaan.get("objek"))
-    objek_fakta = _terms(fakta.get("objek"))
     pelengkap_tanya = _terms(pertanyaan.get("pelengkap"))
     pelengkap_fakta = _terms(fakta.get("pelengkap"))
 
     if predikat_tanya and predikat_tanya == predikat_fakta:
-        return True
-    if objek_tanya and objek_tanya == objek_fakta:
-        return True
-    if pelengkap_tanya and pelengkap_tanya == pelengkap_fakta:
         return True
 
     # Tindakan pada pelengkap dapat menjadi predikat pada fakta terpisah.
