@@ -308,6 +308,7 @@ def bentuk_jawaban(snapshot):
         raise TypeError("available_facts harus berupa list.")
 
     candidates = []
+    fakta_negatif = []
     for fact in facts:
         if not isinstance(fact, Mapping):
             continue
@@ -317,9 +318,34 @@ def bentuk_jawaban(snapshot):
             continue
         if not _cocok_temporal(frame, fact, facts):
             continue
-        value = _fact_value(_fact_proposition(fact), relation)
+        proposition = _fact_proposition(fact)
+        predikat_fakta = (
+            proposition.get("predicate", proposition.get("predikat"))
+            if isinstance(proposition, Mapping) else None
+        )
+        negatif = (
+            isinstance(predikat_fakta, Mapping)
+            and (
+                predikat_fakta.get("polaritas") == "negatif"
+                or bool(predikat_fakta.get("negasi"))
+            )
+        )
+        if target == "objek" and negatif:
+            fakta_negatif.append(fact)
+            continue
+        value = _fact_value(proposition, relation)
         if value is not None:
             candidates.append((fact, value))
+
+    if not candidates and fakta_negatif:
+        return {
+            "status": "jawaban_negatif_berdasarkan_fakta",
+            "proposition": None,
+            "evidence": [_evidence(fact) for fact in fakta_negatif],
+            "unknown_slots": [],
+            "reason": "Fakta persona menyatakan predikat yang ditanyakan tidak dilakukan.",
+            "realization_status": "belum_dilakukan",
+        }
 
     if not candidates:
         return {
@@ -1138,6 +1164,28 @@ def _buat_kandidat_respons(
     tujuan = _tujuan_percakapan(makna, intent)
 
     if isinstance(makna, Mapping) and makna.get("jenis") == "pertanyaan":
+        if (
+            isinstance(hasil_jawaban, Mapping)
+            and hasil_jawaban.get("status") == "jawaban_negatif_berdasarkan_fakta"
+        ):
+            evidence_ids = {
+                item.get("fact_id")
+                for item in hasil_jawaban.get("evidence", [])
+                if isinstance(item, Mapping) and item.get("fact_id")
+            }
+            for fact in snapshot.get("available_facts", []):
+                if not isinstance(fact, Mapping) or fact.get("fact_id") not in evidence_ids:
+                    continue
+                frame_negatif = _frame_dari_proposisi_fakta(_fact_proposition(fact))
+                if frame_negatif is None:
+                    continue
+                return _beri_tujuan_kandidat([{
+                    "arah": "menjawab_dengan_fakta_negatif_persona",
+                    "aksi": "realisasikan_proposisi_kontekstual",
+                    "isi": deepcopy(frame_negatif),
+                    "bukti": [_evidence(fact)],
+                    "persona": deepcopy(persona),
+                }], tujuan)
         if (
             isinstance(hasil_jawaban, Mapping)
             and hasil_jawaban.get("status") == "jawaban_lengkap"
