@@ -37,6 +37,7 @@ def _frame(text: str, kamus: dict, records: dict) -> dict[str, Any]:
         "predicate": predicate.get("lemma", []),
         "object": obj.get("lemma", []),
         "polarity": predicate.get("polaritas", "positive"),
+        "social_function": meaning.get("fungsi_sosial"),
     }
 
 
@@ -48,6 +49,14 @@ def _probe(kind: str, first: dict, second: dict) -> str:
     o1, o2 = set(first["object"]), set(second["object"])
     same_predicate = bool(p1.intersection(p2))
     same_object = bool(o1.intersection(o2))
+    if kind == "social_response":
+        if (
+            first["parse_status"] == "cocok"
+            and second["meaning_type"] == "tindakan_sosial"
+            and second["social_function"] == "ungkapan_terima_kasih"
+        ):
+            return "context_dependent"
+        return "rejected_structure"
     if kind == "answering":
         if first["meaning_type"] == "pertanyaan" and first["question_target"] == "objek" and same_predicate and o2:
             return "candidate_structure"
@@ -111,7 +120,9 @@ def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
             "Synthetic Indonesian test utterances are not source-corpus samples.",
             "Structural compatibility is not confirmation of a discourse relation or speaker intention.",
             "Parser and semantic-interpreter success does not itself prove the Answer Tool can classify the relation.",
-            "The current probe suite covers six structural relation families and one negative control; it does not cover all nine catalog relations.",
+            "The current probe suite covers six structural relation families, one context-dependent social-response probe, and one negative control; it does not cover all nine catalog relations.",
+            "A social act such as thanks can be structurally identified, but its relation to the previous turn remains context-dependent.",
+            "Clarification requests and general pragmatic responses are not yet represented by this natural-language probe suite.",
             "This evaluator is offline and is not imported by runtime chatbot modules.",
         ],
         "runtime_use": False,
