@@ -42,6 +42,14 @@ def _frame(text: str, kamus: dict, records: dict) -> dict[str, Any]:
 
 
 def _probe(kind: str, first: dict, second: dict) -> str:
+    if kind == "clarification_request":
+        if second["parse_status"] != "cocok" or second["meaning_type"] != "pertanyaan":
+            return "insufficient_evidence"
+        shared_predicate = bool(set(first["predicate"]).intersection(second["predicate"]))
+        asks_missing_complement = second["question_target"] in {"pelengkap", "objek"}
+        if first["semantic_status"] == "sebagian" and shared_predicate and asks_missing_complement:
+            return "context_dependent"
+        return "insufficient_evidence"
     if first["parse_status"] != "cocok" or second["parse_status"] != "cocok":
         return "not_parseable"
     p1, p2 = set(first["predicate"]), set(second["predicate"])
@@ -120,9 +128,9 @@ def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
             "Synthetic Indonesian test utterances are not source-corpus samples.",
             "Structural compatibility is not confirmation of a discourse relation or speaker intention.",
             "Parser and semantic-interpreter success does not itself prove the Answer Tool can classify the relation.",
-            "The current probe suite covers six structural relation families, one context-dependent social-response probe, and one negative control; it does not cover all nine catalog relations.",
+            "The current probe suite covers six structural relation families, context-dependent social and clarification probes, and controls; it does not cover all nine catalog relations.",
             "A social act such as thanks can be structurally identified, but its relation to the previous turn remains context-dependent.",
-            "Clarification requests and general pragmatic responses are not yet represented by this natural-language probe suite.",
+            "A clarification probe remains context-dependent only when the first turn is semantically partial and the second asks for a missing complement under the same predicate; ordinary questions are not automatically labeled as clarification.",
             "This evaluator is offline and is not imported by runtime chatbot modules.",
         ],
         "runtime_use": False,
