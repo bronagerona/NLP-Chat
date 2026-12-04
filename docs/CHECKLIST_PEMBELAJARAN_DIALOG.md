@@ -112,6 +112,57 @@
   - Workflow pembersihan sementara dihapus setelah berhasil. Laporan audit C8 diperbarui.
   - Batas verifikasi: folder lokal memakai pengukuran terakhir yang tercatat, bukan pengukuran langsung baru pada perangkat. Jika ada keluaran baru setelah pengukuran itu, audit perlu diulang.
 
+## Fase D — Pengembangan dan pemanfaatan bank dialog
+
+**Tujuan fase:** memastikan pengetahuan dialog yang sudah tersedia benar-benar dapat diakses dan dimanfaatkan saat runtime Joni, lalu mengukurnya dengan metrik yang dapat diverifikasi. Fase ini tidak berarti memasukkan seluruh pasangan kandidat korpus ke runtime.
+
+### Batas dan prinsip fase D
+
+1. Bedakan tiga lapisan: (a) data/katalog pengetahuan yang tersimpan, (b) mekanisme yang sudah terhubung ke runtime, dan (c) pengetahuan yang benar-benar dipakai dalam keputusan pada percakapan.
+2. Katalog abstrak data/dialog/pengetahuan_relasi_dialog.json dan hasil ekstraksi 95.043 pasangan bukan otomatis bank jawaban runtime. Katalog saat ini berstatus desain; integrasi C6 menggunakan classifier/evidence relasi yang cakupannya terbatas.
+3. Jangan menyalin teks korpus, membuat bank jawaban, atau memasukkan pasangan kandidat mentah ke runtime. Keluaran korpus tetap offline.
+4. Jangan membuat kalimat respons, dialog template, atau pemetaan relasi ke kalimat siap pakai tanpa izin eksplisit pengguna.
+5. Pengukuran runtime harus mengutamakan agregat/counter tanpa merekam isi percakapan pengguna.
+6. Pertahankan batas keras keluaran pembelajaran maksimal 100 MB dan target utama maksimal 90 MiB.
+
+### Antrean kerja fase D
+
+- [ ] D1. Inventarisasi aset bank dialog dan status pemanfaatannya.
+  - Daftar setiap aset: skema relasi, katalog pengetahuan abstrak, kandidat hasil ekstraksi, classifier runtime, riwayat konteks, integrasi Answer Tool, dan data evaluasi.
+  - Untuk setiap aset, catat lokasi, ukuran bila tersedia, status (offline/desain/terhubung/runtime), konsumen kode, serta batas validasinya.
+  - Jangan menyamakan ada di repository dengan dipakai runtime. Jangan mengklaim persentase pemanfaatan sebelum denominator dan metode hitung ditetapkan.
+- [ ] D2. Petakan alur akses pengetahuan dari giliran masuk sampai keputusan Answer Tool.
+  - Telusuri Parser → Semantic Interpreter → Dialog Manager → dialog relation evidence → Answer Tool → Response Plan/Generator.
+  - Identifikasi pengetahuan yang dibaca langsung, metadata yang hanya diteruskan, dan aset yang belum memiliki konsumen runtime.
+  - Dokumentasikan jalur aktual beserta bukti file/fungsi; jangan mengubah perilaku respons pada tahap pemetaan.
+- [ ] D3. Tetapkan kontrak akses runtime untuk pengetahuan dialog yang memang diperlukan.
+  - Tentukan subset pengetahuan yang aman dan relevan untuk runtime, format pemuatan, validasi skema, perilaku saat data tidak tersedia, dan batas memori.
+  - Jangan memuat seluruh 95.043 pasangan kandidat atau seluruh korpus ke runtime.
+  - Katalog hanya boleh diaktifkan setelah setiap relasi yang dipakai memiliki evaluasi bahasa alami yang memadai; pertahankan unknown/ambiguous jika bukti tidak cukup.
+- [ ] D4. Implementasikan akses selektif dari komponen runtime ke pengetahuan dialog.
+  - Integrasi harus memakai representasi semantik/evidence, bukan pencocokan kalimat mentah atau bank jawaban.
+  - Tidak boleh mengubah jawaban menjadi template atau menambahkan kalimat siap pakai.
+  - Sertakan tes untuk data hilang/rusak, relasi pesaing, bukti berlawanan, konteks kosong, dan percakapan berurutan.
+- [ ] D5. Tambahkan pengukuran pemanfaatan runtime yang menjaga privasi.
+  - Hitung jumlah kesempatan relevan, akses pengetahuan, hasil yang dipakai, abstain, dan alasan tidak dipakai.
+  - Simpan agregat/counter saja; jangan menyimpan teks dialog, identitas pengguna, atau transkrip baru.
+  - Definisikan denominator secara eksplisit agar rasio akses, rasio pemakaian, dan rasio abstain tidak tercampur.
+- [ ] D6. Buat laporan cakupan dan pemanfaatan bank dialog.
+  - Pisahkan jumlah jenis/entri pengetahuan yang tersedia, yang terhubung, yang diakses, dan yang memengaruhi keputusan.
+  - Sajikan jumlah absolut dan persentase dengan periode serta denominator yang jelas.
+  - Jangan menyebut persentase kandidat 95.043 sebagai persentase pemanfaatan runtime.
+- [ ] D7. Evaluasi kemampuan pada percakapan baru dan kontrol negatif.
+  - Uji relasi yang didukung, konteks lintas giliran, koreksi, konfirmasi, penolakan, klarifikasi, kelanjutan topik, ambiguitas, dan konteks tidak terkait.
+  - Ukur ketepatan keputusan, abstention yang benar, regresi, dan kontribusi terhadap jawaban; metadata relasi saja tidak dihitung sebagai peningkatan kualitas jawaban.
+  - Skenario evaluasi tidak boleh sekadar mengulang data/fixture yang dipakai untuk implementasi.
+- [ ] D8. Audit biaya runtime dan ukuran keluaran setelah integrasi.
+  - Ukur tambahan memori, waktu akses, ukuran aset runtime, dan total keluaran pembelajaran.
+  - Pertahankan batas keras 100 MB; hapus keluaran regenerable yang tidak diperlukan hanya setelah dependensinya diperiksa.
+
+### Kriteria penyelesaian fase D
+
+Fase D selesai hanya jika jalur akses aktual terdokumentasi, pengetahuan yang dipilih benar-benar diakses oleh runtime, metrik pemanfaatan memiliki denominator yang jelas, evaluasi percakapan baru menunjukkan kontribusi yang terukur tanpa template, abstention tetap konservatif, dan batas penyimpanan/runtime dipatuhi. Jika hanya sebagian aset yang digunakan, laporkan cakupan sebenarnya—jangan mengklaim seluruh bank dialog telah dimanfaatkan.
+
 ## Definisi selesai
 
 Pembelajaran dialog baru dianggap menghasilkan peningkatan kemampuan jika pola relasi berhasil diekstrak dengan evidence dan status ketidakpastian, direpresentasikan secara ringkas, lulus kontrol positif/negatif, diintegrasikan tanpa template, dan terbukti meningkatkan evaluasi Joni. Pemrosesan korpus dan laporan statistik saja **belum** memenuhi definisi ini.
