@@ -12,7 +12,7 @@ Menguji apakah parser dan Semantic Interpreter yang benar-benar dipakai Joni men
 
 ## Cakupan
 
-Sebelas pasangan ujaran sintetis menguji struktur kandidat untuk menjawab, menyangkal, mengonfirmasi, mengoreksi, melanjutkan topik, ambiguitas antara menolak dan menyangkal, serta satu kontrol negatif dengan predikat yang tidak cocok. Satu probe mengenali ungkapan terima kasih sebagai tindakan sosial, tetapi mempertahankan relasinya dengan giliran sebelumnya sebagai `context_dependent`. Tiga probe klarifikasi menguji: giliran pertama yang belum lengkap (`Aku mau.`) diikuti pertanyaan yang menanyakan pelengkap yang hilang (`Kamu mau apa?`); kontrol dengan giliran pertama yang sudah lengkap; dan kontrol pertanyaan biasa yang tidak berbagi predikat. Semua ujaran dibuat khusus untuk pengujian dan tidak disalin dari korpus sumber.
+Empat belas pasangan ujaran sintetis menguji struktur kandidat untuk menjawab, menyangkal, mengonfirmasi, mengoreksi, melanjutkan topik, ambiguitas antara menolak dan menyangkal, serta satu kontrol negatif dengan predikat yang tidak cocok. Dua probe terima kasih membedakan konteks tindakan membantu (`bantu`) dari pernyataan tidur yang tidak memberi bukti bantuan. Hanya konteks bantuan yang menghasilkan `context_dependent`; konteks yang tidak terkait menghasilkan `insufficient_evidence`. Dua probe pengakuan menguji ujaran penjelasan (`jelas`) yang diikuti pernyataan pemahaman (`paham`), beserta kontrol konteks tidak terkait. Hasil yang mungkin tetap `context_dependent` atau `insufficient_evidence`; ini bukan pengenal pragmatis umum. Tiga probe klarifikasi menguji: giliran pertama yang belum lengkap (`Aku mau.`) diikuti pertanyaan yang menanyakan pelengkap yang hilang (`Kamu mau apa?`); kontrol dengan giliran pertama yang sudah lengkap; dan kontrol pertanyaan biasa yang tidak berbagi predikat. Semua ujaran dibuat khusus untuk pengujian dan tidak disalin dari korpus sumber.
 
 Evaluator menjalankan `parse_teks` dan `interpretasi_semantik` pada kedua giliran, lalu memeriksa kesesuaian slot semantik dasar seperti target pertanyaan, predikat, objek, pelaku, dan polaritas.
 
@@ -21,7 +21,8 @@ Evaluator menjalankan `parse_teks` dan `interpretasi_semantik` pada kedua gilira
 - Status `candidate_structure` berarti struktur parser cocok dengan pola relasi yang sedang diuji; bukan bukti final bahwa relasi pragmatis itu benar.
 - Status `ambiguous_structure` mempertahankan dua kemungkinan fungsi yang belum dapat dipisahkan oleh struktur kalimat saja.
 - Status `rejected_structure` menolak kandidat ketika syarat struktural tidak cocok.
-- Ungkapan terima kasih dapat dikenali sebagai tindakan sosial, tetapi tidak otomatis dianggap sebagai pengakuan/acknowledgement terhadap giliran sebelumnya. Hubungan itu tetap `context_dependent`.
+- Tindakan terima kasih hanya diberi status `context_dependent` pada probe ketika giliran sebelumnya memuat predikat bantuan (`bantu`). Pernyataan sebelumnya yang tidak memberi bukti bantuan menghasilkan `insufficient_evidence`.
+- Pengakuan/pemahaman diuji terbatas pada petunjuk penjelasan (`jelas`) yang diikuti pemahaman (`paham`). Ini hanya probe sempit dan belum menjadi klasifikasi umum; makna `paham` sendiri tidak membuktikan fungsi pengakuan.
 - Probe klarifikasi hanya memberi status `context_dependent` ketika giliran pertama berstatus semantik sebagian, pertanyaan berikutnya meminta pelengkap/objek yang hilang, dan predikatnya sama. Ini belum membuktikan maksud pembicara; relasi tetap memerlukan konteks dialog yang lebih luas.
 - Kontrol memastikan pertanyaan biasa atau giliran pertama yang sudah lengkap tidak otomatis diberi label klarifikasi; hasilnya `insufficient_evidence`.
 - Tes ini tidak mengukur kualitas kalimat jawaban dan tidak menambah dialog template.
