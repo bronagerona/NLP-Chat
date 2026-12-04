@@ -151,3 +151,8 @@ Pengulangan tetap dapat dipilih bila memang satu-satunya kandidat yang tersedia.
 Pada pertanyaan yang sudah memiliki jawaban negatif berbukti, Answer Tool dapat memeriksa fakta persona lain yang bertopik semantik terkait. Fakta tambahan hanya digabungkan bila identitas persona cocok, fakta dapat diubah menjadi frame lengkap, topiknya beririsan, dan tidak ditemukan konflik polaritas pada proposisi yang sama. Frame dan ID bukti dibawa bersama ke Response Plan; Response Generator hanya merealisasikan kumpulan proposisi tersebut.
 
 Jika tidak ada fakta tambahan yang lolos, jawaban utama tetap digunakan. Mekanisme ini tidak menyimpulkan preferensi, keinginan, atau aktivitas yang tidak tercatat sebagai fakta.
+
+
+### Batas pencocokan objek dan pelengkap
+
+Pada pencarian fakta untuk pertanyaan, objek atau pelengkap yang eksplisit pada pertanyaan menjadi batas pencocokan ketika fakta juga menyimpan nilai pada slot tersebut. Jika keduanya tersedia tetapi berbeda, fakta tidak dianggap cocok. Jika fakta tidak menyimpan slot tersebut, ia masih dapat menjadi bukti umum selama batas lain cocok; sistem tidak menganggap slot yang tidak tercatat sebagai nilai yang diketahui.
