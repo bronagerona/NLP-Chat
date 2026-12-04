@@ -97,7 +97,7 @@ Pemroses juga mendukung `--start-line` agar sampel dari bagian berbeda korpus da
 
 Skrip \`scripts/audit_dialog_candidates.py\` memeriksa hasil JSONL ekstraksi secara streaming. Audit menghasilkan statistik panjang ujaran, pasangan berulang (berdasarkan teks yang dinormalisasi), pasangan dengan dua giliran identik/mirip, serta penanda untuk ujaran sangat pendek/panjang atau kemungkinan fragmen.
 
-Audit ini hanya menyaring bahan untuk pemeriksaan manual. Kemiripan tidak berarti duplikasi yang salah, dan tanda fragmen tidak membuktikan bahwa ujaran tidak lengkap. Laporan agregat tidak menyalin teks dialog; berkas penanda hanya menyimpan nomor baris, alasan peninjauan, jumlah kata, dan skor kemiripan. Sumber tidak diubah dan seluruh keluaran tetap offline dengan \`runtime_use: false\`.
+Audit ini hanya menyaring bahan untuk pemeriksaan manual. Kemiripan tidak berarti duplikasi yang salah, dan tanda fragmen tidak membuktikan bahwa ujaran tidak lengkap. Laporan agregat tidak menyalin teks dialog; berkas penanda menyimpan nomor baris, alasan peninjauan (bila ada), jumlah kata, skor kemiripan, dan label relasi kandidat. Pasangan yang memiliki label relasi tetap ditulis meskipun tidak memiliki penanda kualitas. Sumber tidak diubah dan seluruh keluaran tetap offline dengan \`runtime_use: false\`.
 
 ## Petunjuk relasi kandidat dari kemiripan ujaran
 
@@ -115,6 +115,6 @@ Label dapat muncul lebih dari satu pada satu pasangan. Semua label merupakan pet
 
 ## Pemeriksaan isi kandidat secara lokal
 
-Skrip `scripts/review_dialog_candidates.py` menggabungkan `dialog_pairs.jsonl` dan `candidate_audit_flags.jsonl` yang tersedia di perangkat pengguna, lalu menulis laporan teks lokal yang mengelompokkan isi dialog menurut `relation_candidates`. Skrip mendukung pemilihan satu kategori dan pembatasan jumlah entri per kategori. Laporan memuat nomor baris sumber, penanda audit, serta dua tuturan untuk pemeriksaan manusia.
+Skrip `scripts/review_dialog_candidates.py` menggabungkan `dialog_pairs.jsonl` dan `candidate_audit_flags.jsonl` yang tersedia di perangkat pengguna, lalu menulis laporan teks lokal yang mengelompokkan isi dialog menurut `relation_candidates`, termasuk kandidat relasi sosial yang tidak memiliki penanda kualitas lain. Skrip mendukung pemilihan satu kategori dan pembatasan jumlah entri per kategori. Laporan memuat nomor baris sumber, penanda audit (atau tanda `-` bila tidak ada), serta dua tuturan untuk pemeriksaan manusia. Ringkasan `audit_rows_without_relation_candidate` menghitung baris berkas audit yang tidak memiliki label relasi yang ditampilkan; angka ini bukan jumlah pasangan yang hilang dari korpus.
 
 Laporan ini dapat memuat teks korpus. Simpan hanya di perangkat lokal; jangan commit, unggah, atau bagikan tanpa memastikan hak dan lisensi sumber korpus. Skrip hanya membaca kedua berkas masukan dan tidak mengubah korpus, hasil ekstraksi, maupun keluaran audit. Laporan bukan bank jawaban dan tidak digunakan oleh runtime Joni.
