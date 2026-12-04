@@ -1255,10 +1255,10 @@ class ConversationRegressionTests(unittest.TestCase):
 
     def test_jawaban_tujuan_verbal_tanpa_untuk_dikenali_dari_konteks(self):
         bot = Chatbot()
-        awal = bot.kirim("Aku pergi ke gunung.")
+        awal = bot.kirim("Aku pergi ke gunung.", addressee_id="joni")
         self.assertEqual(awal["respons"], "Untuk apa kamu pergi ke gunung?")
 
-        lanjut = bot.kirim("mandi")
+        lanjut = bot.kirim("mandi", addressee_id="joni")
         self.assertEqual(lanjut["parser"], "cocok")
         self.assertEqual(lanjut["semantik"], "lengkap")
         self.assertEqual(lanjut["intent"], "fragmen_tujuan")
