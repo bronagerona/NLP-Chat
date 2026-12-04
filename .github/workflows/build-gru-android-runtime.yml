@@ -1,0 +1,87 @@
+name: Build GRU Android ARM64 runtime
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [gru-android-runtime]
+    paths:
+      - "tools/gru_android_runtime.cpp"
+      - "CMakeLists.txt"
+      - ".github/workflows/build-gru-android-runtime.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-arm64:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK
+        run: sdkmanager "ndk;26.3.11579264"
+
+      - name: Get SentencePiece source
+        run: |
+          git clone --depth 1 --branch v0.2.0 https://github.com/google/sentencepiece.git external/sentencepiece
+
+      - name: Download the exact Epoch 2 tokenizer model
+        run: |
+          curl --fail --location --retry 3 \
+            "https://huggingface.co/datasets/Bronagerona/indo-gru-training/resolve/main/model/indo_gru_bpe_full.model" \
+            --output indo_gru_bpe_full.model
+          test -s indo_gru_bpe_full.model
+
+      - name: Configure Android ARM64 build
+        run: |
+          NDK="$ANDROID_SDK_ROOT/ndk/26.3.11579264"
+          cmake -S . -B build-android \
+            -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DSPM_ENABLE_SHARED=OFF \
+            -DSPM_ENABLE_TRAINING=OFF \
+            -DSPM_BUILD_TEST=OFF
+
+      - name: Compile standalone runtime
+        run: cmake --build build-android --config Release --parallel 2
+
+      - name: Verify executable architecture
+        run: |
+          file build-android/joni-gru
+          readelf -h build-android/joni-gru | grep -E "Class:|Machine:"
+
+      - name: Package runtime
+        run: |
+          mkdir -p dist/joni-gru-android
+          cp build-android/joni-gru dist/joni-gru-android/
+          cp indo_gru_bpe_full.model dist/joni-gru-android/
+          cat > dist/joni-gru-android/README.txt <<'EOF'
+          Joni GRU Epoch 2 - Android ARM64
+          
+          Files:
+          - joni-gru: standalone ARM64 executable; SentencePiece is statically linked.
+          - indo_gru_bpe_full.model: tokenizer model used during Epoch 2 training.
+          - Copy gru_epoch2_weights.bin from NLP-Chat/models/gru_epoch2/ into this folder.
+          
+          Run in Termux:
+          chmod +x joni-gru
+          ./joni-gru indo_gru_bpe_full.model gru_epoch2_weights.bin
+          
+          No PyTorch or SentencePiece package installation is required on the phone.
+          EOF
+          cd dist && zip -r joni-gru-android-arm64.zip joni-gru-android
+
+      - name: Upload Android runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: joni-gru-android-arm64
+          path: dist/joni-gru-android-arm64.zip
+          if-no-files-found: error
+          retention-days: 30
