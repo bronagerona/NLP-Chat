@@ -127,7 +127,7 @@ def process_corpus(
                 stats["slash_lines"] += 1
             if "|" in line:
                 stats["pipe_lines"] += 1
-            if "\\t" in line:
+            if "\t" in line:
                 stats["tab_lines"] += 1
 
             delimiter_count = line.count("./")
@@ -137,7 +137,6 @@ def process_corpus(
                 if left and right:
                     classification = classify_pair(left, right)
                     group = str(classification["candidate_group"])
-                    group_counts[group] = group_counts.get(group, 0) + 1
                     record = {
                         "source_line": line_number,
                         "delimiter": "./",
@@ -156,6 +155,7 @@ def process_corpus(
                     pairs_stream.write(encoded_record.decode("utf-8"))
                     stats["output_data_bytes"] = next_size
                     stats["pair_candidates"] += 1
+                    group_counts[group] = group_counts.get(group, 0) + 1
                 else:
                     stats["other_slash_lines"] += 1
             elif delimiter_count > 1:
@@ -195,11 +195,6 @@ def process_corpus(
         pairs_path.unlink(missing_ok=True)
         report_path.unlink(missing_ok=True)
         raise ValueError("Batas keras 100 MiB terlampaui; keluaran proses dibatalkan.")
-    report["total_output_bytes"] = total_output_bytes
-    report_path.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
     if pairs_path.stat().st_size + report_path.stat().st_size > 100 * 1024 * 1024:
         pairs_path.unlink(missing_ok=True)
         report_path.unlink(missing_ok=True)
