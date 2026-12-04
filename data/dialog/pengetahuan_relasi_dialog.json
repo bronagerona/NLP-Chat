@@ -1,7 +1,13 @@
 {
   "knowledge_version": "1.0",
   "purpose": "abstract_dialog_relation_knowledge",
-  "runtime_use": false,
+  "runtime_use": true,
+  "runtime_integration": {
+    "mode": "selective_relation_registry",
+    "consumer": "src.dialog_relation.analisis_relasi_antargiliran",
+    "purpose": "validate registered relation types and attach abstract policy metadata to runtime evidence",
+    "does_not_mean": "raw corpus candidates are loaded or semantically validated"
+  },
   "contains_dialog_text": false,
   "contains_response_text": false,
   "source_scope": {
