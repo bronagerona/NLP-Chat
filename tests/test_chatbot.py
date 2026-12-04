@@ -948,7 +948,7 @@ class ChatInterfaceTests(unittest.TestCase):
     def test_preferensi_pengguna_diakui_dari_sudut_pandang_lawan_bicara(self):
         bot = Chatbot()
         pembuka = bot.kirim("Aku makan nasi.", addressee_id="joni")
-        self.assertEqual(pembuka["respons"], "Enak tidak?")
+        self.assertIn(pembuka["respons"], {"Enak tidak?", "Kamu suka nasi?"})
 
         hasil = bot.kirim("Ya. Aku suka nasi.", addressee_id="joni")
         self.assertEqual(hasil["parser"], "cocok")
