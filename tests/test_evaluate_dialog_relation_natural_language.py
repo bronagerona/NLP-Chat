@@ -10,7 +10,7 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
         report = evaluate(cases)
-        self.assertEqual(report["cases_evaluated"], 8)
+        self.assertEqual(report["cases_evaluated"], 11)
         self.assertEqual(report["cases_failed"], 0, report["results"])
         self.assertEqual(report["pass_rate_percent"], 100.0)
         self.assertFalse(report["runtime_use"])
@@ -24,6 +24,20 @@ class NaturalLanguageRelationProbeTests(unittest.TestCase):
         social = next(item for item in report["results"] if item["case_id"] == "NL-SOCIAL-THANKS-01")
         self.assertEqual(social["predicted_structural_status"], "context_dependent")
         self.assertTrue(social["passed"])
+
+    def test_clarification_requires_unresolved_slot_and_matching_question(self):
+        root = Path(__file__).resolve().parents[1]
+        cases = json.loads((root / "data/dialog/uji_relasi_bahasa_alami.json").read_text(encoding="utf-8"))
+        report = evaluate(cases)
+        results = {item["case_id"]: item for item in report["results"]}
+        self.assertEqual(results["NL-CLARIFY-MISSING-COMPLEMENT-01"]["predicted_structural_status"], "context_dependent")
+        self.assertEqual(results["NL-CLARIFY-COMPLETE-CONTROL-01"]["predicted_structural_status"], "insufficient_evidence")
+        self.assertEqual(results["NL-CLARIFY-UNRELATED-QUESTION-01"]["predicted_structural_status"], "insufficient_evidence")
+        self.assertTrue(all(results[key]["passed"] for key in (
+            "NL-CLARIFY-MISSING-COMPLEMENT-01",
+            "NL-CLARIFY-COMPLETE-CONTROL-01",
+            "NL-CLARIFY-UNRELATED-QUESTION-01",
+        )))
 
     def test_negative_control_rejects_unrelated_negative_predicate(self):
         root = Path(__file__).resolve().parents[1]
