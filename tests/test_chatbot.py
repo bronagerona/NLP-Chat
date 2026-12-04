@@ -1238,3 +1238,17 @@ class ConversationRegressionTests(unittest.TestCase):
             hasil["jawaban"]["evidence"][0]["fact_id"],
             "persona-joni-tidak-minum",
         )
+
+
+    def test_fragmen_tujuan_menjadi_jawaban_kontekstual(self):
+        bot = Chatbot()
+        awal = bot.kirim("Aku pergi ke kampusmu.", addressee_id="joni")
+        self.assertEqual(awal["parser"], "cocok")
+        self.assertEqual(awal["respons"], "Untuk apa kamu pergi ke kampusmu?")
+
+        lanjut = bot.kirim("Untuk belajar.", addressee_id="joni")
+        self.assertEqual(lanjut["parser"], "cocok")
+        self.assertEqual(lanjut["semantik"], "lengkap")
+        self.assertEqual(lanjut["intent"], "fragmen_tujuan")
+        self.assertEqual(lanjut["status"], "dihasilkan")
+        self.assertEqual(lanjut["respons"], "Untuk belajar.")
