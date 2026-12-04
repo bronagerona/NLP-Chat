@@ -120,13 +120,14 @@ class GemmaDirectChat:
 
     def learn(self):
         """Ekstrak memori dari sesi; tidak menyimpan transkrip mentah."""
-        if not self.session_transcript:
+        conversation = self.session_transcript or self.history
+        if not conversation:
             return 0
         prompt = (
             "Memori sebelumnya:\n"
             + json.dumps(self.memory, ensure_ascii=False)
             + "\n\nPercakapan sesi ini:\n"
-            + json.dumps(self.session_transcript, ensure_ascii=False)
+            "+ json.dumps(conversation, ensure_ascii=False)
             + "\n\nPerbarui memori berdasarkan aturan. Keluarkan JSON saja."
         )
         raw = self._request(
