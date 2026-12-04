@@ -55,7 +55,7 @@ jobs:
             -DSPM_BUILD_TEST=OFF
 
       - name: Compile standalone runtime
-        run: cmake --build build-android --config Release --parallel 2
+        run: cmake --build build-android --target joni-gru --config Release --parallel 2
 
       - name: Verify executable architecture
         run: |
