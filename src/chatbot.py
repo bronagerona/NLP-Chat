@@ -117,8 +117,6 @@ class Chatbot:
         pertanyaan_konfirmasi = (
             isinstance(makna_saat_ini, dict)
             and makna_saat_ini.get("target_pertanyaan") == "konfirmasi"
-            and isinstance(aksi_modal_saat_ini, dict)
-            and aksi_modal_saat_ini.get("jenis") == "pelengkap_verbal"
         )
         fakta_persona_bawaan = (
             fakta_batasan_fisik_joni(aksi_modal_saat_ini, modal=predikat_saat_ini)
