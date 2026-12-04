@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 from typing import TextIO
 
-WORD_RE = re.compile(r"[^\\W\\d_]+", flags=re.UNICODE)
+WORD_RE = re.compile(r"[^\W\d_]+", flags=re.UNICODE)
 ACK = {"ya", "iya", "yap", "benar", "betul", "baik", "oke", "ok", "setuju", "tentu"}
 NEG = {"tidak", "tak", "bukan", "belum", "enggak", "nggak", "gak", "ga"}
 QUESTION_WORDS = {"apa", "siapa", "kapan", "mana", "mengapa", "kenapa", "bagaimana", "berapa", "apakah"}
@@ -44,6 +44,14 @@ def words(text: str) -> list[str]:
 
 def starts_with_phrase(tokens: list[str], phrases: set[tuple[str, ...]]) -> bool:
     return any(tuple(tokens[:len(phrase)]) == phrase for phrase in phrases)
+
+
+def contains_phrase(tokens: list[str], phrases: set[tuple[str, ...]]) -> bool:
+    return any(
+        tuple(tokens[index:index + len(phrase)]) == phrase
+        for phrase in phrases
+        for index in range(len(tokens) - len(phrase) + 1)
+    )
 
 
 def _relation(label: str, codes: list[tuple[int, str]], alternatives: list[str]) -> dict[str, object]:
@@ -78,7 +86,7 @@ def classify_relation_pair(left: str, right: str, source_line: int) -> dict[str,
     right_interrogative = right_first in QUESTION_WORDS
     left_request = any(token in REQUEST_CUES for token in left_tokens[:5])
     correction = starts_with_phrase(right_tokens, CORRECTION_CUES)
-    refusal = starts_with_phrase(right_tokens, REFUSAL_CUES)
+    refusal = contains_phrase(right_tokens, REFUSAL_CUES)
     shared = (set(left_tokens) - STOPWORDS) & (set(right_tokens) - STOPWORDS)
     left_content = set(left_tokens) - STOPWORDS
     right_content = set(right_tokens) - STOPWORDS
