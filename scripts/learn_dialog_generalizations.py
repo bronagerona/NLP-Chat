@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -196,7 +197,7 @@ def write_artifact(report: dict, output: Path, max_folder_bytes: int = MAX_FOLDE
         raise ValueError("Penyimpanan akan melewati batas total folder 90 MiB.")
     fd, temp_name = tempfile.mkstemp(prefix=".dialog-generalization-", suffix=".tmp", dir=output.parent)
     try:
-        with open(fd, "wb", closefd=True) as target:
+        with os.fdopen(fd, "wb") as target:
             target.write(encoded)
             target.flush()
         Path(temp_name).replace(output)
