@@ -39,6 +39,49 @@ class ResponseGeneratorTests(unittest.TestCase):
         }
         self.assertIsNone(realisasikan_response_plan(plan))
 
+    def test_menyusun_beberapa_proposisi_dari_frame_semantik(self):
+        plan = {
+            "status": "siap_direalisasikan",
+            "content_type": "kumpulan_proposisi",
+            "content": [
+                {
+                    "jenis": "pernyataan",
+                    "pelaku": {"kata": ["joni"], "lemma": ["joni"]},
+                    "predikat": {"kata": ["suka"], "lemma": ["suka"]},
+                    "objek": {"kata": ["kopi"], "lemma": ["kopi"]},
+                    "keterangan": [],
+                },
+                {
+                    "jenis": "pernyataan",
+                    "pelaku": {"kata": ["joni"], "lemma": ["joni"]},
+                    "predikat": {"kata": ["minum"], "lemma": ["minum"]},
+                    "objek": {"kata": ["air"], "lemma": ["air"]},
+                    "keterangan": [],
+                },
+            ],
+        }
+        self.assertEqual(
+            realisasikan_response_plan(plan),
+            "Joni suka kopi. Joni minum air.",
+        )
+
+    def test_kumpulan_tidak_direalisasikan_sebagian_jika_satu_frame_tidak_didukung(self):
+        plan = {
+            "status": "siap_direalisasikan",
+            "content_type": "kumpulan_proposisi",
+            "content": [
+                {
+                    "jenis": "pernyataan",
+                    "pelaku": {"kata": ["aku"], "lemma": ["aku"]},
+                    "predikat": {"kata": ["makan"], "lemma": ["makan"]},
+                    "objek": {"kata": ["nasi"], "lemma": ["nasi"]},
+                    "keterangan": [],
+                },
+                {"jenis": "pertanyaan"},
+            ],
+        }
+        self.assertIsNone(realisasikan_response_plan(plan))
+
     def test_rencana_kosong_tidak_menghasilkan_kalimat(self):
         self.assertIsNone(realisasikan_response_plan({
             "status": "tidak_ada_rencana",
