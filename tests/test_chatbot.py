@@ -51,6 +51,24 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertEqual(bot.kamus.turunan, {})
 
 
+    def test_pertanyaan_pengguna_dijawab_dari_fakta_kemampuan_fisik_joni(self):
+        bot = Chatbot()
+        hasil = bot.kirim(
+            "Aku mau makan nasi. Kamu mau makan apa?",
+            addressee_id="joni",
+        )
+        self.assertEqual(hasil["jumlah_kalimat_diproses"], 2)
+        self.assertEqual(hasil["status"], "dihasilkan")
+        self.assertEqual(hasil["respons"], "Joni tidak makan.")
+        self.assertEqual(
+            hasil["jawaban"]["status"],
+            "jawaban_negatif_berdasarkan_fakta",
+        )
+        self.assertEqual(
+            hasil["jawaban"]["evidence"][0]["fact_id"],
+            "persona-joni-tidak-makan",
+        )
+
     def test_satu_masukan_dapat_memproses_pernyataan_lalu_pertanyaan(self):
         bot = Chatbot()
         hasil = bot.kirim(
@@ -1175,7 +1193,9 @@ class ConversationRegressionTests(unittest.TestCase):
         )
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
-        self.assertEqual(hasil["jawaban"]["status"], "informasi_tidak_tersedia")
-        self.assertEqual(hasil["jawaban"]["unknown_slots"], ["objek"])
-        self.assertIn("objek terkait makan", hasil["respons"])
-        self.assertNotIn("objek terkait mau", hasil["respons"])
+        self.assertEqual(hasil["jawaban"]["status"], "jawaban_negatif_berdasarkan_fakta")
+        self.assertEqual(hasil["respons"], "Joni tidak makan.")
+        self.assertEqual(
+            hasil["jawaban"]["evidence"][0]["fact_id"],
+            "persona-joni-tidak-makan",
+        )
