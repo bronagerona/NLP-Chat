@@ -1,0 +1,78 @@
+# Arsitektur Pembelajaran Dialog
+
+## Tujuan
+
+Mempercepat pengembangan kemampuan percakapan NLP-Chat dengan korpus dialog berukuran besar dan pemrosesan otomatis di GitHub Actions, tanpa menjalankan model neural di perangkat Android.
+
+Pembelajaran dialog dipisahkan dari kamus. Kamus tetap menjadi sumber pengenalan lemma, POS, dan makna leksikal. Korpus dialog digunakan untuk menemukan serta menguji kemampuan hubungan antargiliran dan konteks percakapan.
+
+## Batas arsitektur wajib
+
+1. Tidak menggunakan model neural saat runtime Joni di Android.
+2. Tidak mengubah atau mencampurkan data dialog ke dalam kamus.
+3. Korpus hanya diproses secara offline di lingkungan pengembangan/GitHub Actions.
+4. Korpus bukan bank kalimat untuk dipanggil sebagai jawaban saat runtime.
+5. Tidak membuat dialog template, skrip percakapan, atau mesin pembentuk jawaban kedua.
+6. Answer Tool tetap menjadi satu-satunya pemilik keputusan dan pembentukan jawaban alami.
+7. Parser, Semantic Interpreter, dan Dialog Manager tetap memegang tanggung jawab masing-masing.
+8. Tidak boleh mengarang fakta atau menganggap satu contoh sebagai bukti kemampuan umum.
+9. Tidak ada perubahan kode runtime pada tahap perancangan ini.
+
+## Alur kerja
+
+1. **Korpus dialog** — kumpulan contoh percakapan yang dianotasi untuk evaluasi dan analisis offline.
+2. **Pemeriksa korpus** — memvalidasi struktur data, kelengkapan giliran, label kemampuan, dan konsistensi anotasi.
+3. **Penganalisis kemampuan** — mengelompokkan contoh menurut fenomena dialog, seperti pertanyaan-jawaban, konfirmasi, penolakan, elipsis, koreksi, dan kesinambungan konteks.
+4. **Pembuat evaluasi** — menghasilkan kasus uji terstruktur dari anotasi semantik, bukan mengambil kalimat jawaban siap pakai.
+5. **CI GitHub Actions** — menjalankan validasi dan evaluasi secara otomatis setiap ada perubahan korpus atau kode terkait.
+6. **Perbaikan algoritma umum** — hasil evaluasi menunjukkan kemampuan yang perlu diperbaiki pada komponen yang tepat. Perbaikan dilakukan pada algoritma, bukan dengan menambahkan respons khusus untuk setiap dialog.
+7. **Runtime Joni** — hanya menerima kode dan data pengetahuan terstruktur yang memang diperlukan oleh algoritma; tidak memuat korpus dialog mentah.
+
+## Bentuk data korpus
+
+Setiap contoh menyimpan:
+- ID contoh yang stabil.
+- Giliran percakapan berurutan.
+- Identitas pembicara dan lawan bicara bila diketahui.
+- Label fenomena/kemampuan dialog.
+- Anotasi makna atau relasi konteks yang diharapkan.
+- Kriteria evaluasi yang dapat diperiksa.
+- Asal data dan lisensi/sumbernya.
+
+Teks dialog boleh disimpan sebagai bahan evaluasi offline. Teks tersebut tidak boleh digunakan sebagai kalimat jawaban runtime atau dipindahkan ke kamus.
+
+## Tahapan implementasi
+
+### Tahap 1 — Fondasi korpus
+- Tetapkan skema data.
+- Buat validator korpus.
+- Tambahkan beberapa contoh kecil yang disusun dan ditinjau manual.
+- Pastikan tidak ada teks jawaban korpus yang diimpor oleh runtime.
+
+### Tahap 2 — Evaluasi otomatis
+- Buat runner untuk menjalankan contoh korpus terhadap pipeline NLP-Chat.
+- Laporkan hasil per kemampuan, bukan hanya satu skor agregat.
+- Pisahkan kegagalan pemahaman, konteks, pemilihan jawaban, dan realisasi.
+
+### Tahap 3 — Analisis pola kemampuan
+- Kelompokkan kesalahan berulang.
+- Temukan prasyarat semantik/kontekstual yang hilang.
+- Usulkan perubahan algoritma umum untuk ditinjau sebelum implementasi.
+
+### Tahap 4 — Perluasan korpus
+- Tambahkan data secara bertahap setelah skema dan evaluator stabil.
+- Hindari duplikasi dan kebocoran contoh evaluasi.
+- Catat sumber serta izin penggunaan data.
+
+## Kriteria keberhasilan
+
+- Korpus dapat diperbesar tanpa mengubah kamus.
+- Validasi dan evaluasi dapat berjalan otomatis di GitHub Actions.
+- Laporan menunjukkan kemampuan yang lulus/gagal dan contoh penyebabnya.
+- Perbaikan algoritma meningkatkan kelompok kasus, bukan hanya satu kalimat.
+- Runtime tetap ringan dan tidak membaca korpus dialog mentah.
+- Tidak ada dialog template atau bank jawaban yang diperkenalkan.
+
+## Catatan penting
+
+Korpus besar tidak otomatis mengajari sistem memahami bahasa. Manfaatnya datang dari anotasi yang konsisten, evaluasi yang luas, dan perbaikan algoritma umum berdasarkan hasilnya. GitHub Actions menyediakan komputasi untuk proses offline, bukan kemampuan belajar otomatis tanpa rancangan.
