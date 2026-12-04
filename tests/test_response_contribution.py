@@ -56,6 +56,60 @@ class ResponseContributionTests(unittest.TestCase):
             hasil[0]["decision_basis"]["kind"], "recognized_instruction_frame"
         )
 
+    def test_kandidat_dengan_kontribusi_mengalahkan_pengulangan_setara(self):
+        from src.answer_tool import _pilih_rencana_respons
+
+        kandidat = [
+            {
+                "arah": "tanggapi_berdasarkan_makna",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "menanggapi_pernyataan",
+                "contribution": "repeat_or_restate_input_meaning",
+            },
+            {
+                "arah": "mengembangkan_percakapan",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "menanggapi_pernyataan",
+                "contribution": "continue_shared_topic",
+            },
+        ]
+        terpilih = _pilih_rencana_respons(kandidat)
+        self.assertEqual(terpilih["arah"], "mengembangkan_percakapan")
+
+    def test_bukti_lebih_kuat_mengalahkan_kandidat_setara_tanpa_bukti(self):
+        from src.answer_tool import _pilih_rencana_respons
+
+        kandidat = [
+            {
+                "arah": "konteks_tanpa_bukti",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "menanggapi_pernyataan",
+                "contribution": "add_grounded_information",
+                "decision_basis": {"evidence_ids": []},
+            },
+            {
+                "arah": "konteks_dengan_bukti",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "menanggapi_pernyataan",
+                "contribution": "add_grounded_information",
+                "decision_basis": {"evidence_ids": ["f1"]},
+            },
+        ]
+        terpilih = _pilih_rencana_respons(kandidat)
+        self.assertEqual(terpilih["arah"], "konteks_dengan_bukti")
+
+    def test_pengulangan_tetap_menjadi_fallback_jika_hanya_kandidat(self):
+        from src.answer_tool import _pilih_rencana_respons
+
+        kandidat = [{
+            "arah": "tanggapi_berdasarkan_makna",
+            "tujuan_percakapan": "menanggapi_pernyataan",
+            "peran_kandidat": "menanggapi_pernyataan",
+            "contribution": "repeat_or_restate_input_meaning",
+        }]
+        terpilih = _pilih_rencana_respons(kandidat)
+        self.assertEqual(terpilih["arah"], "tanggapi_berdasarkan_makna")
+
     def test_rencana_kosong_tidak_menciptakan_kontribusi(self):
         plan = buat_response_plan(None)
         self.assertIsNone(plan["contribution"])
