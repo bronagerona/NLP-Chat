@@ -94,12 +94,12 @@ class RawDialogCorpusProcessorTests(unittest.TestCase):
             output = root / "out"
             source.write_text("halo./hai\n" + "x" * 200 + "./y\n", encoding="utf-8")
 
-            report = process_corpus(source, output, max_data_bytes=100)
+            report = process_corpus(source, output, max_data_bytes=300)
 
             data_path = output / "dialog_pairs.jsonl"
             report_path = output / "corpus_report.json"
             self.assertTrue(report["output_limit_reached"])
-            self.assertLessEqual(data_path.stat().st_size, 100)
+            self.assertLessEqual(data_path.stat().st_size, 300)
             self.assertLessEqual(
                 data_path.stat().st_size + report_path.stat().st_size,
                 100 * 1024 * 1024,
