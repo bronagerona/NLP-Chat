@@ -127,7 +127,7 @@ class GemmaDirectChat:
             "Memori sebelumnya:\n"
             + json.dumps(self.memory, ensure_ascii=False)
             + "\n\nPercakapan sesi ini:\n"
-            "+ json.dumps(conversation, ensure_ascii=False)
+            + json.dumps(conversation, ensure_ascii=False)
             + "\n\nPerbarui memori berdasarkan aturan. Keluarkan JSON saja."
         )
         raw = self._request(
