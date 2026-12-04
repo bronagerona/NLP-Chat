@@ -118,3 +118,28 @@ Label dapat muncul lebih dari satu pada satu pasangan. Semua label merupakan pet
 Skrip `scripts/review_dialog_candidates.py` menggabungkan `dialog_pairs.jsonl` dan `candidate_audit_flags.jsonl` yang tersedia di perangkat pengguna, lalu menulis laporan teks lokal yang mengelompokkan isi dialog menurut `relation_candidates`, termasuk kandidat relasi sosial yang tidak memiliki penanda kualitas lain. Skrip mendukung pemilihan satu kategori dan pembatasan jumlah entri per kategori. Laporan memuat nomor baris sumber, penanda audit (atau tanda `-` bila tidak ada), serta dua tuturan untuk pemeriksaan manusia. Ringkasan `audit_rows_without_relation_candidate` menghitung baris berkas audit yang tidak memiliki label relasi yang ditampilkan; angka ini bukan jumlah pasangan yang hilang dari korpus.
 
 Laporan ini dapat memuat teks korpus. Simpan hanya di perangkat lokal; jangan commit, unggah, atau bagikan tanpa memastikan hak dan lisensi sumber korpus. Skrip hanya membaca kedua berkas masukan dan tidak mengubah korpus, hasil ekstraksi, maupun keluaran audit. Laporan bukan bank jawaban dan tidak digunakan oleh runtime Joni.
+
+## Aturan operasional baru: batas hasil 100 MB
+
+Batas keras seluruh hasil turunan dari satu proses pembelajaran korpus adalah **100 MB**. Untuk memberi ruang bagi laporan dan metadata, keluaran data utama ditargetkan maksimal **90 MB**. Proses wajib memeriksa batas sebelum menulis setiap rekaman; tidak boleh menulis melewati batas.
+
+Ketentuan kerja:
+- Korpus asli tetap satu-satunya sumber dan tidak pernah diubah.
+- Tidak membuat rangkaian folder sampel 100k, 500k, 1m, dan 10m.
+- Tidak menjalankan audit berulang sebagai tahap wajib. Pemeriksaan dilakukan hanya jika ada pertanyaan teknis tertentu.
+- Hasil turunan disimpan dalam satu lokasi kerja lokal, bukan di repositori GitHub.
+- Hanya anotasi kemampuan yang sudah ditinjau yang boleh menjadi data pembelajaran/evaluasi proyek. Kandidat hasil pemisahan teks tidak otomatis dianggap dialog benar.
+- Hasil pembelajaran runtime harus berupa struktur pengetahuan ringkas, bukan salinan kalimat korpus atau bank jawaban.
+- Sebelum proses menghasilkan data, perkiraan ukuran dan batas maksimum harus jelas. Jika batas tercapai, proses berhenti dengan status yang terbaca.
+
+Batas 100 MB berlaku untuk seluruh artefak hasil pembelajaran yang disimpan, bukan untuk ukuran korpus sumber. Korpus 422 MB tetap boleh berada di penyimpanan sumber tanpa digandakan.
+
+## Urutan kerja yang disederhanakan
+
+1. Tetapkan satu proses ekstraksi terkontrol dengan batas ukuran keluaran.
+2. Pilih sejumlah contoh dari keseluruhan sumber untuk ditinjau; jangan menganggap pemisah teks sebagai bukti bahwa dua ujaran berasal dari dua pembicara.
+3. Anotasi relasi dan kemampuan dialog yang benar-benar didukung konteks.
+4. Gunakan anotasi untuk memperluas evaluasi Answer Tool dan memperbaiki mekanisme umum.
+5. Simpan hanya struktur pengetahuan/evaluasi yang diperlukan; hapus keluaran sementara setelah hasil terpilih tersimpan.
+
+Tidak ada target jumlah audit. Audit bukan tahapan pembelajaran dan tidak boleh menjadi pekerjaan berulang tanpa pertanyaan yang jelas.
