@@ -289,9 +289,9 @@ class ResponseContributionTests(unittest.TestCase):
             "pelengkap": None,
             "keterangan": [],
         }
-        fakta_hanya_berbagi_objek = {
-            "predikat": {"lemma": ["makan"]},
-            "objek": {"lemma": ["nasi"]},
+        fakta_hanya_berbagi_kata_lintas_peran = {
+            "predikat": {"lemma": ["nasi"]},
+            "objek": None,
             "pelengkap": None,
             "keterangan": [],
         }
@@ -303,7 +303,7 @@ class ResponseContributionTests(unittest.TestCase):
         }
 
         self.assertFalse(
-            _frame_terkait_semantik(pertanyaan, fakta_hanya_berbagi_objek)
+            _frame_terkait_semantik(pertanyaan, fakta_hanya_berbagi_kata_lintas_peran)
         )
         self.assertTrue(
             _frame_terkait_semantik(pertanyaan, fakta_dengan_predikat_sama)
