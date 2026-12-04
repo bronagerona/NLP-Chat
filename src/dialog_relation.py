@@ -151,7 +151,13 @@ def analisis_relasi_antargiliran(first, second):
         status = "ambiguous_structure"
     elif candidates:
         status = candidates[0]["status"]
-    elif first.get("parse_status") != "cocok" or second.get("parse_status") != "cocok":
+    elif (
+        second.get("parse_status") != "cocok"
+        or (
+            second.get("meaning_type") == "tindakan_sosial"
+            and first.get("parse_status") != "cocok"
+        )
+    ):
         status = "not_parseable"
     else:
         status = "insufficient_evidence"
