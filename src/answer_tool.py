@@ -527,7 +527,7 @@ def _kandidat_tanggapan_konsumsi(makna, snapshot):
 
 
 def _pertanyaan_lanjutan_tujuan(makna, snapshot):
-    """Bangun pertanyaan lanjutan dari tujuan yang benar-benar disebut pengguna."""
+    """Bangun struktur pertanyaan tujuan; teks diserahkan ke Response Generator."""
     if not isinstance(makna, Mapping) or makna.get("jenis") != "pernyataan":
         return None
 
@@ -538,19 +538,19 @@ def _pertanyaan_lanjutan_tujuan(makna, snapshot):
         ),
         None,
     )
-    if tujuan is None:
-        return None
-
     pelaku = makna.get("pelaku")
-    predikat = _frasa_predikat(makna.get("predikat"), makna.get("suara"))
-    frasa_tujuan = _kata_peran(tujuan)
-    if not isinstance(pelaku, Mapping) or not predikat or not frasa_tujuan:
+    predikat = makna.get("predikat")
+    if (
+        tujuan is None
+        or not isinstance(pelaku, Mapping)
+        or not isinstance(predikat, Mapping)
+        or not _kata_peran(pelaku)
+        or not _frasa_predikat(predikat, makna.get("suara"))
+        or not _kata_peran(tujuan)
+    ):
         return None
 
-    subjek = _kata_peran(pelaku)
-    if not subjek:
-        return None
-
+    subjek = deepcopy(pelaku)
     turn = snapshot.get("turn") if isinstance(snapshot, Mapping) else None
     persona = snapshot.get("persona") if isinstance(snapshot, Mapping) else None
     addressee = turn.get("addressee") if isinstance(turn, Mapping) else None
@@ -558,28 +558,33 @@ def _pertanyaan_lanjutan_tujuan(makna, snapshot):
         str(persona.get("nama", "")).casefold()
         if isinstance(persona, Mapping) else ""
     )
-    subjek_lemma = [str(item).casefold() for item in pelaku.get("lemma", [])]
+    subjek_lemma = [str(item).casefold() for item in subjek.get("lemma", [])]
 
-    # Pergeseran pronomina hanya dilakukan jika peran peserta pada giliran
-    # percakapan menyediakannya secara eksplisit.
     if subjek_lemma in (["aku"], ["saya"]) and addressee:
-        subjek = ["kamu"]
+        subjek = {
+            "jenis": "rujukan_pronominal",
+            "lemma": ["kamu"],
+            "kata": ["kamu"],
+        }
     elif (
         subjek_lemma in (["kamu"], ["kau"], ["anda"], ["engkau"])
         and isinstance(addressee, str)
         and nama_persona
         and addressee.casefold() == nama_persona
     ):
-        subjek = ["aku"]
+        subjek = {
+            "jenis": "rujukan_pronominal",
+            "lemma": ["aku"],
+            "kata": ["aku"],
+        }
 
-    frasa = " ".join(
-        [str(item) for item in subjek]
-        + [str(item) for item in predikat]
-        + [str(item) for item in frasa_tujuan]
-    ).strip()
-    if not frasa:
-        return None
-    return "Untuk apa " + frasa + "?"
+    return {
+        "jenis": "pertanyaan_tujuan",
+        "pelaku": subjek,
+        "predikat": deepcopy(predikat),
+        "tujuan": deepcopy(tujuan),
+        "suara": makna.get("suara"),
+    }
 
 
 def _klarifikasi(makna, konteks=None):
@@ -1369,49 +1374,20 @@ def _realisasikan_rencana_respons(
         )
 
     aksi = rencana.get("aksi")
-    if aksi == "realisasikan_pertanyaan_penilaian":
-        isi = rencana.get("isi")
-        adjektiva = _kata_peran(isi.get("adjektiva")) if isinstance(isi, Mapping) else []
-        if adjektiva:
+    if aksi in {
+        "realisasikan_pertanyaan_penilaian",
+        "realisasikan_pertanyaan_preferensi",
+        "ajukan_pertanyaan_lanjutan",
+    }:
+        plan = buat_response_plan(rencana)
+        teks = realisasikan_response_plan(plan, variasi=variasi_realisasi)
+        if teks is not None:
             return {
                 "status": "dihasilkan",
                 "intent": hasil_intent.get("intent"),
                 "fungsi_ujaran": "pertanyaan",
-                "respons": " ".join(_kapitalisasi_peran(adjektiva, True)) + " tidak?",
-                "alasan": "Pertanyaan penilaian dibentuk dari konsep rasa pada kamus.",
-            }
-
-    if aksi == "realisasikan_pertanyaan_preferensi":
-        isi = rencana.get("isi")
-        if isinstance(isi, Mapping):
-            klausa = _bentuk_klausa({
-                "jenis": "pernyataan",
-                "pelaku": isi.get("pelaku"),
-                "predikat": isi.get("predikat"),
-                "objek": isi.get("objek"),
-                "keterangan": [],
-            })
-            if klausa:
-                return {
-                    "status": "dihasilkan",
-                    "intent": hasil_intent.get("intent"),
-                    "fungsi_ujaran": "pertanyaan",
-                    "respons": klausa + "?",
-                    "alasan": "Pertanyaan preferensi dibentuk dari peran semantik dan aturan klausa.",
-                }
-
-    if aksi == "ajukan_pertanyaan_lanjutan":
-        pertanyaan = rencana.get("isi")
-        if isinstance(pertanyaan, str) and pertanyaan.strip():
-            return {
-                "status": "dihasilkan",
-                "intent": hasil_intent.get("intent"),
-                "fungsi_ujaran": "pertanyaan",
-                "respons": pertanyaan,
-                "alasan": (
-                    "Pertanyaan dibentuk dari predikat dan keterangan tujuan "
-                    "yang disebutkan dalam pernyataan pengguna."
-                ),
+                "respons": teks,
+                "alasan": "Pertanyaan direalisasikan dari kontrak semantik oleh Response Generator.",
             }
 
     if aksi == "realisasikan_proposisi":
@@ -1447,8 +1423,6 @@ def _realisasikan_rencana_respons(
         teks = realisasikan_response_plan(
             buat_response_plan(rencana), variasi=variasi_realisasi
         )
-        if teks is None:
-            teks = _bentuk_isi(frame)
         if teks is not None:
             return {
                 "status": "dihasilkan",
