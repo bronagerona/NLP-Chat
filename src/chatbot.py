@@ -27,7 +27,7 @@ class Chatbot:
         self.record_kamus = muat_record_kamus()
         self.kamus = kamus if kamus is not None else proyeksi_kamus(self.record_kamus)
         self.speaker_id = speaker_id
-        self.persona = dict(PERSONA_JONI)
+        self.persona = {"nama": PERSONA_JONI["nama"], "peran": PERSONA_JONI["peran"]}
         self.konteks = konteks_baru()
 
     def kirim(
