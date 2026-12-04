@@ -7,8 +7,6 @@ from src.semantic_interpreter import interpretasi_semantik
 from src.answer_tool import (
     bentuk_jawaban,
     realisasikan_proposisi,
-    nilai_matriks_relevansi,
-    pilih_arah_respons,
 )
 
 
@@ -351,99 +349,12 @@ class TestAnswerTool(unittest.TestCase):
         self.assertEqual(realisasi["respons"], "Makan.")
 
 
-    def _kandidat_matriks(self, arah, skor=1.0, layak=True, pelanggaran=None):
-        return {
-            "arah": arah,
-            "layak": layak,
-            "pelanggaran": [] if pelanggaran is None else pelanggaran,
-            "dimensi": {
-                "kesesuaian_ujaran": skor,
-                "dukungan_fakta": skor,
-                "kesinambungan_topik": skor,
-                "tujuan_giliran": skor,
-                "kecocokan_konteks": skor,
-            },
-        }
-
-    def test_kesinambungan_topik_tinggi_jika_predikat_masih_sama(self):
-        from src.answer_tool import _skor_kesinambungan_topik
-        makna = {"predikat": {"lemma": ["makan"]}}
-        self.assertEqual(
-            _skor_kesinambungan_topik(makna, ["makan"]),
-            1.0,
-        )
-
-    def test_kesinambungan_topik_turun_jika_predikat_berganti(self):
-        from src.answer_tool import _skor_kesinambungan_topik
-        makna = {"predikat": {"lemma": ["tidur"]}}
-        self.assertEqual(
-            _skor_kesinambungan_topik(makna, ["makan"]),
-            0.25,
-        )
-
-    def test_kesinambungan_topik_tidak_menganggap_fakta_lama_sebagai_topik_aktif(self):
-        from src.answer_tool import _skor_kesinambungan_topik
-        makna = {"predikat": {"lemma": ["tidur"]}}
-        self.assertEqual(
-            _skor_kesinambungan_topik(makna, None, ada_konteks=True),
-            0.6,
-        )
-
-    def test_matriks_menghitung_skor_berdasarkan_bobot(self):
-        kandidat = self._kandidat_matriks("jawab_pertanyaan")
-        kandidat["dimensi"]["dukungan_fakta"] = 0.5
-        hasil = nilai_matriks_relevansi(kandidat)
-        self.assertAlmostEqual(hasil["skor"], 0.85)
-        self.assertEqual(hasil["rincian"]["dukungan_fakta"]["bobot"], 0.30)
-
-    def test_matriks_menyaring_kandidat_yang_gagal_batas_keras(self):
-        kandidat = self._kandidat_matriks(
-            "menanggapi", layak=False,
-            pelanggaran=["Bertentangan dengan fakta."],
-        )
-        hasil = pilih_arah_respons([kandidat])
-        self.assertEqual(hasil["status"], "tidak_ada_kandidat_layak")
-        self.assertFalse(hasil["penilaian"][0]["layak"])
-
-    def test_matriks_deterministik_memilih_skor_tertinggi(self):
-        kandidat = [
-            self._kandidat_matriks("arah_a", skor=0.65),
-            self._kandidat_matriks("arah_b", skor=0.95),
-        ]
-        hasil = pilih_arah_respons(kandidat)
-        self.assertEqual(hasil["kandidat"]["arah"], "arah_b")
-
-    def test_pemilihan_probabilistik_dapat_diulang_dengan_seed(self):
-        kandidat = [
-            self._kandidat_matriks("arah_a", skor=0.6),
-            self._kandidat_matriks("arah_b", skor=0.9),
-        ]
-        pertama = pilih_arah_respons(kandidat, mode="probabilistik", seed=23)
-        kedua = pilih_arah_respons(kandidat, mode="probabilistik", seed=23)
-        self.assertEqual(pertama["kandidat"], kedua["kandidat"])
-
-    def test_matriks_menolak_skor_di_luar_rentang(self):
-        kandidat = self._kandidat_matriks("arah_a", skor=1.2)
-        with self.assertRaises(ValueError):
-            nilai_matriks_relevansi(kandidat)
-
-    def test_matriks_tidak_memilih_kandidat_di_bawah_ambang(self):
-        kandidat = self._kandidat_matriks("arah_a", skor=0.3)
-        hasil = pilih_arah_respons([kandidat], ambang=0.5)
-        self.assertEqual(hasil["status"], "tidak_ada_kandidat_layak")
-
-    def test_matriks_mengharuskan_lima_dimensi_lengkap(self):
-        kandidat = self._kandidat_matriks("arah_a")
-        kandidat["dimensi"].pop("dukungan_fakta")
-        with self.assertRaises(ValueError):
-            nilai_matriks_relevansi(kandidat)
-
     def test_realisasi_bahasa_menjadi_tanggung_jawab_answer_tool(self):
         from src.answer_tool import bentuk_respons, realisasikan_proposisi
         self.assertTrue(callable(bentuk_respons))
         self.assertTrue(callable(realisasikan_proposisi))
 
-    def test_hasilkan_respons_memakai_matriks_untuk_memilih_jawaban_berfakta(self):
+    def test_hasilkan_respons_memilih_jawaban_berdasarkan_tujuan(self):
         from src.answer_tool import hasilkan_respons
         snapshot = self.snapshot()
         hasil = hasilkan_respons(
@@ -455,7 +366,40 @@ class TestAnswerTool(unittest.TestCase):
         self.assertEqual(hasil["status"], "dihasilkan")
         self.assertEqual(hasil["respons"], "Di rumah.")
         self.assertEqual(hasil["rencana_respons"]["arah"], "jawab_dengan_fakta")
-        self.assertEqual(hasil["rencana_respons"]["mode"], "deterministik")
+
+    def test_answer_tool_memprioritaskan_fakta_persona_daripada_mirroring(self):
+        from src.answer_tool import _pilih_rencana_respons
+        kandidat = [
+            {
+                "arah": "tanggapi_berdasarkan_makna",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "menanggapi_pernyataan",
+            },
+            {
+                "arah": "berbagi_fakta_persona_terkait",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "berbagi_fakta_persona",
+            },
+        ]
+        terpilih = _pilih_rencana_respons(kandidat)
+        self.assertEqual(terpilih["arah"], "berbagi_fakta_persona_terkait")
+
+    def test_answer_tool_memprioritaskan_jawaban_faktual_dari_klarifikasi(self):
+        from src.answer_tool import _pilih_rencana_respons
+        kandidat = [
+            {
+                "arah": "klarifikasi_atau_abstain",
+                "tujuan_percakapan": "memenuhi_kebutuhan_informasi",
+                "peran_kandidat": "meminta_klarifikasi_atau_abstain",
+            },
+            {
+                "arah": "jawab_dengan_fakta",
+                "tujuan_percakapan": "memenuhi_kebutuhan_informasi",
+                "peran_kandidat": "menjawab_informasi",
+            },
+        ]
+        terpilih = _pilih_rencana_respons(kandidat)
+        self.assertEqual(terpilih["arah"], "jawab_dengan_fakta")
 
     def test_kandidat_klarifikasi_dipilih_jika_fakta_tidak_tersedia(self):
         from src.answer_tool import hasilkan_respons
