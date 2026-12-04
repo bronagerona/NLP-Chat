@@ -86,3 +86,10 @@ Response Plan meneruskan metadata ini. Dengan demikian evaluator dan audit dapat
 Answer Tool kini tidak hanya memberi label kontribusi. Pemilih kandidat menerapkan urutan: prioritas tujuan/peran, peringkat kontribusi, kemudian jumlah bukti yang terhubung. Pengulangan makna masukan kalah dari kontribusi yang lebih berguna pada prioritas tujuan yang sama. Bila tidak ada alternatif, kandidat pengulangan tetap menjadi fallback agar sistem tidak membuang satu-satunya rencana yang tersedia. Pengacakan dibatasi pada kandidat yang benar-benar setara.
 
 Ini adalah perbaikan keputusan kandidat, bukan bukti bahwa seluruh respons sudah alami. Evaluasi berikutnya tetap perlu memeriksa kualitas respons yang benar-benar dihasilkan.
+
+
+### Komposisi multi-fakta untuk jawaban persona
+
+Answer Tool kini dapat membentuk satu kandidat jawaban dari beberapa fakta persona yang bertopik terkait, termasuk setelah ditemukan jawaban negatif utama. Pemilihan fakta memeriksa identitas persona, irisan topik, kelengkapan frame, deduplikasi, dan konflik polaritas. Setiap proposisi membawa ID bukti sendiri.
+
+Uji otomatis memakai fakta persona buatan yang eksplisit (bukan dialog template) untuk memastikan dua proposisi dapat digabungkan dan sudut pandang Joni menjadi orang pertama. Ini belum membuktikan seluruh jawaban percakapan menjadi alami; evaluasi runtime dan cakupan relevansi masih perlu diperluas.
