@@ -76,3 +76,18 @@ Teks dialog boleh disimpan sebagai bahan evaluasi offline. Teks tersebut tidak b
 ## Catatan penting
 
 Korpus besar tidak otomatis mengajari sistem memahami bahasa. Manfaatnya datang dari anotasi yang konsisten, evaluasi yang luas, dan perbaikan algoritma umum berdasarkan hasilnya. GitHub Actions menyediakan komputasi untuk proses offline, bukan kemampuan belajar otomatis tanpa rancangan.
+
+
+## Klasifikasi kandidat permukaan (versi awal)
+
+Pemroses korpus memberi label kandidat berdasarkan tanda baca dan kata pemicu yang terlihat, bukan berdasarkan pemahaman semantik. Kelompok awal meliputi:
+- Giliran pertama diakhiri tanda tanya.
+- Giliran kedua diakhiri tanda tanya.
+- Kedua giliran diakhiri tanda tanya.
+- Giliran kedua diawali kata yang mungkin menandai pengakuan/konfirmasi.
+- Ada kata negasi pada awal salah satu giliran.
+- Tidak ditemukan petunjuk permukaan tersebut.
+
+Setiap catatan menyimpan `surface_cues` dan status `heuristic_unverified`. Label tidak menyatakan bahwa pasangan itu benar-benar tanya-jawab, penolakan, atau tanggapan. Kata pemicu hanya alat penyaringan untuk pemeriksaan berikutnya; bukan daftar jawaban dan tidak masuk runtime.
+
+Pemroses juga mendukung `--start-line` agar sampel dari bagian berbeda korpus dapat dibandingkan tanpa harus memproses seluruh berkas. `--limit` membatasi banyaknya baris yang dibaca mulai dari titik tersebut.
