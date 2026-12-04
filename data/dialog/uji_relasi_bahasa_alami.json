@@ -6,6 +6,7 @@
   "contains_response_templates": false,
   "notes": [
     "Social-response probes identify the social act but preserve the relation to the previous turn as context-dependent.",
+    "Clarification probes require an unresolved partial frame plus a follow-up question targeting a missing complement under the same predicate; otherwise evidence remains insufficient.",
     "All utterances are synthetic test inputs authored for parser/semantic evaluation, not copied from the source corpus.",
     "The probe outcome describes structural compatibility only; it does not certify the discourse relation.",
     "A complete parse is necessary for these probes but is not sufficient to infer speaker intent."
@@ -59,6 +60,27 @@
       "turn1": "Aku bantu kamu.",
       "turn2": "Terima kasih.",
       "expected": "context_dependent"
+    },
+    {
+      "case_id": "NL-CLARIFY-MISSING-COMPLEMENT-01",
+      "probe": "clarification_request",
+      "turn1": "Aku mau.",
+      "turn2": "Kamu mau apa?",
+      "expected": "context_dependent"
+    },
+    {
+      "case_id": "NL-CLARIFY-COMPLETE-CONTROL-01",
+      "probe": "clarification_request",
+      "turn1": "Aku tidur.",
+      "turn2": "Kamu mau apa?",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "NL-CLARIFY-UNRELATED-QUESTION-01",
+      "probe": "clarification_request",
+      "turn1": "Aku mau.",
+      "turn2": "Kamu tidur?",
+      "expected": "insufficient_evidence"
     },
     {
       "case_id": "NL-NEG-CONTROL-01",
