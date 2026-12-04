@@ -647,6 +647,10 @@ Pelanggaran terhadap batas ini tidak boleh dianggap sebagai implementasi alterna
     - Kriteria: penilaian terpisah untuk ketepatan isi, grounding/provenance, relevansi, kesinambungan konteks, kelengkapan, dan kewajaran bahasa; gunakan contoh uji aktual dan anotasi/kriteria, bukan sekadar tes bahwa fungsi mengembalikan string; laporkan kasus yang belum didukung tanpa skor gabungan yang menutupi kegagalan.
   - [x] 8.6.11 Dokumentasikan kontrak, arsitektur, cara uji, dan keputusan implementasi. Spesifikasi aktual tersedia di `docs/SPEC_ANSWER_TOOL_V2.md`; laporan evaluasi tersedia di `docs/EVALUASI_KUALITAS_ANSWER_TOOL_V2.md`; bukti tes/replay tercatat di rekap.
     - Kriteria: spesifikasi Answer Tool, diagram alur, kontrak input/output, kebijakan grounding, batas non-template, tes, dan hasil CI tersedia; checklist serta rekap diperbarui; tidak ada klaim kemampuan yang belum dibuktikan.
+  - [ ] 8.6.12 Ekstrak pengetahuan pola dialog dari korpus secara offline dan evaluasi manfaatnya bagi Joni.
+    - Tujuan: mengubah kandidat korpus menjadi representasi relasi dialog yang ringkas, memiliki evidence/ketidakpastian, dan terbukti meningkatkan kemampuan; bukan membuat bank jawaban.
+    - Detail antrean dan status pekerjaan: [CHECKLIST_PEMBELAJARAN_DIALOG.md](CHECKLIST_PEMBELAJARAN_DIALOG.md).
+    - Kriteria: ekstraksi otomatis; tidak ada anotasi manual satu per satu; korpus mentah tidak disalin/diubah; tidak ada dialog template atau model neural runtime; semua keluaran pembelajaran maksimal 100 MB (target data utama maksimal 90 MiB); hasil ekstraksi lulus kontrol positif/negatif sebelum integrasi; peningkatan Joni dibuktikan melalui evaluasi sebelum/sesudah.
   - Kriteria induk: Answer Tool mampu menyusun jawaban karakter secara dinamis dari makna dan informasi yang tersedia; jawaban tidak berasal dari template, bank dialog, skrip, atau fallback ujaran siap pakai; seluruh tes dan CI terkait lulus. Jika kriteria belum tercapai, integrasi game tidak boleh dimulai.
 
 
