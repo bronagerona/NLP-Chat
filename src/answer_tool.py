@@ -1162,6 +1162,12 @@ def _beri_tujuan_kandidat(kandidat, tujuan):
         elif aksi == "realisasikan_fragmen_semantik":
             kontribusi = "complete_contextual_fragment"
             dasar = "pending_dialogue_question"
+        elif aksi == "realisasikan_frame_semantik" and tujuan in {
+            "menanggapi_permintaan", "menanggapi_larangan",
+            "menanggapi_perintah",
+        }:
+            kontribusi = "respond_to_instruction"
+            dasar = "recognized_instruction_frame"
         else:
             kontribusi = "repeat_or_restate_input_meaning"
             dasar = "current_semantic_frame_only"
