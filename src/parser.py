@@ -619,7 +619,7 @@ def _parse_pertanyaan_predikat_setelah(items, pertanyaan):
     if subjek is None:
         return None
     akhir_s, bagian_s = subjek
-    if akhir_s + 3 > len(items):
+    if akhir_s + 2 > len(items):
         return None
 
     predikat = items[akhir_s]
