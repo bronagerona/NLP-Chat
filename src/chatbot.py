@@ -83,8 +83,8 @@ class Chatbot:
             and hasil_parser.get("jenis_kalimat") == "fragmen_verbal"
             and isinstance(hasil_semantik.get("makna"), dict)
         ):
-            # "Mandi" dijawab sebagai tujuan karena giliran sebelumnya
-            # memang menanyakan "Untuk apa ...?", bukan karena tebakan leksikal.
+            # Fragmen verba dijawab sebagai tujuan karena giliran sebelumnya
+            # meminta informasi tujuan, bukan karena tebakan leksikal.
             hasil_semantik["jenis_kalimat"] = "fragmen_tujuan"
             hasil_semantik["makna"]["jenis"] = "fragmen_tujuan"
         hasil_intent = kenali_intent(
@@ -165,8 +165,8 @@ class Chatbot:
         respons_teks = hasil_respons.get("respons")
         if (
             hasil_respons.get("fungsi_ujaran") == "pertanyaan"
-            and isinstance(respons_teks, str)
-            and respons_teks.casefold().startswith("untuk apa ")
+            and hasil_respons.get("response_plan", {}).get("content_type")
+            == "pertanyaan_tujuan"
         ):
             self.konteks["pertanyaan_tertunda"] = "tujuan"
         hasil_jawaban = hasil_respons.get("jawaban")
