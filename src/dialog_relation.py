@@ -5,6 +5,8 @@ Modul ini tidak menghasilkan respons dan tidak menyimpan teks dialog.
 """
 from collections.abc import Mapping
 
+from src.dialog_knowledge import KATALOG_PENGETAHUAN_RELASI
+
 
 _JENIS_UJI = (
     "answering",
@@ -140,11 +142,20 @@ def analisis_relasi_antargiliran(first, second):
         relation = "responding" if kind == "social_response" else kind
         if kind == "refusing_or_denying":
             relation = "refusing_or_denying"
+        aturan = KATALOG_PENGETAHUAN_RELASI.get(relation)
+        # Katalog aktif menjadi registri runtime: kandidat relasi yang
+        # terdaftar membawa kontrak dan batas validasinya ke Answer Tool.
+        # Probe refusal-vs-denial tetap dipertahankan sebagai ambiguitas
+        # struktural, meski belum menjadi entri katalog tersendiri.
+        if aturan is None and relation != "refusing_or_denying":
+            continue
         candidates.append({
             "relation_type": relation,
             "status": status,
             "evidence_kinds": evidence,
             "scope": "narrow_structural_probe",
+            "knowledge_source": "dialog_relation_catalog" if aturan else "runtime_probe_only",
+            "knowledge_rule": dict(aturan) if aturan else None,
         })
 
     if len(candidates) > 1:
