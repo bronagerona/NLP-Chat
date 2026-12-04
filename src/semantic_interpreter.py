@@ -238,7 +238,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
     # Pada konstruksi modal, tindakan berada di Pel; modal tetap
     # disimpan terpisah, baik untuk pertanyaan objek maupun ya/tidak.
     if (
-        jenis_kalimat in {"pertanyaan_objek", "pertanyaan_ya_tidak"}
+        jenis_kalimat == "pertanyaan_objek"
         and pelengkap is not None
         and "verba" in _pos(pelengkap)
     ):
