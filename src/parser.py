@@ -1215,13 +1215,19 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
             unsur.append(_unsur("O", bagian))
             indeks = akhir
             if indeks == len(items):
-                return _hasil("cocok", "S-P-O", unsur)
+                return _hasil(
+                    "cocok", "S-P-O", unsur,
+                    jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif",
+                )
             keterangan = _frasa_keterangan(items, indeks)
             if keterangan is not None:
                 akhir_k, bagian_k = keterangan
                 if akhir_k == len(items):
                     unsur.append(_unsur("K", bagian_k))
-                    return _hasil("cocok", "S-P-O-K", unsur)
+                    return _hasil(
+                        "cocok", "S-P-O-K", unsur,
+                        jenis="pertanyaan_ya_tidak" if pertanyaan else "deklaratif",
+                    )
             return _hasil("sebagian", unsur=unsur, alasan="Sisa kalimat setelah objek belum cocok dengan pola K.")
 
     # K sederhana dapat mengikuti predikat pada pola S-P-K.
