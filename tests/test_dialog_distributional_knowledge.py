@@ -35,6 +35,21 @@ class DistributionalLearnerTests(unittest.TestCase):
         self.assertNotIn("nasi", serialized)
         self.assertEqual(learner_token_id("Nasi"), token_id("nasi"))
 
+    def test_uses_one_in_five_records_as_heldout_without_training_on_them(self):
+        rows = [
+            {"utterances": ["aku makan nasi", "kamu minum air"]}
+            for _ in range(5)
+        ]
+        stream = io.StringIO("\n".join(json.dumps(row) for row in rows))
+        report = learn_stream(stream, min_support=3)
+        self.assertEqual(report["training_records"], 4)
+        self.assertEqual(report["heldout_records"], 1)
+        self.assertEqual(report["split_method"], "every_fifth_valid_record_held_out")
+        self.assertGreater(
+            report["cross_turn_holdout_evaluation"]["occurrence_coverage"], 0
+        )
+        self.assertFalse(report["runtime_use"])
+
     def test_rejects_malformed_records_without_stopping_stream(self):
         stream = io.StringIO(
             '{"utterances":["aku makan","kamu minum"]}\n'

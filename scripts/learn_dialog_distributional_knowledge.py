@@ -70,7 +70,7 @@ def _within_pairs(tokens: list[str]) -> set[str]:
 def _bounded_update(counter: Counter, pairs: set[str]) -> int:
     """Batasi memori agregasi; pasangan baru di luar kapasitas dihitung terpisah."""
     dropped = 0
-    for pair in pairs:
+    for pair in sorted(pairs):
         if pair in counter:
             counter[pair] += 1
         elif len(counter) < MAX_UNIQUE_ASSOCIATIONS:
@@ -94,8 +94,12 @@ def learn_stream(
     within = Counter()
     cross = Counter()
     records = invalid = turns = tokens_seen = 0
+    train_records = holdout_records = 0
     within_dropped = cross_dropped = 0
+    holdout_within_dropped = holdout_cross_dropped = 0
     unique_tokens = set()
+    holdout_within = Counter()
+    holdout_cross = Counter()
 
     for raw in stream:
         if not raw.strip():
@@ -117,16 +121,24 @@ def learn_stream(
             turns += 2
             tokens_seen += len(first) + len(second)
             unique_tokens.update(token_id(item) for item in first + second)
-            within_dropped += _bounded_update(
-                within, _within_pairs(first) | _within_pairs(second)
-            )
+            is_holdout = (records % 5 == 0)
+            within_pairs = _within_pairs(first) | _within_pairs(second)
+            if is_holdout:
+                holdout_records += 1
+                holdout_within_dropped += _bounded_update(holdout_within, within_pairs)
+            else:
+                train_records += 1
+                within_dropped += _bounded_update(within, within_pairs)
             # Pasangan lintas giliran hanyalah asosiasi pada batas record.
             # Bukan bukti adjacency, speaker, tanya-jawab, atau kausalitas.
             cross_pairs = {
                 _pair_key(left, right)
                 for left in first for right in second if left != right
             }
-            cross_dropped += _bounded_update(cross, cross_pairs)
+            if is_holdout:
+                holdout_cross_dropped += _bounded_update(holdout_cross, cross_pairs)
+            else:
+                cross_dropped += _bounded_update(cross, cross_pairs)
 
         except (json.JSONDecodeError, KeyError, TypeError, ValueError):
             invalid += 1
@@ -144,18 +156,44 @@ def learn_stream(
 
     within_retained = retain(within)
     cross_retained = retain(cross)
+
+    def evaluate_holdout(heldout: Counter, trained: Counter) -> dict:
+        tracked = sum(heldout.values())
+        covered = sum(
+            count for pair, count in heldout.items()
+            if trained.get(pair, 0) >= min_support
+        )
+        eligible = sum(
+            1 for pair in heldout
+            if trained.get(pair, 0) >= min_support
+        )
+        return {
+            "unique_pairs_tracked": len(heldout),
+            "pair_occurrences_tracked": tracked,
+            "pairs_supported_by_training": eligible,
+            "occurrence_coverage": round(covered / tracked, 6) if tracked else 0.0,
+            "unique_pairs_not_tracked": holdout_within_dropped if heldout is holdout_within else holdout_cross_dropped,
+        }
+
+    within_evaluation = evaluate_holdout(holdout_within, within)
+    cross_evaluation = evaluate_holdout(holdout_cross, cross)
     return {
         "schema_version": "1.0",
         "artifact_type": "hashed_distributional_associations",
         "source_records_analyzed": records,
+        "training_records": train_records,
+        "heldout_records": holdout_records,
+        "split_method": "every_fifth_valid_record_held_out",
         "invalid_records": invalid,
         "turns_analyzed": turns,
         "unique_tokens_observed": len(unique_tokens),
         "token_occurrences_observed": tokens_seen,
-        "within_turn_unique_pairs": len(within),
-        "cross_turn_unique_pairs": len(cross),
+        "within_turn_unique_pairs_tracked": len(within),
+        "cross_turn_unique_pairs_tracked": len(cross),
         "within_turn_unique_pairs_not_tracked": within_dropped,
         "cross_turn_unique_pairs_not_tracked": cross_dropped,
+        "within_turn_holdout_evaluation": within_evaluation,
+        "cross_turn_holdout_evaluation": cross_evaluation,
         "within_turn_retained": len(within_retained),
         "cross_turn_retained": len(cross_retained),
         "min_support": min_support,
@@ -232,13 +270,16 @@ def main() -> int:
     print("PEMBELAJARAN DISTRIBUSIONAL SELESAI")
     for key in (
         "source_records_analyzed", "invalid_records", "turns_analyzed",
-        "unique_tokens_observed", "token_occurrences_observed",
-        "within_turn_unique_pairs", "cross_turn_unique_pairs",
+        "training_records", "heldout_records", "unique_tokens_observed",
+        "token_occurrences_observed", "within_turn_unique_pairs_tracked",
+        "cross_turn_unique_pairs_tracked",
         "within_turn_unique_pairs_not_tracked",
         "cross_turn_unique_pairs_not_tracked", "within_turn_retained",
         "cross_turn_retained",
     ):
         print(f"{key}: {report[key]}")
+    print(f"within_turn_holdout_evaluation: {report['within_turn_holdout_evaluation']}")
+    print(f"cross_turn_holdout_evaluation: {report['cross_turn_holdout_evaluation']}")
     print(f"artifact_bytes: {size}")
     print(f"artifact: {args.output}")
     print("runtime_use: false")
