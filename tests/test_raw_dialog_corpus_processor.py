@@ -87,6 +87,27 @@ class RawDialogCorpusProcessorTests(unittest.TestCase):
             self.assertEqual(rows[0]["source_line"], 2)
             self.assertEqual(rows[0]["utterances"], ["tengah", "dua"])
 
+    def test_output_limit_stops_before_exceeding_byte_cap(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            source = root / "source.txt"
+            output = root / "out"
+            source.write_text("halo./hai\n" + "x" * 200 + "./y\n", encoding="utf-8")
+
+            report = process_corpus(source, output, max_data_bytes=100)
+
+            data_path = output / "dialog_pairs.jsonl"
+            report_path = output / "corpus_report.json"
+            self.assertTrue(report["output_limit_reached"])
+            self.assertLessEqual(data_path.stat().st_size, 100)
+            self.assertLessEqual(
+                data_path.stat().st_size + report_path.stat().st_size,
+                100 * 1024 * 1024,
+            )
+            rows = [json.loads(line) for line in data_path.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(rows), 1)
+            self.assertNotIn("source_text", rows[0])
+
     def test_limit_stops_after_requested_number_of_lines(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
