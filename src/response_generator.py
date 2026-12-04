@@ -95,4 +95,11 @@ def realisasikan_response_plan(response_plan, variasi=0):
         return _frame_tunggal(isi, variasi)
     if jenis == "proposisi_kontekstual":
         return _frame_tunggal(isi, variasi)
+    if jenis == "kumpulan_proposisi":
+        if not isinstance(isi, list) or len(isi) < 2:
+            return None
+        kalimat = [_frame_tunggal(frame, variasi) for frame in isi]
+        if any(not isinstance(teks, str) or not teks.strip() for teks in kalimat):
+            return None
+        return " ".join(kalimat)
     return None
