@@ -91,3 +91,10 @@ Pemroses korpus memberi label kandidat berdasarkan tanda baca dan kata pemicu ya
 Setiap catatan menyimpan `surface_cues` dan status `heuristic_unverified`. Label tidak menyatakan bahwa pasangan itu benar-benar tanya-jawab, penolakan, atau tanggapan. Kata pemicu hanya alat penyaringan untuk pemeriksaan berikutnya; bukan daftar jawaban dan tidak masuk runtime.
 
 Pemroses juga mendukung `--start-line` agar sampel dari bagian berbeda korpus dapat dibandingkan tanpa harus memproses seluruh berkas. `--limit` membatasi banyaknya baris yang dibaca mulai dari titik tersebut.
+
+
+## Audit kualitas kandidat dialog mentah
+
+Skrip \`scripts/audit_dialog_candidates.py\` memeriksa hasil JSONL ekstraksi secara streaming. Audit menghasilkan statistik panjang ujaran, pasangan berulang (berdasarkan teks yang dinormalisasi), pasangan dengan dua giliran identik/mirip, serta penanda untuk ujaran sangat pendek/panjang atau kemungkinan fragmen.
+
+Audit ini hanya menyaring bahan untuk pemeriksaan manual. Kemiripan tidak berarti duplikasi yang salah, dan tanda fragmen tidak membuktikan bahwa ujaran tidak lengkap. Laporan agregat tidak menyalin teks dialog; berkas penanda hanya menyimpan nomor baris, alasan peninjauan, jumlah kata, dan skor kemiripan. Sumber tidak diubah dan seluruh keluaran tetap offline dengan \`runtime_use: false\`.
