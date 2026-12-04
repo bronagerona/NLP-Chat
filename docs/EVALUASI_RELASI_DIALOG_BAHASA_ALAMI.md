@@ -12,7 +12,7 @@ Menguji apakah parser dan Semantic Interpreter yang benar-benar dipakai Joni men
 
 ## Cakupan
 
-Delapan pasangan ujaran sintetis menguji struktur kandidat untuk menjawab, menyangkal, mengonfirmasi, mengoreksi, melanjutkan topik, ambiguitas antara menolak dan menyangkal, serta satu kontrol negatif dengan predikat yang tidak cocok. Satu probe tambahan mengenali ungkapan terima kasih sebagai tindakan sosial, tetapi sengaja mempertahankan relasinya dengan giliran sebelumnya sebagai `context_dependent`. Semua ujaran dibuat khusus untuk pengujian dan tidak disalin dari korpus sumber.
+Sebelas pasangan ujaran sintetis menguji struktur kandidat untuk menjawab, menyangkal, mengonfirmasi, mengoreksi, melanjutkan topik, ambiguitas antara menolak dan menyangkal, serta satu kontrol negatif dengan predikat yang tidak cocok. Satu probe mengenali ungkapan terima kasih sebagai tindakan sosial, tetapi mempertahankan relasinya dengan giliran sebelumnya sebagai `context_dependent`. Tiga probe klarifikasi menguji: giliran pertama yang belum lengkap (`Aku mau.`) diikuti pertanyaan yang menanyakan pelengkap yang hilang (`Kamu mau apa?`); kontrol dengan giliran pertama yang sudah lengkap; dan kontrol pertanyaan biasa yang tidak berbagi predikat. Semua ujaran dibuat khusus untuk pengujian dan tidak disalin dari korpus sumber.
 
 Evaluator menjalankan `parse_teks` dan `interpretasi_semantik` pada kedua giliran, lalu memeriksa kesesuaian slot semantik dasar seperti target pertanyaan, predikat, objek, pelaku, dan polaritas.
 
@@ -22,7 +22,8 @@ Evaluator menjalankan `parse_teks` dan `interpretasi_semantik` pada kedua gilira
 - Status `ambiguous_structure` mempertahankan dua kemungkinan fungsi yang belum dapat dipisahkan oleh struktur kalimat saja.
 - Status `rejected_structure` menolak kandidat ketika syarat struktural tidak cocok.
 - Ungkapan terima kasih dapat dikenali sebagai tindakan sosial, tetapi tidak otomatis dianggap sebagai pengakuan/acknowledgement terhadap giliran sebelumnya. Hubungan itu tetap `context_dependent`.
-- Permintaan klarifikasi dan tanggapan pragmatis umum belum memiliki probe bahasa alami yang memadai. Pertanyaan biasa tidak boleh otomatis dianggap sebagai permintaan klarifikasi; diperlukan konteks dan bukti tindak tutur.
+- Probe klarifikasi hanya memberi status `context_dependent` ketika giliran pertama berstatus semantik sebagian, pertanyaan berikutnya meminta pelengkap/objek yang hilang, dan predikatnya sama. Ini belum membuktikan maksud pembicara; relasi tetap memerlukan konteks dialog yang lebih luas.
+- Kontrol memastikan pertanyaan biasa atau giliran pertama yang sudah lengkap tidak otomatis diberi label klarifikasi; hasilnya `insufficient_evidence`.
 - Tes ini tidak mengukur kualitas kalimat jawaban dan tidak menambah dialog template.
 - Evaluator tidak dipakai oleh runtime; katalog pengetahuan tetap belum tervalidasi empiris dan tidak boleh diintegrasikan hanya berdasarkan hasil ini.
 
