@@ -38,6 +38,7 @@ def _frame(text: str, kamus: dict, records: dict) -> dict[str, Any]:
         "object": obj.get("lemma", []),
         "polarity": predicate.get("polaritas", "positive"),
         "social_function": meaning.get("fungsi_sosial"),
+        "predicate_category": predicate.get("kategori"),
     }
 
 
@@ -58,13 +59,19 @@ def _probe(kind: str, first: dict, second: dict) -> str:
     same_predicate = bool(p1.intersection(p2))
     same_object = bool(o1.intersection(o2))
     if kind == "social_response":
-        if (
-            first["parse_status"] == "cocok"
-            and second["meaning_type"] == "tindakan_sosial"
-            and second["social_function"] == "ungkapan_terima_kasih"
-        ):
+        if second["meaning_type"] != "tindakan_sosial" or second["social_function"] != "ungkapan_terima_kasih":
+            return "rejected_structure"
+        if first["parse_status"] != "cocok":
+            return "insufficient_evidence"
+        if "bantu" in first["predicate"]:
             return "context_dependent"
-        return "rejected_structure"
+        return "insufficient_evidence"
+    if kind == "acknowledging":
+        if first["parse_status"] != "cocok" or second["parse_status"] != "cocok":
+            return "insufficient_evidence"
+        if "jelas" in first["predicate"] and "paham" in second["predicate"]:
+            return "context_dependent"
+        return "insufficient_evidence"
     if kind == "answering":
         if first["meaning_type"] == "pertanyaan" and first["question_target"] == "objek" and same_predicate and o2:
             return "candidate_structure"
@@ -129,7 +136,8 @@ def evaluate(cases_doc: dict[str, Any]) -> dict[str, Any]:
             "Structural compatibility is not confirmation of a discourse relation or speaker intention.",
             "Parser and semantic-interpreter success does not itself prove the Answer Tool can classify the relation.",
             "The current probe suite covers six structural relation families, context-dependent social and clarification probes, and controls; it does not cover all nine catalog relations.",
-            "A social act such as thanks can be structurally identified, but its relation to the previous turn remains context-dependent.",
+            "A thank-you is treated as context-dependent only when the prior parsed predicate contains the help cue bantu; unrelated prior statements remain insufficient evidence.",
+            "Acknowledgement is probed narrowly through an explanation cue (jelas) followed by an understanding cue (paham); this is not a general pragmatic classifier.",
             "A clarification probe remains context-dependent only when the first turn is semantically partial and the second asks for a missing complement under the same predicate; ordinary questions are not automatically labeled as clarification.",
             "This evaluator is offline and is not imported by runtime chatbot modules.",
         ],
