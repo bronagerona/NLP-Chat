@@ -107,4 +107,4 @@ Jalur jawaban positif kini dapat menghasilkan satu Response Plan berisi beberapa
 
 ### Evaluasi relevansi fakta kontekstual
 
-Pemeriksaan relevansi sekarang membedakan kesamaan kata dari kesamaan peran semantik. Fakta dapat dikaitkan melalui predikat, objek, pelengkap yang cocok pada perannya, atau relasi modal pelengkap-ke-predikat; keterangan harus cocok jenis dan nilainya. Pengujian regresi memastikan fakta yang cocok pada objek/pelengkap tetap dapat digunakan dan kemiripan kata lintas peran tidak otomatis dianggap relevan.
+Pemeriksaan relevansi sekarang membedakan kesamaan kata dari kesamaan peran semantik. Fakta dapat dikaitkan melalui predikat yang sama, unsur konten objek/pelengkap yang berpadanan, atau relasi modal pelengkap-ke-predikat; keterangan harus cocok jenis dan nilainya. Pengujian regresi memastikan fakta yang cocok pada objek/pelengkap tetap dapat digunakan dan kemiripan kata lintas peran tidak otomatis dianggap relevan.
