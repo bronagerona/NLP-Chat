@@ -374,7 +374,7 @@ class TestDialogManager(unittest.TestCase):
         self.assertEqual(konteks["riwayat"][-1]["giliran"], 12)
         self.assertEqual(
             set(konteks["riwayat"][-1]),
-            {"giliran", "teks", "intent", "status_semantik", "speaker_id", "addressee_id"},
+            {"giliran", "teks", "intent", "status_semantik", "speaker_id", "addressee_id", "frame_relasi"},
         )
 
     def test_input_tidak_valid(self):
