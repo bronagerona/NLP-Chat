@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 from typing import Callable, TextIO
 
@@ -255,6 +256,13 @@ def main() -> int:
         parser.error(f"File kandidat tidak ditemukan: {args.source}")
     if args.min_support < 1:
         parser.error("--min-support harus minimal 1.")
+
+    # Saat file dijalankan sebagai `python scripts/...py`, Python hanya
+    # menaruh direktori scripts/ di sys.path. Tambahkan root repo agar
+    # modul proyek (main.py dan src/) dapat diimpor secara konsisten.
+    repo_root = Path(__file__).resolve().parents[1]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
 
     from main import muat_record_kamus, proyeksi_kamus
 
