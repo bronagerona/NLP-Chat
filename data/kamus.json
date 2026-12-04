@@ -9074,6 +9074,10 @@
         "sekitarnya": {
           "pos": "adverbia",
           "pola": "-nya"
+        },
+        "sekitarmu": {
+          "pos": "nomina",
+          "pola": "-mu"
         }
       }
     },
