@@ -13,6 +13,8 @@ from src.persona import (
     PERSONA_JONI,
     fakta_batasan_fisik_joni,
     fakta_batasan_selera_makanan_joni,
+    fakta_status_operasional_joni,
+    fakta_nama_joni,
 )
 from src.semantic_interpreter import interpretasi_semantik
 
@@ -128,6 +130,12 @@ class Chatbot:
             fakta_persona_bawaan = fakta_batasan_selera_makanan_joni(
                 predikat_saat_ini, objek_saat_ini, self.record_kamus
             )
+        if fakta_persona_bawaan is None and pertanyaan_kepada_joni:
+            jenis_khusus = hasil_parser.get("jenis_kalimat")
+            if jenis_khusus == "pertanyaan_kabar":
+                fakta_persona_bawaan = fakta_status_operasional_joni()
+            elif jenis_khusus == "pertanyaan_identitas":
+                fakta_persona_bawaan = fakta_nama_joni()
         if fakta_persona_bawaan is not None:
             if fakta_karakter is None:
                 fakta_karakter_efektif = [fakta_persona_bawaan]
