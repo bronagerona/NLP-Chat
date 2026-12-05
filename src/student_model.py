@@ -21,8 +21,8 @@ class StudentModel:
         self.path = Path(path)
         self.dimension = dimension
         self.context_size = context_size
-        self.vocab = list(_SPECIAL)
-        self.token_to_id = {token: index for index, token in enumerate(self.vocab)}
+        self.vocab = []
+        self.token_to_id = {}
         self.embeddings = []
         self.output_weights = []
         self.bias = []
