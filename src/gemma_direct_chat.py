@@ -277,7 +277,17 @@ class GemmaDirectChat:
         encoded = payload.encode("utf-8")
         if len(encoded) > _MAX_MEMORY_BYTES:
             raise ValueError("Memori melewati batas penyimpanan 90 MiB.")
-        self.memory_path.parent.mkdir(parents=True, exist_ok=Tdef jalankan(input_fn=input, output_fn=print, chat=None):
+        self.memory_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.memory_path.with_suffix(self.memory_path.suffix + ".tmp")
+        temporary.write_bytes(encoded)
+        temporary.replace(self.memory_path)
+
+    def reset_session(self):
+        self.history.clear()
+        self.session_transcript.clear()
+
+
+def jalankan(input_fn=input, output_fn=print, chat=None):
     """CLI percakapan langsung; perintah belajar memulai pembelajaran secara eksplisit."""
     bot = chat if chat is not None else GemmaDirectChat()
     output_fn("Gemma langsung — ketik 'belajar' untuk mempelajari sesi; Ctrl+C untuk keluar.")
