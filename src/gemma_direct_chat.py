@@ -73,7 +73,7 @@ class GemmaDirectChat:
             "topics": [x for x in topics if isinstance(x, str)][-_MAX_TOPICS:],
         }
 
-    def _request(self, messages, max_tokens=256, temperature=0.7):
+    def _request(self, messages, max_tokens=256, temperature=0.7, timeout=None):
         payload = {
             "model": "local-model",
             "messages": messages,
@@ -89,7 +89,7 @@ class GemmaDirectChat:
             method="POST",
         )
         try:
-            with urlopen(request, timeout=self.timeout) as response:
+            with urlopen(request, timeout=self.timeout if timeout is None else timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
             detail = error.read().decode("utf-8", errors="replace").strip()
@@ -231,7 +231,12 @@ class GemmaDirectChat:
                 {"role": "system", "content": _LEARN_SYSTEM},
                 {"role": "user", "content": prompt},
             ]
-            raw = self._request(messages, max_tokens=256, temperature=0.0)
+            # Ekstraksi dibatasi waktunya agar sesi tidak terasa macet.
+            # Hasil bagian sebelumnya tetap tersimpan jika batas waktu tercapai.
+            raw = self._request(
+                messages, max_tokens=128, temperature=0.0,
+                timeout=min(self.timeout, 60),
+            )
             try:
                 facts, topics = self._parse_learning_result(raw)
             except ValueError:
@@ -247,7 +252,8 @@ class GemmaDirectChat:
                     {"role": "user", "content": prompt},
                 ]
                 raw = self._request(
-                    retry_messages, max_tokens=320, temperature=0.0
+                    retry_messages, max_tokens=160, temperature=0.0,
+                    timeout=min(self.timeout, 60),
                 )
                 facts, topics = self._parse_learning_result(raw)
             fact_count, topic_count = self._merge_learning(facts, topics)
@@ -308,6 +314,8 @@ def jalankan(input_fn=input, output_fn=print, chat=None):
                     f"Joni mempelajari {stats['facts']} fakta baru "
                     f"dan {stats['topics']} topik baru ({count} entri)."
                 )
+            except KeyboardInterrupt:
+                output_fn("Pembelajaran dihentikan. Hasil bagian yang sudah selesai tetap tersimpan; bagian lain belum diproses.")
             except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
                 output_fn("Pembelajaran sesi ini belum sepenuhnya tersimpan: " + str(error))
 
