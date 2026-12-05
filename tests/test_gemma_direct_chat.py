@@ -79,6 +79,9 @@ class GemmaDirectChatTests(unittest.TestCase):
             ])
             self.assertIn("Aku makan nasi", saved_text)
             self.assertEqual(bot.session_transcript, [])
+            self.assertGreater(bot.student.model.training_steps, 0)
+            self.assertTrue(bot.student_path.exists())
+            self.assertTrue(any("Student CPU diperbarui" in item for item in progress))
             self.assertTrue(any("Python memeriksa" in item for item in progress))
 
     def test_belajar_hanya_mengarsipkan_maksimal_sepuluh_baris(self):
