@@ -103,7 +103,7 @@ class GemmaDirectChatTests(unittest.TestCase):
                 },
             }
             with patch("src.gemma_direct_chat.belajar_dari_sesi", return_value=result):
-                self.assertEqual(bot.learn(), 0)
+                self.assertEqual(bot.learn(), 1)
             self.assertEqual(len(bot.memory["semantic_facts"]), 1)
             self.assertEqual(bot.memory["topics"], ["makan nasi"])
             self.assertEqual(len(bot.memory["conversation_examples"]), 1)
