@@ -35,7 +35,8 @@ _MAX_MEMORY_BYTES = 90 * 1024 * 1024
 _MAX_FACTS = 2000
 _MAX_TOPICS = 500
 _HISTORY_MESSAGES = 6          # tiga pertukaran terakhir untuk respons cepat
-_LEARN_CHUNK_MESSAGES = 6      # tiga pertukaran per permintaan ekstraksi
+_LEARN_CHUNK_MESSAGES = 4      # dua pertukaran agar prompt ekstraksi tetap kecil
+_LEARN_MESSAGE_CHARS = 320    # cegah jawaban panjang memenuhi konteks model
 
 
 class GemmaDirectChat:
@@ -213,20 +214,42 @@ class GemmaDirectChat:
             for index in range(0, len(conversation), _LEARN_CHUNK_MESSAGES)
         ]
         for number, chunk in enumerate(chunks, start=1):
+            compact_chunk = [
+                {
+                    "role": message["role"],
+                    "content": message["content"][:_LEARN_MESSAGE_CHARS],
+                }
+                for message in chunk
+            ]
             prompt = (
                 f"Bagian {number} dari {len(chunks)} percakapan. "
-                "Ambil fakta eksplisit dan topik substantif sesuai aturan.\n"
-                + json.dumps(chunk, ensure_ascii=False, separators=(",", ":"))
+                "Ambil fakta eksplisit dan topik substantif sesuai aturan. "
+                "Buat hasil sesingkat mungkin.\\n"
+                + json.dumps(compact_chunk, ensure_ascii=False, separators=(",", ":"))
             )
-            raw = self._request(
-                [
-                    {"role": "system", "content": _LEARN_SYSTEM},
+            messages = [
+                {"role": "system", "content": _LEARN_SYSTEM},
+                {"role": "user", "content": prompt},
+            ]
+            raw = self._request(messages, max_tokens=256, temperature=0.0)
+            try:
+                facts, topics = self._parse_learning_result(raw)
+            except ValueError:
+                # Ulangi hanya bagian ini jika keluaran pertama bukan JSON valid.
+                retry_messages = [
+                    {
+                        "role": "system",
+                        "content": _LEARN_SYSTEM
+                        + "\\nPENTING: keluarkan satu objek JSON lengkap saja. "
+                        "Batasi setiap fakta/topik menjadi frasa singkat. "
+                        "Jangan sertakan Markdown atau penjelasan.",
+                    },
                     {"role": "user", "content": prompt},
-                ],
-                max_tokens=384,
-                temperature=0.1,
-            )
-            facts, topics = self._parse_learning_result(raw)
+                ]
+                raw = self._request(
+                    retry_messages, max_tokens=320, temperature=0.0
+                )
+                facts, topics = self._parse_learning_result(raw)
             fact_count, topic_count = self._merge_learning(facts, topics)
             self.last_learning_stats["facts"] += fact_count
             self.last_learning_stats["topics"] += topic_count
