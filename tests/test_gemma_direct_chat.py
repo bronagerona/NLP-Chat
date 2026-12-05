@@ -345,8 +345,8 @@ class GemmaDirectChatTests(unittest.TestCase):
             with patch.object(bot, "_request", return_value=json.dumps(learned)):
                 self.assertEqual(bot.learn(progress_fn=progress.append), 1)
             self.assertTrue(any("Pembelajaran dimulai" in line for line in progress))
-            self.assertTrue(any("Bagian 1/3" in line for line in progress))
-            self.assertTrue(any("Bagian 3/3 selesai" in line for line in progress))
+            self.assertTrue(any("Bagian 1/2" in line for line in progress))
+            self.assertTrue(any("Bagian 2/2 selesai" in line for line in progress))
             self.assertTrue(any("Pembelajaran selesai" in line for line in progress))
 
 
