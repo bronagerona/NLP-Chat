@@ -129,9 +129,29 @@ class GemmaDirectChatTests(unittest.TestCase):
             }
             with patch.object(bot, "_request", return_value=json.dumps(learned)) as request:
                 self.assertEqual(bot.learn(), 2)
-            self.assertEqual(request.call_count, 3)
+            self.assertEqual(request.call_count, 4)
             self.assertEqual(len(json.loads(path.read_text())["facts"]), 1)
             self.assertEqual(len(json.loads(path.read_text())["topics"]), 1)
+            self.assertEqual(bot.session_transcript, [])
+
+    def test_json_tidak_valid_dicoba_ulang_sebelum_gagal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+            )
+            bot.session_transcript = [
+                {"role": "user", "content": "Apa arti memahami orang lain?"},
+                {"role": "assistant", "content": "Memahami berarti menangkap maksud."},
+            ]
+            learned = {"facts": [], "topics": ["pemahaman orang lain"]}
+            with patch.object(
+                bot, "_request",
+                side_effect=["JSON rusak", json.dumps(learned)],
+            ) as request:
+                self.assertEqual(bot.learn(), 1)
+            self.assertEqual(request.call_count, 2)
+            self.assertEqual(bot.memory["topics"], ["pemahaman orang lain"])
             self.assertEqual(bot.session_transcript, [])
 
     def test_hasil_bagian_pertama_tetap_tersimpan_jika_bagian_kedua_gagal(self):
