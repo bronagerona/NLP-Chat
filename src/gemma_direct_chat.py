@@ -204,58 +204,50 @@ class GemmaDirectChat:
         self.memory["topics"] = self.memory["topics"][-_MAX_TOPICS:]
         return facts_added, topics_added
 
-    def learn(self):
+    def learn(self, progress_fn=None):
         """Ekstrak fakta dan topik per potongan kecil, lalu simpan bertahap."""
+        def report(message):
+            if progress_fn is not None:
+                progress_fn(message)
+
         conversation = self.session_transcript or self.history
         self.last_learning_stats = {"facts": 0, "topics": 0}
         if not conversation:
+            report("Tidak ada percakapan baru untuk dipelajari.")
             return 0
 
         def request_learning(messages, max_tokens):
-            # Pembelajaran menunggu server sampai respons selesai; tidak ada
-            # batas waktu per permintaan maupun batas waktu total.
-            return self._request(
-                messages,
-                max_tokens=max_tokens,
-                temperature=0.0,
-                timeout=None,
-            )
+            return self._request(messages, max_tokens=max_tokens, temperature=0.0, timeout=None)
 
-        chunks = [
-            conversation[index:index + _LEARN_CHUNK_MESSAGES]
-            for index in range(0, len(conversation), _LEARN_CHUNK_MESSAGES)
-        ]
+        chunks = [conversation[i:i + _LEARN_CHUNK_MESSAGES] for i in range(0, len(conversation), _LEARN_CHUNK_MESSAGES)]
+        report(f"Pembelajaran dimulai: {len(conversation) // 2} pertukaran, {len(chunks)} bagian.")
         for number, chunk in enumerate(chunks, start=1):
+            report(f"Bagian {number}/{len(chunks)}: Gemma sedang mengekstrak fakta dan topik...")
             compact_chunk = [
-                {
-                    "role": message["role"],
-                    "content": message["content"][:_LEARN_MESSAGE_CHARS],
-                }
+                {"role": message["role"], "content": message["content"][:_LEARN_MESSAGE_CHARS]}
                 for message in chunk
             ]
             prompt = (
                 f"Bagian {number} dari {len(chunks)} percakapan. "
                 "Ambil fakta eksplisit dan topik substantif sesuai aturan. "
-                "Buat hasil sesingkat mungkin.\n"
+                "Buat hasil sesingkat mungkin.\\n"
                 + json.dumps(compact_chunk, ensure_ascii=False, separators=(",", ":"))
             )
             messages = [
                 {"role": "system", "content": _LEARN_SYSTEM},
                 {"role": "user", "content": prompt},
             ]
-            # Setiap bagian langsung disimpan sebelum Joni melanjutkan bagian berikutnya.
             raw = request_learning(messages, max_tokens=128)
             try:
                 facts, topics = self._parse_learning_result(raw)
             except ValueError:
-                # Ulangi hanya bagian ini jika keluaran pertama bukan JSON valid.
+                report(f"Bagian {number}: format hasil belum valid, mencoba ulang...")
                 retry_messages = [
                     {
                         "role": "system",
                         "content": _LEARN_SYSTEM
-                        + "\nPENTING: keluarkan satu objek JSON lengkap saja. "
-                        "Batasi setiap fakta/topik menjadi frasa singkat. "
-                        "Jangan sertakan Markdown atau penjelasan.",
+                        + "\\nPENTING: keluarkan satu objek JSON lengkap saja. "
+                        "Batasi setiap fakta/topik menjadi frasa singkat. Jangan sertakan Markdown atau penjelasan.",
                     },
                     {"role": "user", "content": prompt},
                 ]
@@ -264,61 +256,62 @@ class GemmaDirectChat:
             fact_count, topic_count = self._merge_learning(facts, topics)
             self.last_learning_stats["facts"] += fact_count
             self.last_learning_stats["topics"] += topic_count
-            # Simpan setiap bagian: kegagalan bagian berikutnya tidak menghapus hasil.
             self._save_memory()
+            report(
+                f"Bagian {number}/{len(chunks)} selesai — {fact_count} fakta baru, "
+                f"{topic_count} topik baru; tersimpan."
+            )
 
         self.history.clear()
         self.session_transcript.clear()
-        return sum(self.last_learning_stats.values())
+        total = sum(self.last_learning_stats.values())
+        report(
+            "Pembelajaran selesai — "
+            f"{self.last_learning_stats['facts']} fakta baru dan "
+            f"{self.last_learning_stats['topics']} topik baru ({total} entri)."
+        )
+        return total
 
     def _save_memory(self):
         payload = json.dumps(self.memory, ensure_ascii=False, indent=2) + "\n"
         encoded = payload.encode("utf-8")
         if len(encoded) > _MAX_MEMORY_BYTES:
             raise ValueError("Memori melewati batas penyimpanan 90 MiB.")
-        self.memory_path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.memory_path.with_suffix(self.memory_path.suffix + ".tmp")
-        temporary.write_bytes(encoded)
-        temporary.replace(self.memory_path)
-
-    def reset_session(self):
-        self.history.clear()
-        self.session_transcript.clear()
-
-
-def jalankan(input_fn=input, output_fn=print, chat=None):
-    """CLI percakapan langsung; Ctrl+C mengakhiri sesi dan memulai belajar."""
+        self.memory_path.parent.mkdir(parents=True, exist_ok=Tdef jalankan(input_fn=input, output_fn=print, chat=None):
+    """CLI percakapan langsung; perintah belajar memulai pembelajaran secara eksplisit."""
     bot = chat if chat is not None else GemmaDirectChat()
-    output_fn("Gemma langsung — tekan Ctrl+C untuk mengakhiri sesi dan memulai pembelajaran Joni.")
-    try:
-        while True:
-            try:
-                text = input_fn("Kamu: ")
-            except (EOFError, KeyboardInterrupt):
-                output_fn("")
-                break
-            command = text.strip().lower()
-            if command == "reset":
-                bot.reset_session()
-                output_fn("Konteks sesi direset. Memori pembelajaran tetap disimpan.")
+    output_fn("Gemma langsung — ketik 'belajar' untuk mempelajari sesi; Ctrl+C untuk keluar.")
+    while True:
+        try:
+            text = input_fn("Kamu: ")
+        except (EOFError, KeyboardInterrupt):
+            output_fn("")
+            break
+
+        command = text.strip().lower()
+        if command == "reset":
+            bot.reset_session()
+            output_fn("Konteks sesi direset. Memori pembelajaran tetap disimpan.")
+            continue
+        if command == "belajar":
+            if not bot.session_transcript:
+                output_fn("Belum ada percakapan baru untuk dipelajari.")
                 continue
-            if not text.strip():
-                continue
             try:
-                output_fn("Gemma: " + bot.chat(text))
-            except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
-                output_fn("Gemma tidak dapat menjawab: " + str(error))
-    finally:
-        if bot.session_transcript:
-            try:
-                count = bot.learn()
-                stats = bot.last_learning_stats
-                output_fn(
-                    f"Joni mempelajari {stats['facts']} fakta baru "
-                    f"dan {stats['topics']} topik baru ({count} entri)."
-                )
+                bot.learn(progress_fn=output_fn)
             except KeyboardInterrupt:
-                output_fn("Pembelajaran dihentikan. Hasil bagian yang sudah selesai tetap tersimpan; bagian lain belum diproses.")
+                output_fn("Pembelajaran dibatalkan. Bagian yang sudah selesai tetap tersimpan; percakapan yang tersisa dipertahankan.")
+            except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
+                output_fn("Pembelajaran belum selesai: " + str(error))
+            continue
+        if not text.strip():
+            continue
+        try:
+            output_fn("Gemma: " + bot.chat(text))
+        except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
+            output_fn("Gemma tidak dapat menjawab: " + str(error))
+
+an yang sudah selesai tetap tersimpan; bagian lain belum diproses.")
             except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
                 output_fn("Pembelajaran sesi ini belum sepenuhnya tersimpan: " + str(error))
 
