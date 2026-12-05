@@ -89,7 +89,7 @@ def belajar_dari_sesi(messages, record_kamus, kamus):
         giliran_diproses += 1
         kalimat = [
             bagian.strip()
-            for bagian in re.split(r"(?<=[.!?])\\s+", teks.strip())
+            for bagian in re.split(r"(?<=[.!?])\s+", teks.strip())
             if bagian.strip()
         ]
         for bagian in kalimat:
