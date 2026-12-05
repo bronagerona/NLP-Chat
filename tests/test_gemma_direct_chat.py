@@ -186,7 +186,7 @@ class GemmaDirectChatTests(unittest.TestCase):
             self.assertEqual(len(bot.session_transcript), 7)
 
 
-    def test_permintaan_belajar_memiliki_batas_waktu_lebih_pendek(self):
+    def test_permintaan_belajar_tidak_memiliki_batas_waktu(self):
         with tempfile.TemporaryDirectory() as directory:
             bot = GemmaDirectChat(
                 endpoint="http://127.0.0.1:8080/v1/chat/completions",
@@ -202,10 +202,10 @@ class GemmaDirectChatTests(unittest.TestCase):
                 bot, "_request", return_value=json.dumps(learned)
             ) as request:
                 self.assertEqual(bot.learn(), 1)
-            self.assertEqual(request.call_args.kwargs["timeout"], 20)
+            self.assertIsNone(request.call_args.kwargs["timeout"])
             self.assertEqual(request.call_args.kwargs["max_tokens"], 128)
 
-    def test_batas_waktu_global_menghentikan_bagian_berikutnya(self):
+    def test_pembelajaran_menyelesaikan_semua_bagian_tanpa_deadline(self):
         with tempfile.TemporaryDirectory() as directory:
             bot = GemmaDirectChat(
                 endpoint="http://127.0.0.1:8080/v1/chat/completions",
@@ -213,15 +213,50 @@ class GemmaDirectChatTests(unittest.TestCase):
             )
             bot.session_transcript = [
                 {"role": "user", "content": f"Pesan {i}"}
-                for i in range(5)
+                for i in range(9)
             ]
-            with patch("src.gemma_direct_chat.time.monotonic", side_effect=[0, 61]):
-                with patch.object(bot, "_request") as request:
-                    with self.assertRaisesRegex(TimeoutError, "60 detik"):
-                        bot.learn()
-            request.assert_not_called()
-            self.assertEqual(len(bot.session_transcript), 5)
+            learned = {"facts": [], "topics": []}
+            with patch.object(
+                bot, "_request", return_value=json.dumps(learned)
+            ) as request:
+                self.assertEqual(bot.learn(), 0)
+            self.assertEqual(request.call_count, 3)
+            self.assertTrue(all(
+                call.kwargs["timeout"] is None
+                for call in request.call_args_list
+            ))
+            self.assertEqual(bot.session_transcript, [])
 
+    def test_request_default_timeout_tetap_dipakai_untuk_chat(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+                timeout=37,
+            )
+            with patch(
+                "src.gemma_direct_chat.urlopen",
+                return_value=self._response("Jawaban"),
+            ) as urlopen_mock:
+                bot._request([{"role": "user", "content": "Halo"}])
+            self.assertEqual(urlopen_mock.call_args.kwargs["timeout"], 37)
+
+    def test_request_none_berarti_tanpa_timeout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+                timeout=37,
+            )
+            with patch(
+                "src.gemma_direct_chat.urlopen",
+                return_value=self._response("Hasil"),
+            ) as urlopen_mock:
+                bot._request(
+                    [{"role": "user", "content": "Belajar"}],
+                    timeout=None,
+                )
+            self.assertIsNone(urlopen_mock.call_args.kwargs["timeout"])
 
     def test_pembelajaran_yang_dibatalkan_tidak_menghapus_transkrip(self):
         with tempfile.TemporaryDirectory() as directory:
