@@ -23,6 +23,7 @@ _MAX_MEMORY_BYTES = 90 * 1024 * 1024
 _MAX_FACTS = 2000
 _MAX_TOPICS = 500
 _HISTORY_MESSAGES = 6
+_MAX_SESSION_MESSAGES = 10
 _MAX_LEARNED_CONVERSATIONS = 2000
 _DEFAULT_TIMEOUT = object()
 
@@ -144,7 +145,7 @@ class GemmaDirectChat:
         self.history.extend(pair)
         self.session_transcript.extend(pair)
         self.history = self.history[-_HISTORY_MESSAGES:]
-        self.session_transcript = self.session_transcript[-80:]
+        self.session_transcript = self.session_transcript[-_MAX_SESSION_MESSAGES:]
         return answer
 
     def learn(self, progress_fn=None):
@@ -153,7 +154,7 @@ class GemmaDirectChat:
             if progress_fn is not None:
                 progress_fn(message)
 
-        conversation = self.session_transcript or self.history
+        conversation = (self.session_transcript or self.history)[-_MAX_SESSION_MESSAGES:]
         self.last_learning_stats = {"facts": 0, "topics": 0, "conversations": 0}
         if not conversation:
             report("Tidak ada percakapan baru untuk dipelajari.")
