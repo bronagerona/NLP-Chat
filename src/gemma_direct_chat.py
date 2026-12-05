@@ -7,6 +7,7 @@ Transkrip sesi hanya berada di memori proses dan tidak disimpan ke disk.
 import json
 import os
 from pathlib import Path
+from collections.abc import Mapping
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
@@ -41,7 +42,7 @@ class GemmaDirectChat:
         self.session_transcript = []
         self.last_neural_error = None
         self.memory = self._load_memory()
-        self.last_learning_stats = {"facts": 0, "topics": 0}
+        self.last_learning_stats = {"facts": 0, "topics": 0, "conversations": 0}
         self.chatbot = Chatbot(
             neural_endpoint=self.endpoint,
             persistent_memory=self._neural_memory(),
