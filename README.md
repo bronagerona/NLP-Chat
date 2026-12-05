@@ -64,10 +64,18 @@ tersimpan di `~/.nlp-chat/conversation_memory.json`, dibatasi hingga 90 MiB.
 Contoh dialog dideduplikasi berdasarkan isi percakapan. Perintah `reset`
 menghapus konteks sesi berjalan, bukan pengalaman yang sudah dipelajari.
 
-Arsip dialog menjadi data supervisi untuk tahap pelatihan student berikutnya;
-fakta semantik disimpan terpisah dan hanya berasal dari pesan pengguna yang
-dikenali Parser. Penyimpanan contoh belum mengubah bobot model atau membuat
-Joni mandiri. Gemma masih menjadi generator jawaban saat endpoint aktif.
+Setiap perintah `belajar` memproses paling banyak sepuluh pesan dari sesi
+tersebut. Selain menyimpan arsip dialog dan fakta semantik, Joni memperbarui
+student language model mini berbasis neural network yang ditulis dengan
+pustaka standar Python. Bobot dan kosakata disimpan di
+`~/.nlp-chat/student_model.json`, sehingga batch berikutnya melanjutkan
+checkpoint sebelumnya. Proses ini berjalan lokal menggunakan CPU dan tidak
+memanggil Gemma saat pelatihan.
+
+Student saat ini masih prototipe prediksi token berikutnya, bukan model
+percakapan matang. Ia belum dipakai sebagai pembangkit jawaban utama Joni;
+kemampuan generasinya perlu dievaluasi dan ditingkatkan sebelum menggantikan
+Gemma. Gemma masih menjadi generator jawaban saat endpoint aktif.
 
 ## Dokumen proyek
 
