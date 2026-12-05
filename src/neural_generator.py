@@ -7,8 +7,9 @@ from urllib.request import Request, urlopen
 
 
 _SYSTEM_PROMPT = """Anda adalah Joni, Jagoan Parser, teman bicara berbahasa Indonesia.
-Tanggapi pesan terbaru secara alami dan relevan, seperti percakapan sungguhan.
-Gunakan riwayat percakapan untuk memahami rujukan dan pertanyaan lanjutan.
+Nama saya Joni, Jagoan Parser. Jika ditanya siapa saya atau siapa nama saya,
+jawab berdasarkan identitas tersebut. Tanggapi pesan terbaru secara alami,
+langsung, dan relevan. Gunakan riwayat percakapan untuk memahami rujukan.
 Informasi semantik dan fakta terstruktur dari NLP-Chat adalah bukti pendukung;
 jangan mengubah dugaan menjadi fakta. Jika informasi memang belum tersedia,
 katakan dengan jujur. Jangan mengaku sebagai Google atau menyebut diri model
@@ -20,7 +21,7 @@ Jawab ringkas kecuali pengguna meminta penjelasan lebih lanjut."""
 class LocalNeuralGenerator:
     """Mengirim konteks percakapan ke llama-server tanpa dependensi tambahan."""
 
-    def __init__(self, endpoint=None, timeout=90, max_history=12):
+    def __init__(self, endpoint=None, timeout=90, max_history=4):
         self.endpoint = (
             endpoint if endpoint is not None
             else os.environ.get("JONI_NEURAL_ENDPOINT")
@@ -28,46 +29,77 @@ class LocalNeuralGenerator:
         self.timeout = timeout
         self.max_history = max_history
         self._history = []
+        self.last_error = None
+
+    @staticmethod
+    def _ringkas_entitas(value):
+        if not isinstance(value, dict):
+            return value if isinstance(value, (str, int, float, bool)) or value is None else None
+        return {
+            key: value[key]
+            for key in ("lemma", "text", "id", "type", "name", "value")
+            if key in value
+        }
 
     def _context_message(self, context):
+        """Kirim hanya konteks kecil yang relevan; jangan gandakan riwayat chat."""
         if not isinstance(context, dict):
             return ""
-        facts = context.get("available_facts", [])
+        semantic = context.get("semantic_interpretation")
+        semantic_ringkas = {}
+        if isinstance(semantic, dict):
+            semantic_ringkas["status"] = semantic.get("status")
+            semantic_ringkas["jenis_kalimat"] = semantic.get("jenis_kalimat")
+            makna = semantic.get("makna")
+            if isinstance(makna, dict):
+                semantic_ringkas["makna"] = {
+                    key: self._ringkas_entitas(makna.get(key))
+                    for key in (
+                        "jenis", "pelaku", "predikat", "objek",
+                        "modal", "pelengkap", "target_pertanyaan",
+                    )
+                    if makna.get(key) is not None
+                }
         facts_ringkas = []
+        facts = context.get("available_facts", [])
         if isinstance(facts, list):
-            for fact in facts[-20:]:
+            for fact in facts[-4:]:
                 if not isinstance(fact, dict):
                     continue
-                facts_ringkas.append({
-                    "proposition": fact.get("proposition"),
-                    "provenance": fact.get("provenance"),
-                    "certainty": fact.get("certainty"),
-                })
-        dialog = context.get("dialog_history", [])
-        dialog_ringkas = []
-        if isinstance(dialog, list):
-            for turn in dialog[-6:]:
-                if isinstance(turn, dict):
-                    dialog_ringkas.append({
-                        "text": turn.get("teks"),
-                        "speaker": turn.get("speaker_id"),
-                        "intent": turn.get("intent"),
-                    })
+                proposition = fact.get("proposition")
+                compact_fact = {}
+                if isinstance(proposition, dict):
+                    compact_fact["proposition"] = {
+                        key: self._ringkas_entitas(proposition.get(key))
+                        for key in ("subject", "predicate", "object")
+                        if proposition.get(key) is not None
+                    }
+                provenance = fact.get("provenance")
+                if isinstance(provenance, dict):
+                    compact_fact["source"] = provenance.get("source")
+                    compact_fact["turn"] = provenance.get("turn")
+                if compact_fact:
+                    facts_ringkas.append(compact_fact)
+        memory = context.get("persistent_memory")
+        memory_ringkas = {}
+        if isinstance(memory, dict):
+            memory_ringkas = {
+                "facts": memory.get("facts", [])[-3:] if isinstance(memory.get("facts"), list) else [],
+                "topics": memory.get("topics", [])[-3:] if isinstance(memory.get("topics"), list) else [],
+            }
         data = {
-            "persona": context.get("persona"),
+            "identity": "Joni, Jagoan Parser",
             "intent": context.get("intent"),
-            "semantic_interpretation": context.get("semantic_interpretation"),
+            "semantic": semantic_ringkas,
             "verified_facts": facts_ringkas,
-            "answer_tool": context.get("answer_tool"),
-            "response_plan": context.get("response_plan"),
-            "recent_dialog_turns": dialog_ringkas,
-            "persistent_memory": context.get("persistent_memory", {}),
+            "persistent_memory": memory_ringkas,
         }
-        return (
-            "Konteks terstruktur dari NLP-Chat (gunakan sebagai bukti, "
-            "bukan sebagai teks untuk disalin):\n"
-            + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-        )
+        encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        # Batas keras mencegah struktur tak terduga membengkakkan prompt.
+        if len(encoded) > 2400:
+            data.pop("persistent_memory", None)
+            encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        return "Konteks ringkas Joni (bukti, bukan teks untuk disalin):\n" + encoded
 
     def _simpan_giliran(self, user_text, assistant_text):
         self._history.extend([
@@ -78,7 +110,9 @@ class LocalNeuralGenerator:
 
     def generate(self, user_text, context=None, fallback_response=None):
         """Hasilkan jawaban; None berarti adapter nonaktif atau gagal."""
+        self.last_error = None
         if not self.endpoint:
+            self.last_error = "endpoint neural tidak dikonfigurasi"
             return None
         # llama.cpp's Gemma template accepts one system message, then
         # strictly alternating user/assistant turns. Keep the system prompt
@@ -96,7 +130,7 @@ class LocalNeuralGenerator:
             "messages": messages,
             "temperature": 0.7,
             "top_p": 0.9,
-            "max_tokens": 160,
+            "max_tokens": 96,
             "stream": False,
         }
         request = Request(
@@ -111,13 +145,16 @@ class LocalNeuralGenerator:
             content = result["choices"][0]["message"]["content"]
             if not isinstance(content, str) or not content.strip():
                 raise ValueError("Server neural mengembalikan jawaban kosong.")
-        except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
+        except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError, UnicodeError) as error:
+            self.last_error = f"{type(error).__name__}: {error}"
             self._simpan_giliran(user_text, fallback_response)
             return None
         content = content.strip()
+        self.last_error = None
         self._simpan_giliran(user_text, content)
         return content
 
     def reset(self):
         """Hapus riwayat neural saat sesi percakapan direset."""
         self._history.clear()
+        self.last_error = None
