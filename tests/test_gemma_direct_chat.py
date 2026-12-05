@@ -20,16 +20,18 @@ class GemmaDirectChatTests(unittest.TestCase):
             memory_path=Path(directory) / "memory.json",
         )
 
-    def test_chat_langsung_tidak_menggunakan_pipeline_parser(self):
+    def test_chat_menggunakan_pipeline_parser_dan_gemma(self):
         with tempfile.TemporaryDirectory() as directory:
             bot = self._bot(directory)
-            with patch.object(bot, "_request", return_value="Hai, ada cerita apa?") as request:
+            with patch.object(
+                bot.chatbot, "kirim", return_value={"respons": "Hai, ada cerita apa?"}
+            ) as pipeline:
                 answer = bot.chat("Halo")
             self.assertEqual(answer, "Hai, ada cerita apa?")
-            self.assertEqual(
-                [item["role"] for item in request.call_args.args[0]],
-                ["system", "user"],
+            pipeline.assert_called_once_with(
+                "Halo", speaker_id="pengguna", addressee_id="joni"
             )
+            self.assertEqual(bot.session_transcript[0]["content"], "Halo")
 
     def test_request_menerima_timeout_tanpa_batas(self):
         with tempfile.TemporaryDirectory() as directory:
