@@ -282,9 +282,9 @@ class GemmaDirectChat:
 
 
 def jalankan(input_fn=input, output_fn=print, chat=None):
-    """CLI percakapan langsung; pembelajaran otomatis saat sesi ditutup."""
+    """CLI percakapan langsung; Ctrl+C mengakhiri sesi dan memulai belajar."""
     bot = chat if chat is not None else GemmaDirectChat()
-    output_fn("Gemma langsung — Joni akan mempelajari hasil percakapan saat sesi berakhir.")
+    output_fn("Gemma langsung — tekan Ctrl+C untuk mengakhiri sesi dan memulai pembelajaran Joni.")
     try:
         while True:
             try:
@@ -293,8 +293,6 @@ def jalankan(input_fn=input, output_fn=print, chat=None):
                 output_fn("")
                 break
             command = text.strip().lower()
-            if command in {"keluar", "exit", "quit"}:
-                break
             if command == "reset":
                 bot.reset_session()
                 output_fn("Konteks sesi direset. Memori pembelajaran tetap disimpan.")
