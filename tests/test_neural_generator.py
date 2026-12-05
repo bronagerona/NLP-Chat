@@ -55,6 +55,9 @@ class LocalNeuralGeneratorTests(unittest.TestCase):
             ["system", "user"],
         )
         self.assertIn("verified_facts", first_payload["messages"][0]["content"])
+        self.assertIn("Joni, Jagoan Parser", first_payload["messages"][0]["content"])
+        self.assertNotIn('"answer_tool"', first_payload["messages"][0]["content"])
+        self.assertNotIn('"response_plan"', first_payload["messages"][0]["content"])
         self.assertEqual(
             [message["role"] for message in second_payload["messages"]],
             ["system", "user", "assistant", "user"],
@@ -71,6 +74,7 @@ class LocalNeuralGeneratorTests(unittest.TestCase):
             self.assertIsNone(
                 generator.generate("Halo", fallback_response="Halo.")
             )
+            self.assertIn("URLError", generator.last_error)
             self.assertEqual(
                 generator.generate("Apa kabar?"),
                 "Halo kembali.",
