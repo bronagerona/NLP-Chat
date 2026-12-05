@@ -16,15 +16,20 @@ memori Joni bila membantu, tetapi jangan mengarang fakta. Jangan menyebut
 dirimu Joni. Jangan gunakan dialog template atau mengulang pesan pengguna.
 Jawab ringkas secara wajar."""
 
-_LEARN_SYSTEM = """Ekstrak pengetahuan jangka panjang dari potongan percakapan ini.
-Keluarkan hanya JSON valid:
+_LEARN_SYSTEM = """Pelajari informasi yang berguna untuk percakapan Joni berikutnya.
+Keluarkan hanya JSON valid dengan bentuk:
 {"facts":[{"content":"...","category":"...","source":"user|assistant|accepted","confidence":"high|medium"}],"topics":["..."]}
-Ambil pernyataan pengguna tentang preferensi, tujuan, keputusan, fakta proyek,
-dan konteks yang berguna lagi. Prioritaskan pernyataan eksplisit pengguna.
-Pernyataan asisten hanya boleh disimpan bila pengguna jelas menyetujuinya.
-Jangan mengarang atau menyimpulkan fakta pribadi. Abaikan basa-basi, dugaan,
-dan informasi sementara. Gabungkan duplikasi dalam potongan ini.
-Jangan menyalin dialog atau membuat ringkasan transkrip. JSON saja."""
+Fakta: simpan pernyataan eksplisit pengguna tentang preferensi, tujuan,
+keputusan, fakta proyek, atau konteks pribadi yang berguna lagi. Pernyataan
+asisten hanya boleh disimpan sebagai fakta jika pengguna jelas menyetujuinya.
+Jangan mengarang atau menyimpulkan fakta pribadi.
+Topik: simpan tema atau konsep substantif yang benar-benar dibahas dan berguna
+untuk menyambung percakapan, termasuk pertanyaan pengguna yang belum terjawab.
+Topik bukan kalimat dialog, bukan jawaban template, dan bukan tebakan minat
+pribadi. Gunakan label singkat, misalnya "pemahaman dalam percakapan".
+Abaikan sapaan, instruksi tes, teks yang hanya ditempel ulang, dan basa-basi.
+Hindari duplikasi. Jika tidak ada fakta atau topik yang layak, gunakan array
+kosong. JSON saja."""
 
 _MAX_MEMORY_BYTES = 90 * 1024 * 1024
 _MAX_FACTS = 2000
@@ -47,6 +52,7 @@ class GemmaDirectChat:
         self.history = []
         self.session_transcript = []
         self.memory = self._load_memory()
+        self.last_learning_stats = {"facts": 0, "topics": 0}
 
     def _load_memory(self):
         try:
@@ -153,7 +159,7 @@ class GemmaDirectChat:
             str(item.get("content", "")).casefold()
             for item in self.memory["facts"] if isinstance(item, dict)
         }
-        added = 0
+        facts_added = 0
         for item in facts:
             if not isinstance(item, dict):
                 continue
@@ -179,27 +185,29 @@ class GemmaDirectChat:
                 "confidence": confidence,
             })
             known.add(key)
-            added += 1
+            facts_added += 1
 
         known_topics = {topic.casefold() for topic in self.memory["topics"]}
+        topics_added = 0
         for topic in topics:
             if isinstance(topic, str) and topic.strip():
                 topic = topic.strip()[:160]
                 if topic.casefold() not in known_topics:
                     self.memory["topics"].append(topic)
                     known_topics.add(topic.casefold())
+                    topics_added += 1
 
         self.memory["facts"] = self.memory["facts"][-_MAX_FACTS:]
         self.memory["topics"] = self.memory["topics"][-_MAX_TOPICS:]
-        return added
+        return facts_added, topics_added
 
     def learn(self):
-        """Ekstrak per potongan kecil dan simpan bertahap agar tidak hilang."""
+        """Ekstrak fakta dan topik per potongan kecil, lalu simpan bertahap."""
         conversation = self.session_transcript or self.history
+        self.last_learning_stats = {"facts": 0, "topics": 0}
         if not conversation:
             return 0
 
-        added_total = 0
         chunks = [
             conversation[index:index + _LEARN_CHUNK_MESSAGES]
             for index in range(0, len(conversation), _LEARN_CHUNK_MESSAGES)
@@ -207,7 +215,7 @@ class GemmaDirectChat:
         for number, chunk in enumerate(chunks, start=1):
             prompt = (
                 f"Bagian {number} dari {len(chunks)} percakapan. "
-                "Ekstrak hanya pengetahuan yang memenuhi aturan.\n"
+                "Ambil fakta eksplisit dan topik substantif sesuai aturan.\n"
                 + json.dumps(chunk, ensure_ascii=False, separators=(",", ":"))
             )
             raw = self._request(
@@ -219,13 +227,15 @@ class GemmaDirectChat:
                 temperature=0.1,
             )
             facts, topics = self._parse_learning_result(raw)
-            added_total += self._merge_learning(facts, topics)
+            fact_count, topic_count = self._merge_learning(facts, topics)
+            self.last_learning_stats["facts"] += fact_count
+            self.last_learning_stats["topics"] += topic_count
             # Simpan setiap bagian: kegagalan bagian berikutnya tidak menghapus hasil.
             self._save_memory()
 
         self.history.clear()
         self.session_transcript.clear()
-        return added_total
+        return sum(self.last_learning_stats.values())
 
     def _save_memory(self):
         payload = json.dumps(self.memory, ensure_ascii=False, indent=2) + "\n"
@@ -270,7 +280,11 @@ def jalankan(input_fn=input, output_fn=print, chat=None):
         if bot.session_transcript:
             try:
                 count = bot.learn()
-                output_fn(f"Joni mempelajari {count} pengetahuan baru.")
+                stats = bot.last_learning_stats
+                output_fn(
+                    f"Joni mempelajari {stats['facts']} fakta baru "
+                    f"dan {stats['topics']} topik baru ({count} entri)."
+                )
             except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
                 output_fn("Pembelajaran sesi ini belum sepenuhnya tersimpan: " + str(error))
 
