@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 from src.python_session_learner import belajar_dari_sesi
+from src.chatbot import Chatbot
 
 _SYSTEM = """Kamu adalah Gemma, teman bicara berbahasa Indonesia.
 Jawab pesan pengguna secara langsung, alami, dan relevan. Gunakan konteks
@@ -40,6 +41,10 @@ class GemmaDirectChat:
         self.session_transcript = []
         self.memory = self._load_memory()
         self.last_learning_stats = {"facts": 0, "topics": 0}
+        self.chatbot = Chatbot(
+            neural_endpoint=self.endpoint,
+            persistent_memory=self._neural_memory(),
+        )
 
     def _load_memory(self):
         try:
@@ -106,13 +111,22 @@ class GemmaDirectChat:
             + json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
         )
 
+    def _neural_memory(self):
+        return {
+            "facts": self.memory["facts"][-12:],
+            "semantic_facts": self.memory["semantic_facts"][-24:],
+            "topics": self.memory["topics"][-20:],
+        }
+
     def chat(self, text):
         if not isinstance(text, str) or not text.strip():
             raise ValueError("Pesan tidak boleh kosong.")
-        messages = [{"role": "system", "content": _SYSTEM + self._memory_context()}]
-        messages.extend(self.history)
-        messages.append({"role": "user", "content": text})
-        answer = self._request(messages, max_tokens=192)
+        result = self.chatbot.kirim(
+            text, speaker_id="pengguna", addressee_id="joni"
+        )
+        answer = result.get("respons")
+        if not isinstance(answer, str) or not answer.strip():
+            raise ValueError("Pipeline Joni tidak menghasilkan jawaban.")
         pair = [
             {"role": "user", "content": text},
             {"role": "assistant", "content": answer},
@@ -180,6 +194,8 @@ class GemmaDirectChat:
         )
         self.history.clear()
         self.session_transcript.clear()
+        self.chatbot.persistent_memory = self._neural_memory()
+        self.chatbot.reset()
         return facts_added + topics_added
 
     def _save_memory(self):
@@ -195,6 +211,8 @@ class GemmaDirectChat:
     def reset_session(self):
         self.history.clear()
         self.session_transcript.clear()
+        self.chatbot.persistent_memory = self._neural_memory()
+        self.chatbot.reset()
 
 
 def jalankan(input_fn=input, output_fn=print, chat=None):

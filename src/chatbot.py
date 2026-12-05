@@ -29,7 +29,7 @@ def _pecah_kalimat(teks):
 class Chatbot:
     """Satu sesi chatbot; antarmuka terminal berada di modul terpisah."""
 
-    def __init__(self, kamus=None, speaker_id="pengguna", neural_endpoint=None):
+    def __init__(self, kamus=None, speaker_id="pengguna", neural_endpoint=None, persistent_memory=None):
         if not isinstance(speaker_id, str) or not speaker_id.strip():
             raise ValueError("Identitas pembicara harus berupa string non-kosong.")
         self.record_kamus = muat_record_kamus()
@@ -38,6 +38,7 @@ class Chatbot:
         self.persona = deepcopy(PERSONA_JONI)
         self.konteks = konteks_baru()
         self.neural_generator = LocalNeuralGenerator(endpoint=neural_endpoint)
+        self.persistent_memory = deepcopy(persistent_memory) if isinstance(persistent_memory, dict) else {}
 
     def kirim(
         self, teks, variasi_realisasi=0, speaker_id=None, addressee_id=None,
@@ -190,6 +191,7 @@ class Chatbot:
             "answer_tool": hasil_respons.get("jawaban"),
             "response_plan": hasil_respons.get("response_plan"),
             "dialog_history": self.konteks.get("riwayat", []),
+            "persistent_memory": deepcopy(self.persistent_memory),
         }
         respons_neural = self.neural_generator.generate(
             teks,
