@@ -8,6 +8,7 @@ from __future__ import annotations
 from copy import deepcopy
 import hashlib
 import json
+import re
 from collections.abc import Mapping
 
 from src.dialog_manager import konteks_baru, kelola_dialog
@@ -28,14 +29,18 @@ def _lemmas(peran):
 def _topik(makna):
     """Bangun label topik dari unsur semantik yang benar-benar dikenali."""
     if not isinstance(makna, Mapping):
-        return None
+        return []
+    if makna.get("jenis") == "hubungan_antarklausa":
+        hasil = []
+        for klausa in makna.get("hubungan", []):
+            if isinstance(klausa, Mapping):
+                hasil.extend(_topik(klausa.get("makna")))
+        return hasil
     predikat = _lemmas(makna.get("predikat"))
     objek = _lemmas(makna.get("objek"))
     pelengkap = _lemmas(makna.get("pelengkap"))
     istilah = predikat + objek + pelengkap
-    if not istilah:
-        return None
-    return " ".join(istilah)[:160]
+    return [" ".join(istilah)[:160]] if istilah else []
 
 
 def _identitas_fakta(fakta):
@@ -82,37 +87,40 @@ def belajar_dari_sesi(messages, record_kamus, kamus):
             continue
 
         giliran_diproses += 1
-        hasil_parser = parse_teks(teks, kamus)
-        hasil_semantik = interpretasi_semantik(hasil_parser, record_kamus)
-        if hasil_semantik.get("status") in {"lengkap", "sebagian"}:
-            pesan_dikenali += 1
-        makna = hasil_semantik.get("makna")
-        label_topik = _topik(makna)
-        if label_topik and label_topik.casefold() not in {
-            item.casefold() for item in topik
-        }:
-            topik.append(label_topik)
+        kalimat = [
+            bagian.strip()
+            for bagian in re.split(r"(?<=[.!?])\\s+", teks.strip())
+            if bagian.strip()
+        ]
+        for bagian in kalimat:
+            hasil_parser = parse_teks(bagian, kamus)
+            hasil_semantik = interpretasi_semantik(hasil_parser, record_kamus)
+            if hasil_semantik.get("status") in {"lengkap", "sebagian"}:
+                pesan_dikenali += 1
+            for label_topik in _topik(hasil_semantik.get("makna")):
+                if label_topik.casefold() not in {item.casefold() for item in topik}:
+                    topik.append(label_topik)
 
-        hasil_dialog = kelola_dialog(
-            konteks,
-            teks,
-            hasil_semantik,
-            intent=None,
-            speaker_id="pengguna",
-            addressee_id="joni",
-            parser_status=hasil_parser.get("status"),
-        )
-        konteks = hasil_dialog["konteks"]
-        nomor = hasil_dialog["giliran"]
-        for item in konteks.get("fakta", []):
-            provenance = item.get("provenance")
-            if (
-                isinstance(provenance, Mapping)
-                and provenance.get("turn") == nomor
-                and provenance.get("speaker_id") == "pengguna"
-            ):
-                aman = _fakta_tanpa_transkrip(item)
-                fakta[aman["fact_id"]] = aman
+            hasil_dialog = kelola_dialog(
+                konteks,
+                bagian,
+                hasil_semantik,
+                intent=None,
+                speaker_id="pengguna",
+                addressee_id="joni",
+                parser_status=hasil_parser.get("status"),
+            )
+            konteks = hasil_dialog["konteks"]
+            nomor = hasil_dialog["giliran"]
+            for item in konteks.get("fakta", []):
+                provenance = item.get("provenance")
+                if (
+                    isinstance(provenance, Mapping)
+                    and provenance.get("turn") == nomor
+                    and provenance.get("speaker_id") == "pengguna"
+                ):
+                    aman = _fakta_tanpa_transkrip(item)
+                    fakta[aman["fact_id"]] = aman
 
     return {
         "facts": list(fakta.values()),
