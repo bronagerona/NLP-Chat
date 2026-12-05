@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from io import BytesIO
 
-from src.gemma_direct_chat import GemmaDirectChat
+from src.gemma_direct_chat import GemmaDirectChat, jalankan
 
 
 class GemmaDirectChatTests(unittest.TestCase):
@@ -220,6 +220,42 @@ class GemmaDirectChatTests(unittest.TestCase):
                 with self.assertRaises(KeyboardInterrupt):
                     bot.learn()
             self.assertEqual(bot.session_transcript, original)
+
+
+    def test_ctrl_c_mengakhiri_sesi_dan_memulai_pembelajaran(self):
+        class FakeChat:
+            def __init__(self):
+                self.session_transcript = [{"role": "user", "content": "Halo"}]
+                self.last_learning_stats = {"facts": 1, "topics": 1}
+                self.learn_called = False
+                self.messages = []
+
+            def chat(self, message):
+                self.messages.append(message)
+                return "Aku mendengarkan."
+
+            def learn(self):
+                self.learn_called = True
+                self.session_transcript.clear()
+                return 2
+
+        bot = FakeChat()
+        prompts = iter(["keluar"])
+
+        def input_fn(_prompt):
+            try:
+                return next(prompts)
+            except StopIteration:
+                raise KeyboardInterrupt
+
+        output = []
+        jalankan(input_fn=input_fn, output_fn=output.append, chat=bot)
+
+        # Kata "keluar" bukan lagi perintah berhenti; Ctrl+C yang menutup sesi.
+        self.assertEqual(bot.messages, ["keluar"])
+        self.assertTrue(bot.learn_called)
+        self.assertTrue(any("Ctrl+C" in line for line in output))
+        self.assertTrue(any("1 fakta baru" in line for line in output))
 
 
 if __name__ == "__main__":
