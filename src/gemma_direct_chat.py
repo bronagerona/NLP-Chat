@@ -220,7 +220,7 @@ class GemmaDirectChat:
 def jalankan(input_fn=input, output_fn=print, chat=None):
     """CLI percakapan langsung; belajar dipicu eksplisit oleh pengguna."""
     bot = chat if chat is not None else GemmaDirectChat()
-    output_fn("Gemma langsung — ketik 'belajar' untuk belajar dengan Parser; Ctrl+C untuk keluar.")
+    output_fn("Joni — ketik 'belajar' untuk belajar dengan Parser; Ctrl+C untuk keluar.")
     while True:
         try:
             text = input_fn("Kamu: ")
@@ -251,7 +251,7 @@ def jalankan(input_fn=input, output_fn=print, chat=None):
             if getattr(bot, "last_neural_error", None):
                 output_fn("Catatan: Gemma gagal — " + bot.last_neural_error)
                 output_fn("Joni memakai fallback Answer Tool.")
-            output_fn("Gemma: " + answer)
+            output_fn("Joni: " + answer)
         except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
             output_fn("Gemma tidak dapat menjawab: " + str(error))
 
