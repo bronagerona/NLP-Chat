@@ -311,10 +311,6 @@ class GemmaDirectChat:
         except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
             output_fn("Gemma tidak dapat menjawab: " + str(error))
 
-an yang sudah selesai tetap tersimpan; bagian lain belum diproses.")
-            except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
-                output_fn("Pembelajaran sesi ini belum sepenuhnya tersimpan: " + str(error))
-
 
 if __name__ == "__main__":
     jalankan()
