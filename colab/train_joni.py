@@ -172,8 +172,8 @@ def generate_teacher_data(source: Path, output: Path, limit: int, minimum: int):
     return written
 
 def expand_training_turns(data_path: Path):
-    """Turn each assistant message into a context -> next-response training item."""
-    examples = []
+    """Group context -> response examples by conversation to prevent split leakage."""
+    conversations = []
     with data_path.open("r", encoding="utf-8") as stream:
         for line in stream:
             if not line.strip():
@@ -185,15 +185,29 @@ def expand_training_turns(data_path: Path):
             messages = row.get("messages") if isinstance(row, dict) else None
             if not isinstance(messages, list) or len(messages) < 4:
                 continue
+            turns = []
+            valid = True
             for index in range(1, len(messages), 2):
                 history = messages[:index]
                 target = messages[index]
                 if (
-                    target.get("role") == "assistant"
-                    and all(item.get("role") in ("user", "assistant") for item in history)
+                    not isinstance(target, dict)
+                    or target.get("role") != "assistant"
+                    or not isinstance(target.get("content"), str)
+                    or not target["content"].strip()
+                    or not all(
+                        isinstance(item, dict)
+                        and item.get("role") in ("user", "assistant")
+                        and isinstance(item.get("content"), str)
+                        for item in history
+                    )
                 ):
-                    examples.append({"history": history, "answer": target.get("content", "")})
-    return examples
+                    valid = False
+                    break
+                turns.append({"history": history, "answer": target["content"]})
+            if valid and turns:
+                conversations.append(turns)
+    return conversations
 
 def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int, seed: int):
     import torch
@@ -208,14 +222,17 @@ def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int, 
             "Training QLoRA murid 0.5B memerlukan GPU CUDA. "
             "CPU dapat memvalidasi/menyiapkan data, tetapi bukan jalur training praktis."
         )
-    rows = expand_training_turns(data_path)
-    if len(rows) < 200:
+    conversations = expand_training_turns(data_path)
+    total_turns = sum(len(group) for group in conversations)
+    if total_turns < 200 or len(conversations) < 100:
         raise RuntimeError(
-            f"Contoh giliran supervisi terlalu sedikit: {len(rows)}; minimal 200."
+            f"Data supervisi terlalu sedikit: {len(conversations)} percakapan/"
+            f"{total_turns} giliran; minimal 100 percakapan dan 200 giliran."
         )
-    random.Random(seed).shuffle(rows)
-    split = max(1, int(len(rows) * 0.95))
-    train_rows, eval_rows = rows[:split], rows[split:]
+    random.Random(seed).shuffle(conversations)
+    split = max(1, int(len(conversations) * 0.95))
+    train_rows = [turn for group in conversations[:split] for turn in group]
+    eval_rows = [turn for group in conversations[split:] for turn in group]
     tokenizer = AutoTokenizer.from_pretrained(STUDENT)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
