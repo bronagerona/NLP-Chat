@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline Gemma-teacher -> compact Joni-student training for Google Colab.
 
-The raw corpus is streamed and never copied. Teacher outputs are capped at 90 MiB.
+The raw corpus is streamed and never copied. Teacher outputs are capped at 300 MiB.
 This script does not modify the NLP-Chat runtime.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 
 TEACHER = "google/gemma-3-1b-it"
 STUDENT = "Qwen/Qwen2.5-0.5B-Instruct"
-MAX_OUTPUT_BYTES = 90 * 1024 * 1024
+MAX_OUTPUT_BYTES = 300 * 1024 * 1024
 MAX_SOURCE_CHARS = 1800
 MAX_NEW_TOKENS = 520
 
@@ -160,7 +160,7 @@ def generate_teacher_data(source: Path, output: Path, limit: int, minimum: int):
             row = json.dumps({"messages": conversation}, ensure_ascii=False) + "\n"
             encoded_size = len(row.encode("utf-8"))
             if bytes_written + encoded_size > MAX_OUTPUT_BYTES:
-                print("Batas 90 MiB tercapai; proses dihentikan aman.")
+                print("Batas 300 MiB tercapai; proses dihentikan aman.")
                 break
             dst.write(row)
             dst.flush()
