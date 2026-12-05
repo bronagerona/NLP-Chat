@@ -48,7 +48,7 @@ dengan Gemma benar-benar tidak aktif.
   memerlukan GPU CUDA dengan dukungan bitsandbytes. CPU-only dapat dipakai untuk
   persiapan/validasi data, tetapi bukan jalur realistis untuk melatih model
   0.5B dalam waktu Colab biasa.
-- Output supervisi dibatasi 90 MiB. Skrip berhenti sebelum melewati batas.
+- Output supervisi dibatasi 300 MiB. Skrip berhenti sebelum melewati batas. Batas ini berlaku untuk data supervisi JSONL di direktori kerja Colab/Drive, bukan kuota GitHub; korpus mentah dan hasil training tidak dimasukkan ke repository.
 - Korpus sumber tidak disalin, tidak diubah, dan tidak dimasukkan ke GitHub.
 - Contoh yang dihasilkan guru adalah data pelatihan, bukan dialog template runtime.
   Joni tetap harus menghasilkan respons secara dinamis.
