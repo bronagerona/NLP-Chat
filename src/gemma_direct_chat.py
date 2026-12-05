@@ -1,8 +1,7 @@
-"""Percakapan langsung dengan Gemma dan pembelajaran sesi oleh Python.
+"""Percakapan Gemma dan pengarsipan pengalaman dialog untuk pembelajaran Joni.
 
-Gemma hanya menghasilkan balasan percakapan. Perintah belajar memakai Parser,
-Semantic Interpreter, dan Dialog Manager lokal; tidak memanggil Gemma.
-Transkrip sesi hanya berada di memori proses dan tidak disimpan ke disk.
+Perintah belajar mengarsipkan dialog lengkap sebagai data supervisi dan
+mengekstrak fakta pengguna melalui Parser lokal. Arsip bukan model terlatih.
 """
 import json
 import os
@@ -141,7 +140,7 @@ class GemmaDirectChat:
         return answer
 
     def learn(self, progress_fn=None):
-        """Pelajari klaim pengguna memakai Parser lokal tanpa meminta Gemma."""
+        """Arsipkan dialog lengkap dan ekstrak klaim pengguna melalui Parser lokal."""
         def report(message):
             if progress_fn is not None:
                 progress_fn(message)
@@ -221,7 +220,7 @@ class GemmaDirectChat:
 def jalankan(input_fn=input, output_fn=print, chat=None):
     """CLI percakapan langsung; belajar dipicu eksplisit oleh pengguna."""
     bot = chat if chat is not None else GemmaDirectChat()
-    output_fn("Joni — ketik 'belajar' untuk belajar dengan Parser; Ctrl+C untuk keluar.")
+    output_fn("Joni — ketik 'belajar' untuk menyimpan pengalaman percakapan; Ctrl+C untuk keluar.")
     while True:
         try:
             text = input_fn("Kamu: ")
