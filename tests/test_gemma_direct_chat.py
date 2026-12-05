@@ -66,13 +66,18 @@ class GemmaDirectChatTests(unittest.TestCase):
             progress = []
             with patch("src.gemma_direct_chat.belajar_dari_sesi", return_value=result), \
                  patch.object(bot, "_request", side_effect=AssertionError("Gemma tidak boleh dipanggil")):
-                self.assertEqual(bot.learn(progress.append), 2)
+                self.assertEqual(bot.learn(progress.append), 3)
 
             saved_text = bot.memory_path.read_text(encoding="utf-8")
             saved = json.loads(saved_text)
             self.assertEqual(saved["semantic_facts"], [fact])
             self.assertEqual(saved["topics"], ["makan nasi"])
-            self.assertNotIn("Aku makan nasi", saved_text)
+            self.assertEqual(len(saved["conversation_examples"]), 1)
+            self.assertEqual(saved["conversation_examples"][0]["messages"], [
+                {"role": "user", "content": "Aku makan nasi."},
+                {"role": "assistant", "content": "Baik."},
+            ])
+            self.assertIn("Aku makan nasi", saved_text)
             self.assertEqual(bot.session_transcript, [])
             self.assertTrue(any("Python memeriksa" in item for item in progress))
 
@@ -101,6 +106,7 @@ class GemmaDirectChatTests(unittest.TestCase):
                 self.assertEqual(bot.learn(), 0)
             self.assertEqual(len(bot.memory["semantic_facts"]), 1)
             self.assertEqual(bot.memory["topics"], ["makan nasi"])
+            self.assertEqual(len(bot.memory["conversation_examples"]), 1)
 
     def test_memori_lama_dipertahankan_saat_migrasi(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -117,6 +123,7 @@ class GemmaDirectChatTests(unittest.TestCase):
             self.assertEqual(bot.memory["facts"], [{"content": "Fakta lama"}])
             self.assertEqual(bot.memory["topics"], ["topik lama"])
             self.assertEqual(bot.memory["semantic_facts"], [])
+            self.assertEqual(bot.memory["conversation_examples"], [])
 
     def test_ctrl_c_keluar_tanpa_memulai_pembelajaran(self):
         class FakeChat:
