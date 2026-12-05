@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from io import BytesIO
 
-from src.gemma_direct_chat import GemmaDirectChat
+from src.gemma_direct_chat import GemmaDirectChat, jalankan
 
 
 class GemmaDirectChatTests(unittest.TestCase):
@@ -184,6 +184,78 @@ class GemmaDirectChatTests(unittest.TestCase):
             self.assertEqual(len(saved["facts"]), 1)
             self.assertEqual(saved["topics"], ["percakapan alami"])
             self.assertEqual(len(bot.session_transcript), 7)
+
+
+    def test_permintaan_belajar_memiliki_batas_waktu_lebih_pendek(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+                timeout=120,
+            )
+            bot.session_transcript = [
+                {"role": "user", "content": "Apa makna memahami?"},
+                {"role": "assistant", "content": "Memahami berarti menangkap maksud."},
+            ]
+            learned = {"facts": [], "topics": ["pemahaman makna"]}
+            with patch.object(
+                bot, "_request", return_value=json.dumps(learned)
+            ) as request:
+                self.assertEqual(bot.learn(), 1)
+            self.assertEqual(request.call_args.kwargs["timeout"], 60)
+            self.assertEqual(request.call_args.kwargs["max_tokens"], 128)
+
+    def test_pembelajaran_yang_dibatalkan_tidak_menghapus_transkrip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+            )
+            original = [
+                {"role": "user", "content": "Ajari aku memahami pertanyaan."},
+                {"role": "assistant", "content": "Mulailah dengan mengenali maksud."},
+            ]
+            bot.session_transcript = list(original)
+            with patch.object(bot, "_request", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    bot.learn()
+            self.assertEqual(bot.session_transcript, original)
+
+
+    def test_ctrl_c_mengakhiri_sesi_dan_memulai_pembelajaran(self):
+        class FakeChat:
+            def __init__(self):
+                self.session_transcript = [{"role": "user", "content": "Halo"}]
+                self.last_learning_stats = {"facts": 1, "topics": 1}
+                self.learn_called = False
+                self.messages = []
+
+            def chat(self, message):
+                self.messages.append(message)
+                return "Aku mendengarkan."
+
+            def learn(self):
+                self.learn_called = True
+                self.session_transcript.clear()
+                return 2
+
+        bot = FakeChat()
+        prompts = iter(["keluar"])
+
+        def input_fn(_prompt):
+            try:
+                return next(prompts)
+            except StopIteration:
+                raise KeyboardInterrupt
+
+        output = []
+        jalankan(input_fn=input_fn, output_fn=output.append, chat=bot)
+
+        # Kata "keluar" bukan lagi perintah berhenti; Ctrl+C yang menutup sesi.
+        self.assertEqual(bot.messages, ["keluar"])
+        self.assertTrue(bot.learn_called)
+        self.assertTrue(any("Ctrl+C" in line for line in output))
+        self.assertTrue(any("1 fakta baru" in line for line in output))
 
 
 if __name__ == "__main__":
