@@ -1,7 +1,7 @@
-"""Percakapan Gemma dan pengarsipan pengalaman dialog untuk pembelajaran Joni.
+"""Percakapan Gemma dan pembelajaran bertahap student Joni di CPU lokal.
 
-Perintah belajar mengarsipkan dialog lengkap sebagai data supervisi dan
-mengekstrak fakta pengguna melalui Parser lokal. Arsip bukan model terlatih.
+Perintah belajar mengarsipkan maksimal sepuluh pesan dialog, mengekstrak
+fakta pengguna melalui Parser, lalu memperbarui language model mini student.
 """
 import json
 import os
