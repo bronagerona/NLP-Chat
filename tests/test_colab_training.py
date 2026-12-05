@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from colab.train_joni import (
+    MAX_OUTPUT_BYTES,
     expand_training_turns,
     parse_teacher_conversation,
     source_chunks,
@@ -11,6 +12,9 @@ from colab.train_joni import (
 
 
 class JoniColabTrainingTests(unittest.TestCase):
+    def test_supervision_output_cap_is_300_mib(self):
+        self.assertEqual(MAX_OUTPUT_BYTES, 300 * 1024 * 1024)
+
     def test_teacher_conversation_requires_alternating_nonempty_turns(self):
         valid = json.dumps({
             "messages": [
