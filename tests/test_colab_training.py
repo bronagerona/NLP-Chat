@@ -40,8 +40,10 @@ class JoniColabTrainingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "clean.txt"
             path.write_text(
-                "Kalimat pertama cukup panjang untuk masuk ke cuplikan sumber.\\n"
-                "Kalimat kedua juga cukup panjang untuk digabungkan bersama.\\n",
+                "Kalimat pertama cukup panjang untuk masuk ke cuplikan sumber."
+                + chr(10)
+                + "Kalimat kedua juga cukup panjang untuk digabungkan bersama."
+                + chr(10),
                 encoding="utf-8",
             )
             chunks = list(source_chunks(path, minimum=40))
@@ -60,7 +62,10 @@ class JoniColabTrainingTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "teacher.jsonl"
-            path.write_text(json.dumps(conversation) + "\\n", encoding="utf-8")
+            path.write_text(
+                json.dumps(conversation) + chr(10),
+                encoding="utf-8",
+            )
             groups = expand_training_turns(path)
         self.assertEqual(len(groups), 1)
         self.assertEqual(len(groups[0]), 2)
