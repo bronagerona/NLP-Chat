@@ -12,6 +12,7 @@ from urllib.error import HTTPError, URLError
 
 from src.python_session_learner import belajar_dari_sesi
 from src.chatbot import Chatbot
+from src.student_model import StudentTrainer
 
 _SYSTEM = """Kamu adalah Gemma, teman bicara berbahasa Indonesia.
 Jawab pesan pengguna secara langsung, alami, dan relevan. Gunakan konteks
@@ -31,7 +32,7 @@ _DEFAULT_TIMEOUT = object()
 class GemmaDirectChat:
     """Klien chat lokal; pembelajaran sesi berjalan sepenuhnya di Python."""
 
-    def __init__(self, endpoint=None, memory_path=None, timeout=120):
+    def __init__(self, endpoint=None, memory_path=None, timeout=120, student_path=None):
         self.endpoint = endpoint or os.environ.get("JONI_NEURAL_ENDPOINT")
         if not self.endpoint:
             raise ValueError("Atur JONI_NEURAL_ENDPOINT ke endpoint llama-server.")
@@ -43,6 +44,8 @@ class GemmaDirectChat:
         self.session_transcript = []
         self.last_neural_error = None
         self.memory = self._load_memory()
+        self.student_path = Path(student_path) if student_path else self.memory_path.with_name("student_model.json")
+        self.student = StudentTrainer(self.student_path)
         self.last_learning_stats = {"facts": 0, "topics": 0, "conversations": 0}
         self.chatbot = Chatbot(
             neural_endpoint=self.endpoint,
@@ -227,6 +230,10 @@ class GemmaDirectChat:
             "facts": facts_added, "topics": topics_added,
             "conversations": conversation_added,
         }
+        student_stats = {"messages": 0, "tokens": 0, "steps": 0, "loss": 0.0}
+        if conversation_added:
+            student_stats = self.student.learn(valid_messages)
+
         self._save_memory()
 
         report(
@@ -235,9 +242,17 @@ class GemmaDirectChat:
         )
         report(
             f"Tersimpan — {conversation_added} pengalaman percakapan lengkap, "
-            f"{facts_added} fakta terstruktur, {topics_added} topik baru. "
-            "Percakapan menjadi data supervisi; ini belum mengubah bobot Joni."
+            f"{facts_added} fakta terstruktur, {topics_added} topik baru."
         )
+        if conversation_added:
+            report(
+                "Student CPU diperbarui — "
+                f"{student_stats['messages']} pesan, {student_stats['tokens']} token, "
+                f"{student_stats['steps']} langkah pelatihan; "
+                f"rata-rata loss {student_stats['loss']:.4f}. Checkpoint tersimpan."
+            )
+        else:
+            report("Percakapan sudah pernah dipelajari; student tidak dilatih ulang.")
         self.history.clear()
         self.session_transcript.clear()
         self.chatbot.persistent_memory = self._neural_memory()
