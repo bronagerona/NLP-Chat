@@ -203,7 +203,7 @@ class GemmaDirectChatTests(unittest.TestCase):
             ) as request:
                 self.assertEqual(bot.learn(), 1)
             self.assertIsNone(request.call_args.kwargs["timeout"])
-            self.assertEqual(request.call_args.kwargs["max_tokens"], 128)
+            self.assertEqual(request.call_args.kwargs["max_tokens"], 256)
 
     def test_pembelajaran_menyelesaikan_semua_bagian_tanpa_deadline(self):
         with tempfile.TemporaryDirectory() as directory:
