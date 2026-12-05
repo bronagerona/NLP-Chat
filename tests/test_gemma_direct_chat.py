@@ -25,7 +25,7 @@ class GemmaDirectChatTests(unittest.TestCase):
             self.assertEqual([m["role"] for m in messages], ["system", "user"])
             self.assertNotIn("parser", messages[0]["content"].lower())
 
-    def test_belajar_menyimpan_hanya_memori_terstruktur_bukan_transkrip(self):
+    def test_belajar_menyimpan_fakta_dan_topik_bukan_transkrip(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "memory.json"
             bot = GemmaDirectChat(
@@ -46,13 +46,15 @@ class GemmaDirectChatTests(unittest.TestCase):
                 "topics": ["pengembangan chatbot"],
             }
             with patch.object(bot, "_request", return_value=json.dumps(learned)):
-                self.assertEqual(bot.learn(), 1)
+                self.assertEqual(bot.learn(), 2)
+            self.assertEqual(bot.last_learning_stats, {"facts": 1, "topics": 1})
             saved = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(len(saved["facts"]), 1)
+            self.assertEqual(saved["topics"], ["pengembangan chatbot"])
             self.assertNotIn("Aku sedang mengembangkan", path.read_text(encoding="utf-8"))
             self.assertEqual(bot.history, [])
 
-    def test_duplikasi_fakta_ditolak(self):
+    def test_duplikasi_fakta_dan_topik_ditolak(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "memory.json"
             bot = GemmaDirectChat(
@@ -65,11 +67,33 @@ class GemmaDirectChatTests(unittest.TestCase):
                 "source": "user",
                 "confidence": "high",
             }
-            learned = {"facts": [fact, fact], "topics": []}
+            bot.memory["topics"] = ["chatbot"]
+            learned = {
+                "facts": [fact, fact],
+                "topics": ["Chatbot", "pemrosesan bahasa"],
+            }
             bot.history = [{"role": "user", "content": "Aku mengembangkan NLP-Chat."}]
             with patch.object(bot, "_request", return_value=json.dumps(learned)):
-                self.assertEqual(bot.learn(), 1)
+                self.assertEqual(bot.learn(), 2)
+            self.assertEqual(bot.last_learning_stats, {"facts": 1, "topics": 1})
 
+    def test_topik_tetap_dihitung_meski_tidak_ada_fakta_baru(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "memory.json"
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=path,
+            )
+            bot.session_transcript = [
+                {"role": "user", "content": "Apa bedanya banyak bicara dan memahami?"},
+                {"role": "assistant", "content": "Memahami berarti menangkap maksud dan perspektif."},
+            ]
+            learned = {"facts": [], "topics": ["pemahaman dalam percakapan"]}
+            with patch.object(bot, "_request", return_value=json.dumps(learned)):
+                self.assertEqual(bot.learn(), 1)
+            self.assertEqual(bot.last_learning_stats, {"facts": 0, "topics": 1})
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["topics"], ["pemahaman dalam percakapan"])
 
     def test_riwayat_chat_dibatasi_agar_prompt_tetap_ringan(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -104,9 +128,10 @@ class GemmaDirectChatTests(unittest.TestCase):
                 "topics": ["chatbot"],
             }
             with patch.object(bot, "_request", return_value=json.dumps(learned)) as request:
-                self.assertEqual(bot.learn(), 1)
+                self.assertEqual(bot.learn(), 2)
             self.assertEqual(request.call_count, 3)
             self.assertEqual(len(json.loads(path.read_text())["facts"]), 1)
+            self.assertEqual(len(json.loads(path.read_text())["topics"]), 1)
             self.assertEqual(bot.session_transcript, [])
 
     def test_hasil_bagian_pertama_tetap_tersimpan_jika_bagian_kedua_gagal(self):
@@ -127,7 +152,7 @@ class GemmaDirectChatTests(unittest.TestCase):
                     "source": "user",
                     "confidence": "high",
                 }],
-                "topics": [],
+                "topics": ["percakapan alami"],
             }
             with patch.object(
                 bot, "_request",
@@ -137,6 +162,7 @@ class GemmaDirectChatTests(unittest.TestCase):
                     bot.learn()
             saved = json.loads(path.read_text())
             self.assertEqual(len(saved["facts"]), 1)
+            self.assertEqual(saved["topics"], ["percakapan alami"])
             self.assertEqual(len(bot.session_transcript), 7)
 
 
