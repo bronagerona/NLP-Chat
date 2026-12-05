@@ -39,6 +39,7 @@ class GemmaDirectChat:
         self.timeout = timeout
         self.history = []
         self.session_transcript = []
+        self.last_neural_error = None
         self.memory = self._load_memory()
         self.last_learning_stats = {"facts": 0, "topics": 0}
         self.chatbot = Chatbot(
@@ -125,6 +126,7 @@ class GemmaDirectChat:
             text, speaker_id="pengguna", addressee_id="joni"
         )
         answer = result.get("respons")
+        self.last_neural_error = self.chatbot.neural_generator.last_error
         if not isinstance(answer, str) or not answer.strip():
             raise ValueError("Pipeline Joni tidak menghasilkan jawaban.")
         pair = [
@@ -245,7 +247,11 @@ def jalankan(input_fn=input, output_fn=print, chat=None):
         if not text.strip():
             continue
         try:
-            output_fn("Gemma: " + bot.chat(text))
+            answer = bot.chat(text)
+            if getattr(bot, "last_neural_error", None):
+                output_fn("Catatan: Gemma gagal — " + bot.last_neural_error)
+                output_fn("Joni memakai fallback Answer Tool.")
+            output_fn("Gemma: " + answer)
         except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
             output_fn("Gemma tidak dapat menjawab: " + str(error))
 
