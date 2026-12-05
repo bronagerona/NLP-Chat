@@ -186,5 +186,41 @@ class GemmaDirectChatTests(unittest.TestCase):
             self.assertEqual(len(bot.session_transcript), 7)
 
 
+    def test_permintaan_belajar_memiliki_batas_waktu_lebih_pendek(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+                timeout=120,
+            )
+            bot.session_transcript = [
+                {"role": "user", "content": "Apa makna memahami?"},
+                {"role": "assistant", "content": "Memahami berarti menangkap maksud."},
+            ]
+            learned = {"facts": [], "topics": ["pemahaman makna"]}
+            with patch.object(
+                bot, "_request", return_value=json.dumps(learned)
+            ) as request:
+                self.assertEqual(bot.learn(), 1)
+            self.assertEqual(request.call_args.kwargs["timeout"], 60)
+            self.assertEqual(request.call_args.kwargs["max_tokens"], 128)
+
+    def test_pembelajaran_yang_dibatalkan_tidak_menghapus_transkrip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+            )
+            original = [
+                {"role": "user", "content": "Ajari aku memahami pertanyaan."},
+                {"role": "assistant", "content": "Mulailah dengan mengenali maksud."},
+            ]
+            bot.session_transcript = list(original)
+            with patch.object(bot, "_request", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    bot.learn()
+            self.assertEqual(bot.session_transcript, original)
+
+
 if __name__ == "__main__":
     unittest.main()
