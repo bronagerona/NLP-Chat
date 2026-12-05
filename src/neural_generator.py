@@ -61,6 +61,7 @@ class LocalNeuralGenerator:
             "answer_tool": context.get("answer_tool"),
             "response_plan": context.get("response_plan"),
             "recent_dialog_turns": dialog_ringkas,
+            "persistent_memory": context.get("persistent_memory", {}),
         }
         return (
             "Konteks terstruktur dari NLP-Chat (gunakan sebagai bukti, "
