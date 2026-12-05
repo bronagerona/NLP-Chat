@@ -74,7 +74,7 @@ class GemmaDirectChat:
             "topics": [x for x in topics if isinstance(x, str)][-_MAX_TOPICS:],
         }
 
-    def _request(self, messages, max_tokens=256, temperature=0.7, timeout=_DEFAULT_TIMEOUT):
+    def _request(self, messages, max_tokens=256, temperature=0.7, timeout=_DEFAULT_TIMEOUT, json_mode=False):
         payload = {
             "model": "local-model",
             "messages": messages,
@@ -83,6 +83,8 @@ class GemmaDirectChat:
             "max_tokens": max_tokens,
             "stream": False,
         }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
         request = Request(
             self.endpoint,
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -217,7 +219,10 @@ class GemmaDirectChat:
             return 0
 
         def request_learning(messages, max_tokens):
-            return self._request(messages, max_tokens=max_tokens, temperature=0.0, timeout=None)
+            return self._request(
+                messages, max_tokens=max_tokens, temperature=0.0,
+                timeout=None, json_mode=True,
+            )
 
         chunks = [conversation[i:i + _LEARN_CHUNK_MESSAGES] for i in range(0, len(conversation), _LEARN_CHUNK_MESSAGES)]
         report(f"Pembelajaran dimulai: {len(conversation) // 2} pertukaran, {len(chunks)} bagian.")
@@ -237,7 +242,7 @@ class GemmaDirectChat:
                 {"role": "system", "content": _LEARN_SYSTEM},
                 {"role": "user", "content": prompt},
             ]
-            raw = request_learning(messages, max_tokens=128)
+            raw = request_learning(messages, max_tokens=256)
             try:
                 facts, topics = self._parse_learning_result(raw)
             except ValueError:
@@ -251,7 +256,7 @@ class GemmaDirectChat:
                     },
                     {"role": "user", "content": prompt},
                 ]
-                raw = request_learning(retry_messages, max_tokens=160)
+                raw = request_learning(retry_messages, max_tokens=384)
                 facts, topics = self._parse_learning_result(raw)
             fact_count, topic_count = self._merge_learning(facts, topics)
             self.last_learning_stats["facts"] += fact_count
