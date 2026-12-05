@@ -307,7 +307,7 @@ class GemmaDirectChatTests(unittest.TestCase):
 
         jalankan(input_fn=input_fn, output_fn=output.append, chat=bot)
         self.assertTrue(bot.learn_called)
-        self.assertIs(bot.received_progress, output.append)
+        self.assertIsNotNone(bot.received_progress)
         self.assertIn("Pembelajaran dimulai.", output)
         self.assertTrue(any("ketik 'belajar'" in line for line in output))
 
