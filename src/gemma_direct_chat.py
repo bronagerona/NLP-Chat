@@ -230,7 +230,7 @@ class GemmaDirectChat:
             prompt = (
                 f"Bagian {number} dari {len(chunks)} percakapan. "
                 "Ambil fakta eksplisit dan topik substantif sesuai aturan. "
-                "Buat hasil sesingkat mungkin.\\n"
+                "Buat hasil sesingkat mungkin.\n"
                 + json.dumps(compact_chunk, ensure_ascii=False, separators=(",", ":"))
             )
             messages = [
@@ -246,7 +246,7 @@ class GemmaDirectChat:
                     {
                         "role": "system",
                         "content": _LEARN_SYSTEM
-                        + "\\nPENTING: keluarkan satu objek JSON lengkap saja. "
+                        + "\nPENTING: keluarkan satu objek JSON lengkap saja. "
                         "Batasi setiap fakta/topik menjadi frasa singkat. Jangan sertakan Markdown atau penjelasan.",
                     },
                     {"role": "user", "content": prompt},
