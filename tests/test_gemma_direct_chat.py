@@ -71,5 +71,74 @@ class GemmaDirectChatTests(unittest.TestCase):
                 self.assertEqual(bot.learn(), 1)
 
 
+    def test_riwayat_chat_dibatasi_agar_prompt_tetap_ringan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+            )
+            with patch.object(bot, "_request", return_value="Jawaban") as request:
+                for index in range(5):
+                    bot.chat(f"Pesan {index}")
+            self.assertEqual(len(bot.history), 6)
+            self.assertEqual(len(request.call_args.args[0]), 8)
+
+    def test_pembelajaran_memproses_transkrip_dalam_beberapa_bagian(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "memory.json"
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=path,
+            )
+            bot.session_transcript = [
+                {"role": "user", "content": f"Fakta {i}"}
+                for i in range(13)
+            ]
+            learned = {
+                "facts": [{
+                    "content": "Pengguna sedang mengembangkan chatbot.",
+                    "category": "proyek",
+                    "source": "user",
+                    "confidence": "high",
+                }],
+                "topics": ["chatbot"],
+            }
+            with patch.object(bot, "_request", return_value=json.dumps(learned)) as request:
+                self.assertEqual(bot.learn(), 1)
+            self.assertEqual(request.call_count, 3)
+            self.assertEqual(len(json.loads(path.read_text())["facts"]), 1)
+            self.assertEqual(bot.session_transcript, [])
+
+    def test_hasil_bagian_pertama_tetap_tersimpan_jika_bagian_kedua_gagal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "memory.json"
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=path,
+            )
+            bot.session_transcript = [
+                {"role": "user", "content": f"Pesan {i}"}
+                for i in range(7)
+            ]
+            learned = {
+                "facts": [{
+                    "content": "Tujuan pengguna adalah membuat chatbot alami.",
+                    "category": "tujuan",
+                    "source": "user",
+                    "confidence": "high",
+                }],
+                "topics": [],
+            }
+            with patch.object(
+                bot, "_request",
+                side_effect=[json.dumps(learned), ValueError("HTTP 400")]
+            ):
+                with self.assertRaisesRegex(ValueError, "HTTP 400"):
+                    bot.learn()
+            saved = json.loads(path.read_text())
+            self.assertEqual(len(saved["facts"]), 1)
+            self.assertEqual(len(bot.session_transcript), 7)
+
+
 if __name__ == "__main__":
     unittest.main()
