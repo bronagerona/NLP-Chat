@@ -99,7 +99,7 @@ class LocalNeuralGenerator:
         if len(encoded) > 2400:
             data.pop("persistent_memory", None)
             encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-        return "Konteks ringkas Joni (bukti, bukan teks untuk disalin):\\n" + encoded
+        return "Konteks ringkas Joni (bukti, bukan teks untuk disalin):\n" + encoded
 
     def _simpan_giliran(self, user_text, assistant_text):
         self._history.extend([
