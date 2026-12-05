@@ -6,7 +6,6 @@ yang persisten hanya hasil ekstraksi pengetahuan terstruktur.
 """
 import json
 import os
-import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -38,8 +37,7 @@ _MAX_TOPICS = 500
 _HISTORY_MESSAGES = 6          # tiga pertukaran terakhir untuk respons cepat
 _LEARN_CHUNK_MESSAGES = 4      # dua pertukaran agar prompt ekstraksi tetap kecil
 _LEARN_MESSAGE_CHARS = 320    # cegah jawaban panjang memenuhi konteks model
-_LEARN_TOTAL_TIMEOUT = 60     # batas keseluruhan proses belajar, bukan per bagian
-_LEARN_REQUEST_TIMEOUT = 20   # batas satu permintaan ke server lokal
+_DEFAULT_TIMEOUT = object()   # bedakan timeout bawaan dari permintaan tanpa batas
 
 
 class GemmaDirectChat:
@@ -76,7 +74,7 @@ class GemmaDirectChat:
             "topics": [x for x in topics if isinstance(x, str)][-_MAX_TOPICS:],
         }
 
-    def _request(self, messages, max_tokens=256, temperature=0.7, timeout=None):
+    def _request(self, messages, max_tokens=256, temperature=0.7, timeout=_DEFAULT_TIMEOUT):
         payload = {
             "model": "local-model",
             "messages": messages,
@@ -92,7 +90,8 @@ class GemmaDirectChat:
             method="POST",
         )
         try:
-            with urlopen(request, timeout=self.timeout if timeout is None else timeout) as response:
+            request_timeout = self.timeout if timeout is _DEFAULT_TIMEOUT else timeout
+            with urlopen(request, timeout=request_timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
             detail = error.read().decode("utf-8", errors="replace").strip()
@@ -212,20 +211,14 @@ class GemmaDirectChat:
         if not conversation:
             return 0
 
-        deadline = time.monotonic() + _LEARN_TOTAL_TIMEOUT
-
         def request_learning(messages, max_tokens):
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                raise TimeoutError(
-                    "Batas pembelajaran 60 detik tercapai. "
-                    "Hasil bagian yang sudah selesai tetap tersimpan."
-                )
+            # Pembelajaran menunggu server sampai respons selesai; tidak ada
+            # batas waktu per permintaan maupun batas waktu total.
             return self._request(
                 messages,
                 max_tokens=max_tokens,
                 temperature=0.0,
-                timeout=min(self.timeout, _LEARN_REQUEST_TIMEOUT, remaining),
+                timeout=None,
             )
 
         chunks = [
@@ -250,8 +243,7 @@ class GemmaDirectChat:
                 {"role": "system", "content": _LEARN_SYSTEM},
                 {"role": "user", "content": prompt},
             ]
-            # Semua bagian dan percobaan ulang berbagi satu batas waktu global.
-            # Hasil bagian sebelumnya tetap tersimpan jika batas waktu tercapai.
+            # Setiap bagian langsung disimpan sebelum Joni melanjutkan bagian berikutnya.
             raw = request_learning(messages, max_tokens=128)
             try:
                 facts, topics = self._parse_learning_result(raw)
