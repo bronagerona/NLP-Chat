@@ -275,40 +275,79 @@ class GemmaDirectChatTests(unittest.TestCase):
             self.assertEqual(bot.session_transcript, original)
 
 
-    def test_ctrl_c_mengakhiri_sesi_dan_memulai_pembelajaran(self):
+    def test_perintah_belajar_memulai_pembelajaran_dan_menampilkan_progres(self):
         class FakeChat:
             def __init__(self):
                 self.session_transcript = [{"role": "user", "content": "Halo"}]
-                self.last_learning_stats = {"facts": 1, "topics": 1}
                 self.learn_called = False
-                self.messages = []
+                self.received_progress = None
+
+            def learn(self, progress_fn=None):
+                self.learn_called = True
+                self.received_progress = progress_fn
+                progress_fn("Pembelajaran dimulai.")
+                self.session_transcript.clear()
+                return 1
 
             def chat(self, message):
-                self.messages.append(message)
-                return "Aku mendengarkan."
+                return "Jawaban"
 
-            def learn(self):
-                self.learn_called = True
+            def reset_session(self):
                 self.session_transcript.clear()
-                return 2
 
         bot = FakeChat()
-        prompts = iter(["keluar"])
+        prompts = iter(["belajar", ""])
+        output = []
 
         def input_fn(_prompt):
-            try:
-                return next(prompts)
-            except StopIteration:
+            value = next(prompts)
+            if value == "":
                 raise KeyboardInterrupt
+            return value
 
-        output = []
         jalankan(input_fn=input_fn, output_fn=output.append, chat=bot)
-
-        # Kata "keluar" bukan lagi perintah berhenti; Ctrl+C yang menutup sesi.
-        self.assertEqual(bot.messages, ["keluar"])
         self.assertTrue(bot.learn_called)
-        self.assertTrue(any("Ctrl+C" in line for line in output))
-        self.assertTrue(any("1 fakta baru" in line for line in output))
+        self.assertIs(bot.received_progress, output.append)
+        self.assertIn("Pembelajaran dimulai.", output)
+        self.assertTrue(any("ketik 'belajar'" in line for line in output))
+
+    def test_ctrl_c_keluar_tanpa_memulai_pembelajaran_otomatis(self):
+        class FakeChat:
+            def __init__(self):
+                self.session_transcript = [{"role": "user", "content": "Halo"}]
+                self.learn_called = False
+
+            def learn(self, progress_fn=None):
+                self.learn_called = True
+                return 0
+
+        bot = FakeChat()
+        output = []
+        jalankan(
+            input_fn=lambda _prompt: (_ for _ in ()).throw(KeyboardInterrupt),
+            output_fn=output.append,
+            chat=bot,
+        )
+        self.assertFalse(bot.learn_called)
+        self.assertTrue(any("ketik 'belajar'" in line for line in output))
+
+    def test_learn_melaporkan_awal_setiap_bagian_dan_selesai(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = GemmaDirectChat(
+                endpoint="http://127.0.0.1:8080/v1/chat/completions",
+                memory_path=Path(directory) / "memory.json",
+            )
+            bot.session_transcript = [
+                {"role": "user", "content": f"Pesan {i}"} for i in range(5)
+            ]
+            learned = {"facts": [], "topics": ["topik belajar"]}
+            progress = []
+            with patch.object(bot, "_request", return_value=json.dumps(learned)):
+                self.assertEqual(bot.learn(progress_fn=progress.append), 1)
+            self.assertTrue(any("Pembelajaran dimulai" in line for line in progress))
+            self.assertTrue(any("Bagian 1/3" in line for line in progress))
+            self.assertTrue(any("Bagian 3/3 selesai" in line for line in progress))
+            self.assertTrue(any("Pembelajaran selesai" in line for line in progress))
 
 
 if __name__ == "__main__":
