@@ -56,17 +56,18 @@ Answer Tool setiap giliran, jalankan:
 JONI_NEURAL_ENDPOINT=http://127.0.0.1:8080/v1/chat/completions python -m src.gemma_direct_chat
 ```
 
-Gemma menangani percakapan secara langsung. Saat sesi ditutup dengan `keluar`
-atau Ctrl+C, Joni meminta Gemma mengekstrak fakta, preferensi, keputusan, dan
-topik yang layak diingat. Hanya hasil terstruktur yang disimpan; transkrip
-percakapan mentah tidak ditulis ke disk. Memori berada di
-`~/.nlp-chat/conversation_memory.json`, dibatasi hingga 90 MiB, dan dimasukkan
-secara ringkas ke konteks percakapan berikutnya. Perintah `reset` menghapus
-konteks sesi berjalan, bukan memori yang sudah dipelajari.
+Sesi percakapan berjalan di Joni dengan generator Gemma lokal. Ketik
+`belajar` setelah percakapan selesai untuk menyimpan pengalaman dialog lengkap
+(user dan assistant) ke `conversation_examples`, sekaligus mengekstrak fakta
+eksplisit dari pesan pengguna melalui Parser dan Semantic Interpreter. Data
+tersimpan di `~/.nlp-chat/conversation_memory.json`, dibatasi hingga 90 MiB.
+Contoh dialog dideduplikasi berdasarkan isi percakapan. Perintah `reset`
+menghapus konteks sesi berjalan, bukan pengalaman yang sudah dipelajari.
 
-Ini adalah pembelajaran memori eksternal, bukan fine-tuning atau perubahan
-bobot Gemma. Gemma tetap menjadi model percakapan; Joni menggunakan pengetahuan
-yang diekstrak untuk memberi konteks pada sesi berikutnya.
+Arsip dialog menjadi data supervisi untuk tahap pelatihan student berikutnya;
+fakta semantik disimpan terpisah dan hanya berasal dari pesan pengguna yang
+dikenali Parser. Penyimpanan contoh belum mengubah bobot model atau membuat
+Joni mandiri. Gemma masih menjadi generator jawaban saat endpoint aktif.
 
 ## Dokumen proyek
 
