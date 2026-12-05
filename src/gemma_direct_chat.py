@@ -6,6 +6,7 @@ yang persisten hanya hasil ekstraksi pengetahuan terstruktur.
 """
 import json
 import os
+import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -37,6 +38,8 @@ _MAX_TOPICS = 500
 _HISTORY_MESSAGES = 6          # tiga pertukaran terakhir untuk respons cepat
 _LEARN_CHUNK_MESSAGES = 4      # dua pertukaran agar prompt ekstraksi tetap kecil
 _LEARN_MESSAGE_CHARS = 320    # cegah jawaban panjang memenuhi konteks model
+_LEARN_TOTAL_TIMEOUT = 60     # batas keseluruhan proses belajar, bukan per bagian
+_LEARN_REQUEST_TIMEOUT = 20   # batas satu permintaan ke server lokal
 
 
 class GemmaDirectChat:
@@ -209,6 +212,22 @@ class GemmaDirectChat:
         if not conversation:
             return 0
 
+        deadline = time.monotonic() + _LEARN_TOTAL_TIMEOUT
+
+        def request_learning(messages, max_tokens):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(
+                    "Batas pembelajaran 60 detik tercapai. "
+                    "Hasil bagian yang sudah selesai tetap tersimpan."
+                )
+            return self._request(
+                messages,
+                max_tokens=max_tokens,
+                temperature=0.0,
+                timeout=min(self.timeout, _LEARN_REQUEST_TIMEOUT, remaining),
+            )
+
         chunks = [
             conversation[index:index + _LEARN_CHUNK_MESSAGES]
             for index in range(0, len(conversation), _LEARN_CHUNK_MESSAGES)
@@ -231,12 +250,9 @@ class GemmaDirectChat:
                 {"role": "system", "content": _LEARN_SYSTEM},
                 {"role": "user", "content": prompt},
             ]
-            # Ekstraksi dibatasi waktunya agar sesi tidak terasa macet.
+            # Semua bagian dan percobaan ulang berbagi satu batas waktu global.
             # Hasil bagian sebelumnya tetap tersimpan jika batas waktu tercapai.
-            raw = self._request(
-                messages, max_tokens=128, temperature=0.0,
-                timeout=min(self.timeout, 60),
-            )
+            raw = request_learning(messages, max_tokens=128)
             try:
                 facts, topics = self._parse_learning_result(raw)
             except ValueError:
@@ -251,10 +267,7 @@ class GemmaDirectChat:
                     },
                     {"role": "user", "content": prompt},
                 ]
-                raw = self._request(
-                    retry_messages, max_tokens=160, temperature=0.0,
-                    timeout=min(self.timeout, 60),
-                )
+                raw = request_learning(retry_messages, max_tokens=160)
                 facts, topics = self._parse_learning_result(raw)
             fact_count, topic_count = self._merge_learning(facts, topics)
             self.last_learning_stats["facts"] += fact_count
