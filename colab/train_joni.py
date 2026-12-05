@@ -17,18 +17,21 @@ TEACHER = "google/gemma-3-1b-it"
 STUDENT = "Qwen/Qwen2.5-0.5B-Instruct"
 MAX_OUTPUT_BYTES = 90 * 1024 * 1024
 MAX_SOURCE_CHARS = 1800
-MAX_NEW_TOKENS = 320
+MAX_NEW_TOKENS = 520
 
 TEACHER_INSTRUCTION = """Anda adalah guru untuk melatih mesin percakapan Bahasa Indonesia.
-Buat SATU contoh percakapan alami berdasarkan cuplikan sumber. Percakapan harus
-terasa seperti interaksi manusia sehari-hari, bukan latihan tata bahasa, bukan
-daftar pola, dan bukan dialog dengan kalimat kaku. Buat satu pesan pengguna
-dan satu balasan asisten yang relevan. Balasan hanya boleh memakai informasi
-yang didukung cuplikan; jangan mengarang fakta. Bila cuplikan tidak cukup untuk
-jawaban faktual, buat percakapan sosial yang wajar tanpa mengklaim fakta dari
-cuplikan. Jangan meniru atau menyebut identitas Gemma. Balasan harus ringkas,
-alami, dan dalam Bahasa Indonesia. Kembalikan tepat satu objek JSON:
-{"user":"...","assistant":"..."}
+Buat SATU percakapan alami berisi 2 sampai 4 giliran pengguna dan 2 sampai
+4 balasan asisten secara bergantian. Percakapan harus terasa spontan dan
+berkesinambungan, bukan latihan tata bahasa, bukan daftar pola, dan bukan
+dialog dengan kalimat kaku. Gunakan cuplikan sebagai bahan/topik, tetapi jangan
+memaksakan fakta yang tidak didukung sumber. Jangan mengarang pengalaman,
+tubuh, selera, atau kehidupan pribadi asisten. Jika pengguna bertanya hal yang
+tidak diketahui, asisten harus jujur atau bertanya balik secara wajar. Jangan
+meniru atau menyebut identitas Gemma. Variasikan fungsi percakapan secara alami:
+menanggapi, bertanya balik, mengklarifikasi, menyatakan ketidakpastian, atau
+melanjutkan topik bila memang sesuai konteks. Semua pesan dalam Bahasa Indonesia.
+Kembalikan tepat satu objek JSON:
+{"messages":[{"role":"user","content":"..."},{"role":"assistant","content":"..."},{"role":"user","content":"..."},{"role":"assistant","content":"..."}]}
 Jangan tambahkan markdown atau penjelasan."""
 
 def parse_args():
@@ -70,6 +73,29 @@ def source_chunks(path: Path, minimum: int):
             if len(chunk) >= minimum:
                 yield chunk
 
+def parse_teacher_conversation(answer: str):
+    """Accept only alternating, nonempty user/assistant turns from the teacher."""
+    match = re.search(r"\{.*\}", answer, flags=re.S)
+    if not match:
+        return None
+    try:
+        payload = json.loads(match.group(0))
+    except json.JSONDecodeError:
+        return None
+    messages = payload.get("messages") if isinstance(payload, dict) else None
+    if not isinstance(messages, list) or not 4 <= len(messages) <= 8 or len(messages) % 2:
+        return None
+    cleaned = []
+    for index, message in enumerate(messages):
+        expected_role = "user" if index % 2 == 0 else "assistant"
+        if not isinstance(message, dict) or message.get("role") != expected_role:
+            return None
+        content = message.get("content")
+        if not isinstance(content, str) or not content.strip() or len(content) > 1600:
+            return None
+        cleaned.append({"role": expected_role, "content": content.strip()})
+    return cleaned
+
 def load_teacher():
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -99,16 +125,17 @@ def generate_teacher_data(source: Path, output: Path, limit: int, minimum: int):
     model, tokenizer = load_teacher()
     output.parent.mkdir(parents=True, exist_ok=True)
     written = 0
-    bytes_written = output.stat().st_size if output.exists() else 0
+    bytes_written = 0
     seen = set()
-    with output.open("a", encoding="utf-8") as dst:
+    # Start a clean dataset each run; repeated runs cannot silently duplicate rows.
+    with output.open("w", encoding="utf-8") as dst:
         for excerpt in source_chunks(source, minimum):
             if written >= limit:
                 break
-            messages = [
-                {"role": "user", "content": TEACHER_INSTRUCTION
-                 + "\n\nCuplikan sumber:\n" + excerpt}
-            ]
+            messages = [{
+                "role": "user",
+                "content": TEACHER_INSTRUCTION + "\n\nCuplikan sumber:\n" + excerpt,
+            }]
             prompt = tokenizer.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=True
             )
@@ -123,40 +150,52 @@ def generate_teacher_data(source: Path, output: Path, limit: int, minimum: int):
                 generated[0][inputs["input_ids"].shape[1]:],
                 skip_special_tokens=True,
             ).strip()
-            match = re.search(r"\{.*\}", answer, flags=re.S)
-            if not match:
+            conversation = parse_teacher_conversation(answer)
+            if conversation is None:
                 continue
-            try:
-                item = json.loads(match.group(0))
-            except json.JSONDecodeError:
-                continue
-            user, assistant = item.get("user"), item.get("assistant")
-            if not all(isinstance(x, str) and x.strip() for x in (user, assistant)):
-                continue
-            if len(user) > 1200 or len(assistant) > 1600:
-                continue
-            key = (user.casefold(), assistant.casefold())
+            key = tuple((item["role"], item["content"].casefold()) for item in conversation)
             if key in seen:
                 continue
             seen.add(key)
-            row = json.dumps(
-                {"user": user.strip(), "assistant": assistant.strip()},
-                ensure_ascii=False,
-            ) + "\n"
+            row = json.dumps({"messages": conversation}, ensure_ascii=False) + "\n"
             encoded_size = len(row.encode("utf-8"))
             if bytes_written + encoded_size > MAX_OUTPUT_BYTES:
                 print("Batas 90 MiB tercapai; proses dihentikan aman.")
-                return written
+                break
             dst.write(row)
             dst.flush()
             bytes_written += encoded_size
             written += 1
             if written % 25 == 0:
-                print(f"Contoh guru tersimpan: {written}; ukuran: {bytes_written:,} byte")
-    print(f"Contoh baru: {written}; ukuran total: {bytes_written:,} byte")
+                print(f"Percakapan guru tersimpan: {written}; ukuran: {bytes_written:,} byte")
+    print(f"Percakapan baru: {written}; ukuran: {bytes_written:,} byte")
     return written
 
-def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int):
+def expand_training_turns(data_path: Path):
+    """Turn each assistant message into a context -> next-response training item."""
+    examples = []
+    with data_path.open("r", encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            messages = row.get("messages") if isinstance(row, dict) else None
+            if not isinstance(messages, list) or len(messages) < 4:
+                continue
+            for index in range(1, len(messages), 2):
+                history = messages[:index]
+                target = messages[index]
+                if (
+                    target.get("role") == "assistant"
+                    and all(item.get("role") in ("user", "assistant") for item in history)
+                ):
+                    examples.append({"history": history, "answer": target.get("content", "")})
+    return examples
+
+def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int, seed: int):
     import torch
     from datasets import Dataset
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
@@ -169,20 +208,12 @@ def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int):
             "Training QLoRA murid 0.5B memerlukan GPU CUDA. "
             "CPU dapat memvalidasi/menyiapkan data, tetapi bukan jalur training praktis."
         )
-    rows = []
-    with data_path.open("r", encoding="utf-8") as stream:
-        for line in stream:
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if isinstance(row.get("user"), str) and isinstance(row.get("assistant"), str):
-                rows.append(row)
-    if len(rows) < 100:
-        raise RuntimeError(f"Data supervisi terlalu sedikit: {len(rows)}; minimal 100.")
-    random.Random(42).shuffle(rows)
+    rows = expand_training_turns(data_path)
+    if len(rows) < 200:
+        raise RuntimeError(
+            f"Contoh giliran supervisi terlalu sedikit: {len(rows)}; minimal 200."
+        )
+    random.Random(seed).shuffle(rows)
     split = max(1, int(len(rows) * 0.95))
     train_rows, eval_rows = rows[:split], rows[split:]
     tokenizer = AutoTokenizer.from_pretrained(STUDENT)
@@ -204,11 +235,10 @@ def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int):
                         "gate_proj", "up_proj", "down_proj"],
     ))
     def encode(row):
-        prompt_messages = [{"role": "user", "content": row["user"]}]
         prompt = tokenizer.apply_chat_template(
-            prompt_messages, tokenize=False, add_generation_prompt=True
+            row["history"], tokenize=False, add_generation_prompt=True
         )
-        full = prompt + row["assistant"] + (tokenizer.eos_token or "")
+        full = prompt + row["answer"] + (tokenizer.eos_token or "")
         prompt_ids = tokenizer(
             prompt, add_special_tokens=False, truncation=True,
             max_length=max_length,
@@ -218,13 +248,12 @@ def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int):
             max_length=max_length,
         )["input_ids"]
         labels = list(full_ids)
-        labels[:min(len(prompt_ids), len(labels))] = [-100] * min(
-            len(prompt_ids), len(labels)
-        )
+        masked = min(len(prompt_ids), len(labels))
+        labels[:masked] = [-100] * masked
         return {"input_ids": full_ids, "attention_mask": [1] * len(full_ids),
                 "labels": labels}
-    train_ds = Dataset.from_list(train_rows).map(encode, remove_columns=["user", "assistant"])
-    eval_ds = Dataset.from_list(eval_rows).map(encode, remove_columns=["user", "assistant"]) if eval_rows else None
+    train_ds = Dataset.from_list(train_rows).map(encode, remove_columns=["history", "answer"])
+    eval_ds = Dataset.from_list(eval_rows).map(encode, remove_columns=["history", "answer"]) if eval_rows else None
     collator = DataCollatorForSeq2Seq(
         tokenizer=tokenizer, model=model, padding=True, label_pad_token_id=-100
     )
@@ -233,9 +262,9 @@ def train_student(data_path: Path, workdir: Path, epochs: int, max_length: int):
         num_train_epochs=epochs, per_device_train_batch_size=2,
         per_device_eval_batch_size=2, gradient_accumulation_steps=8,
         learning_rate=2e-4, fp16=True, logging_steps=10,
-        save_strategy="epoch", evaluation_strategy="epoch" if eval_ds else "no",
+        save_strategy="epoch", eval_strategy="epoch" if eval_ds else "no",
         report_to="none", optim="paged_adamw_8bit",
-        gradient_checkpointing=True,
+        gradient_checkpointing=True, seed=seed,
     )
     trainer = Trainer(
         model=model, args=args, train_dataset=train_ds,
@@ -262,7 +291,7 @@ def main():
     if args.phase in ("train", "all"):
         if not data_path.is_file():
             raise SystemExit(f"Data guru tidak ditemukan: {data_path}")
-        train_student(data_path, workdir, args.epochs, args.max_length)
+        train_student(data_path, workdir, args.epochs, args.max_length, args.seed)
 
 if __name__ == "__main__":
     main()
