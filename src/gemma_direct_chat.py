@@ -1,17 +1,18 @@
-"""Percakapan langsung dengan Gemma dan pembelajaran sesi oleh Python.
+"""Percakapan Gemma dan pembelajaran bertahap student Joni di CPU lokal.
 
-Gemma hanya menghasilkan balasan percakapan. Perintah belajar memakai Parser,
-Semantic Interpreter, dan Dialog Manager lokal; tidak memanggil Gemma.
-Transkrip sesi hanya berada di memori proses dan tidak disimpan ke disk.
+Perintah belajar mengarsipkan maksimal sepuluh pesan dialog, mengekstrak
+fakta pengguna melalui Parser, lalu memperbarui language model mini student.
 """
 import json
 import os
 from pathlib import Path
+from collections.abc import Mapping
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 from src.python_session_learner import belajar_dari_sesi
 from src.chatbot import Chatbot
+from src.student_model import StudentTrainer
 
 _SYSTEM = """Kamu adalah Gemma, teman bicara berbahasa Indonesia.
 Jawab pesan pengguna secara langsung, alami, dan relevan. Gunakan konteks
@@ -23,13 +24,15 @@ _MAX_MEMORY_BYTES = 90 * 1024 * 1024
 _MAX_FACTS = 2000
 _MAX_TOPICS = 500
 _HISTORY_MESSAGES = 6
+_MAX_SESSION_MESSAGES = 10
+_MAX_LEARNED_CONVERSATIONS = 2000
 _DEFAULT_TIMEOUT = object()
 
 
 class GemmaDirectChat:
     """Klien chat lokal; pembelajaran sesi berjalan sepenuhnya di Python."""
 
-    def __init__(self, endpoint=None, memory_path=None, timeout=120):
+    def __init__(self, endpoint=None, memory_path=None, timeout=120, student_path=None):
         self.endpoint = endpoint or os.environ.get("JONI_NEURAL_ENDPOINT")
         if not self.endpoint:
             raise ValueError("Atur JONI_NEURAL_ENDPOINT ke endpoint llama-server.")
@@ -41,7 +44,9 @@ class GemmaDirectChat:
         self.session_transcript = []
         self.last_neural_error = None
         self.memory = self._load_memory()
-        self.last_learning_stats = {"facts": 0, "topics": 0}
+        self.student_path = Path(student_path) if student_path else self.memory_path.with_name("student_model.json")
+        self.student = StudentTrainer(self.student_path)
+        self.last_learning_stats = {"facts": 0, "topics": 0, "conversations": 0}
         self.chatbot = Chatbot(
             neural_endpoint=self.endpoint,
             persistent_memory=self._neural_memory(),
@@ -66,6 +71,13 @@ class GemmaDirectChat:
             ][-_MAX_FACTS:] if isinstance(semantic_facts, list) else [],
             "topics": [x for x in topics if isinstance(x, str)][-_MAX_TOPICS:]
             if isinstance(topics, list) else [],
+            "conversation_examples": [
+                item for item in data.get("conversation_examples", [])
+                if isinstance(item, dict)
+                and isinstance(item.get("example_id"), str)
+                and isinstance(item.get("messages"), list)
+            ][-_MAX_LEARNED_CONVERSATIONS:]
+            if isinstance(data.get("conversation_examples", []), list) else [],
         }
 
     def _request(self, messages, max_tokens=256, temperature=0.7, timeout=_DEFAULT_TIMEOUT):
@@ -136,17 +148,17 @@ class GemmaDirectChat:
         self.history.extend(pair)
         self.session_transcript.extend(pair)
         self.history = self.history[-_HISTORY_MESSAGES:]
-        self.session_transcript = self.session_transcript[-80:]
+        self.session_transcript = self.session_transcript[-_MAX_SESSION_MESSAGES:]
         return answer
 
     def learn(self, progress_fn=None):
-        """Pelajari klaim pengguna memakai Parser lokal tanpa meminta Gemma."""
+        """Arsipkan dialog lengkap dan ekstrak klaim pengguna melalui Parser lokal."""
         def report(message):
             if progress_fn is not None:
                 progress_fn(message)
 
-        conversation = self.session_transcript or self.history
-        self.last_learning_stats = {"facts": 0, "topics": 0}
+        conversation = (self.session_transcript or self.history)[-_MAX_SESSION_MESSAGES:]
+        self.last_learning_stats = {"facts": 0, "topics": 0, "conversations": 0}
         if not conversation:
             report("Tidak ada percakapan baru untuk dipelajari.")
             return 0
@@ -181,9 +193,47 @@ class GemmaDirectChat:
                     known_topics.add(normalized.casefold())
                     topics_added += 1
 
+        valid_messages = [
+            {"role": item["role"], "content": item["content"]}
+            for item in conversation
+            if isinstance(item, Mapping)
+            and item.get("role") in {"user", "assistant"}
+            and isinstance(item.get("content"), str)
+            and item["content"].strip()
+        ]
+        conversation_added = 0
+        if valid_messages:
+            encoded = json.dumps(
+                valid_messages, ensure_ascii=False, sort_keys=True,
+                separators=(",", ":"),
+            )
+            import hashlib
+            example_id = "dialog-" + hashlib.sha256(
+                encoded.encode("utf-8")
+            ).hexdigest()[:24]
+            known_examples = {
+                item["example_id"] for item in self.memory["conversation_examples"]
+            }
+            if example_id not in known_examples:
+                self.memory["conversation_examples"].append({
+                    "example_id": example_id,
+                    "messages": valid_messages,
+                })
+                self.memory["conversation_examples"] = self.memory[
+                    "conversation_examples"
+                ][-_MAX_LEARNED_CONVERSATIONS:]
+                conversation_added = 1
+
         self.memory["semantic_facts"] = self.memory["semantic_facts"][-_MAX_FACTS:]
         self.memory["topics"] = self.memory["topics"][-_MAX_TOPICS:]
-        self.last_learning_stats = {"facts": facts_added, "topics": topics_added}
+        self.last_learning_stats = {
+            "facts": facts_added, "topics": topics_added,
+            "conversations": conversation_added,
+        }
+        student_stats = {"messages": 0, "tokens": 0, "steps": 0, "loss": 0.0}
+        if conversation_added:
+            student_stats = self.student.learn(valid_messages)
+
         self._save_memory()
 
         report(
@@ -191,14 +241,23 @@ class GemmaDirectChat:
             f"{result['stats']['recognized_messages']} dikenali Parser."
         )
         report(
-            f"Tersimpan — {facts_added} fakta terstruktur baru, "
-            f"{topics_added} topik baru. Tidak ada teks transkrip yang disimpan."
+            f"Tersimpan — {conversation_added} pengalaman percakapan lengkap, "
+            f"{facts_added} fakta terstruktur, {topics_added} topik baru."
         )
+        if conversation_added:
+            report(
+                "Student CPU diperbarui — "
+                f"{student_stats['messages']} pesan, {student_stats['tokens']} token, "
+                f"{student_stats['steps']} langkah pelatihan; "
+                f"rata-rata loss {student_stats['loss']:.4f}. Checkpoint tersimpan."
+            )
+        else:
+            report("Percakapan sudah pernah dipelajari; student tidak dilatih ulang.")
         self.history.clear()
         self.session_transcript.clear()
         self.chatbot.persistent_memory = self._neural_memory()
         self.chatbot.reset()
-        return facts_added + topics_added
+        return facts_added + topics_added + conversation_added
 
     def _save_memory(self):
         payload = json.dumps(self.memory, ensure_ascii=False, indent=2) + "\n"
@@ -220,7 +279,7 @@ class GemmaDirectChat:
 def jalankan(input_fn=input, output_fn=print, chat=None):
     """CLI percakapan langsung; belajar dipicu eksplisit oleh pengguna."""
     bot = chat if chat is not None else GemmaDirectChat()
-    output_fn("Joni — ketik 'belajar' untuk belajar dengan Parser; Ctrl+C untuk keluar.")
+    output_fn("Joni — ketik 'belajar' untuk menyimpan pengalaman percakapan; Ctrl+C untuk keluar.")
     while True:
         try:
             text = input_fn("Kamu: ")

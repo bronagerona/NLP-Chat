@@ -66,15 +66,44 @@ class GemmaDirectChatTests(unittest.TestCase):
             progress = []
             with patch("src.gemma_direct_chat.belajar_dari_sesi", return_value=result), \
                  patch.object(bot, "_request", side_effect=AssertionError("Gemma tidak boleh dipanggil")):
-                self.assertEqual(bot.learn(progress.append), 2)
+                self.assertEqual(bot.learn(progress.append), 3)
 
             saved_text = bot.memory_path.read_text(encoding="utf-8")
             saved = json.loads(saved_text)
             self.assertEqual(saved["semantic_facts"], [fact])
             self.assertEqual(saved["topics"], ["makan nasi"])
-            self.assertNotIn("Aku makan nasi", saved_text)
+            self.assertEqual(len(saved["conversation_examples"]), 1)
+            self.assertEqual(saved["conversation_examples"][0]["messages"], [
+                {"role": "user", "content": "Aku makan nasi."},
+                {"role": "assistant", "content": "Baik."},
+            ])
+            self.assertIn("Aku makan nasi", saved_text)
             self.assertEqual(bot.session_transcript, [])
+            self.assertGreater(bot.student.model.training_steps, 0)
+            self.assertTrue(bot.student_path.exists())
+            self.assertTrue(any("Student CPU diperbarui" in item for item in progress))
             self.assertTrue(any("Python memeriksa" in item for item in progress))
+
+    def test_belajar_hanya_mengarsipkan_maksimal_sepuluh_baris(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bot = self._bot(directory)
+            bot.session_transcript = [
+                {"role": "user" if index % 2 == 0 else "assistant",
+                 "content": f"Pesan {index + 1}"}
+                for index in range(14)
+            ]
+            result = {
+                "facts": [], "topics": [],
+                "stats": {"user_messages": 7, "recognized_messages": 0,
+                          "facts": 0, "topics": 0},
+            }
+            with patch("src.gemma_direct_chat.belajar_dari_sesi", return_value=result):
+                self.assertEqual(bot.learn(), 1)
+            saved = json.loads(bot.memory_path.read_text(encoding="utf-8"))
+            messages = saved["conversation_examples"][0]["messages"]
+            self.assertEqual(len(messages), 10)
+            self.assertEqual(messages[0]["content"], "Pesan 5")
+            self.assertEqual(messages[-1]["content"], "Pesan 14")
 
     def test_duplikasi_fakta_dan_topik_tidak_disimpan_ulang(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -98,9 +127,10 @@ class GemmaDirectChatTests(unittest.TestCase):
                 },
             }
             with patch("src.gemma_direct_chat.belajar_dari_sesi", return_value=result):
-                self.assertEqual(bot.learn(), 0)
+                self.assertEqual(bot.learn(), 1)
             self.assertEqual(len(bot.memory["semantic_facts"]), 1)
             self.assertEqual(bot.memory["topics"], ["makan nasi"])
+            self.assertEqual(len(bot.memory["conversation_examples"]), 1)
 
     def test_memori_lama_dipertahankan_saat_migrasi(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -117,6 +147,7 @@ class GemmaDirectChatTests(unittest.TestCase):
             self.assertEqual(bot.memory["facts"], [{"content": "Fakta lama"}])
             self.assertEqual(bot.memory["topics"], ["topik lama"])
             self.assertEqual(bot.memory["semantic_facts"], [])
+            self.assertEqual(bot.memory["conversation_examples"], [])
 
     def test_ctrl_c_keluar_tanpa_memulai_pembelajaran(self):
         class FakeChat:
