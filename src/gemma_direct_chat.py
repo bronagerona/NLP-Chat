@@ -23,6 +23,7 @@ _MAX_MEMORY_BYTES = 90 * 1024 * 1024
 _MAX_FACTS = 2000
 _MAX_TOPICS = 500
 _HISTORY_MESSAGES = 6
+_MAX_LEARNED_CONVERSATIONS = 2000
 _DEFAULT_TIMEOUT = object()
 
 
@@ -66,6 +67,13 @@ class GemmaDirectChat:
             ][-_MAX_FACTS:] if isinstance(semantic_facts, list) else [],
             "topics": [x for x in topics if isinstance(x, str)][-_MAX_TOPICS:]
             if isinstance(topics, list) else [],
+            "conversation_examples": [
+                item for item in data.get("conversation_examples", [])
+                if isinstance(item, dict)
+                and isinstance(item.get("example_id"), str)
+                and isinstance(item.get("messages"), list)
+            ][-_MAX_LEARNED_CONVERSATIONS:]
+            if isinstance(data.get("conversation_examples", []), list) else [],
         }
 
     def _request(self, messages, max_tokens=256, temperature=0.7, timeout=_DEFAULT_TIMEOUT):
@@ -146,7 +154,7 @@ class GemmaDirectChat:
                 progress_fn(message)
 
         conversation = self.session_transcript or self.history
-        self.last_learning_stats = {"facts": 0, "topics": 0}
+        self.last_learning_stats = {"facts": 0, "topics": 0, "conversations": 0}
         if not conversation:
             report("Tidak ada percakapan baru untuk dipelajari.")
             return 0
@@ -181,9 +189,43 @@ class GemmaDirectChat:
                     known_topics.add(normalized.casefold())
                     topics_added += 1
 
+        valid_messages = [
+            {"role": item["role"], "content": item["content"]}
+            for item in conversation
+            if isinstance(item, Mapping)
+            and item.get("role") in {"user", "assistant"}
+            and isinstance(item.get("content"), str)
+            and item["content"].strip()
+        ]
+        conversation_added = 0
+        if valid_messages:
+            encoded = json.dumps(
+                valid_messages, ensure_ascii=False, sort_keys=True,
+                separators=(",", ":"),
+            )
+            import hashlib
+            example_id = "dialog-" + hashlib.sha256(
+                encoded.encode("utf-8")
+            ).hexdigest()[:24]
+            known_examples = {
+                item["example_id"] for item in self.memory["conversation_examples"]
+            }
+            if example_id not in known_examples:
+                self.memory["conversation_examples"].append({
+                    "example_id": example_id,
+                    "messages": valid_messages,
+                })
+                self.memory["conversation_examples"] = self.memory[
+                    "conversation_examples"
+                ][-_MAX_LEARNED_CONVERSATIONS:]
+                conversation_added = 1
+
         self.memory["semantic_facts"] = self.memory["semantic_facts"][-_MAX_FACTS:]
         self.memory["topics"] = self.memory["topics"][-_MAX_TOPICS:]
-        self.last_learning_stats = {"facts": facts_added, "topics": topics_added}
+        self.last_learning_stats = {
+            "facts": facts_added, "topics": topics_added,
+            "conversations": conversation_added,
+        }
         self._save_memory()
 
         report(
@@ -191,14 +233,15 @@ class GemmaDirectChat:
             f"{result['stats']['recognized_messages']} dikenali Parser."
         )
         report(
-            f"Tersimpan — {facts_added} fakta terstruktur baru, "
-            f"{topics_added} topik baru. Tidak ada teks transkrip yang disimpan."
+            f"Tersimpan — {conversation_added} pengalaman percakapan lengkap, "
+            f"{facts_added} fakta terstruktur, {topics_added} topik baru. "
+            "Percakapan menjadi data supervisi; ini belum mengubah bobot Joni."
         )
         self.history.clear()
         self.session_transcript.clear()
         self.chatbot.persistent_memory = self._neural_memory()
         self.chatbot.reset()
-        return facts_added + topics_added
+        return facts_added + topics_added + conversation_added
 
     def _save_memory(self):
         payload = json.dumps(self.memory, ensure_ascii=False, indent=2) + "\n"
