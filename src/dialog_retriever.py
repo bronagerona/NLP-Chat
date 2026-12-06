@@ -14,7 +14,7 @@ _STOPWORDS = {
     "ini", "itu", "ada", "adalah", "jadi", "karena", "agar", "supaya",
     "apa", "apakah", "bagaimana", "kenapa", "mengapa", "siapa", "kapan",
     "dimana", "mana", "berapa", "tolong", "dong", "deh", "sih", "ya",
-    "tidak", "tak", "bukan", "belum", "sudah", "telah", "akan", "sedang",
+    "sudah", "telah", "akan", "sedang", "jangan", "tanpa",
     "lagi", "mau", "ingin", "bisa", "dapat", "harus", "perlu", "lebih",
     "sangat", "cukup", "paling", "saja", "juga", "pun", "nih", "kok",
     "saat", "ketika", "waktu", "setelah", "sebelum", "kalau", "jika",
@@ -23,13 +23,22 @@ _STOPWORDS = {
 _PREFIXES = (
     ("meny", "s"), ("peny", "s"), ("meng", ""), ("peng", ""),
     ("men", ""), ("pen", ""), ("mem", ""), ("pem", ""),
-    ("ber", ""), ("ter", ""), ("per", ""), ("di", ""),
-    ("ke", ""), ("se", ""), ("be", ""), ("pe", ""), ("me", ""),
+    ("ber", ""), ("ter", ""), ("per", ""), ("di", ""), ("me", ""),
 )
 
 
 def _stem(token: str) -> str:
     """Stemming ringan dan konservatif untuk variasi imbuhan bahasa Indonesia."""
+    # Kata yang kebetulan diawali imbuhan tidak boleh dipotong.
+    exceptions = {
+        "sekolah", "selalu", "semua", "seperti", "sedikit", "sebab",
+        "terima", "terus", "terjadi", "terasa", "terlihat", "terkenal",
+        "berita", "berat", "berani", "pernah", "pengalaman", "pengetahuan",
+    }
+    if token in exceptions:
+        return token
+    if token == "pekerjaan":
+        return "kerja"
     word = token
     for suffix in ("kah", "lah", "tah", "pun"):
         if word.endswith(suffix) and len(word) - len(suffix) >= 4:
