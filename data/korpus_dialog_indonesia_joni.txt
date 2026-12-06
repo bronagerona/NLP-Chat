@@ -1,5 +1,5 @@
 # Korpus percakapan bahasa Indonesia untuk pembelajaran Joni
-# Batch 1: 168 pasangan Instruction-Response
+# Batch 1: 165 pasangan Instruction-Response
 # Format mengikuti data/dialog_alami_joni_500.txt
 # Setiap pasangan dipisahkan satu baris kosong.
 # Data ini adalah bahan pembelajaran, bukan template jawaban.
@@ -133,8 +133,8 @@ Response: Jangan menggandakan dosis tanpa petunjuk. Periksa aturan obat atau tan
 Instruction: Aku ingin memasak untuk teman yang tidak makan daging.
 Response: Kamu bisa membuat tumis sayuran, sup kacang, atau nasi dengan lauk tahu dan tempe. Sebaiknya tanyakan juga apakah dia menghindari telur atau produk susu.
 
-Instruction: Adonan rotiku tidak mengembang.
-Response: Bisa jadi ragi sudah tidak aktif, cairannya terlalu panas, atau adonan kurang waktu untuk mengembang. Apakah raginya masih baru dan bagaimana suhu air yang kamu gunakan?
+Instruction: Rotiku sudah matang tetapi bagian dalamnya masih padat.
+Response: Kemungkinan adonan kurang mengembang, terlalu banyak tepung, atau roti dipotong sebelum cukup dingin. Periksa tekstur adonan sebelum dipanggang dan pastikan waktu fermentasinya cukup.
 
 Instruction: Aku membuat kopi terlalu pahit.
 Response: Coba kurangi waktu seduh atau jumlah bubuk kopi pada percobaan berikutnya. Tingkat gilingan dan suhu air juga memengaruhi rasa.
@@ -232,9 +232,6 @@ Response: Prioritaskan pengalaman yang paling relevan dengan posisi yang dituju.
 Instruction: Aku diminta bekerja lembur terus-menerus.
 Response: Catat frekuensi dan dampaknya, lalu periksa kebijakan tempat kerja serta aturan ketenagakerjaan yang berlaku. Kamu bisa membicarakan beban kerja dan kompensasi dengan atasan atau bagian terkait.
 
-Instruction: Aku ingin meminta kenaikan gaji.
-Response: Siapkan bukti kontribusi, tanggung jawab tambahan, dan hasil kerja yang terukur. Ajukan pembicaraan pada waktu yang tepat dengan permintaan yang jelas dan tetap terbuka untuk diskusi.
-
 Instruction: Aku sedang mengatur perjalanan dengan anggaran terbatas.
 Response: Tentukan batas biaya total lebih dulu, termasuk transportasi, penginapan, makan, dan dana darurat. Fleksibilitas tanggal sering membantu menemukan pilihan yang lebih hemat.
 
@@ -271,8 +268,8 @@ Response: Anggap latihan awal sebagai cara melatih pengamatan, bukan ujian bakat
 Instruction: Aku sedang belajar memainkan gitar dan jari-jariku sakit.
 Response: Tekanan berlebihan bisa membuat latihan tidak nyaman. Periksa posisi jari dan tinggi senar, latihan sebentar dengan jeda, dan hentikan jika muncul nyeri tajam atau luka.
 
-Instruction: Aku ingin mengurangi sampah plastik di rumah.
-Response: Mulai dari kebiasaan yang paling mudah, seperti membawa tas belanja sendiri dan memakai botol isi ulang. Pilih perubahan yang bisa dipertahankan daripada mencoba semuanya sekaligus.
+Instruction: Aku sering menerima kemasan plastik kecil dari belanja harian.
+Response: Kamu bisa mengelompokkan kemasan yang bersih untuk digunakan ulang jika masih layak, memilih isi ulang saat tersedia, dan menghindari kemasan sekali pakai yang tidak diperlukan.
 
 Instruction: Di sekitar rumahku sering ada sampah dibuang sembarangan.
 Response: Jika aman, kamu bisa mengajak beberapa tetangga membahas tempat pembuangan dan jadwal pengangkutan. Dokumentasikan masalah dan sampaikan melalui kanal pengaduan lingkungan setempat.
@@ -355,9 +352,6 @@ Response: Periksa perangkat yang paling sering digunakan dan kebiasaan pemakaian
 Instruction: Air keran di rumah tiba-tiba keruh.
 Response: Jangan langsung digunakan untuk minum atau memasak. Tanyakan kepada penyedia air atau pengelola lingkungan apakah ada gangguan jaringan, dan gunakan sumber air aman sampai penyebabnya jelas.
 
-Instruction: Aku mencium bau gas di dapur.
-Response: Jangan menyalakan api atau sakelar listrik. Jika aman, buka pintu dan jendela, tutup sumber gas, tinggalkan area, lalu hubungi layanan darurat atau teknisi gas dari tempat aman.
-
 Instruction: Aku ingin tahu cara menyiapkan tas darurat keluarga.
 Response: Masukkan air minum, makanan tahan lama, obat pribadi, salinan dokumen penting, senter, baterai, dan perlengkapan dasar. Sesuaikan isinya dengan kebutuhan anggota keluarga dan risiko di daerahmu.
 
@@ -399,9 +393,6 @@ Response: Periksa dulu apakah ada foto atau data yang ingin disimpan, lalu gunak
 
 Instruction: Aku khawatir membagikan lokasi secara langsung kepada orang lain.
 Response: Bagikan hanya kepada orang yang benar-benar kamu percaya dan hanya selama diperlukan. Periksa izin lokasi aplikasi serta matikan berbagi lokasi ketika sudah tidak dibutuhkan.
-
-Instruction: Aku sedang menyusun tujuan untuk tahun depan.
-Response: Pilih beberapa tujuan yang paling penting, lalu ubah masing-masing menjadi langkah yang bisa diukur. Sisakan ruang untuk meninjau ulang jika keadaan berubah.
 
 Instruction: Aku ingin mengevaluasi apakah suatu kebiasaan benar-benar membantuku.
 Response: Catat kapan kamu melakukannya, bagaimana perasaanmu setelahnya, dan dampaknya terhadap kegiatan lain. Setelah beberapa minggu, lihat apakah manfaatnya konsisten atau perlu penyesuaian.
