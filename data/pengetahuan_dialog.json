@@ -4,497 +4,824 @@
   "method": "tf-idf-retrieval",
   "description": "Indeks pencarian pasangan dialog. Ini bukan model bahasa generatif dan tidak mengarang jawaban baru.",
   "stats": {
-    "source_pairs": 216,
-    "unique_dialogs": 216,
-    "vocabulary_size": 486
+    "source_pairs": 500,
+    "unique_dialogs": 496,
+    "vocabulary_size": 813
   },
   "idf": {
-    "acara": 4.46360662,
-    "ada": 3.50809518,
-    "adikku": 4.97443225,
-    "air": 4.97443225,
-    "ajakan": 4.97443225,
-    "akan": 4.46360662,
-    "akhir": 4.12713439,
-    "aku": 0.33325162,
-    "akun": 4.97443225,
-    "alamat": 4.46360662,
-    "alarmku": 4.97443225,
-    "aneh": 4.97443225,
-    "apa": 3.50809518,
-    "apakah": 4.97443225,
-    "aplikasi": 4.97443225,
-    "artikel": 4.97443225,
-    "asin": 4.97443225,
-    "atasan": 4.97443225,
-    "awal": 4.97443225,
-    "ayahku": 4.97443225,
-    "badan": 4.97443225,
-    "bagaimana": 4.12713439,
-    "bagus": 4.97443225,
-    "bahan": 4.97443225,
-    "bahasa": 4.97443225,
-    "baik": 4.46360662,
-    "ban": 4.97443225,
-    "bangga": 4.97443225,
-    "bangun": 4.12713439,
-    "bantuan": 4.97443225,
-    "banyak": 3.67514926,
-    "barang": 4.12713439,
-    "baru": 2.77720767,
-    "baterai": 4.97443225,
-    "bau": 4.97443225,
-    "bedanya": 4.97443225,
-    "bekerja": 4.46360662,
-    "belajar": 2.85416871,
-    "belum": 2.93755032,
-    "benar": 4.97443225,
-    "bepergian": 4.97443225,
-    "berangkat": 4.97443225,
-    "berantakan": 4.97443225,
-    "berbeda": 4.46360662,
-    "berbicara": 4.46360662,
-    "berbunyi": 4.97443225,
-    "berhasil": 3.87581996,
-    "berhenti": 4.97443225,
-    "beri": 4.97443225,
-    "berita": 4.46360662,
-    "berjalan": 3.67514926,
-    "berkonsentrasi": 4.97443225,
-    "bermain": 4.46360662,
-    "bermanfaat": 4.97443225,
-    "bertanya": 4.97443225,
-    "bertemu": 4.97443225,
-    "bertengkar": 4.97443225,
-    "berubah": 4.97443225,
-    "berulang": 4.97443225,
-    "besok": 3.67514926,
-    "bingung": 4.46360662,
-    "bisa": 3.87581996,
-    "bisnis": 4.97443225,
-    "bocor": 4.97443225,
-    "boleh": 4.97443225,
-    "buah": 4.97443225,
-    "buatan": 4.97443225,
-    "bug": 4.97443225,
-    "buku": 4.46360662,
-    "bulan": 4.97443225,
-    "buruk": 4.97443225,
-    "bus": 4.97443225,
-    "busnya": 4.97443225,
-    "cabai": 4.46360662,
-    "cara": 4.12713439,
-    "cepat": 3.67514926,
-    "cerita": 4.46360662,
-    "ceritaku": 4.97443225,
-    "commit": 4.97443225,
-    "contoh": 4.97443225,
-    "cuaca": 4.97443225,
-    "cuciku": 4.97443225,
-    "cuma": 4.46360662,
-    "dan": 4.46360662,
-    "dapur": 4.97443225,
-    "dapurku": 4.97443225,
-    "dari": 3.67514926,
-    "dariku": 4.97443225,
-    "datang": 4.12713439,
-    "dengan": 3.0285221,
-    "depan": 4.12713439,
-    "di": 2.63905733,
-    "dihargai": 4.97443225,
-    "dikirim": 4.97443225,
-    "dipanggil": 4.97443225,
-    "diri": 4.97443225,
-    "diriku": 4.97443225,
-    "dokumen": 4.97443225,
-    "dompet": 4.97443225,
-    "dua": 4.97443225,
-    "email": 4.97443225,
-    "error": 4.97443225,
-    "esok": 4.97443225,
-    "fi": 4.97443225,
-    "file": 4.97443225,
-    "film": 4.97443225,
-    "filmnya": 4.97443225,
-    "formulir": 4.97443225,
-    "foto": 4.12713439,
-    "fotografi": 4.97443225,
-    "gagal": 4.46360662,
-    "gaji": 4.97443225,
-    "gambarku": 4.97443225,
-    "gas": 4.97443225,
-    "gelap": 4.97443225,
-    "git": 4.97443225,
-    "gitar": 4.97443225,
-    "goreng": 4.97443225,
-    "gugup": 4.97443225,
-    "guru": 4.97443225,
-    "habis": 4.97443225,
-    "hal": 4.97443225,
-    "halaman": 4.97443225,
-    "halo": 4.97443225,
-    "hampir": 4.46360662,
-    "hangat": 4.97443225,
-    "harapan": 4.97443225,
-    "harga": 4.46360662,
-    "hari": 2.85416871,
-    "harus": 3.36499433,
-    "hasil": 4.46360662,
-    "hobi": 4.97443225,
-    "hujan": 4.97443225,
-    "ibuku": 4.97443225,
-    "ide": 4.46360662,
-    "identitas": 4.97443225,
-    "informasi": 4.97443225,
-    "ingin": 1.54044504,
-    "ini": 2.40948289,
-    "inspirasi": 4.97443225,
-    "internet": 4.46360662,
-    "isi": 4.97443225,
-    "istilah": 4.97443225,
-    "istirahat": 4.97443225,
-    "itu": 4.97443225,
-    "izin": 4.97443225,
-    "jadwal": 4.97443225,
-    "jadwalku": 4.97443225,
-    "jalan": 4.46360662,
-    "jalanan": 4.97443225,
-    "jam": 4.97443225,
-    "jangan": 4.97443225,
-    "janji": 4.46360662,
-    "jarak": 4.97443225,
-    "jauh": 4.46360662,
-    "jawabanmu": 4.97443225,
-    "jelas": 4.97443225,
-    "jelaskan": 4.97443225,
-    "juga": 4.46360662,
-    "kabar": 4.46360662,
-    "kakakku": 4.97443225,
-    "kaki": 4.97443225,
-    "kalau": 4.97443225,
-    "kali": 4.97443225,
-    "kamar": 4.12713439,
-    "kamarku": 4.97443225,
-    "kami": 4.97443225,
-    "kamu": 4.46360662,
-    "kantor": 4.46360662,
-    "karena": 4.97443225,
-    "kasar": 4.97443225,
-    "kasih": 4.46360662,
-    "kata": 4.12713439,
-    "ke": 3.87581996,
-    "kebiasaan": 4.97443225,
-    "kecil": 4.12713439,
-    "kedaluwarsa": 4.97443225,
-    "kehabisan": 4.46360662,
-    "kehilangan": 4.97443225,
-    "kejutan": 4.97443225,
-    "keluar": 4.97443225,
-    "keluarga": 4.97443225,
-    "kembali": 4.97443225,
-    "kempis": 4.97443225,
-    "kenaikan": 4.97443225,
-    "kenapa": 4.97443225,
-    "kepada": 4.46360662,
-    "keputusan": 4.97443225,
-    "keran": 4.97443225,
-    "keras": 4.97443225,
-    "kereta": 4.97443225,
-    "kerja": 4.97443225,
-    "kerjaku": 4.46360662,
-    "kesal": 4.97443225,
-    "kesalahan": 4.97443225,
-    "kesepian": 4.97443225,
-    "ketemu": 4.97443225,
-    "khawatir": 4.97443225,
-    "kode": 4.46360662,
-    "kodeku": 4.97443225,
-    "kompor": 4.97443225,
-    "komputer": 4.97443225,
-    "konten": 4.97443225,
-    "kopi": 4.97443225,
-    "kosakata": 4.97443225,
-    "kota": 4.97443225,
-    "kritik": 4.46360662,
-    "kuat": 4.97443225,
-    "kubayangkan": 4.97443225,
-    "kubuat": 4.97443225,
-    "kucing": 4.97443225,
-    "kucingku": 4.97443225,
-    "kue": 4.97443225,
-    "kukenal": 4.97443225,
-    "kulakukan": 4.97443225,
-    "kulkas": 4.97443225,
-    "kunci": 4.97443225,
-    "lagi": 3.87581996,
-    "lain": 4.97443225,
-    "lama": 3.87581996,
-    "lambat": 4.97443225,
-    "lampu": 4.97443225,
-    "langsung": 4.97443225,
-    "lapar": 4.97443225,
-    "laptop": 4.97443225,
-    "layu": 4.97443225,
-    "lebih": 3.23983119,
-    "liburan": 4.97443225,
-    "lingkungan": 4.97443225,
-    "luang": 4.97443225,
-    "luar": 4.97443225,
-    "lupa": 3.0285221,
-    "maaf": 4.97443225,
-    "macet": 4.97443225,
-    "makan": 4.12713439,
-    "malam": 4.97443225,
-    "malas": 4.97443225,
-    "mana": 4.46360662,
-    "manis": 4.97443225,
-    "masakanku": 4.97443225,
-    "masih": 4.97443225,
-    "mati": 4.97443225,
-    "mau": 3.67514926,
-    "melakukan": 4.97443225,
-    "melelahkan": 4.97443225,
-    "melihat": 4.97443225,
-    "memasak": 4.12713439,
-    "memasukkan": 4.97443225,
-    "mematikan": 4.97443225,
-    "membaca": 4.46360662,
-    "membalas": 4.97443225,
-    "membandingkan": 4.97443225,
-    "membantu": 4.97443225,
-    "membatalkan": 4.97443225,
-    "membawa": 4.46360662,
-    "membeli": 3.67514926,
-    "membengkak": 4.97443225,
-    "membereskan": 4.97443225,
-    "memberi": 4.46360662,
-    "membuat": 3.23983119,
-    "membuatku": 4.97443225,
-    "membuka": 4.97443225,
-    "memeriksa": 4.97443225,
-    "memilih": 4.46360662,
-    "meminjam": 4.97443225,
-    "meminta": 3.87581996,
-    "memori": 4.97443225,
-    "memperbaiki": 4.46360662,
-    "mempertimbangkan": 4.97443225,
-    "memutar": 4.97443225,
-    "menabung": 4.97443225,
-    "menampilkan": 4.97443225,
-    "menanam": 4.97443225,
-    "menarik": 4.97443225,
-    "mencari": 4.97443225,
-    "mencatat": 4.97443225,
-    "mencium": 4.97443225,
-    "mencoba": 3.87581996,
-    "mencuci": 4.97443225,
-    "mencurigakan": 4.97443225,
-    "mendadak": 4.97443225,
-    "mendapat": 4.12713439,
-    "mendengar": 4.97443225,
-    "mendengarkan": 4.12713439,
-    "menemukan": 4.97443225,
-    "menerima": 4.12713439,
-    "mengadakan": 4.97443225,
-    "mengajak": 4.97443225,
-    "mengatakan": 4.97443225,
-    "mengatur": 4.97443225,
-    "mengecat": 4.97443225,
-    "mengeluhkan": 4.97443225,
-    "mengerti": 4.46360662,
-    "mengetik": 4.46360662,
-    "menggambar": 4.97443225,
-    "menggunakan": 4.97443225,
-    "menghadapi": 4.97443225,
-    "menghapus": 4.97443225,
-    "menghubungi": 4.97443225,
-    "mengirim": 4.46360662,
-    "mengisi": 4.97443225,
-    "mengobrol": 4.97443225,
-    "mengubah": 4.12713439,
-    "mengucapkan": 4.97443225,
-    "mengurangi": 4.12713439,
-    "menjaga": 4.97443225,
-    "menjual": 4.97443225,
-    "menolak": 4.97443225,
-    "menonton": 4.46360662,
-    "menulis": 4.46360662,
-    "menunda": 4.97443225,
-    "menunggu": 3.87581996,
-    "menurutmu": 4.12713439,
-    "menyakiti": 4.97443225,
-    "menyelesaikan": 4.97443225,
-    "menyetir": 4.97443225,
-    "menyiapkan": 4.97443225,
-    "menyimpan": 4.97443225,
-    "menyusun": 4.97443225,
-    "merangkum": 4.97443225,
-    "merapikan": 4.97443225,
-    "merasa": 3.67514926,
-    "merayakan": 4.97443225,
-    "mesin": 4.97443225,
-    "minggu": 4.97443225,
-    "mingguan": 4.97443225,
-    "minta": 4.97443225,
-    "minum": 4.97443225,
-    "minuman": 4.97443225,
-    "mobil": 4.97443225,
-    "motor": 4.97443225,
-    "motorku": 4.97443225,
-    "mulai": 3.87581996,
-    "musik": 4.46360662,
-    "naik": 4.12713439,
-    "nama": 4.46360662,
-    "nanti": 4.97443225,
-    "nasi": 4.97443225,
-    "nyambung": 4.97443225,
-    "orang": 3.87581996,
-    "otp": 4.97443225,
-    "padat": 4.97443225,
-    "pagi": 3.87581996,
-    "paham": 4.97443225,
-    "pahit": 4.97443225,
-    "pakaian": 4.97443225,
-    "paket": 4.97443225,
-    "panas": 4.46360662,
-    "panjang": 4.46360662,
-    "pantai": 4.97443225,
-    "pasangan": 4.97443225,
-    "pasanganku": 4.97443225,
-    "pasar": 4.97443225,
-    "payung": 4.97443225,
-    "pegal": 4.97443225,
-    "pekan": 4.97443225,
-    "pekerjaan": 3.87581996,
-    "pelanggan": 4.97443225,
-    "pembicaraan": 4.97443225,
-    "pemeriksaan": 4.97443225,
-    "pemrograman": 4.97443225,
-    "pencapaian": 4.97443225,
-    "pendapat": 4.97443225,
-    "pendapatmu": 4.97443225,
-    "pendek": 4.46360662,
-    "pengeluaran": 4.97443225,
-    "pengeluaranku": 4.97443225,
-    "pengiriman": 4.97443225,
-    "penjelasan": 4.97443225,
-    "penuh": 4.97443225,
-    "percakapan": 4.97443225,
-    "percaya": 4.97443225,
-    "pergi": 4.12713439,
-    "perkiraan": 4.97443225,
-    "pernah": 4.46360662,
-    "pertamaku": 4.97443225,
-    "pesan": 4.12713439,
-    "pesanannya": 4.97443225,
-    "pesanku": 4.97443225,
-    "pikiran": 4.97443225,
-    "pindah": 4.46360662,
-    "pisang": 4.97443225,
-    "plastik": 4.97443225,
-    "ponsel": 4.97443225,
-    "ponselku": 4.12713439,
-    "programku": 4.97443225,
-    "proyekku": 4.97443225,
-    "pujian": 4.97443225,
-    "punya": 3.50809518,
-    "punyaku": 4.97443225,
-    "push": 4.97443225,
-    "ragu": 4.97443225,
-    "rasanya": 4.97443225,
-    "rekan": 4.97443225,
-    "rencana": 4.97443225,
-    "rencanaku": 4.46360662,
-    "resmi": 4.97443225,
-    "rotiku": 4.97443225,
-    "rumah": 3.67514926,
-    "rumahku": 4.97443225,
-    "rutinitas": 4.97443225,
-    "saat": 3.67514926,
-    "sakit": 4.97443225,
-    "salah": 4.12713439,
-    "sampah": 4.97443225,
-    "sampai": 4.46360662,
-    "sandi": 4.46360662,
-    "sangat": 4.46360662,
-    "satu": 4.97443225,
-    "sebagus": 4.97443225,
-    "sebentar": 4.97443225,
-    "sebuah": 4.97443225,
-    "sedang": 2.40948289,
-    "sederhana": 4.12713439,
-    "sedih": 4.97443225,
-    "sejak": 4.97443225,
-    "sekali": 3.67514926,
-    "selesai": 4.46360662,
-    "semua": 4.97443225,
-    "sendiri": 4.12713439,
-    "sengaja": 4.97443225,
-    "sepeda": 4.12713439,
-    "sering": 3.50809518,
-    "seseorang": 4.46360662,
-    "sesuai": 4.97443225,
-    "sesuatu": 4.46360662,
-    "setelah": 4.97443225,
-    "setiap": 4.46360662,
-    "setuju": 4.97443225,
-    "sibuk": 4.97443225,
-    "solusi": 4.97443225,
-    "sopan": 4.97443225,
-    "stasiun": 4.97443225,
-    "suara": 4.97443225,
-    "sudah": 3.50809518,
-    "suka": 4.46360662,
-    "sulit": 4.46360662,
-    "sungkan": 4.97443225,
-    "sup": 4.97443225,
-    "surat": 4.97443225,
-    "susah": 4.97443225,
-    "tadi": 4.12713439,
-    "tahu": 4.12713439,
-    "tahun": 4.46360662,
-    "takut": 3.87581996,
-    "tamu": 4.97443225,
-    "tanamanku": 4.97443225,
-    "tanpa": 4.46360662,
-    "tapi": 4.97443225,
-    "tas": 4.97443225,
-    "teh": 4.97443225,
-    "telur": 4.97443225,
-    "teman": 3.36499433,
-    "temanku": 3.87581996,
-    "tempat": 4.97443225,
-    "tentang": 4.97443225,
-    "terasa": 4.46360662,
-    "teratur": 4.97443225,
-    "terdengar": 4.97443225,
-    "terima": 4.46360662,
-    "terlalu": 2.93755032,
-    "terlambat": 4.97443225,
-    "ternyata": 4.97443225,
-    "tersambung": 4.97443225,
-    "tersesat": 4.97443225,
-    "tertinggal": 4.97443225,
-    "tertunda": 4.97443225,
-    "tetanggaku": 4.97443225,
-    "tetapi": 3.50809518,
-    "tiba": 4.46360662,
-    "tidak": 2.26638204,
-    "tidur": 4.12713439,
-    "toko": 4.97443225,
-    "tugas": 4.97443225,
-    "tujuan": 4.97443225,
-    "uang": 4.97443225,
-    "ujian": 4.97443225,
-    "ulang": 4.97443225,
-    "umum": 4.97443225,
-    "untuk": 3.36499433,
-    "variabel": 4.97443225,
-    "video": 4.97443225,
-    "waktu": 3.87581996,
-    "wawancara": 4.12713439,
-    "wi": 4.97443225,
-    "yang": 2.51769647
+    "acara": 5.29229929,
+    "ada": 3.68286138,
+    "adikku": 5.80312492,
+    "adonan": 5.80312492,
+    "adopsi": 5.80312492,
+    "agar": 5.80312492,
+    "air": 4.95582706,
+    "ajakan": 5.80312492,
+    "akan": 5.29229929,
+    "akhir": 4.19368701,
+    "aktif": 5.80312492,
+    "aku": 0.42939091,
+    "akun": 4.95582706,
+    "akunku": 5.80312492,
+    "alamat": 5.29229929,
+    "alarmku": 5.29229929,
+    "aneh": 5.80312492,
+    "anggaran": 5.80312492,
+    "angin": 5.80312492,
+    "anjing": 5.29229929,
+    "anjingku": 5.80312492,
+    "apa": 3.76624299,
+    "apakah": 5.80312492,
+    "aplikasi": 4.95582706,
+    "artikel": 5.29229929,
+    "asin": 5.29229929,
+    "asing": 5.80312492,
+    "astronomi": 5.80312492,
+    "atasan": 5.80312492,
+    "audio": 5.80312492,
+    "awal": 5.80312492,
+    "ayahku": 5.80312492,
+    "bacaan": 5.80312492,
+    "badan": 5.80312492,
+    "bagaimana": 3.18816514,
+    "bagasiku": 5.80312492,
+    "bagus": 5.80312492,
+    "bahan": 5.80312492,
+    "bahasa": 4.19368701,
+    "baik": 4.70451263,
+    "baking": 5.80312492,
+    "ban": 4.70451263,
+    "bangga": 5.80312492,
+    "bangun": 4.70451263,
+    "bantat": 5.80312492,
+    "bantuan": 4.95582706,
+    "banyak": 4.06852386,
+    "barang": 4.70451263,
+    "baru": 3.14053709,
+    "baterai": 5.29229929,
+    "bau": 5.80312492,
+    "bawa": 5.80312492,
+    "bayar": 5.80312492,
+    "beberapa": 5.80312492,
+    "bedanya": 5.29229929,
+    "begadang": 5.80312492,
+    "bekal": 5.29229929,
+    "bekerja": 5.29229929,
+    "belajar": 2.58424909,
+    "belajarku": 5.80312492,
+    "belanja": 5.80312492,
+    "belum": 3.18816514,
+    "benar": 5.29229929,
+    "bepergian": 5.80312492,
+    "berada": 5.80312492,
+    "berangkat": 4.95582706,
+    "berantakan": 4.95582706,
+    "berat": 5.80312492,
+    "berbeda": 5.29229929,
+    "berbicara": 5.29229929,
+    "berbunyi": 5.80312492,
+    "berenang": 5.29229929,
+    "bergerak": 5.80312492,
+    "berhasil": 4.70451263,
+    "berhenti": 5.29229929,
+    "beri": 5.80312492,
+    "berita": 4.50384193,
+    "berjalan": 4.33678785,
+    "berkebun": 5.80312492,
+    "berkemah": 5.80312492,
+    "berkonsentrasi": 5.80312492,
+    "bermain": 5.29229929,
+    "bermanfaat": 5.80312492,
+    "berolahraga": 5.80312492,
+    "berpikir": 5.80312492,
+    "bertanya": 5.80312492,
+    "bertemu": 5.80312492,
+    "bertengkar": 5.80312492,
+    "berubah": 5.80312492,
+    "berulang": 5.80312492,
+    "besok": 4.33678785,
+    "biaya": 5.80312492,
+    "bicara": 5.29229929,
+    "bikin": 5.80312492,
+    "bingung": 4.06852386,
+    "bintang": 5.80312492,
+    "birdwatching": 5.80312492,
+    "bisa": 4.06852386,
+    "bisnis": 5.80312492,
+    "bocor": 5.29229929,
+    "boleh": 5.80312492,
+    "boros": 5.80312492,
+    "bosan": 5.80312492,
+    "buah": 5.80312492,
+    "buatan": 5.80312492,
+    "buatanku": 5.80312492,
+    "bug": 5.80312492,
+    "buku": 4.33678785,
+    "bulan": 4.95582706,
+    "bulanan": 5.80312492,
+    "buntu": 5.80312492,
+    "buram": 5.80312492,
+    "buruk": 5.80312492,
+    "burung": 5.80312492,
+    "bus": 5.80312492,
+    "busnya": 5.80312492,
+    "busuk": 5.80312492,
+    "butuh": 5.80312492,
+    "cabai": 4.33678785,
+    "camping": 5.80312492,
+    "cara": 4.70451263,
+    "cepat": 3.76624299,
+    "cerita": 4.70451263,
+    "ceritaku": 5.80312492,
+    "checkout": 5.80312492,
+    "cocok": 5.29229929,
+    "coding": 5.80312492,
+    "commit": 5.80312492,
+    "contoh": 5.80312492,
+    "cuaca": 5.80312492,
+    "cuciku": 5.80312492,
+    "cukup": 5.80312492,
+    "cuma": 5.29229929,
+    "cuti": 5.80312492,
+    "daerah": 5.80312492,
+    "daftar": 5.80312492,
+    "dalam": 5.80312492,
+    "dan": 4.95582706,
+    "dapur": 5.29229929,
+    "dapurku": 5.80312492,
+    "dari": 4.50384193,
+    "dariku": 5.80312492,
+    "daring": 5.80312492,
+    "dasar": 5.29229929,
+    "data": 5.29229929,
+    "datang": 4.70451263,
+    "daun": 5.29229929,
+    "daunnya": 5.80312492,
+    "deg": 5.80312492,
+    "degan": 5.80312492,
+    "delay": 5.80312492,
+    "dengan": 3.60590034,
+    "denganku": 5.80312492,
+    "depan": 4.70451263,
+    "deras": 5.80312492,
+    "desain": 5.29229929,
+    "di": 2.75860248,
+    "diberikan": 5.80312492,
+    "dihargai": 5.80312492,
+    "dijalankan": 5.80312492,
+    "dijawab": 5.80312492,
+    "dikirim": 5.80312492,
+    "dimengerti": 5.80312492,
+    "diminta": 5.80312492,
+    "dipanggil": 5.80312492,
+    "dipisah": 5.80312492,
+    "diretas": 5.80312492,
+    "diri": 5.80312492,
+    "diriku": 5.80312492,
+    "diservis": 5.80312492,
+    "disiapkan": 5.80312492,
+    "diskon": 5.80312492,
+    "diterima": 5.80312492,
+    "ditolak": 5.80312492,
+    "dokter": 5.80312492,
+    "dokumen": 5.29229929,
+    "dompet": 5.80312492,
+    "dosen": 5.29229929,
+    "dua": 5.80312492,
+    "duduk": 5.80312492,
+    "dugaan": 5.80312492,
+    "email": 5.29229929,
+    "enaknya": 5.80312492,
+    "entah": 5.80312492,
+    "error": 4.95582706,
+    "esok": 5.80312492,
+    "excel": 5.29229929,
+    "fi": 5.29229929,
+    "file": 5.29229929,
+    "film": 4.50384193,
+    "filmnya": 5.80312492,
+    "fokus": 5.80312492,
+    "formula": 5.80312492,
+    "formulir": 5.80312492,
+    "foto": 4.19368701,
+    "fotografi": 5.80312492,
+    "gagal": 4.70451263,
+    "gaji": 4.95582706,
+    "gambarku": 5.29229929,
+    "garam": 5.80312492,
+    "garis": 5.80312492,
+    "gas": 4.95582706,
+    "gelap": 5.80312492,
+    "gemetar": 5.80312492,
+    "git": 4.95582706,
+    "gitar": 4.70451263,
+    "gitarku": 5.80312492,
+    "github": 5.80312492,
+    "goreng": 5.80312492,
+    "goyang": 5.80312492,
+    "grafis": 5.80312492,
+    "grammar": 5.80312492,
+    "gugup": 4.70451263,
+    "gula": 5.80312492,
+    "gunung": 5.80312492,
+    "guru": 5.80312492,
+    "habis": 4.70451263,
+    "hadapan": 5.80312492,
+    "hal": 5.80312492,
+    "halaman": 5.80312492,
+    "halo": 5.80312492,
+    "hampir": 5.29229929,
+    "hangat": 5.80312492,
+    "harapan": 5.80312492,
+    "harga": 4.95582706,
+    "hari": 3.60590034,
+    "harus": 3.95729823,
+    "hasil": 4.70451263,
+    "hemat": 5.80312492,
+    "hewan": 5.80312492,
+    "hewanku": 5.80312492,
+    "hias": 5.80312492,
+    "hidup": 5.80312492,
+    "hiking": 5.29229929,
+    "hilang": 4.95582706,
+    "hobi": 5.80312492,
+    "hp": 4.95582706,
+    "hujan": 4.95582706,
+    "ibuku": 5.80312492,
+    "ide": 4.70451263,
+    "identitas": 5.80312492,
+    "ikut": 5.80312492,
+    "ilmiah": 5.80312492,
+    "informasi": 5.80312492,
+    "ingat": 5.29229929,
+    "inggris": 4.95582706,
+    "ingin": 1.47678719,
+    "ini": 3.00991691,
+    "inspirasi": 5.80312492,
+    "instruksi": 5.80312492,
+    "internet": 4.70451263,
+    "interview": 5.80312492,
+    "isi": 5.80312492,
+    "istilah": 5.80312492,
+    "istirahat": 5.80312492,
+    "itu": 5.80312492,
+    "izin": 5.80312492,
+    "jadi": 5.29229929,
+    "jadwal": 4.50384193,
+    "jadwalku": 5.80312492,
+    "jalan": 4.70451263,
+    "jalanan": 5.80312492,
+    "jalur": 5.80312492,
+    "jam": 5.80312492,
+    "jangan": 5.80312492,
+    "janji": 4.50384193,
+    "jarak": 5.80312492,
+    "jauh": 5.29229929,
+    "jawaban": 5.80312492,
+    "jawabanmu": 5.80312492,
+    "jelas": 5.80312492,
+    "jelaskan": 5.80312492,
+    "jogging": 5.29229929,
+    "juga": 5.29229929,
+    "jurnal": 5.80312492,
+    "kabar": 4.95582706,
+    "kadang": 5.80312492,
+    "kakakku": 5.80312492,
+    "kaki": 5.80312492,
+    "kaku": 5.80312492,
+    "kalau": 5.80312492,
+    "kali": 5.80312492,
+    "kamar": 4.70451263,
+    "kamarku": 5.80312492,
+    "kami": 5.80312492,
+    "kamu": 5.29229929,
+    "kantor": 4.95582706,
+    "kapan": 5.80312492,
+    "karena": 4.70451263,
+    "kasar": 5.80312492,
+    "kasih": 5.29229929,
+    "kata": 4.50384193,
+    "ke": 3.68286138,
+    "kebanyakan": 5.80312492,
+    "kebiasaan": 4.95582706,
+    "kecil": 4.50384193,
+    "kedaluwarsa": 5.80312492,
+    "kehabisan": 4.95582706,
+    "kehilangan": 5.29229929,
+    "kehujanan": 5.80312492,
+    "kejutan": 5.80312492,
+    "kelas": 5.80312492,
+    "keluar": 5.80312492,
+    "keluarga": 5.80312492,
+    "kemahku": 5.80312492,
+    "kemampuan": 5.80312492,
+    "kembali": 5.80312492,
+    "kempis": 5.29229929,
+    "kenaikan": 5.80312492,
+    "kenapa": 5.80312492,
+    "kepada": 5.29229929,
+    "keputusan": 5.80312492,
+    "keran": 5.80312492,
+    "keras": 5.80312492,
+    "kereta": 4.95582706,
+    "keriting": 5.80312492,
+    "kerja": 4.50384193,
+    "kerjaku": 4.95582706,
+    "kesal": 5.80312492,
+    "kesalahan": 5.80312492,
+    "kesepian": 5.80312492,
+    "kesulitan": 5.29229929,
+    "ketemu": 5.29229929,
+    "ketika": 5.29229929,
+    "ketinggalan": 5.80312492,
+    "kewalahan": 5.80312492,
+    "keyboard": 5.80312492,
+    "khawatir": 5.29229929,
+    "kode": 5.29229929,
+    "kodeku": 4.95582706,
+    "kompor": 5.80312492,
+    "kompos": 5.29229929,
+    "komputer": 5.80312492,
+    "konsep": 5.80312492,
+    "konsisten": 5.80312492,
+    "konsultasi": 5.80312492,
+    "konten": 5.80312492,
+    "koperku": 5.80312492,
+    "kopi": 5.80312492,
+    "korea": 5.29229929,
+    "kosakata": 5.29229929,
+    "kosong": 5.80312492,
+    "kota": 5.29229929,
+    "kritik": 5.29229929,
+    "kritis": 5.80312492,
+    "ku": 4.95582706,
+    "kuat": 5.80312492,
+    "kubaca": 5.29229929,
+    "kubayangkan": 5.80312492,
+    "kubeli": 5.80312492,
+    "kubuat": 4.95582706,
+    "kucing": 4.95582706,
+    "kucingku": 5.80312492,
+    "kue": 5.80312492,
+    "kuikuti": 5.80312492,
+    "kukembalikan": 5.80312492,
+    "kukenal": 5.80312492,
+    "kulakukan": 5.80312492,
+    "kulkas": 5.29229929,
+    "kunci": 5.80312492,
+    "kupilih": 5.80312492,
+    "kurang": 5.29229929,
+    "kursi": 5.80312492,
+    "kursus": 4.95582706,
+    "kutumpangi": 5.80312492,
+    "kutunda": 5.80312492,
+    "lagi": 4.50384193,
+    "lain": 5.80312492,
+    "lama": 4.06852386,
+    "lamaran": 5.80312492,
+    "lambat": 5.29229929,
+    "lampu": 5.80312492,
+    "langsung": 5.80312492,
+    "lapar": 5.80312492,
+    "laptop": 4.95582706,
+    "lari": 5.29229929,
+    "latihan": 5.29229929,
+    "layu": 5.29229929,
+    "lebih": 3.53444138,
+    "lelah": 5.80312492,
+    "lemot": 5.80312492,
+    "libur": 5.80312492,
+    "liburan": 4.95582706,
+    "lingkungan": 5.29229929,
+    "lokal": 5.80312492,
+    "lowongan": 5.80312492,
+    "luang": 5.80312492,
+    "luar": 5.80312492,
+    "lupa": 3.34638915,
+    "maaf": 5.80312492,
+    "macet": 5.80312492,
+    "makan": 4.70451263,
+    "makanan": 5.29229929,
+    "makanku": 5.80312492,
+    "malam": 4.70451263,
+    "malamku": 5.80312492,
+    "malas": 5.29229929,
+    "malu": 5.80312492,
+    "mana": 4.50384193,
+    "manis": 5.29229929,
+    "masak": 5.80312492,
+    "masakanku": 5.29229929,
+    "masih": 4.70451263,
+    "masuk": 4.70451263,
+    "matematika": 5.29229929,
+    "materi": 5.29229929,
+    "mati": 5.80312492,
+    "mau": 2.89440402,
+    "media": 5.80312492,
+    "median": 5.29229929,
+    "medsosku": 5.80312492,
+    "melakukan": 5.29229929,
+    "melatih": 5.80312492,
+    "melelahkan": 5.80312492,
+    "melihat": 5.29229929,
+    "melindungi": 5.80312492,
+    "memahami": 4.95582706,
+    "memakai": 5.80312492,
+    "memasak": 4.50384193,
+    "memasukkan": 5.80312492,
+    "mematikan": 5.80312492,
+    "membaca": 4.50384193,
+    "membalas": 5.29229929,
+    "membandingkan": 5.80312492,
+    "membangun": 5.29229929,
+    "membantu": 5.80312492,
+    "membatalkan": 5.80312492,
+    "membawa": 4.95582706,
+    "membeli": 4.33678785,
+    "membengkak": 5.80312492,
+    "membereskan": 5.80312492,
+    "memberi": 5.29229929,
+    "membingungkan": 4.95582706,
+    "membuat": 3.18816514,
+    "membuatku": 5.29229929,
+    "membuka": 5.80312492,
+    "memelihara": 5.80312492,
+    "memeriksa": 5.80312492,
+    "memilah": 5.80312492,
+    "memilih": 5.29229929,
+    "meminjam": 5.80312492,
+    "meminta": 4.50384193,
+    "memori": 5.80312492,
+    "memotret": 5.80312492,
+    "mempan": 5.80312492,
+    "memperbaiki": 5.29229929,
+    "memperkuat": 5.80312492,
+    "mempertimbangkan": 5.29229929,
+    "memulai": 5.80312492,
+    "memutar": 5.80312492,
+    "menabung": 5.29229929,
+    "menampilkan": 5.80312492,
+    "menanam": 4.95582706,
+    "menarik": 5.29229929,
+    "mencadangkan": 5.80312492,
+    "mencapai": 5.80312492,
+    "mencari": 4.95582706,
+    "mencatat": 5.80312492,
+    "mencium": 5.80312492,
+    "mencoba": 3.85721477,
+    "mencuci": 5.80312492,
+    "mencurigakan": 5.29229929,
+    "mendadak": 5.80312492,
+    "mendaki": 5.80312492,
+    "mendapat": 4.70451263,
+    "mendengar": 5.80312492,
+    "mendengarkan": 4.95582706,
+    "menemukan": 5.80312492,
+    "menerima": 4.50384193,
+    "mengadakan": 5.80312492,
+    "mengajak": 5.80312492,
+    "mengajukan": 5.80312492,
+    "mengamati": 5.80312492,
+    "mengambil": 5.80312492,
+    "mengatakan": 5.80312492,
+    "mengatur": 4.70451263,
+    "mengecat": 5.80312492,
+    "mengecewakan": 5.80312492,
+    "mengeluhkan": 5.80312492,
+    "mengembalikan": 5.80312492,
+    "mengembang": 5.80312492,
+    "mengemudi": 5.80312492,
+    "mengenal": 5.80312492,
+    "mengerti": 5.29229929,
+    "mengetik": 5.29229929,
+    "menggambar": 4.70451263,
+    "menggulung": 5.80312492,
+    "menggunakan": 5.29229929,
+    "menghadapi": 5.80312492,
+    "menghafal": 5.80312492,
+    "menghapus": 5.29229929,
+    "menghasilkan": 5.80312492,
+    "menghitung": 5.80312492,
+    "menghubungi": 5.80312492,
+    "mengirim": 5.29229929,
+    "mengisi": 5.80312492,
+    "mengobrol": 5.80312492,
+    "mengolah": 5.80312492,
+    "mengubah": 4.95582706,
+    "mengucapkan": 5.80312492,
+    "mengumpulkan": 5.80312492,
+    "mengunjungi": 5.80312492,
+    "mengurangi": 4.50384193,
+    "mengutip": 5.80312492,
+    "meningkatkan": 5.80312492,
+    "menjaga": 5.29229929,
+    "menjual": 5.80312492,
+    "menolak": 5.29229929,
+    "menonton": 4.95582706,
+    "menu": 5.80312492,
+    "menulis": 4.06852386,
+    "menumpuk": 5.29229929,
+    "menunda": 5.80312492,
+    "menunggu": 4.70451263,
+    "menurutmu": 4.95582706,
+    "menyakiti": 5.80312492,
+    "menyelesaikan": 4.95582706,
+    "menyetir": 5.29229929,
+    "menyiapkan": 4.95582706,
+    "menyimpan": 5.80312492,
+    "menyusun": 5.80312492,
+    "mepet": 5.80312492,
+    "meragukan": 5.80312492,
+    "merangkum": 5.29229929,
+    "merapikan": 5.80312492,
+    "merasa": 4.50384193,
+    "merawat": 5.29229929,
+    "merayakan": 5.80312492,
+    "merusak": 5.80312492,
+    "mesin": 5.80312492,
+    "minggu": 5.80312492,
+    "mingguan": 5.29229929,
+    "minim": 5.80312492,
+    "minta": 5.80312492,
+    "minum": 4.70451263,
+    "minuman": 5.80312492,
+    "mobil": 5.80312492,
+    "motor": 5.29229929,
+    "motorku": 5.29229929,
+    "mudah": 5.29229929,
+    "mulai": 3.40522965,
+    "muncul": 5.80312492,
+    "mundur": 5.29229929,
+    "museum": 5.29229929,
+    "musik": 5.29229929,
+    "naik": 4.70451263,
+    "nama": 5.29229929,
+    "nanti": 5.80312492,
+    "napas": 5.80312492,
+    "nasi": 5.80312492,
+    "nonton": 5.80312492,
+    "nyambung": 5.80312492,
+    "obrolan": 5.80312492,
+    "olahraga": 5.80312492,
+    "online": 4.70451263,
+    "orang": 4.19368701,
+    "otp": 5.80312492,
+    "padat": 5.80312492,
+    "pagi": 4.33678785,
+    "paham": 4.70451263,
+    "pahit": 5.80312492,
+    "pakaian": 5.80312492,
+    "paket": 5.80312492,
+    "panas": 5.29229929,
+    "panjang": 4.95582706,
+    "pantai": 5.80312492,
+    "parkir": 5.29229929,
+    "pasangan": 5.80312492,
+    "pasanganku": 5.80312492,
+    "pasar": 5.80312492,
+    "paspor": 5.29229929,
+    "password": 5.80312492,
+    "payung": 5.29229929,
+    "pecahan": 5.29229929,
+    "pegal": 4.95582706,
+    "pekan": 4.95582706,
+    "pekerjaan": 4.33678785,
+    "pelanggan": 5.80312492,
+    "peliharaanku": 5.80312492,
+    "pembicaraan": 5.80312492,
+    "pemeriksaan": 5.80312492,
+    "pemrograman": 5.29229929,
+    "pemula": 4.95582706,
+    "pencapaian": 5.80312492,
+    "pendakian": 5.80312492,
+    "pendapat": 5.29229929,
+    "pendapatmu": 5.80312492,
+    "pendek": 5.29229929,
+    "penerbangan": 5.80312492,
+    "penerbanganku": 5.80312492,
+    "pengeluaran": 5.80312492,
+    "pengeluaranku": 5.80312492,
+    "pengiriman": 5.80312492,
+    "penipuan": 5.80312492,
+    "penjelasan": 5.80312492,
+    "penting": 5.80312492,
+    "penuh": 5.29229929,
+    "penulis": 5.80312492,
+    "percakapan": 5.80312492,
+    "percaya": 5.29229929,
+    "pergi": 4.33678785,
+    "periksa": 5.80312492,
+    "perkiraan": 5.80312492,
+    "perlu": 4.50384193,
+    "pernah": 5.29229929,
+    "perpustakaan": 5.29229929,
+    "persentase": 5.80312492,
+    "pertamaku": 5.80312492,
+    "pertemuan": 5.80312492,
+    "perubahan": 5.80312492,
+    "pesan": 4.50384193,
+    "pesanannya": 5.80312492,
+    "pesanku": 5.80312492,
+    "pesawat": 5.80312492,
+    "pesawatku": 5.80312492,
+    "petir": 5.80312492,
+    "piano": 5.80312492,
+    "pikiran": 5.29229929,
+    "pikiranku": 5.29229929,
+    "pindah": 4.95582706,
+    "pinjaman": 5.80312492,
+    "pisang": 5.80312492,
+    "plastik": 5.80312492,
+    "podcast": 5.80312492,
+    "ponsel": 5.29229929,
+    "ponselku": 4.50384193,
+    "potongan": 5.80312492,
+    "presentasi": 4.95582706,
+    "presentasiku": 5.80312492,
+    "pribadi": 5.80312492,
+    "privasi": 5.80312492,
+    "program": 5.80312492,
+    "programku": 5.80312492,
+    "progres": 5.80312492,
+    "proyekku": 5.80312492,
+    "puisi": 5.29229929,
+    "pujian": 5.80312492,
+    "punggung": 5.80312492,
+    "punya": 3.76624299,
+    "punyaku": 5.80312492,
+    "push": 5.29229929,
+    "pusing": 5.80312492,
+    "putus": 4.95582706,
+    "python": 5.29229929,
+    "ragu": 5.80312492,
+    "ramai": 5.80312492,
+    "rapat": 5.80312492,
+    "rasanya": 5.80312492,
+    "rata": 5.80312492,
+    "referensi": 5.80312492,
+    "rekaman": 5.80312492,
+    "rekamanku": 5.80312492,
+    "rekan": 5.29229929,
+    "rencana": 5.29229929,
+    "rencanaku": 5.29229929,
+    "repo": 5.80312492,
+    "resep": 5.80312492,
+    "resmi": 5.80312492,
+    "review": 5.80312492,
+    "ringkasan": 5.80312492,
+    "roti": 4.95582706,
+    "rotiku": 5.80312492,
+    "rumah": 3.76624299,
+    "rumahku": 5.80312492,
+    "rumus": 5.80312492,
+    "rutin": 5.80312492,
+    "rutinitas": 5.80312492,
+    "saat": 3.68286138,
+    "saja": 5.80312492,
+    "sakit": 5.80312492,
+    "salah": 4.70451263,
+    "sama": 5.29229929,
+    "sampah": 4.50384193,
+    "sampai": 4.95582706,
+    "sandi": 4.95582706,
+    "sangat": 5.29229929,
+    "satu": 5.80312492,
+    "sayur": 5.80312492,
+    "sayuran": 5.80312492,
+    "sayurku": 5.80312492,
+    "sebagus": 5.80312492,
+    "sebentar": 5.80312492,
+    "sebuah": 5.80312492,
+    "sedang": 3.09507472,
+    "sederhana": 4.70451263,
+    "sedih": 5.80312492,
+    "seharian": 5.29229929,
+    "sejak": 5.80312492,
+    "sejarah": 5.29229929,
+    "sekali": 4.19368701,
+    "sekantor": 5.80312492,
+    "sekarang": 5.80312492,
+    "selalu": 4.70451263,
+    "selesai": 5.29229929,
+    "seminggu": 5.80312492,
+    "sempat": 5.29229929,
+    "semua": 5.29229929,
+    "senar": 5.80312492,
+    "sendiri": 4.70451263,
+    "sengaja": 5.29229929,
+    "sepeda": 4.70451263,
+    "sepedaku": 5.80312492,
+    "sepertinya": 4.70451263,
+    "sering": 3.68286138,
+    "seseorang": 5.29229929,
+    "sesuai": 4.95582706,
+    "sesuatu": 4.95582706,
+    "setelah": 5.29229929,
+    "setiap": 5.29229929,
+    "setuju": 5.80312492,
+    "sibuk": 5.80312492,
+    "sisa": 5.80312492,
+    "situs": 5.80312492,
+    "skripsi": 5.29229929,
+    "slide": 5.29229929,
+    "sms": 5.80312492,
+    "solusi": 5.80312492,
+    "sopan": 5.80312492,
+    "sosial": 5.80312492,
+    "spreadsheet": 5.29229929,
+    "stabil": 5.80312492,
+    "stasiun": 5.80312492,
+    "statistik": 5.29229929,
+    "suara": 5.29229929,
+    "sudah": 4.06852386,
+    "suka": 4.95582706,
+    "sulit": 3.85721477,
+    "sumber": 5.80312492,
+    "sungkan": 5.80312492,
+    "sup": 5.80312492,
+    "supaya": 4.70451263,
+    "surat": 5.80312492,
+    "survei": 5.29229929,
+    "surveiku": 5.80312492,
+    "susah": 5.29229929,
+    "tabungan": 5.80312492,
+    "tadi": 4.50384193,
+    "tagihan": 5.29229929,
+    "tahan": 5.29229929,
+    "tahu": 4.33678785,
+    "tahun": 5.29229929,
+    "tak": 5.80312492,
+    "takut": 3.85721477,
+    "tali": 5.80312492,
+    "tamu": 5.80312492,
+    "tanaman": 4.70451263,
+    "tanamanku": 5.29229929,
+    "tanganku": 5.80312492,
+    "tanpa": 5.29229929,
+    "tapi": 5.80312492,
+    "target": 5.29229929,
+    "tas": 5.80312492,
+    "tata": 5.80312492,
+    "tegang": 5.80312492,
+    "teh": 5.80312492,
+    "telur": 5.80312492,
+    "teman": 4.06852386,
+    "temanku": 4.70451263,
+    "tempat": 5.80312492,
+    "temu": 5.80312492,
+    "tenda": 5.29229929,
+    "tengah": 5.80312492,
+    "tentang": 5.80312492,
+    "tentu": 5.80312492,
+    "tepat": 5.80312492,
+    "teralihkan": 5.80312492,
+    "terasa": 4.50384193,
+    "teratur": 5.29229929,
+    "terbatas": 5.80312492,
+    "tercapai": 5.80312492,
+    "terdengar": 5.29229929,
+    "terhapus": 5.80312492,
+    "terima": 5.29229929,
+    "terkulai": 5.80312492,
+    "terlalu": 3.40522965,
+    "terlambat": 4.95582706,
+    "terlelap": 5.80312492,
+    "terlewat": 5.80312492,
+    "ternyata": 5.29229929,
+    "terputus": 5.80312492,
+    "tersambung": 5.80312492,
+    "tersesat": 4.95582706,
+    "tertarik": 4.50384193,
+    "tertinggal": 5.29229929,
+    "tertunda": 5.29229929,
+    "tetanggaku": 5.80312492,
+    "tetapi": 4.33678785,
+    "tiba": 4.70451263,
+    "tidak": 2.26700822,
+    "tidur": 4.50384193,
+    "tinggal": 5.80312492,
+    "toko": 5.80312492,
+    "tugas": 4.70451263,
+    "tugasku": 5.80312492,
+    "tujuan": 5.29229929,
+    "tulisan": 5.80312492,
+    "uang": 5.29229929,
+    "ujian": 5.80312492,
+    "ulang": 5.80312492,
+    "ulasan": 5.80312492,
+    "umum": 5.29229929,
+    "untuk": 3.76624299,
+    "untukku": 5.80312492,
+    "variabel": 5.80312492,
+    "video": 5.80312492,
+    "videoku": 5.80312492,
+    "viral": 5.80312492,
+    "waktu": 4.33678785,
+    "wawancara": 4.70451263,
+    "website": 5.80312492,
+    "wi": 5.29229929,
+    "yang": 2.72734994,
+    "yoga": 5.29229929
   },
   "examples": [
     {
@@ -3131,6 +3458,3224 @@
         "ini": 1,
         "merasa": 1,
         "percakapan": 1
+      }
+    },
+    {
+      "id": 217,
+      "instruction": "Aku baru pindah rumah",
+      "response": "Selamat menempati rumah baru! Sudah sempat mengenal lingkungan sekitar?",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "pindah": 1,
+        "rumah": 1
+      }
+    },
+    {
+      "id": 218,
+      "instruction": "Aku tinggal di lingkungan baru sekarang",
+      "response": "Selamat menempati rumah baru! Sudah sempat mengenal lingkungan sekitar?",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "di": 1,
+        "lingkungan": 1,
+        "sekarang": 1,
+        "tinggal": 1
+      }
+    },
+    {
+      "id": 219,
+      "instruction": "Aku sulit bangun pagi",
+      "response": "Coba majukan waktu tidur sedikit demi sedikit dan letakkan alarm agak jauh dari tempat tidur.",
+      "tokens": {
+        "aku": 1,
+        "bangun": 1,
+        "pagi": 1,
+        "sulit": 1
+      }
+    },
+    {
+      "id": 220,
+      "instruction": "Alarmku sering tidak mempan",
+      "response": "Coba majukan waktu tidur sedikit demi sedikit dan letakkan alarm agak jauh dari tempat tidur.",
+      "tokens": {
+        "alarmku": 1,
+        "mempan": 1,
+        "sering": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 221,
+      "instruction": "Tadi aku kehujanan karena tak bawa payung",
+      "response": "Semoga tidak terlalu basah. Simpan payung lipat dekat tas agar mudah diingat.",
+      "tokens": {
+        "aku": 1,
+        "bawa": 1,
+        "karena": 1,
+        "kehujanan": 1,
+        "payung": 1,
+        "tadi": 1,
+        "tak": 1
+      }
+    },
+    {
+      "id": 222,
+      "instruction": "Aku ingin belajar berenang",
+      "response": "Mulailah bersama instruktur di kolam yang diawasi. Latih rasa nyaman di air sebelum masuk bagian dalam.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "berenang": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 223,
+      "instruction": "Aku belum bisa berenang sama sekali",
+      "response": "Mulailah bersama instruktur di kolam yang diawasi. Latih rasa nyaman di air sebelum masuk bagian dalam.",
+      "tokens": {
+        "aku": 1,
+        "belum": 1,
+        "berenang": 1,
+        "bisa": 1,
+        "sama": 1,
+        "sekali": 1
+      }
+    },
+    {
+      "id": 224,
+      "instruction": "Aku ingin belajar memasak",
+      "response": "Pilih satu resep sederhana dan ikuti langkahnya. Setelah berhasil, baru coba variasi.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "memasak": 1
+      }
+    },
+    {
+      "id": 225,
+      "instruction": "Aku masih pemula di dapur",
+      "response": "Pilih satu resep sederhana dan ikuti langkahnya. Setelah berhasil, baru coba variasi.",
+      "tokens": {
+        "aku": 1,
+        "dapur": 1,
+        "di": 1,
+        "masih": 1,
+        "pemula": 1
+      }
+    },
+    {
+      "id": 226,
+      "instruction": "Masakanku terlalu asin",
+      "response": "Jika masih bisa, tambahkan bahan tanpa garam untuk menyeimbangkan rasa. Lain kali masukkan garam sedikit demi sedikit.",
+      "tokens": {
+        "asin": 1,
+        "masakanku": 1,
+        "terlalu": 1
+      }
+    },
+    {
+      "id": 227,
+      "instruction": "Sepertinya kebanyakan garam",
+      "response": "Jika masih bisa, tambahkan bahan tanpa garam untuk menyeimbangkan rasa. Lain kali masukkan garam sedikit demi sedikit.",
+      "tokens": {
+        "garam": 1,
+        "kebanyakan": 1,
+        "sepertinya": 1
+      }
+    },
+    {
+      "id": 228,
+      "instruction": "Aku kehabisan gas",
+      "response": "Pastikan area berventilasi dan ganti tabung sesuai prosedur aman. Jika tercium bau gas, jauhi sumber api.",
+      "tokens": {
+        "aku": 1,
+        "gas": 1,
+        "kehabisan": 1
+      }
+    },
+    {
+      "id": 229,
+      "instruction": "Gas di rumah habis",
+      "response": "Pastikan area berventilasi dan ganti tabung sesuai prosedur aman. Jika tercium bau gas, jauhi sumber api.",
+      "tokens": {
+        "di": 1,
+        "gas": 1,
+        "habis": 1,
+        "rumah": 1
+      }
+    },
+    {
+      "id": 230,
+      "instruction": "Aku ingin menanam cabai",
+      "response": "Gunakan pot dengan drainase baik, tanah subur, dan tempat yang mendapat cukup sinar matahari.",
+      "tokens": {
+        "aku": 1,
+        "cabai": 1,
+        "ingin": 1,
+        "menanam": 1
+      }
+    },
+    {
+      "id": 231,
+      "instruction": "Bagaimana mulai berkebun cabai?",
+      "response": "Gunakan pot dengan drainase baik, tanah subur, dan tempat yang mendapat cukup sinar matahari.",
+      "tokens": {
+        "bagaimana": 1,
+        "berkebun": 1,
+        "cabai": 1,
+        "mulai": 1
+      }
+    },
+    {
+      "id": 232,
+      "instruction": "Daun cabai keriting",
+      "response": "Periksa hama, kondisi air, dan nutrisi. Amati bagian bawah daun sebelum menentukan tindakan.",
+      "tokens": {
+        "cabai": 1,
+        "daun": 1,
+        "keriting": 1
+      }
+    },
+    {
+      "id": 233,
+      "instruction": "Tanaman cabai daunnya menggulung",
+      "response": "Periksa hama, kondisi air, dan nutrisi. Amati bagian bawah daun sebelum menentukan tindakan.",
+      "tokens": {
+        "cabai": 1,
+        "daunnya": 1,
+        "menggulung": 1,
+        "tanaman": 1
+      }
+    },
+    {
+      "id": 234,
+      "instruction": "Aku ingin merawat sepeda",
+      "response": "Periksa tekanan ban, rem, rantai, dan baut secara berkala. Bawa ke bengkel jika ada bagian yang tidak aman.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "merawat": 1,
+        "sepeda": 1
+      }
+    },
+    {
+      "id": 235,
+      "instruction": "Sepedaku perlu diservis",
+      "response": "Periksa tekanan ban, rem, rantai, dan baut secara berkala. Bawa ke bengkel jika ada bagian yang tidak aman.",
+      "tokens": {
+        "diservis": 1,
+        "perlu": 1,
+        "sepedaku": 1
+      }
+    },
+    {
+      "id": 236,
+      "instruction": "Ban motor kurang angin",
+      "response": "Periksa tekanan saat ban dingin dan isi sesuai rekomendasi kendaraan. Jangan lanjut berkendara jika ban rusak.",
+      "tokens": {
+        "angin": 1,
+        "ban": 1,
+        "kurang": 1,
+        "motor": 1
+      }
+    },
+    {
+      "id": 237,
+      "instruction": "Sepertinya ban motorku kempis",
+      "response": "Periksa tekanan saat ban dingin dan isi sesuai rekomendasi kendaraan. Jangan lanjut berkendara jika ban rusak.",
+      "tokens": {
+        "ban": 1,
+        "kempis": 1,
+        "motorku": 1,
+        "sepertinya": 1
+      }
+    },
+    {
+      "id": 238,
+      "instruction": "Aku ingin belajar menyetir",
+      "response": "Belajar dengan instruktur atau pendamping yang memenuhi syarat di area aman, dan pahami aturan lalu lintas.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "menyetir": 1
+      }
+    },
+    {
+      "id": 239,
+      "instruction": "Aku baru mau belajar mengemudi",
+      "response": "Belajar dengan instruktur atau pendamping yang memenuhi syarat di area aman, dan pahami aturan lalu lintas.",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "belajar": 1,
+        "mau": 1,
+        "mengemudi": 1
+      }
+    },
+    {
+      "id": 240,
+      "instruction": "Aku takut parkir mundur",
+      "response": "Latih perlahan di area kosong, gunakan spion, dan minta pendamping mengawasi sampai terbiasa.",
+      "tokens": {
+        "aku": 1,
+        "mundur": 1,
+        "parkir": 1,
+        "takut": 1
+      }
+    },
+    {
+      "id": 241,
+      "instruction": "Parkir mundur selalu bikin gugup",
+      "response": "Latih perlahan di area kosong, gunakan spion, dan minta pendamping mengawasi sampai terbiasa.",
+      "tokens": {
+        "bikin": 1,
+        "gugup": 1,
+        "mundur": 1,
+        "parkir": 1,
+        "selalu": 1
+      }
+    },
+    {
+      "id": 242,
+      "instruction": "Aku tersesat di kota",
+      "response": "Berhenti di tempat aman, periksa peta, dan cari patokan sekitar. Jangan berjalan sambil terus menatap ponsel.",
+      "tokens": {
+        "aku": 1,
+        "di": 1,
+        "kota": 1,
+        "tersesat": 1
+      }
+    },
+    {
+      "id": 243,
+      "instruction": "Aku tidak tahu sedang berada di mana",
+      "response": "Berhenti di tempat aman, periksa peta, dan cari patokan sekitar. Jangan berjalan sambil terus menatap ponsel.",
+      "tokens": {
+        "aku": 1,
+        "berada": 1,
+        "di": 1,
+        "mana": 1,
+        "sedang": 1,
+        "tahu": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 244,
+      "instruction": "Aku ketinggalan kereta",
+      "response": "Periksa jadwal berikutnya dan tanyakan opsi perubahan tiket kepada petugas.",
+      "tokens": {
+        "aku": 1,
+        "kereta": 1,
+        "ketinggalan": 1
+      }
+    },
+    {
+      "id": 245,
+      "instruction": "Kereta yang mau kutumpangi sudah berangkat",
+      "response": "Periksa jadwal berikutnya dan tanyakan opsi perubahan tiket kepada petugas.",
+      "tokens": {
+        "berangkat": 1,
+        "kereta": 1,
+        "kutumpangi": 1,
+        "mau": 1,
+        "sudah": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 246,
+      "instruction": "Aku lupa jadwal dokter",
+      "response": "Periksa pesan konfirmasi atau aplikasi klinik. Jika belum jelas, hubungi fasilitas kesehatan.",
+      "tokens": {
+        "aku": 1,
+        "dokter": 1,
+        "jadwal": 1,
+        "lupa": 1
+      }
+    },
+    {
+      "id": 247,
+      "instruction": "Aku tidak ingat kapan janji periksa",
+      "response": "Periksa pesan konfirmasi atau aplikasi klinik. Jika belum jelas, hubungi fasilitas kesehatan.",
+      "tokens": {
+        "aku": 1,
+        "ingat": 1,
+        "janji": 1,
+        "kapan": 1,
+        "periksa": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 248,
+      "instruction": "Aku ingin membuat janji temu",
+      "response": "Tawarkan beberapa waktu yang tersedia dan jelaskan tujuan pertemuan secara singkat.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "janji": 1,
+        "membuat": 1,
+        "temu": 1
+      }
+    },
+    {
+      "id": 249,
+      "instruction": "Bagaimana cara mengatur jadwal pertemuan?",
+      "response": "Tawarkan beberapa waktu yang tersedia dan jelaskan tujuan pertemuan secara singkat.",
+      "tokens": {
+        "bagaimana": 1,
+        "cara": 1,
+        "jadwal": 1,
+        "mengatur": 1,
+        "pertemuan": 1
+      }
+    },
+    {
+      "id": 250,
+      "instruction": "Aku terlambat rapat",
+      "response": "Kabari peserta secepatnya, beri perkiraan waktu tiba, dan tanyakan apakah agenda bisa disesuaikan.",
+      "tokens": {
+        "aku": 1,
+        "rapat": 1,
+        "terlambat": 1
+      }
+    },
+    {
+      "id": 251,
+      "instruction": "Aku sepertinya tidak sempat datang tepat waktu",
+      "response": "Kabari peserta secepatnya, beri perkiraan waktu tiba, dan tanyakan apakah agenda bisa disesuaikan.",
+      "tokens": {
+        "aku": 1,
+        "datang": 1,
+        "sempat": 1,
+        "sepertinya": 1,
+        "tepat": 1,
+        "tidak": 1,
+        "waktu": 1
+      }
+    },
+    {
+      "id": 252,
+      "instruction": "Aku tidak paham tugas kantor",
+      "response": "Tanyakan hasil yang diharapkan, prioritas, dan tenggat agar kamu bisa mulai dengan tepat.",
+      "tokens": {
+        "aku": 1,
+        "kantor": 1,
+        "paham": 1,
+        "tidak": 1,
+        "tugas": 1
+      }
+    },
+    {
+      "id": 253,
+      "instruction": "Instruksi kerja yang diberikan masih membingungkan",
+      "response": "Tanyakan hasil yang diharapkan, prioritas, dan tenggat agar kamu bisa mulai dengan tepat.",
+      "tokens": {
+        "diberikan": 1,
+        "instruksi": 1,
+        "kerja": 1,
+        "masih": 1,
+        "membingungkan": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 254,
+      "instruction": "Aku ingin meminta bantuan rekan",
+      "response": "Jelaskan bagian yang sulit dan bantuan spesifik yang kamu perlukan, lalu tanyakan apakah waktunya memungkinkan.",
+      "tokens": {
+        "aku": 1,
+        "bantuan": 1,
+        "ingin": 1,
+        "meminta": 1,
+        "rekan": 1
+      }
+    },
+    {
+      "id": 255,
+      "instruction": "Aku butuh bantuan teman sekantor",
+      "response": "Jelaskan bagian yang sulit dan bantuan spesifik yang kamu perlukan, lalu tanyakan apakah waktunya memungkinkan.",
+      "tokens": {
+        "aku": 1,
+        "bantuan": 1,
+        "butuh": 1,
+        "sekantor": 1,
+        "teman": 1
+      }
+    },
+    {
+      "id": 256,
+      "instruction": "Aku kewalahan dengan pekerjaan",
+      "response": "Daftar tugas berdasarkan tenggat dan dampak. Bicarakan kapasitasmu jika beban memang tidak realistis.",
+      "tokens": {
+        "aku": 1,
+        "dengan": 1,
+        "kewalahan": 1,
+        "pekerjaan": 1
+      }
+    },
+    {
+      "id": 257,
+      "instruction": "Tugasku menumpuk semua",
+      "response": "Daftar tugas berdasarkan tenggat dan dampak. Bicarakan kapasitasmu jika beban memang tidak realistis.",
+      "tokens": {
+        "menumpuk": 1,
+        "semua": 1,
+        "tugasku": 1
+      }
+    },
+    {
+      "id": 258,
+      "instruction": "Aku ingin mengambil cuti",
+      "response": "Periksa aturan kantor dan ajukan melalui prosedur resmi dengan pemberitahuan yang cukup.",
+      "tokens": {
+        "aku": 1,
+        "cuti": 1,
+        "ingin": 1,
+        "mengambil": 1
+      }
+    },
+    {
+      "id": 259,
+      "instruction": "Aku perlu mengajukan libur kerja",
+      "response": "Periksa aturan kantor dan ajukan melalui prosedur resmi dengan pemberitahuan yang cukup.",
+      "tokens": {
+        "aku": 1,
+        "kerja": 1,
+        "libur": 1,
+        "mengajukan": 1,
+        "perlu": 1
+      }
+    },
+    {
+      "id": 260,
+      "instruction": "Aku belum mendapat gaji",
+      "response": "Periksa tanggal pembayaran dan tanyakan bagian administrasi atau HR dengan sopan.",
+      "tokens": {
+        "aku": 1,
+        "belum": 1,
+        "gaji": 1,
+        "mendapat": 1
+      }
+    },
+    {
+      "id": 261,
+      "instruction": "Gaji bulan ini belum masuk",
+      "response": "Periksa tanggal pembayaran dan tanyakan bagian administrasi atau HR dengan sopan.",
+      "tokens": {
+        "belum": 1,
+        "bulan": 1,
+        "gaji": 1,
+        "ini": 1,
+        "masuk": 1
+      }
+    },
+    {
+      "id": 262,
+      "instruction": "Aku ingin mencari pekerjaan",
+      "response": "Perbarui CV, tentukan posisi yang sesuai, lalu cari melalui situs dan kanal perusahaan tepercaya.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "mencari": 1,
+        "pekerjaan": 1
+      }
+    },
+    {
+      "id": 263,
+      "instruction": "Aku sedang mencari lowongan",
+      "response": "Perbarui CV, tentukan posisi yang sesuai, lalu cari melalui situs dan kanal perusahaan tepercaya.",
+      "tokens": {
+        "aku": 1,
+        "lowongan": 1,
+        "mencari": 1,
+        "sedang": 1
+      }
+    },
+    {
+      "id": 264,
+      "instruction": "Aku gugup wawancara",
+      "response": "Siapkan cerita pengalaman yang relevan dan latihan menjawab pertanyaan umum. Usahakan tidur cukup.",
+      "tokens": {
+        "aku": 1,
+        "gugup": 1,
+        "wawancara": 1
+      }
+    },
+    {
+      "id": 265,
+      "instruction": "Besok aku ada interview dan deg-degan",
+      "response": "Siapkan cerita pengalaman yang relevan dan latihan menjawab pertanyaan umum. Usahakan tidur cukup.",
+      "tokens": {
+        "ada": 1,
+        "aku": 1,
+        "besok": 1,
+        "dan": 1,
+        "deg": 1,
+        "degan": 1,
+        "interview": 1
+      }
+    },
+    {
+      "id": 266,
+      "instruction": "Aku ditolak kerja",
+      "response": "Wajar kalau kecewa. Jika memungkinkan, minta masukan dan gunakan pengalaman ini untuk memperbaiki lamaran berikutnya.",
+      "tokens": {
+        "aku": 1,
+        "ditolak": 1,
+        "kerja": 1
+      }
+    },
+    {
+      "id": 267,
+      "instruction": "Lamaran kerjaku tidak diterima",
+      "response": "Wajar kalau kecewa. Jika memungkinkan, minta masukan dan gunakan pengalaman ini untuk memperbaiki lamaran berikutnya.",
+      "tokens": {
+        "diterima": 1,
+        "kerjaku": 1,
+        "lamaran": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 268,
+      "instruction": "Aku ingin belajar bahasa Inggris",
+      "response": "Tentukan tujuan kecil, misalnya mendengar percakapan singkat setiap hari lalu menirukan kalimatnya.",
+      "tokens": {
+        "aku": 1,
+        "bahasa": 1,
+        "belajar": 1,
+        "inggris": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 269,
+      "instruction": "Aku mau meningkatkan kemampuan Inggris",
+      "response": "Tentukan tujuan kecil, misalnya mendengar percakapan singkat setiap hari lalu menirukan kalimatnya.",
+      "tokens": {
+        "aku": 1,
+        "inggris": 1,
+        "kemampuan": 1,
+        "mau": 1,
+        "meningkatkan": 1
+      }
+    },
+    {
+      "id": 270,
+      "instruction": "Aku sulit menghafal kosakata",
+      "response": "Pelajari dalam kalimat, ulangi dengan jarak waktu, dan gunakan kata itu saat menulis atau berbicara.",
+      "tokens": {
+        "aku": 1,
+        "kosakata": 1,
+        "menghafal": 1,
+        "sulit": 1
+      }
+    },
+    {
+      "id": 271,
+      "instruction": "Kata bahasa asing cepat lupa",
+      "response": "Pelajari dalam kalimat, ulangi dengan jarak waktu, dan gunakan kata itu saat menulis atau berbicara.",
+      "tokens": {
+        "asing": 1,
+        "bahasa": 1,
+        "cepat": 1,
+        "kata": 1,
+        "lupa": 1
+      }
+    },
+    {
+      "id": 272,
+      "instruction": "Aku bingung grammar",
+      "response": "Ambil satu pola dulu dan buat beberapa contoh sendiri. Jangan mencoba menghafal semua aturan sekaligus.",
+      "tokens": {
+        "aku": 1,
+        "bingung": 1,
+        "grammar": 1
+      }
+    },
+    {
+      "id": 273,
+      "instruction": "Tata bahasa Inggris membuatku pusing",
+      "response": "Ambil satu pola dulu dan buat beberapa contoh sendiri. Jangan mencoba menghafal semua aturan sekaligus.",
+      "tokens": {
+        "bahasa": 1,
+        "inggris": 1,
+        "membuatku": 1,
+        "pusing": 1,
+        "tata": 1
+      }
+    },
+    {
+      "id": 274,
+      "instruction": "Aku ingin belajar bahasa Korea",
+      "response": "Mulai dengan mengenal Hangeul, lalu latih membaca suku kata dan ungkapan sehari-hari.",
+      "tokens": {
+        "aku": 1,
+        "bahasa": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "korea": 1
+      }
+    },
+    {
+      "id": 275,
+      "instruction": "Aku tertarik mulai belajar Korea",
+      "response": "Mulai dengan mengenal Hangeul, lalu latih membaca suku kata dan ungkapan sehari-hari.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "korea": 1,
+        "mulai": 1,
+        "tertarik": 1
+      }
+    },
+    {
+      "id": 276,
+      "instruction": "Aku ingin belajar bahasa daerah",
+      "response": "Mulai dari sapaan dan ungkapan yang sering dipakai. Minta penutur menjelaskan konteks penggunaannya.",
+      "tokens": {
+        "aku": 1,
+        "bahasa": 1,
+        "belajar": 1,
+        "daerah": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 277,
+      "instruction": "Aku mau belajar bahasa lokal",
+      "response": "Mulai dari sapaan dan ungkapan yang sering dipakai. Minta penutur menjelaskan konteks penggunaannya.",
+      "tokens": {
+        "aku": 1,
+        "bahasa": 1,
+        "belajar": 1,
+        "lokal": 1,
+        "mau": 1
+      }
+    },
+    {
+      "id": 278,
+      "instruction": "Aku ingin membaca lebih banyak",
+      "response": "Mulai dengan beberapa halaman setiap hari dan pilih buku yang benar-benar membuatmu penasaran.",
+      "tokens": {
+        "aku": 1,
+        "banyak": 1,
+        "ingin": 1,
+        "lebih": 1,
+        "membaca": 1
+      }
+    },
+    {
+      "id": 279,
+      "instruction": "Aku mau membangun kebiasaan membaca",
+      "response": "Mulai dengan beberapa halaman setiap hari dan pilih buku yang benar-benar membuatmu penasaran.",
+      "tokens": {
+        "aku": 1,
+        "kebiasaan": 1,
+        "mau": 1,
+        "membaca": 1,
+        "membangun": 1
+      }
+    },
+    {
+      "id": 280,
+      "instruction": "Aku sulit menyelesaikan buku",
+      "response": "Coba baca dalam sesi singkat dan pilih satu buku saja. Tidak apa-apa mengganti buku yang memang tidak cocok.",
+      "tokens": {
+        "aku": 1,
+        "buku": 1,
+        "menyelesaikan": 1,
+        "sulit": 1
+      }
+    },
+    {
+      "id": 281,
+      "instruction": "Buku yang kubaca sering berhenti di tengah",
+      "response": "Coba baca dalam sesi singkat dan pilih satu buku saja. Tidak apa-apa mengganti buku yang memang tidak cocok.",
+      "tokens": {
+        "berhenti": 1,
+        "buku": 1,
+        "di": 1,
+        "kubaca": 1,
+        "sering": 1,
+        "tengah": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 282,
+      "instruction": "Aku ingin menulis cerita",
+      "response": "Mulai dari tokoh yang punya keinginan dan masalah sederhana. Tulis draf dulu tanpa terlalu sering mengedit.",
+      "tokens": {
+        "aku": 1,
+        "cerita": 1,
+        "ingin": 1,
+        "menulis": 1
+      }
+    },
+    {
+      "id": 283,
+      "instruction": "Aku ingin mencoba jadi penulis cerita",
+      "response": "Mulai dari tokoh yang punya keinginan dan masalah sederhana. Tulis draf dulu tanpa terlalu sering mengedit.",
+      "tokens": {
+        "aku": 1,
+        "cerita": 1,
+        "ingin": 1,
+        "jadi": 1,
+        "mencoba": 1,
+        "penulis": 1
+      }
+    },
+    {
+      "id": 284,
+      "instruction": "Aku buntu menulis",
+      "response": "Coba tulis kejadian hari ini, percakapan yang kamu dengar, atau pertanyaan yang sedang kamu pikirkan.",
+      "tokens": {
+        "aku": 1,
+        "buntu": 1,
+        "menulis": 1
+      }
+    },
+    {
+      "id": 285,
+      "instruction": "Aku tidak tahu harus menulis apa",
+      "response": "Coba tulis kejadian hari ini, percakapan yang kamu dengar, atau pertanyaan yang sedang kamu pikirkan.",
+      "tokens": {
+        "aku": 1,
+        "apa": 1,
+        "harus": 1,
+        "menulis": 1,
+        "tahu": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 286,
+      "instruction": "Aku ingin membuat puisi",
+      "response": "Mulai dari satu suasana atau gambaran yang kuat, lalu pilih kata yang terasa paling tepat.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "membuat": 1,
+        "puisi": 1
+      }
+    },
+    {
+      "id": 287,
+      "instruction": "Aku tertarik mencoba menulis puisi",
+      "response": "Mulai dari satu suasana atau gambaran yang kuat, lalu pilih kata yang terasa paling tepat.",
+      "tokens": {
+        "aku": 1,
+        "mencoba": 1,
+        "menulis": 1,
+        "puisi": 1,
+        "tertarik": 1
+      }
+    },
+    {
+      "id": 288,
+      "instruction": "Aku kesulitan merangkum bacaan",
+      "response": "Tulis gagasan utama tiap bagian, buang contoh berulang, lalu susun dengan kata-katamu sendiri.",
+      "tokens": {
+        "aku": 1,
+        "bacaan": 1,
+        "kesulitan": 1,
+        "merangkum": 1
+      }
+    },
+    {
+      "id": 289,
+      "instruction": "Ringkasan yang kubuat terlalu panjang",
+      "response": "Tulis gagasan utama tiap bagian, buang contoh berulang, lalu susun dengan kata-katamu sendiri.",
+      "tokens": {
+        "kubuat": 1,
+        "panjang": 1,
+        "ringkasan": 1,
+        "terlalu": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 290,
+      "instruction": "Aku ingin belajar matematika",
+      "response": "Cari konsep yang belum mantap dan kerjakan soal bertahap. Tinjau kesalahan untuk memahami prosesnya.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "matematika": 1
+      }
+    },
+    {
+      "id": 291,
+      "instruction": "Aku mau memperkuat dasar matematika",
+      "response": "Cari konsep yang belum mantap dan kerjakan soal bertahap. Tinjau kesalahan untuk memahami prosesnya.",
+      "tokens": {
+        "aku": 1,
+        "dasar": 1,
+        "matematika": 1,
+        "mau": 1,
+        "memperkuat": 1
+      }
+    },
+    {
+      "id": 292,
+      "instruction": "Aku tidak paham pecahan",
+      "response": "Bayangkan satu benda dibagi sama besar. Gambar bagian-bagiannya agar pembilang dan penyebut lebih mudah dipahami.",
+      "tokens": {
+        "aku": 1,
+        "paham": 1,
+        "pecahan": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 293,
+      "instruction": "Konsep pecahan masih membingungkan",
+      "response": "Bayangkan satu benda dibagi sama besar. Gambar bagian-bagiannya agar pembilang dan penyebut lebih mudah dipahami.",
+      "tokens": {
+        "konsep": 1,
+        "masih": 1,
+        "membingungkan": 1,
+        "pecahan": 1
+      }
+    },
+    {
+      "id": 294,
+      "instruction": "Aku bingung persentase diskon",
+      "response": "Kalikan harga awal dengan persentase diskon, lalu kurangi hasilnya dari harga awal.",
+      "tokens": {
+        "aku": 1,
+        "bingung": 1,
+        "diskon": 1,
+        "persentase": 1
+      }
+    },
+    {
+      "id": 295,
+      "instruction": "Bagaimana menghitung potongan harga?",
+      "response": "Kalikan harga awal dengan persentase diskon, lalu kurangi hasilnya dari harga awal.",
+      "tokens": {
+        "bagaimana": 1,
+        "harga": 1,
+        "menghitung": 1,
+        "potongan": 1
+      }
+    },
+    {
+      "id": 296,
+      "instruction": "Aku ingin belajar Excel",
+      "response": "Mulai dengan memasukkan data, memakai SUM dan AVERAGE, lalu coba mengurutkan serta memfilter tabel.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "excel": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 297,
+      "instruction": "Aku mau bisa memakai spreadsheet",
+      "response": "Mulai dengan memasukkan data, memakai SUM dan AVERAGE, lalu coba mengurutkan serta memfilter tabel.",
+      "tokens": {
+        "aku": 1,
+        "bisa": 1,
+        "mau": 1,
+        "memakai": 1,
+        "spreadsheet": 1
+      }
+    },
+    {
+      "id": 298,
+      "instruction": "Rumus Excel tidak jalan",
+      "response": "Periksa tanda sama dengan, nama fungsi, pemisah argumen, format sel, dan rentang yang dipilih.",
+      "tokens": {
+        "excel": 1,
+        "jalan": 1,
+        "rumus": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 299,
+      "instruction": "Formula spreadsheet-ku menghasilkan error",
+      "response": "Periksa tanda sama dengan, nama fungsi, pemisah argumen, format sel, dan rentang yang dipilih.",
+      "tokens": {
+        "error": 1,
+        "formula": 1,
+        "ku": 1,
+        "menghasilkan": 1,
+        "spreadsheet": 1
+      }
+    },
+    {
+      "id": 300,
+      "instruction": "Aku ingin membuat anggaran",
+      "response": "Catat pemasukan dan pengeluaran, kelompokkan kebutuhan, lalu tetapkan batas yang realistis untuk tiap kategori.",
+      "tokens": {
+        "aku": 1,
+        "anggaran": 1,
+        "ingin": 1,
+        "membuat": 1
+      }
+    },
+    {
+      "id": 301,
+      "instruction": "Aku mau mengatur uang bulanan",
+      "response": "Catat pemasukan dan pengeluaran, kelompokkan kebutuhan, lalu tetapkan batas yang realistis untuk tiap kategori.",
+      "tokens": {
+        "aku": 1,
+        "bulanan": 1,
+        "mau": 1,
+        "mengatur": 1,
+        "uang": 1
+      }
+    },
+    {
+      "id": 302,
+      "instruction": "Aku boros belanja online",
+      "response": "Hapus barang dari keranjang dan beri jeda sehari sebelum membeli. Tanyakan apakah barang itu benar-benar dibutuhkan.",
+      "tokens": {
+        "aku": 1,
+        "belanja": 1,
+        "boros": 1,
+        "online": 1
+      }
+    },
+    {
+      "id": 303,
+      "instruction": "Aku sering checkout barang yang tidak perlu",
+      "response": "Hapus barang dari keranjang dan beri jeda sehari sebelum membeli. Tanyakan apakah barang itu benar-benar dibutuhkan.",
+      "tokens": {
+        "aku": 1,
+        "barang": 1,
+        "checkout": 1,
+        "perlu": 1,
+        "sering": 1,
+        "tidak": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 304,
+      "instruction": "Aku ingin mulai menabung",
+      "response": "Tentukan target dan jumlah kecil yang bisa disisihkan rutin. Pisahkan dari uang belanja harian.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "menabung": 1,
+        "mulai": 1
+      }
+    },
+    {
+      "id": 305,
+      "instruction": "Bagaimana supaya bisa punya tabungan?",
+      "response": "Tentukan target dan jumlah kecil yang bisa disisihkan rutin. Pisahkan dari uang belanja harian.",
+      "tokens": {
+        "bagaimana": 1,
+        "bisa": 1,
+        "punya": 1,
+        "supaya": 1,
+        "tabungan": 1
+      }
+    },
+    {
+      "id": 306,
+      "instruction": "Aku lupa bayar tagihan",
+      "response": "Bayar melalui kanal resmi dan periksa apakah ada denda. Pasang pengingat sebelum tanggal jatuh tempo berikutnya.",
+      "tokens": {
+        "aku": 1,
+        "bayar": 1,
+        "lupa": 1,
+        "tagihan": 1
+      }
+    },
+    {
+      "id": 307,
+      "instruction": "Tagihan bulan ini terlewat",
+      "response": "Bayar melalui kanal resmi dan periksa apakah ada denda. Pasang pengingat sebelum tanggal jatuh tempo berikutnya.",
+      "tokens": {
+        "bulan": 1,
+        "ini": 1,
+        "tagihan": 1,
+        "terlewat": 1
+      }
+    },
+    {
+      "id": 308,
+      "instruction": "Aku ingin membeli laptop",
+      "response": "Tentukan aplikasi utama, anggaran, kebutuhan baterai, bobot, dan kapasitas penyimpanan sebelum membandingkan.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "laptop": 1,
+        "membeli": 1
+      }
+    },
+    {
+      "id": 309,
+      "instruction": "Laptop apa yang cocok untukku?",
+      "response": "Tentukan aplikasi utama, anggaran, kebutuhan baterai, bobot, dan kapasitas penyimpanan sebelum membandingkan.",
+      "tokens": {
+        "apa": 1,
+        "cocok": 1,
+        "laptop": 1,
+        "untukku": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 310,
+      "instruction": "Ponselku lambat",
+      "response": "Periksa ruang penyimpanan dan aplikasi yang berjalan, lalu mulai ulang. Cadangkan data sebelum langkah besar.",
+      "tokens": {
+        "lambat": 1,
+        "ponselku": 1
+      }
+    },
+    {
+      "id": 311,
+      "instruction": "HP-ku akhir-akhir ini lemot",
+      "response": "Periksa ruang penyimpanan dan aplikasi yang berjalan, lalu mulai ulang. Cadangkan data sebelum langkah besar.",
+      "tokens": {
+        "akhir": 2,
+        "hp": 1,
+        "ini": 1,
+        "ku": 1,
+        "lemot": 1
+      }
+    },
+    {
+      "id": 312,
+      "instruction": "Baterai HP cepat habis",
+      "response": "Lihat penggunaan baterai per aplikasi, kurangi aktivitas latar belakang, dan periksa kondisi baterai.",
+      "tokens": {
+        "baterai": 1,
+        "cepat": 1,
+        "habis": 1,
+        "hp": 1
+      }
+    },
+    {
+      "id": 313,
+      "instruction": "Ponselku tidak tahan seharian",
+      "response": "Lihat penggunaan baterai per aplikasi, kurangi aktivitas latar belakang, dan periksa kondisi baterai.",
+      "tokens": {
+        "ponselku": 1,
+        "seharian": 1,
+        "tahan": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 314,
+      "instruction": "Wi-Fi rumah putus-putus",
+      "response": "Mulai ulang modem, periksa kabel, dan catat kapan gangguan terjadi untuk dilaporkan ke penyedia.",
+      "tokens": {
+        "fi": 1,
+        "putus": 2,
+        "rumah": 1,
+        "wi": 1
+      }
+    },
+    {
+      "id": 315,
+      "instruction": "Internet di rumah sering terputus",
+      "response": "Mulai ulang modem, periksa kabel, dan catat kapan gangguan terjadi untuk dilaporkan ke penyedia.",
+      "tokens": {
+        "di": 1,
+        "internet": 1,
+        "rumah": 1,
+        "sering": 1,
+        "terputus": 1
+      }
+    },
+    {
+      "id": 316,
+      "instruction": "Aku lupa password",
+      "response": "Gunakan fitur pemulihan resmi. Jangan berikan kode verifikasi kepada orang yang mengaku bisa membantu.",
+      "tokens": {
+        "aku": 1,
+        "lupa": 1,
+        "password": 1
+      }
+    },
+    {
+      "id": 317,
+      "instruction": "Kata sandi akunku tidak ingat",
+      "response": "Gunakan fitur pemulihan resmi. Jangan berikan kode verifikasi kepada orang yang mengaku bisa membantu.",
+      "tokens": {
+        "akunku": 1,
+        "ingat": 1,
+        "kata": 1,
+        "sandi": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 318,
+      "instruction": "Aku menerima pesan penipuan",
+      "response": "Jangan klik tautan atau membalas dengan data pribadi. Laporkan dan blokir pengirim jika tersedia.",
+      "tokens": {
+        "aku": 1,
+        "menerima": 1,
+        "penipuan": 1,
+        "pesan": 1
+      }
+    },
+    {
+      "id": 319,
+      "instruction": "Ada SMS mencurigakan masuk",
+      "response": "Jangan klik tautan atau membalas dengan data pribadi. Laporkan dan blokir pengirim jika tersedia.",
+      "tokens": {
+        "ada": 1,
+        "masuk": 1,
+        "mencurigakan": 1,
+        "sms": 1
+      }
+    },
+    {
+      "id": 320,
+      "instruction": "Akun media sosial diretas",
+      "response": "Gunakan prosedur pemulihan resmi, ganti kata sandi dari perangkat aman, dan aktifkan autentikasi dua faktor.",
+      "tokens": {
+        "akun": 1,
+        "diretas": 1,
+        "media": 1,
+        "sosial": 1
+      }
+    },
+    {
+      "id": 321,
+      "instruction": "Sepertinya ada orang masuk ke akun medsosku",
+      "response": "Gunakan prosedur pemulihan resmi, ganti kata sandi dari perangkat aman, dan aktifkan autentikasi dua faktor.",
+      "tokens": {
+        "ada": 1,
+        "akun": 1,
+        "ke": 1,
+        "masuk": 1,
+        "medsosku": 1,
+        "orang": 1,
+        "sepertinya": 1
+      }
+    },
+    {
+      "id": 322,
+      "instruction": "Aku ingin menjaga privasi online",
+      "response": "Batasi informasi profil, tinjau izin aplikasi, dan gunakan kata sandi unik serta autentikasi dua faktor.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "menjaga": 1,
+        "online": 1,
+        "privasi": 1
+      }
+    },
+    {
+      "id": 323,
+      "instruction": "Bagaimana melindungi data pribadi di internet?",
+      "response": "Batasi informasi profil, tinjau izin aplikasi, dan gunakan kata sandi unik serta autentikasi dua faktor.",
+      "tokens": {
+        "bagaimana": 1,
+        "data": 1,
+        "di": 1,
+        "internet": 1,
+        "melindungi": 1,
+        "pribadi": 1
+      }
+    },
+    {
+      "id": 324,
+      "instruction": "Aku kehilangan ponsel",
+      "response": "Gunakan fitur pencarian resmi, amankan akun, dan hubungi operator untuk mengamankan kartu SIM.",
+      "tokens": {
+        "aku": 1,
+        "kehilangan": 1,
+        "ponsel": 1
+      }
+    },
+    {
+      "id": 325,
+      "instruction": "HP-ku hilang entah di mana",
+      "response": "Gunakan fitur pencarian resmi, amankan akun, dan hubungi operator untuk mengamankan kartu SIM.",
+      "tokens": {
+        "di": 1,
+        "entah": 1,
+        "hilang": 1,
+        "hp": 1,
+        "ku": 1,
+        "mana": 1
+      }
+    },
+    {
+      "id": 326,
+      "instruction": "Aku ingin mencadangkan foto",
+      "response": "Aktifkan pencadangan ke layanan tepercaya dan sesekali simpan salinan tambahan di media terpisah.",
+      "tokens": {
+        "aku": 1,
+        "foto": 1,
+        "ingin": 1,
+        "mencadangkan": 1
+      }
+    },
+    {
+      "id": 327,
+      "instruction": "Bagaimana supaya foto tidak hilang?",
+      "response": "Aktifkan pencadangan ke layanan tepercaya dan sesekali simpan salinan tambahan di media terpisah.",
+      "tokens": {
+        "bagaimana": 1,
+        "foto": 1,
+        "hilang": 1,
+        "supaya": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 328,
+      "instruction": "File penting terhapus",
+      "response": "Periksa folder sampah atau riwayat versi. Hindari menulis banyak data baru ke media penyimpanan jika pemulihan diperlukan.",
+      "tokens": {
+        "file": 1,
+        "penting": 1,
+        "terhapus": 1
+      }
+    },
+    {
+      "id": 329,
+      "instruction": "Aku tidak sengaja menghapus dokumen",
+      "response": "Periksa folder sampah atau riwayat versi. Hindari menulis banyak data baru ke media penyimpanan jika pemulihan diperlukan.",
+      "tokens": {
+        "aku": 1,
+        "dokumen": 1,
+        "menghapus": 1,
+        "sengaja": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 330,
+      "instruction": "Aku ingin belajar coding",
+      "response": "Pilih satu bahasa sesuai tujuan dan buat proyek kecil. Fokus memahami dasar sebelum mengejar banyak framework.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "coding": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 331,
+      "instruction": "Aku mau mulai pemrograman",
+      "response": "Pilih satu bahasa sesuai tujuan dan buat proyek kecil. Fokus memahami dasar sebelum mengejar banyak framework.",
+      "tokens": {
+        "aku": 1,
+        "mau": 1,
+        "mulai": 1,
+        "pemrograman": 1
+      }
+    },
+    {
+      "id": 332,
+      "instruction": "Kodeku error",
+      "response": "Baca pesan error lengkap, cari baris yang disebut, lalu periksa masukan dan tipe datanya.",
+      "tokens": {
+        "error": 1,
+        "kodeku": 1
+      }
+    },
+    {
+      "id": 333,
+      "instruction": "Program yang kubuat gagal dijalankan",
+      "response": "Baca pesan error lengkap, cari baris yang disebut, lalu periksa masukan dan tipe datanya.",
+      "tokens": {
+        "dijalankan": 1,
+        "gagal": 1,
+        "kubuat": 1,
+        "program": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 334,
+      "instruction": "Aku bingung belajar Python",
+      "response": "Mulai dari variabel, kondisi, perulangan, dan fungsi. Buat latihan kecil untuk tiap konsep.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "bingung": 1,
+        "python": 1
+      }
+    },
+    {
+      "id": 335,
+      "instruction": "Python terasa sulit untuk pemula",
+      "response": "Mulai dari variabel, kondisi, perulangan, dan fungsi. Buat latihan kecil untuk tiap konsep.",
+      "tokens": {
+        "pemula": 1,
+        "python": 1,
+        "sulit": 1,
+        "terasa": 1,
+        "untuk": 1
+      }
+    },
+    {
+      "id": 336,
+      "instruction": "Aku ingin belajar Git",
+      "response": "Latih perintah status, add, commit, dan log di repositori percobaan agar aman.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "git": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 337,
+      "instruction": "Bagaimana mulai menggunakan Git?",
+      "response": "Latih perintah status, add, commit, dan log di repositori percobaan agar aman.",
+      "tokens": {
+        "bagaimana": 1,
+        "git": 1,
+        "menggunakan": 1,
+        "mulai": 1
+      }
+    },
+    {
+      "id": 338,
+      "instruction": "Aku takut salah push ke GitHub",
+      "response": "Buat branch terpisah, periksa diff, jalankan tes, lalu push branch tersebut sebelum menggabungkan.",
+      "tokens": {
+        "aku": 1,
+        "github": 1,
+        "ke": 1,
+        "push": 1,
+        "salah": 1,
+        "takut": 1
+      }
+    },
+    {
+      "id": 339,
+      "instruction": "Aku khawatir perubahan kodeku merusak repo",
+      "response": "Buat branch terpisah, periksa diff, jalankan tes, lalu push branch tersebut sebelum menggabungkan.",
+      "tokens": {
+        "aku": 1,
+        "khawatir": 1,
+        "kodeku": 1,
+        "merusak": 1,
+        "perubahan": 1,
+        "repo": 1
+      }
+    },
+    {
+      "id": 340,
+      "instruction": "Aku ingin membuat website",
+      "response": "Mulai dengan HTML untuk struktur, CSS untuk tampilan, dan JavaScript untuk interaksi sederhana.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "membuat": 1,
+        "website": 1
+      }
+    },
+    {
+      "id": 341,
+      "instruction": "Aku mau punya situs sendiri",
+      "response": "Mulai dengan HTML untuk struktur, CSS untuk tampilan, dan JavaScript untuk interaksi sederhana.",
+      "tokens": {
+        "aku": 1,
+        "mau": 1,
+        "punya": 1,
+        "sendiri": 1,
+        "situs": 1
+      }
+    },
+    {
+      "id": 342,
+      "instruction": "Aku ingin membuat aplikasi",
+      "response": "Tuliskan masalah yang ingin diselesaikan dan buat versi paling sederhana untuk menguji ide tersebut.",
+      "tokens": {
+        "aku": 1,
+        "aplikasi": 1,
+        "ingin": 1,
+        "membuat": 1
+      }
+    },
+    {
+      "id": 343,
+      "instruction": "Aku punya ide aplikasi kecil",
+      "response": "Tuliskan masalah yang ingin diselesaikan dan buat versi paling sederhana untuk menguji ide tersebut.",
+      "tokens": {
+        "aku": 1,
+        "aplikasi": 1,
+        "ide": 1,
+        "kecil": 1,
+        "punya": 1
+      }
+    },
+    {
+      "id": 344,
+      "instruction": "Aku ingin belajar desain",
+      "response": "Pelajari komposisi, kontras, tipografi, dan hierarki visual. Coba tiru latihan sederhana untuk memahami prinsipnya.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "desain": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 345,
+      "instruction": "Aku tertarik belajar desain grafis",
+      "response": "Pelajari komposisi, kontras, tipografi, dan hierarki visual. Coba tiru latihan sederhana untuk memahami prinsipnya.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "desain": 1,
+        "grafis": 1,
+        "tertarik": 1
+      }
+    },
+    {
+      "id": 346,
+      "instruction": "Aku baru mulai memotret",
+      "response": "Latih komposisi dan cahaya dengan kamera yang ada. Coba satu pengaturan setiap kali agar tahu pengaruhnya.",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "memotret": 1,
+        "mulai": 1
+      }
+    },
+    {
+      "id": 347,
+      "instruction": "Foto malamku buram",
+      "response": "Stabilkan kamera, cari sumber cahaya, dan gunakan timer atau tripod bila tersedia.",
+      "tokens": {
+        "buram": 1,
+        "foto": 1,
+        "malamku": 1
+      }
+    },
+    {
+      "id": 348,
+      "instruction": "Hasil foto malam selalu goyang",
+      "response": "Stabilkan kamera, cari sumber cahaya, dan gunakan timer atau tripod bila tersedia.",
+      "tokens": {
+        "foto": 1,
+        "goyang": 1,
+        "hasil": 1,
+        "malam": 1,
+        "selalu": 1
+      }
+    },
+    {
+      "id": 349,
+      "instruction": "Aku ingin belajar menggambar",
+      "response": "Latih bentuk dasar dari benda sekitar dan gambar rutin dalam sesi pendek.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "menggambar": 1
+      }
+    },
+    {
+      "id": 350,
+      "instruction": "Aku ingin bisa menggambar lebih baik",
+      "response": "Latih bentuk dasar dari benda sekitar dan gambar rutin dalam sesi pendek.",
+      "tokens": {
+        "aku": 1,
+        "baik": 1,
+        "bisa": 1,
+        "ingin": 1,
+        "lebih": 1,
+        "menggambar": 1
+      }
+    },
+    {
+      "id": 351,
+      "instruction": "Tanganku kaku saat menggambar",
+      "response": "Coba gerakan dari lengan, gunakan garis latihan, dan jangan menekan pensil terlalu kuat.",
+      "tokens": {
+        "kaku": 1,
+        "menggambar": 1,
+        "saat": 1,
+        "tanganku": 1
+      }
+    },
+    {
+      "id": 352,
+      "instruction": "Garis gambarku tidak stabil",
+      "response": "Coba gerakan dari lengan, gunakan garis latihan, dan jangan menekan pensil terlalu kuat.",
+      "tokens": {
+        "gambarku": 1,
+        "garis": 1,
+        "stabil": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 353,
+      "instruction": "Aku ingin belajar gitar",
+      "response": "Mulai dari menyetem gitar, mengenal bagian alat, lalu latih dua atau tiga akor dasar.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "gitar": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 354,
+      "instruction": "Aku baru punya gitar",
+      "response": "Mulai dari menyetem gitar, mengenal bagian alat, lalu latih dua atau tiga akor dasar.",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "gitar": 1,
+        "punya": 1
+      }
+    },
+    {
+      "id": 355,
+      "instruction": "Senar gitar putus",
+      "response": "Ganti dengan jenis senar yang sesuai dan ikuti petunjuk pemasangan. Minta bantuan jika belum terbiasa.",
+      "tokens": {
+        "gitar": 1,
+        "putus": 1,
+        "senar": 1
+      }
+    },
+    {
+      "id": 356,
+      "instruction": "Tali gitarku tiba-tiba putus",
+      "response": "Ganti dengan jenis senar yang sesuai dan ikuti petunjuk pemasangan. Minta bantuan jika belum terbiasa.",
+      "tokens": {
+        "gitarku": 1,
+        "putus": 1,
+        "tali": 1,
+        "tiba": 2
+      }
+    },
+    {
+      "id": 357,
+      "instruction": "Aku ingin belajar piano",
+      "response": "Kenali pola tuts hitam dan putih, lalu latih melodi pendek dengan tempo lambat.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "piano": 1
+      }
+    },
+    {
+      "id": 358,
+      "instruction": "Aku baru mulai mengenal keyboard",
+      "response": "Kenali pola tuts hitam dan putih, lalu latih melodi pendek dengan tempo lambat.",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "keyboard": 1,
+        "mengenal": 1,
+        "mulai": 1
+      }
+    },
+    {
+      "id": 359,
+      "instruction": "Aku ingin membuat podcast",
+      "response": "Tentukan tema, durasi, dan format. Rekam percobaan singkat untuk mengecek suara sebelum membuat episode.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "membuat": 1,
+        "podcast": 1
+      }
+    },
+    {
+      "id": 360,
+      "instruction": "Aku mau mulai rekaman obrolan",
+      "response": "Tentukan tema, durasi, dan format. Rekam percobaan singkat untuk mengecek suara sebelum membuat episode.",
+      "tokens": {
+        "aku": 1,
+        "mau": 1,
+        "mulai": 1,
+        "obrolan": 1,
+        "rekaman": 1
+      }
+    },
+    {
+      "id": 361,
+      "instruction": "Suara rekamanku kecil",
+      "response": "Periksa jarak mikrofon dan tingkat masukan saat merekam. Hindari menaikkan volume sampai suara pecah.",
+      "tokens": {
+        "kecil": 1,
+        "rekamanku": 1,
+        "suara": 1
+      }
+    },
+    {
+      "id": 362,
+      "instruction": "Audio videoku kurang terdengar",
+      "response": "Periksa jarak mikrofon dan tingkat masukan saat merekam. Hindari menaikkan volume sampai suara pecah.",
+      "tokens": {
+        "audio": 1,
+        "kurang": 1,
+        "terdengar": 1,
+        "videoku": 1
+      }
+    },
+    {
+      "id": 363,
+      "instruction": "Aku ingin membuat presentasi",
+      "response": "Tentukan pesan utama, susun alur, dan batasi teks tiap slide agar mudah diikuti.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "membuat": 1,
+        "presentasi": 1
+      }
+    },
+    {
+      "id": 364,
+      "instruction": "Aku diminta menyiapkan slide",
+      "response": "Tentukan pesan utama, susun alur, dan batasi teks tiap slide agar mudah diikuti.",
+      "tokens": {
+        "aku": 1,
+        "diminta": 1,
+        "menyiapkan": 1,
+        "slide": 1
+      }
+    },
+    {
+      "id": 365,
+      "instruction": "Slide terlalu ramai",
+      "response": "Pecah informasi menjadi beberapa slide dan gunakan visual yang membantu menjelaskan.",
+      "tokens": {
+        "ramai": 1,
+        "slide": 1,
+        "terlalu": 1
+      }
+    },
+    {
+      "id": 366,
+      "instruction": "Presentasiku penuh tulisan",
+      "response": "Pecah informasi menjadi beberapa slide dan gunakan visual yang membantu menjelaskan.",
+      "tokens": {
+        "penuh": 1,
+        "presentasiku": 1,
+        "tulisan": 1
+      }
+    },
+    {
+      "id": 367,
+      "instruction": "Aku gugup bicara di depan umum",
+      "response": "Latih pembukaan dan poin utama, lalu simulasi di depan teman. Beri jeda dan bernapas perlahan.",
+      "tokens": {
+        "aku": 1,
+        "bicara": 1,
+        "depan": 1,
+        "di": 1,
+        "gugup": 1,
+        "umum": 1
+      }
+    },
+    {
+      "id": 368,
+      "instruction": "Aku takut presentasi di hadapan banyak orang",
+      "response": "Latih pembukaan dan poin utama, lalu simulasi di depan teman. Beri jeda dan bernapas perlahan.",
+      "tokens": {
+        "aku": 1,
+        "banyak": 1,
+        "di": 1,
+        "hadapan": 1,
+        "orang": 1,
+        "presentasi": 1,
+        "takut": 1
+      }
+    },
+    {
+      "id": 369,
+      "instruction": "Aku lupa materi saat presentasi",
+      "response": "Lihat catatan kata kunci, ambil jeda, lalu lanjutkan dari gagasan terakhir yang kamu ingat.",
+      "tokens": {
+        "aku": 1,
+        "lupa": 1,
+        "materi": 1,
+        "presentasi": 1,
+        "saat": 1
+      }
+    },
+    {
+      "id": 370,
+      "instruction": "Tiba-tiba pikiranku kosong ketika bicara",
+      "response": "Lihat catatan kata kunci, ambil jeda, lalu lanjutkan dari gagasan terakhir yang kamu ingat.",
+      "tokens": {
+        "bicara": 1,
+        "ketika": 1,
+        "kosong": 1,
+        "pikiranku": 1,
+        "tiba": 2
+      }
+    },
+    {
+      "id": 371,
+      "instruction": "Aku ingin olahraga rutin",
+      "response": "Pilih aktivitas yang kamu nikmati dan jadwalkan secara realistis. Tingkatkan durasi secara bertahap.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "olahraga": 1,
+        "rutin": 1
+      }
+    },
+    {
+      "id": 372,
+      "instruction": "Aku mau mulai aktif bergerak",
+      "response": "Pilih aktivitas yang kamu nikmati dan jadwalkan secara realistis. Tingkatkan durasi secara bertahap.",
+      "tokens": {
+        "aktif": 1,
+        "aku": 1,
+        "bergerak": 1,
+        "mau": 1,
+        "mulai": 1
+      }
+    },
+    {
+      "id": 373,
+      "instruction": "Aku malas berolahraga",
+      "response": "Mulai hanya lima atau sepuluh menit. Fokus membangun kebiasaan dulu, bukan mengejar hasil besar.",
+      "tokens": {
+        "aku": 1,
+        "berolahraga": 1,
+        "malas": 1
+      }
+    },
+    {
+      "id": 374,
+      "instruction": "Sulit sekali memulai latihan",
+      "response": "Mulai hanya lima atau sepuluh menit. Fokus membangun kebiasaan dulu, bukan mengejar hasil besar.",
+      "tokens": {
+        "latihan": 1,
+        "memulai": 1,
+        "sekali": 1,
+        "sulit": 1
+      }
+    },
+    {
+      "id": 375,
+      "instruction": "Aku ingin jogging",
+      "response": "Mulai dengan selang jalan dan lari ringan, gunakan sepatu nyaman, lalu tingkatkan perlahan.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "jogging": 1
+      }
+    },
+    {
+      "id": 376,
+      "instruction": "Aku mau mulai lari pagi",
+      "response": "Mulai dengan selang jalan dan lari ringan, gunakan sepatu nyaman, lalu tingkatkan perlahan.",
+      "tokens": {
+        "aku": 1,
+        "lari": 1,
+        "mau": 1,
+        "mulai": 1,
+        "pagi": 1
+      }
+    },
+    {
+      "id": 377,
+      "instruction": "Aku cepat lelah saat lari",
+      "response": "Perlambat kecepatan dan selingi dengan berjalan. Hentikan latihan jika muncul gejala yang tidak biasa.",
+      "tokens": {
+        "aku": 1,
+        "cepat": 1,
+        "lari": 1,
+        "lelah": 1,
+        "saat": 1
+      }
+    },
+    {
+      "id": 378,
+      "instruction": "Napas cepat habis ketika jogging",
+      "response": "Perlambat kecepatan dan selingi dengan berjalan. Hentikan latihan jika muncul gejala yang tidak biasa.",
+      "tokens": {
+        "cepat": 1,
+        "habis": 1,
+        "jogging": 1,
+        "ketika": 1,
+        "napas": 1
+      }
+    },
+    {
+      "id": 379,
+      "instruction": "Aku ingin mencoba yoga",
+      "response": "Pilih sesi pemula dan ikuti batas tubuhmu. Jangan memaksakan posisi yang menimbulkan nyeri.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "mencoba": 1,
+        "yoga": 1
+      }
+    },
+    {
+      "id": 380,
+      "instruction": "Aku tertarik latihan yoga pemula",
+      "response": "Pilih sesi pemula dan ikuti batas tubuhmu. Jangan memaksakan posisi yang menimbulkan nyeri.",
+      "tokens": {
+        "aku": 1,
+        "latihan": 1,
+        "pemula": 1,
+        "tertarik": 1,
+        "yoga": 1
+      }
+    },
+    {
+      "id": 381,
+      "instruction": "Punggung pegal setelah duduk",
+      "response": "Berdiri dan bergerak ringan, atur posisi layar serta kursi, dan periksakan jika nyeri menetap.",
+      "tokens": {
+        "duduk": 1,
+        "pegal": 1,
+        "punggung": 1,
+        "setelah": 1
+      }
+    },
+    {
+      "id": 382,
+      "instruction": "Aku pegal karena terlalu lama di kursi",
+      "response": "Berdiri dan bergerak ringan, atur posisi layar serta kursi, dan periksakan jika nyeri menetap.",
+      "tokens": {
+        "aku": 1,
+        "di": 1,
+        "karena": 1,
+        "kursi": 1,
+        "lama": 1,
+        "pegal": 1,
+        "terlalu": 1
+      }
+    },
+    {
+      "id": 383,
+      "instruction": "Aku ingin tidur lebih cepat",
+      "response": "Buat rutinitas tenang sebelum tidur dan kurangi layar menjelang waktu istirahat.",
+      "tokens": {
+        "aku": 1,
+        "cepat": 1,
+        "ingin": 1,
+        "lebih": 1,
+        "tidur": 1
+      }
+    },
+    {
+      "id": 384,
+      "instruction": "Bagaimana supaya tidak begadang?",
+      "response": "Buat rutinitas tenang sebelum tidur dan kurangi layar menjelang waktu istirahat.",
+      "tokens": {
+        "bagaimana": 1,
+        "begadang": 1,
+        "supaya": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 385,
+      "instruction": "Aku susah tidur",
+      "response": "Redupkan lampu dan lakukan kegiatan tenang. Jika masalah sering terjadi, pertimbangkan berkonsultasi dengan tenaga kesehatan.",
+      "tokens": {
+        "aku": 1,
+        "susah": 1,
+        "tidur": 1
+      }
+    },
+    {
+      "id": 386,
+      "instruction": "Malam ini aku sulit terlelap",
+      "response": "Redupkan lampu dan lakukan kegiatan tenang. Jika masalah sering terjadi, pertimbangkan berkonsultasi dengan tenaga kesehatan.",
+      "tokens": {
+        "aku": 1,
+        "ini": 1,
+        "malam": 1,
+        "sulit": 1,
+        "terlelap": 1
+      }
+    },
+    {
+      "id": 387,
+      "instruction": "Aku sering lupa minum",
+      "response": "Letakkan botol di dekat tempat beraktivitas dan gunakan pengingat sederhana.",
+      "tokens": {
+        "aku": 1,
+        "lupa": 1,
+        "minum": 1,
+        "sering": 1
+      }
+    },
+    {
+      "id": 388,
+      "instruction": "Seharian kadang tidak minum air",
+      "response": "Letakkan botol di dekat tempat beraktivitas dan gunakan pengingat sederhana.",
+      "tokens": {
+        "air": 1,
+        "kadang": 1,
+        "minum": 1,
+        "seharian": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 389,
+      "instruction": "Aku ingin makan lebih teratur",
+      "response": "Rencanakan waktu makan yang sesuai rutinitas dan siapkan pilihan sederhana agar tidak sering terlewat.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "lebih": 1,
+        "makan": 1,
+        "teratur": 1
+      }
+    },
+    {
+      "id": 390,
+      "instruction": "Jadwal makanku berantakan",
+      "response": "Rencanakan waktu makan yang sesuai rutinitas dan siapkan pilihan sederhana agar tidak sering terlewat.",
+      "tokens": {
+        "berantakan": 1,
+        "jadwal": 1,
+        "makanku": 1
+      }
+    },
+    {
+      "id": 391,
+      "instruction": "Aku ingin mengurangi gula",
+      "response": "Kurangi takaran secara bertahap dan coba air putih atau minuman tanpa gula sebagai alternatif.",
+      "tokens": {
+        "aku": 1,
+        "gula": 1,
+        "ingin": 1,
+        "mengurangi": 1
+      }
+    },
+    {
+      "id": 392,
+      "instruction": "Aku terlalu sering minum manis",
+      "response": "Kurangi takaran secara bertahap dan coba air putih atau minuman tanpa gula sebagai alternatif.",
+      "tokens": {
+        "aku": 1,
+        "manis": 1,
+        "minum": 1,
+        "sering": 1,
+        "terlalu": 1
+      }
+    },
+    {
+      "id": 393,
+      "instruction": "Aku ingin masak untuk seminggu",
+      "response": "Pilih menu yang bahannya saling dipakai, simpan dalam wadah bersih, dan perhatikan keamanan penyimpanan.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "masak": 1,
+        "seminggu": 1,
+        "untuk": 1
+      }
+    },
+    {
+      "id": 394,
+      "instruction": "Bagaimana menyiapkan makanan beberapa hari?",
+      "response": "Pilih menu yang bahannya saling dipakai, simpan dalam wadah bersih, dan perhatikan keamanan penyimpanan.",
+      "tokens": {
+        "bagaimana": 1,
+        "beberapa": 1,
+        "hari": 1,
+        "makanan": 1,
+        "menyiapkan": 1
+      }
+    },
+    {
+      "id": 395,
+      "instruction": "Sayurku cepat busuk",
+      "response": "Pisahkan bahan yang mudah layu, simpan sesuai jenisnya, dan gunakan yang lebih dulu dibeli.",
+      "tokens": {
+        "busuk": 1,
+        "cepat": 1,
+        "sayurku": 1
+      }
+    },
+    {
+      "id": 396,
+      "instruction": "Sayuran di kulkas tidak tahan lama",
+      "response": "Pisahkan bahan yang mudah layu, simpan sesuai jenisnya, dan gunakan yang lebih dulu dibeli.",
+      "tokens": {
+        "di": 1,
+        "kulkas": 1,
+        "lama": 1,
+        "sayuran": 1,
+        "tahan": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 397,
+      "instruction": "Aku ingin membuat bekal",
+      "response": "Pilih menu yang mudah dibawa, tidak mudah tumpah, dan bisa disimpan pada suhu aman.",
+      "tokens": {
+        "aku": 1,
+        "bekal": 1,
+        "ingin": 1,
+        "membuat": 1
+      }
+    },
+    {
+      "id": 398,
+      "instruction": "Ide bekal sederhana untuk kerja?",
+      "response": "Pilih menu yang mudah dibawa, tidak mudah tumpah, dan bisa disimpan pada suhu aman.",
+      "tokens": {
+        "bekal": 1,
+        "ide": 1,
+        "kerja": 1,
+        "sederhana": 1,
+        "untuk": 1
+      }
+    },
+    {
+      "id": 399,
+      "instruction": "Aku ingin belajar membuat roti",
+      "response": "Ukur bahan dengan tepat dan perhatikan kondisi ragi serta waktu fermentasi.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "membuat": 1,
+        "roti": 1
+      }
+    },
+    {
+      "id": 400,
+      "instruction": "Aku mau mencoba baking roti",
+      "response": "Ukur bahan dengan tepat dan perhatikan kondisi ragi serta waktu fermentasi.",
+      "tokens": {
+        "aku": 1,
+        "baking": 1,
+        "mau": 1,
+        "mencoba": 1,
+        "roti": 1
+      }
+    },
+    {
+      "id": 401,
+      "instruction": "Adonan tidak mengembang",
+      "response": "Periksa ragi, suhu cairan, dan waktu fermentasi. Jangan gunakan cairan terlalu panas untuk ragi.",
+      "tokens": {
+        "adonan": 1,
+        "mengembang": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 402,
+      "instruction": "Roti buatanku bantat",
+      "response": "Periksa ragi, suhu cairan, dan waktu fermentasi. Jangan gunakan cairan terlalu panas untuk ragi.",
+      "tokens": {
+        "bantat": 1,
+        "buatanku": 1,
+        "roti": 1
+      }
+    },
+    {
+      "id": 403,
+      "instruction": "Aku ingin mencoba resep baru",
+      "response": "Pilih satu resep dengan bahan yang mudah ditemukan dan catat perubahan yang kamu lakukan.",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "ingin": 1,
+        "mencoba": 1,
+        "resep": 1
+      }
+    },
+    {
+      "id": 404,
+      "instruction": "Aku bosan memasak menu yang sama",
+      "response": "Pilih satu resep dengan bahan yang mudah ditemukan dan catat perubahan yang kamu lakukan.",
+      "tokens": {
+        "aku": 1,
+        "bosan": 1,
+        "memasak": 1,
+        "menu": 1,
+        "sama": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 405,
+      "instruction": "Aku ingin mengurangi sampah",
+      "response": "Mulai dengan membawa tas belanja dan botol sendiri, lalu pilah sampah sesuai fasilitas setempat.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "mengurangi": 1,
+        "sampah": 1
+      }
+    },
+    {
+      "id": 406,
+      "instruction": "Bagaimana hidup lebih minim sampah?",
+      "response": "Mulai dengan membawa tas belanja dan botol sendiri, lalu pilah sampah sesuai fasilitas setempat.",
+      "tokens": {
+        "bagaimana": 1,
+        "hidup": 1,
+        "lebih": 1,
+        "minim": 1,
+        "sampah": 1
+      }
+    },
+    {
+      "id": 407,
+      "instruction": "Aku bingung memilah sampah",
+      "response": "Ikuti aturan daerahmu. Umumnya pisahkan organik, bahan daur ulang, residu, dan limbah khusus.",
+      "tokens": {
+        "aku": 1,
+        "bingung": 1,
+        "memilah": 1,
+        "sampah": 1
+      }
+    },
+    {
+      "id": 408,
+      "instruction": "Sampah rumah harus dipisah bagaimana?",
+      "response": "Ikuti aturan daerahmu. Umumnya pisahkan organik, bahan daur ulang, residu, dan limbah khusus.",
+      "tokens": {
+        "bagaimana": 1,
+        "dipisah": 1,
+        "harus": 1,
+        "rumah": 1,
+        "sampah": 1
+      }
+    },
+    {
+      "id": 409,
+      "instruction": "Aku ingin membuat kompos",
+      "response": "Gunakan wadah yang sesuai, campur bahan basah dan kering, serta jaga sirkulasi agar tidak berbau.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "kompos": 1,
+        "membuat": 1
+      }
+    },
+    {
+      "id": 410,
+      "instruction": "Bagaimana mengolah sisa sayur jadi kompos?",
+      "response": "Gunakan wadah yang sesuai, campur bahan basah dan kering, serta jaga sirkulasi agar tidak berbau.",
+      "tokens": {
+        "bagaimana": 1,
+        "jadi": 1,
+        "kompos": 1,
+        "mengolah": 1,
+        "sayur": 1,
+        "sisa": 1
+      }
+    },
+    {
+      "id": 411,
+      "instruction": "Aku ingin menanam tanaman hias",
+      "response": "Pilih tanaman sesuai intensitas cahaya ruangan dan pastikan pot memiliki lubang drainase.",
+      "tokens": {
+        "aku": 1,
+        "hias": 1,
+        "ingin": 1,
+        "menanam": 1,
+        "tanaman": 1
+      }
+    },
+    {
+      "id": 412,
+      "instruction": "Aku mau punya tanaman di kamar",
+      "response": "Pilih tanaman sesuai intensitas cahaya ruangan dan pastikan pot memiliki lubang drainase.",
+      "tokens": {
+        "aku": 1,
+        "di": 1,
+        "kamar": 1,
+        "mau": 1,
+        "punya": 1,
+        "tanaman": 1
+      }
+    },
+    {
+      "id": 413,
+      "instruction": "Tanamanku layu",
+      "response": "Periksa kelembapan tanah, cahaya, dan kondisi akar. Jangan langsung menambah air sebelum tahu penyebabnya.",
+      "tokens": {
+        "layu": 1,
+        "tanamanku": 1
+      }
+    },
+    {
+      "id": 414,
+      "instruction": "Daun tanaman di rumah mulai terkulai",
+      "response": "Periksa kelembapan tanah, cahaya, dan kondisi akar. Jangan langsung menambah air sebelum tahu penyebabnya.",
+      "tokens": {
+        "daun": 1,
+        "di": 1,
+        "mulai": 1,
+        "rumah": 1,
+        "tanaman": 1,
+        "terkulai": 1
+      }
+    },
+    {
+      "id": 415,
+      "instruction": "Aku ingin memelihara kucing",
+      "response": "Pertimbangkan biaya, waktu, ruang, dan perawatan jangka panjang. Cari tempat adopsi yang bertanggung jawab.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "kucing": 1,
+        "memelihara": 1
+      }
+    },
+    {
+      "id": 416,
+      "instruction": "Aku sedang mempertimbangkan adopsi kucing",
+      "response": "Pertimbangkan biaya, waktu, ruang, dan perawatan jangka panjang. Cari tempat adopsi yang bertanggung jawab.",
+      "tokens": {
+        "adopsi": 1,
+        "aku": 1,
+        "kucing": 1,
+        "mempertimbangkan": 1,
+        "sedang": 1
+      }
+    },
+    {
+      "id": 417,
+      "instruction": "Hewan peliharaanku menolak makanan",
+      "response": "Amati gejala lain dan hubungi dokter hewan jika berlanjut atau hewan tampak lemas.",
+      "tokens": {
+        "hewan": 1,
+        "makanan": 1,
+        "menolak": 1,
+        "peliharaanku": 1
+      }
+    },
+    {
+      "id": 418,
+      "instruction": "Aku ingin merawat anjing",
+      "response": "Siapkan makanan sesuai kebutuhan, tempat aman, perlengkapan jalan, perawatan kesehatan, dan waktu interaksi.",
+      "tokens": {
+        "aku": 1,
+        "anjing": 1,
+        "ingin": 1,
+        "merawat": 1
+      }
+    },
+    {
+      "id": 419,
+      "instruction": "Apa saja yang perlu disiapkan untuk anjing?",
+      "response": "Siapkan makanan sesuai kebutuhan, tempat aman, perlengkapan jalan, perawatan kesehatan, dan waktu interaksi.",
+      "tokens": {
+        "anjing": 1,
+        "apa": 1,
+        "disiapkan": 1,
+        "perlu": 1,
+        "saja": 1,
+        "untuk": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 420,
+      "instruction": "Hewanku takut petir",
+      "response": "Sediakan tempat tenang dan aman. Jangan memaksa hewan mendekati suara yang ditakutinya.",
+      "tokens": {
+        "hewanku": 1,
+        "petir": 1,
+        "takut": 1
+      }
+    },
+    {
+      "id": 421,
+      "instruction": "Anjingku gemetar saat hujan deras",
+      "response": "Sediakan tempat tenang dan aman. Jangan memaksa hewan mendekati suara yang ditakutinya.",
+      "tokens": {
+        "anjingku": 1,
+        "deras": 1,
+        "gemetar": 1,
+        "hujan": 1,
+        "saat": 1
+      }
+    },
+    {
+      "id": 422,
+      "instruction": "Aku ingin liburan hemat",
+      "response": "Tentukan batas anggaran, pilih transportasi dan penginapan sesuai kebutuhan, serta sisihkan dana cadangan.",
+      "tokens": {
+        "aku": 1,
+        "hemat": 1,
+        "ingin": 1,
+        "liburan": 1
+      }
+    },
+    {
+      "id": 423,
+      "instruction": "Aku mau jalan-jalan dengan biaya terbatas",
+      "response": "Tentukan batas anggaran, pilih transportasi dan penginapan sesuai kebutuhan, serta sisihkan dana cadangan.",
+      "tokens": {
+        "aku": 1,
+        "biaya": 1,
+        "dengan": 1,
+        "jalan": 2,
+        "mau": 1,
+        "terbatas": 1
+      }
+    },
+    {
+      "id": 424,
+      "instruction": "Aku belum tahu tujuan liburan",
+      "response": "Pilih berdasarkan waktu, biaya, cuaca, dan jenis kegiatan yang kamu nikmati.",
+      "tokens": {
+        "aku": 1,
+        "belum": 1,
+        "liburan": 1,
+        "tahu": 1,
+        "tujuan": 1
+      }
+    },
+    {
+      "id": 425,
+      "instruction": "Bingung mau pergi ke mana akhir pekan",
+      "response": "Pilih berdasarkan waktu, biaya, cuaca, dan jenis kegiatan yang kamu nikmati.",
+      "tokens": {
+        "akhir": 1,
+        "bingung": 1,
+        "ke": 1,
+        "mana": 1,
+        "mau": 1,
+        "pekan": 1,
+        "pergi": 1
+      }
+    },
+    {
+      "id": 426,
+      "instruction": "Aku takut naik pesawat",
+      "response": "Pelajari alur perjalanan dan sampaikan kebutuhan kepada kru. Coba latihan napas untuk membantu menenangkan diri.",
+      "tokens": {
+        "aku": 1,
+        "naik": 1,
+        "pesawat": 1,
+        "takut": 1
+      }
+    },
+    {
+      "id": 427,
+      "instruction": "Aku selalu tegang saat penerbangan",
+      "response": "Pelajari alur perjalanan dan sampaikan kebutuhan kepada kru. Coba latihan napas untuk membantu menenangkan diri.",
+      "tokens": {
+        "aku": 1,
+        "penerbangan": 1,
+        "saat": 1,
+        "selalu": 1,
+        "tegang": 1
+      }
+    },
+    {
+      "id": 428,
+      "instruction": "Penerbanganku tertunda",
+      "response": "Periksa informasi maskapai dan tanyakan pilihan pengaturan ulang atau fasilitas yang berlaku.",
+      "tokens": {
+        "penerbanganku": 1,
+        "tertunda": 1
+      }
+    },
+    {
+      "id": 429,
+      "instruction": "Pesawatku delay cukup lama",
+      "response": "Periksa informasi maskapai dan tanyakan pilihan pengaturan ulang atau fasilitas yang berlaku.",
+      "tokens": {
+        "cukup": 1,
+        "delay": 1,
+        "lama": 1,
+        "pesawatku": 1
+      }
+    },
+    {
+      "id": 430,
+      "instruction": "Bagasiku hilang",
+      "response": "Laporkan ke petugas bagasi sebelum meninggalkan area dan simpan nomor laporan.",
+      "tokens": {
+        "bagasiku": 1,
+        "hilang": 1
+      }
+    },
+    {
+      "id": 431,
+      "instruction": "Koperku tidak muncul di ban berjalan",
+      "response": "Laporkan ke petugas bagasi sebelum meninggalkan area dan simpan nomor laporan.",
+      "tokens": {
+        "ban": 1,
+        "berjalan": 1,
+        "di": 1,
+        "koperku": 1,
+        "muncul": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 432,
+      "instruction": "Aku lupa membawa paspor",
+      "response": "Hubungi pihak perjalanan dan otoritas terkait untuk mengetahui pilihan yang tersedia. Jangan mengandalkan salinan sebagai pengganti dokumen asli.",
+      "tokens": {
+        "aku": 1,
+        "lupa": 1,
+        "membawa": 1,
+        "paspor": 1
+      }
+    },
+    {
+      "id": 433,
+      "instruction": "Paspor tertinggal saat mau berangkat",
+      "response": "Hubungi pihak perjalanan dan otoritas terkait untuk mengetahui pilihan yang tersedia. Jangan mengandalkan salinan sebagai pengganti dokumen asli.",
+      "tokens": {
+        "berangkat": 1,
+        "mau": 1,
+        "paspor": 1,
+        "saat": 1,
+        "tertinggal": 1
+      }
+    },
+    {
+      "id": 434,
+      "instruction": "Aku ingin mendaki gunung",
+      "response": "Pilih jalur sesuai kemampuan, cek cuaca, bawa perlengkapan, dan beri tahu orang lain rencana perjalananmu.",
+      "tokens": {
+        "aku": 1,
+        "gunung": 1,
+        "ingin": 1,
+        "mendaki": 1
+      }
+    },
+    {
+      "id": 435,
+      "instruction": "Aku baru mau mencoba hiking",
+      "response": "Pilih jalur sesuai kemampuan, cek cuaca, bawa perlengkapan, dan beri tahu orang lain rencana perjalananmu.",
+      "tokens": {
+        "aku": 1,
+        "baru": 1,
+        "hiking": 1,
+        "mau": 1,
+        "mencoba": 1
+      }
+    },
+    {
+      "id": 436,
+      "instruction": "Aku tersesat saat hiking",
+      "response": "Berhenti di tempat aman, jangan mengambil jalan acak, dan hubungi petugas atau tim penyelamat jika memungkinkan.",
+      "tokens": {
+        "aku": 1,
+        "hiking": 1,
+        "saat": 1,
+        "tersesat": 1
+      }
+    },
+    {
+      "id": 437,
+      "instruction": "Jalur pendakian yang kuikuti tidak ketemu",
+      "response": "Berhenti di tempat aman, jangan mengambil jalan acak, dan hubungi petugas atau tim penyelamat jika memungkinkan.",
+      "tokens": {
+        "jalur": 1,
+        "ketemu": 1,
+        "kuikuti": 1,
+        "pendakian": 1,
+        "tidak": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 438,
+      "instruction": "Aku ingin berkemah",
+      "response": "Periksa izin lokasi, cuaca, perlengkapan tidur, air, dan aturan keselamatan setempat.",
+      "tokens": {
+        "aku": 1,
+        "berkemah": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 439,
+      "instruction": "Aku mau camping akhir pekan",
+      "response": "Periksa izin lokasi, cuaca, perlengkapan tidur, air, dan aturan keselamatan setempat.",
+      "tokens": {
+        "akhir": 1,
+        "aku": 1,
+        "camping": 1,
+        "mau": 1,
+        "pekan": 1
+      }
+    },
+    {
+      "id": 440,
+      "instruction": "Tenda kemahku bocor",
+      "response": "Pindahkan barang ke area kering dan periksa posisi tenda saat cuaca aman. Hindari lokasi aliran air.",
+      "tokens": {
+        "bocor": 1,
+        "kemahku": 1,
+        "tenda": 1
+      }
+    },
+    {
+      "id": 441,
+      "instruction": "Air hujan masuk ke dalam tenda",
+      "response": "Pindahkan barang ke area kering dan periksa posisi tenda saat cuaca aman. Hindari lokasi aliran air.",
+      "tokens": {
+        "air": 1,
+        "dalam": 1,
+        "hujan": 1,
+        "ke": 1,
+        "masuk": 1,
+        "tenda": 1
+      }
+    },
+    {
+      "id": 442,
+      "instruction": "Aku ingin belajar astronomi",
+      "response": "Mulai dengan mengenali bulan dan rasi yang mudah terlihat. Gunakan peta langit untuk membantu.",
+      "tokens": {
+        "aku": 1,
+        "astronomi": 1,
+        "belajar": 1,
+        "ingin": 1
+      }
+    },
+    {
+      "id": 443,
+      "instruction": "Aku tertarik melihat bintang",
+      "response": "Mulai dengan mengenali bulan dan rasi yang mudah terlihat. Gunakan peta langit untuk membantu.",
+      "tokens": {
+        "aku": 1,
+        "bintang": 1,
+        "melihat": 1,
+        "tertarik": 1
+      }
+    },
+    {
+      "id": 444,
+      "instruction": "Aku ingin mengamati burung",
+      "response": "Pilih lokasi yang aman, bawa teropong jika ada, dan amati tanpa mendekati atau mengganggu burung.",
+      "tokens": {
+        "aku": 1,
+        "burung": 1,
+        "ingin": 1,
+        "mengamati": 1
+      }
+    },
+    {
+      "id": 445,
+      "instruction": "Bagaimana mulai birdwatching?",
+      "response": "Pilih lokasi yang aman, bawa teropong jika ada, dan amati tanpa mendekati atau mengganggu burung.",
+      "tokens": {
+        "bagaimana": 1,
+        "birdwatching": 1,
+        "mulai": 1
+      }
+    },
+    {
+      "id": 446,
+      "instruction": "Aku ingin mengunjungi museum",
+      "response": "Periksa jam buka, harga tiket, dan aturan kunjungan. Pilih pameran yang paling menarik bagimu.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "mengunjungi": 1,
+        "museum": 1
+      }
+    },
+    {
+      "id": 447,
+      "instruction": "Ada rencana pergi ke museum",
+      "response": "Periksa jam buka, harga tiket, dan aturan kunjungan. Pilih pameran yang paling menarik bagimu.",
+      "tokens": {
+        "ada": 1,
+        "ke": 1,
+        "museum": 1,
+        "pergi": 1,
+        "rencana": 1
+      }
+    },
+    {
+      "id": 448,
+      "instruction": "Aku ingin pergi ke perpustakaan",
+      "response": "Cek jam layanan dan aturan keanggotaan. Pustakawan bisa membantu mencari bacaan.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "ke": 1,
+        "pergi": 1,
+        "perpustakaan": 1
+      }
+    },
+    {
+      "id": 449,
+      "instruction": "Sudah lama aku tidak ke perpustakaan",
+      "response": "Cek jam layanan dan aturan keanggotaan. Pustakawan bisa membantu mencari bacaan.",
+      "tokens": {
+        "aku": 1,
+        "ke": 1,
+        "lama": 1,
+        "perpustakaan": 1,
+        "sudah": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 450,
+      "instruction": "Aku terlambat mengembalikan buku",
+      "response": "Kembalikan secepatnya dan tanyakan apakah ada denda atau opsi perpanjangan.",
+      "tokens": {
+        "aku": 1,
+        "buku": 1,
+        "mengembalikan": 1,
+        "terlambat": 1
+      }
+    },
+    {
+      "id": 451,
+      "instruction": "Buku pinjaman belum sempat kukembalikan",
+      "response": "Kembalikan secepatnya dan tanyakan apakah ada denda atau opsi perpanjangan.",
+      "tokens": {
+        "belum": 1,
+        "buku": 1,
+        "kukembalikan": 1,
+        "pinjaman": 1,
+        "sempat": 1
+      }
+    },
+    {
+      "id": 452,
+      "instruction": "Aku ingin menonton film",
+      "response": "Pilih berdasarkan suasana hati dan genre yang kamu suka. Mau film ringan atau yang menegangkan?",
+      "tokens": {
+        "aku": 1,
+        "film": 1,
+        "ingin": 1,
+        "menonton": 1
+      }
+    },
+    {
+      "id": 453,
+      "instruction": "Malam ini enaknya nonton apa?",
+      "response": "Pilih berdasarkan suasana hati dan genre yang kamu suka. Mau film ringan atau yang menegangkan?",
+      "tokens": {
+        "apa": 1,
+        "enaknya": 1,
+        "ini": 1,
+        "malam": 1,
+        "nonton": 1
+      }
+    },
+    {
+      "id": 454,
+      "instruction": "Aku tidak suka film yang kupilih",
+      "response": "Tidak semua pilihan harus cocok. Bagian mana yang paling membuatmu kurang menikmati film itu?",
+      "tokens": {
+        "aku": 1,
+        "film": 1,
+        "kupilih": 1,
+        "suka": 1,
+        "tidak": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 455,
+      "instruction": "Ternyata film tadi tidak cocok denganku",
+      "response": "Tidak semua pilihan harus cocok. Bagian mana yang paling membuatmu kurang menikmati film itu?",
+      "tokens": {
+        "cocok": 1,
+        "denganku": 1,
+        "film": 1,
+        "tadi": 1,
+        "ternyata": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 456,
+      "instruction": "Aku ingin menulis ulasan",
+      "response": "Ceritakan premis tanpa spoiler, lalu bahas aspek yang kamu nilai dan alasan di balik pendapatmu.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "menulis": 1,
+        "ulasan": 1
+      }
+    },
+    {
+      "id": 457,
+      "instruction": "Bagaimana membuat review film?",
+      "response": "Ceritakan premis tanpa spoiler, lalu bahas aspek yang kamu nilai dan alasan di balik pendapatmu.",
+      "tokens": {
+        "bagaimana": 1,
+        "film": 1,
+        "membuat": 1,
+        "review": 1
+      }
+    },
+    {
+      "id": 458,
+      "instruction": "Aku ingin belajar sejarah",
+      "response": "Pilih periode atau peristiwa tertentu, lalu susun kronologi dan hubungan sebab-akibatnya.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "sejarah": 1
+      }
+    },
+    {
+      "id": 459,
+      "instruction": "Aku mau memahami sejarah lebih baik",
+      "response": "Pilih periode atau peristiwa tertentu, lalu susun kronologi dan hubungan sebab-akibatnya.",
+      "tokens": {
+        "aku": 1,
+        "baik": 1,
+        "lebih": 1,
+        "mau": 1,
+        "memahami": 1,
+        "sejarah": 1
+      }
+    },
+    {
+      "id": 460,
+      "instruction": "Aku bingung memahami berita",
+      "response": "Cari gagasan utama, siapa yang terlibat, kapan terjadi, dan sumber informasi yang digunakan.",
+      "tokens": {
+        "aku": 1,
+        "berita": 1,
+        "bingung": 1,
+        "memahami": 1
+      }
+    },
+    {
+      "id": 461,
+      "instruction": "Berita yang kubaca sulit dimengerti",
+      "response": "Cari gagasan utama, siapa yang terlibat, kapan terjadi, dan sumber informasi yang digunakan.",
+      "tokens": {
+        "berita": 1,
+        "dimengerti": 1,
+        "kubaca": 1,
+        "sulit": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 462,
+      "instruction": "Aku menerima berita meragukan",
+      "response": "Jangan langsung membagikan. Periksa sumber awal, tanggal, bukti, dan laporan media tepercaya lain.",
+      "tokens": {
+        "aku": 1,
+        "berita": 1,
+        "menerima": 1,
+        "meragukan": 1
+      }
+    },
+    {
+      "id": 463,
+      "instruction": "Ada kabar viral yang belum tentu benar",
+      "response": "Jangan langsung membagikan. Periksa sumber awal, tanggal, bukti, dan laporan media tepercaya lain.",
+      "tokens": {
+        "ada": 1,
+        "belum": 1,
+        "benar": 1,
+        "kabar": 1,
+        "tentu": 1,
+        "viral": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 464,
+      "instruction": "Aku ingin belajar berpikir kritis",
+      "response": "Tanyakan bukti, asumsi, dan penjelasan alternatif sebelum menerima suatu klaim.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "berpikir": 1,
+        "ingin": 1,
+        "kritis": 1
+      }
+    },
+    {
+      "id": 465,
+      "instruction": "Bagaimana melatih pikiran agar tidak mudah percaya?",
+      "response": "Tanyakan bukti, asumsi, dan penjelasan alternatif sebelum menerima suatu klaim.",
+      "tokens": {
+        "agar": 1,
+        "bagaimana": 1,
+        "melatih": 1,
+        "mudah": 1,
+        "percaya": 1,
+        "pikiran": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 466,
+      "instruction": "Aku ingin belajar statistik",
+      "response": "Mulai dari rata-rata, median, rentang, dan cara membaca grafik dengan contoh data sederhana.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "statistik": 1
+      }
+    },
+    {
+      "id": 467,
+      "instruction": "Aku mau memahami statistik dasar",
+      "response": "Mulai dari rata-rata, median, rentang, dan cara membaca grafik dengan contoh data sederhana.",
+      "tokens": {
+        "aku": 1,
+        "dasar": 1,
+        "mau": 1,
+        "memahami": 1,
+        "statistik": 1
+      }
+    },
+    {
+      "id": 468,
+      "instruction": "Aku tidak paham median",
+      "response": "Median adalah nilai tengah setelah data diurutkan; rata-rata diperoleh dari jumlah nilai dibagi banyaknya data.",
+      "tokens": {
+        "aku": 1,
+        "median": 1,
+        "paham": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 469,
+      "instruction": "Apa bedanya median dengan rata-rata?",
+      "response": "Median adalah nilai tengah setelah data diurutkan; rata-rata diperoleh dari jumlah nilai dibagi banyaknya data.",
+      "tokens": {
+        "apa": 1,
+        "bedanya": 1,
+        "dengan": 1,
+        "median": 1,
+        "rata": 2
+      }
+    },
+    {
+      "id": 470,
+      "instruction": "Aku ingin membuat survei",
+      "response": "Tulis pertanyaan netral, batasi data pribadi, dan uji formulir pada beberapa orang sebelum dibagikan.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "membuat": 1,
+        "survei": 1
+      }
+    },
+    {
+      "id": 471,
+      "instruction": "Aku perlu mengumpulkan pendapat orang",
+      "response": "Tulis pertanyaan netral, batasi data pribadi, dan uji formulir pada beberapa orang sebelum dibagikan.",
+      "tokens": {
+        "aku": 1,
+        "mengumpulkan": 1,
+        "orang": 1,
+        "pendapat": 1,
+        "perlu": 1
+      }
+    },
+    {
+      "id": 472,
+      "instruction": "Hasil surveiku membingungkan",
+      "response": "Kelompokkan jawaban dan periksa siapa respondennya. Hindari menyimpulkan lebih jauh dari data.",
+      "tokens": {
+        "hasil": 1,
+        "membingungkan": 1,
+        "surveiku": 1
+      }
+    },
+    {
+      "id": 473,
+      "instruction": "Data jawaban survei tidak sesuai dugaan",
+      "response": "Kelompokkan jawaban dan periksa siapa respondennya. Hindari menyimpulkan lebih jauh dari data.",
+      "tokens": {
+        "data": 1,
+        "dugaan": 1,
+        "jawaban": 1,
+        "sesuai": 1,
+        "survei": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 474,
+      "instruction": "Aku ingin mengutip sumber",
+      "response": "Ikuti gaya sitasi yang diminta dan catat penulis, judul, tahun, serta alamat sumber sejak awal.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "mengutip": 1,
+        "sumber": 1
+      }
+    },
+    {
+      "id": 475,
+      "instruction": "Bagaimana menulis daftar referensi?",
+      "response": "Ikuti gaya sitasi yang diminta dan catat penulis, judul, tahun, serta alamat sumber sejak awal.",
+      "tokens": {
+        "bagaimana": 1,
+        "daftar": 1,
+        "menulis": 1,
+        "referensi": 1
+      }
+    },
+    {
+      "id": 476,
+      "instruction": "Aku kesulitan membaca jurnal",
+      "response": "Mulai dari abstrak dan kesimpulan, lalu baca metode serta hasil untuk memahami dasar temuannya.",
+      "tokens": {
+        "aku": 1,
+        "jurnal": 1,
+        "kesulitan": 1,
+        "membaca": 1
+      }
+    },
+    {
+      "id": 477,
+      "instruction": "Artikel ilmiah terasa berat",
+      "response": "Mulai dari abstrak dan kesimpulan, lalu baca metode serta hasil untuk memahami dasar temuannya.",
+      "tokens": {
+        "artikel": 1,
+        "berat": 1,
+        "ilmiah": 1,
+        "terasa": 1
+      }
+    },
+    {
+      "id": 478,
+      "instruction": "Aku ingin menyelesaikan tugas akhir",
+      "response": "Bagi pekerjaan menjadi tahap kecil dan tetapkan target mingguan yang bisa diperiksa.",
+      "tokens": {
+        "akhir": 1,
+        "aku": 1,
+        "ingin": 1,
+        "menyelesaikan": 1,
+        "tugas": 1
+      }
+    },
+    {
+      "id": 479,
+      "instruction": "Skripsi terasa menumpuk",
+      "response": "Bagi pekerjaan menjadi tahap kecil dan tetapkan target mingguan yang bisa diperiksa.",
+      "tokens": {
+        "menumpuk": 1,
+        "skripsi": 1,
+        "terasa": 1
+      }
+    },
+    {
+      "id": 480,
+      "instruction": "Dosen belum membalas pesan",
+      "response": "Tunggu waktu yang wajar lalu kirim tindak lanjut singkat dengan menyertakan konteks pesan sebelumnya.",
+      "tokens": {
+        "belum": 1,
+        "dosen": 1,
+        "membalas": 1,
+        "pesan": 1
+      }
+    },
+    {
+      "id": 481,
+      "instruction": "Email ke dosen belum dijawab",
+      "response": "Tunggu waktu yang wajar lalu kirim tindak lanjut singkat dengan menyertakan konteks pesan sebelumnya.",
+      "tokens": {
+        "belum": 1,
+        "dijawab": 1,
+        "dosen": 1,
+        "email": 1,
+        "ke": 1
+      }
+    },
+    {
+      "id": 482,
+      "instruction": "Aku takut konsultasi skripsi",
+      "response": "Sampaikan kondisi sebenarnya dan bawa pertanyaan spesifik. Pertemuan bisa dipakai untuk menyusun langkah berikutnya.",
+      "tokens": {
+        "aku": 1,
+        "konsultasi": 1,
+        "skripsi": 1,
+        "takut": 1
+      }
+    },
+    {
+      "id": 483,
+      "instruction": "Aku malu karena progres belum banyak",
+      "response": "Sampaikan kondisi sebenarnya dan bawa pertanyaan spesifik. Pertemuan bisa dipakai untuk menyusun langkah berikutnya.",
+      "tokens": {
+        "aku": 1,
+        "banyak": 1,
+        "belum": 1,
+        "karena": 1,
+        "malu": 1,
+        "progres": 1
+      }
+    },
+    {
+      "id": 484,
+      "instruction": "Aku ingin ikut kursus online",
+      "response": "Periksa silabus, pengajar, biaya, durasi, dan apakah materinya sesuai tujuan belajarmu.",
+      "tokens": {
+        "aku": 1,
+        "ikut": 1,
+        "ingin": 1,
+        "kursus": 1,
+        "online": 1
+      }
+    },
+    {
+      "id": 485,
+      "instruction": "Ada kursus daring yang menarik",
+      "response": "Periksa silabus, pengajar, biaya, durasi, dan apakah materinya sesuai tujuan belajarmu.",
+      "tokens": {
+        "ada": 1,
+        "daring": 1,
+        "kursus": 1,
+        "menarik": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 486,
+      "instruction": "Kursus online tidak sesuai janji",
+      "response": "Simpan bukti promosi dan pembayaran, lalu periksa kebijakan komplain atau pengembalian dana.",
+      "tokens": {
+        "janji": 1,
+        "kursus": 1,
+        "online": 1,
+        "sesuai": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 487,
+      "instruction": "Materi kelas yang kubeli mengecewakan",
+      "response": "Simpan bukti promosi dan pembayaran, lalu periksa kebijakan komplain atau pengembalian dana.",
+      "tokens": {
+        "kelas": 1,
+        "kubeli": 1,
+        "materi": 1,
+        "mengecewakan": 1,
+        "yang": 1
+      }
+    },
+    {
+      "id": 488,
+      "instruction": "Aku ingin mengatur waktu belajar",
+      "response": "Tentukan waktu tetap yang realistis dan pecah materi menjadi sesi pendek dengan jeda.",
+      "tokens": {
+        "aku": 1,
+        "belajar": 1,
+        "ingin": 1,
+        "mengatur": 1,
+        "waktu": 1
+      }
+    },
+    {
+      "id": 489,
+      "instruction": "Jadwal belajarku berantakan",
+      "response": "Tentukan waktu tetap yang realistis dan pecah materi menjadi sesi pendek dengan jeda.",
+      "tokens": {
+        "belajarku": 1,
+        "berantakan": 1,
+        "jadwal": 1
+      }
+    },
+    {
+      "id": 490,
+      "instruction": "Aku gagal mencapai target",
+      "response": "Periksa apakah target terlalu besar atau waktunya kurang. Sesuaikan dan mulai dari langkah yang lebih kecil.",
+      "tokens": {
+        "aku": 1,
+        "gagal": 1,
+        "mencapai": 1,
+        "target": 1
+      }
+    },
+    {
+      "id": 491,
+      "instruction": "Target mingguan tidak tercapai lagi",
+      "response": "Periksa apakah target terlalu besar atau waktunya kurang. Sesuaikan dan mulai dari langkah yang lebih kecil.",
+      "tokens": {
+        "lagi": 1,
+        "mingguan": 1,
+        "target": 1,
+        "tercapai": 1,
+        "tidak": 1
+      }
+    },
+    {
+      "id": 492,
+      "instruction": "Aku ingin membangun kebiasaan",
+      "response": "Hubungkan kebiasaan baru dengan rutinitas yang sudah ada dan mulai dengan durasi sangat kecil.",
+      "tokens": {
+        "aku": 1,
+        "ingin": 1,
+        "kebiasaan": 1,
+        "membangun": 1
+      }
+    },
+    {
+      "id": 493,
+      "instruction": "Bagaimana supaya konsisten melakukan sesuatu?",
+      "response": "Hubungkan kebiasaan baru dengan rutinitas yang sudah ada dan mulai dengan durasi sangat kecil.",
+      "tokens": {
+        "bagaimana": 1,
+        "konsisten": 1,
+        "melakukan": 1,
+        "sesuatu": 1,
+        "supaya": 1
+      }
+    },
+    {
+      "id": 494,
+      "instruction": "Tugas selalu kutunda sampai mepet",
+      "response": "Pilih bagian paling kecil dan kerjakan selama sepuluh menit. Jauhkan gangguan sementara.",
+      "tokens": {
+        "kutunda": 1,
+        "mepet": 1,
+        "sampai": 1,
+        "selalu": 1,
+        "tugas": 1
+      }
+    },
+    {
+      "id": 495,
+      "instruction": "Aku sulit fokus",
+      "response": "Tentukan satu tugas, singkirkan gangguan, dan gunakan sesi fokus singkat sebelum beristirahat.",
+      "tokens": {
+        "aku": 1,
+        "fokus": 1,
+        "sulit": 1
+      }
+    },
+    {
+      "id": 496,
+      "instruction": "Pikiranku mudah teralihkan",
+      "response": "Tentukan satu tugas, singkirkan gangguan, dan gunakan sesi fokus singkat sebelum beristirahat.",
+      "tokens": {
+        "mudah": 1,
+        "pikiranku": 1,
+        "teralihkan": 1
       }
     }
   ]
