@@ -44,7 +44,8 @@ def main() -> int:
     for number, sample in enumerate(samples, start=1):
         question = sample["instruction"]
         expected = sample["response"]
-        answer = retriever.answer(question, threshold=0.99)
+        results = retriever.search(question, limit=1)
+        answer = results[0]["response"] if results else None
         if answer != expected:
             print(f"GAGAL {number}")
             print(f"Kamu: {question}")
@@ -54,11 +55,41 @@ def main() -> int:
         print(f"Joni: {answer}")
         print()
 
+    probes = [
+        (
+            "Tetanggaku memutar musik terlalu keras.",
+            "Tetanggaku memutar musik terlalu keras.",
+        ),
+        (
+            "Aku bingung membagi tugas rumah dengan pasangan.",
+            "Aku bingung membagi tugas rumah dengan teman sekamar.",
+        ),
+    ]
+    for query, expected_question in probes:
+        results = retriever.search(query, limit=1)
+        if not results or results[0]["instruction"] != expected_question:
+            raise SystemExit(
+                f"GAGAL: pencarian tidak tepat untuk {query!r}; "
+                f"hasil: {results[:1]!r}"
+            )
+
+    conversation_results = retriever.search_conversations("Raka sarapan pagi", limit=1)
+    if not conversation_results or not any(
+        "sarapan" in turn["text"].casefold()
+        for turn in conversation_results[0]["turns"]
+    ):
+        raise SystemExit("GAGAL: pencarian percakapan keluarga tidak relevan.")
+
     unknown = "zxqv blorpt krzzn 847261"
-    if retriever.answer(unknown) is not None:
-        raise SystemExit("GAGAL: Joni menjawab pertanyaan tanpa kecocokan.")
-    print("UJI PERTANYAAN TANPA KECOCOKAN: LULUS (Joni tidak mengarang jawaban)")
-    print("HASIL: 5/5 contoh cocok dan 1/1 pertanyaan asing ditolak.")
+    if retriever.search(unknown) or retriever.answer(unknown) is not None:
+        raise SystemExit("GAGAL: pencarian mengembalikan hasil untuk teks asing.")
+    context = retriever.context_for("Tetanggaku memutar musik terlalu keras.")
+    if not context["examples"] or not context["conversations"]:
+        raise SystemExit("GAGAL: konteks pembelajaran tidak disiapkan untuk generator.")
+    print("UJI RELEVANSI: LULUS (tetangga dan pembagian tugas rumah)")
+    print("UJI PERCAKAPAN UTUH: LULUS (konteks sarapan keluarga)")
+    print("UJI PERTANYAAN TANPA KECOCOKAN: LULUS")
+    print("HASIL: 5/5 contoh cocok; 2/2 uji relevansi; 1/1 teks asing ditolak.")
     return 0
 
 
