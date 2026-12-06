@@ -65,6 +65,35 @@ class LocalNeuralGeneratorTests(unittest.TestCase):
         self.assertEqual(second_payload["messages"][-3]["content"], "Aku membeli sepeda.")
         self.assertEqual(second_payload["messages"][-2]["content"], "Wah, sepeda baru!")
 
+
+    def test_memori_dialog_dikirim_sebagai_konteks_yang_tidak_boleh_disalin(self):
+        generator = LocalNeuralGenerator(
+            endpoint="http://127.0.0.1:8080/v1/chat/completions"
+        )
+        context = {
+            "learned_dialog_context": {
+                "examples": [{
+                    "instruction": "Tetangga memutar musik keras.",
+                    "response": "Bicarakan dengan sopan.",
+                }],
+                "conversations": [{
+                    "title": "Membahas tetangga",
+                    "turns": [{"speaker": "Warga", "text": "Mari bicara baik-baik."}],
+                }],
+            }
+        }
+        with patch(
+            "src.neural_generator.urlopen",
+            return_value=self._response("Sampaikan keberatan dengan tenang."),
+        ) as urlopen:
+            generator.generate("Tetanggaku berisik.", context)
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        system_prompt = payload["messages"][0]["content"]
+        self.assertIn("response_example", system_prompt)
+        self.assertIn("Membahas tetangga", system_prompt)
+        self.assertIn("bukan bank jawaban", system_prompt)
+
     def test_kegagalan_server_mengembalikan_fallback_tanpa_memutus_chatbot(self):
         generator = LocalNeuralGenerator(endpoint="http://127.0.0.1:8080/v1/chat/completions")
         with patch(
