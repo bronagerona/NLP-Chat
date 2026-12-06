@@ -128,8 +128,9 @@ def build_index(
         "version": 1,
         "method": "bm25-retrieval-plus-multi-turn-storage",
         "description": (
-            "Pasangan lama diindeks untuk pencarian. Percakapan multi-giliran "
-            "disimpan utuh dengan urutan pembicara dan tidak dijadikan jawaban tetap."
+            "Pasangan lama diindeks untuk pencarian BM25. Percakapan multi-giliran "
+            "disimpan utuh dengan urutan pembicara dan digunakan sebagai konteks, "
+            "bukan bank jawaban atau template respons."
         ),
         "stats": {
             "source_pairs": len(pairs),
