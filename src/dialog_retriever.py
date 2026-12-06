@@ -1,44 +1,130 @@
-"""Pencarian pasangan dan percakapan dari memori dialog Joni."""
+"""Pencarian relevan atas pasangan dan percakapan dari memori dialog Joni."""
 from __future__ import annotations
 
 import json
 import math
 import re
 from pathlib import Path
+from collections import Counter
 
 _TOKEN_RE = re.compile(r"[\w]+", re.UNICODE)
+_STOPWORDS = {
+    "aku", "saya", "kamu", "kau", "anda", "dia", "kami", "kita", "mereka",
+    "yang", "dan", "atau", "di", "ke", "dari", "pada", "untuk", "dengan",
+    "ini", "itu", "ada", "adalah", "jadi", "karena", "agar", "supaya",
+    "apa", "apakah", "bagaimana", "kenapa", "mengapa", "siapa", "kapan",
+    "dimana", "mana", "berapa", "tolong", "dong", "deh", "sih", "ya",
+    "tidak", "tak", "bukan", "belum", "sudah", "telah", "akan", "sedang",
+    "lagi", "mau", "ingin", "bisa", "dapat", "harus", "perlu", "lebih",
+    "sangat", "cukup", "paling", "saja", "juga", "pun", "nih", "kok",
+    "saat", "ketika", "waktu", "setelah", "sebelum", "kalau", "jika",
+    "meski", "walau", "tetapi", "tapi", "namun", "serta", "antar",
+}
+_PREFIXES = (
+    ("meny", "s"), ("peny", "s"), ("meng", ""), ("peng", ""),
+    ("men", ""), ("pen", ""), ("mem", ""), ("pem", ""),
+    ("ber", ""), ("ter", ""), ("per", ""), ("di", ""),
+    ("ke", ""), ("se", ""), ("be", ""), ("pe", ""), ("me", ""),
+)
+
+
+def _stem(token: str) -> str:
+    """Stemming ringan dan konservatif untuk variasi imbuhan bahasa Indonesia."""
+    word = token
+    for suffix in ("kah", "lah", "tah", "pun"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            word = word[:-len(suffix)]
+            break
+    for suffix in ("nya", "ku", "mu"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            word = word[:-len(suffix)]
+            break
+
+    prefix_removed = False
+    for prefix, replacement in _PREFIXES:
+        if word.startswith(prefix) and len(word) - len(prefix) >= 4:
+            word = replacement + word[len(prefix):]
+            prefix_removed = True
+            break
+
+    if word.endswith("kan") and len(word) >= 7:
+        word = word[:-3]
+    elif word.endswith("an") and len(word) >= 6:
+        word = word[:-2]
+    elif not prefix_removed and word.endswith("i") and len(word) >= 6:
+        word = word[:-1]
+    return word
 
 
 def _tokens(text: str) -> list[str]:
-    return _TOKEN_RE.findall(text.casefold())
+    result = []
+    for token in _TOKEN_RE.findall(text.casefold()):
+        if token in _STOPWORDS or len(token) < 2:
+            continue
+        stemmed = _stem(token)
+        if stemmed and stemmed not in _STOPWORDS and len(stemmed) > 1:
+            result.append(stemmed)
+    return result
 
 
 class DialogRetriever:
+    """Pencarian BM25 ringan; hasilnya konteks, bukan jawaban otomatis."""
+
     def __init__(self, memory_path="data/pengetahuan_dialog.json"):
         data = json.loads(Path(memory_path).read_text(encoding="utf-8"))
         if data.get("format") != "joni-dialog-memory" or data.get("version") != 1:
             raise ValueError("Format memori dialog Joni tidak dikenal.")
         self.idf = data["idf"]
         self.examples = data["examples"]
-        # Opsional agar file memori versi lama tetap kompatibel.
         self.conversations = data.get("conversations", [])
+        self._example_docs = [
+            (item, _tokens(item.get("instruction", "")))
+            for item in self.examples
+        ]
+        self._conversation_docs = []
+        for item in self.conversations:
+            turns = item.get("turns", [])
+            content = " ".join(
+                [item.get("title", "")] +
+                [f"{turn.get('speaker', '')} {turn.get('text', '')}" for turn in turns]
+            )
+            self._conversation_docs.append((item, _tokens(content)))
+
+    @staticmethod
+    def _score(query_tokens: list[str], doc_tokens: list[str], idf: dict) -> float:
+        if not query_tokens or not doc_tokens:
+            return 0.0
+        query_terms = set(query_tokens)
+        frequencies = Counter(doc_tokens)
+        matched = query_terms.intersection(frequencies)
+        if not matched:
+            return 0.0
+
+        total_docs = max(1, len(idf))
+        avg_length = max(1.0, len(doc_tokens))
+        k1 = 1.5
+        b = 0.75
+        score = 0.0
+        for term in matched:
+            term_idf = idf.get(term, 1.0)
+            tf = frequencies[term]
+            denominator = tf + k1 * (1 - b + b * len(doc_tokens) / avg_length)
+            score += term_idf * (tf * (k1 + 1)) / denominator
+
+        # Skor dibatasi dan dikalikan cakupan agar satu kata umum tidak menang.
+        normalized = score / (score + 4.0)
+        coverage = len(matched) / len(query_terms)
+        return min(1.0, normalized * (0.55 + 0.45 * coverage))
 
     def search(self, query: str, limit: int = 3) -> list[dict]:
-        query_tokens = set(_tokens(query))
+        query_tokens = _tokens(query)
         if not query_tokens:
             return []
-        q_weights = {t: self.idf.get(t, 0.0) for t in query_tokens}
-        q_norm = math.sqrt(sum(v * v for v in q_weights.values()))
         scored = []
-        for item in self.examples:
-            doc = item["tokens"]
-            common = query_tokens.intersection(doc)
-            if not common:
+        for item, doc_tokens in self._example_docs:
+            score = self._score(query_tokens, doc_tokens, self.idf)
+            if score <= 0:
                 continue
-            d_weights = {t: tf * self.idf.get(t, 0.0) for t, tf in doc.items()}
-            dot = sum(q_weights[t] * d_weights.get(t, 0.0) for t in common)
-            d_norm = math.sqrt(sum(v * v for v in d_weights.values()))
-            score = dot / (q_norm * d_norm) if q_norm and d_norm else 0.0
             scored.append({
                 "score": round(score, 6),
                 "instruction": item["instruction"],
@@ -48,34 +134,38 @@ class DialogRetriever:
         return scored[:max(1, int(limit))]
 
     def search_conversations(self, query: str, limit: int = 3) -> list[dict]:
-        """Cari percakapan relevan dan kembalikan semua giliran secara utuh."""
-        query_tokens = set(_tokens(query))
+        """Cari percakapan relevan dan kembalikan seluruh giliran secara utuh."""
+        query_tokens = _tokens(query)
         if not query_tokens:
             return []
         scored = []
-        for conversation in self.conversations:
-            turns = conversation.get("turns", [])
-            conversation_text = " ".join(
-                f"{turn.get('speaker', '')} {turn.get('text', '')}"
-                for turn in turns
-            )
-            doc_tokens = set(_tokens(conversation_text))
-            common = query_tokens.intersection(doc_tokens)
-            if not common:
+        for conversation, doc_tokens in self._conversation_docs:
+            score = self._score(query_tokens, doc_tokens, self.idf)
+            if score <= 0:
                 continue
-            # Skor overlap sederhana untuk memilih konteks percakapan utuh.
-            score = len(common) / math.sqrt(len(query_tokens) * len(doc_tokens))
             scored.append({
                 "score": round(score, 6),
                 "id": conversation.get("id"),
                 "title": conversation.get("title"),
-                "turns": turns,
+                "turns": conversation.get("turns", []),
             })
         scored.sort(key=lambda row: row["score"], reverse=True)
         return scored[:max(1, int(limit))]
 
+    def context_for(self, query: str, minimum_score: float = 0.12) -> dict:
+        """Siapkan contoh dan transkrip relevan untuk membantu generator bahasa."""
+        examples = [
+            item for item in self.search(query, limit=2)
+            if item["score"] >= minimum_score
+        ]
+        conversations = [
+            item for item in self.search_conversations(query, limit=1)
+            if item["score"] >= minimum_score
+        ]
+        return {"examples": examples, "conversations": conversations}
+
     def answer(self, query: str, threshold: float = 0.12) -> str | None:
-        """Kompatibilitas pencarian pasangan lama; tidak menjawab dari transkrip."""
+        """Kompatibilitas API lama; tidak digunakan sebagai jawaban mesin chat."""
         results = self.search(query, limit=1)
         if not results or results[0]["score"] < threshold:
             return None
