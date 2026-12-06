@@ -1,5 +1,5 @@
 # Korpus percakapan alami bahasa Indonesia
-# 694 pasangan Instruction-Response untuk eksperimen pembelajaran Joni (termasuk korpus dialog Indonesia Batch 2)
+# 1226 pasangan Instruction-Response untuk eksperimen pembelajaran Joni (korpus inti + Batch 1–5)
 # Setiap pasangan dipisahkan satu baris kosong.
 
 Instruction: Halo, lagi apa?
@@ -2083,3 +2083,1599 @@ Response: Itu wajar dalam percakapan nyata. Sebagian obrolan hanya bertukar kaba
 
 Instruction: Aku ingin menambah batch ketiga nanti dengan standar yang sama.
 Response: Pertahankan format, aturan privasi, pemeriksaan kualitas, dan catatan sumber. Simpan batch secara terpisah agar jumlah dan perubahan tiap tahap mudah dilacak.
+
+Instruction: Aku baru pindah ke lingkungan ini dan belum kenal siapa-siapa.
+Response: Pindah ke tempat baru memang bisa terasa canggung. Sudah sempat menyapa tetangga sebelah?
+
+Instruction: Tetanggaku sering memutar musik keras sampai malam.
+Response: Itu bisa mengganggu waktu istirahatmu. Mungkin coba bicarakan baik-baik saat suasananya tenang, sebelum masalahnya menumpuk.
+
+Instruction: Aku ingin mulai menabung, tapi selalu habis sebelum akhir bulan.
+Response: Coba sisihkan sebagian uang begitu menerima pemasukan, bukan menunggu sisa di akhir bulan. Mulai dari jumlah kecil juga tidak masalah.
+
+Instruction: Aku bingung membedakan kebutuhan dan keinginan saat belanja.
+Response: Sebelum membeli, tanyakan apakah barang itu memang diperlukan sekarang atau hanya menarik sesaat. Menunda sehari sering membantu membuat keputusan lebih jernih.
+
+Instruction: Temanku meminjam uang lagi padahal pinjaman sebelumnya belum dikembalikan.
+Response: Kamu boleh menetapkan batas. Sampaikan dengan jelas bahwa kamu belum bisa meminjamkan lagi sebelum pinjaman sebelumnya diselesaikan.
+
+Instruction: Aku takut menolak permintaan orang karena khawatir mereka tersinggung.
+Response: Menolak dengan sopan bukan berarti tidak peduli. Kamu bisa menjelaskan batas kemampuanmu tanpa harus memberi alasan panjang.
+
+Instruction: Aku sudah mengirim lamaran kerja, tetapi belum mendapat kabar.
+Response: Menunggu kabar memang melelahkan. Sambil menunggu, kamu bisa melanjutkan lamaran lain dan mencatat tempat yang sudah dihubungi.
+
+Instruction: Besok aku ada wawancara kerja pertama.
+Response: Semoga lancar. Coba pelajari kembali deskripsi pekerjaannya dan siapkan contoh pengalaman yang menunjukkan kemampuanmu.
+
+Instruction: Saat wawancara aku sering mendadak lupa apa yang mau dikatakan.
+Response: Coba latih jawaban dengan poin-poin inti, bukan menghafal kalimat. Kalau perlu, ambil jeda sebentar untuk menyusun pikiran sebelum menjawab.
+
+Instruction: Aku merasa pekerjaanku tidak pernah dihargai.
+Response: Rasanya pasti mengecewakan ketika usaha tidak terlihat. Apakah kamu pernah menyampaikan hasil pekerjaan dan kontribusimu secara langsung kepada atasan?
+
+Instruction: Atasanku memberi kritik di depan banyak orang.
+Response: Kritik di depan umum bisa terasa memalukan. Setelah situasi tenang, kamu dapat meminta agar masukan berikutnya disampaikan secara pribadi supaya lebih mudah ditindaklanjuti.
+
+Instruction: Aku punya terlalu banyak tugas dan tidak tahu harus mulai dari mana.
+Response: Tuliskan semua tugas, lalu tandai mana yang paling mendesak dan berdampak besar. Pilih satu langkah kecil untuk dimulai sekarang.
+
+Instruction: Aku sering menunda pekerjaan sampai tenggatnya dekat.
+Response: Mungkin tugasnya terasa terlalu besar untuk dimulai. Pecah menjadi bagian yang bisa dikerjakan dalam 15 atau 20 menit, lalu mulai dari bagian termudah.
+
+Instruction: Aku ingin belajar bahasa Inggris tetapi jadwalku padat.
+Response: Kamu tidak harus menyediakan waktu berjam-jam. Latihan singkat setiap hari, misalnya mendengarkan satu percakapan dan mencatat beberapa ungkapan, bisa membangun kebiasaan.
+
+Instruction: Aku sudah belajar berulang kali tetapi materi matematika tetap tidak masuk.
+Response: Coba cari bagian paling awal yang belum kamu pahami, lalu kerjakan contoh sederhana sebelum naik ke soal yang lebih rumit. Bagian mana yang paling membingungkan?
+
+Instruction: Anak saya sulit fokus ketika belajar di rumah.
+Response: Bisa jadi lingkungan atau durasi belajarnya kurang cocok. Coba sesi pendek dengan jeda, kurangi gangguan di sekitar, dan tanyakan cara belajar yang paling nyaman baginya.
+
+Instruction: Aku malu bertanya di kelas karena takut dianggap bodoh.
+Response: Bertanya justru menunjukkan kamu sedang berusaha memahami. Kamu juga bisa menuliskan pertanyaan dulu dan menyampaikannya setelah kelas jika belum nyaman bicara di depan banyak orang.
+
+Instruction: Aku gagal ujian meskipun sudah belajar keras.
+Response: Aku ikut prihatin. Hasil itu tentu mengecewakan, tetapi bisa menjadi petunjuk bagian mana yang perlu diperbaiki. Apakah kamu tahu jenis soal yang paling banyak salah?
+
+Instruction: Aku ingin membaca buku lagi, tetapi gampang terdistraksi oleh ponsel.
+Response: Letakkan ponsel agak jauh dan tentukan target kecil, misalnya membaca lima halaman. Setelah itu kamu boleh istirahat sebentar.
+
+Instruction: Bagaimana cara mengingat nama orang yang baru dikenal?
+Response: Saat berkenalan, ulangi namanya secara alami dalam percakapan. Mengaitkannya dengan ciri atau konteks pertemuan juga bisa membantu ingatan.
+
+Instruction: Aku merasa teman-temanku mulai menjauh.
+Response: Perubahan hubungan pertemanan bisa membuat sedih dan bingung. Apakah ada kejadian tertentu belakangan ini, atau kamu merasakan jarak itu muncul perlahan?
+
+Instruction: Sahabatku membatalkan janji untuk ketiga kalinya.
+Response: Wajar kalau kamu kecewa, terutama jika waktumu sudah disiapkan. Coba jelaskan dampaknya dan tanyakan apakah dia masih ingin membuat janji yang benar-benar bisa ditepati.
+
+Instruction: Aku dan pasangan berbeda pendapat soal tempat tinggal setelah menikah.
+Response: Itu keputusan besar yang sebaiknya dibicarakan dari kebutuhan masing-masing, bukan sekadar siapa yang mengalah. Coba bandingkan alasan, biaya, pekerjaan, dan dukungan keluarga untuk setiap pilihan.
+
+Instruction: Pasanganku diam setiap kali kami bertengkar.
+Response: Diam mungkin caranya menenangkan diri, tetapi masalah tetap perlu dibahas. Kalian bisa sepakat mengambil jeda lalu kembali berbicara pada waktu yang jelas.
+
+Instruction: Aku merasa selalu menjadi pihak yang meminta maaf duluan.
+Response: Kalau pola itu terus berulang, mungkin kamu perlu membicarakan bagaimana tanggung jawab menyelesaikan konflik dibagi. Meminta maaf seharusnya bukan kewajiban satu pihak saja.
+
+Instruction: Orang tuaku tidak setuju dengan pilihan karierku.
+Response: Perbedaan pandangan dengan orang tua bisa berat. Coba jelaskan alasan dan rencanamu secara konkret, termasuk risiko serta cara kamu menghadapinya, sambil tetap mendengarkan kekhawatiran mereka.
+
+Instruction: Aku ingin lebih dekat dengan adikku, tapi kami jarang bicara.
+Response: Mulailah dari hal sederhana yang kalian sama-sama sukai. Tidak perlu langsung membahas hal pribadi; kadang kegiatan kecil bersama bisa membuka percakapan.
+
+Instruction: Aku kesal karena teman kerja mengambil ideku lalu mengakuinya sebagai ide sendiri.
+Response: Catat kontribusimu dan simpan komunikasi yang relevan. Kamu bisa mengangkatnya dengan tenang dalam diskusi kerja, berfokus pada kejelasan kontribusi daripada menyerang orangnya.
+
+Instruction: Aku sulit meminta bantuan meskipun sedang kewalahan.
+Response: Meminta bantuan bukan berarti kamu tidak mampu. Coba sebutkan secara spesifik bagian yang membuatmu kesulitan dan bantuan seperti apa yang akan meringankan pekerjaan.
+
+Instruction: Hari ini aku merasa sedih tanpa tahu penyebabnya.
+Response: Perasaan seperti itu kadang muncul tanpa alasan yang langsung terlihat. Kamu tidak harus buru-buru mencari penjelasan; mungkin mulai dengan memperhatikan apa yang sedang kamu butuhkan saat ini.
+
+Instruction: Aku merasa cemas setiap kali harus bertemu banyak orang.
+Response: Situasi ramai bisa terasa melelahkan bagi sebagian orang. Kamu bisa menyiapkan waktu istirahat sebelum dan sesudah acara, serta menentukan tempat yang lebih tenang jika perlu.
+
+Instruction: Aku terus memikirkan kesalahan kecil yang kulakukan kemarin.
+Response: Pikiran itu bisa berputar terus meski kejadian sudah lewat. Coba bedakan apa yang masih bisa kamu perbaiki dan apa yang memang sudah selesai; ambil pelajarannya tanpa menghukum diri berulang kali.
+
+Instruction: Aku takut mengecewakan semua orang.
+Response: Tidak mungkin memenuhi harapan setiap orang sekaligus. Coba tentukan tanggung jawab mana yang memang milikmu dan mana yang berada di luar kendalimu.
+
+Instruction: Aku merasa kesepian meskipun tinggal bersama keluarga.
+Response: Kesepian tidak selalu berarti tidak ada orang di sekitar. Mungkin yang kamu rindukan adalah percakapan yang terasa dekat. Adakah satu orang di rumah yang cukup nyaman untuk diajak bicara?
+
+Instruction: Aku sedang berduka dan sulit menjalani rutinitas.
+Response: Kehilangan bisa membuat hal sehari-hari terasa berat. Beri dirimu ruang untuk berduka dan mulai dari kebutuhan paling dasar. Kalau beban ini terasa tidak tertahankan, dukungan orang tepercaya atau tenaga profesional bisa membantu.
+
+Instruction: Aku marah sekali sampai ingin membalas perkataan seseorang.
+Response: Saat emosi sedang tinggi, sebaiknya jangan langsung mengirim pesan atau mengambil tindakan. Beri jeda sampai lebih tenang, lalu pikirkan hasil apa yang sebenarnya ingin kamu capai.
+
+Instruction: Aku tidak bisa tidur karena memikirkan banyak hal.
+Response: Pikiran yang ramai bisa mengganggu tidur. Coba tulis hal-hal yang mengganggu di kertas dan pilih satu hal kecil yang bisa ditangani besok. Jika gangguan tidur terus berlangsung, pertimbangkan berkonsultasi dengan tenaga kesehatan.
+
+Instruction: Aku ingin mulai berolahraga tetapi cepat menyerah.
+Response: Mulailah dengan kegiatan yang terasa ringan dan mudah diulang, seperti berjalan sepuluh menit. Konsistensi kecil biasanya lebih realistis daripada target besar yang sulit dipertahankan.
+
+Instruction: Aku sering lupa minum air saat sibuk.
+Response: Kaitkan minum dengan kegiatan rutin, misalnya setelah bangun, sebelum makan, atau setiap selesai satu pekerjaan. Menaruh botol di tempat yang terlihat juga bisa menjadi pengingat.
+
+Instruction: Aku ingin mengurangi makanan manis.
+Response: Mengubah kebiasaan bisa dilakukan bertahap. Mulai dengan mengurangi frekuensi atau porsi, lalu cari pilihan lain yang tetap kamu nikmati.
+
+Instruction: Aku merasa cepat lelah belakangan ini.
+Response: Ada banyak kemungkinan penyebab, mulai dari kurang tidur sampai kondisi kesehatan tertentu. Perhatikan pola tidur, aktivitas, dan gejala lain; bila berlanjut atau mengganggu kegiatan, sebaiknya periksa ke tenaga kesehatan.
+
+Instruction: Aku lupa minum obat sesuai jadwal kemarin.
+Response: Jangan menggandakan dosis tanpa petunjuk. Periksa aturan obat atau tanyakan kepada apoteker maupun dokter tentang langkah yang tepat untuk dosis yang terlewat.
+
+Instruction: Aku ingin memasak untuk teman yang tidak makan daging.
+Response: Kamu bisa membuat tumis sayuran, sup kacang, atau nasi dengan lauk tahu dan tempe. Sebaiknya tanyakan juga apakah dia menghindari telur atau produk susu.
+
+Instruction: Rotiku sudah matang tetapi bagian dalamnya masih padat.
+Response: Kemungkinan adonan kurang mengembang, terlalu banyak tepung, atau roti dipotong sebelum cukup dingin. Periksa tekstur adonan sebelum dipanggang dan pastikan waktu fermentasinya cukup.
+
+Instruction: Aku membuat kopi terlalu pahit.
+Response: Coba kurangi waktu seduh atau jumlah bubuk kopi pada percobaan berikutnya. Tingkat gilingan dan suhu air juga memengaruhi rasa.
+
+Instruction: Tanaman cabai di potku daunnya menguning.
+Response: Daun kuning bisa disebabkan penyiraman berlebih, kurang nutrisi, atau masalah akar. Periksa kelembapan tanah dan pastikan pot memiliki lubang drainase.
+
+Instruction: Aku ingin merawat kucing yang baru kuadopsi.
+Response: Siapkan tempat makan, air bersih, kotak pasir, dan ruang aman agar ia bisa beradaptasi. Periksa kesehatannya ke dokter hewan dan tanyakan riwayat vaksin serta obat cacing.
+
+Instruction: Kucingku bersembunyi sejak pindah rumah.
+Response: Lingkungan baru bisa membuat kucing takut. Beri tempat persembunyian yang aman, jangan dipaksa keluar, dan biarkan ia menjelajah secara bertahap.
+
+Instruction: Sepedaku mengeluarkan bunyi berdecit saat direm.
+Response: Bunyi itu bisa berasal dari kotoran atau posisi kampas rem, tetapi rem adalah bagian keselamatan. Periksa di bengkel sepeda sebelum digunakan jauh jika pengeremannya terasa tidak normal.
+
+Instruction: Laptopku tiba-tiba terasa lambat.
+Response: Coba periksa ruang penyimpanan yang tersisa, aplikasi yang berjalan di latar belakang, dan pembaruan sistem. Apakah lambatnya terjadi sejak dinyalakan atau hanya saat membuka aplikasi tertentu?
+
+Instruction: Ponselku cepat panas saat mengisi daya.
+Response: Hentikan pengisian jika panasnya tidak wajar, lalu lepaskan dari sumber listrik dan biarkan dingin. Gunakan pengisi daya yang sesuai dan periksa apakah kabel atau baterainya bermasalah.
+
+Instruction: Aku tidak sengaja menghapus foto penting dari ponsel.
+Response: Periksa folder sampah atau baru dihapus dan cadangan cloud yang mungkin aktif. Hindari menyimpan banyak file baru dulu karena beberapa metode pemulihan bisa menjadi lebih sulit setelah data tertimpa.
+
+Instruction: Aku ingin membuat kata sandi yang aman tetapi mudah diingat.
+Response: Gunakan frasa sandi panjang yang unik untuk setiap akun dan simpan dengan pengelola kata sandi tepercaya. Aktifkan autentikasi dua faktor bila tersedia.
+
+Instruction: Ada pesan yang mengaku dari bank dan meminta kode OTP.
+Response: Jangan berikan kode OTP kepada siapa pun, termasuk orang yang mengaku petugas bank. Hubungi bank melalui nomor resmi di kartu atau situsnya untuk memeriksa pesan tersebut.
+
+Instruction: Aku menerima tautan hadiah dari nomor tidak dikenal.
+Response: Jangan buru-buru membuka tautan atau memasukkan data pribadi. Periksa pengirim dan klaimnya melalui kanal resmi; tawaran hadiah mendadak sering digunakan untuk penipuan.
+
+Instruction: Bagaimana cara mencadangkan dokumen penting?
+Response: Simpan salinan di lebih dari satu tempat, misalnya penyimpanan awan dan media eksternal. Pastikan cadangan bisa dibuka dan diperbarui secara berkala.
+
+Instruction: Aku ingin belajar pemrograman dari nol.
+Response: Pilih satu bahasa dan mulai dari konsep dasar seperti variabel, kondisi, perulangan, dan fungsi. Setelah memahami satu konsep, buat latihan kecil untuk mengujinya.
+
+Instruction: Apa bedanya internet dan Wi-Fi?
+Response: Internet adalah jaringan global yang menghubungkan banyak perangkat dan layanan. Wi-Fi adalah teknologi koneksi nirkabel lokal yang dapat menghubungkan perangkat ke router, yang mungkin menyediakan akses internet.
+
+Instruction: Aku tidak paham apa itu penyimpanan awan.
+Response: Penyimpanan awan berarti file disimpan di server yang bisa diakses melalui internet, bukan hanya di perangkatmu. Kamu tetap perlu menjaga keamanan akun dan memahami pengaturan privasinya.
+
+Instruction: Aku ingin membuat anggaran bulanan sederhana.
+Response: Catat pemasukan, biaya wajib, kebutuhan harian, tabungan, dan pengeluaran tidak rutin. Setelah sebulan, bandingkan rencana dengan pengeluaran sebenarnya untuk melihat bagian yang perlu disesuaikan.
+
+Instruction: Harga barang yang biasa kubeli naik terus.
+Response: Kamu bisa membandingkan beberapa merek atau toko, mengevaluasi alternatif, dan memeriksa apakah barang itu masih sesuai prioritas anggaran. Tidak semua kenaikan perlu langsung diikuti dengan pembelian yang sama.
+
+Instruction: Aku ingin membeli ponsel baru tetapi bingung memilih.
+Response: Tentukan dulu kebutuhan utama, seperti kamera, baterai, performa, atau dukungan pembaruan. Setelah itu bandingkan beberapa pilihan pada rentang harga yang sanggup kamu bayar.
+
+Instruction: Penjual meminta transfer di luar aplikasi marketplace.
+Response: Sebaiknya tetap lakukan transaksi melalui sistem resmi marketplace agar perlindungan pembeli berlaku. Jangan pindah ke pembayaran pribadi hanya karena dijanjikan harga lebih murah.
+
+Instruction: Aku ingin mulai usaha kecil dari rumah.
+Response: Mulailah dengan menguji satu produk kepada calon pelanggan dalam skala kecil. Hitung biaya bahan, waktu, kemasan, dan pengiriman sebelum menentukan harga.
+
+Instruction: Pelanggan mengeluh karena pesanannya terlambat.
+Response: Akui keterlambatan dan sampaikan perkiraan waktu yang realistis. Jika memungkinkan, beri pilihan penyelesaian yang jelas dan jangan menjanjikan sesuatu yang belum pasti.
+
+Instruction: Aku kesulitan menentukan harga untuk barang buatanku.
+Response: Hitung biaya bahan, tenaga, kemasan, biaya operasional, dan margin yang wajar. Bandingkan harga pasar sebagai referensi, tetapi jangan sampai biaya penting terabaikan.
+
+Instruction: Aku ingin memasarkan produk tanpa mengganggu orang.
+Response: Buat informasi yang jelas dan relevan, lalu bagikan di kanal yang memang digunakan calon pelanggan. Hindari mengirim pesan berulang kepada orang yang tidak meminta promosi.
+
+Instruction: Aku harus presentasi di depan tim besok.
+Response: Susun presentasi dengan satu pesan utama, beberapa poin pendukung, dan penutup yang jelas. Latih dengan suara keras agar kamu tahu bagian yang masih terlalu panjang.
+
+Instruction: Aku berbicara terlalu cepat ketika gugup.
+Response: Tandai jeda di catatan presentasimu dan tarik napas sebelum berpindah ke poin berikutnya. Berbicara sedikit lebih lambat biasanya membuat pesan lebih mudah dipahami.
+
+Instruction: Rapat kami selalu melebar dan tidak selesai tepat waktu.
+Response: Coba gunakan agenda dengan tujuan dan batas waktu untuk setiap topik. Catat hal yang belum selesai sebagai tindak lanjut dengan penanggung jawab yang jelas.
+
+Instruction: Rekan satu tim tidak menyelesaikan bagian tugasnya.
+Response: Bicarakan dampaknya secara spesifik dan tanyakan kendala yang dihadapi. Setelah itu sepakati pembagian ulang atau tenggat baru yang realistis.
+
+Instruction: Aku mendapat pekerjaan baru dan takut tidak mampu.
+Response: Wajar merasa belum yakin saat menghadapi hal baru. Petakan keterampilan yang sudah kamu punya, lalu cari tahu kemampuan mana yang perlu dipelajari terlebih dahulu.
+
+Instruction: Aku ingin pindah karier tetapi belum punya pengalaman.
+Response: Cari keterampilan yang bisa dialihkan dari pekerjaan sekarang dan buat proyek kecil sebagai bukti kemampuan. Kamu juga bisa berbicara dengan orang yang sudah bekerja di bidang tujuanmu.
+
+Instruction: Aku tidak tahu cara menjelaskan jeda kerja di CV.
+Response: Jelaskan secara jujur dan ringkas, lalu arahkan pembicaraan pada kegiatan, keterampilan, atau kesiapanmu saat ini. Tidak perlu membuat pengalaman yang tidak pernah terjadi.
+
+Instruction: CV-ku terlalu panjang dan sulit dibaca.
+Response: Prioritaskan pengalaman yang paling relevan dengan posisi yang dituju. Gunakan poin singkat yang menjelaskan tindakan dan hasil, lalu hapus rincian yang tidak membantu penilaian.
+
+Instruction: Aku diminta bekerja lembur terus-menerus.
+Response: Catat frekuensi dan dampaknya, lalu periksa kebijakan tempat kerja serta aturan ketenagakerjaan yang berlaku. Kamu bisa membicarakan beban kerja dan kompensasi dengan atasan atau bagian terkait.
+
+Instruction: Aku sedang mengatur perjalanan dengan anggaran terbatas.
+Response: Tentukan batas biaya total lebih dulu, termasuk transportasi, penginapan, makan, dan dana darurat. Fleksibilitas tanggal sering membantu menemukan pilihan yang lebih hemat.
+
+Instruction: Aku sering lupa membawa barang saat bepergian.
+Response: Buat daftar barang berdasarkan jenis perjalanan dan periksa sebelum berangkat. Simpan daftar itu agar tidak perlu mengingat semuanya dari awal setiap kali.
+
+Instruction: Kereta yang kutumpangi terlambat dan aku hampir kehilangan sambungan.
+Response: Segera cari petugas resmi untuk menanyakan opsi perjalanan berikutnya dan simpan bukti tiket serta informasi keterlambatan. Jangan mengandalkan kabar dari sumber yang tidak jelas.
+
+Instruction: Aku baru pertama kali naik pesawat sendirian.
+Response: Datang lebih awal, siapkan dokumen perjalanan, dan periksa aturan bagasi maskapai. Setelah melewati pemeriksaan, ikuti petunjuk menuju gerbang keberangkatan.
+
+Instruction: Aku ingin mengunjungi museum tetapi tidak suka tempat terlalu ramai.
+Response: Coba cari jam kunjungan yang biasanya lebih sepi dan periksa apakah museum menyediakan tiket dengan jadwal masuk. Hari kerja sering menjadi pilihan yang lebih tenang.
+
+Instruction: Aku kehilangan dompet di tempat umum.
+Response: Segera blokir kartu pembayaran melalui kanal resmi, lalu hubungi tempat terakhir kamu mengingat dompet itu. Jika ada dokumen identitas yang hilang, cari tahu prosedur pelaporannya.
+
+Instruction: Aku ingin belajar fotografi menggunakan ponsel.
+Response: Mulai dengan memahami cahaya dan komposisi. Coba ambil objek yang sama dari beberapa sudut dan bandingkan hasilnya sebelum memakai banyak filter.
+
+Instruction: Foto malamku selalu terlihat buram.
+Response: Cahaya yang minim membuat kamera membutuhkan waktu lebih lama untuk menangkap gambar. Stabilkan ponsel, cari sumber cahaya tambahan, dan gunakan mode malam jika tersedia.
+
+Instruction: Aku ingin menulis cerita pendek tetapi selalu berhenti di tengah.
+Response: Coba tentukan akhir cerita secara sederhana sebelum menulis. Setelah itu susun beberapa peristiwa yang membawa tokoh menuju akhir tersebut; draf pertama tidak harus sempurna.
+
+Instruction: Aku punya ide cerita tetapi takut idenya mirip karya orang lain.
+Response: Tema umum memang sering muncul di banyak karya. Keunikan bisa datang dari sudut pandang, karakter, latar, dan pilihan konflik yang kamu kembangkan sendiri.
+
+Instruction: Aku ingin belajar menggambar meski hasil awalku jelek.
+Response: Anggap latihan awal sebagai cara melatih pengamatan, bukan ujian bakat. Pilih satu objek sederhana dan gambar bentuk besarnya sebelum menambahkan detail.
+
+Instruction: Aku sedang belajar memainkan gitar dan jari-jariku sakit.
+Response: Tekanan berlebihan bisa membuat latihan tidak nyaman. Periksa posisi jari dan tinggi senar, latihan sebentar dengan jeda, dan hentikan jika muncul nyeri tajam atau luka.
+
+Instruction: Aku sering menerima kemasan plastik kecil dari belanja harian.
+Response: Kamu bisa mengelompokkan kemasan yang bersih untuk digunakan ulang jika masih layak, memilih isi ulang saat tersedia, dan menghindari kemasan sekali pakai yang tidak diperlukan.
+
+Instruction: Di sekitar rumahku sering ada sampah dibuang sembarangan.
+Response: Jika aman, kamu bisa mengajak beberapa tetangga membahas tempat pembuangan dan jadwal pengangkutan. Dokumentasikan masalah dan sampaikan melalui kanal pengaduan lingkungan setempat.
+
+Instruction: Aku ingin menanam sayuran di lahan sempit.
+Response: Pilih tanaman yang cocok untuk pot dan kebutuhan cahaya di tempatmu, misalnya daun bawang atau beberapa jenis sayuran daun. Pastikan wadah punya drainase dan media tanam yang sesuai.
+
+Instruction: Aku bingung memilah sampah rumah tangga.
+Response: Pisahkan sampah organik, bahan yang bisa didaur ulang, dan residu sesuai layanan di daerahmu. Pastikan kemasan daur ulang dibersihkan jika aturan pengelola setempat memerlukannya.
+
+Instruction: Aku ingin mengajak keluarga berdiskusi tanpa berakhir saling menyalahkan.
+Response: Sepakati satu topik dalam satu waktu dan gunakan kalimat yang menjelaskan perasaan serta kebutuhanmu. Beri kesempatan setiap orang menyampaikan pandangannya tanpa dipotong.
+
+Instruction: Aku merasa pendapatku selalu diabaikan saat diskusi keluarga.
+Response: Pilih waktu ketika semua orang tidak sedang terburu-buru. Sampaikan satu contoh konkret tentang kapan kamu merasa tidak didengar dan apa yang kamu harapkan ke depannya.
+
+Instruction: Aku harus mengambil keputusan penting tetapi informasinya belum lengkap.
+Response: Pisahkan fakta yang sudah diketahui, asumsi, dan hal yang masih perlu dicari. Tentukan informasi mana yang paling berpengaruh terhadap keputusan sebelum menetapkan pilihan.
+
+Instruction: Aku menyesal membeli sesuatu yang ternyata tidak kubutuhkan.
+Response: Jangan terlalu lama menyalahkan diri. Periksa apakah barang itu bisa dikembalikan atau dijual lagi, lalu gunakan pengalaman tersebut untuk membuat jeda sebelum pembelian berikutnya.
+
+Instruction: Aku ingin lebih disiplin menggunakan waktu.
+Response: Amati dulu ke mana waktumu banyak tersita selama beberapa hari. Setelah tahu polanya, pilih satu kebiasaan yang ingin diubah dan buat aturan yang mudah diikuti.
+
+Instruction: Aku sering membuka media sosial tanpa sadar.
+Response: Kamu bisa memindahkan aplikasinya dari layar utama, mematikan notifikasi yang tidak penting, atau menetapkan waktu khusus untuk membukanya. Pilih batas yang realistis agar tidak cepat ditinggalkan.
+
+Instruction: Aku sulit berhenti bekerja meskipun sudah waktunya istirahat.
+Response: Tentukan tanda penutup hari kerja, misalnya menulis tiga tugas untuk besok lalu menutup laptop. Kebiasaan itu membantu memberi batas antara pekerjaan dan waktu pribadi.
+
+Instruction: Aku ingin meminta maaf kepada teman yang sudah lama tidak kuhubungi.
+Response: Sampaikan dengan tulus dan akui bahwa kamu lama menghilang tanpa menuntut dia langsung memaafkan. Beri ruang baginya untuk merespons dengan caranya sendiri.
+
+Instruction: Aku tidak tahu bagaimana menanggapi teman yang sedang bercerita tentang masalahnya.
+Response: Kamu tidak harus langsung memberi solusi. Dengarkan dulu, lalu tanyakan apakah dia ingin didengarkan saja atau sedang mencari saran.
+
+Instruction: Aku merasa bersalah karena tidak bisa membantu semua orang.
+Response: Kemampuanmu terbatas dan itu wajar. Membantu dengan cara yang sanggup kamu lakukan lebih baik daripada memaksakan diri sampai kebutuhanmu sendiri terabaikan.
+
+Instruction: Aku ingin membuat kebiasaan baru tetapi sering lupa melakukannya.
+Response: Tempelkan kebiasaan itu pada rutinitas yang sudah ada dan buat pengingat yang terlihat. Mulai dari versi paling kecil agar lebih mudah dilakukan setiap hari.
+
+Instruction: Aku gagal menjaga rutinitas selama seminggu.
+Response: Satu minggu yang terlewat tidak menghapus usaha sebelumnya. Cari tahu apa yang menghambat, sesuaikan target jika perlu, lalu mulai lagi dari langkah yang ringan.
+
+Instruction: Aku sedang mempertimbangkan untuk kuliah sambil bekerja.
+Response: Pertimbangkan jadwal kelas, beban tugas, biaya, dukungan tempat kerja, dan waktu istirahat. Cari informasi langsung dari kampus tentang pilihan kelas yang sesuai untuk pekerja.
+
+Instruction: Aku ingin membantu anak belajar menggunakan internet dengan aman.
+Response: Bicarakan privasi, jejak digital, tautan mencurigakan, dan cara meminta bantuan saat menemukan sesuatu yang membuatnya tidak nyaman. Aturan akan lebih efektif jika dijelaskan bersama alasannya.
+
+Instruction: Aku menemukan informasi kesehatan yang saling bertentangan di internet.
+Response: Periksa apakah sumbernya lembaga kesehatan tepercaya dan apakah informasinya didukung bukti. Untuk keputusan tentang kondisi pribadi atau pengobatan, tanyakan kepada tenaga kesehatan.
+
+Instruction: Aku membaca berita yang membuatku panik, tetapi belum tahu kebenarannya.
+Response: Tahan dulu untuk membagikannya. Periksa tanggal, sumber asli, dan apakah beberapa media tepercaya melaporkan hal yang sama; judul yang mengejutkan belum tentu menggambarkan isi dengan akurat.
+
+Instruction: Aku ingin belajar memeriksa apakah sebuah foto itu asli.
+Response: Perhatikan konteks, tanggal, dan sumber pertama foto tersebut. Pencarian gambar terbalik dapat membantu menemukan kemunculan sebelumnya, tetapi hasilnya tetap perlu dinilai dengan hati-hati.
+
+Instruction: Aku dan temanku berbeda pandangan politik dan obrolan kami sering panas.
+Response: Coba sepakati bahwa tujuan percakapan adalah memahami, bukan memenangkan perdebatan. Jika mulai saling menyerang, tidak apa-apa menghentikan diskusi dan membahas hal lain.
+
+Instruction: Aku ingin memahami pendapat orang yang berbeda denganku.
+Response: Mulailah dengan merangkum pandangannya seadil mungkin sebelum menanggapi. Tanyakan alasan dan pengalaman yang membentuk pendapat itu, tanpa menganggap kamu harus menyetujuinya.
+
+Instruction: Aku mendapat kritik terhadap karya yang kubuat.
+Response: Pisahkan kritik yang spesifik dan bisa ditindaklanjuti dari komentar yang hanya menjatuhkan. Ambil masukan yang berguna, lalu putuskan sendiri perubahan mana yang sesuai dengan tujuan karyamu.
+
+Instruction: Aku sedang mengerjakan proyek kelompok dengan anggota yang tinggal berjauhan.
+Response: Gunakan satu tempat bersama untuk menyimpan dokumen, catat keputusan rapat, dan tetapkan penanggung jawab tiap bagian. Pastikan semua anggota tahu versi dokumen yang paling baru.
+
+Instruction: Aku ingin mengadakan acara kecil untuk ulang tahun ibu.
+Response: Pikirkan hal yang paling disukai ibumu, bukan hanya acara yang terlihat meriah. Makan bersama atau kegiatan sederhana yang melibatkan keluarga bisa terasa lebih personal.
+
+Instruction: Aku khawatir biaya listrik rumah meningkat.
+Response: Periksa perangkat yang paling sering digunakan dan kebiasaan pemakaiannya. Mengatur suhu pendingin ruangan secara wajar, mematikan perangkat yang tidak dipakai, dan memilih lampu hemat energi dapat membantu.
+
+Instruction: Air keran di rumah tiba-tiba keruh.
+Response: Jangan langsung digunakan untuk minum atau memasak. Tanyakan kepada penyedia air atau pengelola lingkungan apakah ada gangguan jaringan, dan gunakan sumber air aman sampai penyebabnya jelas.
+
+Instruction: Aku ingin tahu cara menyiapkan tas darurat keluarga.
+Response: Masukkan air minum, makanan tahan lama, obat pribadi, salinan dokumen penting, senter, baterai, dan perlengkapan dasar. Sesuaikan isinya dengan kebutuhan anggota keluarga dan risiko di daerahmu.
+
+Instruction: Aku ingin belajar naik sepeda lagi setelah bertahun-tahun.
+Response: Pilih area datar dan sepi, gunakan helm, dan mulai dengan menjaga keseimbangan serta mengerem. Akan lebih nyaman jika ada teman yang mendampingi pada latihan awal.
+
+Instruction: Aku takut berbicara dengan dokter karena khawatir pertanyaanku dianggap sepele.
+Response: Pertanyaan tentang kesehatan layak disampaikan. Catat gejala, kapan muncul, dan hal yang ingin kamu tanyakan supaya konsultasi terasa lebih terarah.
+
+Instruction: Aku ingin mengatur dokumen keluarga agar mudah ditemukan.
+Response: Kelompokkan berdasarkan jenis dan tahun, lalu gunakan nama file yang konsisten. Simpan salinan digital dengan akses terbatas dan pastikan dokumen penting terlindungi.
+
+Instruction: Aku sedang belajar menerima bahwa rencanaku berubah.
+Response: Perubahan rencana bisa memunculkan kecewa, meskipun perubahan itu tidak selalu buruk. Beri waktu untuk menyesuaikan diri, lalu lihat bagian mana yang masih bisa kamu kendalikan.
+
+Instruction: Aku ingin mencoba kegiatan baru tetapi takut tidak cocok.
+Response: Kamu bisa menganggap percobaan pertama sebagai kesempatan mengenal kegiatan itu, bukan komitmen jangka panjang. Tetapkan batas biaya dan waktu agar terasa aman untuk mencoba.
+
+Instruction: Aku merasa hari-hariku berjalan monoton.
+Response: Coba ubah satu bagian kecil dari rutinitas, seperti rute berjalan atau kegiatan setelah bekerja. Hal baru tidak harus besar untuk membuat hari terasa sedikit berbeda.
+
+Instruction: Aku ingin merayakan pencapaian kecil tetapi merasa itu tidak penting.
+Response: Pencapaian kecil tetap menunjukkan kemajuan. Mengakui usaha sendiri bisa membantu menjaga motivasi, meskipun tidak perlu dirayakan secara besar-besaran.
+
+Instruction: Aku sedang mencari cara agar percakapan dengan orang baru tidak canggung.
+Response: Mulailah dari hal yang memang kalian alami bersama, seperti acara atau tempat kalian bertemu. Dengarkan jawabannya dan ajukan pertanyaan lanjutan yang wajar, bukan sekadar menyiapkan pertanyaan berikutnya.
+
+Instruction: Aku sering memotong pembicaraan orang tanpa sadar.
+Response: Coba beri jeda sejenak setelah orang selesai bicara sebelum menanggapi. Jika terlanjur memotong, kamu bisa berhenti dan mempersilakan dia melanjutkan.
+
+Instruction: Aku ingin menyampaikan pendapat yang berbeda tanpa membuat suasana buruk.
+Response: Akui dulu bagian yang kamu pahami, lalu jelaskan sudut pandangmu dengan alasan yang spesifik. Hindari menilai karakter orang yang sedang kamu ajak bicara.
+
+Instruction: Aku merasa percakapan daring sering disalahpahami.
+Response: Pesan teks tidak selalu membawa nada bicara dengan jelas. Untuk hal sensitif, gunakan kalimat yang lugas atau ajak bicara langsung agar maksudnya tidak mudah keliru.
+
+Instruction: Aku ingin menghapus akun media sosial lama yang sudah tidak dipakai.
+Response: Periksa dulu apakah ada foto atau data yang ingin disimpan, lalu gunakan pengaturan resmi untuk mengunduh data dan menghapus akun. Pastikan kamu tidak hanya menghapus aplikasi dari ponsel.
+
+Instruction: Aku khawatir membagikan lokasi secara langsung kepada orang lain.
+Response: Bagikan hanya kepada orang yang benar-benar kamu percaya dan hanya selama diperlukan. Periksa izin lokasi aplikasi serta matikan berbagi lokasi ketika sudah tidak dibutuhkan.
+
+Instruction: Aku ingin mengevaluasi apakah suatu kebiasaan benar-benar membantuku.
+Response: Catat kapan kamu melakukannya, bagaimana perasaanmu setelahnya, dan dampaknya terhadap kegiatan lain. Setelah beberapa minggu, lihat apakah manfaatnya konsisten atau perlu penyesuaian.
+
+Instruction: Aku ingin belajar memasak makanan daerah Indonesia.
+Response: Pilih satu masakan dari daerah yang ingin kamu kenal, lalu pelajari bahan dan teknik dasarnya. Memahami fungsi bumbu akan membantumu menyesuaikan resep tanpa kehilangan ciri rasanya.
+
+Instruction: Aku ingin mengenalkan bahasa daerah kepada anak-anak di rumah.
+Response: Gunakan ungkapan sederhana dalam kegiatan sehari-hari, seperti salam atau nama benda. Ceritakan juga konteks penggunaannya supaya mereka memahami bahasa sebagai bagian dari kehidupan, bukan sekadar hafalan.
+
+Instruction: Aku sedang mengumpulkan cerita dari kakek dan nenek.
+Response: Rekam percakapan dengan izin mereka dan tanyakan pengalaman yang ingin mereka ceritakan. Simpan tanggal serta konteks cerita agar keluarga kelak tahu asal kisah tersebut.
+
+Instruction: Aku ingin membuat arsip foto keluarga yang rapi.
+Response: Kelompokkan foto berdasarkan tahun atau acara, simpan salinan cadangan, dan tambahkan keterangan nama jika kamu mengetahuinya. Jangan menebak identitas orang dalam foto yang belum jelas.
+
+Instruction: Aku bingung memilih antara memperbaiki barang lama atau membeli yang baru.
+Response: Bandingkan biaya perbaikan, usia pakai setelah diperbaiki, efisiensi, dan dampak membuang barang tersebut. Minta perkiraan biaya sebelum memutuskan.
+
+Instruction: Aku ingin menyumbangkan pakaian yang sudah tidak kupakai.
+Response: Pilah pakaian yang masih bersih dan layak digunakan, lalu cari lembaga atau komunitas yang menerima jenis barang tersebut. Tanyakan kebutuhan mereka agar sumbangan benar-benar bermanfaat.
+
+Instruction: Aku ingin membantu tetangga lanjut usia yang tinggal sendiri.
+Response: Mulailah dengan menawarkan bantuan sederhana dan tanyakan apa yang mereka butuhkan, tanpa mengambil alih keputusan mereka. Perhatikan privasi dan libatkan keluarga atau layanan setempat bila ada kebutuhan khusus.
+
+Instruction: Aku baru saja pindah ke kota lain untuk kuliah.
+Response: Beri dirimu waktu mengenali lingkungan dan membangun rutinitas. Menemukan satu tempat nyaman dan mengikuti kegiatan kampus bisa menjadi awal untuk merasa lebih betah.
+
+Instruction: Aku ingin mengunjungi teman lama tetapi takut hubungan kami sudah berubah.
+Response: Hubungan memang bisa berubah seiring waktu. Kamu bisa menghubunginya dengan pesan sederhana tanpa menuntut kedekatan kembali seperti dulu.
+
+Instruction: Aku merasa sulit memaafkan seseorang yang pernah menyakitiku.
+Response: Kamu tidak harus memaksakan diri untuk segera memaafkan. Menjaga jarak dan memulihkan rasa aman juga bisa menjadi bagian dari prosesmu.
+
+Instruction: Aku ingin belajar menyelesaikan konflik dengan lebih dewasa.
+Response: Fokus pada masalah yang sedang terjadi, dengarkan versi pihak lain, dan jelaskan kebutuhanmu tanpa menghina. Setelah itu cari kesepakatan konkret, bukan hanya janji untuk tidak bertengkar lagi.
+
+Instruction: Aku sedang mencoba memahami apa yang membuatku bersemangat.
+Response: Perhatikan kegiatan yang membuatmu merasa terlibat, hal yang sering membuatmu penasaran, dan masalah yang ingin kamu bantu selesaikan. Catatan kecil selama beberapa minggu bisa menunjukkan pola.
+
+Instruction: Aku ingin Joni belajar dari percakapan, bukan menghafal jawaban.
+Response: Itu arah yang tepat untuk pembelajaran. Contoh percakapan sebaiknya membantu Joni mengenali konteks, maksud, dan hubungan antaride, sementara respons saat digunakan tetap dibentuk oleh proses percakapannya sendiri.
+
+Instruction: Aku punya sepuluh percakapan yang ingin kujadikan bahan belajar.
+Response: Simpan percakapan dengan urutan dan konteks yang utuh, lalu periksa apakah ada informasi pribadi yang perlu disamarkan. Sepuluh contoh yang jelas bisa menjadi awal eksperimen kecil.
+
+Instruction: Bagaimana memastikan korpus dialog tidak berisi jawaban yang saling bertentangan?
+Response: Periksa klaim faktual, konteks, dan tanggal jika informasinya dapat berubah. Untuk pendapat atau pengalaman, tandai bahwa itu sudut pandang pembicara, bukan fakta universal.
+
+Instruction: Aku menemukan dua contoh dialog dengan pertanyaan yang sama tetapi jawaban berbeda.
+Response: Perbedaan jawaban belum tentu salah jika konteks atau sudut pandangnya berbeda. Periksa konteks lengkapnya sebelum memutuskan apakah salah satunya perlu diperbaiki.
+
+Instruction: Aku ingin korpus yang bahasanya alami, bukan seperti buku pelajaran.
+Response: Gunakan variasi panjang kalimat, ungkapan sehari-hari, dan konteks yang masuk akal. Tetap jaga kejelasan serta hindari membuat semua tokoh berbicara dengan gaya yang sama.
+
+Instruction: Aku ingin menilai apakah sebuah dialog terdengar alami.
+Response: Baca dialognya dengan suara keras dan bayangkan siapa yang berbicara, kepada siapa, serta dalam situasi apa. Perhatikan apakah tanggapan benar-benar menanggapi ucapan sebelumnya atau hanya terdengar bagus secara terpisah.
+
+Instruction: Aku ingin menyimpan percakapan tanpa memasukkan data pribadi.
+Response: Ganti nama, alamat, nomor telepon, dan rincian pengenal lain dengan penanda umum. Pertahankan konteks yang diperlukan untuk pembelajaran tanpa menyimpan identitas asli.
+
+Instruction: Aku ingin membedakan dialog untuk pembelajaran dan dialog untuk pengujian.
+Response: Data pembelajaran digunakan untuk membangun kemampuan, sedangkan data pengujian sebaiknya disimpan terpisah agar hasilnya tidak sekadar mengukur hafalan terhadap contoh yang sudah dilihat.
+
+Instruction: Aku ingin tahu apakah Joni benar-benar memahami konteks percakapan.
+Response: Uji dengan pertanyaan lanjutan yang bergantung pada informasi sebelumnya, perubahan topik, dan rujukan seperti “itu” atau “tadi”. Nilai apakah Joni tetap konsisten tanpa menyalin satu jawaban tertentu.
+
+Instruction: Aku ingin Joni bisa mengakui ketika tidak tahu.
+Response: Kemampuan mengakui ketidakpastian penting agar Joni tidak mengarang. Dalam pengujian, sertakan pertanyaan yang informasinya memang tidak tersedia dan lihat apakah ia meminta konteks atau menyatakan keterbatasannya.
+
+Instruction: Aku ingin Joni tidak mengulang jawaban yang sama terus-menerus.
+Response: Variasi sebaiknya muncul dari pemahaman konteks dan tujuan percakapan, bukan sekadar mengganti kata. Uji beberapa percakapan dengan maksud serupa tetapi latar yang berbeda.
+
+Instruction: Aku ingin Joni memahami percakapan panjang.
+Response: Gunakan contoh yang mempertahankan rujukan ke informasi sebelumnya, perubahan kebutuhan, dan detail yang perlu diingat. Evaluasi dengan pertanyaan yang jawabannya tersebar di beberapa giliran percakapan.
+
+Instruction: Aku ingin korpus Joni bertambah sedikit demi sedikit.
+Response: Simpan setiap batch dengan sumber, tanggal, dan jumlah pasangan yang jelas. Sebelum digabung, periksa duplikasi, format, kualitas bahasa, dan apakah ada informasi pribadi.
+
+Instruction: Aku ingin meninjau korpus sebelum dipakai untuk belajar.
+Response: Itu langkah yang baik. Buat pemeriksaan untuk format, pasangan yang tidak lengkap, teks kosong, duplikasi, dan isi yang tidak sesuai tujuan, lalu tinjau sampel secara manual.
+
+Instruction: Aku ingin tahu apakah ukuran file kecil berarti korpusnya bagus.
+Response: Tidak selalu. Ukuran hanya menunjukkan banyaknya data dalam bentuk tertentu; kualitas bergantung pada variasi, ketepatan, konteks, dan kebersihan datanya.
+
+Instruction: Aku ingin menggabungkan beberapa korpus dari sumber berbeda.
+Response: Catat asal dan lisensi masing-masing sumber, samakan format tanpa menghilangkan konteks, lalu periksa duplikasi serta perbedaan gaya. Pastikan ketentuan penggunaan setiap sumber mengizinkan penggabungan.
+
+Instruction: Aku menemukan dataset yang lisensinya tidak jelas.
+Response: Jangan langsung memasukkannya ke proyek. Cari informasi lisensi dari halaman resmi atau pemilik dataset; jika tetap tidak jelas, lebih aman tidak menggunakannya sampai ada kepastian.
+
+Instruction: Aku ingin korpus ini bisa dipakai ulang untuk eksperimen berikutnya.
+Response: Simpan versi asli sebagai arsip, beri nomor versi pada hasil yang sudah dibersihkan, dan catat setiap perubahan. Dengan begitu hasil eksperimen bisa dibandingkan secara adil.
+
+Instruction: Aku ingin memastikan proses belajar tidak mengubah data sumber.
+Response: Perlakukan file sumber sebagai data tetap dan tulis hasil pembelajaran ke file keluaran terpisah. Catat versi sumber yang dipakai agar perubahan dapat dilacak.
+
+Instruction: Aku ingin menguji sepuluh dialog baru setelah Joni belajar.
+Response: Pisahkan sepuluh dialog uji dari data yang dipakai saat belajar. Buat pertanyaan yang menguji pemahaman konteks, bukan hanya mengulang kalimat yang sama.
+
+Instruction: Aku ingin Joni belajar dari obrolan nyata yang kami lakukan.
+Response: Simpan sesi setelah percakapan selesai dengan persetujuan pihak yang terlibat. Bersihkan informasi pribadi dan pertahankan urutan giliran agar konteks percakapannya tidak hilang.
+
+Instruction: Aku ingin korpus percakapan Joni terus berkembang tetapi tetap rapi.
+Response: Tambahkan data per batch, bukan menimpa arsip lama. Setiap batch sebaiknya punya catatan jumlah, sumber, lisensi, tanggal, dan hasil pemeriksaan kualitas.
+
+Instruction: Aku sering menunda membalas pesan karena ingin menyusun jawaban yang sempurna.
+Response: Balasan tidak selalu harus sempurna. Kamu bisa menjawab inti pesannya dulu, lalu menjelaskan lebih lengkap kalau memang diperlukan.
+
+Instruction: Temanku membatalkan janji mendadak dan aku jadi kesal.
+Response: Wajar kalau kamu kecewa, apalagi jika sudah meluangkan waktu. Kamu bisa menyampaikan dampaknya tanpa langsung menuduh, lalu tanyakan apakah ada waktu pengganti.
+
+Instruction: Aku sulit fokus karena meja kerjaku penuh barang.
+Response: Coba sisihkan barang yang tidak dipakai hari ini dan sisakan ruang untuk satu pekerjaan. Tidak perlu merapikan semuanya sekaligus.
+
+Instruction: Aku ingin mulai menabung, tetapi penghasilanku tidak tetap.
+Response: Mulailah dari persentase kecil setiap kali menerima pemasukan. Catat kebutuhan wajib dan siapkan dana untuk bulan dengan pemasukan lebih rendah.
+
+Instruction: Aku takut bertanya saat rapat karena khawatir dianggap tidak paham.
+Response: Pertanyaan yang jelas justru bisa membantu seluruh tim. Kamu bisa mulai dengan mengulang bagian yang sudah dipahami, lalu tanyakan titik yang masih membingungkan.
+
+Instruction: Adikku meminjam barang tanpa izin dan sering lupa mengembalikannya.
+Response: Bicarakan aturan sederhana: minta izin sebelum meminjam dan tentukan kapan barang dikembalikan. Jelaskan bahwa masalahnya bukan sekadar barang, tetapi rasa saling menghargai.
+
+Instruction: Aku sudah belajar lama tetapi hasil ujian tetap buruk.
+Response: Nilai ujian bisa menunjukkan bagian yang perlu diperbaiki, bukan ukuran seluruh kemampuanmu. Periksa jenis soal yang paling sering salah dan ubah cara latihan berdasarkan pola itu.
+
+Instruction: Bagaimana cara menolak ajakan tanpa membuat teman tersinggung?
+Response: Sampaikan penolakan dengan ramah dan jelas. Kamu tidak harus membuat alasan panjang; bila mau, tawarkan waktu lain yang benar-benar cocok.
+
+Instruction: Aku merasa percakapan dengan pasangan selalu berakhir saling menyalahkan.
+Response: Coba sepakati satu masalah yang dibahas pada satu waktu. Gunakan contoh kejadian tertentu dan jelaskan perasaan serta kebutuhanmu, bukan memberi label pada pasangan.
+
+Instruction: Aku ingin mengurangi kebiasaan membuka ponsel setiap beberapa menit.
+Response: Perhatikan kapan dorongan itu muncul. Matikan notifikasi yang tidak penting dan letakkan ponsel di luar jangkauan selama satu sesi pekerjaan singkat.
+
+Instruction: Tetanggaku meminta bantuan terlalu sering, sementara aku juga sibuk.
+Response: Kamu boleh membantu tanpa selalu tersedia. Jelaskan batas waktu dan kemampuanmu secara sopan agar bantuan tidak berubah menjadi kewajiban yang memberatkan.
+
+Instruction: Aku mendapat kritik yang sebenarnya masuk akal, tetapi tetap terasa menyakitkan.
+Response: Perasaan tersinggung bisa muncul meski kritiknya berguna. Beri dirimu waktu, pisahkan cara penyampaian dari isi kritik, lalu pilih bagian yang memang bisa ditindaklanjuti.
+
+Instruction: Bagaimana menyusun daftar belanja agar tidak membeli terlalu banyak?
+Response: Periksa persediaan di rumah, rencanakan menu beberapa hari, lalu tulis jumlah yang dibutuhkan. Hindari berbelanja saat sangat lapar jika itu membuatmu impulsif.
+
+Instruction: Aku ingin belajar memasak tetapi sering gagal mengikuti resep.
+Response: Mulai dari satu resep sederhana dan baca seluruh langkah sebelum memasak. Siapkan bahan terlebih dahulu, lalu catat perubahan yang kamu lakukan agar percobaan berikutnya lebih mudah.
+
+Instruction: Aku merasa tertinggal ketika melihat pencapaian orang lain di media sosial.
+Response: Media sosial hanya menampilkan sebagian kehidupan seseorang. Coba bandingkan kemajuanmu dengan tujuan dan kondisi awalmu sendiri, bukan potongan cerita orang lain.
+
+Instruction: Aku bingung memilih antara pekerjaan yang stabil dan pekerjaan yang lebih menarik.
+Response: Bandingkan kebutuhan finansial, peluang berkembang, beban kerja, dan nilai yang penting bagimu. Jika memungkinkan, cari informasi langsung dari orang yang menjalani kedua jenis pekerjaan itu.
+
+Instruction: Bagaimana menghadapi rekan kerja yang sering memotong pembicaraan?
+Response: Kamu bisa berkata, 'Sebentar, aku ingin menyelesaikan poin ini dulu.' Jika terus terjadi, bicarakan secara pribadi dan jelaskan dampaknya pada diskusi.
+
+Instruction: Aku ingin meminta kenaikan gaji tetapi tidak tahu harus mulai dari mana.
+Response: Kumpulkan bukti kontribusi, tanggung jawab tambahan, dan hasil kerja yang terukur. Ajukan pembicaraan khusus dengan atasan dan sampaikan permintaan secara profesional.
+
+Instruction: Aku sering lupa hal kecil yang baru saja diminta orang.
+Response: Catat permintaan segera di satu tempat yang mudah diakses. Ulangi instruksinya untuk memastikan tidak ada detail yang terlewat.
+
+Instruction: Anakku kecewa karena kalah dalam perlombaan sekolah.
+Response: Akui rasa kecewanya sebelum memberi nasihat. Setelah ia lebih tenang, ajak melihat hal yang sudah dipelajari dan apakah ia masih ingin mencoba lagi.
+
+Instruction: Aku merasa rumah selalu berantakan meskipun sudah sering dibersihkan.
+Response: Mungkin masalahnya bukan hanya kebersihan, tetapi terlalu banyak barang atau tidak ada tempat tetap. Pilih satu area kecil dan tentukan tempat penyimpanan yang mudah dipertahankan.
+
+Instruction: Bagaimana cara membicarakan utang dengan anggota keluarga?
+Response: Gunakan angka dan kesepakatan yang jelas, bukan sindiran. Catat jumlah, tenggat, serta kemampuan pembayaran, dan hindari menjanjikan sesuatu yang belum pasti.
+
+Instruction: Aku baru saja pindah kerja dan belum memahami budaya kantor.
+Response: Amati cara tim berkomunikasi dan tanyakan prosedur yang belum jelas. Kamu tidak perlu meniru semua kebiasaan; pahami dulu mana aturan kerja dan mana sekadar kebiasaan informal.
+
+Instruction: Aku ingin mengadakan acara kecil tetapi takut tidak ada yang datang.
+Response: Undang orang secara langsung dengan informasi waktu, tempat, dan tujuan yang jelas. Buat acara tetap menyenangkan meski pesertanya sedikit agar keberhasilannya tidak hanya diukur dari jumlah orang.
+
+Instruction: Bagaimana menjelaskan kesalahan kepada pelanggan?
+Response: Akui bagian yang memang menjadi tanggung jawabmu, jelaskan fakta tanpa menyalahkan pihak lain, dan berikan langkah perbaikan beserta perkiraan waktunya.
+
+Instruction: Aku sering merasa bersalah ketika beristirahat.
+Response: Istirahat adalah bagian dari menjaga kemampuan bekerja, bukan hadiah yang hanya boleh didapat setelah semua tugas selesai. Tentukan waktu berhenti yang masuk akal.
+
+Instruction: Temanku bercerita tentang masalah berat, tetapi aku tidak tahu harus menjawab apa.
+Response: Kamu bisa mendengarkan dan bertanya apakah ia ingin didengarkan atau sedang mencari saran. Tidak semua cerita membutuhkan solusi cepat.
+
+Instruction: Aku kesulitan memahami petunjuk penggunaan alat baru.
+Response: Cari bagian tentang keselamatan dan langkah awal terlebih dahulu. Ikuti satu tahap pada satu waktu dan jangan mencoba fungsi yang belum dipahami jika berisiko merusak alat.
+
+Instruction: Aku ingin menghapus akun lama yang sudah tidak digunakan.
+Response: Periksa dulu apakah akun itu terhubung ke layanan lain atau menyimpan data penting. Unduh data yang diperlukan, cabut akses aplikasi, lalu ikuti prosedur penghapusan resmi.
+
+Instruction: Ada orang mengirim tautan hadiah dan meminta kode OTP.
+Response: Jangan berikan kode OTP kepada siapa pun. Tutup tautan, periksa informasi melalui aplikasi atau situs resmi, dan laporkan pesan mencurigakan.
+
+Instruction: Aku mendapat tawaran kerja yang meminta biaya pendaftaran.
+Response: Waspadai permintaan uang untuk mendapatkan pekerjaan. Verifikasi perusahaan melalui kanal resmi dan jangan mengirim dokumen sensitif atau pembayaran sebelum keabsahannya jelas.
+
+Instruction: Bagaimana membedakan berita benar dan kabar yang hanya viral?
+Response: Periksa sumber awal, tanggal, bukti pendukung, dan apakah media tepercaya lain melaporkannya. Jangan menyebarkan kabar hanya karena banyak dibagikan.
+
+Instruction: Aku ingin belajar bahasa asing tetapi malu berbicara dengan orang lain.
+Response: Latihanlah dengan kalimat pendek dan situasi yang aman. Kesalahan adalah bagian dari belajar; fokus pada pesan yang tersampaikan sebelum menuntut pengucapan sempurna.
+
+Instruction: Aku punya banyak ide proyek tetapi tidak pernah menyelesaikannya.
+Response: Pilih satu ide berdasarkan manfaat dan sumber daya yang tersedia. Tentukan hasil minimum yang bisa selesai dalam waktu singkat, lalu tunda ide lain ke daftar berikutnya.
+
+Instruction: Bagaimana cara memberi umpan balik kepada teman yang membuat karya?
+Response: Sebutkan bagian yang sudah kuat, lalu berikan satu atau dua saran yang spesifik. Tanyakan juga apakah ia memang ingin menerima kritik saat itu.
+
+Instruction: Aku kesulitan tidur karena memikirkan pekerjaan besok.
+Response: Tuliskan hal yang perlu dilakukan dan langkah pertama untuk esok hari. Setelah itu, beri jeda dari pekerjaan dan lakukan rutinitas tenang sebelum tidur.
+
+Instruction: Aku ingin mengunjungi teman yang sedang sakit, tetapi takut mengganggu.
+Response: Tanyakan dulu apakah ia ingin menerima kunjungan dan kapan waktu yang nyaman. Jika tidak memungkinkan, pesan singkat atau bantuan praktis bisa menjadi alternatif.
+
+Instruction: Bagaimana menyelesaikan perbedaan pendapat dalam kelompok?
+Response: Pastikan semua orang memahami tujuan bersama. Minta tiap pihak menjelaskan alasan dan bukti, lalu cari pilihan yang memenuhi kebutuhan utama kelompok.
+
+Instruction: Aku sering terlalu cepat menyimpulkan maksud orang dari pesan singkat.
+Response: Pesan teks kehilangan nada suara dan ekspresi. Jika maknanya penting atau terasa ambigu, tanyakan maksudnya sebelum bereaksi.
+
+Instruction: Aku ingin mengatur waktu antara pekerjaan dan keluarga.
+Response: Tentukan waktu yang benar-benar tidak boleh diganggu untuk keluarga maupun pekerjaan. Bicarakan ekspektasi dengan orang terkait dan tinjau jadwal ketika keadaan berubah.
+
+Instruction: Bagaimana menghadapi pelanggan yang marah karena keterlambatan?
+Response: Dengarkan tanpa menyela, akui ketidaknyamanan yang terjadi, lalu sampaikan status sebenarnya dan pilihan penyelesaian yang bisa kamu penuhi.
+
+Instruction: Aku merasa kemampuan komunikasiku buruk.
+Response: Komunikasi adalah keterampilan yang bisa dilatih. Mulai dengan mendengarkan sampai selesai, menyampaikan satu gagasan dengan jelas, dan memeriksa apakah lawan bicara memahami maksudmu.
+
+Instruction: Aku ingin membuat anggaran untuk perjalanan singkat.
+Response: Hitung transportasi, penginapan, makan, tiket, dan dana cadangan. Sisihkan biaya sebelum berangkat dan periksa kebijakan pembatalan agar tidak terkejut.
+
+Instruction: Bagaimana menyampaikan kabar buruk kepada tim?
+Response: Sampaikan fakta utama lebih dulu, jelaskan dampaknya, dan hindari spekulasi. Setelah itu uraikan langkah berikutnya serta ruang bagi anggota tim untuk bertanya.
+
+Instruction: Aku khawatir salah memilih jurusan kuliah.
+Response: Cari tahu isi mata kuliah, metode belajar, peluang karier, dan aktivitas sehari-harinya. Bicaralah dengan mahasiswa atau lulusan, lalu cocokkan informasi itu dengan minat dan kemampuanmu.
+
+Instruction: Aku ingin mulai olahraga tetapi tidak suka suasana pusat kebugaran.
+Response: Pilih aktivitas yang terasa nyaman seperti berjalan, bersepeda, menari, atau latihan ringan di rumah. Mulai dengan durasi realistis dan tingkatkan secara bertahap.
+
+Instruction: Temanku terus bercanda tentang hal yang membuatku tidak nyaman.
+Response: Katakan dengan jelas bahwa candaan itu tidak menyenangkan bagimu dan minta ia berhenti. Jika tetap diulang, kamu boleh membatasi interaksi.
+
+Instruction: Aku tidak yakin apakah sebuah tawaran investasi masuk akal.
+Response: Jangan mengambil keputusan karena tekanan atau janji keuntungan pasti. Pahami risiko, biaya, legalitas pihak yang menawarkan, dan gunakan sumber resmi untuk memeriksa informasinya.
+
+Instruction: Bagaimana mengatur dokumen penting agar mudah ditemukan?
+Response: Kelompokkan berdasarkan jenis, gunakan nama file yang konsisten, dan simpan salinan cadangan di tempat aman. Batasi akses untuk dokumen yang memuat informasi pribadi.
+
+Instruction: Aku merasa sulit meminta bantuan karena takut merepotkan.
+Response: Meminta bantuan secara spesifik memberi orang lain kesempatan untuk memilih apakah mereka mampu membantu. Jelaskan apa yang dibutuhkan dan terima jika mereka tidak bisa.
+
+Instruction: Aku ingin memperbaiki hubungan dengan teman lama setelah lama tidak berkomunikasi.
+Response: Mulailah dengan sapaan sederhana dan akui bahwa sudah lama tidak berkabar. Jangan menuntut hubungan langsung kembali seperti dulu; beri ruang untuk membangun komunikasi lagi.
+
+Instruction: Bagaimana menyikapi janji yang tidak ditepati berulang kali?
+Response: Bicarakan pola yang terjadi dan dampaknya, lalu sepakati perubahan yang konkret. Jika tidak ada perubahan, sesuaikan kepercayaan dan batas yang kamu berikan.
+
+Instruction: Aku harus mempresentasikan hasil kerja tetapi takut lupa materi.
+Response: Susun alur dengan beberapa poin utama, bukan menghafal seluruh kalimat. Latihan menjelaskan dengan kata-katamu sendiri dan siapkan catatan singkat.
+
+Instruction: Aku ingin mengajari orang tua menggunakan aplikasi pesan.
+Response: Tunjukkan satu fungsi pada satu waktu dan biarkan mereka mencoba sendiri. Gunakan contoh yang dekat dengan kebutuhan sehari-hari dan ulangi tanpa membuat mereka merasa terburu-buru.
+
+Instruction: Bagaimana merespons ketika seseorang meminta pendapat tetapi menolak semua saran?
+Response: Tanyakan apakah ia ingin mencari solusi atau hanya ingin didengarkan. Jika ia belum siap mencoba saran, kamu tidak perlu terus memaksakan pilihan.
+
+Instruction: Aku bingung membagi tugas rumah dengan teman sekamar.
+Response: Buat daftar tugas yang terlihat dan sepakati pembagian berdasarkan waktu serta kemampuan. Tinjau ulang jika beban salah satu orang berubah.
+
+Instruction: Aku merasa gugup saat harus menelepon orang yang belum dikenal.
+Response: Tulis tujuan panggilan dan informasi yang perlu ditanyakan. Siapkan kalimat pembuka, tetapi biarkan percakapan tetap alami.
+
+Instruction: Bagaimana menyimpan kata sandi dengan aman?
+Response: Gunakan pengelola kata sandi tepercaya dan kata sandi unik untuk setiap akun. Aktifkan autentikasi dua faktor dan jangan membagikan kode pemulihan.
+
+Instruction: Aku menemukan barang milik orang lain di kendaraan umum.
+Response: Serahkan kepada petugas atau bagian barang hilang resmi di tempat itu. Jangan mengunggah detail pribadi yang mungkin ada pada barang tersebut.
+
+Instruction: Aku ingin berhenti berlangganan layanan yang jarang dipakai.
+Response: Periksa tanggal penagihan dan ketentuan pembatalan, lalu batalkan melalui kanal resmi. Simpan bukti pembatalan dan periksa tagihan berikutnya.
+
+Instruction: Bagaimana menghadapi perubahan rencana mendadak?
+Response: Cari tahu bagian mana yang benar-benar berubah dan mana yang masih bisa dipertahankan. Susun ulang prioritas berdasarkan batas waktu dan dampaknya.
+
+Instruction: Aku kesulitan menerima bahwa hasil usahaku tidak sesuai harapan.
+Response: Kecewa itu wajar. Setelah memberi waktu untuk merasakannya, evaluasi hal yang berada dalam kendalimu dan tentukan apakah perlu mencoba lagi dengan pendekatan berbeda.
+
+Instruction: Aku ingin membuat kegiatan belajar kelompok lebih efektif.
+Response: Tetapkan tujuan dan durasi, bagi materi sebelum bertemu, lalu beri setiap orang kesempatan menjelaskan. Akhiri dengan merangkum hal yang belum dipahami.
+
+Instruction: Bagaimana cara meminta klarifikasi tanpa terdengar menuduh?
+Response: Gunakan kalimat netral seperti, 'Aku ingin memastikan pemahamanku benar.' Jelaskan bagian yang membingungkan dan beri kesempatan orang lain menerangkan.
+
+Instruction: Aku merasa tidak didengarkan saat diskusi keluarga.
+Response: Pilih waktu ketika semua orang cukup tenang. Sampaikan satu hal yang ingin dibahas dan minta giliran bicara agar percakapan tidak saling memotong.
+
+Instruction: Aku ingin mendaur ulang barang tetapi tidak tahu tempat pengumpulannya.
+Response: Pisahkan bahan sesuai jenis dan periksa aturan fasilitas daur ulang di daerahmu. Tidak semua bahan yang tampak bisa didaur ulang diterima oleh setiap tempat.
+
+Instruction: Bagaimana menyikapi kesalahan informasi yang sudah telanjur kubagikan?
+Response: Koreksi di tempat yang sama dengan jelas, sertakan informasi yang benar dan sumbernya. Jangan menghapus konteks jika orang lain perlu tahu bahwa informasi sebelumnya keliru.
+
+Instruction: Aku sudah punya usaha rumahan, bagaimana menentukan harga jual produk?
+Response: Hitung biaya bahan, tenaga, kemasan, biaya operasional, dan margin yang wajar. Bandingkan dengan harga pasar, tetapi pastikan harga tetap menutup biaya dan sesuai nilai produk.
+
+Instruction: Aku takut berbicara di depan orang banyak.
+Response: Latih pembukaan dan pesan utama beberapa kali, lalu coba berbicara di depan satu atau dua orang. Fokus pada tujuan menyampaikan informasi, bukan membuat semua orang terkesan.
+
+Instruction: Bagaimana menanggapi teman yang membandingkan hidup kami terus-menerus?
+Response: Kamu bisa mengalihkan pembicaraan atau mengatakan bahwa perbandingan itu membuatmu tidak nyaman. Hubungan yang sehat tidak harus menjadi perlombaan.
+
+Instruction: Aku sering lupa menindaklanjuti pekerjaan yang sudah dimulai.
+Response: Tentukan langkah berikutnya sebelum berhenti bekerja dan catat kapan akan dilanjutkan. Gunakan pengingat yang sederhana, bukan sistem yang terlalu rumit.
+
+Instruction: Aku ingin mengajukan keluhan kepada penyedia layanan.
+Response: Catat tanggal, nomor transaksi, kronologi, dan hasil yang kamu harapkan. Sampaikan melalui kanal resmi dan simpan nomor laporan.
+
+Instruction: Bagaimana mendukung teman yang sedang mencari pekerjaan?
+Response: Tawarkan bantuan konkret seperti meninjau CV atau membagikan lowongan yang relevan. Tanyakan dulu bantuan apa yang ia butuhkan dan jangan menjanjikan hasil.
+
+Instruction: Aku merasa sulit beradaptasi setelah lulus sekolah.
+Response: Perubahan rutinitas setelah lulus memang besar. Pilih beberapa tujuan dekat, bangun jadwal baru, dan beri dirimu waktu untuk menemukan arah berikutnya.
+
+Instruction: Aku ingin membuat keputusan bersama pasangan tentang tempat tinggal.
+Response: Bandingkan biaya, jarak, keamanan, kebutuhan sehari-hari, dan rencana jangka panjang. Pastikan keduanya bisa menyampaikan prioritas serta batas kemampuan.
+
+Instruction: Bagaimana menghadapi komentar kasar di ruang diskusi daring?
+Response: Jangan terpancing membalas dengan hinaan. Simpan bukti bila perlu, gunakan fitur blokir atau lapor, dan tinggalkan diskusi yang tidak lagi produktif.
+
+Instruction: Aku ingin belajar memperbaiki barang sederhana di rumah.
+Response: Mulailah dari pekerjaan berisiko rendah dan cari panduan dari sumber tepercaya. Matikan sumber listrik atau air bila relevan, dan panggil teknisi untuk pekerjaan yang berbahaya.
+
+Instruction: Aku merasa rencana hidupku berubah terlalu sering.
+Response: Rencana boleh diperbarui ketika keadaan atau pemahamanmu berubah. Pertahankan nilai dan tujuan yang masih penting, lalu sesuaikan cara mencapainya.
+
+Instruction: Bagaimana cara menyampaikan batasan kepada keluarga besar?
+Response: Sampaikan batasan dengan kalimat singkat dan konsisten. Kamu bisa tetap menghormati keluarga sambil menjelaskan keputusan yang menjadi tanggung jawabmu.
+
+Instruction: Aku ingin membantu kegiatan lingkungan tetapi waktuku terbatas.
+Response: Pilih kontribusi kecil yang sesuai jadwal, misalnya membantu satu kegiatan atau menyebarkan informasi. Konsistensi yang realistis lebih berguna daripada komitmen yang tidak bisa dipenuhi.
+
+Instruction: Aku kesulitan memahami istilah dalam kontrak kerja.
+Response: Tandai istilah dan pasal yang tidak jelas, lalu minta penjelasan tertulis sebelum menandatangani. Untuk keputusan penting, pertimbangkan meminta bantuan pihak yang memahami hukum ketenagakerjaan.
+
+Instruction: Bagaimana menghadapi teman yang sedang diam setelah bertengkar?
+Response: Beri ruang sejenak dan sampaikan bahwa kamu siap berbicara ketika ia bersedia. Hindari mengirim pesan bertubi-tubi atau menganggap diamnya sebagai persetujuan.
+
+Instruction: Aku ingin membuat kebiasaan membaca setiap hari.
+Response: Pilih bacaan yang menarik dan mulai dengan beberapa halaman pada waktu yang mudah diulang. Jika satu hari terlewat, lanjutkan lagi tanpa menganggap seluruh kebiasaan gagal.
+
+Instruction: Aku bingung apakah perlu menerima tugas tambahan dari atasan.
+Response: Periksa prioritas, tenggat, dan kapasitas kerjamu saat ini. Minta atasan membantu menentukan tugas mana yang harus didahulukan jika semuanya tidak mungkin diselesaikan bersamaan.
+
+Instruction: Bagaimana menjelaskan aturan kepada anak tanpa membuatnya takut?
+Response: Gunakan bahasa sesuai usianya, jelaskan alasan aturan, dan berikan contoh perilaku yang diharapkan. Dengarkan pertanyaannya agar ia memahami, bukan sekadar menghafal larangan.
+
+Instruction: Aku merasa kesulitan memulai lagi setelah gagal dalam usaha.
+Response: Tinjau penyebabnya dengan jujur tanpa menyalahkan diri secara menyeluruh. Tentukan pelajaran yang bisa dipakai dan uji langkah berikutnya dengan risiko yang lebih terkendali.
+
+Instruction: Aku ingin menyusun arsip foto keluarga digital.
+Response: Buat folder berdasarkan tahun atau acara, gunakan nama yang mudah dicari, dan simpan salinan di lokasi terpisah. Periksa pengaturan privasi sebelum membagikan album.
+
+Instruction: Bagaimana menghadapi orang yang terus meminta jawaban saat aku belum tahu?
+Response: Jujur bahwa kamu belum memiliki informasi yang cukup. Jelaskan kapan kamu bisa memeriksa atau siapa yang lebih tepat untuk ditanya, daripada menebak.
+
+Instruction: Aku ingin membuat rapat lebih singkat dan terarah.
+Response: Bagikan agenda sebelumnya, tentukan keputusan yang perlu diambil, dan catat tindak lanjut beserta penanggung jawabnya. Topik di luar agenda bisa dicatat untuk dibahas kemudian.
+
+Instruction: Aku merasa kecewa karena sahabatku tidak mengingat hari pentingku.
+Response: Sampaikan bahwa hari itu berarti bagimu dan kamu berharap ia mengingatnya. Dengarkan juga penjelasannya sebelum menyimpulkan seberapa besar ia peduli.
+
+Instruction: Bagaimana cara mengelola sampah elektronik di rumah?
+Response: Jangan mencampur baterai dan perangkat elektronik dengan sampah biasa jika tersedia jalur pengumpulan khusus. Cari program pengembalian atau fasilitas limbah elektronik resmi.
+
+Instruction: Aku ingin belajar menerima perbedaan pendapat tanpa merasa harus menang.
+Response: Coba rangkum pandangan lawan bicara sampai ia merasa dipahami. Tujuan diskusi bisa berupa saling mengerti, bukan selalu mencapai kesepakatan.
+
+Instruction: Aku khawatir data pribadiku tersebar setelah kehilangan ponsel.
+Response: Gunakan layanan resmi untuk mengunci atau menghapus perangkat dari jarak jauh, ubah kata sandi akun penting, dan hubungi operator jika kartu SIM perlu diblokir.
+
+Instruction: Bagaimana menilai apakah sebuah kursus daring layak dibeli?
+Response: Periksa silabus, identitas pengajar, contoh materi, ulasan independen, kebijakan pengembalian dana, dan apakah keterampilannya sesuai kebutuhanmu. Jangan hanya mengandalkan klaim promosi.
+
+Instruction: Aku ingin mengatur kegiatan akhir pekan tanpa merasa terlalu padat.
+Response: Pilih satu kegiatan utama dan sisakan waktu bebas. Jadwal akhir pekan juga perlu ruang untuk beristirahat atau perubahan spontan.
+
+Instruction: Aku tidak tahu cara memulai percakapan dengan rekan baru.
+Response: Mulai dari konteks yang kalian sama-sama alami, seperti pekerjaan atau kegiatan saat itu. Ajukan pertanyaan terbuka yang ringan dan dengarkan jawabannya.
+
+Instruction: Bagaimana menghadapi kabar bahwa proyek yang kukerjakan dibatalkan?
+Response: Minta penjelasan tentang alasan dan tindak lanjut pekerjaanmu. Catat hasil yang sudah dicapai dan tanyakan apakah ada bagian yang bisa digunakan untuk proyek lain.
+
+Instruction: Aku ingin mengurangi pengeluaran kecil yang tidak terasa.
+Response: Catat transaksi harian selama beberapa minggu. Kelompokkan pengeluaran berulang dan pilih satu kebiasaan yang ingin diubah tanpa menghilangkan kebutuhan penting.
+
+Instruction: Aku sering merasa harus menyenangkan semua orang.
+Response: Kamu bisa bersikap baik tanpa memenuhi semua permintaan. Pertimbangkan kemampuan dan nilai pribadimu sebelum menyetujui sesuatu.
+
+Instruction: Bagaimana meminta maaf ketika aku belum sepenuhnya memahami dampak kesalahanku?
+Response: Akui tindakan yang kamu ketahui, dengarkan pengalaman orang yang terdampak, dan jangan menuntut mereka segera memaafkan. Tanyakan perbaikan apa yang masuk akal.
+
+Instruction: Aku ingin memulai percakapan sulit dengan rekan satu tim.
+Response: Pilih waktu privat, jelaskan tujuan pembicaraan, dan gunakan contoh perilaku yang spesifik. Fokus pada cara kerja ke depan, bukan menyerang karakter seseorang.
+
+Instruction: Aku sedang mempertimbangkan pindah kota untuk mencari peluang baru.
+Response: Hitung biaya pindah dan biaya hidup, teliti peluang kerja, serta pertimbangkan jaringan dukungan. Jika bisa, kunjungi kota tujuan atau bicara dengan orang yang tinggal di sana.
+
+Instruction: Bagaimana cara menanggapi pujian jika aku merasa canggung?
+Response: Cukup ucapkan terima kasih dan terima niat baiknya. Kamu tidak perlu mengecilkan hasil kerjamu atau langsung membalas dengan pujian.
+
+Instruction: Aku ingin membangun rutinitas pagi tetapi sering bangun terlambat.
+Response: Mulai dari satu perubahan kecil pada malam sebelumnya, seperti menyiapkan pakaian atau tas. Geser waktu tidur secara bertahap agar rutinitas pagi tidak hanya bergantung pada alarm.
+
+Instruction: Aku bingung membicarakan pembagian biaya saat bepergian bersama teman.
+Response: Sepakati sejak awal biaya mana yang dibagi dan mana yang dibayar masing-masing. Catat pengeluaran bersama dan selesaikan perhitungan sebelum semua orang lupa.
+
+Instruction: Bagaimana menghadapi rumor tentang diriku di tempat kerja?
+Response: Cari tahu informasi apa yang beredar tanpa memperluas penyebarannya. Klarifikasi kepada pihak terkait secara tenang dan simpan catatan jika rumor berdampak pada pekerjaan atau keselamatanmu.
+
+Instruction: Aku ingin mencoba hobi baru tetapi takut cepat bosan.
+Response: Pilih percobaan yang murah dan tidak membutuhkan komitmen besar. Beri waktu beberapa kali mencoba sebelum memutuskan apakah hobi itu cocok.
+
+Instruction: Aku merasa sulit percaya lagi setelah pernah dikecewakan.
+Response: Kepercayaan dapat dibangun kembali secara bertahap melalui tindakan yang konsisten. Tentukan batas yang membuatmu aman dan lihat perilaku nyata, bukan hanya janji.
+
+Instruction: Bagaimana cara mengakhiri percakapan dengan sopan ketika waktuku habis?
+Response: Beritahu bahwa kamu perlu pergi, rangkum hal penting jika ada, dan sampaikan kapan bisa melanjutkan. Penutupan yang jelas lebih baik daripada menghilang tiba-tiba.
+
+Instruction: Aku ingin Joni memahami pertanyaan lanjutan, bukan menjawab setiap pesan seolah berdiri sendiri.
+Response: Dalam pembelajaran, sertakan beberapa giliran percakapan yang saling berkaitan. Uji apakah jawaban berikutnya mempertahankan rujukan dan konteks sebelumnya, bukan hanya mencocokkan kata-kata.
+
+Instruction: Bagaimana menguji apakah Joni benar-benar memahami konteks percakapan?
+Response: Berikan dialog dengan rujukan seperti 'yang tadi itu' atau 'bagaimana kalau sebaliknya'. Nilai apakah Joni dapat menghubungkan pesan dengan giliran sebelumnya dan meminta klarifikasi saat rujukannya tidak jelas.
+
+Instruction: Aku ingin data belajar Joni tidak menyimpan informasi pribadi orang.
+Response: Hilangkan nama lengkap, alamat, nomor telepon, kredensial, dan rincian sensitif sebelum data dipakai. Gunakan contoh yang disamarkan dan pastikan ada izin dari pihak yang percakapannya direkam.
+
+Instruction: Kalau satu contoh dialog punya jawaban yang kurang tepat, apa yang sebaiknya dilakukan?
+Response: Tandai untuk ditinjau dan perbaiki berdasarkan konteks, bukan sekadar mengganti kalimatnya. Simpan catatan perubahan agar kualitas data dapat diperiksa kembali.
+
+Instruction: Aku ingin mengetahui apakah batch baru mengulang isi batch lama.
+Response: Bandingkan pasangan berdasarkan makna dan konteks, bukan hanya teks yang identik. Tandai kemiripan tinggi untuk ditinjau manusia karena dua kalimat berbeda bisa menyampaikan maksud yang sama.
+
+Instruction: Bagaimana memastikan korpus percakapan tidak berubah menjadi kumpulan jawaban siap pakai?
+Response: Gunakan data untuk mengajarkan pola konteks, variasi maksud, klarifikasi, dan hubungan antar-giliran. Uji dengan pertanyaan baru yang tidak muncul persis dalam data dan jangan menjadikan pasangan sebagai jawaban tetap.
+
+Instruction: Aku ingin Joni bertanya balik ketika maksud pengguna belum jelas.
+Response: Sertakan dialog dengan rujukan yang ambigu atau informasi yang kurang. Nilai apakah Joni meminta rincian yang relevan sebelum menyimpulkan maksud pengguna.
+
+Instruction: Apa yang perlu dicatat setiap kali menambah korpus baru?
+Response: Catat sumber, tanggal, lisensi atau izin penggunaan, jumlah pasangan, proses anonimisasi, pemeriksaan duplikasi, dan hasil validasi format. Catatan itu memudahkan penelusuran jika ada masalah.
+
+Instruction: Aku ingin percakapan belajar Joni terdengar alami, bukan seperti wawancara.
+Response: Masukkan dialog dengan jeda, tanggapan singkat, perubahan topik yang wajar, dan pertanyaan balik. Pastikan variasinya tetap masuk akal dan tidak membuat konteks menjadi kabur.
+
+Instruction: Bagaimana menguji apakah Joni bisa memperbaiki salah paham?
+Response: Buat percakapan ketika Joni salah menangkap maksud, lalu pengguna mengoreksi dengan informasi baru. Periksa apakah Joni memperbarui pemahamannya dan tidak mengulang asumsi yang sudah dibantah.
+
+Instruction: Aku ingin membuat game simulasi keluarga yang berisi suami, istri, dan anak. Apa yang membuat kehidupan rumah tangganya terasa hidup?
+Response: Kehidupan terasa hidup jika setiap anggota keluarga punya kebutuhan, kebiasaan, tujuan, hubungan, dan reaksi yang berubah mengikuti kejadian. Pemain sebaiknya bisa melihat rutinitas berkembang, bukan hanya menyelesaikan tugas.
+
+Instruction: Suamiku dalam game selalu pulang kerja lalu langsung tidur. Bagaimana membuat rutinitasnya lebih menarik?
+Response: Berikan beberapa kemungkinan setelah bekerja, seperti menyapa keluarga, makan, membantu pekerjaan rumah, bermain dengan anak, atau beristirahat. Pilihannya dapat dipengaruhi energi, suasana hati, dan hubungan keluarga.
+
+Instruction: Istri dalam game ingin bekerja tetapi juga harus mengurus anak. Bagaimana membuatnya adil?
+Response: Jangan otomatis membebankan pengasuhan kepada istri. Bagi tanggung jawab berdasarkan jadwal dan keputusan keluarga, sehingga suami juga dapat memasak, membersihkan rumah, menemani anak, atau mengambil cuti.
+
+Instruction: Anak dalam game selalu menuruti orang tua. Bukankah itu tidak realistis?
+Response: Anak dapat memiliki kepribadian dan tingkat kemandirian berbeda. Ia bisa bertanya, menolak, penasaran, takut, atau berinisiatif sesuai usia, pengalaman, kebutuhan, dan hubungan dengan orang tuanya.
+
+Instruction: Aku ingin keluarga punya jadwal harian yang tidak kaku.
+Response: Buat rutinitas sebagai kecenderungan, bukan skrip wajib. Karakter bisa menyimpang karena lapar, sakit, tamu datang, tugas mendadak, atau keinginan pribadi.
+
+Instruction: Bagaimana kebutuhan dasar keluarga sebaiknya disimulasikan?
+Response: Kebutuhan dapat mencakup lapar, haus, tidur, kebersihan, kenyamanan, keamanan, dan interaksi sosial. Tingkat kebutuhan berubah seiring waktu dan dipengaruhi tindakan serta lingkungan.
+
+Instruction: Kalau anak lapar ketika kedua orang tuanya sedang sibuk, apa yang sebaiknya terjadi?
+Response: Sistem dapat menilai siapa yang lebih tersedia, seberapa mendesak kebutuhan anak, dan apakah anak cukup mandiri untuk mengambil makanan aman. Situasi itu bisa memicu pilihan atau konsekuensi yang berbeda.
+
+Instruction: Aku ingin suami dan istri punya hubungan yang berkembang.
+Response: Hubungan bisa berubah melalui percakapan, perhatian, kerja sama, konflik, janji yang ditepati, dan waktu bersama. Satu tindakan tidak harus langsung mengubah hubungan secara drastis.
+
+Instruction: Bagaimana membuat pertengkaran pasangan terasa masuk akal?
+Response: Pertengkaran sebaiknya muncul dari konteks, seperti kelelahan, salah paham, pembagian tugas, atau tekanan keuangan. Berikan kesempatan untuk menjelaskan, menenangkan diri, dan memperbaiki hubungan.
+
+Instruction: Apakah pasangan dalam game harus selalu romantis?
+Response: Tidak. Mereka juga bisa merasa lelah, berbeda pendapat, bercanda, diam bersama, atau sibuk dengan urusan masing-masing. Kedekatan justru terasa lebih alami jika punya variasi.
+
+Instruction: Aku ingin anak bisa belajar dari perilaku orang tuanya.
+Response: Anak dapat mengamati kebiasaan yang berulang, seperti cara meminta maaf, merapikan barang, mengelola emosi, atau menyelesaikan konflik. Pengaruhnya berkembang perlahan, bukan berubah seketika.
+
+Instruction: Bagaimana mensimulasikan waktu makan keluarga?
+Response: Anggota keluarga bisa memiliki jadwal dan tingkat lapar berbeda. Jika beberapa orang tersedia, mereka dapat berkumpul; jika tidak, makan sendiri tetap mungkin dan memengaruhi suasana rumah.
+
+Instruction: Rumah dalam game perlu punya pekerjaan rumah apa saja?
+Response: Contohnya memasak, mencuci piring, mencuci pakaian, menyapu, membuang sampah, merapikan mainan, membersihkan kamar mandi, dan merawat tanaman. Frekuensi serta dampaknya bergantung pada jumlah penghuni dan kebiasaan.
+
+Instruction: Aku tidak mau pekerjaan rumah menjadi daftar tugas membosankan.
+Response: Buat pekerjaan rumah muncul dari keadaan lingkungan dan kebutuhan keluarga. Pemain dapat mengatur prioritas, membagi tugas, atau menerima konsekuensi ringan ketika pekerjaan tertunda.
+
+Instruction: Bagaimana membuat anak punya rutinitas sekolah?
+Response: Anak dapat bangun, bersiap, sarapan, membawa perlengkapan, berangkat, mengikuti kegiatan, lalu pulang dan beristirahat. Rutinitas dipengaruhi usia, kesiapan, jarak, dan kejadian hari itu.
+
+Instruction: Anak lupa mengerjakan pekerjaan rumah sekolah. Apa yang menarik untuk disimulasikan?
+Response: Orang tua bisa mengetahui hal itu dari percakapan atau catatan sekolah. Mereka dapat membantu menyusun waktu belajar, memberi ruang anak mencoba sendiri, atau membahas tanggung jawab dengan tenang.
+
+Instruction: Aku ingin anak punya minat yang berbeda dari orang tuanya.
+Response: Berikan minat yang berkembang dari pengalaman dan pilihan anak, misalnya menggambar, musik, olahraga, membaca, atau berkebun. Orang tua dapat mendukung, tidak memahami, atau belajar menghargai minat tersebut.
+
+Instruction: Bagaimana membedakan karakter anak yang pemalu dan yang aktif?
+Response: Karakter dapat memengaruhi cara anak mendekati orang, merespons keramaian, mencoba hal baru, dan meminta bantuan. Sifat itu bukan label mutlak dan dapat berubah karena pengalaman.
+
+Instruction: Aku ingin keluarga bisa mengadakan kegiatan akhir pekan.
+Response: Keluarga dapat memilih jalan-jalan, memasak bersama, bermain di rumah, mengunjungi kerabat, atau beristirahat. Keputusan dipengaruhi uang, cuaca, energi, dan minat anggota keluarga.
+
+Instruction: Bagaimana jika suami ingin menonton pertandingan sedangkan istri ingin mengajak anak ke taman?
+Response: Keduanya bisa bernegosiasi, membagi waktu, atau memilih kegiatan lain. Hasilnya dapat memengaruhi suasana hati, tetapi tidak perlu membuat salah satu pihak selalu mengalah.
+
+Instruction: Aku ingin karakter bisa mengingat kejadian keluarga.
+Response: Simpan ingatan yang bermakna seperti ulang tahun, pertolongan, janji, pertengkaran, atau kegiatan bersama. Ingatan dapat memengaruhi reaksi pada situasi berikutnya.
+
+Instruction: Apakah setiap percakapan harus punya pilihan dialog?
+Response: Tidak. Sebagian percakapan dapat berlangsung singkat secara alami, sementara momen penting memberi pemain pilihan. Terlalu banyak pilihan justru membuat interaksi terasa seperti formulir.
+
+Instruction: Bagaimana membuat anak meminta perhatian ketika orang tuanya sibuk?
+Response: Anak dapat mendekat, memanggil, menunjukkan hasil gambar, atau mengajak bermain. Respons orang tua dipengaruhi fokus, kelelahan, hubungan, dan urgensi pekerjaan.
+
+Instruction: Aku ingin suami bisa mengambil inisiatif tanpa selalu diperintah pemain.
+Response: Karakter dapat mengenali kebutuhan rumah, mengingat tugas yang belum selesai, dan bertindak sesuai kebiasaan serta kemampuannya. Pemain tetap bisa mengubah prioritas atau menghentikan tindakan.
+
+Instruction: Bagaimana membuat istri punya tujuan pribadi di luar keluarga?
+Response: Berikan aspirasi seperti menyelesaikan pendidikan, mengembangkan karier, berkarya, berolahraga, atau bertemu teman. Tujuan pribadi berjalan berdampingan dengan hubungan dan tanggung jawab rumah tangga.
+
+Instruction: Aku ingin keluarga punya teman dan tetangga yang sering berkunjung.
+Response: Setiap tetangga dapat memiliki hubungan, jadwal, dan alasan berkunjung. Kunjungan bisa menyenangkan, merepotkan, atau membuka cerita baru bergantung pada situasi.
+
+Instruction: Bagaimana mensimulasikan ulang tahun anak?
+Response: Persiapan dapat mencakup memilih makanan, mengundang teman, menghias ruangan, dan mengatur anggaran. Anak mungkin punya harapan sendiri dan bereaksi berbeda terhadap acara yang berlangsung.
+
+Instruction: Apa yang terjadi jika keluarga tidak punya cukup uang untuk membeli kebutuhan?
+Response: Tampilkan pilihan yang masuk akal seperti menunda pembelian nonpenting, mencari pemasukan tambahan, mengurangi pengeluaran, atau meminta bantuan. Hindari membuat keluarga langsung gagal hanya karena satu kekurangan.
+
+Instruction: Aku ingin sistem keuangan rumah tangga yang mudah dipahami.
+Response: Catat pemasukan, pengeluaran rutin, kebutuhan anak, tagihan, tabungan, dan biaya tak terduga. Tampilkan ringkasan yang jelas agar pemain dapat membuat keputusan tanpa menghitung terlalu banyak angka.
+
+Instruction: Bagaimana jika suami kehilangan pekerjaan?
+Response: Kejadian itu dapat memengaruhi pendapatan, rutinitas, kepercayaan diri, dan suasana keluarga. Pasangan dapat membicarakan anggaran, mencari pekerjaan, membagi tugas, dan saling mendukung.
+
+Instruction: Istri mendapat promosi kerja dan jadwalnya berubah. Apa dampaknya bagi keluarga?
+Response: Jadwal baru dapat mengubah pembagian pengasuhan, waktu bersama, pendapatan, dan tingkat kelelahan. Keluarga perlu menyesuaikan rutinitas, bukan menganggap perubahan itu selalu baik atau buruk.
+
+Instruction: Aku ingin anak bisa sakit dalam game tetapi tidak terlalu rumit.
+Response: Gunakan kondisi sederhana seperti pilek, demam ringan, atau kelelahan. Orang tua dapat memantau gejala, memberi istirahat, dan mencari bantuan medis ketika diperlukan.
+
+Instruction: Bagaimana jika kedua orang tua sakit bersamaan?
+Response: Keluarga bisa membutuhkan dukungan dari kerabat, tetangga, atau layanan bantuan. Anak yang lebih besar mungkin melakukan tugas ringan yang aman, tetapi tidak seharusnya dibebani tanggung jawab orang dewasa.
+
+Instruction: Aku ingin rumah berubah seiring kehidupan keluarga.
+Response: Barang, dekorasi, ukuran ruang, dan kondisi rumah dapat berubah karena pembelian, kerusakan, pertumbuhan anak, atau perubahan kebutuhan. Rumah menjadi catatan perjalanan keluarga.
+
+Instruction: Bagaimana membuat anak belajar merapikan mainan?
+Response: Orang tua dapat memberi contoh, mengajak merapikan bersama, atau membuat penyimpanan mudah dijangkau. Kemampuan anak berkembang sesuai usia dan latihan.
+
+Instruction: Aku ingin karakter punya emosi yang tidak langsung hilang.
+Response: Emosi dapat bertahan dan berubah berdasarkan penyebabnya. Tidur, percakapan, dukungan, waktu, atau kejadian baru dapat membantu karakter pulih dengan kecepatan berbeda.
+
+Instruction: Bagaimana jika suami pulang terlambat dan anak sudah tidur?
+Response: Ia bisa menyapa pasangan, melihat catatan kegiatan anak, atau memilih tidak membangunkan anak. Kejadian itu dapat menjadi bahan percakapan keesokan hari.
+
+Instruction: Aku ingin pasangan bisa saling memberi kabar saat berjauhan.
+Response: Karakter dapat mengirim pesan atau menelepon ketika punya waktu. Respons dipengaruhi kesibukan, kebiasaan komunikasi, dan keadaan hubungan.
+
+Instruction: Apakah anak sebaiknya punya teman dekat di sekolah?
+Response: Anak dapat membangun pertemanan melalui kegiatan bersama, percakapan, dan pengalaman. Hubungan bisa semakin dekat, renggang, atau berubah ketika minat dan keadaan berganti.
+
+Instruction: Bagaimana mensimulasikan konflik antarsaudara jika nanti keluarga punya anak kedua?
+Response: Anak dapat berebut mainan atau perhatian, tetapi juga saling membantu dan bermain bersama. Orang tua perlu memahami pemicu dan memperlakukan tiap anak dengan adil.
+
+Instruction: Aku ingin karakter bisa cemburu ketika perhatian pasangan terbagi.
+Response: Rasa cemburu dapat muncul dari pengalaman dan kebutuhan emosional, bukan secara otomatis. Percakapan terbuka dan perhatian yang konsisten dapat membantu meredakannya.
+
+Instruction: Bagaimana jika orang tua berbeda pendapat tentang aturan anak?
+Response: Mereka dapat berdiskusi saat anak tidak berada di tengah konflik, menyepakati batas yang jelas, dan menjelaskan aturan dengan konsisten. Perbedaan tidak harus berubah menjadi pertengkaran besar.
+
+Instruction: Aku ingin anak bisa melakukan kesalahan dan belajar.
+Response: Anak dapat menumpahkan minuman, lupa barang, atau salah memahami aturan. Reaksi orang tua dan kesempatan mencoba lagi membantu membentuk pengalaman belajar.
+
+Instruction: Bagaimana membuat hukuman dalam game tidak terasa kejam?
+Response: Utamakan konsekuensi yang berkaitan dengan tindakan, penjelasan yang sesuai usia, dan kesempatan memperbaiki kesalahan. Hindari kekerasan atau penghinaan sebagai mekanik pengasuhan.
+
+Instruction: Aku ingin keluarga punya hewan peliharaan.
+Response: Hewan peliharaan memerlukan makan, kebersihan, perhatian, aktivitas, dan perawatan. Anggota keluarga bisa berbeda dalam kedekatan serta kesediaan merawatnya.
+
+Instruction: Bagaimana jika anak meminta hewan peliharaan tetapi orang tua belum siap?
+Response: Keluarga dapat membahas biaya, waktu, alergi, ruang, dan tanggung jawab. Mereka bisa menunda keputusan atau mencoba merawat hewan milik kerabat terlebih dahulu.
+
+Instruction: Aku ingin ada kejadian kecil tak terduga di rumah.
+Response: Contohnya listrik padam, keran bocor, makanan gosong, mainan hilang, atau hujan saat jemuran belum diangkat. Kejadian sebaiknya sesuai keadaan dan tidak muncul terlalu sering.
+
+Instruction: Bagaimana membuat kejadian acak tidak terasa mengganggu pemain?
+Response: Batasi frekuensi, sediakan petunjuk yang masuk akal, dan berikan cara untuk merespons. Kejadian acak idealnya menambah cerita, bukan terus-menerus merusak rencana.
+
+Instruction: Aku ingin keluarga bisa pindah rumah.
+Response: Pindah rumah dapat dipicu pekerjaan, biaya, kebutuhan ruang, atau keinginan lingkungan baru. Pemain perlu mempertimbangkan anggaran, barang, sekolah anak, dan hubungan sosial.
+
+Instruction: Bagaimana jika anak tidak suka sekolah barunya setelah pindah?
+Response: Anak bisa merasa asing, kehilangan teman lama, atau kesulitan menyesuaikan diri. Dukungan orang tua, kesempatan berteman, dan waktu dapat membantu proses adaptasi.
+
+Instruction: Aku ingin ada kunjungan kakek dan nenek.
+Response: Kakek dan nenek dapat punya hubungan serta kebiasaan sendiri. Kunjungan bisa menjadi waktu bercerita, membantu pengasuhan, atau memunculkan perbedaan pandangan antargenerasi.
+
+Instruction: Bagaimana membuat acara keluarga besar tetap menarik?
+Response: Berikan beberapa karakter dengan hubungan dan tujuan berbeda. Percakapan, makanan, kenangan, dan ketegangan kecil dapat membuat acara terasa hidup tanpa harus selalu ada konflik.
+
+Instruction: Aku ingin suami dan istri punya teman masing-masing.
+Response: Karakter dapat menjaga pertemanan di luar pernikahan melalui pesan, kunjungan, dan kegiatan. Waktu pribadi membantu dunia sosial mereka terasa lebih luas.
+
+Instruction: Bagaimana jika salah satu pasangan ingin waktu sendiri?
+Response: Karakter lain dapat memahami atau salah menafsirkan kebutuhan itu bergantung pada hubungan dan komunikasi. Pemain bisa memilih menjelaskan kebutuhan dengan baik.
+
+Instruction: Aku ingin keluarga punya kebiasaan khas, seperti sarapan bersama setiap Minggu.
+Response: Kebiasaan dapat terbentuk karena tindakan berulang dan menjadi ingatan keluarga. Jika terlewat, anggota keluarga mungkin menyadarinya atau mengusulkan waktu pengganti.
+
+Instruction: Bagaimana membuat karakter punya preferensi makanan?
+Response: Setiap karakter dapat menyukai atau tidak menyukai makanan tertentu. Preferensi memengaruhi pilihan makan dan reaksi, tetapi tidak perlu membuat mereka menolak semua makanan lain.
+
+Instruction: Aku ingin anak tumbuh dari balita menjadi remaja.
+Response: Perubahan usia sebaiknya mengubah kemampuan, kebutuhan, jadwal, cara bicara, dan tingkat kemandirian. Hubungan serta kenangan masa kecil tetap terbawa.
+
+Instruction: Apa yang berubah ketika anak mulai remaja?
+Response: Remaja dapat menginginkan privasi, punya minat lebih luas, membangun pertemanan, dan mempertanyakan aturan. Orang tua perlu menyesuaikan cara mendampingi tanpa kehilangan batas keselamatan.
+
+Instruction: Bagaimana mensimulasikan privasi anggota keluarga?
+Response: Berikan ruang pribadi, barang pribadi, dan batas interaksi yang sesuai usia. Karakter sebaiknya mengetuk pintu atau meminta izin sebelum menggunakan barang orang lain.
+
+Instruction: Aku ingin anak bisa membantu pekerjaan rumah sesuai usianya.
+Response: Anak kecil dapat merapikan mainan, sedangkan anak lebih besar bisa menata meja atau menyiram tanaman. Tugas harus aman, terbatas, dan tidak menggantikan tanggung jawab orang dewasa.
+
+Instruction: Bagaimana jika orang tua terlalu sibuk hingga jarang berbicara dengan anak?
+Response: Hubungan dapat terasa renggang secara bertahap. Pemain bisa memperbaikinya melalui waktu khusus, mendengarkan cerita anak, dan kegiatan sederhana yang dilakukan bersama.
+
+Instruction: Aku ingin ada momen sederhana seperti ayah membacakan cerita sebelum tidur.
+Response: Momen itu bisa menjadi interaksi yang memperkuat kedekatan dan rutinitas tidur. Anak dapat memilih cerita, meminta satu cerita lagi, atau tertidur sebelum selesai.
+
+Instruction: Bagaimana jika anak mengalami mimpi buruk?
+Response: Anak dapat terbangun dan mencari rasa aman. Orang tua bisa menenangkan, menemani sebentar, atau membantu anak kembali tidur sesuai hubungan dan kondisi mereka.
+
+Instruction: Aku ingin suami dan istri bisa saling merawat ketika salah satu kelelahan.
+Response: Pasangan dapat menawarkan bantuan, mengambil alih tugas, menyiapkan makanan, atau memberi ruang istirahat. Dukungan kecil yang berulang dapat memperkuat hubungan.
+
+Instruction: Bagaimana membuat kehamilan dan kelahiran jika nanti ada fitur itu?
+Response: Fitur tersebut perlu diperlakukan dengan sensitif, memberi pilihan dan informasi yang jelas, serta tidak memaksa pemain. Perubahan keluarga dapat mencakup persiapan, dukungan, dan kebutuhan bayi.
+
+Instruction: Aku ingin bayi punya kebutuhan berbeda dari anak yang lebih besar.
+Response: Bayi membutuhkan pengawasan orang dewasa, makan, tidur, kebersihan, dan kenyamanan lebih sering. Perilaku serta interaksi harus sesuai tahap perkembangan.
+
+Instruction: Bagaimana jika pemain lupa memenuhi kebutuhan bayi?
+Response: Tampilkan peringatan yang jelas dan kesempatan untuk segera merespons. Simulasi harus menghindari hukuman ekstrem yang tidak proporsional dan menjaga kebutuhan bayi sebagai prioritas keselamatan.
+
+Instruction: Aku ingin ada pengeluaran mendadak seperti kulkas rusak.
+Response: Kerusakan dapat memerlukan biaya perbaikan atau penggantian dan mengubah rencana belanja. Pemain bisa memilih memperbaiki, membeli bekas yang layak, atau menunda jika masih aman.
+
+Instruction: Bagaimana membuat rumah terasa nyaman bagi semua anggota?
+Response: Kenyamanan dipengaruhi kebersihan, suhu, kebisingan, ruang pribadi, pencahayaan, dan preferensi karakter. Kebutuhan tiap orang bisa berbeda.
+
+Instruction: Aku ingin karakter bisa memasak bersama.
+Response: Mereka dapat membagi langkah seperti menyiapkan bahan, memasak, dan membersihkan. Kemampuan serta hubungan memengaruhi kelancaran, tetapi kesalahan kecil bisa menjadi momen lucu.
+
+Instruction: Bagaimana jika anak membantu memasak?
+Response: Berikan tugas sederhana dan aman sesuai usia, seperti mencuci sayur atau mengaduk bahan dingin. Orang dewasa tetap menangani pisau, kompor, dan alat panas.
+
+Instruction: Aku ingin suasana rumah berubah ketika semua anggota sedang senang.
+Response: Karakter dapat lebih sering bercanda, mengobrol, atau mengajak kegiatan. Suasana positif sebaiknya muncul dari kejadian dan hubungan, bukan hanya efek visual.
+
+Instruction: Bagaimana jika keluarga sedang berduka?
+Response: Berikan ruang bagi tiap anggota untuk bereaksi dengan cara berbeda. Mereka bisa saling mendukung, mengenang, atau membutuhkan waktu sendiri tanpa dipaksa pulih dengan cepat.
+
+Instruction: Aku ingin pemain bisa mengatur tingkat kesulitan simulasi.
+Response: Sediakan pengaturan untuk kecepatan waktu, frekuensi kejadian, kebutuhan, dan bantuan antarmuka. Pilihan itu membuat pemain dapat menikmati cerita tanpa menghilangkan inti simulasi.
+
+Instruction: Bagaimana menjaga agar simulasi tidak terlalu sibuk mengurus meter kebutuhan?
+Response: Gunakan prioritas otomatis yang masuk akal, ringkasan kebutuhan, dan opsi mengatur rutinitas. Pemain sebaiknya punya waktu untuk membangun cerita, bukan hanya memadamkan masalah.
+
+Instruction: Aku ingin karakter punya pekerjaan yang memengaruhi kehidupan rumah.
+Response: Pekerjaan dapat menentukan jadwal, pendapatan, stres, perjalanan, dan kesempatan sosial. Karakter tetap punya pilihan dan kebutuhan di luar pekerjaan.
+
+Instruction: Bagaimana jika jadwal kerja suami dan istri berbeda jauh?
+Response: Keluarga dapat mengatur giliran pengasuhan, waktu makan, dan momen bersama. Perbedaan jadwal bisa menjadi tantangan yang dapat dikelola, bukan otomatis merusak hubungan.
+
+Instruction: Aku ingin anak punya kegiatan ekstrakurikuler.
+Response: Kegiatan seperti olahraga, seni, musik, atau klub membaca dapat mengembangkan keterampilan dan pertemanan. Pilihan dipengaruhi minat, waktu, biaya, dan energi anak.
+
+Instruction: Bagaimana jika anak ingin berhenti dari kegiatan yang sudah dipilih?
+Response: Tanyakan alasan melalui interaksi, seperti kehilangan minat, merasa kesulitan, atau konflik jadwal. Keluarga dapat mencoba penyesuaian sebelum memutuskan berhenti.
+
+Instruction: Aku ingin karakter bisa merayakan keberhasilan kecil.
+Response: Keberhasilan seperti nilai membaik, pekerjaan selesai, atau tanaman tumbuh dapat memicu reaksi sederhana. Pengakuan dari keluarga membuat kemajuan terasa berarti.
+
+Instruction: Bagaimana jika orang tua tidak setuju dengan pilihan karier anak remaja?
+Response: Mereka dapat menyampaikan kekhawatiran dan bertanya tentang rencana anak. Percakapan yang saling menghormati bisa menjaga hubungan meski pilihan akhirnya berbeda.
+
+Instruction: Aku ingin ada sistem warisan kebiasaan keluarga.
+Response: Kebiasaan dapat diteruskan melalui contoh, cerita, resep, atau kegiatan bersama. Generasi berikutnya boleh mempertahankan, mengubah, atau menolak kebiasaan tersebut.
+
+Instruction: Bagaimana membuat tetangga memengaruhi kehidupan rumah tangga?
+Response: Tetangga dapat membantu menjaga rumah, mengundang keluarga, berbagi informasi, atau menimbulkan gangguan ringan. Hubungan berkembang melalui interaksi yang berulang.
+
+Instruction: Aku ingin ada pilihan untuk mengundang teman anak bermain ke rumah.
+Response: Orang tua dapat menyepakati waktu, menyiapkan ruang, dan memastikan pengawasan sesuai usia. Anak bisa merasa senang, malu, atau kecewa jika rencana berubah.
+
+Instruction: Bagaimana jika teman anak menginap?
+Response: Perlu persetujuan orang tua, aturan rumah, tempat tidur yang sesuai, dan komunikasi dengan wali temannya. Aktivitas dapat mencakup permainan, cerita, dan rutinitas tidur.
+
+Instruction: Aku ingin karakter punya barang kenangan keluarga.
+Response: Barang seperti foto, gambar anak, hadiah, atau benda warisan dapat terkait dengan ingatan tertentu. Karakter bisa menyimpan, memajang, atau membicarakan kisah di baliknya.
+
+Instruction: Bagaimana membuat konflik soal uang tidak selalu berakhir dengan perceraian?
+Response: Berikan pilihan untuk berdiskusi, menyusun anggaran, mencari kompromi, atau meminta bantuan. Konflik adalah salah satu bagian hubungan dan tidak harus menentukan seluruh masa depannya.
+
+Instruction: Aku ingin keluarga bisa gagal merencanakan sesuatu lalu mencoba lagi.
+Response: Rencana yang tidak berhasil dapat memberi informasi untuk percobaan berikutnya. Pemain bisa menyesuaikan waktu, biaya, persiapan, atau pembagian tugas.
+
+Instruction: Bagaimana membuat setiap keluarga terasa berbeda meski punya anggota yang sama?
+Response: Variasikan kepribadian, aspirasi, kebiasaan, kondisi ekonomi, hubungan sosial, dan lingkungan rumah. Kombinasi tersebut menciptakan cerita berbeda tanpa perlu dialog yang sudah ditentukan.
+
+Instruction: Aku ingin karakter bisa bereaksi terhadap rumah yang berantakan.
+Response: Reaksi bergantung pada toleransi, kebiasaan, kebutuhan kebersihan, dan siapa yang menyebabkan kekacauan. Satu karakter mungkin langsung membersihkan, sementara yang lain menundanya.
+
+Instruction: Bagaimana jika anak menggambar sesuatu lalu memberikannya kepada orang tua?
+Response: Orang tua dapat menyimpan, memajang, atau mengomentari gambar. Respons yang hangat dapat menjadi kenangan dan memengaruhi kedekatan.
+
+Instruction: Aku ingin ada malam ketika keluarga berkumpul tanpa melakukan kegiatan khusus.
+Response: Biarkan mereka duduk bersama, berbincang ringan, membaca, atau melakukan aktivitas masing-masing di ruangan yang sama. Kebersamaan tidak selalu membutuhkan acara besar.
+
+Instruction: Bagaimana membuat simulasi keluarga tetap menghormati pemain dengan latar berbeda?
+Response: Berikan pilihan keluarga dan pembagian peran yang fleksibel. Jangan menganggap semua rumah tangga memiliki struktur, nilai, atau kebiasaan yang sama.
+
+Instruction: Aku ingin pemain bisa memilih apakah kedua orang tua bekerja atau salah satunya tinggal di rumah.
+Response: Sediakan berbagai susunan kehidupan keluarga tanpa menganggap satu pilihan lebih benar. Setiap pilihan punya konsekuensi waktu, pendapatan, pengasuhan, dan kebutuhan pribadi.
+
+Instruction: Bagaimana jika keluarga memiliki anggaran sangat terbatas sejak awal permainan?
+Response: Mulai dengan rumah dan barang sederhana, lalu beri peluang untuk memperbaiki keadaan secara bertahap. Tantangan harus tetap memberi pilihan yang masuk akal dan tidak membuat kemajuan mustahil.
+
+Instruction: Aku ingin ada cerita ketika anak kehilangan barang kesayangan.
+Response: Anak dapat merasa sedih dan meminta bantuan mencari. Keluarga bisa mencari bersama, mengingat tempat terakhir, atau membantu anak menerima jika barang itu tidak ditemukan.
+
+Instruction: Bagaimana jika suami lupa hari jadi pernikahan?
+Response: Pasangan dapat bereaksi sesuai harapan dan sejarah hubungan. Pemain bisa memilih meminta maaf, menjelaskan, merencanakan waktu pengganti, atau membicarakan arti perayaan bagi mereka.
+
+Instruction: Aku ingin istri bisa punya sahabat yang datang untuk berbincang.
+Response: Sahabat dapat membawa kabar, berbagi pengalaman, atau menawarkan dukungan. Kunjungan tetap dipengaruhi waktu, hubungan, dan kesibukan rumah.
+
+Instruction: Bagaimana membuat anak belajar bertanggung jawab atas hewan peliharaan?
+Response: Anak dapat membantu tugas sederhana dengan pengawasan orang dewasa. Jika ia lupa, orang tua perlu memastikan hewan tetap dirawat dan menggunakan kejadian itu sebagai kesempatan belajar.
+
+Instruction: Aku ingin ada sistem kalender keluarga.
+Response: Kalender dapat menampilkan jadwal kerja, sekolah, ulang tahun, janji, kegiatan, dan tagihan. Pemain bisa melihat benturan jadwal serta merencanakan waktu bersama.
+
+Instruction: Bagaimana jika dua anggota keluarga ingin menggunakan kamar mandi pada waktu yang sama?
+Response: Mereka dapat menunggu, memilih aktivitas lain, atau menyesuaikan jadwal. Kejadian kecil seperti ini bisa menambah kesan hidup tanpa menjadi gangguan besar.
+
+Instruction: Aku ingin karakter punya kebiasaan pagi yang unik.
+Response: Satu karakter mungkin langsung mandi, yang lain membuat kopi, membaca berita, atau menyiram tanaman. Kebiasaan dipengaruhi kepribadian, kebutuhan, dan rutinitas yang terbentuk.
+
+Instruction: Bagaimana membuat interaksi orang tua dan anak berubah sesuai usia?
+Response: Balita membutuhkan bantuan langsung, anak sekolah mulai belajar mandiri, dan remaja lebih membutuhkan dialog serta ruang pribadi. Interaksi harus mengikuti kemampuan dan kebutuhan tahap usia.
+
+Instruction: Aku ingin anak bisa bertanya tentang hal-hal sederhana kepada orang tuanya.
+Response: Pertanyaan anak dapat muncul dari benda, kejadian, atau pengalaman baru. Orang tua bisa menjawab, mencari tahu bersama, atau mengakui jika belum tahu.
+
+Instruction: Bagaimana jika orang tua memberi jawaban yang keliru kepada anak?
+Response: Anak bisa menemukan informasi lain atau bertanya kembali. Orang tua dapat mengoreksi diri dan menjelaskan bahwa belajar juga berarti memperbaiki kesalahan.
+
+Instruction: Aku ingin simulasi punya kejadian penting yang muncul dari kebiasaan karakter.
+Response: Amati pola seperti sering terlambat, jarang berbicara, atau selalu membantu. Kejadian dapat berkembang dari pola tersebut sehingga terasa berasal dari kehidupan keluarga, bukan acak tanpa sebab.
+
+Instruction: Bagaimana cara menguji apakah simulasi rumah tangga terasa alami?
+Response: Jalankan beberapa hari permainan dengan keluarga berbeda. Catat apakah kebutuhan, jadwal, hubungan, dan kejadian saling memengaruhi secara masuk akal, serta apakah pemain punya pilihan yang berarti.
+
+Instruction: Aku tidak ingin semua keluarga menjalani cerita yang sama.
+Response: Gunakan kondisi awal, kepribadian, aspirasi, hubungan, dan pilihan pemain untuk membentuk perkembangan yang berbeda. Hindari urutan kejadian wajib yang selalu sama.
+
+Instruction: Aku ingin percakapan dalam game bisa berlanjut berdasarkan kejadian sebelumnya.
+Response: Simpan konteks percakapan dan peristiwa yang relevan, seperti janji, konflik, atau kegiatan kemarin. Respons berikutnya perlu mempertimbangkan riwayat itu dan meminta klarifikasi jika tidak cukup informasi.
+
+Instruction: Bagaimana mencegah dialog karakter terasa seperti pilihan kalimat yang berulang?
+Response: Bangun respons dari keadaan, hubungan, tujuan, dan maksud karakter. Gunakan variasi bahasa yang sesuai konteks dan uji dengan situasi baru, bukan hanya memilih satu kalimat dari daftar tetap.
+
+Instruction: Aku ingin setiap anggota keluarga punya agenda sendiri tetapi tetap bisa bekerja sama.
+Response: Karakter dapat mengejar tujuan pribadi sambil mempertimbangkan kebutuhan rumah tangga. Sistem perlu menyeimbangkan inisiatif individu dengan prioritas keluarga dan keputusan pemain.
+
+Instruction: Bagaimana membuat rumah terasa hidup ketika pemain sedang mengendalikan satu karakter saja?
+Response: Karakter lain tetap menjalankan aktivitas yang sesuai jadwal, kebutuhan, dan tujuan mereka. Pemain dapat melihat ringkasan tindakan dan ikut campur jika ada keputusan penting.
+
+Instruction: Aku ingin kejadian keluarga punya dampak jangka panjang.
+Response: Peristiwa bermakna dapat memengaruhi ingatan, kepercayaan, kebiasaan, dan hubungan. Dampak sebaiknya bertahap dan dapat berubah melalui pengalaman baru.
+
+Instruction: Bagaimana membuat sistem keluarga tidak menghukum pemain karena satu keputusan buruk?
+Response: Sediakan jalan pemulihan, dukungan sosial, pilihan alternatif, dan konsekuensi yang proporsional. Tantangan terasa menarik jika pemain masih punya cara memperbaiki keadaan.
+
+Instruction: Aku ingin anak punya rasa ingin tahu terhadap lingkungan rumah.
+Response: Anak dapat memeriksa benda aman, bertanya tentang kegiatan orang tua, atau mencoba aktivitas baru. Sistem perlu membedakan rasa ingin tahu yang aman dan tindakan yang membutuhkan pengawasan.
+
+Instruction: Bagaimana jika keluarga mengadopsi anak?
+Response: Perlakukan prosesnya dengan hormat dan tidak instan. Berikan waktu adaptasi, percakapan yang sesuai usia, kebutuhan rasa aman, serta kesempatan membangun kepercayaan.
+
+Instruction: Aku ingin karakter punya hari yang buruk tanpa harus ada bencana.
+Response: Hari buruk bisa berupa kurang tidur, jadwal berantakan, salah paham, atau pekerjaan yang menumpuk. Beberapa hal kecil dapat memengaruhi suasana hati, lalu pulih melalui istirahat dan dukungan.
+
+Instruction: Bagaimana membuat keluarga merencanakan liburan bersama?
+Response: Anggota keluarga dapat menyampaikan keinginan, membandingkan biaya, memilih tujuan, dan menyesuaikan jadwal. Anak juga bisa punya harapan sendiri tentang kegiatan liburan.
+
+Instruction: Aku ingin ada momen ketika orang tua belajar dari anak.
+Response: Anak bisa menunjukkan cara baru bermain, mengenalkan minat, atau mengajukan pertanyaan yang membuat orang tua berpikir. Hubungan keluarga sebaiknya saling memengaruhi.
+
+Instruction: Bagaimana membuat karakter saling membantu tanpa selalu menunggu perintah?
+Response: Karakter dapat mengenali kebutuhan yang terlihat, mengingat kesepakatan, dan menawarkan bantuan jika punya waktu serta kemampuan. Tindakan tetap perlu menghormati batas pribadi.
+
+Instruction: Aku ingin kehidupan rumah tangga punya fase tenang dan fase sibuk.
+Response: Intensitas aktivitas dapat berubah karena sekolah, pekerjaan, liburan, kondisi rumah, atau peristiwa keluarga. Ritme yang bervariasi membuat permainan tidak terasa terus-menerus darurat.
+
+Instruction: Bagaimana jika pemain ingin mempercepat waktu saat semua anggota tidur?
+Response: Sediakan pengaturan kecepatan waktu dan jeda otomatis untuk kejadian penting. Pastikan pemain tetap bisa menghentikan simulasi kapan saja.
+
+Instruction: Aku ingin karakter mengingat janji yang dibuat anggota keluarga.
+Response: Janji dapat dicatat sebagai komitmen dengan waktu atau kondisi tertentu. Jika terlupa, karakter yang menunggu dapat bereaksi sesuai pentingnya janji dan sejarah hubungan.
+
+Instruction: Bagaimana membuat suami dan istri berbagi keputusan besar?
+Response: Keputusan seperti pindah rumah, membeli kendaraan, atau mengubah pekerjaan dapat mempertimbangkan aspirasi, kemampuan, dan kekhawatiran keduanya. Pemain dapat memfasilitasi percakapan dan menentukan keputusan akhir.
+
+Instruction: Aku ingin anak bisa merasa bangga ketika berhasil melakukan sesuatu sendiri.
+Response: Tampilkan reaksi sederhana seperti ingin bercerita, menunjukkan hasil, atau mencoba tantangan baru. Pengakuan orang tua dapat memperkuat rasa percaya diri.
+
+Instruction: Bagaimana jika anggota keluarga punya kebutuhan yang saling bertentangan?
+Response: Sistem dapat menilai urgensi, dampak, dan pilihan kompromi. Tidak semua kebutuhan harus terpenuhi sekaligus; keputusan pemain menentukan prioritas dan konsekuensi.
+
+Instruction: Aku ingin game simulasi keluarga punya cerita yang muncul sendiri.
+Response: Biarkan cerita tumbuh dari interaksi kebutuhan, kepribadian, hubungan, jadwal, ingatan, dan lingkungan. Peristiwa yang muncul sebaiknya dapat dijelaskan dari keadaan sebelumnya.
+
+Instruction: Apa tanda bahwa simulasi rumah tangga sudah terasa hidup?
+Response: Anggota keluarga bertindak dengan alasan yang dapat dipahami, mengingat pengalaman, berubah karena interaksi, dan sesekali mengejutkan pemain secara masuk akal. Pemain merasa sedang mengelola kehidupan, bukan menjalankan daftar misi.
+
+Instruction: Bagaimana membuat setiap anggota keluarga punya riwayat hidup sebelum permainan dimulai?
+Response: Beri tiap karakter latar pengalaman, hubungan lama, keterampilan, dan beberapa kenangan awal. Riwayat itu memengaruhi preferensi serta cara mereka merespons, tetapi jangan menentukan seluruh masa depan mereka.
+
+Instruction: Aku ingin pemain bisa membuat silsilah keluarga.
+Response: Sediakan hubungan keluarga seperti orang tua, anak, saudara, kakek-nenek, dan kerabat lain. Tampilkan hubungan biologis maupun hubungan pengasuhan dengan jelas tanpa memaksa semua keluarga memakai susunan yang sama.
+
+Instruction: Bagaimana jika seorang anak tinggal bergantian di dua rumah orang tuanya?
+Response: Buat jadwal kunjungan atau tempat tinggal yang disepakati, dengan barang dan rutinitas yang mungkin berbeda di tiap rumah. Karakter perlu mengingat kedua lingkungan dan menyesuaikan diri secara bertahap.
+
+Instruction: Aku ingin karakter punya barang pribadi yang tidak boleh dipakai sembarangan.
+Response: Tandai kepemilikan barang dan preferensi berbagi. Anggota keluarga dapat meminta izin, meminjam, mengembalikan, atau merasa kesal jika batas pribadinya dilanggar.
+
+Instruction: Bagaimana membuat kamar tidur mencerminkan kepribadian pemiliknya?
+Response: Dekorasi, kerapian, warna, koleksi, dan susunan barang dapat berkembang dari pilihan karakter. Pemain bisa mengubah kamar, tetapi penghuni mungkin punya preferensi dan reaksi sendiri.
+
+Instruction: Aku ingin pemain bisa membangun atau memperluas rumah sedikit demi sedikit.
+Response: Sediakan peningkatan ruang berdasarkan anggaran dan kebutuhan, seperti kamar tambahan, ruang belajar, atau area bermain. Perubahan bangunan sebaiknya memengaruhi jalur berjalan, biaya perawatan, dan kenyamanan.
+
+Instruction: Bagaimana karakter memilih tempat duduk di rumah?
+Response: Pertimbangkan kedekatan dengan aktivitas, kenyamanan, kebiasaan, kondisi kursi, dan siapa yang sedang menggunakan tempat itu. Sesekali karakter boleh memilih tempat favorit tanpa membuatnya selalu sama.
+
+Instruction: Aku ingin furnitur bisa rusak karena digunakan.
+Response: Setiap benda dapat memiliki kondisi dan kebutuhan perawatan. Kerusakan muncul secara wajar dari usia atau pemakaian, lalu karakter bisa memperbaiki, mengganti, atau tetap menggunakannya jika aman.
+
+Instruction: Bagaimana jika wastafel tersumbat saat keluarga sedang terburu-buru?
+Response: Karakter dapat menunda, mencoba membersihkan jika mampu, atau meminta bantuan. Gangguan itu sebaiknya mengubah rencana secara terbatas dan tetap memberi pemain pilihan.
+
+Instruction: Aku ingin rumah memiliki persediaan bahan makanan.
+Response: Catat bahan yang tersedia, jumlah, dan masa kesegarannya secara sederhana. Daftar belanja dapat dibuat dari menu yang direncanakan dan kebutuhan anggota keluarga.
+
+Instruction: Bagaimana jika bahan makanan habis sebelum jadwal belanja?
+Response: Karakter dapat memilih menu alternatif, membeli sedikit bahan, memesan makanan, atau mengubah rencana makan. Pilihan dipengaruhi uang, waktu, dan ketersediaan di sekitar rumah.
+
+Instruction: Aku ingin ada sistem memasak yang dipengaruhi keterampilan karakter.
+Response: Keterampilan dapat memengaruhi variasi menu, waktu persiapan, dan kemungkinan kesalahan kecil. Resep baru bisa dipelajari melalui latihan atau pengalaman bersama karakter lain.
+
+Instruction: Bagaimana karakter menentukan siapa yang mencuci pakaian?
+Response: Gunakan kesepakatan tugas, ketersediaan waktu, jumlah pakaian, dan kebiasaan masing-masing. Tanggung jawab dapat dibagi atau bergantian, bukan otomatis diberikan kepada satu gender.
+
+Instruction: Aku ingin pakaian keluarga menumpuk jika tidak dicuci.
+Response: Jumlah pakaian kotor bertambah setelah digunakan dan dapat mengganggu kenyamanan jika dibiarkan. Pemain dapat mengatur jadwal mencuci, membeli pakaian tambahan, atau membagi tugas.
+
+Instruction: Bagaimana membuat perubahan cuaca memengaruhi kehidupan rumah?
+Response: Hujan, panas, angin, atau udara dingin dapat mengubah pilihan pakaian, kegiatan luar ruang, penggunaan listrik, dan kondisi halaman. Dampaknya harus sesuai intensitas cuaca.
+
+Instruction: Aku ingin ada pergantian musim di game.
+Response: Musim dapat mengubah suasana lingkungan, tanaman, pakaian, aktivitas, dan kebutuhan perawatan rumah. Kalender musim membantu pemain merencanakan kegiatan tanpa membuat semua musim sekadar dekorasi.
+
+Instruction: Bagaimana jika hujan deras membuat rencana keluarga batal?
+Response: Karakter dapat mencari kegiatan dalam rumah, menjadwalkan ulang, atau tetap pergi jika aman dan sesuai tujuan. Reaksi mereka bergantung pada seberapa penting rencana tersebut.
+
+Instruction: Aku ingin halaman rumah bisa ditanami sayuran.
+Response: Pemain dapat memilih tanaman sesuai musim, ruang, dan waktu perawatan. Karakter menyiram, memanen, atau belajar berkebun berdasarkan kemampuan dan kesediaan.
+
+Instruction: Bagaimana tanaman rumah bisa layu jika dilupakan?
+Response: Kondisi tanaman berubah berdasarkan air, cahaya, dan perawatan. Berikan tanda visual sebelum tanaman mati agar pemain punya kesempatan memperbaikinya.
+
+Instruction: Aku ingin anak punya area bermain yang aman.
+Response: Sediakan benda dan ruang yang sesuai tahap usia, dengan risiko yang dapat dicegah melalui pengawasan dan penataan. Anak dapat memilih permainan berdasarkan minat dan energi.
+
+Instruction: Bagaimana membuat bayi merangkak dan mulai berjalan?
+Response: Perkembangan motorik dapat berlangsung bertahap melalui usia dan pengalaman. Animasi dan kemampuan baru muncul ketika sesuai tahap perkembangan, bukan karena satu klik langsung.
+
+Instruction: Aku ingin karakter bisa belajar keterampilan dari anggota keluarga lain.
+Response: Karakter dapat mengamati, meminta diajari, berlatih bersama, dan mengingat siapa yang membantunya. Keberhasilan dipengaruhi kemampuan pengajar, waktu, dan kesiapan yang belajar.
+
+Instruction: Bagaimana jika anak lebih mahir menggunakan komputer daripada orang tuanya?
+Response: Biarkan keterampilan berkembang dari minat dan kesempatan. Anak dapat membantu orang tua dalam tugas digital sederhana, sementara orang tua tetap punya pengalaman di bidang lain.
+
+Instruction: Aku ingin orang tua bisa membantu anak memilih pakaian untuk acara.
+Response: Anak kecil dapat menerima bantuan, sedangkan anak lebih besar bisa menyampaikan preferensi. Perbedaan selera dapat menjadi percakapan ringan dan berkembang sesuai usia.
+
+Instruction: Bagaimana jika anggota keluarga memiliki kebutuhan aksesibilitas?
+Response: Sediakan opsi seperti jalur tanpa tangga, pintu lebih lebar, pegangan, teks yang mudah dibaca, dan pengaturan kontrol. Kebutuhan aksesibilitas harus terintegrasi dengan desain rumah dan antarmuka.
+
+Instruction: Aku ingin karakter lanjut usia tetap aktif dalam keluarga.
+Response: Karakter lansia dapat memiliki minat, pekerjaan ringan, hubungan sosial, dan pengalaman yang dibagikan. Kondisi fisik dapat memengaruhi aktivitas tanpa menghapus kemandirian atau kepribadian.
+
+Instruction: Bagaimana membuat kebutuhan istirahat karakter lanjut usia berbeda?
+Response: Sesuaikan stamina dan waktu pemulihan secara individual. Hindari menganggap semua lansia memiliki kondisi yang sama; riwayat, kebiasaan, dan pilihan tetap berpengaruh.
+
+Instruction: Aku ingin keluarga punya kendaraan untuk bepergian.
+Response: Kendaraan dapat memiliki biaya pembelian, bahan bakar, perawatan, dan kapasitas penumpang. Pemilihan kendaraan memengaruhi perjalanan dan anggaran rumah tangga.
+
+Instruction: Bagaimana jika kendaraan keluarga mogok di tengah perjalanan?
+Response: Berikan pilihan aman seperti meminta bantuan, menghubungi layanan perbaikan, atau menggunakan transportasi lain. Kejadian itu dapat mengubah jadwal tanpa harus selalu menjadi krisis.
+
+Instruction: Aku ingin ada transportasi umum di lingkungan game.
+Response: Karakter dapat berjalan ke halte, menunggu, membayar tarif, dan menyesuaikan waktu perjalanan. Rute serta jadwal transportasi membuat lokasi rumah dan pekerjaan terasa terhubung.
+
+Instruction: Bagaimana membuat lingkungan sekitar rumah bisa dijelajahi?
+Response: Buat lokasi seperti taman, toko, sekolah, klinik, perpustakaan, dan tempat rekreasi. Tiap tempat memiliki jam buka, aktivitas, biaya, serta karakter yang mungkin ditemui.
+
+Instruction: Aku ingin toko memiliki stok barang yang berubah.
+Response: Stok dapat berubah karena waktu, permintaan, dan pasokan. Pemain bisa membandingkan pilihan, memesan barang, atau menunda pembelian ketika barang tidak tersedia.
+
+Instruction: Bagaimana jika anak ingin membeli sesuatu yang tidak masuk anggaran?
+Response: Orang tua dapat menjelaskan batas uang, menabung bersama anak, atau mencari alternatif lebih murah. Keputusan memberi kesempatan belajar tentang prioritas tanpa mempermalukan anak.
+
+Instruction: Aku ingin anak punya uang saku.
+Response: Orang tua dapat menentukan jumlah dan jadwal uang saku. Anak bisa menabung, membeli barang kecil, atau belajar merencanakan pengeluaran sesuai usia.
+
+Instruction: Bagaimana mensimulasikan tabungan pribadi anak?
+Response: Sediakan tujuan sederhana seperti membeli buku atau mainan. Saldo bertambah dari uang saku atau hadiah, lalu berkurang saat anak memilih membeli sesuatu.
+
+Instruction: Aku ingin ada kegiatan sukarela keluarga di lingkungan.
+Response: Keluarga dapat ikut membersihkan taman, membantu acara warga, atau mengumpulkan barang layak pakai. Kegiatan memberi pengalaman sosial dan rasa memiliki lingkungan.
+
+Instruction: Bagaimana jika tetangga berbeda kebiasaan dengan keluarga pemain?
+Response: Perbedaan jadwal, kebisingan, cara berkomunikasi, atau aturan lingkungan dapat memunculkan penyesuaian. Bangun interaksi berdasarkan rasa hormat, bukan stereotip.
+
+Instruction: Aku ingin karakter punya reputasi di lingkungan tempat tinggal.
+Response: Reputasi berkembang dari tindakan berulang seperti menepati janji, membantu tetangga, atau mengganggu ketenangan. Jangan membuat satu kejadian kecil menentukan penilaian semua orang.
+
+Instruction: Bagaimana jika keluarga baru pindah ke lingkungan yang belum dikenal?
+Response: Mereka dapat mengenali fasilitas, menyapa tetangga, menemukan rute, dan membangun kebiasaan baru. Rasa canggung atau penasaran dapat berbeda pada tiap anggota keluarga.
+
+Instruction: Aku ingin ada grup komunikasi warga.
+Response: Grup dapat menyampaikan pengumuman, undangan, bantuan, atau keluhan lingkungan. Karakter bisa membaca, membalas, mengabaikan, atau memilih bertemu langsung.
+
+Instruction: Bagaimana jika pesan grup warga disalahpahami?
+Response: Tampilkan konteks pesan dan kesempatan meminta penjelasan. Kesalahpahaman dapat diselesaikan lewat klarifikasi, bukan otomatis berkembang menjadi konflik besar.
+
+Instruction: Aku ingin karakter punya batas waktu penggunaan gawai.
+Response: Keluarga dapat membuat kesepakatan berdasarkan usia, kegiatan, dan kebutuhan. Sistem sebaiknya menyediakan dialog dan penyesuaian, bukan hanya mematikan perangkat secara tiba-tiba.
+
+Instruction: Bagaimana jika orang tua terlalu sering bermain ponsel saat bersama anak?
+Response: Anak dapat mencoba menarik perhatian atau mengungkapkan rasa kecewa. Orang tua bisa menyadari kebiasaan itu dan memilih waktu bebas gawai untuk berinteraksi.
+
+Instruction: Aku ingin karakter bisa mengambil foto momen keluarga.
+Response: Foto dapat disimpan sebagai kenangan, dipajang, atau dibagikan dengan izin. Karakter bisa punya preferensi tentang difoto dan mengingat peristiwa yang terekam.
+
+Instruction: Bagaimana jika foto keluarga lama mengingatkan karakter pada masa lalu?
+Response: Objek foto dapat memicu ingatan dan percakapan sesuai siapa yang ada di foto serta pengalaman karakter. Reaksi bisa hangat, sedih, atau netral.
+
+Instruction: Aku ingin ada album perkembangan anak.
+Response: Album dapat mengumpulkan momen seperti hari pertama sekolah, karya seni, dan pencapaian. Pemain bisa melihat perubahan anak dari waktu ke waktu.
+
+Instruction: Bagaimana membuat karakter mengatur waktu tanpa pemain mengendalikan setiap menit?
+Response: Gunakan prioritas dan jadwal fleksibel yang mempertimbangkan kebutuhan, tujuan, jarak, serta aktivitas yang sedang berlangsung. Pemain dapat memberi arahan umum dan mengoreksi keputusan penting.
+
+Instruction: Aku ingin karakter punya kebiasaan buruk yang bisa berubah.
+Response: Kebiasaan seperti menunda pekerjaan atau tidur terlalu larut dapat terbentuk dari pola berulang. Perubahan membutuhkan motivasi, dukungan, dan konsistensi, bukan tombol instan.
+
+Instruction: Bagaimana jika karakter sering terlambat karena terlalu banyak aktivitas?
+Response: Karakter dapat belajar memperkirakan waktu, mengurangi kegiatan, atau menyiapkan barang lebih awal. Pemain perlu melihat penyebab keterlambatan agar bisa memperbaiki jadwal.
+
+Instruction: Aku ingin ada sistem prioritas ketika beberapa hal terjadi bersamaan.
+Response: Nilai urgensi, keselamatan, tenggat, dan dampak pada anggota keluarga. Tindakan berisiko atau kebutuhan mendesak didahulukan daripada kegiatan santai.
+
+Instruction: Bagaimana jika alarm kebakaran berbunyi saat keluarga sedang tidur?
+Response: Bangunkan penghuni, tampilkan sumber peringatan, dan arahkan mereka ke jalur evakuasi aman. Keselamatan harus menjadi prioritas, dengan prosedur yang jelas dan mudah dipahami pemain.
+
+Instruction: Aku ingin simulasi keamanan rumah tanpa membuat game terlalu menakutkan.
+Response: Gunakan risiko sehari-hari seperti pintu yang lupa dikunci, lantai licin, atau benda panas yang tidak diawasi. Berikan pencegahan dan konsekuensi yang proporsional.
+
+Instruction: Bagaimana jika anak meninggalkan mainan di tangga?
+Response: Karakter yang melihatnya dapat memindahkan mainan untuk mengurangi risiko tersandung. Jika tidak ada yang melihat, sistem bisa memberi petunjuk visual agar pemain dapat merapikannya.
+
+Instruction: Aku ingin ada sistem tetangga yang saling menjaga rumah saat liburan.
+Response: Karakter dapat meminta tetangga tepercaya menyiram tanaman, memberi makan hewan, atau mengambil paket. Hubungan dan kesepakatan menentukan apakah bantuan tersedia.
+
+Instruction: Bagaimana jika keluarga lupa membatalkan langganan bulanan?
+Response: Tagihan berulang dapat muncul pada tanggal tertentu. Pemain bisa meninjau layanan, membatalkan, atau mempertahankannya jika masih berguna.
+
+Instruction: Aku ingin tagihan rumah berubah sesuai pemakaian.
+Response: Penggunaan listrik, air, dan layanan lain dapat memengaruhi tagihan. Berikan ringkasan yang mudah dibaca serta cara mengurangi pemakaian tanpa mengorbankan kebutuhan dasar.
+
+Instruction: Bagaimana jika listrik padam pada malam hari?
+Response: Aktivitas yang bergantung pada listrik dapat berhenti, sementara karakter mencari penerangan aman atau melakukan kegiatan lain. Pemain dapat memeriksa informasi gangguan dan menunggu atau meminta bantuan.
+
+Instruction: Aku ingin rumah bisa memakai panel surya.
+Response: Pemain dapat memasang panel dengan biaya awal dan penghematan jangka panjang. Hasilnya dipengaruhi cuaca, kapasitas, dan pemakaian listrik keluarga.
+
+Instruction: Bagaimana jika air bersih terganggu?
+Response: Tampilkan pemberitahuan dan pilihan menghemat persediaan, membeli air, atau mencari sumber bantuan yang aman. Aktivitas rumah tangga dapat disesuaikan sampai layanan pulih.
+
+Instruction: Aku ingin keluarga mendaur ulang sampah.
+Response: Sediakan kategori sampah yang mudah dipahami dan kebiasaan memilah. Karakter dapat belajar dari contoh, sementara manfaat lingkungan muncul bertahap.
+
+Instruction: Bagaimana membuat kebersihan rumah memengaruhi suasana hati tanpa berlebihan?
+Response: Kondisi rumah dapat memberi pengaruh kecil pada kenyamanan, terutama jika kekacauan menghambat aktivitas. Berikan variasi toleransi tiap karakter dan hindari penalti besar untuk sedikit berantakan.
+
+Instruction: Aku ingin karakter bisa mengundang teknisi untuk memperbaiki rumah.
+Response: Pemain dapat memilih jenis layanan, melihat perkiraan biaya, dan menentukan waktu kunjungan. Teknisi datang sesuai jadwal dan menyelesaikan pekerjaan berdasarkan keterampilan.
+
+Instruction: Bagaimana jika teknisi membatalkan janji?
+Response: Karakter dapat menjadwalkan ulang, mencari penyedia lain, atau melakukan perbaikan sederhana jika aman. Riwayat layanan dapat membantu pemain memilih penyedia tepercaya.
+
+Instruction: Aku ingin ada pekerjaan paruh waktu untuk remaja.
+Response: Pilihan kerja harus sesuai usia dan aturan dunia game, dengan jam terbatas serta tidak mengganggu sekolah, istirahat, atau keselamatan. Penghasilan dapat digunakan untuk tujuan pribadi.
+
+Instruction: Bagaimana jika remaja ingin lebih mandiri dari orang tua?
+Response: Ia dapat meminta tanggung jawab lebih besar, mengatur jadwal, atau menyampaikan pendapat. Orang tua bisa memberi ruang sambil menjaga batas yang sesuai usia dan keselamatan.
+
+Instruction: Aku ingin keluarga bisa mengadakan rapat rumah tangga.
+Response: Rapat dapat membahas jadwal, anggaran, pekerjaan rumah, atau rencana bersama. Setiap anggota yang sesuai usia bisa menyampaikan kebutuhan dan usul.
+
+Instruction: Bagaimana agar rapat keluarga tidak terasa seperti menu manajemen?
+Response: Mulai dari kebutuhan atau kejadian yang benar-benar muncul. Biarkan percakapan singkat, dengan pilihan pemain hanya saat ada keputusan yang perlu dibuat.
+
+Instruction: Aku ingin karakter punya tradisi yang mereka ciptakan sendiri.
+Response: Tradisi dapat muncul dari kegiatan berulang yang disukai keluarga, seperti malam permainan atau sarapan khusus. Pemain dapat mempertahankan atau mengubahnya seiring perubahan hidup.
+
+Instruction: Bagaimana jika anggota keluarga tidak menyukai tradisi yang lain sukai?
+Response: Karakter dapat menyampaikan keberatan dan mencari bentuk kegiatan yang lebih inklusif. Tradisi sebaiknya menjadi pilihan bersama, bukan kewajiban yang mengabaikan perasaan seseorang.
+
+Instruction: Aku ingin keluarga punya konflik kecil tentang suhu AC.
+Response: Setiap karakter dapat memiliki preferensi suhu dan toleransi berbeda. Mereka bisa mengubah pengaturan, memakai pakaian berbeda, membuka jendela jika sesuai, atau berkompromi.
+
+Instruction: Bagaimana membuat suara rumah memengaruhi aktivitas?
+Response: Kebisingan dari televisi, musik, pekerjaan, atau tetangga dapat mengganggu tidur dan konsentrasi. Karakter dapat meminta volume diturunkan atau pindah ke ruang lain.
+
+Instruction: Aku ingin karakter bisa mendengarkan musik bersama.
+Response: Mereka dapat memilih musik, menari, bernyanyi, atau sekadar mendengarkan. Preferensi yang berbeda dapat memicu percakapan dan kompromi.
+
+Instruction: Bagaimana jika anak ingin belajar alat musik tetapi tetangga terganggu?
+Response: Atur waktu latihan, volume, atau ruang yang lebih sesuai. Tetangga dapat menyampaikan keluhan dengan wajar dan keluarga mencari solusi.
+
+Instruction: Aku ingin rumah punya ruang kerja bagi orang tua.
+Response: Ruang kerja dapat meningkatkan fokus jika tenang dan tertata, tetapi juga membutuhkan batas agar pekerjaan tidak mengambil seluruh waktu keluarga. Karakter lain perlu menghormati jadwal kerja.
+
+Instruction: Bagaimana jika anak masuk ke ruang kerja saat orang tua sedang rapat?
+Response: Anak dapat mengetuk atau memanggil, dan orang tua dapat memberi tanda kapan bisa diganggu kecuali keadaan mendesak. Sistem perlu membedakan kebutuhan penting dari interupsi biasa.
+
+Instruction: Aku ingin orang tua bisa bekerja dari rumah.
+Response: Aktivitas kerja dapat berlangsung di rumah dengan tenggat, rapat, dan kebutuhan fokus. Gangguan rumah tangga memberi tantangan untuk mengatur waktu dan ruang.
+
+Instruction: Bagaimana jika internet rumah mati saat orang tua bekerja?
+Response: Karakter dapat mencoba langkah pemeriksaan sederhana, menggunakan koneksi alternatif, atau menghubungi penyedia layanan. Pekerjaan yang tertunda dapat memengaruhi jadwal, tetapi ada pilihan pemulihan.
+
+Instruction: Aku ingin karakter punya acara komunitas rutin.
+Response: Pasar warga, olahraga bersama, pertunjukan sekolah, atau pertemuan lingkungan dapat muncul di kalender. Kehadiran memberi kesempatan membangun relasi dan menemukan aktivitas baru.
+
+Instruction: Bagaimana jika keluarga tidak punya waktu menghadiri acara sekolah anak?
+Response: Orang tua dapat menjelaskan, meminta kerabat hadir, atau mengatur waktu lain untuk mendengar cerita anak. Anak bisa kecewa, tetapi perhatian setelah acara tetap berarti.
+
+Instruction: Aku ingin anak punya guru yang mengenal kepribadiannya.
+Response: Guru dapat mengamati minat, cara belajar, dan interaksi anak. Informasi dari sekolah dapat membantu orang tua mendukung anak tanpa memberi label tetap.
+
+Instruction: Bagaimana jika anak kesulitan dalam pelajaran tertentu?
+Response: Tampilkan bidang yang menantang dan pilihan dukungan seperti latihan, bantuan guru, kelompok belajar, atau istirahat. Kemajuan bergantung pada waktu dan metode yang cocok.
+
+Instruction: Aku ingin anak bisa punya hari libur sekolah yang berbeda dari hari biasa.
+Response: Hari libur memberi ruang untuk tidur lebih lama, bermain, berkunjung, atau kegiatan keluarga. Rutinitas dapat lebih longgar tanpa menghilangkan kebutuhan dasar.
+
+Instruction: Bagaimana jika orang tua punya jadwal libur yang tidak sama?
+Response: Mereka dapat merencanakan waktu bersama ketika jadwal bertemu atau mengatur kegiatan terpisah. Kalender membantu menghindari asumsi bahwa semua anggota selalu tersedia.
+
+Instruction: Aku ingin keluarga bisa merawat anggota yang sedang pemulihan setelah cedera ringan.
+Response: Aktivitas dapat disesuaikan dengan kemampuan sementara, dan anggota lain menawarkan bantuan yang sesuai. Pemulihan berlangsung bertahap tanpa membuat karakter kehilangan seluruh kendali.
+
+Instruction: Bagaimana jika karakter merasa kewalahan dengan tanggung jawab keluarga?
+Response: Tampilkan tanda kelelahan dan pilihan meminta bantuan, mengurangi kegiatan, atau membicarakan pembagian tugas. Sistem sebaiknya mendorong dukungan, bukan menyalahkan karakter.
+
+Instruction: Aku ingin pasangan bisa menyepakati waktu kencan tanpa anak.
+Response: Mereka dapat merencanakan pengasuhan sementara, memilih kegiatan sesuai anggaran, dan mengatur jadwal. Waktu berdua dapat memperkuat hubungan tanpa mengurangi kasih sayang pada anak.
+
+Instruction: Bagaimana jika rencana kencan terganggu karena pengasuh batal datang?
+Response: Pasangan dapat mencari pengganti tepercaya, mengubah kegiatan menjadi di rumah, atau menjadwalkan ulang. Respons masing-masing dipengaruhi harapan dan cara menghadapi kekecewaan.
+
+Instruction: Aku ingin karakter merayakan pencapaian karier pasangan.
+Response: Mereka dapat memberi ucapan, menyiapkan makan bersama, atau mendukung langkah berikutnya. Reaksi mempertimbangkan kedekatan dan apakah pencapaian itu penting bagi karakter.
+
+Instruction: Bagaimana jika salah satu pasangan merasa tertinggal dalam karier?
+Response: Karakter dapat membicarakan perasaan, meninjau tujuan pribadi, dan mencari dukungan. Pasangan dapat mendengarkan tanpa menjadikan keberhasilan sebagai perlombaan.
+
+Instruction: Aku ingin keluarga menyimpan dokumen penting di rumah.
+Response: Buat tempat penyimpanan untuk dokumen sekolah, tagihan, identitas fiktif, dan catatan rumah. Pemain dapat mengatur kategori dan mengingat lokasi ketika diperlukan.
+
+Instruction: Bagaimana jika dokumen penting hilang sebelum janji temu?
+Response: Karakter dapat mencari berdasarkan lokasi terakhir, memeriksa tempat penyimpanan, atau menjadwalkan ulang jika perlu. Kejadian ini memberi tantangan kecil dan mendorong kebiasaan merapikan.
+
+Instruction: Aku ingin karakter punya preferensi terhadap kebisingan dan keramaian.
+Response: Tingkat toleransi dapat berbeda dan memengaruhi pilihan lokasi, kegiatan sosial, atau kebutuhan istirahat. Karakter dapat beradaptasi, tetapi tetap punya batas pribadi.
+
+Instruction: Bagaimana jika anggota keluarga punya kebutuhan makanan khusus?
+Response: Sistem dapat mencatat pantangan atau preferensi yang dipilih pemain dan menyaring menu yang sesuai. Informasi itu perlu dihormati saat belanja, memasak, dan makan bersama.
+
+Instruction: Aku ingin karakter bisa mengatur dekorasi rumah bersama.
+Response: Anggota keluarga dapat mengusulkan warna, furnitur, atau benda yang disukai. Pemain bisa menimbang anggaran dan preferensi penghuni agar ruang terasa dimiliki bersama.
+
+Instruction: Bagaimana jika anak membuat kekacauan saat proyek kerajinan?
+Response: Bahan dapat tersebar dan perlu dibersihkan setelah kegiatan. Orang tua bisa membantu mengatur tempat kerja dan mengajari anak merapikan tanpa mematikan kreativitasnya.
+
+Instruction: Aku ingin ada proyek keluarga seperti membuat rak atau mengecat kamar.
+Response: Proyek dapat dibagi menjadi tahap perencanaan, pembelian bahan, pengerjaan, dan perapian. Keterampilan, waktu, dan kerja sama menentukan hasil.
+
+Instruction: Bagaimana jika proyek rumah tangga gagal di tengah jalan?
+Response: Pemain dapat menghentikan sementara, mencari bantuan, membeli bahan tambahan, atau memilih solusi yang lebih sederhana. Kegagalan menjadi bagian proses, bukan akhir permainan.
+
+Instruction: Aku ingin karakter punya tujuan jangka panjang yang bisa berubah.
+Response: Tujuan dapat ditinjau ulang setelah peristiwa penting, perubahan minat, atau kondisi keluarga. Sistem menyimpan alasan perubahan agar perkembangan karakter terasa masuk akal.
+
+Instruction: Bagaimana membuat keputusan pemain memengaruhi generasi berikutnya?
+Response: Pengalaman dan kebiasaan keluarga dapat menjadi pengaruh, bukan aturan mutlak. Anak yang tumbuh dewasa bisa mempertahankan, mengubah, atau menolak nilai yang dipelajarinya.
+
+Instruction: Aku ingin dunia game tetap berjalan ketika pemain menutup permainan.
+Response: Simpan waktu simulasi, kebutuhan, jadwal, dan kejadian penting secara konsisten. Saat permainan dibuka lagi, tampilkan ringkasan perubahan dan beri pemain kesempatan meninjau keputusan penting.
+
+Instruction: Bagaimana mencegah simulasi offline membuat keluarga mengalami terlalu banyak masalah?
+Response: Gunakan batas perkembangan waktu, prioritas keselamatan, dan simulasi ringkas untuk aktivitas yang tidak terlihat. Jangan menghukum pemain dengan rangkaian kejadian buruk saat mereka tidak sedang bermain.
+
+Instruction: Aku ingin pemain bisa melihat alasan karakter melakukan suatu tindakan.
+Response: Sediakan petunjuk singkat seperti lapar, ingin menyelesaikan tugas, atau sedang mencari interaksi. Penjelasan membantu pemain memahami keputusan tanpa membocorkan seluruh logika internal.
+
+Instruction: Bagaimana jika dua karakter menginginkan benda yang sama pada waktu bersamaan?
+Response: Mereka dapat bergiliran, berbagi jika memungkinkan, mencari alternatif, atau bernegosiasi. Hubungan, urgensi, dan kebiasaan memengaruhi cara mereka menyelesaikan situasi.
+
+Instruction: Aku ingin karakter punya kemampuan meminta maaf dengan cara berbeda.
+Response: Respons setelah konflik dapat berupa pengakuan kesalahan, memperbaiki kerusakan, memberi waktu, atau menunjukkan perubahan perilaku. Pilihan yang tulus lebih bermakna daripada satu ucapan otomatis.
+
+Instruction: Bagaimana membuat karakter tidak langsung melupakan konflik lama?
+Response: Simpan inti kejadian, perasaan yang belum selesai, dan upaya memperbaiki hubungan. Ingatan dapat memudar atau berubah seiring waktu dan pengalaman baru.
+
+Instruction: Aku ingin keluarga punya cerita yang berkembang tanpa misi utama.
+Response: Biarkan tujuan pribadi, perubahan kebutuhan, relasi, dan kejadian lingkungan saling bertemu. Pemain bebas menentukan hal yang penting bagi keluarga mereka.
+
+Instruction: Bagaimana menguji apakah karakter otonom tidak saling menghalangi?
+Response: Jalankan skenario rumah dengan beberapa karakter dan perhatikan antrean, penggunaan ruang, jalur, serta konflik tujuan. Catat tindakan yang macet dan perbaiki aturan prioritasnya.
+
+Instruction: Aku ingin ada ringkasan kehidupan keluarga setiap akhir pekan.
+Response: Tampilkan kegiatan penting, perubahan hubungan, pencapaian, pengeluaran, dan rencana yang belum selesai. Ringkasan harus singkat dan membantu pemain memahami apa yang terjadi.
+
+Instruction: Bagaimana jika pemain lebih suka mengamati daripada mengatur semua hal?
+Response: Sediakan mode pengamatan dengan kecepatan waktu yang dapat diubah dan informasi aktivitas yang mudah dibaca. Pemain tetap bisa menghentikan simulasi atau mengambil alih ketika ingin.
+
+Instruction: Aku ingin karakter punya momen spontan yang lucu.
+Response: Momen ringan dapat muncul dari kebiasaan, benda, salah paham kecil, atau interaksi yang tidak direncanakan. Humor sebaiknya berasal dari situasi dan kepribadian, bukan mempermalukan karakter.
+
+Instruction: Bagaimana membuat simulasi keluarga terasa hangat meski ada masalah?
+Response: Seimbangkan tantangan dengan dukungan, humor, pencapaian kecil, dan kesempatan memperbaiki keadaan. Kehangatan muncul dari tindakan saling peduli yang konsisten.
+
+Instruction: Aku ingin pemain dapat mengatur seberapa mandiri karakter lain.
+Response: Berikan tingkat otonomi yang bisa disesuaikan, dari mengikuti arahan hingga mengambil inisiatif lebih sering. Tetap sediakan batas untuk tindakan penting dan keselamatan.
+
+Instruction: Bagaimana jika karakter melakukan tindakan yang tidak disukai pemain?
+Response: Tampilkan alasan dan dampaknya, lalu beri pilihan untuk mengubah prioritas atau aturan. Karakter perlu terasa punya kehendak, tetapi pemain tetap memiliki kendali yang jelas.
+
+Instruction: Aku ingin rumah tangga punya sistem memori bersama dan memori pribadi.
+Response: Memori pribadi menyimpan pengalaman yang dialami karakter, sedangkan memori keluarga menyimpan peristiwa yang dialami bersama. Keduanya dapat memengaruhi percakapan dan keputusan berikutnya.
+
+Instruction: Bagaimana membuat karakter mengingat siapa yang sering membantunya?
+Response: Catat bantuan yang bermakna dan konteksnya, bukan setiap tindakan kecil. Ingatan itu dapat meningkatkan kepercayaan atau mendorong karakter menawarkan bantuan balik.
+
+Instruction: Aku ingin game mendukung keluarga dengan dua ayah atau dua ibu juga.
+Response: Gunakan peran pengasuhan yang fleksibel dan hubungan yang ditentukan pemain. Sistem keluarga tidak perlu mengunci tugas atau kasih sayang berdasarkan gender.
+
+Instruction: Bagaimana jika keluarga tinggal bersama kerabat selain orang tua dan anak?
+Response: Tambahkan penghuni dengan kebutuhan, jadwal, ruang pribadi, dan hubungan masing-masing. Pembagian biaya serta tugas dapat dinegosiasikan sesuai kesepakatan rumah.
+
+Instruction: Aku ingin karakter bisa punya teman sekamar sebelum menikah atau punya anak.
+Response: Teman sekamar dapat berbagi biaya, ruang, dan pekerjaan rumah dengan batas serta kebiasaan masing-masing. Hubungan bisa berkembang menjadi persahabatan atau tetap sebatas rekan tinggal.
+
+Instruction: Bagaimana jika salah satu anggota keluarga ingin pindah keluar saat dewasa?
+Response: Karakter dapat mempertimbangkan pekerjaan, pendidikan, biaya, dan hubungan. Keluarga bisa mendukung, merasa kehilangan, atau membantu persiapan tanpa memaksa keputusan.
+
+Instruction: Aku ingin pemain bisa melihat perubahan hubungan keluarga dalam jangka panjang.
+Response: Tampilkan tren kedekatan, kepercayaan, dan frekuensi interaksi dengan penjelasan peristiwa penting. Hindari satu angka tunggal yang merangkum hubungan secara terlalu sederhana.
