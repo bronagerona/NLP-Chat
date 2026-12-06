@@ -2,16 +2,6 @@ name: Belajar Dialog Joni
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "data/dialog_alami_joni_216.txt"
-      - "data/dialog_alami_joni_500.txt"
-      - "data/dialog_keluarga_alami_joni_batch6.txt"
-      - "scripts/belajar_dialog.py"
-      - "scripts/tes_chat_joni.py"
-      - "scripts/tes_format_percakapan.py"
-      - "src/dialog_retriever.py"
-      - ".github/workflows/belajar-dialog.yml"
 
 permissions:
   contents: write
