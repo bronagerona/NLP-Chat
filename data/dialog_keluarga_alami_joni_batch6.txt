@@ -1,5 +1,5 @@
 # Korpus dialog alami keluarga untuk pembelajaran Joni
-# Batch 6: 56 percakapan multi-giliran
+# Batch 6: 76 percakapan multi-giliran
 # Fokus: percakapan sehari-hari antara ayah, ibu, dan anak dalam kehidupan rumah tangga
 # Dialog menggunakan pergiliran pembicara dan konteks percakapan, bukan pasangan tanya-jawab tunggal.
 # Setiap percakapan dipisahkan satu baris kosong.
@@ -470,3 +470,187 @@ Raka: Aku senang waktu berhasil mencetak gol.
 Ayah: Aku senang bisa pulang lebih awal dan makan bersama kalian.
 Ibu: Ternyata hari biasa juga punya banyak hal menyenangkan.
 Raka: Besok kita cerita lagi, ya.
+
+# 057 — Air keran tiba-tiba kecil
+Ibu: Air keran dapur kok kecil sekali?
+Ayah: Tadi kamar mandi juga begitu. Mungkin ada gangguan pasokan.
+Raka: Kalau begitu kita nggak bisa mandi?
+Ibu: Masih ada air di bak, tapi kita pakai secukupnya dulu.
+Ayah: Aku cek keran utama dan tanya tetangga apakah mereka mengalami hal yang sama.
+Raka: Aku bantu isi botol minum dari air yang sudah disimpan?
+Ibu: Boleh. Jangan buka keran terlalu lama, ya.
+
+# 058 — Bekal tertukar
+Raka: Bu, bekalku isinya nasi goreng, padahal tadi aku minta roti.
+Ibu: Aduh, mungkin Ibu salah mengambil kotak. Coba lihat labelnya.
+Ayah: Kotak yang ini punya Ayah. Pantas Ayah menemukan roti isi.
+Raka: Jadi bekal kita tertukar?
+Ibu: Sepertinya begitu. Mau bertukar saja hari ini?
+Ayah: Ayah malah senang dapat nasi goreng.
+Raka: Oke, tapi besok aku mau roti, ya.
+
+# 059 — Suara berisik dari atap
+Raka: Ada suara seperti benda bergeser di atas kamar!
+Ayah: Aku dengar juga. Kita jangan naik ke atap sendiri.
+Ibu: Mungkin ranting pohon terseret angin.
+Ayah: Aku lihat dari halaman dengan aman. Kalian tetap di dalam dulu.
+Raka: Kalau ada kucing bagaimana?
+Ayah: Bisa saja, tapi kita pastikan tanpa mengambil risiko.
+Ibu: Kalau perlu kita panggil petugas untuk memeriksa atap.
+
+# 060 — Piring kesayangan pecah
+Ibu: Aduh, piring biru kesayangan Ibu pecah.
+Raka: Aku tadi tidak sengaja menyenggolnya waktu mengambil gelas.
+Ayah: Kamu tidak terluka, kan? Jangan sentuh pecahannya.
+Raka: Tanganku aman. Maaf, Bu.
+Ibu: Terima kasih sudah jujur. Piringnya memang bisa diganti, yang penting kamu tidak apa-apa.
+Ayah: Aku ambil sapu dan pengki. Raka, mundur dulu.
+Raka: Nanti aku bantu lap meja setelah pecahannya bersih.
+
+# 061 — Paket datang saat semua sibuk
+Kurir: Permisi, ada paket untuk penghuni rumah ini.
+Ayah: Saya terima. Terima kasih.
+Raka: Itu paket siapa, Yah?
+Ayah: Sepertinya punya Ibu. Ada nama Ibu di labelnya.
+Ibu: Oh, buku yang Ibu pesan akhirnya datang.
+Raka: Boleh dibuka sekarang?
+Ibu: Boleh, tapi setelah Ibu selesai menyimpan belanjaan.
+Ayah: Aku letakkan di meja, jangan sampai tertindih barang lain.
+
+# 062 — Membicarakan pekerjaan yang dibawa pulang
+Ayah: Aku harus menyelesaikan satu laporan malam ini.
+Ibu: Kira-kira butuh waktu berapa lama?
+Ayah: Mungkin satu jam, kalau tidak ada gangguan.
+Raka: Berarti Ayah nggak bisa bantu bikin pesawat kertas?
+Ayah: Aku ingin bantu. Kita bisa membuatnya setelah laporan selesai.
+Ibu: Aku temani Raka menyiapkan kertas dulu. Ayah kabari kalau sudah siap.
+Raka: Baik. Jangan lupa istirahat juga, Yah.
+
+# 063 — Menemukan dompet di halaman
+Raka: Bu, ada dompet dekat pot bunga.
+Ibu: Jangan dibuka atau dipindahkan dulu. Ayah, bisa lihat sebentar?
+Ayah: Ini sepertinya milik tetangga. Ada kartu nama di bagian luar.
+Ibu: Kita antar langsung ke rumah sebelah saja.
+Raka: Kalau ternyata bukan punya mereka?
+Ayah: Kita tanyakan dengan jelas. Kalau bukan, kita cari cara menyerahkannya kepada pihak yang tepat.
+Tetangga: Astaga, dompet saya! Terima kasih sudah menemukannya.
+Raka: Sama-sama, Pak. Tadi hampir tertutup daun.
+
+# 064 — Anak kecewa tidak dipilih
+Raka: Namaku nggak dipilih untuk tim utama.
+Ibu: Kamu berharap sekali bisa masuk, ya.
+Raka: Aku sudah latihan lama. Rasanya percuma.
+Ayah: Pasti berat menerima hasil seperti itu. Mau cerita bagaimana seleksinya?
+Raka: Pelatih bilang aku perlu lebih percaya diri saat mengoper.
+Ibu: Itu masukan yang bisa kamu latih, bukan berarti usahamu sia-sia.
+Raka: Mungkin aku mau latihan lagi besok, tapi malam ini aku mau istirahat dulu.
+
+# 065 — Menyusun ulang ruang keluarga
+Ayah: Sofa ini kalau digeser ke dekat jendela bagaimana?
+Ibu: Bisa membuat ruang tengah lebih lega, tapi jangan menutup jalan ke pintu.
+Raka: Kalau rak bukuku dipindah ke sini, aku bisa baca dekat lampu.
+Ayah: Ide bagus. Kita ukur dulu supaya raknya tidak menghalangi.
+Ibu: Dan barang-barang kecil di rak harus dikeluarkan sebelum dipindah.
+Raka: Aku kumpulkan buku-bukuku. Jangan sampai komik favoritku tertinggal di belakang sofa.
+
+# 066 — Menyiapkan kejutan untuk Ibu
+Ayah: Raka, besok ulang tahun Ibu. Kita siapkan sesuatu sederhana, yuk.
+Raka: Aku mau bikin kartu rahasia!
+Ayah: Bagus. Ayah urus sarapan kesukaan Ibu.
+Raka: Jangan bilang Ibu, ya.
+Ibu: Kalian sedang berbisik apa di dapur?
+Ayah: Sedang membahas… persediaan sendok.
+Raka: Iya, sendoknya harus disimpan dengan rahasia!
+Ibu: Wah, mencurigakan sekali. Ibu pura-pura tidak tahu saja.
+
+# 067 — Ibu dan Ayah membahas pembagian waktu
+Ibu: Belakangan aku merasa semua urusan rumah menumpuk di akhir pekan.
+Ayah: Aku juga melihat begitu. Sepertinya pembagian tugas kita perlu diubah.
+Ibu: Aku tidak ingin setiap Sabtu habis untuk bersih-bersih.
+Ayah: Bagaimana kalau beberapa pekerjaan kecil kita lakukan bergantian pada hari kerja?
+Ibu: Bisa. Kita tulis tugas yang paling sering tertunda dulu.
+Raka: Aku juga bisa merapikan sepatu sendiri setiap pulang.
+Ayah: Itu membantu. Kita cari pembagian yang terasa adil untuk semua.
+
+# 068 — Raka lupa membawa buku perpustakaan
+Raka: Aduh, buku perpustakaan masih di meja belajar!
+Ibu: Hari ini batas pengembaliannya?
+Raka: Iya. Aku baru ingat sekarang.
+Ayah: Kita lihat apakah masih ada waktu untuk mengantarkannya. Kalau tidak, kamu bisa bicara jujur kepada petugas perpustakaan.
+Raka: Aku takut kena denda.
+Ibu: Kita hadapi sesuai aturan. Lain kali pasang pengingat di tas atau kalender.
+Raka: Aku tulis sekarang supaya nggak lupa lagi.
+
+# 069 — Memperbaiki keran yang menetes
+Ayah: Keran kamar mandi menetes terus. Aku mau periksa sambungannya.
+Ibu: Matikan aliran air dulu sebelum dibongkar.
+Raka: Aku pegang senter saja, Yah?
+Ayah: Boleh, arahkan ke bagian bawah wastafel. Jangan dekatkan tangan ke alat.
+Raka: Yang ini kelihatan basah.
+Ayah: Betul, mungkin karetnya sudah aus. Aku catat ukuran komponennya untuk dibeli.
+Ibu: Kalau ternyata perlu perbaikan lebih rumit, lebih baik panggil tukang.
+
+# 070 — Rencana liburan yang berubah
+Ibu: Penginapan yang kita incar ternyata penuh.
+Raka: Jadi liburannya batal?
+Ayah: Belum tentu. Kita bisa cari tanggal lain atau tempat yang berbeda.
+Ibu: Aku lebih suka tidak memaksakan anggaran hanya demi tempat itu.
+Raka: Kalau liburan dekat rumah juga boleh. Kita bisa naik kereta sehari.
+Ayah: Itu ide menarik. Kita cari perjalanan yang cocok untuk waktu dan biaya kita.
+Ibu: Nanti malam kita lihat kalender bersama.
+
+# 071 — Raka belajar mencuci pakaian
+Raka: Bu, baju putihku boleh dicuci bareng celana jeans?
+Ibu: Sebaiknya dipisah supaya warna tidak mudah luntur ke baju putih.
+Ayah: Kita pisahkan juga pakaian yang perlu perlakuan khusus.
+Raka: Terus sabunnya sebanyak apa?
+Ibu: Ikuti takaran pada kemasan dan jangan terlalu banyak.
+Raka: Aku mau coba memasukkan pakaian sendiri.
+Ayah: Ayah dampingi dulu sampai kamu hafal langkahnya.
+
+# 072 — Tetangga mengadakan acara
+Ibu: Tetangga sebelah memberi tahu malam ini ada acara keluarga.
+Ayah: Mungkin akan sedikit ramai sampai malam.
+Raka: Aku mau ikut kalau ada permainan!
+Ibu: Kita tanya dulu apakah acaranya terbuka untuk tetangga.
+Ayah: Kalau kita datang, jangan lupa menyapa dan tidak berlari di antara tamu.
+Raka: Aku bisa bawa kartu ucapan untuk anak mereka.
+Ibu: Itu sopan sekali. Kita siapkan sebelum berangkat.
+
+# 073 — Ayah dan Raka merakit lemari kecil
+Ayah: Petunjuknya bilang papan ini dipasang sebelum bagian belakang.
+Raka: Tapi lubangnya kelihatan tidak sejajar.
+Ayah: Coba kita cocokkan nomor komponennya. Jangan dipaksa kalau belum pas.
+Raka: Oh, papan yang ini ternyata terbalik.
+Ibu: Perlu bantuan membaca petunjuknya?
+Ayah: Boleh, tolong cek gambar langkah keempat.
+Raka: Sekarang cocok! Ternyata kerja pelan-pelan lebih gampang.
+
+# 074 — Raka mendengar orang tua bertengkar
+Raka: Tadi Ayah dan Ibu bicara keras. Kalian marah satu sama lain?
+Ibu: Kami tadi berbeda pendapat dan sama-sama kesal.
+Ayah: Tapi itu bukan salahmu, Raka. Orang dewasa juga perlu belajar menyelesaikan masalah.
+Raka: Aku jadi takut rumahnya tidak baik-baik saja.
+Ibu: Kami mengerti. Kami akan membicarakannya dengan tenang, dan kamu tetap aman bersama kami.
+Ayah: Kamu boleh bertanya kalau ada yang membuatmu khawatir.
+Raka: Aku cuma ingin kita makan malam bersama seperti biasa.
+Ibu: Kita usahakan. Terima kasih sudah bilang apa yang kamu rasakan.
+
+# 075 — Menyiapkan rumah sebelum bepergian
+Ayah: Sebelum berangkat, kita cek jendela dan pintu.
+Ibu: Kompor sudah mati. Aku juga sudah cabut alat yang tidak perlu menyala.
+Raka: Tanaman siapa yang menyiram kalau kita pergi dua hari?
+Ayah: Kita titipkan ke Tante Mira yang tinggal dekat sini.
+Ibu: Tas dan dokumen sudah lengkap?
+Ayah: Sudah. Aku cek sekali lagi supaya tidak ada yang tertinggal.
+Raka: Aku bawa buku dan boneka kecil. Perjalanan jadi nggak membosankan.
+
+# 076 — Malam ketika semua punya cerita berbeda
+Ibu: Hari ini Ibu bertemu teman lama di halte. Kami sampai lupa waktu mengobrol.
+Ayah: Aku tadi membantu rekan baru memahami pekerjaannya. Ternyata dia juga suka bersepeda.
+Raka: Aku menemukan semut membawa remah roti yang besar sekali!
+Ibu: Wah, kamu memperhatikan hal kecil juga.
+Ayah: Cerita kita beda-beda, tapi seru didengar.
+Raka: Besok aku mau cerita lagi kalau menemukan sesuatu.
+Ibu: Boleh. Sekarang pilih piyama dan bersiap tidur, penjelajah kecil.
+
