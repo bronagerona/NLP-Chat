@@ -1,5 +1,5 @@
 # Korpus percakapan bahasa Indonesia untuk pembelajaran Joni
-# Batch 2: 100 pasangan Instruction-Response
+# Batch 2: 194 pasangan Instruction-Response
 # Format mengikuti data/dialog_alami_joni_500.txt
 # Setiap pasangan dipisahkan satu baris kosong.
 # Data ini adalah bahan pembelajaran, bukan template jawaban.
