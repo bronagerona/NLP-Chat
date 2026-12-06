@@ -25,6 +25,10 @@ jobs:
         run: python scripts/tes_chat_joni.py
       - name: Tes pembacaan percakapan multi-giliran
         run: python scripts/tes_format_percakapan.py
+      - name: Tes integrasi memori ke mesin percakapan
+        run: |
+          python -m unittest discover -s tests -p 'test_chatbot_neural.py'
+          python -m unittest discover -s tests -p 'test_neural_generator.py'
       - name: Simpan hasil belajar
         run: |
           git config user.name "github-actions[bot]"
