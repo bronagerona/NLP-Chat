@@ -6,8 +6,11 @@ on:
     paths:
       - "data/dialog_alami_joni_216.txt"
       - "data/dialog_alami_joni_500.txt"
+      - "data/dialog_keluarga_alami_joni_batch6.txt"
       - "scripts/belajar_dialog.py"
       - "scripts/tes_chat_joni.py"
+      - "scripts/tes_format_percakapan.py"
+      - "src/dialog_retriever.py"
       - ".github/workflows/belajar-dialog.yml"
 
 permissions:
@@ -23,10 +26,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Bangun memori dialog
-        run: python scripts/belajar_dialog.py --input data/dialog_alami_joni_500.txt
+      - name: Bangun memori pasangan dan percakapan keluarga
+        run: >-
+          python scripts/belajar_dialog.py
+          --input data/dialog_alami_joni_500.txt
+          --conversation-input data/dialog_keluarga_alami_joni_batch6.txt
       - name: Tes simulasi chat Joni dari JSON
         run: python scripts/tes_chat_joni.py
+      - name: Tes pembacaan percakapan multi-giliran
+        run: python scripts/tes_format_percakapan.py
       - name: Simpan hasil belajar
         run: |
           git config user.name "github-actions[bot]"
@@ -35,6 +43,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan pada memori dialog."
           else
-            git commit -m "Belajar dialog Joni dari dataset"
+            git commit -m "Belajar pasangan dan percakapan keluarga Joni"
             git push
           fi
