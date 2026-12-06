@@ -81,6 +81,10 @@ class DialogRetriever:
             (item, _tokens(item.get("instruction", "")))
             for item in self.examples
         ]
+        self._idf = self._build_idf([tokens for _, tokens in self._example_docs])
+        self._avg_example_length = self._average_length(
+            [tokens for _, tokens in self._example_docs]
+        )
         self._conversation_docs = []
         for item in self.conversations:
             turns = item.get("turns", [])
@@ -89,9 +93,36 @@ class DialogRetriever:
                 [f"{turn.get('speaker', '')} {turn.get('text', '')}" for turn in turns]
             )
             self._conversation_docs.append((item, _tokens(content)))
+        self._conversation_idf = self._build_idf(
+            [tokens for _, tokens in self._conversation_docs]
+        )
+        self._avg_conversation_length = self._average_length(
+            [tokens for _, tokens in self._conversation_docs]
+        )
 
     @staticmethod
-    def _score(query_tokens: list[str], doc_tokens: list[str], idf: dict) -> float:
+    def _average_length(documents: list[list[str]]) -> float:
+        return (
+            sum(len(document) for document in documents) / len(documents)
+            if documents else 1.0
+        )
+
+    @staticmethod
+    def _build_idf(documents: list[list[str]]) -> dict:
+        total = len(documents)
+        frequency = Counter(
+            token for document in documents for token in set(document)
+        )
+        return {
+            token: math.log(1 + (total - count + 0.5) / (count + 0.5))
+            for token, count in frequency.items()
+        }
+
+    @staticmethod
+    def _score(
+        query_tokens: list[str], doc_tokens: list[str], idf: dict,
+        total_docs: int, average_length: float,
+    ) -> float:
         if not query_tokens or not doc_tokens:
             return 0.0
         query_terms = set(query_tokens)
@@ -100,13 +131,15 @@ class DialogRetriever:
         if not matched:
             return 0.0
 
-        total_docs = max(1, len(idf))
-        avg_length = max(1.0, len(doc_tokens))
+        total_docs = max(1, total_docs)
+        avg_length = max(1.0, average_length)
         k1 = 1.5
         b = 0.75
         score = 0.0
         for term in matched:
-            term_idf = idf.get(term, 1.0)
+            term_idf = idf.get(
+                term, math.log(1 + (total_docs + 0.5) / 0.5)
+            )
             tf = frequencies[term]
             denominator = tf + k1 * (1 - b + b * len(doc_tokens) / avg_length)
             score += term_idf * (tf * (k1 + 1)) / denominator
@@ -122,7 +155,10 @@ class DialogRetriever:
             return []
         scored = []
         for item, doc_tokens in self._example_docs:
-            score = self._score(query_tokens, doc_tokens, self.idf)
+            score = self._score(
+                query_tokens, doc_tokens, self._idf,
+                len(self._example_docs), self._avg_example_length,
+            )
             if score <= 0:
                 continue
             scored.append({
@@ -140,7 +176,10 @@ class DialogRetriever:
             return []
         scored = []
         for conversation, doc_tokens in self._conversation_docs:
-            score = self._score(query_tokens, doc_tokens, self.idf)
+            score = self._score(
+                query_tokens, doc_tokens, self._conversation_idf,
+                len(self._conversation_docs), self._avg_conversation_length,
+            )
             if score <= 0:
                 continue
             scored.append({
