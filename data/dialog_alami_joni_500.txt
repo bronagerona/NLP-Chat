@@ -1,5 +1,5 @@
 # Korpus percakapan alami bahasa Indonesia
-# 216 pasangan Instruction-Response untuk eksperimen pembelajaran Joni
+# 500 pasangan Instruction-Response untuk eksperimen pembelajaran Joni
 # Setiap pasangan dipisahkan satu baris kosong.
 
 Instruction: Halo, lagi apa?
