@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uji simulasi chat berbasis memori dialog Joni hasil belajar 500 pasangan."""
+"""Uji simulasi chat berbasis memori dialog Joni hasil proses belajar."""
 from __future__ import annotations
 
 import json
@@ -18,18 +18,27 @@ def main() -> int:
     retriever = DialogRetriever(memory_path)
 
     stats = data.get("stats", {})
-    if stats.get("source_pairs") != 500:
+    source_pairs = stats.get("source_pairs", 0)
+    unique_dialogs = stats.get("unique_dialogs", 0)
+    examples = data.get("examples", [])
+
+    if not isinstance(source_pairs, int) or source_pairs <= 0:
         raise SystemExit(
-            f"GAGAL: memori bukan hasil dari 500 pasangan: {stats.get('source_pairs')}"
+            f"GAGAL: jumlah pasangan sumber tidak valid: {source_pairs!r}"
+        )
+    if unique_dialogs != len(examples):
+        raise SystemExit(
+            "GAGAL: jumlah pasangan unik tidak cocok dengan indeks contoh: "
+            f"{unique_dialogs} != {len(examples)}"
         )
 
-    samples = data.get("examples", [])[:5]
+    samples = examples[:5]
     if len(samples) < 5:
         raise SystemExit("GAGAL: memori memiliki kurang dari 5 contoh.")
 
-    print("SIMULASI CHAT JONI — MEMORI 500 DIALOG")
-    print(f"Sumber: {stats['source_pairs']} pasangan")
-    print(f"Dialog unik: {stats.get('unique_dialogs')}")
+    print("SIMULASI CHAT JONI — MEMORI DIALOG")
+    print(f"Sumber: {source_pairs} pasangan")
+    print(f"Dialog unik: {unique_dialogs}")
     print()
 
     for number, sample in enumerate(samples, start=1):
@@ -48,7 +57,7 @@ def main() -> int:
     unknown = "zxqv blorpt krzzn 847261"
     if retriever.answer(unknown) is not None:
         raise SystemExit("GAGAL: Joni menjawab pertanyaan tanpa kecocokan.")
-    print("UJI PERTANYAAN TANPA KECocokan: LULUS (Joni tidak mengarang jawaban)")
+    print("UJI PERTANYAAN TANPA KECOCOKAN: LULUS (Joni tidak mengarang jawaban)")
     print("HASIL: 5/5 contoh cocok dan 1/1 pertanyaan asing ditolak.")
     return 0
 
