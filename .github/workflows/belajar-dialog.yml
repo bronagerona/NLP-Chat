@@ -7,6 +7,7 @@ on:
       - "data/dialog_alami_joni_216.txt"
       - "data/dialog_alami_joni_500.txt"
       - "scripts/belajar_dialog.py"
+      - "scripts/tes_chat_joni.py"
       - ".github/workflows/belajar-dialog.yml"
 
 permissions:
@@ -24,6 +25,8 @@ jobs:
           python-version: "3.12"
       - name: Bangun memori dialog
         run: python scripts/belajar_dialog.py --input data/dialog_alami_joni_500.txt
+      - name: Tes simulasi chat Joni dari JSON
+        run: python scripts/tes_chat_joni.py
       - name: Simpan hasil belajar
         run: |
           git config user.name "github-actions[bot]"
