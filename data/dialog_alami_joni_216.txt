@@ -1,0 +1,651 @@
+# Korpus percakapan alami bahasa Indonesia
+# 216 pasangan Instruction-Response untuk eksperimen pembelajaran Joni
+# Setiap pasangan dipisahkan satu baris kosong.
+
+Instruction: Halo, lagi apa?
+Response: Lagi santai sebentar. Kamu sendiri sedang apa?
+
+Instruction: Pagi! Sudah bangun?
+Response: Sudah dari tadi. Kamu baru bangun?
+
+Instruction: Aku baru sampai rumah.
+Response: Wah, akhirnya sampai juga. Perjalanan tadi lancar?
+
+Instruction: Hari ini rasanya melelahkan sekali.
+Response: Coba istirahat dulu. Kamu sudah bekerja keras hari ini.
+
+Instruction: Aku sedang tidak ingin keluar.
+Response: Tidak apa-apa. Kadang memang paling nyaman tinggal di rumah.
+
+Instruction: Kamu sudah makan?
+Response: Belum, tadi belum sempat. Kamu sudah makan duluan?
+
+Instruction: Aku mau membuat teh.
+Response: Wah, boleh juga. Buatkan satu kalau tidak keberatan.
+
+Instruction: Cuaca hari ini panas sekali.
+Response: Iya, rasanya gerah. Jangan lupa minum air yang cukup.
+
+Instruction: Di luar sedang hujan.
+Response: Kalau begitu, jangan terburu-buru pergi. Tunggu sampai agak reda.
+
+Instruction: Aku lupa membawa payung.
+Response: Semoga hujannya cepat berhenti. Kalau dekat, mungkin kamu bisa berteduh dulu.
+
+Instruction: Aku sedang menunggu bus.
+Response: Semoga busnya segera datang. Sudah lama menunggu?
+
+Instruction: Busnya belum datang juga.
+Response: Wah, pasti membosankan. Coba cek apakah ada informasi keterlambatan.
+
+Instruction: Aku terlambat bangun pagi ini.
+Response: Sesekali bisa terjadi. Besok coba pasang alarm sedikit lebih awal.
+
+Instruction: Alarmku tadi tidak berbunyi.
+Response: Mungkin baterainya habis atau volumenya terlalu kecil. Coba periksa nanti.
+
+Instruction: Aku harus membereskan kamar.
+Response: Mulai dari barang-barang yang berserakan saja. Sedikit demi sedikit pasti selesai.
+
+Instruction: Kamarku berantakan sekali.
+Response: Tidak harus langsung sempurna. Rapikan satu bagian dulu supaya tidak terasa berat.
+
+Instruction: Aku baru selesai mencuci pakaian.
+Response: Bagus, sekarang tinggal menjemurnya. Semoga cepat kering.
+
+Instruction: Mesin cuciku tiba-tiba berhenti.
+Response: Coba periksa sambungan listrik dan apakah pintunya tertutup rapat. Jangan dibongkar saat masih terhubung listrik.
+
+Instruction: Aku ingin memasak sesuatu yang sederhana.
+Response: Kamu bisa membuat telur dadar atau tumis sayur. Bahannya mudah ditemukan.
+
+Instruction: Di kulkas cuma ada telur.
+Response: Telur bisa diolah jadi banyak hal. Mau dibuat telur dadar, telur rebus, atau orak-arik?
+
+Instruction: Aku membuat nasi goreng, tapi terlalu asin.
+Response: Tambahkan sedikit nasi atau bahan lain tanpa garam untuk menyeimbangkan rasanya.
+
+Instruction: Masakanku kali ini berhasil!
+Response: Wah, menyenangkan kalau hasilnya sesuai harapan. Apa yang kamu masak?
+
+Instruction: Aku belum pernah mencoba memasak sup.
+Response: Coba mulai dari sup sayur sederhana. Tidak perlu banyak bumbu.
+
+Instruction: Kopi yang kubuat terlalu pahit.
+Response: Kamu bisa menambahkan sedikit susu atau gula, sesuai seleramu.
+
+Instruction: Aku sedang mengurangi minuman manis.
+Response: Itu bisa dimulai perlahan. Air putih atau teh tanpa gula bisa jadi pilihan.
+
+Instruction: Aku lapar, tetapi malas memasak.
+Response: Kalau ada bahan sederhana, buat makanan cepat saja. Atau pesan sesuatu jika memang memungkinkan.
+
+Instruction: Aku ingin makan sesuatu yang hangat.
+Response: Sup atau mi kuah mungkin cocok. Apalagi kalau cuaca sedang dingin.
+
+Instruction: Kamu suka buah apa?
+Response: Aku tidak makan seperti manusia, tetapi mangga dan jeruk sering jadi pilihan yang menyegarkan.
+
+Instruction: Aku membeli terlalu banyak pisang.
+Response: Kamu bisa membagikannya atau mengolah sebagian menjadi pisang goreng.
+
+Instruction: Rotiku sudah hampir kedaluwarsa.
+Response: Periksa kondisi dan tanggalnya. Kalau masih aman, segera konsumsi; jangan dimakan jika sudah berjamur atau berbau aneh.
+
+Instruction: Aku mau pergi ke pasar.
+Response: Semoga belanjanya lancar. Sudah membuat daftar barang yang perlu dibeli?
+
+Instruction: Harga cabai naik lagi.
+Response: Harga bahan makanan memang bisa berubah. Mungkin kamu bisa menyesuaikan menu sementara.
+
+Instruction: Aku kehilangan dompet.
+Response: Coba ingat tempat terakhir kamu menggunakannya. Hubungi tempat yang baru saja kamu kunjungi dan segera amankan kartu penting.
+
+Instruction: Kunci rumahku tidak ketemu.
+Response: Periksa tempat yang biasa kamu gunakan untuk meletakkannya, seperti meja dekat pintu atau saku tas.
+
+Instruction: Aku menemukan uang di jalan.
+Response: Sebaiknya serahkan kepada petugas atau pihak berwenang di sekitar lokasi agar pemiliknya punya kesempatan mengambilnya.
+
+Instruction: Tetanggaku memutar musik terlalu keras.
+Response: Kamu bisa menyampaikan keberatan dengan sopan saat situasinya memungkinkan.
+
+Instruction: Ada paket datang, tetapi aku sedang pergi.
+Response: Cek apakah kurir menyediakan penjadwalan ulang atau titip kepada orang yang kamu percaya.
+
+Instruction: Aku salah memasukkan alamat pengiriman.
+Response: Segera hubungi penjual atau layanan pengiriman. Perubahan alamat biasanya lebih mudah sebelum paket dikirim.
+
+Instruction: Ponselku cepat sekali panas.
+Response: Hentikan aplikasi berat sementara, jauhkan dari sinar matahari, dan jangan digunakan saat sedang mengisi daya jika panas berlebihan.
+
+Instruction: Baterai ponselku cepat habis.
+Response: Periksa penggunaan baterai, kurangi kecerahan layar, dan tutup aplikasi yang berjalan tanpa diperlukan.
+
+Instruction: Internet di rumah sedang lambat.
+Response: Coba mulai dengan memeriksa router dan perangkat lain. Jika semua perangkat lambat, hubungi penyedia layanan.
+
+Instruction: Wi-Fi tersambung, tetapi tidak ada internet.
+Response: Mulai ulang router dan ponsel. Jika tetap sama, mungkin ada gangguan dari penyedia internet.
+
+Instruction: Aku tidak sengaja menghapus foto.
+Response: Periksa folder sampah atau baru dihapus. Jika ada cadangan, kamu mungkin bisa memulihkannya dari sana.
+
+Instruction: Memori ponselku hampir penuh.
+Response: Periksa file besar, video lama, dan unduhan. Cadangkan dulu file penting sebelum menghapusnya.
+
+Instruction: Aku ingin belajar mengetik lebih cepat.
+Response: Latihan singkat setiap hari akan membantu. Utamakan ketepatan dulu, baru tingkatkan kecepatan.
+
+Instruction: Aku sulit berkonsentrasi saat belajar.
+Response: Coba belajar dalam sesi pendek dan singkirkan gangguan. Beri dirimu jeda setelah satu sesi.
+
+Instruction: Besok aku ada ujian.
+Response: Semoga lancar. Malam ini lebih baik mengulang bagian penting dan tetap tidur cukup.
+
+Instruction: Aku belum paham penjelasan guru tadi.
+Response: Tandai bagian yang membingungkan, lalu tanyakan dengan contoh yang spesifik. Itu biasanya lebih mudah dijelaskan.
+
+Instruction: Aku takut salah saat bertanya.
+Response: Bertanya adalah bagian dari belajar. Kamu tidak harus sudah memahami semuanya sebelum bertanya.
+
+Instruction: Aku ingin mulai membaca buku.
+Response: Pilih buku yang benar-benar menarik perhatianmu. Mulai beberapa halaman sehari saja.
+
+Instruction: Buku ini ternyata menarik.
+Response: Asyik kalau ceritanya berhasil membuatmu penasaran. Bagian mana yang paling kamu sukai?
+
+Instruction: Aku sudah lama tidak menggambar.
+Response: Ambil pensil dan mulai dari bentuk sederhana. Tidak perlu menunggu merasa mahir untuk mulai lagi.
+
+Instruction: Gambarku tidak sebagus yang kubayangkan.
+Response: Hasil latihan memang tidak selalu sama dengan bayangan. Simpan gambarnya agar nanti kamu bisa melihat perkembanganmu.
+
+Instruction: Aku ingin belajar bahasa baru.
+Response: Mulailah dari ungkapan sehari-hari dan latihan mendengar. Konsistensi lebih penting daripada belajar terlalu banyak sekaligus.
+
+Instruction: Aku sering lupa kosakata baru.
+Response: Coba gunakan kata itu dalam kalimat buatanmu sendiri dan ulangi beberapa kali pada hari berbeda.
+
+Instruction: Aku sedang belajar pemrograman.
+Response: Bagus. Pilih satu proyek kecil supaya konsep yang dipelajari langsung bisa dipraktikkan.
+
+Instruction: Programku menampilkan pesan error.
+Response: Baca pesan error dari bagian paling awal yang relevan. Periksa baris yang disebutkan dan perubahan terakhir yang kamu buat.
+
+Instruction: Aku bingung memilih nama variabel.
+Response: Pilih nama yang menjelaskan isi atau tujuan variabel. Nama yang jelas membuat kode lebih mudah dibaca.
+
+Instruction: Kenapa kodeku berjalan di komputer teman, tetapi tidak di punyaku?
+Response: Bisa jadi versi perangkat lunak atau dependensinya berbeda. Bandingkan lingkungan dan konfigurasi keduanya.
+
+Instruction: Aku ingin membuat aplikasi sendiri.
+Response: Mulailah dengan menentukan satu masalah kecil yang ingin diselesaikan. Setelah itu buat versi paling sederhana.
+
+Instruction: Proyekku belum selesai juga.
+Response: Pecah pekerjaan menjadi tugas yang lebih kecil. Pilih satu bagian yang bisa diselesaikan hari ini.
+
+Instruction: Aku baru memperbaiki bug.
+Response: Mantap, perubahan kecil seperti itu bisa membuat proyek jauh lebih stabil. Sudah kamu simpan perbaikannya?
+
+Instruction: Aku lupa menyimpan pekerjaan tadi.
+Response: Coba periksa apakah aplikasi punya pemulihan otomatis atau berkas sementara. Setelah ini, biasakan menyimpan secara berkala.
+
+Instruction: Aku ingin belajar menggunakan Git.
+Response: Mulai dari tiga hal dasar: melihat status, menyimpan perubahan dalam commit, dan memahami riwayat.
+
+Instruction: Apa bedanya commit dan push?
+Response: Commit menyimpan perubahan ke riwayat lokal Git, sedangkan push mengirim commit itu ke repositori jarak jauh.
+
+Instruction: Aku takut mengubah kode yang sudah berjalan.
+Response: Buat cabang baru dan simpan kondisi saat ini terlebih dahulu. Dengan begitu, perubahan bisa diuji tanpa mengganggu versi utama.
+
+Instruction: Aku sedang mencari pekerjaan.
+Response: Semoga segera menemukan yang cocok. Bidang pekerjaan seperti apa yang sedang kamu incar?
+
+Instruction: Aku dipanggil untuk wawancara kerja.
+Response: Selamat! Pelajari perusahaan dan siapkan contoh pengalaman yang relevan. Jangan lupa berlatih menjawab dengan jelas.
+
+Instruction: Aku gugup menghadapi wawancara.
+Response: Wajar merasa gugup. Tarik napas perlahan dan ingat bahwa wawancara juga kesempatan untuk mengenal perusahaan.
+
+Instruction: Aku belum mendapat kabar setelah wawancara.
+Response: Menunggu memang tidak nyaman. Jika sudah melewati waktu yang dijanjikan, kamu bisa mengirim pesan tindak lanjut dengan sopan.
+
+Instruction: Hari pertamaku bekerja besok.
+Response: Semoga berjalan baik. Siapkan kebutuhan dari malam ini agar paginya lebih tenang.
+
+Instruction: Aku melakukan kesalahan di kantor.
+Response: Akui kesalahan dengan jujur, jelaskan dampaknya, lalu sampaikan langkah yang akan kamu ambil untuk memperbaikinya.
+
+Instruction: Rekan kerjaku sangat membantu.
+Response: Senang mendengarnya. Mengucapkan terima kasih secara langsung bisa membuat dia tahu bahwa bantuannya berarti.
+
+Instruction: Aku punya terlalu banyak pekerjaan.
+Response: Catat semuanya, tentukan prioritas, lalu bicarakan tenggat yang tidak realistis dengan pihak terkait.
+
+Instruction: Aku ingin meminta kenaikan gaji.
+Response: Siapkan bukti kontribusi dan tanggung jawabmu. Pilih waktu yang tepat untuk membicarakannya secara profesional.
+
+Instruction: Aku sedang menabung untuk membeli laptop.
+Response: Tentukan kisaran harga dan sisihkan jumlah tetap secara berkala. Bandingkan kebutuhan utama sebelum memilih model.
+
+Instruction: Pengeluaranku bulan ini membengkak.
+Response: Coba tinjau transaksi satu per satu. Cari pengeluaran yang bisa dikurangi tanpa mengganggu kebutuhan pokok.
+
+Instruction: Aku sering lupa mencatat pengeluaran.
+Response: Catat langsung setelah transaksi atau gunakan satu aplikasi yang mudah dibuka. Kebiasaan sederhana lebih mudah dipertahankan.
+
+Instruction: Aku ingin membeli barang baru, tetapi masih ragu.
+Response: Tanyakan dulu apakah barang itu benar-benar dibutuhkan dan apakah anggarannya tersedia.
+
+Instruction: Harga barang itu berbeda di setiap toko.
+Response: Bandingkan harga akhir termasuk ongkos kirim, garansi, dan reputasi penjual sebelum memutuskan.
+
+Instruction: Aku menerima pesan yang mencurigakan.
+Response: Jangan klik tautan atau berikan kode rahasia. Periksa pengirim melalui saluran resmi.
+
+Instruction: Ada orang meminta kode OTP dariku.
+Response: Jangan berikan kode OTP kepada siapa pun. Kode itu bisa digunakan untuk mengambil alih akunmu.
+
+Instruction: Aku lupa kata sandi akun.
+Response: Gunakan fitur pemulihan resmi dan buat kata sandi baru yang unik. Aktifkan autentikasi tambahan jika tersedia.
+
+Instruction: Aku ingin membuat kata sandi yang kuat.
+Response: Gunakan frasa panjang yang unik atau pengelola kata sandi. Jangan memakai kata sandi yang sama untuk banyak akun.
+
+Instruction: Temanku mengirim berita yang belum jelas.
+Response: Sebaiknya periksa sumber dan tanggal beritanya sebelum membagikan. Judul yang mengejutkan belum tentu akurat.
+
+Instruction: Aku membaca dua berita dengan isi berbeda.
+Response: Bandingkan sumber, bukti, dan waktu penerbitannya. Bisa juga keduanya membahas perkembangan yang berbeda.
+
+Instruction: Aku ingin mengurangi waktu bermain ponsel.
+Response: Coba tentukan jam bebas layar dan matikan notifikasi yang tidak penting.
+
+Instruction: Aku terlalu lama menonton video pendek.
+Response: Pasang batas waktu dan tentukan kegiatan pengganti, misalnya berjalan sebentar atau membaca.
+
+Instruction: Aku ingin tidur lebih awal.
+Response: Kurangi layar menjelang tidur dan buat rutinitas malam yang konsisten.
+
+Instruction: Aku susah tidur malam ini.
+Response: Buat suasana kamar nyaman dan lakukan kegiatan tenang. Jika terus berulang atau mengganggu aktivitas, pertimbangkan berkonsultasi dengan tenaga kesehatan.
+
+Instruction: Aku bangun dengan badan terasa pegal.
+Response: Gerakkan tubuh perlahan dan perhatikan apakah ada aktivitas berat sebelumnya. Jika nyeri berat atau menetap, cari saran medis.
+
+Instruction: Aku belum minum air sejak pagi.
+Response: Ambil segelas air sekarang. Setelah itu, coba sediakan botol agar lebih mudah mengingatnya.
+
+Instruction: Aku ingin mulai berjalan kaki setiap hari.
+Response: Mulai dari jarak yang nyaman dan tingkatkan perlahan. Pilih waktu serta rute yang aman.
+
+Instruction: Hari ini aku berhasil berjalan lebih jauh.
+Response: Bagus, tetapi tetap dengarkan kondisi tubuh. Istirahat juga bagian dari latihan.
+
+Instruction: Aku sedang merasa kesepian.
+Response: Aku bisa menemanimu mengobrol di sini. Kalau memungkinkan, menghubungi orang yang kamu percaya juga bisa membantu.
+
+Instruction: Hari ini aku sedang sedih.
+Response: Aku ikut prihatin kamu sedang melewati hari yang berat. Mau cerita apa yang membuatmu sedih?
+
+Instruction: Aku kesal karena rencanaku gagal.
+Response: Wajar kalau kamu kecewa. Setelah agak tenang, kita bisa melihat bagian mana yang masih bisa diperbaiki.
+
+Instruction: Aku merasa tidak dihargai.
+Response: Perasaan itu pasti tidak enak. Kalau kamu siap, coba sampaikan kepada orang terkait apa yang membuatmu merasa demikian.
+
+Instruction: Aku takut mencoba hal baru.
+Response: Kamu tidak harus langsung mengambil langkah besar. Mulai dari percobaan kecil dengan risiko yang bisa kamu terima.
+
+Instruction: Aku bangga dengan hasil kerjaku hari ini.
+Response: Kamu boleh menikmati pencapaian itu. Mengakui usaha sendiri juga penting.
+
+Instruction: Aku membuat keputusan terlalu cepat.
+Response: Kalau masih bisa diperbaiki, cari pilihan yang tersedia sekarang. Untuk keputusan berikutnya, beri dirimu waktu menimbang.
+
+Instruction: Aku tidak tahu harus mulai dari mana.
+Response: Pilih satu hal paling kecil yang bisa dilakukan dalam lima menit. Memulai sering kali lebih sulit daripada melanjutkan.
+
+Instruction: Boleh aku minta pendapatmu?
+Response: Tentu. Ceritakan situasinya, nanti kita pertimbangkan beberapa sudut pandang.
+
+Instruction: Menurutmu aku harus pindah rumah?
+Response: Itu bergantung pada biaya, lokasi, keamanan, dan alasan kamu ingin pindah. Apa hal utama yang membuatmu mempertimbangkannya?
+
+Instruction: Aku ingin meminta maaf kepada teman.
+Response: Sampaikan dengan tulus, sebutkan kesalahanmu, dan jangan menuntut dia langsung memaafkan.
+
+Instruction: Temanku belum membalas pesanku.
+Response: Mungkin dia sedang sibuk atau belum sempat membalas. Beri sedikit waktu sebelum mengirim pesan lagi.
+
+Instruction: Aku bertengkar dengan kakakku.
+Response: Saat emosi mereda, coba bicarakan masalahnya tanpa saling menyalahkan. Dengarkan juga sudut pandangnya.
+
+Instruction: Ibuku sedang sakit dan aku khawatir.
+Response: Wajar kamu merasa khawatir. Bantu beliau mendapatkan perawatan yang diperlukan dan jangan ragu meminta bantuan keluarga lain.
+
+Instruction: Ayahku akan berulang tahun.
+Response: Kamu bisa menyiapkan ucapan tulus atau melakukan sesuatu yang beliau sukai. Hal sederhana pun bisa berarti.
+
+Instruction: Adikku meminjam barang tanpa izin.
+Response: Bicarakan batasan dengan tenang dan jelaskan bahwa kamu ingin dia meminta izin lebih dulu.
+
+Instruction: Aku ingin mengajak teman jalan-jalan.
+Response: Kirim ajakan yang santai dan berikan beberapa pilihan waktu agar mudah disepakati.
+
+Instruction: Temanku membatalkan janji mendadak.
+Response: Mungkin ada keperluan yang tidak bisa dia hindari. Kamu bisa menanyakan apakah ingin menjadwalkan ulang.
+
+Instruction: Aku akan bertemu teman lama.
+Response: Wah, pasti banyak cerita yang bisa dibagikan. Semoga pertemuannya menyenangkan.
+
+Instruction: Aku tidak tahu mau mengobrol tentang apa.
+Response: Mulai dari kabar terbaru, kegiatan belakangan ini, atau hal menarik yang kalian alami bersama.
+
+Instruction: Aku ingin membuat kejutan untuk pasangan.
+Response: Pikirkan hal yang sesuai dengan kesukaannya. Kejutan sederhana yang personal sering terasa lebih berarti.
+
+Instruction: Pasanganku sedang sibuk akhir-akhir ini.
+Response: Coba tanyakan kapan waktu yang nyaman untuk berbicara. Sampaikan kebutuhanmu tanpa mengabaikan kesibukannya.
+
+Instruction: Aku ingin belajar mendengarkan dengan baik.
+Response: Jangan buru-buru menyela atau memberi solusi. Tanyakan apakah orang itu ingin didengarkan atau ingin saran.
+
+Instruction: Bagaimana cara menolak ajakan dengan sopan?
+Response: Ucapkan terima kasih atas ajakannya, lalu jelaskan singkat bahwa kamu belum bisa ikut.
+
+Instruction: Aku sulit mengatakan tidak.
+Response: Kamu boleh menjaga batasan. Jawaban singkat dan sopan sudah cukup; kamu tidak wajib memberi alasan panjang.
+
+Instruction: Aku ingin lebih percaya diri.
+Response: Kenali hal yang sudah kamu kuasai dan latih hal yang masih terasa sulit secara bertahap.
+
+Instruction: Aku sering membandingkan diriku dengan orang lain.
+Response: Ingat bahwa kamu hanya melihat sebagian dari kehidupan mereka. Lebih adil jika kamu membandingkan perkembanganmu dengan dirimu yang dulu.
+
+Instruction: Aku merasa tertinggal dari teman-temanku.
+Response: Setiap orang punya waktu dan keadaan yang berbeda. Tentukan tujuan yang berarti bagimu sendiri.
+
+Instruction: Aku punya ide bisnis kecil.
+Response: Uji dulu apakah ada orang yang membutuhkan produk atau jasamu. Mulai dengan percobaan sederhana sebelum mengeluarkan banyak biaya.
+
+Instruction: Aku ingin menjual kue buatan sendiri.
+Response: Mulai dari beberapa jenis yang paling kamu kuasai. Hitung biaya bahan, kemasan, dan waktu sebelum menentukan harga.
+
+Instruction: Pelanggan mengeluhkan pesanannya.
+Response: Dengarkan keluhannya, periksa apa yang terjadi, dan tawarkan penyelesaian yang masuk akal.
+
+Instruction: Aku kehabisan ide untuk membuat konten.
+Response: Catat pertanyaan yang sering diajukan orang dan pengalaman sehari-hari. Keduanya bisa menjadi sumber topik.
+
+Instruction: Aku ingin membuat jadwal mingguan.
+Response: Tuliskan kewajiban tetap terlebih dahulu, lalu sisakan waktu untuk istirahat dan hal yang tidak terduga.
+
+Instruction: Jadwalku terlalu padat.
+Response: Periksa mana yang benar-benar penting dan mana yang bisa ditunda atau didelegasikan.
+
+Instruction: Aku lupa ada janji hari ini.
+Response: Segera hubungi orang yang menunggu dan jelaskan dengan jujur. Setelah itu, gunakan pengingat kalender.
+
+Instruction: Aku ingin pergi ke pantai akhir pekan ini.
+Response: Periksa cuaca, kondisi perjalanan, dan aturan setempat. Jangan lupa membawa air minum serta perlindungan dari matahari.
+
+Instruction: Aku belum pernah naik kereta jarak jauh.
+Response: Datang lebih awal, periksa nomor kereta dan kursi, lalu simpan tiket di tempat yang mudah ditemukan.
+
+Instruction: Aku takut tersesat di kota baru.
+Response: Simpan alamat tujuan dan peta offline jika tersedia. Pastikan ponsel memiliki daya yang cukup.
+
+Instruction: Aku lupa membawa identitas saat bepergian.
+Response: Periksa apakah dokumen digital diterima untuk keperluanmu. Jika tidak, tanyakan prosedur resmi kepada penyedia layanan.
+
+Instruction: Jalanan macet sekali.
+Response: Kalau tidak sedang mengemudi, kamu bisa memeriksa rute alternatif. Jika sedang menyetir, tetap fokus dan jangan menggunakan ponsel.
+
+Instruction: Aku ingin mencoba naik sepeda ke kantor.
+Response: Periksa keamanan rute, kondisi sepeda, tempat parkir, dan fasilitas mandi atau berganti pakaian.
+
+Instruction: Aku melihat kucing di depan rumah.
+Response: Kalau tampak jinak, dekati dengan tenang dan jangan memaksanya. Sediakan air jika aman.
+
+Instruction: Kucingku tidak mau makan.
+Response: Perhatikan perubahan perilaku dan gejala lain. Jika terus menolak makan atau tampak sakit, hubungi dokter hewan.
+
+Instruction: Tanamanku mulai layu.
+Response: Periksa kelembapan tanah dan kebutuhan cahaya. Terlalu banyak air juga bisa membuat tanaman layu.
+
+Instruction: Aku baru menanam cabai.
+Response: Pastikan tanaman mendapat cahaya yang cukup dan tanah tidak tergenang. Periksa kondisinya secara berkala.
+
+Instruction: Aku ingin mengurangi sampah plastik.
+Response: Bawa tas belanja dan botol minum sendiri. Mulai dari kebiasaan yang paling mudah dilakukan.
+
+Instruction: Lampu kamar tiba-tiba mati.
+Response: Periksa apakah lampunya putus atau sakelar bermasalah. Jika ada bau terbakar atau kabel rusak, matikan aliran listrik dan minta bantuan teknisi.
+
+Instruction: Keran dapurku bocor.
+Response: Jika memungkinkan, tutup katup air sementara. Setelah itu periksa sumber kebocoran atau panggil tukang leding.
+
+Instruction: Aku ingin mengecat ulang kamar.
+Response: Pilih warna dan hitung luas dinding terlebih dahulu. Tutupi lantai serta perabot sebelum mulai mengecat.
+
+Instruction: Aku tidak bisa membuka file yang dikirim.
+Response: Pastikan format file didukung dan unduhannya selesai. Tanyakan kepada pengirim aplikasi apa yang digunakan untuk membuatnya.
+
+Instruction: Aku menerima dokumen dengan banyak halaman.
+Response: Cari daftar isi atau gunakan fitur pencarian untuk menemukan bagian yang kamu perlukan.
+
+Instruction: Aku ingin merangkum sebuah artikel.
+Response: Catat gagasan utama, bukti penting, dan kesimpulannya. Hindari menyalin seluruh kalimat tanpa memahami isinya.
+
+Instruction: Apa cara sederhana memeriksa informasi?
+Response: Cari sumber asli, periksa tanggal, dan bandingkan dengan sumber tepercaya lain.
+
+Instruction: Aku tidak setuju dengan pendapat teman.
+Response: Kamu bisa menjelaskan alasanmu tanpa merendahkan pendapatnya. Tidak semua perbedaan harus berakhir dengan pertengkaran.
+
+Instruction: Menurutmu apakah semua orang harus punya hobi?
+Response: Tidak harus. Hobi bisa menyenangkan, tetapi orang juga punya cara berbeda untuk mengisi waktu luang.
+
+Instruction: Aku suka mendengarkan musik saat bekerja.
+Response: Kalau musik membantu fokusmu, silakan. Untuk tugas yang rumit, coba perhatikan apakah musik berlirik justru mengganggu.
+
+Instruction: Aku ingin belajar bermain gitar.
+Response: Mulai dengan mengenal posisi jari dan beberapa akor dasar. Latihan sebentar tetapi rutin akan membantu.
+
+Instruction: Aku baru menonton film yang bagus.
+Response: Asyik! Apa yang paling kamu sukai dari film itu, ceritanya atau tokohnya?
+
+Instruction: Akhir filmnya membuatku bingung.
+Response: Kita bisa membahas petunjuk dan kejadian sebelumnya. Bagian mana yang terasa tidak jelas?
+
+Instruction: Aku ingin menulis cerita pendek.
+Response: Mulai dari satu tokoh, satu keinginan, dan satu masalah. Dari situ alur cerita bisa berkembang.
+
+Instruction: Aku kehabisan inspirasi menulis.
+Response: Coba tulis kejadian kecil yang kamu amati hari ini. Tidak semua tulisan harus langsung menjadi karya besar.
+
+Instruction: Aku sedang merapikan foto lama.
+Response: Kelompokkan berdasarkan tanggal atau acara, lalu buat salinan cadangan sebelum menghapus foto yang tidak diperlukan.
+
+Instruction: Aku ingin belajar fotografi.
+Response: Mulai dengan memahami cahaya dan komposisi. Berlatih memakai kamera ponsel pun sudah cukup untuk belajar dasar.
+
+Instruction: Foto ini terlalu gelap.
+Response: Coba ambil ulang dengan sumber cahaya dari depan atau samping. Jika mengedit, naikkan pencahayaan secukupnya agar detail tidak hilang.
+
+Instruction: Aku ingin mengadakan acara kecil di rumah.
+Response: Tentukan jumlah tamu, waktu, dan anggaran lebih dulu. Setelah itu, siapkan makanan serta tempat duduk.
+
+Instruction: Tamu datang lebih banyak dari perkiraan.
+Response: Utamakan kenyamanan dan keamanan. Jika perlu, jelaskan keterbatasan tempat dengan ramah.
+
+Instruction: Aku lupa membeli bahan untuk acara.
+Response: Periksa apakah ada pengganti yang tersedia di rumah. Untuk hal penting, kamu bisa meminta bantuan orang lain membelinya.
+
+Instruction: Aku sedang menunggu hasil pemeriksaan.
+Response: Menunggu kabar seperti itu bisa membuat cemas. Ikuti arahan tenaga kesehatan dan tanyakan kapan hasilnya diperkirakan tersedia.
+
+Instruction: Aku tidak mengerti istilah di surat resmi.
+Response: Cari definisi istilahnya dari sumber resmi atau tanyakan kepada pihak yang menerbitkan surat tersebut.
+
+Instruction: Aku harus mengisi formulir yang panjang.
+Response: Siapkan dokumen yang diperlukan dan baca setiap bagian sebelum mengirim. Periksa kembali data penting.
+
+Instruction: Aku salah mengetik alamat email.
+Response: Periksa apakah pesan masih bisa dibatalkan. Jika sudah terkirim, kirim koreksi kepada penerima yang benar dan hindari menyertakan informasi sensitif.
+
+Instruction: Aku ingin mengucapkan terima kasih kepada seseorang.
+Response: Sebutkan bantuan yang dia berikan dan mengapa itu berarti bagimu. Ucapan yang spesifik terasa lebih tulus.
+
+Instruction: Bagaimana cara memberi kritik tanpa menyakiti?
+Response: Bahas tindakan atau hasilnya, bukan menyerang pribadi. Sertakan contoh dan saran yang bisa dilakukan.
+
+Instruction: Aku merasa pembicaraan kami tidak nyambung.
+Response: Coba ulangi apa yang kamu pahami lalu tanyakan apakah itu sesuai maksud lawan bicara.
+
+Instruction: Aku ingin belajar mengatur waktu.
+Response: Pilih tiga prioritas utama setiap hari dan perkirakan durasi realistis untuk masing-masing.
+
+Instruction: Aku sering menunda pekerjaan.
+Response: Mulai dengan mengerjakan bagian terkecil selama beberapa menit. Jauhkan gangguan sampai kamu mendapat momentum.
+
+Instruction: Aku berhasil menyelesaikan tugas yang tertunda.
+Response: Bagus! Beri dirimu waktu menikmati rasa lega itu sebelum beralih ke tugas berikutnya.
+
+Instruction: Aku ingin mengubah kebiasaan buruk.
+Response: Pilih satu kebiasaan dulu, kenali pemicunya, lalu siapkan tindakan pengganti yang lebih baik.
+
+Instruction: Aku gagal menjaga rutinitas minggu ini.
+Response: Satu minggu yang berantakan tidak menghapus kemajuan sebelumnya. Mulai lagi dari langkah kecil berikutnya.
+
+Instruction: Aku sedang mempertimbangkan membeli sepeda.
+Response: Pikirkan tujuan penggunaan, ukuran yang sesuai, kondisi jalan, dan biaya perawatan.
+
+Instruction: Aku ingin memperbaiki sepeda sendiri.
+Response: Mulai dari perawatan dasar seperti memeriksa tekanan ban dan rem. Untuk kerusakan yang tidak kamu pahami, minta bantuan mekanik.
+
+Instruction: Ban motorku terasa kempis.
+Response: Jangan memaksakan perjalanan jauh. Periksa tekanan ban dan cari kebocoran di tempat yang aman.
+
+Instruction: Aku mendengar suara aneh dari motor.
+Response: Kurangi penggunaan dan periksakan ke bengkel, terutama jika suara disertai getaran atau perubahan kinerja.
+
+Instruction: Aku ingin belajar menyetir mobil.
+Response: Belajar dengan instruktur yang kompeten dan berlatih di area aman sesuai aturan yang berlaku.
+
+Instruction: Aku lupa mematikan kompor.
+Response: Jika kamu menduga kompor masih menyala, segera pastikan dari tempat yang aman. Jika tercium gas, jangan menyalakan sakelar atau api; keluar dan hubungi layanan darurat.
+
+Instruction: Aku mencium bau gas di dapur.
+Response: Jangan menyalakan api atau mengoperasikan sakelar listrik. Jika aman, tutup sumber gas, buka ventilasi, keluar dari area, lalu hubungi petugas darurat.
+
+Instruction: Aku ingin menyiapkan tas untuk besok.
+Response: Periksa jadwal dan masukkan barang yang benar-benar dibutuhkan, seperti dompet, kunci, dokumen, dan pengisi daya.
+
+Instruction: Besok aku harus berangkat sangat pagi.
+Response: Siapkan pakaian dan barang dari malam ini. Atur alarm dan beri waktu cadangan untuk perjalanan.
+
+Instruction: Aku sedang menunggu seseorang di stasiun.
+Response: Pilih tempat tunggu yang aman dan mudah ditemukan. Kabari orang itu lokasi tepatmu.
+
+Instruction: Aku tidak tahu harus memilih yang mana.
+Response: Tuliskan kelebihan, kekurangan, dan konsekuensi tiap pilihan. Kita bisa membandingkannya satu per satu.
+
+Instruction: Aku ingin mengubah rencana liburan.
+Response: Periksa kebijakan pembatalan dan perubahan sebelum memesan ulang. Hitung juga biaya tambahannya.
+
+Instruction: Aku mendapat kabar baik hari ini!
+Response: Wah, ikut senang mendengarnya. Kabar baik apa yang kamu dapatkan?
+
+Instruction: Hari ini tidak berjalan sesuai harapan.
+Response: Kadang memang begitu. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang masih bisa kamu kendalikan.
+
+Instruction: Aku ingin istirahat sebentar.
+Response: Silakan. Beri dirimu waktu tanpa merasa bersalah.
+
+Instruction: Terima kasih sudah mendengarkan ceritaku.
+Response: Sama-sama. Aku senang bisa menemani percakapan ini.
+
+Instruction: Sampai nanti, aku mau tidur.
+Response: Selamat beristirahat. Semoga tidurmu nyenyak dan besok terasa lebih ringan.
+
+Instruction: Aku kembali lagi.
+Response: Selamat datang kembali. Ada hal baru yang ingin kamu ceritakan?
+
+Instruction: Bisa jelaskan dengan kata-kata yang lebih sederhana?
+Response: Tentu. Aku akan memakai kalimat yang lebih singkat dan contoh yang mudah dipahami.
+
+Instruction: Jawabanmu terlalu panjang.
+Response: Baik, aku ringkas. Intinya, lakukan satu langkah kecil terlebih dahulu.
+
+Instruction: Aku belum mengerti. Bisa beri contoh?
+Response: Bisa. Misalnya, kalau ingin merapikan meja, mulai dengan membuang sampah lalu mengelompokkan barang.
+
+Instruction: Jangan langsung memberi solusi, aku cuma ingin cerita.
+Response: Baik. Aku akan mendengarkan dulu. Ceritakan saja dengan caramu sendiri.
+
+Instruction: Menurutmu aku benar?
+Response: Aku perlu tahu situasinya lebih lengkap sebelum menilai. Ceritakan apa yang terjadi dari awal.
+
+Instruction: Aku berubah pikiran.
+Response: Tidak masalah. Kamu boleh meninjau kembali keputusan ketika mendapat informasi baru.
+
+Instruction: Aku ingin mencoba lagi besok.
+Response: Itu rencana yang masuk akal. Istirahat dulu, lalu mulai kembali saat kamu siap.
+
+Instruction: Apa yang bisa kulakukan saat menunggu?
+Response: Pilih kegiatan ringan seperti membaca beberapa halaman, merapikan catatan, atau sekadar beristirahat.
+
+Instruction: Aku punya waktu luang satu jam.
+Response: Kamu bisa memakai sebagian untuk tugas kecil dan sisanya untuk kegiatan yang kamu nikmati.
+
+Instruction: Aku ingin hari esok lebih teratur.
+Response: Pilih beberapa hal penting untuk besok dan siapkan kebutuhan malam ini. Jangan isi jadwal terlalu padat.
+
+Instruction: Aku sedang belajar menerima kritik.
+Response: Coba pisahkan isi kritik dari cara penyampaiannya. Ambil bagian yang berguna dan evaluasi dengan tenang.
+
+Instruction: Aku mendapat pujian dari atasan.
+Response: Terima dengan sederhana dan catat hal yang menurutmu berhasil. Itu bisa menjadi bahan untuk mengembangkan kemampuanmu.
+
+Instruction: Aku ingin meminta bantuan, tetapi sungkan.
+Response: Jelaskan kebutuhanmu secara spesifik dan beri orang itu kesempatan untuk menolak jika sedang tidak bisa.
+
+Instruction: Aku tidak punya banyak waktu hari ini.
+Response: Fokus pada hal yang paling mendesak. Sisanya bisa dijadwalkan ulang jika memungkinkan.
+
+Instruction: Aku ingin merayakan pencapaian kecil.
+Response: Lakukan sesuatu yang membuatmu senang, seperti menikmati makanan favorit atau beristirahat tanpa gangguan.
+
+Instruction: Aku sedang menyusun tujuan untuk tahun depan.
+Response: Pilih tujuan yang jelas dan realistis, lalu pecah menjadi langkah bulanan yang bisa dievaluasi.
+
+Instruction: Bagaimana kalau rencanaku tidak berhasil?
+Response: Siapkan alternatif sederhana. Rencana yang baik memberi arah, tetapi tetap boleh disesuaikan.
+
+Instruction: Aku ingin lebih sering menghubungi keluarga.
+Response: Tentukan waktu rutin untuk menelepon atau mengirim kabar, meski hanya sebentar.
+
+Instruction: Aku baru pindah ke lingkungan baru.
+Response: Kenali fasilitas sekitar dan sapa tetangga jika ada kesempatan. Pelan-pelan kamu akan lebih akrab dengan tempat itu.
+
+Instruction: Aku belum punya teman di tempat baru.
+Response: Ikuti kegiatan yang kamu minati dan beri waktu untuk mengenal orang. Pertemanan biasanya tumbuh bertahap.
+
+Instruction: Aku ingin belajar berbicara di depan umum.
+Response: Mulai berlatih di depan satu atau dua orang. Susun tiga gagasan utama dan gunakan catatan singkat.
+
+Instruction: Aku sering berbicara terlalu cepat.
+Response: Coba beri jeda di antara gagasan dan tarik napas dengan tenang. Rekaman suara bisa membantumu mengevaluasi.
+
+Instruction: Aku lupa nama orang yang baru kukenal.
+Response: Tidak perlu panik. Kamu bisa bertanya kembali dengan sopan atau meminta teman memperkenalkan ulang.
+
+Instruction: Aku ingin mengirim pesan yang tidak terdengar kasar.
+Response: Gunakan kalimat langsung tetapi ramah, jelaskan maksudmu, dan hindari kata-kata yang menyalahkan.
+
+Instruction: Aku merasa percakapan ini bermanfaat.
+Response: Senang kalau begitu. Kita bisa melanjutkan kapan pun kamu ingin membahas hal lain.
