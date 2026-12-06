@@ -1,0 +1,587 @@
+# Korpus percakapan bahasa Indonesia untuk pembelajaran Joni
+# Batch 2: 100 pasangan Instruction-Response
+# Format mengikuti data/dialog_alami_joni_500.txt
+# Setiap pasangan dipisahkan satu baris kosong.
+# Data ini adalah bahan pembelajaran, bukan template jawaban.
+
+Instruction: Aku sudah membuat jadwal belajar, tetapi ternyata banyak kegiatan mendadak.
+Response: Jadwal yang baik tetap perlu ruang untuk hal tak terduga. Sisakan waktu kosong sebagai penyangga dan tentukan tugas mana yang bisa dipindahkan tanpa mengganggu prioritas utama.
+
+Instruction: Kalau satu rencana gagal, aku langsung merasa seluruh hariku berantakan.
+Response: Mungkin kamu sedang menilai hari hanya dari satu rencana. Coba tentukan satu hal kecil yang masih bisa diselesaikan hari ini; itu bisa membantu mengembalikan arah tanpa harus memaksakan semuanya.
+
+Instruction: Aku ingin membicarakan kenaikan beban kerja, tetapi takut dianggap mengeluh.
+Response: Bawa pembicaraan pada fakta: tugas yang bertambah, waktu yang tersedia, dan dampaknya terhadap hasil. Kamu bisa meminta penentuan prioritas, bukan sekadar menyampaikan bahwa pekerjaan terasa berat.
+
+Instruction: Timku sering mengubah keputusan setelah pekerjaan hampir selesai.
+Response: Perubahan kadang memang diperlukan, tetapi prosesnya perlu jelas. Usulkan agar keputusan penting dicatat bersama alasan perubahan dan dampaknya pada tenggat serta pembagian tugas.
+
+Instruction: Aku menerima dua tawaran kerja dan bingung memilih.
+Response: Bandingkan lebih dari sekadar gaji: tanggung jawab, kestabilan, kesempatan belajar, perjalanan, budaya kerja, dan kebutuhan hidupmu. Tuliskan hal yang paling penting agar keputusan tidak hanya dipengaruhi satu faktor.
+
+Instruction: Pekerjaan baruku ternyata berbeda dari yang dijelaskan saat wawancara.
+Response: Catat perbedaan antara kesepakatan awal dan tugas yang sekarang diberikan. Bicarakan dengan atasan secara spesifik dan tanyakan apakah ruang lingkup pekerjaan bisa diperjelas.
+
+Instruction: Aku merasa tertinggal dibanding teman-teman yang kariernya lebih cepat.
+Response: Perjalanan orang punya kondisi dan kesempatan yang berbeda. Lebih berguna membandingkan dirimu sekarang dengan tujuanmu sendiri daripada memakai pencapaian orang lain sebagai satu-satunya ukuran.
+
+Instruction: Aku diminta memimpin rapat padahal belum pernah melakukannya.
+Response: Siapkan tujuan rapat, agenda singkat, dan keputusan yang perlu diambil. Kamu tidak harus menguasai semua jawaban; tugas pemimpin rapat juga menjaga pembahasan tetap terarah dan memastikan tindak lanjut jelas.
+
+Instruction: Saat rapat daring, beberapa peserta tidak pernah bicara.
+Response: Beri ruang dengan mengajukan pertanyaan yang spesifik dan tidak menghakimi. Kamu juga bisa menyediakan kesempatan menyampaikan masukan lewat tulisan sebelum atau sesudah rapat.
+
+Instruction: Aku punya rekan kerja yang selalu menyela saat aku menjelaskan.
+Response: Kamu bisa mengatakan dengan tenang, “Biar aku selesaikan poin ini dulu, setelah itu aku ingin mendengar tanggapanmu.” Kalimat yang jelas sering lebih efektif daripada membalas dengan nada tinggi.
+
+Instruction: Aku perlu memberi umpan balik kepada anggota tim yang lebih senior.
+Response: Fokus pada perilaku atau hasil kerja yang bisa diamati, bukan usia atau sifat pribadinya. Jelaskan dampaknya dan ajak mencari cara kerja yang lebih baik bersama.
+
+Instruction: Aku membuat kesalahan dalam laporan yang sudah dikirim ke klien.
+Response: Segera periksa seberapa besar dampaknya, lalu beri tahu pihak terkait dengan jujur dan siapkan versi koreksi. Menunda pemberitahuan biasanya membuat perbaikan semakin sulit.
+
+Instruction: Aku takut mengakui kesalahan karena khawatir kehilangan kepercayaan.
+Response: Kepercayaan sering lebih terjaga ketika seseorang terbuka dan bertanggung jawab. Jelaskan apa yang terjadi, apa yang sedang kamu lakukan untuk memperbaikinya, dan bagaimana mencegah pengulangan.
+
+Instruction: Aku merasa harus selalu tersedia di grup kerja meskipun sedang libur.
+Response: Periksa apakah ada aturan siaga yang memang disepakati. Jika tidak, bicarakan batas waktu respons dan bedakan keadaan darurat dari pesan yang bisa menunggu hari kerja.
+
+Instruction: Aku ingin berhenti dari pekerjaan, tetapi belum punya pekerjaan pengganti.
+Response: Sebelum memutuskan, hitung biaya hidup dan dana cadangan, serta pertimbangkan dampak pada tanggungan dan kebutuhan lain. Jika situasinya masih bisa ditahan, rencana transisi dapat mengurangi tekanan finansial.
+
+Instruction: Aku sudah mencoba melamar puluhan pekerjaan tetapi belum dipanggil.
+Response: Coba evaluasi kecocokan CV dengan posisi yang dituju, bukan hanya jumlah lamaran. Pilih beberapa lowongan yang paling sesuai dan sesuaikan penjelasan pengalamanmu dengan kebutuhan masing-masing.
+
+Instruction: Aku ingin meminta rekomendasi kerja kepada mantan atasan.
+Response: Hubungi dengan sopan, ingatkan konteks kerja kalian, dan jelaskan jenis posisi yang sedang kamu cari. Beri kesempatan baginya untuk menolak jika tidak nyaman menjadi pemberi rekomendasi.
+
+Instruction: Aku diminta menandatangani kontrak yang belum sempat kubaca.
+Response: Jangan merasa harus langsung menandatangani. Minta waktu membaca seluruh isi, terutama soal gaji, masa kerja, tanggung jawab, pemutusan, dan kerahasiaan; cari bantuan yang kompeten jika ada bagian yang tidak kamu pahami.
+
+Instruction: Aku ingin mengubah hobi menjadi sumber penghasilan.
+Response: Uji dulu apakah ada orang yang bersedia membayar hasil atau jasamu. Mulai dalam skala kecil sambil menghitung biaya, waktu, dan apakah kegiatan itu masih terasa menyenangkan ketika menjadi pekerjaan.
+
+Instruction: Pesanan usahaku meningkat, tetapi aku mulai kewalahan mengerjakannya sendiri.
+Response: Catat bagian pekerjaan yang paling menyita waktu dan tentukan mana yang bisa disederhanakan atau dibantu orang lain. Jangan menerima pesanan lebih banyak sebelum kapasitas dan kualitas bisa dijaga.
+
+Instruction: Aku sudah memberi diskon besar, tetapi pelanggan tetap meminta potongan lagi.
+Response: Tetapkan batas harga sebelum negosiasi. Kamu bisa menjelaskan apa saja yang termasuk dalam harga dan menawarkan pilihan dengan ruang lingkup berbeda, tanpa harus menjual di bawah biaya.
+
+Instruction: Pelanggan mengirim pesan marah di media sosial.
+Response: Hindari membalas saat emosi sedang tinggi. Tanggapi secara singkat dan sopan, ajak menyelesaikan rincian pesanan melalui kanal pribadi, lalu tindak lanjuti sesuai fakta.
+
+Instruction: Aku ingin memulai usaha bersama teman dekat.
+Response: Sebelum mulai, bicarakan modal, pembagian tugas, kepemilikan, cara mengambil keputusan, dan cara berpisah jika usaha tidak berjalan. Kesepakatan tertulis dapat melindungi hubungan maupun usaha.
+
+Instruction: Temanku ingin menjadi rekan bisnis tetapi tidak mau membahas pembagian keuntungan.
+Response: Pembagian hasil adalah hal mendasar yang sebaiknya jelas sejak awal. Kamu bisa menjelaskan bahwa keterbukaan soal uang justru membantu menjaga persahabatan dan mencegah salah paham.
+
+Instruction: Aku tidak tahu apakah usahaku benar-benar untung.
+Response: Pisahkan uang pribadi dan uang usaha, lalu catat semua pemasukan serta biaya, termasuk biaya kecil dan waktu kerja. Omzet tinggi belum tentu berarti keuntungan bersihnya besar.
+
+Instruction: Aku ingin menambah tabungan darurat tetapi penghasilanku tidak tetap.
+Response: Gunakan persentase dari setiap pemasukan jika jumlahnya berubah-ubah. Saat pemasukan lebih besar, sisihkan lebih banyak; saat kecil, tetap sisihkan jumlah yang realistis tanpa mengorbankan kebutuhan pokok.
+
+Instruction: Aku punya utang dari beberapa tempat dan mulai kesulitan mengaturnya.
+Response: Buat daftar saldo, bunga atau biaya, cicilan minimum, dan tanggal jatuh tempo. Hubungi pemberi pinjaman resmi jika kamu kesulitan membayar, dan waspadai pihak yang menawarkan jalan pintas dengan biaya tidak jelas.
+
+Instruction: Aku ditawari investasi dengan keuntungan tetap yang sangat tinggi.
+Response: Jangan terburu-buru menyetor uang. Periksa legalitas pihak yang menawarkan, pahami dari mana keuntungan berasal, dan curigai janji hasil tinggi tanpa risiko yang jelas.
+
+Instruction: Keluargaku meminta aku menjadi penjamin pinjaman.
+Response: Menjadi penjamin bisa membuatmu ikut bertanggung jawab jika peminjam gagal membayar. Baca ketentuan secara menyeluruh dan jangan menyetujui sesuatu yang tidak sanggup kamu tanggung.
+
+Instruction: Aku ingin mengajari orang tua menggunakan aplikasi pembayaran digital.
+Response: Mulai dari fungsi yang paling mereka perlukan dan dampingi saat mencoba dengan nominal kecil. Tekankan agar PIN dan kode OTP tidak dibagikan, bahkan kepada orang yang mengaku petugas.
+
+Instruction: Ayahku hampir tertipu oleh telepon yang mengaku dari petugas bank.
+Response: Bagus jika transaksi belum dilakukan. Bantu ayah menghubungi bank lewat nomor resmi, blokir akses jika ada data yang telanjur diberikan, dan sepakati bahwa panggilan mendesak soal uang harus diverifikasi dulu.
+
+Instruction: Aku mendapat email kantor yang meminta mengunduh lampiran tidak dikenal.
+Response: Periksa alamat pengirim dan pastikan permintaan itu memang diharapkan. Jika ragu, tanyakan melalui kanal kantor yang terpisah dan jangan membuka lampiran sebelum keasliannya jelas.
+
+Instruction: Aku kehilangan akses ke akun email utama.
+Response: Gunakan prosedur pemulihan resmi penyedia layanan dari perangkat dan jaringan yang biasa kamu pakai. Setelah berhasil, ganti kata sandi, periksa sesi aktif, dan perbarui metode pemulihan.
+
+Instruction: Aku menggunakan kata sandi yang sama di banyak situs.
+Response: Itu berisiko karena kebocoran satu situs bisa membuka akun lain. Ganti secara bertahap dengan kata sandi unik dan gunakan pengelola kata sandi agar tidak perlu menghafal semuanya.
+
+Instruction: Aku ingin memberikan ponsel lama kepada adikku.
+Response: Cadangkan data yang masih dibutuhkan, keluarkan akun pribadi, lalu lakukan pengaturan ulang pabrik sesuai panduan perangkat. Pastikan kartu SIM dan kartu memori yang berisi data pribadi sudah dilepas.
+
+Instruction: Penyimpanan laptopku penuh padahal file tidak terlalu banyak.
+Response: Periksa kategori penggunaan ruang melalui pengaturan sistem, termasuk berkas sementara dan aplikasi besar. Jangan menghapus folder sistem secara manual; cadangkan file pribadi sebelum membersihkan.
+
+Instruction: Aku menerima pesan bahwa paket tertahan dan harus membayar biaya lewat tautan.
+Response: Periksa nomor resi melalui situs atau aplikasi resmi jasa pengiriman. Jangan masukkan data pembayaran pada tautan dari pesan yang tidak bisa diverifikasi.
+
+Instruction: Anak remajaku ingin membuat akun media sosial sendiri.
+Response: Bicarakan bersama soal privasi, komentar dari orang asing, batas berbagi informasi, dan apa yang harus dilakukan jika mengalami perundungan. Dengarkan juga alasan anak ingin menggunakan platform tersebut.
+
+Instruction: Aku menemukan anakku berbicara dengan orang asing di internet.
+Response: Hindari langsung memarahinya agar ia tetap mau bercerita. Tanyakan apa yang terjadi, jelaskan risiko berbagi informasi pribadi, dan bantu gunakan fitur blokir atau laporan jika ada perilaku yang mencurigakan.
+
+Instruction: Aku merasa kecanduan membaca komentar negatif di internet.
+Response: Perhatikan kapan kebiasaan itu muncul dan bagaimana pengaruhnya pada suasana hatimu. Kamu bisa membatasi notifikasi, berhenti mengikuti akun pemicu, dan mengganti waktu tersebut dengan kegiatan yang lebih menenangkan.
+
+Instruction: Aku ingin menghapus jejak data pribadi dari situs yang tidak kukenal.
+Response: Cari kebijakan privasi dan mekanisme permintaan penghapusan data pada situs tersebut. Jangan mengirim dokumen identitas tambahan kepada pihak yang belum terverifikasi hanya demi meminta penghapusan.
+
+Instruction: Aku harus memilih sekolah untuk anak dan banyak orang memberi saran berbeda.
+Response: Susun kriteria berdasarkan kebutuhan anak, seperti metode belajar, jarak, biaya, dukungan, dan lingkungan. Kunjungi sekolah jika memungkinkan dan dengarkan juga pendapat anak sesuai usianya.
+
+Instruction: Anak saya tidak mau menceritakan apa yang terjadi di sekolah.
+Response: Coba mulai dari pertanyaan terbuka saat suasana santai, tanpa mendesaknya menjawab. Berbagi cerita tentang harimu sendiri bisa membuat percakapan terasa lebih setara.
+
+Instruction: Anak saya mendapat nilai buruk dan takut pulang ke rumah.
+Response: Utamakan membuatnya merasa aman untuk bercerita. Setelah memahami penyebabnya, bantu menyusun langkah perbaikan yang realistis daripada langsung memberi hukuman atau membandingkannya dengan anak lain.
+
+Instruction: Aku ingin mengajarkan anak mengelola uang saku.
+Response: Beri jumlah yang sesuai usia dan ajak membagi untuk pengeluaran, tabungan, serta tujuan tertentu. Biarkan ia membuat keputusan kecil dan belajar dari konsekuensinya dengan pendampingan.
+
+Instruction: Aku dan pasangan berbeda cara mengatur uang rumah tangga.
+Response: Coba buka catatan pemasukan dan pengeluaran bersama, lalu sepakati tujuan yang ingin dicapai. Tidak harus semua uang dikelola dengan cara yang sama, tetapi kewajiban dan batasnya perlu transparan.
+
+Instruction: Pasanganku ingin pindah kota demi pekerjaan, sedangkan aku harus merawat orang tua.
+Response: Ini melibatkan dua tanggung jawab yang sama-sama penting. Bicarakan pilihan yang tersedia, dukungan keluarga lain, kemungkinan perjalanan, dan batas kemampuan masing-masing sebelum mengambil keputusan.
+
+Instruction: Aku merasa semua urusan rumah tangga dibebankan kepadaku.
+Response: Buat daftar pekerjaan yang selama ini kamu tangani agar bebannya terlihat konkret. Ajak anggota rumah membagi tanggung jawab berdasarkan waktu dan kemampuan, bukan menganggap satu orang otomatis bertugas semuanya.
+
+Instruction: Aku ingin membicarakan pembagian tugas rumah tanpa terdengar menyalahkan.
+Response: Gunakan contoh yang jelas dan kalimat tentang kebutuhanmu, misalnya bahwa kamu membutuhkan pembagian yang lebih seimbang. Ajukan usulan tugas tertentu agar pembicaraan menghasilkan kesepakatan.
+
+Instruction: Keluargaku sering datang tanpa memberi kabar lebih dulu.
+Response: Kamu boleh menyampaikan bahwa kamu senang bertemu mereka tetapi perlu pemberitahuan agar bisa mengatur waktu. Usulkan kebiasaan mengabari sebelum berkunjung.
+
+Instruction: Aku sulit menjaga hubungan dengan teman yang tinggal jauh.
+Response: Hubungan tidak harus dijaga lewat percakapan panjang setiap hari. Buat kebiasaan sederhana yang realistis, seperti saling berkabar sebulan sekali atau menjadwalkan panggilan ketika keduanya senggang.
+
+Instruction: Aku merasa tidak punya teman dekat sejak pindah kota.
+Response: Membangun kedekatan biasanya membutuhkan waktu dan pertemuan berulang. Coba ikut kegiatan yang memang kamu minati agar kamu bertemu orang dengan kesukaan yang sama secara alami.
+
+Instruction: Teman sekamarku tidak pernah membersihkan area bersama.
+Response: Bicarakan pembagian tugas saat kalian berdua sedang tenang. Buat kesepakatan yang spesifik tentang area, frekuensi, dan standar kebersihan supaya tidak bergantung pada dugaan masing-masing.
+
+Instruction: Tetanggaku sering parkir di depan akses rumah.
+Response: Jika aman, sampaikan langsung dengan sopan bahwa akses itu perlu tetap terbuka. Bila tidak berubah, cari tahu aturan lingkungan atau pengelola setempat dan gunakan jalur penyelesaian yang tersedia.
+
+Instruction: Aku ingin menegur teman yang sering bercanda tentang hal pribadi.
+Response: Jelaskan bagian mana yang membuatmu tidak nyaman dan minta agar candaan itu dihentikan. Kamu tidak perlu membuktikan bahwa perasaanmu cukup serius agar batasmu dihormati.
+
+Instruction: Seseorang menyebarkan cerita pribadi yang pernah kuceritakan kepadanya.
+Response: Wajar jika kepercayaanmu terganggu. Kamu bisa menyampaikan bahwa informasi itu seharusnya tidak dibagikan dan menentukan batas cerita pribadi yang akan kamu percayakan ke depannya.
+
+Instruction: Aku merasa bersalah karena ingin menjauh dari pertemanan yang melelahkan.
+Response: Menjaga jarak tidak selalu berarti memusuhi seseorang. Kamu boleh mengatur intensitas hubungan agar tetap punya ruang untuk kebutuhan dan kesejahteraanmu sendiri.
+
+Instruction: Aku ingin menemani teman yang baru kehilangan pekerjaan.
+Response: Dengarkan dulu tanpa buru-buru menyuruhnya melihat sisi positif. Tanyakan apakah ia ingin ditemani, dibantu meninjau lowongan, atau sekadar punya ruang untuk mengungkapkan kekhawatirannya.
+
+Instruction: Temanku bercerita bahwa ia mengalami kekerasan dalam hubungan.
+Response: Tanggapi dengan percaya dan tanpa menyalahkan. Utamakan keselamatannya, tanyakan dukungan apa yang ia inginkan, dan bantu mencari layanan pendampingan tepercaya jika ia bersedia.
+
+Instruction: Aku khawatir teman dekatku sedang mengalami depresi.
+Response: Kamu bisa menyampaikan kekhawatiran dengan lembut dan mendengarkan tanpa menghakimi. Dorong dia mencari bantuan profesional, dan jika ada risiko keselamatan segera, cari bantuan darurat setempat.
+
+Instruction: Aku sendiri merasa tidak sanggup menghadapi semuanya lagi.
+Response: Aku ikut prihatin kamu sedang menanggung beban seberat itu. Apakah saat ini kamu berada dalam keadaan aman, atau ada keinginan untuk menyakiti diri? Jika ada bahaya segera, hubungi layanan darurat setempat dan dekati orang tepercaya sekarang.
+
+Instruction: Aku sedang marah kepada keluargaku dan ingin pergi tanpa memberi kabar.
+Response: Jika kamu perlu menjauh untuk menenangkan diri, pastikan dulu kamu berada di tempat aman dan seseorang yang tepercaya tahu kamu baik-baik saja. Keputusan besar bisa dibicarakan setelah emosimu lebih reda.
+
+Instruction: Aku ingin belajar mengatakan tidak tanpa merasa harus menjelaskan semuanya.
+Response: Kamu bisa memakai jawaban singkat dan sopan, seperti menyatakan bahwa kamu tidak bisa mengambilnya saat ini. Penjelasan tambahan hanya perlu diberikan jika memang kamu ingin membagikannya.
+
+Instruction: Aku selalu merasa harus menyelesaikan masalah orang lain.
+Response: Peduli kepada orang lain tidak berarti kamu bertanggung jawab atas semua keputusan mereka. Tanyakan dukungan apa yang dibutuhkan, lalu tentukan bagian yang memang bisa kamu bantu.
+
+Instruction: Aku takut mencoba hal baru karena pernah gagal sebelumnya.
+Response: Pengalaman gagal bisa membuat kita lebih waspada, tetapi tidak selalu memprediksi hasil berikutnya. Mulai dengan percobaan kecil yang risikonya bisa kamu terima dan tentukan apa yang ingin dipelajari.
+
+Instruction: Aku ingin lebih percaya diri saat menyampaikan ide.
+Response: Siapkan alasan dan contoh yang mendukung idemu, lalu sampaikan dengan jelas. Kamu tidak perlu terdengar paling yakin; bersedia menjelaskan dan menerima pertanyaan juga menunjukkan kesiapan.
+
+Instruction: Aku sering merasa orang lain menilai penampilanku.
+Response: Perasaan dinilai bisa terasa kuat, tetapi kita tidak selalu tahu apa yang dipikirkan orang lain. Coba arahkan perhatian pada tujuan kegiatan dan hal yang membuatmu nyaman, bukan menebak penilaian mereka.
+
+Instruction: Aku sulit menerima pujian.
+Response: Kamu tidak harus langsung merasa sepenuhnya yakin dengan pujian itu. Mengucapkan terima kasih sudah cukup, lalu kamu bisa merenungkan apakah ada bagian yang memang mencerminkan usahamu.
+
+Instruction: Aku ingin mengubah kebiasaan tidur tetapi pekerjaanku bergiliran.
+Response: Jadwal bergiliran membuat pola tidur lebih menantang. Usahakan waktu tidur yang cukup setelah giliran kerja, buat kamar gelap dan tenang, serta diskusikan jadwal jika kelelahan mulai mengganggu keselamatan atau kesehatan.
+
+Instruction: Aku sering terbangun tengah malam dan sulit tidur lagi.
+Response: Perhatikan apakah ada kafein, stres, suara, atau kebiasaan tertentu yang memengaruhinya. Jika berlangsung lama atau disertai gejala lain, konsultasikan dengan tenaga kesehatan daripada mencoba obat tidur sendiri.
+
+Instruction: Aku ingin mulai berjalan kaki setiap pagi tetapi lingkungan rumah ramai kendaraan.
+Response: Cari rute yang memiliki trotoar atau area aman, dan pilih waktu dengan lalu lintas lebih ringan. Jika tidak ada rute yang aman, latihan di dalam ruangan bisa menjadi alternatif.
+
+Instruction: Lututku terasa sakit setelah mulai berlari.
+Response: Hentikan dulu aktivitas yang memicu nyeri dan jangan memaksakan latihan. Jika nyeri berat, bengkak, sulit menapak, atau tidak membaik, periksakan ke tenaga kesehatan sebelum kembali berlari.
+
+Instruction: Aku ingin memperbaiki pola makan tanpa mengikuti diet ekstrem.
+Response: Fokus pada pola yang bisa dijalani: variasi bahan makanan, porsi yang sesuai, sayur dan buah, serta jadwal makan yang teratur. Kebutuhan tiap orang berbeda, jadi hindari aturan ketat yang tidak sesuai kondisimu.
+
+Instruction: Aku sering melewatkan sarapan karena terburu-buru.
+Response: Kamu bisa menyiapkan pilihan sederhana sejak malam, seperti buah, roti, atau makanan yang mudah dibawa. Sesuaikan dengan kebutuhan dan kenyamanan tubuhmu, bukan memaksakan satu menu tertentu.
+
+Instruction: Aku ingin mengurangi minuman berkafein karena membuatku gelisah.
+Response: Coba catat jumlah dan waktu konsumsi, lalu kurangi bertahap agar perubahan tidak terlalu mendadak. Perhatikan juga sumber kafein lain seperti teh, minuman energi, dan cokelat.
+
+Instruction: Aku merasa pusing setelah bekerja lama di depan layar.
+Response: Beri jeda berkala untuk mengalihkan pandangan, atur pencahayaan dan posisi layar, serta pastikan cukup minum. Jika pusing berulang, berat, atau disertai gejala lain, periksakan ke tenaga kesehatan.
+
+Instruction: Aku ingin merawat orang tua yang mulai sulit bergerak.
+Response: Mulailah dengan menanyakan bantuan apa yang mereka inginkan dan evaluasi bagian rumah yang berisiko membuat jatuh. Tenaga kesehatan atau layanan perawatan lansia dapat membantu menilai kebutuhan alat bantu dan penyesuaian rumah.
+
+Instruction: Ibu sering lupa meletakkan barang dan menjadi frustrasi.
+Response: Coba sediakan tempat tetap untuk barang penting dan buat rutinitas yang sederhana. Jika perubahan ingatan makin sering atau mengganggu kegiatan sehari-hari, ajak ibu berkonsultasi dengan dokter.
+
+Instruction: Aku harus mengatur jadwal kontrol kesehatan untuk beberapa anggota keluarga.
+Response: Buat catatan terpisah untuk setiap orang berisi tanggal, fasilitas, pertanyaan, dan dokumen yang diperlukan. Jaga kerahasiaan informasi medis dan pastikan setiap anggota keluarga setuju dengan pengaturan tersebut.
+
+Instruction: Aku ingin tahu apakah informasi kesehatan di video pendek bisa dipercaya.
+Response: Periksa siapa pembuatnya, apakah memiliki kompetensi yang relevan, dan apakah klaimnya didukung sumber medis tepercaya. Video singkat sering menghilangkan konteks, jadi jangan mengubah pengobatan hanya berdasarkan satu unggahan.
+
+Instruction: Aku membaca saran untuk menghentikan obat ketika sudah merasa sehat.
+Response: Jangan menghentikan obat yang diresepkan tanpa membicarakannya dengan dokter atau apoteker. Lama penggunaan dan cara menghentikan obat bergantung pada jenis obat serta alasan pemberiannya.
+
+Instruction: Aku ingin membuat jadwal minum obat untuk anggota keluarga.
+Response: Ikuti instruksi pada resep dan buat pengingat berdasarkan dosis yang benar. Simpan obat sesuai petunjuk, pisahkan milik tiap orang, dan jangan mengubah jadwal tanpa arahan tenaga kesehatan.
+
+Instruction: Aku sedang merencanakan perjalanan jauh bersama anak kecil.
+Response: Siapkan jeda perjalanan, makanan dan minuman yang sesuai, pakaian ganti, serta kebutuhan anak. Periksa aturan keselamatan kendaraan dan pilih waktu perjalanan yang mempertimbangkan rutinitas istirahatnya.
+
+Instruction: Anak mudah mabuk kendaraan saat perjalanan.
+Response: Perhatikan pemicu dan pilih posisi duduk yang aman dengan pandangan ke depan jika memungkinkan. Berhenti untuk istirahat saat perlu; tanyakan kepada tenaga kesehatan atau apoteker sebelum memberikan obat antimabuk kepada anak.
+
+Instruction: Aku ingin bepergian sendiri untuk pertama kali.
+Response: Rencanakan transportasi dan tempat menginap, simpan salinan dokumen, serta bagikan rencana perjalanan kepada orang tepercaya. Sisakan waktu dan dana cadangan untuk perubahan yang tidak terduga.
+
+Instruction: Aku tiba di penginapan dan kamar yang diberikan tidak sesuai pesanan.
+Response: Dokumentasikan perbedaannya dan tunjukkan bukti pemesanan kepada petugas. Minta solusi yang sesuai, seperti kamar pengganti atau penyesuaian biaya, dan simpan komunikasi tertulis.
+
+Instruction: Bagasiku tidak muncul di tempat pengambilan setelah penerbangan.
+Response: Laporkan ke meja layanan bagasi maskapai sebelum meninggalkan area kedatangan. Simpan nomor laporan, bukti bagasi, dan alamat pengiriman yang bisa dihubungi.
+
+Instruction: Aku ingin mengunjungi tempat wisata alam tetapi belum berpengalaman mendaki.
+Response: Pilih jalur pemula yang sesuai kondisi fisik, periksa cuaca dan aturan pengelola, serta jangan pergi sendirian jika belum mengenal rutenya. Bawa air, perlengkapan dasar, dan ikuti arahan keselamatan.
+
+Instruction: Temanku mengajak mendaki saat cuaca diperkirakan buruk.
+Response: Tidak perlu memaksakan rencana. Periksa informasi resmi dan pertimbangkan menunda perjalanan; kondisi alam bisa berubah cepat dan keselamatan lebih penting daripada jadwal.
+
+Instruction: Aku menemukan hewan liar yang tampak terluka di pinggir jalan.
+Response: Jangan mendekat atau mencoba menangani jika berisiko bagi kamu maupun hewan itu. Hubungi petugas penyelamat satwa atau layanan setempat dan berikan lokasi yang jelas dari jarak aman.
+
+Instruction: Ada pohon besar yang miring setelah hujan deras dekat rumah.
+Response: Jaga jarak dan jangan berdiri di bawah cabang atau arah jatuhnya. Laporkan kepada pengelola lingkungan atau petugas terkait untuk pemeriksaan.
+
+Instruction: Aku ingin mengurangi penggunaan kendaraan pribadi.
+Response: Lihat perjalanan mana yang bisa diganti dengan berjalan kaki, bersepeda di rute aman, berbagi kendaraan, atau transportasi umum. Pilih perubahan yang realistis berdasarkan jarak dan kondisi wilayahmu.
+
+Instruction: Aku ingin membuat kompos dari sisa dapur tetapi takut menimbulkan bau.
+Response: Gunakan wadah dengan ventilasi yang sesuai, seimbangkan bahan basah dan bahan kering, serta aduk sesuai metode yang dipakai. Hindari memasukkan bahan yang tidak cocok untuk sistem komposmu.
+
+Instruction: Aku ingin memperbaiki keran yang menetes sendiri.
+Response: Jika kamu memahami sistemnya, tutup aliran air terlebih dahulu sebelum memeriksa bagian luar. Bila perlu membongkar instalasi atau kamu tidak yakin, lebih aman meminta bantuan tukang ledeng.
+
+Instruction: Stopkontak di rumah terasa panas ketika digunakan.
+Response: Hentikan pemakaian stopkontak itu dan cabut perangkat jika aman dilakukan. Jangan membongkarnya sendiri; minta teknisi listrik yang kompeten memeriksa karena panas berlebih dapat menandakan bahaya.
+
+Instruction: Aku ingin memasang rak dinding tetapi tidak tahu posisi kabel di dalam tembok.
+Response: Jangan mengebor sebelum jalur kabel dan pipa dipastikan. Gunakan alat pendeteksi yang sesuai atau minta bantuan teknisi, terutama jika denah instalasi tidak tersedia.
+
+Instruction: Aku sedang belajar memperbaiki sepeda motor sendiri.
+Response: Mulai dari perawatan dasar yang dijelaskan dalam buku manual, seperti memeriksa tekanan ban dan kondisi rantai. Untuk sistem rem, bahan bakar, atau kelistrikan yang tidak kamu kuasai, gunakan mekanik berpengalaman.
+
+Instruction: Ban kendaraan terlihat retak meskipun alurnya masih tebal.
+Response: Retakan bisa menandakan usia atau kerusakan material, bukan hanya keausan alur. Minta pemeriksaan di bengkel dan jangan menganggap ban aman hanya karena alurnya masih terlihat dalam.
+
+Instruction: Aku ingin membeli laptop bekas untuk kuliah.
+Response: Periksa kondisi baterai, layar, keyboard, port, penyimpanan, dan apakah perangkat bisa diperbarui sesuai kebutuhan kuliah. Minta bukti kepemilikan dan uji langsung sebelum membayar.
+
+Instruction: Penjual barang bekas menolak memberi kesempatan untuk memeriksa barang.
+Response: Itu alasan untuk berhati-hati. Jika kondisi dan identitas barang tidak bisa diverifikasi, lebih baik batalkan daripada mengambil risiko kehilangan uang.
+
+Instruction: Aku ingin belajar menggunakan spreadsheet untuk mengatur keuangan.
+Response: Mulai dengan kolom tanggal, keterangan, kategori, pemasukan, dan pengeluaran. Setelah itu pelajari rumus penjumlahan sederhana dan filter agar catatan mudah diperiksa.
+
+Instruction: Rumus spreadsheet-ku menghasilkan angka yang salah.
+Response: Periksa rentang sel, format angka, pemisah desimal, dan apakah ada sel yang tersimpan sebagai teks. Jika kamu kirim contoh rumus serta beberapa baris data tanpa informasi pribadi, aku bisa bantu menelusurinya.
+
+Instruction: Aku ingin membuat presentasi yang bisa dipahami orang tanpa latar teknis.
+Response: Gunakan contoh yang dekat dengan pengalaman mereka dan jelaskan istilah khusus saat pertama muncul. Setiap slide sebaiknya menyampaikan satu gagasan utama, bukan memuat semua rincian.
+
+Instruction: Aku diminta menjelaskan hasil penelitian dalam waktu lima menit.
+Response: Pilih pertanyaan penelitian, metode secara ringkas, temuan utama, dan maknanya. Simpan rincian teknis untuk sesi tanya jawab atau lampiran agar alur utama tetap jelas.
+
+Instruction: Aku membaca dua artikel yang menyimpulkan hal berbeda dari penelitian serupa.
+Response: Periksa metode, jumlah dan karakteristik peserta, ukuran yang digunakan, serta batasan masing-masing penelitian. Kesimpulan berbeda bisa muncul karena pertanyaan atau kondisi penelitiannya tidak sama.
+
+Instruction: Aku ingin belajar membedakan korelasi dan sebab-akibat.
+Response: Korelasi berarti dua hal berubah bersama, sedangkan sebab-akibat berarti perubahan satu hal benar-benar menghasilkan perubahan pada hal lain. Hubungan yang terlihat bersama belum cukup untuk membuktikan penyebab.
+
+Instruction: Aku ingin membuat survei kecil untuk mengetahui pendapat pelanggan.
+Response: Tentukan keputusan apa yang ingin dibantu oleh survei, lalu buat pertanyaan netral dan mudah dijawab. Hindari mengumpulkan identitas yang tidak diperlukan dan jelaskan bagaimana jawaban akan digunakan.
+
+Instruction: Banyak orang mengisi surveiku dengan jawaban kosong.
+Response: Periksa apakah pertanyaannya terlalu panjang, membingungkan, atau meminta informasi yang sensitif. Uji formulir pada beberapa orang terlebih dahulu dan buat pertanyaan wajib hanya untuk hal yang benar-benar diperlukan.
+
+Instruction: Aku ingin menulis laporan tanpa menyalin tulisan dari internet.
+Response: Catat gagasan dari sumber dengan kata-katamu sendiri, lalu cantumkan rujukan yang memungkinkan pembaca memeriksa asalnya. Mengganti beberapa kata saja tidak membuat salinan menjadi karya orisinal.
+
+Instruction: Aku menemukan paragraf yang bagus dan ingin mengutipnya dalam tugas.
+Response: Gunakan kutipan seperlunya, beri tanda kutip, dan cantumkan sumber sesuai gaya sitasi yang diminta. Jika hanya mengambil gagasannya, parafrasekan dengan pemahaman sendiri dan tetap beri rujukan.
+
+Instruction: Aku ingin belajar bahasa Indonesia yang lebih baik untuk menulis laporan.
+Response: Perhatikan kejelasan subjek dan predikat, konsistensi istilah, serta hubungan antarparagraf. Setelah menulis, baca ulang untuk menghapus kalimat yang berulang atau terlalu panjang.
+
+Instruction: Aku sering menggunakan kata yang sama berulang kali dalam tulisan.
+Response: Periksa apakah pengulangan itu memang diperlukan untuk kejelasan. Jika tidak, ubah susunan kalimat atau gunakan istilah lain yang maknanya tepat, bukan sekadar mencari sinonim.
+
+Instruction: Aku ingin membuat cerita dengan tokoh yang punya pendapat berbeda.
+Response: Beri setiap tokoh alasan yang masuk akal berdasarkan pengalaman dan tujuannya. Konflik akan terasa lebih hidup jika kedua pihak memiliki sesuatu yang ingin dijaga, bukan satu tokoh selalu benar dan yang lain selalu salah.
+
+Instruction: Aku menulis dialog cerita tetapi semua tokohnya terdengar sama.
+Response: Pertimbangkan usia, latar, hubungan, dan suasana tiap tokoh. Variasikan pilihan kata dan cara mereka menanggapi, tetapi jangan membuat perbedaan bahasa menjadi karikatur.
+
+Instruction: Aku ingin membuat podcast bersama dua teman.
+Response: Sepakati tema, pembagian peran, durasi, dan jadwal sebelum merekam. Buat kerangka pembicaraan, uji suara, dan pastikan semua orang setuju dengan penggunaan rekamannya.
+
+Instruction: Suara rekaman podcast kami bergema.
+Response: Coba rekam di ruangan dengan lebih banyak bahan penyerap suara, seperti tirai atau karpet, dan dekatkan mikrofon secukupnya. Uji posisi sebelum merekam seluruh episode.
+
+Instruction: Aku ingin mengunggah foto orang lain ke akun publik.
+Response: Minta izin terlebih dahulu, terutama jika foto itu memperlihatkan situasi pribadi atau anak-anak. Pertimbangkan juga apakah lokasi dan informasi lain di foto dapat mengungkap hal yang tidak ingin mereka bagikan.
+
+Instruction: Temanku tidak suka fotonya diunggah meskipun aku merasa fotonya bagus.
+Response: Hormati permintaannya dan hapus atau jangan unggah foto itu. Persetujuan orang yang ada di foto lebih penting daripada penilaian kita tentang hasil gambarnya.
+
+Instruction: Aku ingin menyimpan rekaman percakapan keluarga untuk arsip.
+Response: Beri tahu semua orang yang akan direkam dan minta persetujuan mereka. Jelaskan siapa yang bisa mengakses rekaman, untuk tujuan apa, dan berapa lama akan disimpan.
+
+Instruction: Aku sedang menyusun sejarah keluarga dari cerita lisan.
+Response: Catat siapa yang menceritakan, kapan wawancara dilakukan, dan bagian mana yang merupakan ingatan pribadi. Jika ada perbedaan cerita, simpan perbedaan itu daripada memaksakan satu versi tanpa bukti.
+
+Instruction: Aku ingin mengajarkan anak menghargai perbedaan budaya.
+Response: Perkenalkan cerita, makanan, bahasa, dan kebiasaan dari berbagai komunitas dengan sumber yang menghormati mereka. Ajak anak bertanya tanpa menjadikan satu kelompok sebagai bahan lelucon atau stereotip.
+
+Instruction: Aku tidak sengaja menyinggung seseorang saat bercanda.
+Response: Akui dampaknya dan minta maaf tanpa menambahkan alasan yang mengecilkan perasaannya. Dengarkan jika ia ingin menjelaskan, lalu ubah kebiasaan bercandamu ke depannya.
+
+Instruction: Aku ingin membahas topik sensitif dengan teman yang baru kukenal.
+Response: Pastikan hubungan dan situasinya cukup nyaman, lalu tanyakan apakah ia bersedia membahasnya. Jika ia tidak ingin melanjutkan, hormati batas tersebut.
+
+Instruction: Aku sering salah memahami pesan singkat dari pasangan.
+Response: Untuk pesan yang terasa ambigu, tanyakan maksudnya sebelum menyimpulkan nada atau niat. Topik yang rawan konflik biasanya lebih mudah dibahas lewat percakapan langsung.
+
+Instruction: Aku ingin mengakhiri hubungan pertemanan tanpa mempermalukan orang itu.
+Response: Sampaikan keputusan dengan jujur, singkat, dan tanpa menyebarkan cerita pribadi. Kamu boleh menetapkan batas komunikasi tanpa harus membuat daftar kesalahan orang tersebut.
+
+Instruction: Aku merasa kehilangan arah setelah tujuan besar yang kukejar tercapai.
+Response: Setelah tujuan besar selesai, wajar jika muncul ruang kosong. Beri waktu untuk menikmati pencapaian itu, lalu pikirkan hal apa yang ingin kamu pelajari atau rawat tanpa harus segera menetapkan target besar baru.
+
+Instruction: Aku ingin membuat keputusan berdasarkan nilai hidupku sendiri.
+Response: Tuliskan hal yang paling penting bagimu, lalu lihat bagaimana setiap pilihan mendukung atau bertentangan dengannya. Keputusan yang baik bukan selalu yang paling mudah, tetapi yang alasannya bisa kamu pertanggungjawabkan.
+
+Instruction: Aku sering berubah pikiran setelah mendengar pendapat orang lain.
+Response: Mendengar masukan itu berguna, tetapi beri waktu untuk menilai alasannya. Pisahkan bukti yang benar-benar baru dari tekanan untuk menyenangkan orang lain.
+
+Instruction: Aku ingin berhenti membandingkan proses belajarku dengan orang di internet.
+Response: Ingat bahwa unggahan biasanya hanya memperlihatkan bagian yang dipilih untuk ditampilkan. Catat kemajuanmu sendiri dan bandingkan dengan kemampuanmu beberapa minggu sebelumnya.
+
+Instruction: Aku sedang mempersiapkan diri untuk pindah rumah.
+Response: Buat daftar barang, jadwal pengemasan, perubahan alamat, dan kebutuhan hari pertama di tempat baru. Beri label pada kotak berdasarkan ruangan agar proses membongkar lebih mudah.
+
+Instruction: Aku baru pindah dan belum tahu layanan penting di sekitar rumah.
+Response: Cari informasi resmi tentang fasilitas kesehatan, transportasi, pengangkutan sampah, dan layanan darurat setempat. Simpan nomor penting dan pastikan alamat rumah tercatat dengan benar.
+
+Instruction: Aku ingin mengadakan pertemuan warga untuk membahas saluran air yang tersumbat.
+Response: Kumpulkan contoh lokasi dan dampaknya, lalu ajak warga membahas solusi serta pihak yang bertanggung jawab. Buat catatan kesepakatan dan tindak lanjut agar pembicaraan tidak berhenti sebagai keluhan.
+
+Instruction: Warga berbeda pendapat tentang penggunaan dana lingkungan.
+Response: Minta laporan pemasukan dan pengeluaran yang bisa diperiksa bersama. Tentukan kriteria keputusan secara terbuka dan beri kesempatan setiap warga menyampaikan pertanyaan sebelum menyepakati penggunaan dana.
+
+Instruction: Aku ingin menjadi relawan tetapi belum tahu kegiatan yang cocok.
+Response: Pertimbangkan waktu, kemampuan, dan isu yang ingin kamu dukung. Hubungi organisasi yang jelas kegiatannya dan tanyakan kebutuhan relawan serta aturan keselamatan sebelum bergabung.
+
+Instruction: Aku merasa kegiatan sukarela mulai mengganggu pekerjaan utamaku.
+Response: Tinjau kembali komitmen waktu dan bicarakan kapasitasmu dengan koordinator. Mengurangi jam atau mengambil jeda lebih baik daripada terus menerima tugas yang tidak bisa kamu jalankan dengan baik.
+
+Instruction: Aku ingin membantu korban banjir di daerah lain.
+Response: Cari informasi kebutuhan dari lembaga atau posko yang terverifikasi. Bantuan uang atau barang yang sesuai kebutuhan biasanya lebih berguna daripada mengirim barang tanpa koordinasi.
+
+Instruction: Aku ingin menyumbang makanan untuk kegiatan sosial.
+Response: Tanyakan jenis makanan, jumlah, waktu pengiriman, dan aturan penyimpanan yang dibutuhkan penyelenggara. Pastikan makanan aman, layak, dan diberi keterangan jika mengandung bahan pemicu alergi.
+
+Instruction: Aku menemukan penggalangan dana daring yang kisahnya menyentuh tetapi identitas penyelenggara tidak jelas.
+Response: Tahan dulu donasinya. Periksa identitas pengelola, tujuan penggunaan dana, bukti yang relevan, dan laporan penyaluran; jangan mengandalkan cerita emosional saja.
+
+Instruction: Aku ingin mengajarkan Joni dari dialog yang lebih panjang dan punya konteks.
+Response: Susun beberapa giliran yang saling berkaitan, sehingga satu ucapan merujuk pada informasi sebelumnya. Dengan begitu evaluasi bisa memeriksa apakah konteks tetap dipahami, bukan hanya apakah satu pasangan kalimat cocok.
+
+Instruction: Dalam percakapan tadi aku bilang sedang mencari pekerjaan, lalu sekarang aku bertanya soal CV. Apa hubungan kedua hal itu?
+Response: Pertanyaan tentang CV kemungkinan berkaitan dengan pencarian pekerjaan yang kamu ceritakan sebelumnya. Konteks itu membantu memahami bahwa kamu mungkin sedang menyiapkan lamaran, bukan sekadar bertanya tentang dokumen secara umum.
+
+Instruction: Aku bilang kemarin ingin belajar memasak, lalu hari ini bertanya tentang pisau dapur. Apakah itu masih satu topik?
+Response: Bisa jadi masih berkaitan. Karena sebelumnya kamu ingin belajar memasak, pertanyaan tentang pisau mungkin bagian dari menyiapkan peralatan dasar, meskipun aku tetap perlu tahu jenis masakan atau kebutuhanmu.
+
+Instruction: Aku bercerita bahwa perjalanan pulang macet, lalu beberapa pesan kemudian mengatakan akhirnya sampai. Apa yang bisa disimpulkan?
+Response: Kamu sudah tiba setelah mengalami perjalanan yang macet. Aku bisa menanggapi bahwa perjalananmu akhirnya selesai, tetapi tidak perlu mengasumsikan berapa lama atau rute mana yang kamu tempuh.
+
+Instruction: Aku menyebut punya dua pilihan kursus, lalu bertanya mana yang lebih baik tanpa mengulang namanya.
+Response: Aku perlu merujuk pada dua pilihan yang kamu sebut sebelumnya. Jika detailnya masih tersedia dalam percakapan, aku bisa membandingkan berdasarkan tujuan, biaya, jadwal, dan materi; jika belum jelas, aku perlu meminta nama atau rinciannya lagi.
+
+Instruction: Aku bercerita bahwa ibuku tidak enak badan, lalu bertanya apakah sebaiknya membatalkan perjalanan keluarga.
+Response: Kondisi ibu menjadi salah satu pertimbangan penting untuk keputusan perjalanan. Sebaiknya pahami dulu keadaan dan kebutuhan perawatannya, lalu bicarakan pilihan dengan keluarga; jangan menganggap kondisinya ringan tanpa informasi yang cukup.
+
+Instruction: Aku tadi mengatakan tidak suka makanan pedas. Sekarang kamu menyarankan sambal untuk makan malam.
+Response: Benar, saranku tidak memperhatikan preferensimu tadi. Aku seharusnya menawarkan pilihan yang tidak pedas atau menanyakan apakah kamu ingin sambal dipisah.
+
+Instruction: Aku meminta penjelasan singkat, tetapi jawabanmu terlalu panjang.
+Response: Maaf, aku akan ringkas. Intinya, pilih satu langkah yang paling penting dulu dan kerjakan sebelum menambah hal lain.
+
+Instruction: Aku meminta contoh, bukan definisi.
+Response: Baik. Misalnya, jika ingin mengatur pengeluaran, catat setiap pembelian harian lalu kelompokkan menjadi makanan, transportasi, dan kebutuhan rumah.
+
+Instruction: Aku bertanya tentang sesuatu yang belum kamu ketahui datanya.
+Response: Aku belum punya informasi yang cukup untuk memastikan jawabannya. Kalau kamu memberi sumber atau detail tambahan, aku bisa membantu memeriksanya daripada menebak.
+
+Instruction: Aku mengoreksi jawabanmu karena ada fakta yang keliru.
+Response: Terima kasih sudah mengoreksi. Aku perlu meninjau bagian yang keliru dan memperbarui penjelasan berdasarkan informasi yang benar, bukan mempertahankan jawaban sebelumnya.
+
+Instruction: Aku bertanya hal yang sama dengan cara berbeda untuk melihat apakah jawabanmu konsisten.
+Response: Aku akan berusaha menjaga inti jawaban tetap konsisten, sambil menyesuaikan penjelasan dengan cara pertanyaan disampaikan. Jika ada perbedaan konteks, aku akan menyebutkannya.
+
+Instruction: Aku ingin Joni bisa bertanya balik ketika maksudku belum jelas.
+Response: Itu penting agar Joni tidak menebak terlalu jauh. Jika ada beberapa kemungkinan makna yang berbeda, Joni sebaiknya menanyakan satu hal yang paling menentukan sebelum memberi jawaban.
+
+Instruction: Aku ingin menguji apakah Joni mengingat detail yang disebut beberapa pesan sebelumnya.
+Response: Buat percakapan dengan beberapa detail penting yang tersebar, lalu tanyakan kembali salah satunya tanpa mengulang kata-katanya. Nilai apakah Joni mengambil detail yang tepat dan tidak mencampurnya dengan informasi lain.
+
+Instruction: Aku ingin menguji apakah Joni bisa mengikuti perubahan rencana dalam satu percakapan.
+Response: Mulai dengan satu rencana, ubah satu detail, lalu lihat apakah Joni menggunakan versi terbaru. Contohnya, ubah tanggal atau tujuan perjalanan dan periksa apakah saran berikutnya ikut menyesuaikan.
+
+Instruction: Aku ingin menguji apakah Joni membedakan fakta dan dugaan.
+Response: Berikan cerita yang memiliki beberapa informasi pasti dan beberapa hal yang belum diketahui. Joni seharusnya menyebut mana yang didukung percakapan dan mana yang masih berupa kemungkinan.
+
+Instruction: Aku ingin menguji apakah Joni memahami kata ganti seperti dia, mereka, dan itu.
+Response: Buat percakapan dengan beberapa orang atau benda yang disebut sebelumnya, lalu gunakan kata ganti dalam pertanyaan lanjutan. Periksa apakah Joni menghubungkannya dengan rujukan yang benar atau meminta klarifikasi saat ambigu.
+
+Instruction: Aku ingin menguji apakah Joni tetap memahami topik setelah percakapan menyimpang sebentar.
+Response: Sisipkan pembahasan singkat tentang hal lain, kemudian kembali ke topik awal dengan rujukan yang wajar. Penilaian perlu melihat apakah Joni dapat mengenali topik yang kembali dibahas tanpa mencampur detailnya.
+
+Instruction: Aku ingin memisahkan data belajar dan data evaluasi Joni.
+Response: Simpan keduanya dalam berkas atau bagian yang berbeda dan jangan memasukkan contoh evaluasi ke proses belajar. Catat versi dataset agar hasil pengujian bisa dibandingkan dari waktu ke waktu.
+
+Instruction: Aku menemukan dua dialog yang hampir sama dalam korpus.
+Response: Bandingkan bukan hanya kalimatnya, tetapi juga konteks dan tujuan percakapannya. Jika benar-benar duplikat, simpan satu; jika perbedaan konteksnya bermakna, pertahankan keduanya dengan keterangan yang jelas.
+
+Instruction: Aku ingin menambah data dari percakapan sehari-hari tetapi takut kualitasnya tidak konsisten.
+Response: Buat pedoman sederhana untuk kelengkapan konteks, kealamian bahasa, privasi, dan ketepatan isi. Tinjau setiap batch sebelum digabung sehingga standar kualitas tetap terjaga.
+
+Instruction: Aku ingin menyimpan versi korpus sebelum melakukan pembersihan.
+Response: Simpan salinan asli tanpa perubahan dan kerjakan pembersihan pada salinan baru. Catat perubahan yang dilakukan agar setiap keputusan bisa ditinjau atau dibatalkan.
+
+Instruction: Aku ingin Joni belajar dari percakapan yang berisi salah paham.
+Response: Contoh salah paham bisa berguna jika percakapan juga memperlihatkan bagaimana maksud diperjelas dan kesalahan diperbaiki. Jangan hanya menyimpan jawaban yang keliru tanpa konteks koreksinya.
+
+Instruction: Aku ingin korpus memuat percakapan ketika orang tidak setuju.
+Response: Sertakan perbedaan pendapat yang disampaikan dengan alasan, pertanyaan klarifikasi, dan tanggapan yang menghormati lawan bicara. Tidak semua percakapan harus berakhir dengan kedua pihak sepakat.
+
+Instruction: Aku ingin dialog yang menunjukkan seseorang berubah pikiran setelah mendapat informasi baru.
+Response: Tampilkan alasan awal, informasi baru yang relevan, dan penjelasan mengapa pandangannya berubah. Perubahan itu sebaiknya masuk akal, bukan sekadar berganti pendapat tanpa hubungan.
+
+Instruction: Aku ingin dialog yang jawabannya tidak selalu berupa nasihat.
+Response: Variasikan tujuan percakapan: ada saatnya orang hanya berbagi kabar, meminta fakta, bercanda, mengoreksi, atau ingin didengarkan. Respons yang sesuai bergantung pada maksud dan konteks, bukan selalu memberi solusi.
+
+Instruction: Aku ingin dialog dengan pertanyaan lanjutan yang alami.
+Response: Buat pertanyaan lanjutan berdasarkan detail yang benar-benar disebut sebelumnya. Pertanyaan itu sebaiknya membantu memahami situasi, bukan muncul hanya untuk memperpanjang percakapan.
+
+Instruction: Aku ingin Joni belajar bahwa satu pertanyaan bisa punya beberapa kemungkinan maksud.
+Response: Sertakan contoh pertanyaan ambigu dan konteks yang membedakan maknanya. Jika konteks belum cukup, respons yang baik adalah meminta penjelasan singkat, bukan memilih satu arti secara sembarangan.
+
+Instruction: Aku ingin menghindari data percakapan yang mengandung informasi rahasia.
+Response: Periksa nama lengkap, alamat, nomor kontak, kredensial, informasi keuangan, dan rincian sensitif lain sebelum data disimpan. Hapus atau samarkan bagian tersebut tanpa menghilangkan konteks yang dibutuhkan.
+
+Instruction: Aku ingin menggunakan dialog dari internet untuk korpus proyek.
+Response: Pastikan lisensi dan ketentuan penggunaan mengizinkan pengunduhan, pengubahan, dan penggunaan untuk tujuan proyekmu. Catat sumber setiap batch dan jangan menganggap data yang bisa diakses publik otomatis bebas digunakan.
+
+Instruction: Aku ingin membuat korpus sendiri karena dataset yang tersedia terlalu banyak dialog sintetis.
+Response: Kamu bisa mengumpulkan contoh dari sesi percakapan yang memang boleh digunakan, lalu membersihkan privasi dan meninjau kualitasnya. Mulai dari batch kecil agar pedoman pengumpulan bisa diperbaiki sebelum jumlahnya bertambah.
+
+Instruction: Aku ingin tahu apakah dialog buatan selalu buruk untuk pembelajaran.
+Response: Tidak selalu. Dialog buatan dapat berguna untuk menguji situasi tertentu, tetapi kualitas dan keragamannya perlu diperiksa. Yang perlu dihindari adalah pola dangkal yang membuat data hanya mengulang struktur kalimat yang sama.
+
+Instruction: Aku ingin mengukur variasi topik dalam korpus.
+Response: Kelompokkan topik secara kasar, hitung distribusinya, lalu periksa apakah ada tema yang terlalu mendominasi. Angka membantu melihat sebaran, tetapi peninjauan isi tetap diperlukan untuk memahami variasi sebenarnya.
+
+Instruction: Aku ingin memastikan setiap pasangan Instruction dan Response saling berhubungan.
+Response: Periksa apakah respons menanggapi maksud instruksi, memakai konteks yang tersedia, dan tidak menambahkan klaim yang tidak didukung. Pasangan yang tidak nyambung sebaiknya diperbaiki atau dikeluarkan.
+
+Instruction: Aku ingin menyimpan dialog multi-giliran dalam format Instruction dan Response yang sama.
+Response: Kamu bisa menaruh seluruh rangkaian giliran dalam satu nilai Instruction dan seluruh rangkaian balasan dalam Response, dengan penanda pembicara yang konsisten. Pastikan pemisah pasangan tetap sama agar pemroses data dapat membacanya.
+
+Instruction: Aku ingin Joni belajar dari sepuluh contoh dulu sebelum menambah ribuan.
+Response: Itu pendekatan yang masuk akal untuk memeriksa alur. Gunakan contoh kecil untuk memastikan format terbaca, hasil belajar tersimpan, dan evaluasi terpisah; setelah itu baru tingkatkan jumlahnya.
+
+Instruction: Aku ingin setiap batch korpus punya catatan jumlah yang benar.
+Response: Hitung jumlah baris Instruction secara otomatis setelah berkas disimpan dan bandingkan dengan angka pada header. Catatan jumlah sebaiknya diperbarui dari hasil pemeriksaan, bukan perkiraan saat menulis.
+
+Instruction: Aku ingin tahu apakah file teks 50 MB terlalu besar untuk proyek ini.
+Response: Tidak otomatis terlalu besar; dampaknya bergantung pada cara file dibaca, diproses, dan disimpan. Uji penggunaan memori serta waktu proses pada lingkungan target sebelum menentukan batas ukuran.
+
+Instruction: Aku ingin korpus bisa dibaca di komputer dan ponsel.
+Response: Gunakan teks UTF-8, format sederhana, dan pemisah yang konsisten. Hindari karakter kontrol yang tidak perlu dan uji pembacaan pada lingkungan yang memang akan menjalankan proses pembelajaran.
+
+Instruction: Aku ingin menambahkan korpus baru tanpa merusak data yang lama.
+Response: Simpan batch baru sebagai berkas terpisah terlebih dahulu, validasi jumlah dan formatnya, lalu gabungkan melalui proses yang menghasilkan keluaran baru. Pertahankan berkas lama sebagai cadangan.
+
+Instruction: Aku ingin Joni tidak menjadikan contoh dialog sebagai jawaban baku.
+Response: Proses pembelajaran harus menggunakan contoh untuk mengenali pola bahasa dan konteks, bukan mengambil satu balasan tetap setiap kali menemukan kalimat serupa. Evaluasi perlu menguji variasi konteks agar perbedaan itu terlihat.
+
+Instruction: Aku ingin menguji apakah respons Joni terlalu mirip dengan kalimat dalam korpus.
+Response: Bandingkan respons terhadap data uji dengan contoh yang ada, tetapi jangan hanya mengukur kemiripan kata. Periksa apakah respons sesuai konteks, menyampaikan informasi yang benar, dan mampu menanggapi situasi baru.
+
+Instruction: Aku ingin Joni bisa melanjutkan percakapan ketika topiknya berubah.
+Response: Uji perubahan topik secara bertahap, termasuk saat pengguna kembali ke topik lama. Joni perlu mengikuti maksud terbaru sambil mempertahankan detail lama yang masih relevan.
+
+Instruction: Aku ingin Joni tidak menganggap semua orang punya pengalaman yang sama.
+Response: Sertakan percakapan dengan latar, kebutuhan, dan pilihan yang berbeda. Respons yang baik menghindari asumsi umum dan bertanya ketika kondisi seseorang belum diketahui.
+
+Instruction: Aku ingin Joni memahami bahwa orang bisa bercanda saat membicarakan hal serius.
+Response: Konteks, hubungan, dan pilihan kata membantu membedakan candaan dari pernyataan serius. Jika dampaknya tidak jelas, Joni sebaiknya menanggapi dengan hati-hati daripada langsung menganggapnya lelucon.
+
+Instruction: Aku ingin Joni dapat meminta maaf ketika responsnya tidak tepat.
+Response: Sertakan contoh ketika respons awal keliru, pengguna mengoreksi, lalu Joni mengakui kesalahan dan memperbaikinya. Permintaan maaf sebaiknya disertai perubahan jawaban, bukan hanya ungkapan formal.
+
+Instruction: Aku ingin Joni menjelaskan alasan di balik sarannya.
+Response: Contoh yang baik menghubungkan saran dengan kebutuhan dan fakta yang disebut pengguna. Joni tidak perlu memberi penjelasan panjang setiap saat, tetapi alasan penting harus bisa dijelaskan saat diminta.
+
+Instruction: Aku ingin Joni bisa memberi jawaban singkat ketika pertanyaannya sederhana.
+Response: Respons perlu sebanding dengan kebutuhan pengguna. Pertanyaan sederhana biasanya cukup dijawab langsung, sedangkan persoalan rumit membutuhkan penjelasan dan batasan yang lebih lengkap.
+
+Instruction: Aku ingin Joni bisa mengatakan bahwa ia tidak yakin.
+Response: Sertakan contoh ketika informasi tidak lengkap atau saling bertentangan. Joni sebaiknya menyebut bagian yang belum pasti dan menjelaskan informasi apa yang dibutuhkan untuk menjawab lebih akurat.
+
+Instruction: Aku ingin korpus dialog Joni punya variasi gaya bahasa Indonesia.
+Response: Gunakan bahasa percakapan yang wajar dari beberapa situasi, tetapi tetap jaga agar maknanya jelas. Hindari meniru dialek secara berlebihan atau membuat stereotip tentang kelompok tertentu.
+
+Instruction: Aku ingin dialog Joni tidak semuanya memakai sapaan yang sama.
+Response: Variasikan cara orang membuka percakapan sesuai hubungan dan situasi, termasuk percakapan yang langsung masuk ke pokok masalah. Sapaan bukan pengganti konteks atau isi percakapan.
+
+Instruction: Aku ingin dialog yang menggambarkan orang sedang terburu-buru.
+Response: Buat konteks yang menunjukkan keterbatasan waktu dan respons yang langsung ke kebutuhan utama. Tetap pastikan informasi penting tidak dihilangkan hanya demi membuat percakapan singkat.
+
+Instruction: Aku ingin dialog yang menggambarkan orang sedang ragu mengambil keputusan.
+Response: Tampilkan alasan yang saling bertentangan, informasi yang belum lengkap, dan pertanyaan yang membantu memperjelas prioritas. Jangan selalu mengakhiri dialog dengan keputusan yang terlalu mudah.
+
+Instruction: Aku ingin dialog tentang kesalahpahaman akibat informasi yang tidak lengkap.
+Response: Perlihatkan bagaimana seseorang membuat dugaan, pihak lain menjelaskan konteks yang hilang, lalu keduanya memperbaiki pemahaman. Bagian klarifikasi sama pentingnya dengan kesalahpahaman awal.
+
+Instruction: Aku ingin dialog yang menunjukkan percakapan bisa berhenti tanpa kesimpulan besar.
+Response: Itu wajar dalam percakapan nyata. Sebagian obrolan hanya bertukar kabar atau menyepakati langkah kecil, tanpa harus menghasilkan nasihat atau penyelesaian menyeluruh.
+
+Instruction: Aku ingin menambah batch ketiga nanti dengan standar yang sama.
+Response: Pertahankan format, aturan privasi, pemeriksaan kualitas, dan catatan sumber. Simpan batch secara terpisah agar jumlah dan perubahan tiap tahap mudah dilacak.
