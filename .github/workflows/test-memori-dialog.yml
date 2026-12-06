@@ -1,0 +1,29 @@
+name: Tes Memori Dialog Joni
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil repositori
+        uses: actions/checkout@v4
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tes relevansi pencarian memori
+        run: python scripts/tes_chat_joni.py
+      - name: Tes struktur percakapan utuh
+        run: python scripts/tes_format_percakapan.py
+      - name: Tes integrasi mesin percakapan
+        run: |
+          python -m unittest discover -s tests -p 'test_chatbot_neural.py'
+          python -m unittest discover -s tests -p 'test_neural_generator.py'
