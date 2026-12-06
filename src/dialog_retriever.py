@@ -6,7 +6,7 @@ import math
 import re
 from pathlib import Path
 
-_TOKEN_RE = re.compile(r"[\\w]+", re.UNICODE)
+_TOKEN_RE = re.compile(r"[\w]+", re.UNICODE)
 
 
 def _tokens(text: str) -> list[str]:
@@ -25,17 +25,16 @@ class DialogRetriever:
         query_tokens = set(_tokens(query))
         if not query_tokens:
             return []
+        q_weights = {t: self.idf.get(t, 0.0) for t in query_tokens}
+        q_norm = math.sqrt(sum(v * v for v in q_weights.values()))
         scored = []
         for item in self.examples:
             doc = item["tokens"]
             common = query_tokens.intersection(doc)
             if not common:
                 continue
-            # Skor cosine pada bobot TF-IDF sederhana.
-            q_weights = {t: self.idf.get(t, 0.0) for t in query_tokens}
             d_weights = {t: tf * self.idf.get(t, 0.0) for t, tf in doc.items()}
             dot = sum(q_weights[t] * d_weights.get(t, 0.0) for t in common)
-            q_norm = math.sqrt(sum(v * v for v in q_weights.values()))
             d_norm = math.sqrt(sum(v * v for v in d_weights.values()))
             score = dot / (q_norm * d_norm) if q_norm and d_norm else 0.0
             scored.append({
