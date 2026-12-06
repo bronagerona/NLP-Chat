@@ -126,7 +126,7 @@ def build_index(
     return {
         "format": "joni-dialog-memory",
         "version": 1,
-        "method": "tf-idf-retrieval-plus-multi-turn-storage",
+        "method": "bm25-retrieval-plus-multi-turn-storage",
         "description": (
             "Pasangan lama diindeks untuk pencarian. Percakapan multi-giliran "
             "disimpan utuh dengan urutan pembicara dan tidak dijadikan jawaban tetap."
