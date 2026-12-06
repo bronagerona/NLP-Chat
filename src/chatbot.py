@@ -2,6 +2,9 @@
 
 import re
 from copy import deepcopy
+from pathlib import Path
+
+from src.dialog_retriever import DialogRetriever
 
 from main import muat_record_kamus
 from main import proyeksi_kamus
@@ -39,6 +42,14 @@ class Chatbot:
         self.konteks = konteks_baru()
         self.neural_generator = LocalNeuralGenerator(endpoint=neural_endpoint)
         self.persistent_memory = deepcopy(persistent_memory) if isinstance(persistent_memory, dict) else {}
+        memory_path = Path(__file__).resolve().parents[1] / "data" / "pengetahuan_dialog.json"
+        try:
+            self.dialog_retriever = (
+                DialogRetriever(memory_path) if memory_path.is_file() else None
+            )
+        except (OSError, ValueError, KeyError, TypeError):
+            # Chat tetap dapat berjalan jika memori belum tersedia atau rusak.
+            self.dialog_retriever = None
 
     def kirim(
         self, teks, variasi_realisasi=0, speaker_id=None, addressee_id=None,
@@ -192,6 +203,10 @@ class Chatbot:
             "response_plan": hasil_respons.get("response_plan"),
             "dialog_history": self.konteks.get("riwayat", []),
             "persistent_memory": deepcopy(self.persistent_memory),
+            "learned_dialog_context": (
+                self.dialog_retriever.context_for(teks)
+                if self.dialog_retriever is not None else {}
+            ),
         }
         respons_neural = self.neural_generator.generate(
             teks,
