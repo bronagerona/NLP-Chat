@@ -13,9 +13,9 @@ import re
 from collections import Counter
 from pathlib import Path
 
-TOKEN_RE = re.compile(r"[\\w]+", re.UNICODE)
+TOKEN_RE = re.compile(r"[\w]+", re.UNICODE)
 PAIR_RE = re.compile(
-    r"^Instruction:\\s*(.*?)\\s*\\nResponse:\\s*(.*)$", re.DOTALL
+    r"^Instruction:\s*(.*?)\s*\nResponse:\s*(.*)$", re.DOTALL
 )
 
 
@@ -27,7 +27,7 @@ def parse_pairs(path: Path) -> list[dict[str, str]]:
     text = path.read_text(encoding="utf-8-sig")
     pairs = []
     malformed = []
-    for number, block in enumerate(re.split(r"\\n\\s*\\n", text), start=1):
+    for number, block in enumerate(re.split(r"\n\s*\n", text), start=1):
         block = block.strip()
         if not block or block.startswith("#"):
             continue
@@ -48,7 +48,6 @@ def parse_pairs(path: Path) -> list[dict[str, str]]:
 
 
 def build_index(pairs: list[dict[str, str]]) -> dict:
-    # Dedup berdasarkan instruksi yang dinormalisasi; pertahankan urutan pertama.
     unique = []
     seen = set()
     for pair in pairs:
@@ -102,7 +101,7 @@ def main() -> int:
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix(target.suffix + ".tmp")
     temporary.write_text(
-        json.dumps(memory, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(memory, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     temporary.replace(target)
