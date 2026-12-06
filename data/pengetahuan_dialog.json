@@ -1,12 +1,14 @@
 {
   "format": "joni-dialog-memory",
   "version": 1,
-  "method": "tf-idf-retrieval",
-  "description": "Indeks pencarian pasangan dialog. Ini bukan model bahasa generatif dan tidak mengarang jawaban baru.",
+  "method": "tf-idf-retrieval-plus-multi-turn-storage",
+  "description": "Pasangan lama diindeks untuk pencarian. Percakapan multi-giliran disimpan utuh dengan urutan pembicara dan tidak dijadikan jawaban tetap.",
   "stats": {
     "source_pairs": 500,
     "unique_dialogs": 496,
-    "vocabulary_size": 813
+    "vocabulary_size": 813,
+    "source_conversations": 56,
+    "conversation_turns": 354
   },
   "idf": {
     "acara": 5.29229929,
@@ -6677,6 +6679,1760 @@
         "pikiranku": 1,
         "teralihkan": 1
       }
+    }
+  ],
+  "conversations": [
+    {
+      "id": 1,
+      "title": "Pagi yang terburu-buru",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Raka, ayo bangun. Katanya hari ini ada upacara."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Lima menit lagi, Yah. Selimutnya masih enak."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Lima menitmu dari tadi sudah tiga kali, Nak. Sarapannya keburu dingin."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku bangun, aku bangun. Tapi dasinya di mana?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Coba lihat dekat tas. Kemarin Ayah taruh di situ."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ketemu! Ternyata ketindih buku gambar."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Nah, sekarang cuci muka dulu. Nanti kita berangkat bareng."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Menu sarapan",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Hari ini mau telur dadar atau roti?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Telur dadar, tapi pinggirnya yang agak garing."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Wah, seleranya sama seperti Ayah."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kalian berdua kalau soal telur kompak. Sayurnya tetap dimakan, ya."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kalau timunnya boleh lebih banyak?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh. Ambil sendiri secukupnya."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku bagian cuci piring setelah ini."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Pulang sekolah",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, aku pulang!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Selamat datang. Kok wajahmu murung begitu?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Nilai matematikaku jelek. Padahal semalam sudah belajar."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Sini duduk dulu. Mau cerita atau mau istirahat sebentar?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Cerita aja. Aku salah di soal pecahan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Berarti kita tahu bagian mana yang perlu dilatih. Nilai itu bukan ukuran kamu pintar atau tidak."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Nanti malam kita coba beberapa soal bersama, ya."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Ayah pulang terlambat",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Raka, Ayah belum sampai. Kita makan dulu atau tunggu?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Tunggu sebentar, Bu. Aku mau cerita soal robot dari sekolah."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "(masuk) Maaf, Ayah terlambat. Jalanan macet sekali."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ayah! Robotku bisa jalan kalau rodanya didorong."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Wah, boleh Ayah lihat? Maaf ya kalian menunggu."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Tidak apa-apa. Makanannya masih hangat, ayo cuci tangan dulu."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Membagi pekerjaan rumah",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Akhir pekan ini rumah perlu dirapikan. Kita bagi tugas, yuk."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku bisa menyapu dan mengepel ruang tengah."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku bagian apa?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kamu rapikan mainan dan buku-bukumu. Ibu bereskan dapur."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kalau sudah selesai boleh main sepeda?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Tentu. Kita kerjakan dulu sama-sama supaya cepat selesai."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Mainan yang hilang",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, mobil merahku hilang!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Terakhir kamu main di mana?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Di ruang tengah. Terus aku bawa bantal ke kamar."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Tadi Ayah lihat ada mobil kecil dekat sofa."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ini dia! Nyelip di bawah sofa."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ketemu juga. Setelah main, kita taruh di kotak supaya besok gampang dicari."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Hujan sepulang sekolah",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Yah, hujannya deras. Kita jadi beli es krim?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Sepertinya kita tunda dulu. Jalanan juga mulai tergenang."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Di rumah ada pisang. Kita buat camilan hangat saja."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Pisang goreng?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh, kalau kamu bantu siapkan piring."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Ayah yang menggoreng. Kamu dan Ibu jadi tim penyemangat."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Obrolan sebelum tidur",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Sudah sikat gigi, Raka?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Sudah. Bu, besok boleh bangun lebih pagi?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Ada rencana apa?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku mau lihat matahari terbit dari halaman."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh, asal malam ini tidur cukup. Kalau masih mengantuk, kita lihat lain hari."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Oke. Selamat malam, Yah, Bu."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Selamat malam, jagoan."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Pasangan kelelahan",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Hari ini rasanya panjang sekali."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Sama. Dari pagi rapat, lalu jemput Raka dan belanja."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Mau aku yang siapkan makan malam?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh. Aku duduk sebentar dulu, ya."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku bisa bantu ambil sendok."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Wah, bantuan yang bagus. Kita kerja tim malam ini."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Raka tidak mau makan sayur",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Sayurnya belum disentuh, Nak."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku nggak suka brokoli."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Bagian mana yang tidak kamu suka? Rasanya atau teksturnya?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Teksturnya lembek."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kalau dimasak sebentar supaya masih renyah, mau coba sedikit?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Sedikit saja."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Sepakat. Kita cari cara masak yang kamu suka."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Ulang tahun sederhana",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Kok ruang tengah dihias balon?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Menurutmu kenapa?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Hari ini ulang tahunku! Aku kira kalian lupa."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Mana mungkin lupa. Selamat ulang tahun, Raka!"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Terima kasih! Kuenya boleh dipotong sekarang?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh. Tapi tunggu, kita foto bertiga dulu."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Senyumnya jangan dibuat-buat. Senyum karena bahagia saja."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Orang tua berbeda pendapat",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Menurutku Raka sudah boleh punya jam tidur sedikit lebih malam saat akhir pekan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Aku khawatir besoknya dia jadi sulit bangun."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku bisa bangun sendiri kok."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita coba setengah jam lebih malam, tapi tetap lihat apakah kamu cukup istirahat."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Baik, kita sepakati dulu untuk akhir pekan ini saja."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku setuju. Terima kasih sudah membicarakannya."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Raka bertengkar dengan teman",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Aku nggak mau main sama Dito lagi."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ada apa dengan kalian?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Dia bilang gambarku jelek, terus aku marah."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kamu sakit hati, ya. Kamu sempat bilang kalau perkataannya membuatmu sedih?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Belum. Aku langsung pergi."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kalau sudah tenang, kamu bisa menjelaskan perasaanmu. Kamu juga boleh dengar maksud dia."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Besok aku coba bicara."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Belanja bulanan",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Kita perlu susu, beras, sabun, dan buah."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku catat. Ada yang hampir habis lagi?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Sereal cokelat!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Itu bukan kebutuhan utama, tapi boleh masuk daftar kalau anggaran cukup."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku bisa pakai uang tabunganku?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita lihat harganya dulu. Bagus kalau kamu belajar merencanakan uang."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Tagihan listrik",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Tagihan listrik bulan ini naik."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Mungkin karena AC sering menyala sampai pagi."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku lupa mematikan lampu kamar kemarin."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Tidak apa-apa, kita belajar lebih teliti. Kalau keluar kamar, matikan lampu."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kita juga bisa atur AC dengan suhu nyaman, tidak perlu terlalu dingin."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku mau ikut mengingatkan."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Kamar berantakan",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Raka, Ibu hampir menginjak balok mainan di depan pintu."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Maaf, Bu. Aku sedang bikin kota-kotaan."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kota yang bagus perlu jalan yang aman juga. Bisa sisakan jalur untuk orang lewat?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Bisa. Nanti aku taruh baloknya di karpet."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Terima kasih. Karyamu boleh tetap dipajang sampai besok."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Malam tanpa gawai",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Bagaimana kalau malam ini kita simpan ponsel dan menonton sesuatu bersama?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Aku setuju. Sudah lama kita tidak duduk bertiga."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Boleh pilih film animasi?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Boleh, asal kita pilih yang bisa dinikmati bersama."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Setelah film, kita ngobrol sebentar sebelum tidur."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Asyik. Ponsel Ayah juga disimpan, ya!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Siap, Bos kecil."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Kabar dari sekolah",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Bu Guru mengirim pesan. Katanya kamu membantu teman yang jatuh."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Dia menjatuhkan kotak pensilnya. Aku bantu pungut."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Itu perhatian yang baik."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Tapi aku juga pernah lupa bantu teman."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kita tidak harus sempurna setiap saat. Yang penting mau peduli dan belajar."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Besok aku mau ajak dia main."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Ibu sedang sakit ringan",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Kamu istirahat saja. Biar aku yang urus makan malam."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Terima kasih. Kepalaku agak pusing sejak siang."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Bu, aku ambilkan air putih?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh, terima kasih sayang."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Raka, setelah itu kita rapikan meja makan bersama."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Oke. Ibu jangan lupa istirahat."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Ayah kehilangan barang",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Ada yang lihat kunci motor?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Coba cek meja dekat pintu. Tadi kamu taruh belanjaan di sana."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku lihat Ayah meletakkannya di atas kulkas kecil."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Benar juga! Kok bisa sampai sana?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Mungkin tanganmu penuh waktu pulang."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Terima kasih, detektif Raka."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Belajar naik sepeda",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Yah, jangan dilepas dulu!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Tenang, Ayah masih pegang bagian belakang sadelnya."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kamu sudah bisa menjaga keseimbangan beberapa detik tadi."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku takut jatuh."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Takut itu wajar. Kita berhenti sebentar kalau kamu perlu."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Coba sekali lagi, tapi pelan-pelan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kami di sini. Kamu yang tentukan kapan siap."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Menanam tanaman",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Lubangnya jangan terlalu dalam, Raka."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Begini, Bu?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Iya. Sekarang masukkan bibitnya, lalu tutup tanah perlahan."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Besok sudah ada tomat?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Belum secepat itu. Tanaman perlu waktu dan dirawat."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita buat jadwal menyiram. Kamu mau jadi penjaga tanaman?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Mau! Aku kasih nama Tomi."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Tetangga meminjam gula",
+      "turns": [
+        {
+          "speaker": "Tok tok. Tetangga",
+          "text": "Maaf mengganggu, boleh pinjam sedikit gula?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Tentu, tunggu sebentar ya."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Bu, kenapa kita meminjamkan?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Karena tetangga sedang membutuhkan. Lain kali mungkin kita juga perlu bantuan."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Hidup bertetangga enak kalau saling menghargai."
+        },
+        {
+          "speaker": "Tetangga",
+          "text": "Terima kasih banyak. Nanti saya kembalikan wadahnya."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Menyambut kakek nenek",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Nenek! Kakek! Kapan datang?"
+        },
+        {
+          "speaker": "Nenek",
+          "text": "Baru saja. Wah, kamu tambah tinggi!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Hati-hati dengan tasnya, Bu. Biar saya bawakan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ayo masuk. Kami sudah siapkan teh dan makanan kecil."
+        },
+        {
+          "speaker": "Kakek",
+          "text": "Raka, masih suka menggambar pesawat?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Masih! Nanti aku tunjukkan buku gambarku."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Memilih kegiatan akhir pekan",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Sabtu nanti kita ke taman atau bersepeda?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Aku ingin ke taman. Bisa piknik kecil."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku mau bersepeda!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Bagaimana kalau pagi kita bersepeda ke taman, lalu makan bekal di sana?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kedengarannya cocok."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku pilih bekalnya. Roti keju!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Baik, tapi kita siapkan bersama."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Raka takut gelap",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, lampunya jangan dimatikan semua."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kamu masih takut gelap?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Iya. Bayangan lemari kelihatan seperti monster."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita lihat bersama, ya. Itu cuma bayangan jaket yang tergantung."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Oh, ternyata jaket Ayah."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kita nyalakan lampu tidur kecil. Kalau sudah lebih nyaman, kamu bisa coba tidur."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Makasih. Temani aku sebentar?"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Membuat kue bersama",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Tepungnya masukkan sedikit-sedikit, jangan sekaligus."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kalau aku aduk cepat boleh?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Boleh, tapi hati-hati jangan sampai tepungnya terbang ke mana-mana."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Yah, hidung Ayah putih!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Wah, aku jadi manusia donat."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kalian berdua, fokus dulu. Adonannya hampir siap."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ini bagian paling seru!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Ayah dan ibu ingin waktu berdua",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Sudah lama kita tidak minum teh berdua setelah Raka tidur."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Iya. Minggu ini kita selalu sibuk."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Malam ini kita duduk di teras sebentar, yuk."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Boleh. Aku siapkan teh."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku dengar! Aku sudah tidur kok…"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Hahaha, ternyata belum. Ayo, waktunya benar-benar tidur."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Selamat malam. Jangan ngobrol sampai terlalu larut."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Raka ingin hewan peliharaan",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, aku ingin punya kucing."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Memelihara hewan itu tanggung jawab besar. Kamu sudah tahu harus memberi makan dan membersihkan tempatnya?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita juga perlu menghitung biaya makanan dan perawatan."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku bisa bantu. Aku mau belajar."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kita kunjungi tempat adopsi dulu dan cari tahu kebutuhannya."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Jadi belum tentu langsung boleh?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Betul. Kita pastikan seluruh keluarga siap."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Kucing tetangga masuk rumah",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Yah! Ada kucing di dapur!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Sepertinya kucing Pak Budi. Jangan dikejar, nanti dia takut."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kita buka pintu sedikit dan panggil pemiliknya."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Boleh aku kasih ikan?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Jangan dulu. Kita tidak tahu makanan yang cocok untuknya."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Nah, Pak Budi datang. Kucingnya ternyata pintar mencari jalan."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Rencana pindah rumah",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Ayah, kita perlu bicara soal kemungkinan pindah rumah."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Iya. Rumah sekarang mulai sempit, tapi aku tahu Raka suka lingkungan ini."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku nggak mau jauh dari teman-temanku."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Wajar kalau kamu merasa begitu. Belum ada keputusan hari ini."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kalau jadi pindah, kita akan cari cara supaya kamu tetap bisa bertemu teman."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku boleh ikut melihat rumah barunya?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Tentu. Pendapatmu penting buat kami."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Membahas uang dengan jujur",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Bulan ini kita perlu lebih hati-hati mengatur pengeluaran."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Berarti kita tidak jadi beli permainan baru?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Mungkin kita tunda dulu. Ada kebutuhan rumah yang harus didahulukan."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku sedikit kecewa."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Boleh kecewa. Kita bisa menabung bersama kalau kamu masih menginginkannya nanti."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Yang penting kita bicarakan dengan jujur dan tidak saling menyalahkan."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Ibu pulang kerja dengan kabar baik",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Aku punya kabar! Proyek di kantor akhirnya selesai."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Wah, selamat! Pasti lega sekali."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Berarti Ibu libur besok?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Tidak, besok tetap kerja. Tapi malam ini Ibu mau merayakan kecil-kecilan."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita pesan makanan kesukaanmu?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Tidak perlu mahal. Makan bersama kalian saja sudah menyenangkan."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "title": "Ayah kecewa karena gagal",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Presentasiku tadi tidak berjalan seperti yang kuharapkan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Mau cerita bagian mana yang sulit?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku gugup dan lupa beberapa hal."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ayah juga boleh salah, kan? Aku juga sering salah waktu menggambar."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Betul. Terima kasih sudah mengingatkan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Setelah istirahat, mungkin kamu bisa catat apa yang ingin diperbaiki untuk kesempatan berikutnya."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Raka belajar meminta maaf",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, tadi aku membentak Ayah. Aku mau minta maaf."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kamu bisa bicara langsung dengannya. Ayah ada di ruang tengah."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Yah, maaf tadi aku membentak. Aku kesal karena mainanku rusak."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Terima kasih sudah bilang begitu. Ayah juga minta maaf karena tadi tidak mendengarkan dulu."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kita bisa memperbaikinya bersama?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Tentu. Kita lihat bagian mana yang lepas."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "title": "Makan malam tanpa televisi",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Televisinya kita matikan dulu, ya."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kenapa? Aku sedang menonton berita kartun."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Supaya kita bisa ngobrol sambil makan."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kalau begitu aku mau cerita tentang teman sebangkuku."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Silakan. Ayah dengarkan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Setelah itu, Ibu juga mau cerita tentang kejadian lucu di kantor."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "title": "Raka ingin tidur di kamar orang tua",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, malam ini aku boleh tidur di kamar Ibu dan Ayah?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ada yang membuatmu tidak nyaman di kamar sendiri?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku habis mimpi buruk."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kamu boleh duduk bersama kami sampai tenang. Setelah itu kita temani kamu kembali ke kamar."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ayah janji temani sampai aku mengantuk?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Janji. Kita baca satu cerita dulu."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "title": "Membuat aturan penggunaan komputer",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Kita perlu sepakat kapan komputer dipakai untuk bermain."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Tapi aku sedang menyelesaikan bangunan di game."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kamu bisa simpan dulu. Bagaimana kalau setelah tugas sekolah selesai, ada waktu bermain yang disepakati?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kalau akhir pekan lebih lama?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Bisa dibicarakan. Yang penting tidur, belajar, dan kegiatan lain tetap cukup."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Oke. Aku mau ikut bikin jadwalnya."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Merapikan foto lama",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Ayah, lihat foto kita waktu Raka masih bayi."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Wah, rambutnya dulu tipis sekali."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Itu aku? Kok kecil banget?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Iya. Dulu kamu suka tertidur di bahu Ayah."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ceritakan lagi waktu aku pertama kali jalan."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kamu melangkah dua kali, lalu duduk. Kami senang sekali waktu itu."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "title": "Keluarga terlambat berangkat",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Kita harus berangkat sepuluh menit lagi."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Bekalnya belum masuk tas."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku belum menemukan sepatu sebelah kiri!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Coba lihat dekat rak. Sepatumu ada di samping sandal."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Ketemu. Kenapa barangku suka jalan sendiri?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Mungkin karena kamu sering meletakkannya di tempat yang berbeda."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Nanti kita buat tempat khusus untuk sepatu."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "title": "Raka ingin membantu memasak",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Aku mau potong wortelnya."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Pisau besar belum boleh kamu pakai sendiri. Kamu bisa cuci wortel dan memisahkan daun bawang."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Ayah bantu bagian yang perlu pisau."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku juga mau mengaduk sup."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh setelah panci diangkat dan tidak terlalu panas."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku jadi koki bagian persiapan!"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "title": "Mendengar pendapat anak",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Kita mau mengecat ruang tengah. Menurutmu warna apa?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Biru muda!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ibu suka warna krem karena terasa hangat."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Bagaimana kalau satu dinding biru muda dan sisanya krem?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Boleh! Dinding birunya buat tempat gambar-gambarku."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kita cari contoh warna dulu sebelum membeli cat."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "title": "Saat listrik padam",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, lampunya mati!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Sepertinya listrik padam. Tetap tenang, ya."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku ambil senter. Jangan berjalan dulu sebelum ruangan cukup terang."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kita bisa main tebak-tebakan?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Bisa. Kita duduk di ruang tengah sambil menunggu."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Ini malah jadi malam keluarga tanpa televisi."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "title": "Mengunjungi rumah sakit untuk menjenguk",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Kita akan menjenguk Tante sebentar. Ingat, bicara pelan di rumah sakit."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku boleh bawa gambar buat Tante?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Tentu. Itu hadiah yang bagus."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku gambar bunga dan rumah."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Tante pasti senang. Kalau Tante lelah, kita tidak perlu lama-lama."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku akan tanya dulu apakah Tante mau melihat gambarku."
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "title": "Raka merasa tidak didengarkan",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Kalau aku cerita, Ayah selalu lihat ponsel."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Oh. Ayah tidak sadar kamu merasa begitu. Maaf."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Terima kasih sudah menyampaikan perasaanmu, Raka."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Sekarang Ayah simpan ponsel. Ceritakan lagi dari awal, Ayah dengarkan."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Tadi di sekolah aku dipilih jadi ketua kelompok."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Wah, itu kabar penting. Bagaimana perasaanmu?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Senang, tapi juga agak takut."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "title": "Menyusun jadwal keluarga",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Kita tempel kalender keluarga di kulkas, yuk."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku tandai jadwal kerja dan belanja."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku tandai latihan sepak bola!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ibu tandai jadwal sekolah dan kegiatan rumah."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kalau ada perubahan, kita perbarui bersama."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku mau pakai stiker bintang untuk hari ulang tahunku."
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "title": "Hari pertama sekolah baru",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Aku agak gugup masuk sekolah baru."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Itu wajar. Banyak hal yang belum kamu kenal."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kamu tidak harus langsung punya banyak teman di hari pertama."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kalau aku duduk sendirian bagaimana?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kamu bisa mulai dengan menyapa satu teman atau bertanya tentang kelas."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Nanti sepulang sekolah, ceritakan bagaimana harimu. Kami siap mendengarkan."
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "title": "Membahas pekerjaan rumah sekolah",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "PR-ku banyak sekali."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Coba kita lihat dulu. Mana yang harus dikumpulkan besok?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita urutkan. Kerjakan satu bagian, lalu istirahat sebentar."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku mau mulai dari yang paling mudah."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Boleh. Kalau ada soal yang sulit, tandai supaya bisa kita bahas."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Kalau selesai, aku masih punya waktu bermain?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita atur waktunya supaya dua-duanya kebagian."
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "title": "Salah paham antara suami istri",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Aku kira kamu yang akan menjemput Raka."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Aku sudah bilang tadi pagi kalau rapatku selesai terlambat."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Maaf, sepertinya aku salah menangkap. Aku langsung berangkat sekarang."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Terima kasih. Lain kali kita tulis perubahan jadwal di kalender."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku masih di tempat les. Jangan buru-buru, Yah."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Baik, Ayah kabari kalau sudah dekat."
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "title": "Menyambut hari raya",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Besok kita mulai menyiapkan rumah untuk hari raya."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku pasang lampu hias di teras."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku bantu membuat kartu ucapan!"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Bagus. Kita juga perlu membagi waktu supaya tidak kelelahan."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Nanti sore kita belanja bahan bersama."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku mau ikut memilih kue."
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "title": "Keluarga membatalkan rencana",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Sepertinya kita tidak jadi pergi ke pantai hari ini. Cuacanya buruk."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Yah, padahal aku sudah menyiapkan ember pasir."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ibu tahu kamu kecewa. Kita bisa pilih hari lain saat cuaca lebih baik."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Hari ini kita bisa ngapain?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Bagaimana kalau bikin kemah-kemahan di ruang tengah?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Pakai selimut dan senter?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Setuju. Kita buat petualangan di rumah."
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "title": "Menyelesaikan konflik soal televisi",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Aku mau nonton kartun!"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Ayah sedang menonton pertandingan."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Kita punya satu televisi. Bagaimana kalau bergantian?"
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku nonton setelah babak ini selesai?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Boleh. Ayah beri tahu kalau sudah selesai."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Sambil menunggu, kamu bisa pilih kartun yang mau ditonton nanti."
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "title": "Ibu ingin melanjutkan hobi",
+      "turns": [
+        {
+          "speaker": "Ibu",
+          "text": "Aku ingin mulai melukis lagi. Sudah lama sekali tidak menyentuh kuas."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Bagus dong. Kamu mau mulai kapan?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Mungkin Minggu pagi, saat rumah agak tenang."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku boleh ikut melukis?"
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Tentu. Kita siapkan kertas untukmu juga."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku bagian membuatkan teh dan menjaga meja tetap rapi."
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "title": "Ayah belajar dari anak",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Yah, tombol ini bisa bikin gambar jadi lebih besar."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Oh, begitu? Ayah belum tahu fitur itu."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Sekarang Raka jadi guru teknologi di rumah."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku ajari Ayah, tapi Ayah harus dengarkan baik-baik."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Siap, Bu Guru. Kalau Ayah salah pencet, jangan diketawain."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku ketawa sedikit saja."
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "title": "Anak ingin punya ruang sendiri",
+      "turns": [
+        {
+          "speaker": "Raka",
+          "text": "Bu, aku ingin kamarku tidak dimasuki tanpa mengetuk."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Baik. Kamu ingin punya privasi, ya?"
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Kita bisa sepakat semua orang mengetuk dulu sebelum masuk, kecuali keadaan darurat."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Iya. Aku juga akan mengetuk kalau mau masuk kamar Ayah dan Ibu."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Itu adil. Terima kasih sudah membicarakannya."
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "title": "Keluarga berbagi cerita hari ini",
+      "turns": [
+        {
+          "speaker": "Ayah",
+          "text": "Sebelum tidur, kita cerita satu hal yang paling berkesan hari ini."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Aku senang karena akhirnya bisa makan siang dengan teman lama."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Aku senang waktu berhasil mencetak gol."
+        },
+        {
+          "speaker": "Ayah",
+          "text": "Aku senang bisa pulang lebih awal dan makan bersama kalian."
+        },
+        {
+          "speaker": "Ibu",
+          "text": "Ternyata hari biasa juga punya banyak hal menyenangkan."
+        },
+        {
+          "speaker": "Raka",
+          "text": "Besok kita cerita lagi, ya."
+        }
+      ]
     }
   ]
 }
