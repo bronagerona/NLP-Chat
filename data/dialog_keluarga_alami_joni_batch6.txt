@@ -1,5 +1,5 @@
 # Korpus dialog alami keluarga untuk pembelajaran Joni
-# Batch 6: 76 percakapan multi-giliran
+# Batch 6: 96 percakapan multi-giliran
 # Fokus: percakapan sehari-hari antara ayah, ibu, dan anak dalam kehidupan rumah tangga
 # Dialog menggunakan pergiliran pembicara dan konteks percakapan, bukan pasangan tanya-jawab tunggal.
 # Setiap percakapan dipisahkan satu baris kosong.
