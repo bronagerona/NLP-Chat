@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Bangun indeks pengetahuan dialog Joni dari pasangan Instruction/Response.
+"""Bangun memori dialog Joni dari pasangan dan percakapan multi-giliran.
 
-Tidak memakai Gemma, llama.cpp, GPU, dependensi eksternal, atau model generatif.
-Hasilnya adalah memori dialog yang dapat dicari kembali (retrieval).
+Pasangan Instruction/Response tetap disimpan pada indeks lama. Percakapan
+multi-giliran disimpan utuh beserta urutan pembicara; tidak diubah menjadi
+bank jawaban atau template respons.
 """
 from __future__ import annotations
 
@@ -17,6 +18,8 @@ TOKEN_RE = re.compile(r"[\w]+", re.UNICODE)
 PAIR_RE = re.compile(
     r"^Instruction:\s*(.*?)\s*\nResponse:\s*(.*)$", re.DOTALL
 )
+TURN_RE = re.compile(r"^([^:\n]{1,60}):\s*(.+)$")
+TITLE_RE = re.compile(r"^#\s*\d+\s*[—-]\s*(.+)$")
 
 
 def tokenize(text: str) -> list[str]:
@@ -41,13 +44,59 @@ def parse_pairs(path: Path) -> list[dict[str, str]]:
         else:
             malformed.append(number)
     if malformed:
-        raise ValueError(f"Blok dialog tidak valid (urutan blok): {malformed[:10]}")
+        raise ValueError(f"Blok pasangan tidak valid (urutan blok): {malformed[:10]}")
     if not pairs:
-        raise ValueError("Tidak ada pasangan dialog yang ditemukan.")
+        raise ValueError(f"Tidak ada pasangan Instruction/Response di {path}.")
     return pairs
 
 
-def build_index(pairs: list[dict[str, str]]) -> dict:
+def parse_conversations(path: Path) -> list[dict]:
+    """Baca blok percakapan berisi baris 'Nama Pembicara: ucapan'."""
+    text = path.read_text(encoding="utf-8-sig")
+    conversations = []
+    malformed = []
+    for number, block in enumerate(re.split(r"\n\s*\n", text), start=1):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        if not lines:
+            continue
+        title = None
+        turns = []
+        for line in lines:
+            if line.startswith("#"):
+                title_match = TITLE_RE.match(line)
+                if title_match:
+                    title = title_match.group(1).strip()
+                continue
+            match = TURN_RE.fullmatch(line)
+            if not match:
+                malformed.append((number, line[:80]))
+                continue
+            speaker, utterance = (part.strip() for part in match.groups())
+            if not speaker or not utterance:
+                malformed.append((number, line[:80]))
+                continue
+            turns.append({"speaker": speaker, "text": utterance})
+        if turns:
+            if len(turns) < 2:
+                malformed.append((number, "percakapan kurang dari dua giliran"))
+            else:
+                conversations.append({
+                    "id": len(conversations) + 1,
+                    "title": title or f"Percakapan {len(conversations) + 1:03d}",
+                    "turns": turns,
+                })
+    if malformed:
+        raise ValueError(
+            f"Baris percakapan tidak valid (blok, cuplikan): {malformed[:10]}"
+        )
+    if not conversations:
+        raise ValueError(f"Tidak ada percakapan multi-giliran di {path}.")
+    return conversations
+
+
+def build_index(
+    pairs: list[dict[str, str]], conversations: list[dict] | None = None
+) -> dict:
     unique = []
     seen = set()
     for pair in pairs:
@@ -72,32 +121,51 @@ def build_index(pairs: list[dict[str, str]]) -> dict:
             "response": pair["response"],
             "tokens": dict(sorted(tf.items())),
         })
+
+    full_conversations = conversations or []
     return {
         "format": "joni-dialog-memory",
         "version": 1,
-        "method": "tf-idf-retrieval",
+        "method": "tf-idf-retrieval-plus-multi-turn-storage",
         "description": (
-            "Indeks pencarian pasangan dialog. Ini bukan model bahasa generatif "
-            "dan tidak mengarang jawaban baru."
+            "Pasangan lama diindeks untuk pencarian. Percakapan multi-giliran "
+            "disimpan utuh dengan urutan pembicara dan tidak dijadikan jawaban tetap."
         ),
         "stats": {
             "source_pairs": len(pairs),
             "unique_dialogs": len(unique),
             "vocabulary_size": len(idf),
+            "source_conversations": len(full_conversations),
+            "conversation_turns": sum(
+                len(item["turns"]) for item in full_conversations
+            ),
         },
         "idf": idf,
         "examples": examples,
+        "conversations": full_conversations,
     }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="data/dialog_alami_joni_216.txt")
+    parser.add_argument(
+        "--conversation-input",
+        action="append",
+        default=[],
+        help="File percakapan multi-giliran; opsi ini boleh diulang.",
+    )
     parser.add_argument("--output", default="data/pengetahuan_dialog.json")
     args = parser.parse_args()
-    source, target = Path(args.input), Path(args.output)
+
+    source = Path(args.input)
     pairs = parse_pairs(source)
-    memory = build_index(pairs)
+    conversations = []
+    for conversation_path in args.conversation_input:
+        conversations.extend(parse_conversations(Path(conversation_path)))
+
+    memory = build_index(pairs, conversations)
+    target = Path(args.output)
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix(target.suffix + ".tmp")
     temporary.write_text(
@@ -109,7 +177,9 @@ def main() -> int:
     print(
         "Belajar dialog selesai: "
         f"{stats['source_pairs']} pasangan dibaca, "
-        f"{stats['unique_dialogs']} dialog unik, "
+        f"{stats['unique_dialogs']} pasangan unik, "
+        f"{stats['source_conversations']} percakapan utuh, "
+        f"{stats['conversation_turns']} giliran, "
         f"{stats['vocabulary_size']} kata indeks."
     )
     print(f"Memori tersimpan: {target}")
