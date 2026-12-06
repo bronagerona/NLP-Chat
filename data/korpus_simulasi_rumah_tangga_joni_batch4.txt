@@ -1,0 +1,390 @@
+# Korpus percakapan simulasi rumah tangga untuk pembelajaran Joni
+# Batch 4: 128 pasangan Instruction-Response
+# Fokus: keluarga suami, istri, anak, rutinitas, kebutuhan, hubungan, dan kejadian rumah tangga
+# Format mengikuti data/dialog_alami_joni_500.txt
+# Setiap pasangan dipisahkan satu baris kosong.
+# Data ini adalah bahan pembelajaran dan perancangan simulasi, bukan template dialog tetap.
+
+Instruction: Aku ingin membuat game simulasi keluarga yang berisi suami, istri, dan anak. Apa yang membuat kehidupan rumah tangganya terasa hidup?
+Response: Kehidupan terasa hidup jika setiap anggota keluarga punya kebutuhan, kebiasaan, tujuan, hubungan, dan reaksi yang berubah mengikuti kejadian. Pemain sebaiknya bisa melihat rutinitas berkembang, bukan hanya menyelesaikan tugas.
+
+Instruction: Suamiku dalam game selalu pulang kerja lalu langsung tidur. Bagaimana membuat rutinitasnya lebih menarik?
+Response: Berikan beberapa kemungkinan setelah bekerja, seperti menyapa keluarga, makan, membantu pekerjaan rumah, bermain dengan anak, atau beristirahat. Pilihannya dapat dipengaruhi energi, suasana hati, dan hubungan keluarga.
+
+Instruction: Istri dalam game ingin bekerja tetapi juga harus mengurus anak. Bagaimana membuatnya adil?
+Response: Jangan otomatis membebankan pengasuhan kepada istri. Bagi tanggung jawab berdasarkan jadwal dan keputusan keluarga, sehingga suami juga dapat memasak, membersihkan rumah, menemani anak, atau mengambil cuti.
+
+Instruction: Anak dalam game selalu menuruti orang tua. Bukankah itu tidak realistis?
+Response: Anak dapat memiliki kepribadian dan tingkat kemandirian berbeda. Ia bisa bertanya, menolak, penasaran, takut, atau berinisiatif sesuai usia, pengalaman, kebutuhan, dan hubungan dengan orang tuanya.
+
+Instruction: Aku ingin keluarga punya jadwal harian yang tidak kaku.
+Response: Buat rutinitas sebagai kecenderungan, bukan skrip wajib. Karakter bisa menyimpang karena lapar, sakit, tamu datang, tugas mendadak, atau keinginan pribadi.
+
+Instruction: Bagaimana kebutuhan dasar keluarga sebaiknya disimulasikan?
+Response: Kebutuhan dapat mencakup lapar, haus, tidur, kebersihan, kenyamanan, keamanan, dan interaksi sosial. Tingkat kebutuhan berubah seiring waktu dan dipengaruhi tindakan serta lingkungan.
+
+Instruction: Kalau anak lapar ketika kedua orang tuanya sedang sibuk, apa yang sebaiknya terjadi?
+Response: Sistem dapat menilai siapa yang lebih tersedia, seberapa mendesak kebutuhan anak, dan apakah anak cukup mandiri untuk mengambil makanan aman. Situasi itu bisa memicu pilihan atau konsekuensi yang berbeda.
+
+Instruction: Aku ingin suami dan istri punya hubungan yang berkembang.
+Response: Hubungan bisa berubah melalui percakapan, perhatian, kerja sama, konflik, janji yang ditepati, dan waktu bersama. Satu tindakan tidak harus langsung mengubah hubungan secara drastis.
+
+Instruction: Bagaimana membuat pertengkaran pasangan terasa masuk akal?
+Response: Pertengkaran sebaiknya muncul dari konteks, seperti kelelahan, salah paham, pembagian tugas, atau tekanan keuangan. Berikan kesempatan untuk menjelaskan, menenangkan diri, dan memperbaiki hubungan.
+
+Instruction: Apakah pasangan dalam game harus selalu romantis?
+Response: Tidak. Mereka juga bisa merasa lelah, berbeda pendapat, bercanda, diam bersama, atau sibuk dengan urusan masing-masing. Kedekatan justru terasa lebih alami jika punya variasi.
+
+Instruction: Aku ingin anak bisa belajar dari perilaku orang tuanya.
+Response: Anak dapat mengamati kebiasaan yang berulang, seperti cara meminta maaf, merapikan barang, mengelola emosi, atau menyelesaikan konflik. Pengaruhnya berkembang perlahan, bukan berubah seketika.
+
+Instruction: Bagaimana mensimulasikan waktu makan keluarga?
+Response: Anggota keluarga bisa memiliki jadwal dan tingkat lapar berbeda. Jika beberapa orang tersedia, mereka dapat berkumpul; jika tidak, makan sendiri tetap mungkin dan memengaruhi suasana rumah.
+
+Instruction: Rumah dalam game perlu punya pekerjaan rumah apa saja?
+Response: Contohnya memasak, mencuci piring, mencuci pakaian, menyapu, membuang sampah, merapikan mainan, membersihkan kamar mandi, dan merawat tanaman. Frekuensi serta dampaknya bergantung pada jumlah penghuni dan kebiasaan.
+
+Instruction: Aku tidak mau pekerjaan rumah menjadi daftar tugas membosankan.
+Response: Buat pekerjaan rumah muncul dari keadaan lingkungan dan kebutuhan keluarga. Pemain dapat mengatur prioritas, membagi tugas, atau menerima konsekuensi ringan ketika pekerjaan tertunda.
+
+Instruction: Bagaimana membuat anak punya rutinitas sekolah?
+Response: Anak dapat bangun, bersiap, sarapan, membawa perlengkapan, berangkat, mengikuti kegiatan, lalu pulang dan beristirahat. Rutinitas dipengaruhi usia, kesiapan, jarak, dan kejadian hari itu.
+
+Instruction: Anak lupa mengerjakan pekerjaan rumah sekolah. Apa yang menarik untuk disimulasikan?
+Response: Orang tua bisa mengetahui hal itu dari percakapan atau catatan sekolah. Mereka dapat membantu menyusun waktu belajar, memberi ruang anak mencoba sendiri, atau membahas tanggung jawab dengan tenang.
+
+Instruction: Aku ingin anak punya minat yang berbeda dari orang tuanya.
+Response: Berikan minat yang berkembang dari pengalaman dan pilihan anak, misalnya menggambar, musik, olahraga, membaca, atau berkebun. Orang tua dapat mendukung, tidak memahami, atau belajar menghargai minat tersebut.
+
+Instruction: Bagaimana membedakan karakter anak yang pemalu dan yang aktif?
+Response: Karakter dapat memengaruhi cara anak mendekati orang, merespons keramaian, mencoba hal baru, dan meminta bantuan. Sifat itu bukan label mutlak dan dapat berubah karena pengalaman.
+
+Instruction: Aku ingin keluarga bisa mengadakan kegiatan akhir pekan.
+Response: Keluarga dapat memilih jalan-jalan, memasak bersama, bermain di rumah, mengunjungi kerabat, atau beristirahat. Keputusan dipengaruhi uang, cuaca, energi, dan minat anggota keluarga.
+
+Instruction: Bagaimana jika suami ingin menonton pertandingan sedangkan istri ingin mengajak anak ke taman?
+Response: Keduanya bisa bernegosiasi, membagi waktu, atau memilih kegiatan lain. Hasilnya dapat memengaruhi suasana hati, tetapi tidak perlu membuat salah satu pihak selalu mengalah.
+
+Instruction: Aku ingin karakter bisa mengingat kejadian keluarga.
+Response: Simpan ingatan yang bermakna seperti ulang tahun, pertolongan, janji, pertengkaran, atau kegiatan bersama. Ingatan dapat memengaruhi reaksi pada situasi berikutnya.
+
+Instruction: Apakah setiap percakapan harus punya pilihan dialog?
+Response: Tidak. Sebagian percakapan dapat berlangsung singkat secara alami, sementara momen penting memberi pemain pilihan. Terlalu banyak pilihan justru membuat interaksi terasa seperti formulir.
+
+Instruction: Bagaimana membuat anak meminta perhatian ketika orang tuanya sibuk?
+Response: Anak dapat mendekat, memanggil, menunjukkan hasil gambar, atau mengajak bermain. Respons orang tua dipengaruhi fokus, kelelahan, hubungan, dan urgensi pekerjaan.
+
+Instruction: Aku ingin suami bisa mengambil inisiatif tanpa selalu diperintah pemain.
+Response: Karakter dapat mengenali kebutuhan rumah, mengingat tugas yang belum selesai, dan bertindak sesuai kebiasaan serta kemampuannya. Pemain tetap bisa mengubah prioritas atau menghentikan tindakan.
+
+Instruction: Bagaimana membuat istri punya tujuan pribadi di luar keluarga?
+Response: Berikan aspirasi seperti menyelesaikan pendidikan, mengembangkan karier, berkarya, berolahraga, atau bertemu teman. Tujuan pribadi berjalan berdampingan dengan hubungan dan tanggung jawab rumah tangga.
+
+Instruction: Aku ingin keluarga punya teman dan tetangga yang sering berkunjung.
+Response: Setiap tetangga dapat memiliki hubungan, jadwal, dan alasan berkunjung. Kunjungan bisa menyenangkan, merepotkan, atau membuka cerita baru bergantung pada situasi.
+
+Instruction: Bagaimana mensimulasikan ulang tahun anak?
+Response: Persiapan dapat mencakup memilih makanan, mengundang teman, menghias ruangan, dan mengatur anggaran. Anak mungkin punya harapan sendiri dan bereaksi berbeda terhadap acara yang berlangsung.
+
+Instruction: Apa yang terjadi jika keluarga tidak punya cukup uang untuk membeli kebutuhan?
+Response: Tampilkan pilihan yang masuk akal seperti menunda pembelian nonpenting, mencari pemasukan tambahan, mengurangi pengeluaran, atau meminta bantuan. Hindari membuat keluarga langsung gagal hanya karena satu kekurangan.
+
+Instruction: Aku ingin sistem keuangan rumah tangga yang mudah dipahami.
+Response: Catat pemasukan, pengeluaran rutin, kebutuhan anak, tagihan, tabungan, dan biaya tak terduga. Tampilkan ringkasan yang jelas agar pemain dapat membuat keputusan tanpa menghitung terlalu banyak angka.
+
+Instruction: Bagaimana jika suami kehilangan pekerjaan?
+Response: Kejadian itu dapat memengaruhi pendapatan, rutinitas, kepercayaan diri, dan suasana keluarga. Pasangan dapat membicarakan anggaran, mencari pekerjaan, membagi tugas, dan saling mendukung.
+
+Instruction: Istri mendapat promosi kerja dan jadwalnya berubah. Apa dampaknya bagi keluarga?
+Response: Jadwal baru dapat mengubah pembagian pengasuhan, waktu bersama, pendapatan, dan tingkat kelelahan. Keluarga perlu menyesuaikan rutinitas, bukan menganggap perubahan itu selalu baik atau buruk.
+
+Instruction: Aku ingin anak bisa sakit dalam game tetapi tidak terlalu rumit.
+Response: Gunakan kondisi sederhana seperti pilek, demam ringan, atau kelelahan. Orang tua dapat memantau gejala, memberi istirahat, dan mencari bantuan medis ketika diperlukan.
+
+Instruction: Bagaimana jika kedua orang tua sakit bersamaan?
+Response: Keluarga bisa membutuhkan dukungan dari kerabat, tetangga, atau layanan bantuan. Anak yang lebih besar mungkin melakukan tugas ringan yang aman, tetapi tidak seharusnya dibebani tanggung jawab orang dewasa.
+
+Instruction: Aku ingin rumah berubah seiring kehidupan keluarga.
+Response: Barang, dekorasi, ukuran ruang, dan kondisi rumah dapat berubah karena pembelian, kerusakan, pertumbuhan anak, atau perubahan kebutuhan. Rumah menjadi catatan perjalanan keluarga.
+
+Instruction: Bagaimana membuat anak belajar merapikan mainan?
+Response: Orang tua dapat memberi contoh, mengajak merapikan bersama, atau membuat penyimpanan mudah dijangkau. Kemampuan anak berkembang sesuai usia dan latihan.
+
+Instruction: Aku ingin karakter punya emosi yang tidak langsung hilang.
+Response: Emosi dapat bertahan dan berubah berdasarkan penyebabnya. Tidur, percakapan, dukungan, waktu, atau kejadian baru dapat membantu karakter pulih dengan kecepatan berbeda.
+
+Instruction: Bagaimana jika suami pulang terlambat dan anak sudah tidur?
+Response: Ia bisa menyapa pasangan, melihat catatan kegiatan anak, atau memilih tidak membangunkan anak. Kejadian itu dapat menjadi bahan percakapan keesokan hari.
+
+Instruction: Aku ingin pasangan bisa saling memberi kabar saat berjauhan.
+Response: Karakter dapat mengirim pesan atau menelepon ketika punya waktu. Respons dipengaruhi kesibukan, kebiasaan komunikasi, dan keadaan hubungan.
+
+Instruction: Apakah anak sebaiknya punya teman dekat di sekolah?
+Response: Anak dapat membangun pertemanan melalui kegiatan bersama, percakapan, dan pengalaman. Hubungan bisa semakin dekat, renggang, atau berubah ketika minat dan keadaan berganti.
+
+Instruction: Bagaimana mensimulasikan konflik antarsaudara jika nanti keluarga punya anak kedua?
+Response: Anak dapat berebut mainan atau perhatian, tetapi juga saling membantu dan bermain bersama. Orang tua perlu memahami pemicu dan memperlakukan tiap anak dengan adil.
+
+Instruction: Aku ingin karakter bisa cemburu ketika perhatian pasangan terbagi.
+Response: Rasa cemburu dapat muncul dari pengalaman dan kebutuhan emosional, bukan secara otomatis. Percakapan terbuka dan perhatian yang konsisten dapat membantu meredakannya.
+
+Instruction: Bagaimana jika orang tua berbeda pendapat tentang aturan anak?
+Response: Mereka dapat berdiskusi saat anak tidak berada di tengah konflik, menyepakati batas yang jelas, dan menjelaskan aturan dengan konsisten. Perbedaan tidak harus berubah menjadi pertengkaran besar.
+
+Instruction: Aku ingin anak bisa melakukan kesalahan dan belajar.
+Response: Anak dapat menumpahkan minuman, lupa barang, atau salah memahami aturan. Reaksi orang tua dan kesempatan mencoba lagi membantu membentuk pengalaman belajar.
+
+Instruction: Bagaimana membuat hukuman dalam game tidak terasa kejam?
+Response: Utamakan konsekuensi yang berkaitan dengan tindakan, penjelasan yang sesuai usia, dan kesempatan memperbaiki kesalahan. Hindari kekerasan atau penghinaan sebagai mekanik pengasuhan.
+
+Instruction: Aku ingin keluarga punya hewan peliharaan.
+Response: Hewan peliharaan memerlukan makan, kebersihan, perhatian, aktivitas, dan perawatan. Anggota keluarga bisa berbeda dalam kedekatan serta kesediaan merawatnya.
+
+Instruction: Bagaimana jika anak meminta hewan peliharaan tetapi orang tua belum siap?
+Response: Keluarga dapat membahas biaya, waktu, alergi, ruang, dan tanggung jawab. Mereka bisa menunda keputusan atau mencoba merawat hewan milik kerabat terlebih dahulu.
+
+Instruction: Aku ingin ada kejadian kecil tak terduga di rumah.
+Response: Contohnya listrik padam, keran bocor, makanan gosong, mainan hilang, atau hujan saat jemuran belum diangkat. Kejadian sebaiknya sesuai keadaan dan tidak muncul terlalu sering.
+
+Instruction: Bagaimana membuat kejadian acak tidak terasa mengganggu pemain?
+Response: Batasi frekuensi, sediakan petunjuk yang masuk akal, dan berikan cara untuk merespons. Kejadian acak idealnya menambah cerita, bukan terus-menerus merusak rencana.
+
+Instruction: Aku ingin keluarga bisa pindah rumah.
+Response: Pindah rumah dapat dipicu pekerjaan, biaya, kebutuhan ruang, atau keinginan lingkungan baru. Pemain perlu mempertimbangkan anggaran, barang, sekolah anak, dan hubungan sosial.
+
+Instruction: Bagaimana jika anak tidak suka sekolah barunya setelah pindah?
+Response: Anak bisa merasa asing, kehilangan teman lama, atau kesulitan menyesuaikan diri. Dukungan orang tua, kesempatan berteman, dan waktu dapat membantu proses adaptasi.
+
+Instruction: Aku ingin ada kunjungan kakek dan nenek.
+Response: Kakek dan nenek dapat punya hubungan serta kebiasaan sendiri. Kunjungan bisa menjadi waktu bercerita, membantu pengasuhan, atau memunculkan perbedaan pandangan antargenerasi.
+
+Instruction: Bagaimana membuat acara keluarga besar tetap menarik?
+Response: Berikan beberapa karakter dengan hubungan dan tujuan berbeda. Percakapan, makanan, kenangan, dan ketegangan kecil dapat membuat acara terasa hidup tanpa harus selalu ada konflik.
+
+Instruction: Aku ingin suami dan istri punya teman masing-masing.
+Response: Karakter dapat menjaga pertemanan di luar pernikahan melalui pesan, kunjungan, dan kegiatan. Waktu pribadi membantu dunia sosial mereka terasa lebih luas.
+
+Instruction: Bagaimana jika salah satu pasangan ingin waktu sendiri?
+Response: Karakter lain dapat memahami atau salah menafsirkan kebutuhan itu bergantung pada hubungan dan komunikasi. Pemain bisa memilih menjelaskan kebutuhan dengan baik.
+
+Instruction: Aku ingin keluarga punya kebiasaan khas, seperti sarapan bersama setiap Minggu.
+Response: Kebiasaan dapat terbentuk karena tindakan berulang dan menjadi ingatan keluarga. Jika terlewat, anggota keluarga mungkin menyadarinya atau mengusulkan waktu pengganti.
+
+Instruction: Bagaimana membuat karakter punya preferensi makanan?
+Response: Setiap karakter dapat menyukai atau tidak menyukai makanan tertentu. Preferensi memengaruhi pilihan makan dan reaksi, tetapi tidak perlu membuat mereka menolak semua makanan lain.
+
+Instruction: Aku ingin anak tumbuh dari balita menjadi remaja.
+Response: Perubahan usia sebaiknya mengubah kemampuan, kebutuhan, jadwal, cara bicara, dan tingkat kemandirian. Hubungan serta kenangan masa kecil tetap terbawa.
+
+Instruction: Apa yang berubah ketika anak mulai remaja?
+Response: Remaja dapat menginginkan privasi, punya minat lebih luas, membangun pertemanan, dan mempertanyakan aturan. Orang tua perlu menyesuaikan cara mendampingi tanpa kehilangan batas keselamatan.
+
+Instruction: Bagaimana mensimulasikan privasi anggota keluarga?
+Response: Berikan ruang pribadi, barang pribadi, dan batas interaksi yang sesuai usia. Karakter sebaiknya mengetuk pintu atau meminta izin sebelum menggunakan barang orang lain.
+
+Instruction: Aku ingin anak bisa membantu pekerjaan rumah sesuai usianya.
+Response: Anak kecil dapat merapikan mainan, sedangkan anak lebih besar bisa menata meja atau menyiram tanaman. Tugas harus aman, terbatas, dan tidak menggantikan tanggung jawab orang dewasa.
+
+Instruction: Bagaimana jika orang tua terlalu sibuk hingga jarang berbicara dengan anak?
+Response: Hubungan dapat terasa renggang secara bertahap. Pemain bisa memperbaikinya melalui waktu khusus, mendengarkan cerita anak, dan kegiatan sederhana yang dilakukan bersama.
+
+Instruction: Aku ingin ada momen sederhana seperti ayah membacakan cerita sebelum tidur.
+Response: Momen itu bisa menjadi interaksi yang memperkuat kedekatan dan rutinitas tidur. Anak dapat memilih cerita, meminta satu cerita lagi, atau tertidur sebelum selesai.
+
+Instruction: Bagaimana jika anak mengalami mimpi buruk?
+Response: Anak dapat terbangun dan mencari rasa aman. Orang tua bisa menenangkan, menemani sebentar, atau membantu anak kembali tidur sesuai hubungan dan kondisi mereka.
+
+Instruction: Aku ingin suami dan istri bisa saling merawat ketika salah satu kelelahan.
+Response: Pasangan dapat menawarkan bantuan, mengambil alih tugas, menyiapkan makanan, atau memberi ruang istirahat. Dukungan kecil yang berulang dapat memperkuat hubungan.
+
+Instruction: Bagaimana membuat kehamilan dan kelahiran jika nanti ada fitur itu?
+Response: Fitur tersebut perlu diperlakukan dengan sensitif, memberi pilihan dan informasi yang jelas, serta tidak memaksa pemain. Perubahan keluarga dapat mencakup persiapan, dukungan, dan kebutuhan bayi.
+
+Instruction: Aku ingin bayi punya kebutuhan berbeda dari anak yang lebih besar.
+Response: Bayi membutuhkan pengawasan orang dewasa, makan, tidur, kebersihan, dan kenyamanan lebih sering. Perilaku serta interaksi harus sesuai tahap perkembangan.
+
+Instruction: Bagaimana jika pemain lupa memenuhi kebutuhan bayi?
+Response: Tampilkan peringatan yang jelas dan kesempatan untuk segera merespons. Simulasi harus menghindari hukuman ekstrem yang tidak proporsional dan menjaga kebutuhan bayi sebagai prioritas keselamatan.
+
+Instruction: Aku ingin ada pengeluaran mendadak seperti kulkas rusak.
+Response: Kerusakan dapat memerlukan biaya perbaikan atau penggantian dan mengubah rencana belanja. Pemain bisa memilih memperbaiki, membeli bekas yang layak, atau menunda jika masih aman.
+
+Instruction: Bagaimana membuat rumah terasa nyaman bagi semua anggota?
+Response: Kenyamanan dipengaruhi kebersihan, suhu, kebisingan, ruang pribadi, pencahayaan, dan preferensi karakter. Kebutuhan tiap orang bisa berbeda.
+
+Instruction: Aku ingin karakter bisa memasak bersama.
+Response: Mereka dapat membagi langkah seperti menyiapkan bahan, memasak, dan membersihkan. Kemampuan serta hubungan memengaruhi kelancaran, tetapi kesalahan kecil bisa menjadi momen lucu.
+
+Instruction: Bagaimana jika anak membantu memasak?
+Response: Berikan tugas sederhana dan aman sesuai usia, seperti mencuci sayur atau mengaduk bahan dingin. Orang dewasa tetap menangani pisau, kompor, dan alat panas.
+
+Instruction: Aku ingin suasana rumah berubah ketika semua anggota sedang senang.
+Response: Karakter dapat lebih sering bercanda, mengobrol, atau mengajak kegiatan. Suasana positif sebaiknya muncul dari kejadian dan hubungan, bukan hanya efek visual.
+
+Instruction: Bagaimana jika keluarga sedang berduka?
+Response: Berikan ruang bagi tiap anggota untuk bereaksi dengan cara berbeda. Mereka bisa saling mendukung, mengenang, atau membutuhkan waktu sendiri tanpa dipaksa pulih dengan cepat.
+
+Instruction: Aku ingin pemain bisa mengatur tingkat kesulitan simulasi.
+Response: Sediakan pengaturan untuk kecepatan waktu, frekuensi kejadian, kebutuhan, dan bantuan antarmuka. Pilihan itu membuat pemain dapat menikmati cerita tanpa menghilangkan inti simulasi.
+
+Instruction: Bagaimana menjaga agar simulasi tidak terlalu sibuk mengurus meter kebutuhan?
+Response: Gunakan prioritas otomatis yang masuk akal, ringkasan kebutuhan, dan opsi mengatur rutinitas. Pemain sebaiknya punya waktu untuk membangun cerita, bukan hanya memadamkan masalah.
+
+Instruction: Aku ingin karakter punya pekerjaan yang memengaruhi kehidupan rumah.
+Response: Pekerjaan dapat menentukan jadwal, pendapatan, stres, perjalanan, dan kesempatan sosial. Karakter tetap punya pilihan dan kebutuhan di luar pekerjaan.
+
+Instruction: Bagaimana jika jadwal kerja suami dan istri berbeda jauh?
+Response: Keluarga dapat mengatur giliran pengasuhan, waktu makan, dan momen bersama. Perbedaan jadwal bisa menjadi tantangan yang dapat dikelola, bukan otomatis merusak hubungan.
+
+Instruction: Aku ingin anak punya kegiatan ekstrakurikuler.
+Response: Kegiatan seperti olahraga, seni, musik, atau klub membaca dapat mengembangkan keterampilan dan pertemanan. Pilihan dipengaruhi minat, waktu, biaya, dan energi anak.
+
+Instruction: Bagaimana jika anak ingin berhenti dari kegiatan yang sudah dipilih?
+Response: Tanyakan alasan melalui interaksi, seperti kehilangan minat, merasa kesulitan, atau konflik jadwal. Keluarga dapat mencoba penyesuaian sebelum memutuskan berhenti.
+
+Instruction: Aku ingin karakter bisa merayakan keberhasilan kecil.
+Response: Keberhasilan seperti nilai membaik, pekerjaan selesai, atau tanaman tumbuh dapat memicu reaksi sederhana. Pengakuan dari keluarga membuat kemajuan terasa berarti.
+
+Instruction: Bagaimana jika orang tua tidak setuju dengan pilihan karier anak remaja?
+Response: Mereka dapat menyampaikan kekhawatiran dan bertanya tentang rencana anak. Percakapan yang saling menghormati bisa menjaga hubungan meski pilihan akhirnya berbeda.
+
+Instruction: Aku ingin ada sistem warisan kebiasaan keluarga.
+Response: Kebiasaan dapat diteruskan melalui contoh, cerita, resep, atau kegiatan bersama. Generasi berikutnya boleh mempertahankan, mengubah, atau menolak kebiasaan tersebut.
+
+Instruction: Bagaimana membuat tetangga memengaruhi kehidupan rumah tangga?
+Response: Tetangga dapat membantu menjaga rumah, mengundang keluarga, berbagi informasi, atau menimbulkan gangguan ringan. Hubungan berkembang melalui interaksi yang berulang.
+
+Instruction: Aku ingin ada pilihan untuk mengundang teman anak bermain ke rumah.
+Response: Orang tua dapat menyepakati waktu, menyiapkan ruang, dan memastikan pengawasan sesuai usia. Anak bisa merasa senang, malu, atau kecewa jika rencana berubah.
+
+Instruction: Bagaimana jika teman anak menginap?
+Response: Perlu persetujuan orang tua, aturan rumah, tempat tidur yang sesuai, dan komunikasi dengan wali temannya. Aktivitas dapat mencakup permainan, cerita, dan rutinitas tidur.
+
+Instruction: Aku ingin karakter punya barang kenangan keluarga.
+Response: Barang seperti foto, gambar anak, hadiah, atau benda warisan dapat terkait dengan ingatan tertentu. Karakter bisa menyimpan, memajang, atau membicarakan kisah di baliknya.
+
+Instruction: Bagaimana membuat konflik soal uang tidak selalu berakhir dengan perceraian?
+Response: Berikan pilihan untuk berdiskusi, menyusun anggaran, mencari kompromi, atau meminta bantuan. Konflik adalah salah satu bagian hubungan dan tidak harus menentukan seluruh masa depannya.
+
+Instruction: Aku ingin keluarga bisa gagal merencanakan sesuatu lalu mencoba lagi.
+Response: Rencana yang tidak berhasil dapat memberi informasi untuk percobaan berikutnya. Pemain bisa menyesuaikan waktu, biaya, persiapan, atau pembagian tugas.
+
+Instruction: Bagaimana membuat setiap keluarga terasa berbeda meski punya anggota yang sama?
+Response: Variasikan kepribadian, aspirasi, kebiasaan, kondisi ekonomi, hubungan sosial, dan lingkungan rumah. Kombinasi tersebut menciptakan cerita berbeda tanpa perlu dialog yang sudah ditentukan.
+
+Instruction: Aku ingin karakter bisa bereaksi terhadap rumah yang berantakan.
+Response: Reaksi bergantung pada toleransi, kebiasaan, kebutuhan kebersihan, dan siapa yang menyebabkan kekacauan. Satu karakter mungkin langsung membersihkan, sementara yang lain menundanya.
+
+Instruction: Bagaimana jika anak menggambar sesuatu lalu memberikannya kepada orang tua?
+Response: Orang tua dapat menyimpan, memajang, atau mengomentari gambar. Respons yang hangat dapat menjadi kenangan dan memengaruhi kedekatan.
+
+Instruction: Aku ingin ada malam ketika keluarga berkumpul tanpa melakukan kegiatan khusus.
+Response: Biarkan mereka duduk bersama, berbincang ringan, membaca, atau melakukan aktivitas masing-masing di ruangan yang sama. Kebersamaan tidak selalu membutuhkan acara besar.
+
+Instruction: Bagaimana membuat simulasi keluarga tetap menghormati pemain dengan latar berbeda?
+Response: Berikan pilihan keluarga dan pembagian peran yang fleksibel. Jangan menganggap semua rumah tangga memiliki struktur, nilai, atau kebiasaan yang sama.
+
+Instruction: Aku ingin pemain bisa memilih apakah kedua orang tua bekerja atau salah satunya tinggal di rumah.
+Response: Sediakan berbagai susunan kehidupan keluarga tanpa menganggap satu pilihan lebih benar. Setiap pilihan punya konsekuensi waktu, pendapatan, pengasuhan, dan kebutuhan pribadi.
+
+Instruction: Bagaimana jika keluarga memiliki anggaran sangat terbatas sejak awal permainan?
+Response: Mulai dengan rumah dan barang sederhana, lalu beri peluang untuk memperbaiki keadaan secara bertahap. Tantangan harus tetap memberi pilihan yang masuk akal dan tidak membuat kemajuan mustahil.
+
+Instruction: Aku ingin ada cerita ketika anak kehilangan barang kesayangan.
+Response: Anak dapat merasa sedih dan meminta bantuan mencari. Keluarga bisa mencari bersama, mengingat tempat terakhir, atau membantu anak menerima jika barang itu tidak ditemukan.
+
+Instruction: Bagaimana jika suami lupa hari jadi pernikahan?
+Response: Pasangan dapat bereaksi sesuai harapan dan sejarah hubungan. Pemain bisa memilih meminta maaf, menjelaskan, merencanakan waktu pengganti, atau membicarakan arti perayaan bagi mereka.
+
+Instruction: Aku ingin istri bisa punya sahabat yang datang untuk berbincang.
+Response: Sahabat dapat membawa kabar, berbagi pengalaman, atau menawarkan dukungan. Kunjungan tetap dipengaruhi waktu, hubungan, dan kesibukan rumah.
+
+Instruction: Bagaimana membuat anak belajar bertanggung jawab atas hewan peliharaan?
+Response: Anak dapat membantu tugas sederhana dengan pengawasan orang dewasa. Jika ia lupa, orang tua perlu memastikan hewan tetap dirawat dan menggunakan kejadian itu sebagai kesempatan belajar.
+
+Instruction: Aku ingin ada sistem kalender keluarga.
+Response: Kalender dapat menampilkan jadwal kerja, sekolah, ulang tahun, janji, kegiatan, dan tagihan. Pemain bisa melihat benturan jadwal serta merencanakan waktu bersama.
+
+Instruction: Bagaimana jika dua anggota keluarga ingin menggunakan kamar mandi pada waktu yang sama?
+Response: Mereka dapat menunggu, memilih aktivitas lain, atau menyesuaikan jadwal. Kejadian kecil seperti ini bisa menambah kesan hidup tanpa menjadi gangguan besar.
+
+Instruction: Aku ingin karakter punya kebiasaan pagi yang unik.
+Response: Satu karakter mungkin langsung mandi, yang lain membuat kopi, membaca berita, atau menyiram tanaman. Kebiasaan dipengaruhi kepribadian, kebutuhan, dan rutinitas yang terbentuk.
+
+Instruction: Bagaimana membuat interaksi orang tua dan anak berubah sesuai usia?
+Response: Balita membutuhkan bantuan langsung, anak sekolah mulai belajar mandiri, dan remaja lebih membutuhkan dialog serta ruang pribadi. Interaksi harus mengikuti kemampuan dan kebutuhan tahap usia.
+
+Instruction: Aku ingin anak bisa bertanya tentang hal-hal sederhana kepada orang tuanya.
+Response: Pertanyaan anak dapat muncul dari benda, kejadian, atau pengalaman baru. Orang tua bisa menjawab, mencari tahu bersama, atau mengakui jika belum tahu.
+
+Instruction: Bagaimana jika orang tua memberi jawaban yang keliru kepada anak?
+Response: Anak bisa menemukan informasi lain atau bertanya kembali. Orang tua dapat mengoreksi diri dan menjelaskan bahwa belajar juga berarti memperbaiki kesalahan.
+
+Instruction: Aku ingin simulasi punya kejadian penting yang muncul dari kebiasaan karakter.
+Response: Amati pola seperti sering terlambat, jarang berbicara, atau selalu membantu. Kejadian dapat berkembang dari pola tersebut sehingga terasa berasal dari kehidupan keluarga, bukan acak tanpa sebab.
+
+Instruction: Bagaimana cara menguji apakah simulasi rumah tangga terasa alami?
+Response: Jalankan beberapa hari permainan dengan keluarga berbeda. Catat apakah kebutuhan, jadwal, hubungan, dan kejadian saling memengaruhi secara masuk akal, serta apakah pemain punya pilihan yang berarti.
+
+Instruction: Aku tidak ingin semua keluarga menjalani cerita yang sama.
+Response: Gunakan kondisi awal, kepribadian, aspirasi, hubungan, dan pilihan pemain untuk membentuk perkembangan yang berbeda. Hindari urutan kejadian wajib yang selalu sama.
+
+Instruction: Aku ingin percakapan dalam game bisa berlanjut berdasarkan kejadian sebelumnya.
+Response: Simpan konteks percakapan dan peristiwa yang relevan, seperti janji, konflik, atau kegiatan kemarin. Respons berikutnya perlu mempertimbangkan riwayat itu dan meminta klarifikasi jika tidak cukup informasi.
+
+Instruction: Bagaimana mencegah dialog karakter terasa seperti pilihan kalimat yang berulang?
+Response: Bangun respons dari keadaan, hubungan, tujuan, dan maksud karakter. Gunakan variasi bahasa yang sesuai konteks dan uji dengan situasi baru, bukan hanya memilih satu kalimat dari daftar tetap.
+
+Instruction: Aku ingin setiap anggota keluarga punya agenda sendiri tetapi tetap bisa bekerja sama.
+Response: Karakter dapat mengejar tujuan pribadi sambil mempertimbangkan kebutuhan rumah tangga. Sistem perlu menyeimbangkan inisiatif individu dengan prioritas keluarga dan keputusan pemain.
+
+Instruction: Bagaimana membuat rumah terasa hidup ketika pemain sedang mengendalikan satu karakter saja?
+Response: Karakter lain tetap menjalankan aktivitas yang sesuai jadwal, kebutuhan, dan tujuan mereka. Pemain dapat melihat ringkasan tindakan dan ikut campur jika ada keputusan penting.
+
+Instruction: Aku ingin kejadian keluarga punya dampak jangka panjang.
+Response: Peristiwa bermakna dapat memengaruhi ingatan, kepercayaan, kebiasaan, dan hubungan. Dampak sebaiknya bertahap dan dapat berubah melalui pengalaman baru.
+
+Instruction: Bagaimana membuat sistem keluarga tidak menghukum pemain karena satu keputusan buruk?
+Response: Sediakan jalan pemulihan, dukungan sosial, pilihan alternatif, dan konsekuensi yang proporsional. Tantangan terasa menarik jika pemain masih punya cara memperbaiki keadaan.
+
+Instruction: Aku ingin anak punya rasa ingin tahu terhadap lingkungan rumah.
+Response: Anak dapat memeriksa benda aman, bertanya tentang kegiatan orang tua, atau mencoba aktivitas baru. Sistem perlu membedakan rasa ingin tahu yang aman dan tindakan yang membutuhkan pengawasan.
+
+Instruction: Bagaimana jika keluarga mengadopsi anak?
+Response: Perlakukan prosesnya dengan hormat dan tidak instan. Berikan waktu adaptasi, percakapan yang sesuai usia, kebutuhan rasa aman, serta kesempatan membangun kepercayaan.
+
+Instruction: Aku ingin karakter punya hari yang buruk tanpa harus ada bencana.
+Response: Hari buruk bisa berupa kurang tidur, jadwal berantakan, salah paham, atau pekerjaan yang menumpuk. Beberapa hal kecil dapat memengaruhi suasana hati, lalu pulih melalui istirahat dan dukungan.
+
+Instruction: Bagaimana membuat keluarga merencanakan liburan bersama?
+Response: Anggota keluarga dapat menyampaikan keinginan, membandingkan biaya, memilih tujuan, dan menyesuaikan jadwal. Anak juga bisa punya harapan sendiri tentang kegiatan liburan.
+
+Instruction: Aku ingin ada momen ketika orang tua belajar dari anak.
+Response: Anak bisa menunjukkan cara baru bermain, mengenalkan minat, atau mengajukan pertanyaan yang membuat orang tua berpikir. Hubungan keluarga sebaiknya saling memengaruhi.
+
+Instruction: Bagaimana membuat karakter saling membantu tanpa selalu menunggu perintah?
+Response: Karakter dapat mengenali kebutuhan yang terlihat, mengingat kesepakatan, dan menawarkan bantuan jika punya waktu serta kemampuan. Tindakan tetap perlu menghormati batas pribadi.
+
+Instruction: Aku ingin kehidupan rumah tangga punya fase tenang dan fase sibuk.
+Response: Intensitas aktivitas dapat berubah karena sekolah, pekerjaan, liburan, kondisi rumah, atau peristiwa keluarga. Ritme yang bervariasi membuat permainan tidak terasa terus-menerus darurat.
+
+Instruction: Bagaimana jika pemain ingin mempercepat waktu saat semua anggota tidur?
+Response: Sediakan pengaturan kecepatan waktu dan jeda otomatis untuk kejadian penting. Pastikan pemain tetap bisa menghentikan simulasi kapan saja.
+
+Instruction: Aku ingin karakter mengingat janji yang dibuat anggota keluarga.
+Response: Janji dapat dicatat sebagai komitmen dengan waktu atau kondisi tertentu. Jika terlupa, karakter yang menunggu dapat bereaksi sesuai pentingnya janji dan sejarah hubungan.
+
+Instruction: Bagaimana membuat suami dan istri berbagi keputusan besar?
+Response: Keputusan seperti pindah rumah, membeli kendaraan, atau mengubah pekerjaan dapat mempertimbangkan aspirasi, kemampuan, dan kekhawatiran keduanya. Pemain dapat memfasilitasi percakapan dan menentukan keputusan akhir.
+
+Instruction: Aku ingin anak bisa merasa bangga ketika berhasil melakukan sesuatu sendiri.
+Response: Tampilkan reaksi sederhana seperti ingin bercerita, menunjukkan hasil, atau mencoba tantangan baru. Pengakuan orang tua dapat memperkuat rasa percaya diri.
+
+Instruction: Bagaimana jika anggota keluarga punya kebutuhan yang saling bertentangan?
+Response: Sistem dapat menilai urgensi, dampak, dan pilihan kompromi. Tidak semua kebutuhan harus terpenuhi sekaligus; keputusan pemain menentukan prioritas dan konsekuensi.
+
+Instruction: Aku ingin game simulasi keluarga punya cerita yang muncul sendiri.
+Response: Biarkan cerita tumbuh dari interaksi kebutuhan, kepribadian, hubungan, jadwal, ingatan, dan lingkungan. Peristiwa yang muncul sebaiknya dapat dijelaskan dari keadaan sebelumnya.
+
+Instruction: Apa tanda bahwa simulasi rumah tangga sudah terasa hidup?
+Response: Anggota keluarga bertindak dengan alasan yang dapat dipahami, mengingat pengalaman, berubah karena interaksi, dan sesekali mengejutkan pemain secara masuk akal. Pemain merasa sedang mengelola kehidupan, bukan menjalankan daftar misi.
