@@ -23,6 +23,31 @@ class ChatbotNeuralIntegrationTests(unittest.TestCase):
         self.assertEqual(context["persona"]["nama"], "Joni")
         self.assertIn("semantic_interpretation", context)
 
+
+    @patch("src.chatbot.LocalNeuralGenerator")
+    def test_memori_dialog_diteruskan_sebagai_konteks_bukan_jawaban_tetap(self, generator_class):
+        generator = generator_class.return_value
+        generator.generate.return_value = "Aku paham. Ceritakan lebih lanjut."
+        bot = Chatbot(neural_endpoint="http://127.0.0.1:8080/v1/chat/completions")
+        learned_context = {
+            "examples": [{
+                "score": 0.8,
+                "instruction": "Tetangga memutar musik keras.",
+                "response": "Bicarakan dengan sopan.",
+            }],
+            "conversations": [],
+        }
+        bot.dialog_retriever = type(
+            "FakeRetriever", (), {
+                "context_for": lambda self, query: learned_context
+            }
+        )()
+
+        bot.kirim("Tetanggaku memutar musik keras.", addressee_id="joni")
+
+        context = generator.generate.call_args.args[1]
+        self.assertEqual(context["learned_dialog_context"], learned_context)
+
     @patch("src.chatbot.LocalNeuralGenerator")
     def test_answer_tool_tetap_menjadi_fallback_jika_server_neural_gagal(self, generator_class):
         generator = generator_class.return_value
