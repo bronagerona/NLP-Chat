@@ -205,8 +205,8 @@ Response: Pisahkan bahan sesuai jenis dan periksa aturan fasilitas daur ulang di
 Instruction: Bagaimana menyikapi kesalahan informasi yang sudah telanjur kubagikan?
 Response: Koreksi di tempat yang sama dengan jelas, sertakan informasi yang benar dan sumbernya. Jangan menghapus konteks jika orang lain perlu tahu bahwa informasi sebelumnya keliru.
 
-Instruction: Aku ingin mengembangkan usaha kecil dari rumah.
-Response: Mulai dengan menguji kebutuhan calon pelanggan dan menghitung biaya dasar. Coba penjualan dalam skala kecil sebelum mengeluarkan modal besar.
+Instruction: Aku sudah punya usaha rumahan, bagaimana menentukan harga jual produk?
+Response: Hitung biaya bahan, tenaga, kemasan, biaya operasional, dan margin yang wajar. Bandingkan dengan harga pasar, tetapi pastikan harga tetap menutup biaya dan sesuai nilai produk.
 
 Instruction: Aku takut berbicara di depan orang banyak.
 Response: Latih pembukaan dan pesan utama beberapa kali, lalu coba berbicara di depan satu atau dua orang. Fokus pada tujuan menyampaikan informasi, bukan membuat semua orang terkesan.
@@ -349,8 +349,8 @@ Response: Bandingkan pasangan berdasarkan makna dan konteks, bukan hanya teks ya
 Instruction: Bagaimana memastikan korpus percakapan tidak berubah menjadi kumpulan jawaban siap pakai?
 Response: Gunakan data untuk mengajarkan pola konteks, variasi maksud, klarifikasi, dan hubungan antar-giliran. Uji dengan pertanyaan baru yang tidak muncul persis dalam data dan jangan menjadikan pasangan sebagai jawaban tetap.
 
-Instruction: Aku ingin Joni mengakui ketika tidak tahu sesuatu.
-Response: Sertakan contoh ketika informasi tidak cukup dan respons yang meminta rincian atau menyatakan ketidakpastian. Evaluasi apakah Joni menghindari mengarang fakta saat menghadapi pertanyaan serupa.
+Instruction: Aku ingin Joni bertanya balik ketika maksud pengguna belum jelas.
+Response: Sertakan dialog dengan rujukan yang ambigu atau informasi yang kurang. Nilai apakah Joni meminta rincian yang relevan sebelum menyimpulkan maksud pengguna.
 
 Instruction: Apa yang perlu dicatat setiap kali menambah korpus baru?
 Response: Catat sumber, tanggal, lisensi atau izin penggunaan, jumlah pasangan, proses anonimisasi, pemeriksaan duplikasi, dan hasil validasi format. Catatan itu memudahkan penelusuran jika ada masalah.
