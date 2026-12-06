@@ -1,0 +1,472 @@
+# Korpus dialog alami keluarga untuk pembelajaran Joni
+# Batch 6: 56 percakapan multi-giliran
+# Fokus: percakapan sehari-hari antara ayah, ibu, dan anak dalam kehidupan rumah tangga
+# Dialog menggunakan pergiliran pembicara dan konteks percakapan, bukan pasangan tanya-jawab tunggal.
+# Setiap percakapan dipisahkan satu baris kosong.
+# Data ini untuk pembelajaran dan evaluasi dialog, bukan bank jawaban atau template respons tetap.
+
+# 001 — Pagi yang terburu-buru
+Ayah: Raka, ayo bangun. Katanya hari ini ada upacara.
+Raka: Lima menit lagi, Yah. Selimutnya masih enak.
+Ibu: Lima menitmu dari tadi sudah tiga kali, Nak. Sarapannya keburu dingin.
+Raka: Aku bangun, aku bangun. Tapi dasinya di mana?
+Ayah: Coba lihat dekat tas. Kemarin Ayah taruh di situ.
+Raka: Ketemu! Ternyata ketindih buku gambar.
+Ibu: Nah, sekarang cuci muka dulu. Nanti kita berangkat bareng.
+
+# 002 — Menu sarapan
+Ibu: Hari ini mau telur dadar atau roti?
+Raka: Telur dadar, tapi pinggirnya yang agak garing.
+Ayah: Wah, seleranya sama seperti Ayah.
+Ibu: Kalian berdua kalau soal telur kompak. Sayurnya tetap dimakan, ya.
+Raka: Kalau timunnya boleh lebih banyak?
+Ibu: Boleh. Ambil sendiri secukupnya.
+Ayah: Aku bagian cuci piring setelah ini.
+
+# 003 — Pulang sekolah
+Raka: Bu, aku pulang!
+Ibu: Selamat datang. Kok wajahmu murung begitu?
+Raka: Nilai matematikaku jelek. Padahal semalam sudah belajar.
+Ayah: Sini duduk dulu. Mau cerita atau mau istirahat sebentar?
+Raka: Cerita aja. Aku salah di soal pecahan.
+Ibu: Berarti kita tahu bagian mana yang perlu dilatih. Nilai itu bukan ukuran kamu pintar atau tidak.
+Ayah: Nanti malam kita coba beberapa soal bersama, ya.
+
+# 004 — Ayah pulang terlambat
+Ibu: Raka, Ayah belum sampai. Kita makan dulu atau tunggu?
+Raka: Tunggu sebentar, Bu. Aku mau cerita soal robot dari sekolah.
+Ayah: (masuk) Maaf, Ayah terlambat. Jalanan macet sekali.
+Raka: Ayah! Robotku bisa jalan kalau rodanya didorong.
+Ayah: Wah, boleh Ayah lihat? Maaf ya kalian menunggu.
+Ibu: Tidak apa-apa. Makanannya masih hangat, ayo cuci tangan dulu.
+
+# 005 — Membagi pekerjaan rumah
+Ibu: Akhir pekan ini rumah perlu dirapikan. Kita bagi tugas, yuk.
+Ayah: Aku bisa menyapu dan mengepel ruang tengah.
+Raka: Aku bagian apa?
+Ibu: Kamu rapikan mainan dan buku-bukumu. Ibu bereskan dapur.
+Raka: Kalau sudah selesai boleh main sepeda?
+Ayah: Tentu. Kita kerjakan dulu sama-sama supaya cepat selesai.
+
+# 006 — Mainan yang hilang
+Raka: Bu, mobil merahku hilang!
+Ibu: Terakhir kamu main di mana?
+Raka: Di ruang tengah. Terus aku bawa bantal ke kamar.
+Ayah: Tadi Ayah lihat ada mobil kecil dekat sofa.
+Raka: Ini dia! Nyelip di bawah sofa.
+Ibu: Ketemu juga. Setelah main, kita taruh di kotak supaya besok gampang dicari.
+
+# 007 — Hujan sepulang sekolah
+Raka: Yah, hujannya deras. Kita jadi beli es krim?
+Ayah: Sepertinya kita tunda dulu. Jalanan juga mulai tergenang.
+Ibu: Di rumah ada pisang. Kita buat camilan hangat saja.
+Raka: Pisang goreng?
+Ibu: Boleh, kalau kamu bantu siapkan piring.
+Ayah: Ayah yang menggoreng. Kamu dan Ibu jadi tim penyemangat.
+
+# 008 — Obrolan sebelum tidur
+Ibu: Sudah sikat gigi, Raka?
+Raka: Sudah. Bu, besok boleh bangun lebih pagi?
+Ayah: Ada rencana apa?
+Raka: Aku mau lihat matahari terbit dari halaman.
+Ibu: Boleh, asal malam ini tidur cukup. Kalau masih mengantuk, kita lihat lain hari.
+Raka: Oke. Selamat malam, Yah, Bu.
+Ayah: Selamat malam, jagoan.
+
+# 009 — Pasangan kelelahan
+Ayah: Hari ini rasanya panjang sekali.
+Ibu: Sama. Dari pagi rapat, lalu jemput Raka dan belanja.
+Ayah: Mau aku yang siapkan makan malam?
+Ibu: Boleh. Aku duduk sebentar dulu, ya.
+Raka: Aku bisa bantu ambil sendok.
+Ayah: Wah, bantuan yang bagus. Kita kerja tim malam ini.
+
+# 010 — Raka tidak mau makan sayur
+Ibu: Sayurnya belum disentuh, Nak.
+Raka: Aku nggak suka brokoli.
+Ayah: Bagian mana yang tidak kamu suka? Rasanya atau teksturnya?
+Raka: Teksturnya lembek.
+Ibu: Kalau dimasak sebentar supaya masih renyah, mau coba sedikit?
+Raka: Sedikit saja.
+Ayah: Sepakat. Kita cari cara masak yang kamu suka.
+
+# 011 — Ulang tahun sederhana
+Raka: Kok ruang tengah dihias balon?
+Ibu: Menurutmu kenapa?
+Raka: Hari ini ulang tahunku! Aku kira kalian lupa.
+Ayah: Mana mungkin lupa. Selamat ulang tahun, Raka!
+Raka: Terima kasih! Kuenya boleh dipotong sekarang?
+Ibu: Boleh. Tapi tunggu, kita foto bertiga dulu.
+Ayah: Senyumnya jangan dibuat-buat. Senyum karena bahagia saja.
+
+# 012 — Orang tua berbeda pendapat
+Ayah: Menurutku Raka sudah boleh punya jam tidur sedikit lebih malam saat akhir pekan.
+Ibu: Aku khawatir besoknya dia jadi sulit bangun.
+Raka: Aku bisa bangun sendiri kok.
+Ayah: Kita coba setengah jam lebih malam, tapi tetap lihat apakah kamu cukup istirahat.
+Ibu: Baik, kita sepakati dulu untuk akhir pekan ini saja.
+Raka: Aku setuju. Terima kasih sudah membicarakannya.
+
+# 013 — Raka bertengkar dengan teman
+Raka: Aku nggak mau main sama Dito lagi.
+Ibu: Ada apa dengan kalian?
+Raka: Dia bilang gambarku jelek, terus aku marah.
+Ayah: Kamu sakit hati, ya. Kamu sempat bilang kalau perkataannya membuatmu sedih?
+Raka: Belum. Aku langsung pergi.
+Ibu: Kalau sudah tenang, kamu bisa menjelaskan perasaanmu. Kamu juga boleh dengar maksud dia.
+Raka: Besok aku coba bicara.
+
+# 014 — Belanja bulanan
+Ibu: Kita perlu susu, beras, sabun, dan buah.
+Ayah: Aku catat. Ada yang hampir habis lagi?
+Raka: Sereal cokelat!
+Ibu: Itu bukan kebutuhan utama, tapi boleh masuk daftar kalau anggaran cukup.
+Raka: Aku bisa pakai uang tabunganku?
+Ayah: Kita lihat harganya dulu. Bagus kalau kamu belajar merencanakan uang.
+
+# 015 — Tagihan listrik
+Ayah: Tagihan listrik bulan ini naik.
+Ibu: Mungkin karena AC sering menyala sampai pagi.
+Raka: Aku lupa mematikan lampu kamar kemarin.
+Ayah: Tidak apa-apa, kita belajar lebih teliti. Kalau keluar kamar, matikan lampu.
+Ibu: Kita juga bisa atur AC dengan suhu nyaman, tidak perlu terlalu dingin.
+Raka: Aku mau ikut mengingatkan.
+
+# 016 — Kamar berantakan
+Ibu: Raka, Ibu hampir menginjak balok mainan di depan pintu.
+Raka: Maaf, Bu. Aku sedang bikin kota-kotaan.
+Ayah: Kota yang bagus perlu jalan yang aman juga. Bisa sisakan jalur untuk orang lewat?
+Raka: Bisa. Nanti aku taruh baloknya di karpet.
+Ibu: Terima kasih. Karyamu boleh tetap dipajang sampai besok.
+
+# 017 — Malam tanpa gawai
+Ayah: Bagaimana kalau malam ini kita simpan ponsel dan menonton sesuatu bersama?
+Ibu: Aku setuju. Sudah lama kita tidak duduk bertiga.
+Raka: Boleh pilih film animasi?
+Ayah: Boleh, asal kita pilih yang bisa dinikmati bersama.
+Ibu: Setelah film, kita ngobrol sebentar sebelum tidur.
+Raka: Asyik. Ponsel Ayah juga disimpan, ya!
+Ayah: Siap, Bos kecil.
+
+# 018 — Kabar dari sekolah
+Ibu: Bu Guru mengirim pesan. Katanya kamu membantu teman yang jatuh.
+Raka: Dia menjatuhkan kotak pensilnya. Aku bantu pungut.
+Ayah: Itu perhatian yang baik.
+Raka: Tapi aku juga pernah lupa bantu teman.
+Ibu: Kita tidak harus sempurna setiap saat. Yang penting mau peduli dan belajar.
+Raka: Besok aku mau ajak dia main.
+
+# 019 — Ibu sedang sakit ringan
+Ayah: Kamu istirahat saja. Biar aku yang urus makan malam.
+Ibu: Terima kasih. Kepalaku agak pusing sejak siang.
+Raka: Bu, aku ambilkan air putih?
+Ibu: Boleh, terima kasih sayang.
+Ayah: Raka, setelah itu kita rapikan meja makan bersama.
+Raka: Oke. Ibu jangan lupa istirahat.
+
+# 020 — Ayah kehilangan barang
+Ayah: Ada yang lihat kunci motor?
+Ibu: Coba cek meja dekat pintu. Tadi kamu taruh belanjaan di sana.
+Raka: Aku lihat Ayah meletakkannya di atas kulkas kecil.
+Ayah: Benar juga! Kok bisa sampai sana?
+Ibu: Mungkin tanganmu penuh waktu pulang.
+Ayah: Terima kasih, detektif Raka.
+
+# 021 — Belajar naik sepeda
+Raka: Yah, jangan dilepas dulu!
+Ayah: Tenang, Ayah masih pegang bagian belakang sadelnya.
+Ibu: Kamu sudah bisa menjaga keseimbangan beberapa detik tadi.
+Raka: Aku takut jatuh.
+Ayah: Takut itu wajar. Kita berhenti sebentar kalau kamu perlu.
+Raka: Coba sekali lagi, tapi pelan-pelan.
+Ibu: Kami di sini. Kamu yang tentukan kapan siap.
+
+# 022 — Menanam tanaman
+Ibu: Lubangnya jangan terlalu dalam, Raka.
+Raka: Begini, Bu?
+Ayah: Iya. Sekarang masukkan bibitnya, lalu tutup tanah perlahan.
+Raka: Besok sudah ada tomat?
+Ibu: Belum secepat itu. Tanaman perlu waktu dan dirawat.
+Ayah: Kita buat jadwal menyiram. Kamu mau jadi penjaga tanaman?
+Raka: Mau! Aku kasih nama Tomi.
+
+# 023 — Tetangga meminjam gula
+Tok tok. Tetangga: Maaf mengganggu, boleh pinjam sedikit gula?
+Ibu: Tentu, tunggu sebentar ya.
+Raka: Bu, kenapa kita meminjamkan?
+Ibu: Karena tetangga sedang membutuhkan. Lain kali mungkin kita juga perlu bantuan.
+Ayah: Hidup bertetangga enak kalau saling menghargai.
+Tetangga: Terima kasih banyak. Nanti saya kembalikan wadahnya.
+
+# 024 — Menyambut kakek nenek
+Raka: Nenek! Kakek! Kapan datang?
+Nenek: Baru saja. Wah, kamu tambah tinggi!
+Ayah: Hati-hati dengan tasnya, Bu. Biar saya bawakan.
+Ibu: Ayo masuk. Kami sudah siapkan teh dan makanan kecil.
+Kakek: Raka, masih suka menggambar pesawat?
+Raka: Masih! Nanti aku tunjukkan buku gambarku.
+
+# 025 — Memilih kegiatan akhir pekan
+Ayah: Sabtu nanti kita ke taman atau bersepeda?
+Ibu: Aku ingin ke taman. Bisa piknik kecil.
+Raka: Aku mau bersepeda!
+Ayah: Bagaimana kalau pagi kita bersepeda ke taman, lalu makan bekal di sana?
+Ibu: Kedengarannya cocok.
+Raka: Aku pilih bekalnya. Roti keju!
+Ibu: Baik, tapi kita siapkan bersama.
+
+# 026 — Raka takut gelap
+Raka: Bu, lampunya jangan dimatikan semua.
+Ibu: Kamu masih takut gelap?
+Raka: Iya. Bayangan lemari kelihatan seperti monster.
+Ayah: Kita lihat bersama, ya. Itu cuma bayangan jaket yang tergantung.
+Raka: Oh, ternyata jaket Ayah.
+Ibu: Kita nyalakan lampu tidur kecil. Kalau sudah lebih nyaman, kamu bisa coba tidur.
+Raka: Makasih. Temani aku sebentar?
+
+# 027 — Membuat kue bersama
+Ibu: Tepungnya masukkan sedikit-sedikit, jangan sekaligus.
+Raka: Kalau aku aduk cepat boleh?
+Ayah: Boleh, tapi hati-hati jangan sampai tepungnya terbang ke mana-mana.
+Raka: Yah, hidung Ayah putih!
+Ayah: Wah, aku jadi manusia donat.
+Ibu: Kalian berdua, fokus dulu. Adonannya hampir siap.
+Raka: Ini bagian paling seru!
+
+# 028 — Ayah dan ibu ingin waktu berdua
+Ibu: Sudah lama kita tidak minum teh berdua setelah Raka tidur.
+Ayah: Iya. Minggu ini kita selalu sibuk.
+Ibu: Malam ini kita duduk di teras sebentar, yuk.
+Ayah: Boleh. Aku siapkan teh.
+Raka: Aku dengar! Aku sudah tidur kok…
+Ibu: Hahaha, ternyata belum. Ayo, waktunya benar-benar tidur.
+Raka: Selamat malam. Jangan ngobrol sampai terlalu larut.
+
+# 029 — Raka ingin hewan peliharaan
+Raka: Bu, aku ingin punya kucing.
+Ibu: Memelihara hewan itu tanggung jawab besar. Kamu sudah tahu harus memberi makan dan membersihkan tempatnya?
+Ayah: Kita juga perlu menghitung biaya makanan dan perawatan.
+Raka: Aku bisa bantu. Aku mau belajar.
+Ibu: Kita kunjungi tempat adopsi dulu dan cari tahu kebutuhannya.
+Raka: Jadi belum tentu langsung boleh?
+Ayah: Betul. Kita pastikan seluruh keluarga siap.
+
+# 030 — Kucing tetangga masuk rumah
+Raka: Yah! Ada kucing di dapur!
+Ayah: Sepertinya kucing Pak Budi. Jangan dikejar, nanti dia takut.
+Ibu: Kita buka pintu sedikit dan panggil pemiliknya.
+Raka: Boleh aku kasih ikan?
+Ibu: Jangan dulu. Kita tidak tahu makanan yang cocok untuknya.
+Ayah: Nah, Pak Budi datang. Kucingnya ternyata pintar mencari jalan.
+
+# 031 — Rencana pindah rumah
+Ibu: Ayah, kita perlu bicara soal kemungkinan pindah rumah.
+Ayah: Iya. Rumah sekarang mulai sempit, tapi aku tahu Raka suka lingkungan ini.
+Raka: Aku nggak mau jauh dari teman-temanku.
+Ibu: Wajar kalau kamu merasa begitu. Belum ada keputusan hari ini.
+Ayah: Kalau jadi pindah, kita akan cari cara supaya kamu tetap bisa bertemu teman.
+Raka: Aku boleh ikut melihat rumah barunya?
+Ibu: Tentu. Pendapatmu penting buat kami.
+
+# 032 — Membahas uang dengan jujur
+Ayah: Bulan ini kita perlu lebih hati-hati mengatur pengeluaran.
+Raka: Berarti kita tidak jadi beli permainan baru?
+Ibu: Mungkin kita tunda dulu. Ada kebutuhan rumah yang harus didahulukan.
+Raka: Aku sedikit kecewa.
+Ayah: Boleh kecewa. Kita bisa menabung bersama kalau kamu masih menginginkannya nanti.
+Ibu: Yang penting kita bicarakan dengan jujur dan tidak saling menyalahkan.
+
+# 033 — Ibu pulang kerja dengan kabar baik
+Ibu: Aku punya kabar! Proyek di kantor akhirnya selesai.
+Ayah: Wah, selamat! Pasti lega sekali.
+Raka: Berarti Ibu libur besok?
+Ibu: Tidak, besok tetap kerja. Tapi malam ini Ibu mau merayakan kecil-kecilan.
+Ayah: Kita pesan makanan kesukaanmu?
+Ibu: Tidak perlu mahal. Makan bersama kalian saja sudah menyenangkan.
+
+# 034 — Ayah kecewa karena gagal
+Ayah: Presentasiku tadi tidak berjalan seperti yang kuharapkan.
+Ibu: Mau cerita bagian mana yang sulit?
+Ayah: Aku gugup dan lupa beberapa hal.
+Raka: Ayah juga boleh salah, kan? Aku juga sering salah waktu menggambar.
+Ayah: Betul. Terima kasih sudah mengingatkan.
+Ibu: Setelah istirahat, mungkin kamu bisa catat apa yang ingin diperbaiki untuk kesempatan berikutnya.
+
+# 035 — Raka belajar meminta maaf
+Raka: Bu, tadi aku membentak Ayah. Aku mau minta maaf.
+Ibu: Kamu bisa bicara langsung dengannya. Ayah ada di ruang tengah.
+Raka: Yah, maaf tadi aku membentak. Aku kesal karena mainanku rusak.
+Ayah: Terima kasih sudah bilang begitu. Ayah juga minta maaf karena tadi tidak mendengarkan dulu.
+Raka: Kita bisa memperbaikinya bersama?
+Ayah: Tentu. Kita lihat bagian mana yang lepas.
+
+# 036 — Makan malam tanpa televisi
+Ayah: Televisinya kita matikan dulu, ya.
+Raka: Kenapa? Aku sedang menonton berita kartun.
+Ibu: Supaya kita bisa ngobrol sambil makan.
+Raka: Kalau begitu aku mau cerita tentang teman sebangkuku.
+Ayah: Silakan. Ayah dengarkan.
+Ibu: Setelah itu, Ibu juga mau cerita tentang kejadian lucu di kantor.
+
+# 037 — Raka ingin tidur di kamar orang tua
+Raka: Bu, malam ini aku boleh tidur di kamar Ibu dan Ayah?
+Ibu: Ada yang membuatmu tidak nyaman di kamar sendiri?
+Raka: Aku habis mimpi buruk.
+Ayah: Kamu boleh duduk bersama kami sampai tenang. Setelah itu kita temani kamu kembali ke kamar.
+Raka: Ayah janji temani sampai aku mengantuk?
+Ayah: Janji. Kita baca satu cerita dulu.
+
+# 038 — Membuat aturan penggunaan komputer
+Ibu: Kita perlu sepakat kapan komputer dipakai untuk bermain.
+Raka: Tapi aku sedang menyelesaikan bangunan di game.
+Ayah: Kamu bisa simpan dulu. Bagaimana kalau setelah tugas sekolah selesai, ada waktu bermain yang disepakati?
+Raka: Kalau akhir pekan lebih lama?
+Ibu: Bisa dibicarakan. Yang penting tidur, belajar, dan kegiatan lain tetap cukup.
+Raka: Oke. Aku mau ikut bikin jadwalnya.
+
+# 039 — Merapikan foto lama
+Ibu: Ayah, lihat foto kita waktu Raka masih bayi.
+Ayah: Wah, rambutnya dulu tipis sekali.
+Raka: Itu aku? Kok kecil banget?
+Ibu: Iya. Dulu kamu suka tertidur di bahu Ayah.
+Raka: Ceritakan lagi waktu aku pertama kali jalan.
+Ayah: Kamu melangkah dua kali, lalu duduk. Kami senang sekali waktu itu.
+
+# 040 — Keluarga terlambat berangkat
+Ayah: Kita harus berangkat sepuluh menit lagi.
+Ibu: Bekalnya belum masuk tas.
+Raka: Aku belum menemukan sepatu sebelah kiri!
+Ayah: Coba lihat dekat rak. Sepatumu ada di samping sandal.
+Raka: Ketemu. Kenapa barangku suka jalan sendiri?
+Ibu: Mungkin karena kamu sering meletakkannya di tempat yang berbeda.
+Ayah: Nanti kita buat tempat khusus untuk sepatu.
+
+# 041 — Raka ingin membantu memasak
+Raka: Aku mau potong wortelnya.
+Ibu: Pisau besar belum boleh kamu pakai sendiri. Kamu bisa cuci wortel dan memisahkan daun bawang.
+Ayah: Ayah bantu bagian yang perlu pisau.
+Raka: Aku juga mau mengaduk sup.
+Ibu: Boleh setelah panci diangkat dan tidak terlalu panas.
+Raka: Aku jadi koki bagian persiapan!
+
+# 042 — Mendengar pendapat anak
+Ayah: Kita mau mengecat ruang tengah. Menurutmu warna apa?
+Raka: Biru muda!
+Ibu: Ibu suka warna krem karena terasa hangat.
+Ayah: Bagaimana kalau satu dinding biru muda dan sisanya krem?
+Raka: Boleh! Dinding birunya buat tempat gambar-gambarku.
+Ibu: Kita cari contoh warna dulu sebelum membeli cat.
+
+# 043 — Saat listrik padam
+Raka: Bu, lampunya mati!
+Ibu: Sepertinya listrik padam. Tetap tenang, ya.
+Ayah: Aku ambil senter. Jangan berjalan dulu sebelum ruangan cukup terang.
+Raka: Kita bisa main tebak-tebakan?
+Ibu: Bisa. Kita duduk di ruang tengah sambil menunggu.
+Ayah: Ini malah jadi malam keluarga tanpa televisi.
+
+# 044 — Mengunjungi rumah sakit untuk menjenguk
+Ibu: Kita akan menjenguk Tante sebentar. Ingat, bicara pelan di rumah sakit.
+Raka: Aku boleh bawa gambar buat Tante?
+Ayah: Tentu. Itu hadiah yang bagus.
+Raka: Aku gambar bunga dan rumah.
+Ibu: Tante pasti senang. Kalau Tante lelah, kita tidak perlu lama-lama.
+Raka: Aku akan tanya dulu apakah Tante mau melihat gambarku.
+
+# 045 — Raka merasa tidak didengarkan
+Raka: Kalau aku cerita, Ayah selalu lihat ponsel.
+Ayah: Oh. Ayah tidak sadar kamu merasa begitu. Maaf.
+Ibu: Terima kasih sudah menyampaikan perasaanmu, Raka.
+Ayah: Sekarang Ayah simpan ponsel. Ceritakan lagi dari awal, Ayah dengarkan.
+Raka: Tadi di sekolah aku dipilih jadi ketua kelompok.
+Ayah: Wah, itu kabar penting. Bagaimana perasaanmu?
+Raka: Senang, tapi juga agak takut.
+
+# 046 — Menyusun jadwal keluarga
+Ibu: Kita tempel kalender keluarga di kulkas, yuk.
+Ayah: Aku tandai jadwal kerja dan belanja.
+Raka: Aku tandai latihan sepak bola!
+Ibu: Ibu tandai jadwal sekolah dan kegiatan rumah.
+Ayah: Kalau ada perubahan, kita perbarui bersama.
+Raka: Aku mau pakai stiker bintang untuk hari ulang tahunku.
+
+# 047 — Hari pertama sekolah baru
+Raka: Aku agak gugup masuk sekolah baru.
+Ibu: Itu wajar. Banyak hal yang belum kamu kenal.
+Ayah: Kamu tidak harus langsung punya banyak teman di hari pertama.
+Raka: Kalau aku duduk sendirian bagaimana?
+Ibu: Kamu bisa mulai dengan menyapa satu teman atau bertanya tentang kelas.
+Ayah: Nanti sepulang sekolah, ceritakan bagaimana harimu. Kami siap mendengarkan.
+
+# 048 — Membahas pekerjaan rumah sekolah
+Raka: PR-ku banyak sekali.
+Ibu: Coba kita lihat dulu. Mana yang harus dikumpulkan besok?
+Ayah: Kita urutkan. Kerjakan satu bagian, lalu istirahat sebentar.
+Raka: Aku mau mulai dari yang paling mudah.
+Ibu: Boleh. Kalau ada soal yang sulit, tandai supaya bisa kita bahas.
+Raka: Kalau selesai, aku masih punya waktu bermain?
+Ayah: Kita atur waktunya supaya dua-duanya kebagian.
+
+# 049 — Salah paham antara suami istri
+Ayah: Aku kira kamu yang akan menjemput Raka.
+Ibu: Aku sudah bilang tadi pagi kalau rapatku selesai terlambat.
+Ayah: Maaf, sepertinya aku salah menangkap. Aku langsung berangkat sekarang.
+Ibu: Terima kasih. Lain kali kita tulis perubahan jadwal di kalender.
+Raka: Aku masih di tempat les. Jangan buru-buru, Yah.
+Ayah: Baik, Ayah kabari kalau sudah dekat.
+
+# 050 — Menyambut hari raya
+Ibu: Besok kita mulai menyiapkan rumah untuk hari raya.
+Ayah: Aku pasang lampu hias di teras.
+Raka: Aku bantu membuat kartu ucapan!
+Ibu: Bagus. Kita juga perlu membagi waktu supaya tidak kelelahan.
+Ayah: Nanti sore kita belanja bahan bersama.
+Raka: Aku mau ikut memilih kue.
+
+# 051 — Keluarga membatalkan rencana
+Ayah: Sepertinya kita tidak jadi pergi ke pantai hari ini. Cuacanya buruk.
+Raka: Yah, padahal aku sudah menyiapkan ember pasir.
+Ibu: Ibu tahu kamu kecewa. Kita bisa pilih hari lain saat cuaca lebih baik.
+Raka: Hari ini kita bisa ngapain?
+Ayah: Bagaimana kalau bikin kemah-kemahan di ruang tengah?
+Raka: Pakai selimut dan senter?
+Ibu: Setuju. Kita buat petualangan di rumah.
+
+# 052 — Menyelesaikan konflik soal televisi
+Raka: Aku mau nonton kartun!
+Ayah: Ayah sedang menonton pertandingan.
+Ibu: Kita punya satu televisi. Bagaimana kalau bergantian?
+Raka: Aku nonton setelah babak ini selesai?
+Ayah: Boleh. Ayah beri tahu kalau sudah selesai.
+Ibu: Sambil menunggu, kamu bisa pilih kartun yang mau ditonton nanti.
+
+# 053 — Ibu ingin melanjutkan hobi
+Ibu: Aku ingin mulai melukis lagi. Sudah lama sekali tidak menyentuh kuas.
+Ayah: Bagus dong. Kamu mau mulai kapan?
+Ibu: Mungkin Minggu pagi, saat rumah agak tenang.
+Raka: Aku boleh ikut melukis?
+Ibu: Tentu. Kita siapkan kertas untukmu juga.
+Ayah: Aku bagian membuatkan teh dan menjaga meja tetap rapi.
+
+# 054 — Ayah belajar dari anak
+Raka: Yah, tombol ini bisa bikin gambar jadi lebih besar.
+Ayah: Oh, begitu? Ayah belum tahu fitur itu.
+Ibu: Sekarang Raka jadi guru teknologi di rumah.
+Raka: Aku ajari Ayah, tapi Ayah harus dengarkan baik-baik.
+Ayah: Siap, Bu Guru. Kalau Ayah salah pencet, jangan diketawain.
+Raka: Aku ketawa sedikit saja.
+
+# 055 — Anak ingin punya ruang sendiri
+Raka: Bu, aku ingin kamarku tidak dimasuki tanpa mengetuk.
+Ibu: Baik. Kamu ingin punya privasi, ya?
+Ayah: Kita bisa sepakat semua orang mengetuk dulu sebelum masuk, kecuali keadaan darurat.
+Raka: Iya. Aku juga akan mengetuk kalau mau masuk kamar Ayah dan Ibu.
+Ibu: Itu adil. Terima kasih sudah membicarakannya.
+
+# 056 — Keluarga berbagi cerita hari ini
+Ayah: Sebelum tidur, kita cerita satu hal yang paling berkesan hari ini.
+Ibu: Aku senang karena akhirnya bisa makan siang dengan teman lama.
+Raka: Aku senang waktu berhasil mencetak gol.
+Ayah: Aku senang bisa pulang lebih awal dan makan bersama kalian.
+Ibu: Ternyata hari biasa juga punya banyak hal menyenangkan.
+Raka: Besok kita cerita lagi, ya.
