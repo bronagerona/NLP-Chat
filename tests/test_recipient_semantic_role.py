@@ -46,7 +46,7 @@ class RecipientSemanticRoleTests(unittest.TestCase):
         self.assertEqual(pertanyaan["jawaban"]["proposition"]["relasi"], "penerima")
         self.assertEqual(pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"], ["anak"])
         self.assertEqual(pertanyaan["jawaban"]["evidence"][0]["fact_id"], "turn-1")
-        self.assertEqual(pertanyaan["respons"], "Kepada Anak.")
+        self.assertEqual(pertanyaan["respons"], "Kepada anak.")
 
     def test_sistem_tidak_mengarang_penerima_yang_tidak_disebut(self):
         bot = Chatbot()
