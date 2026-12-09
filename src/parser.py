@@ -799,6 +799,20 @@ def _parse_pertanyaan_depan(items):
             jenis="pertanyaan_penerima",
         )
 
+    # Bentuk eliptis "Apa akibatnya?" menyerahkan acuan penyebab
+    # kepada Dialog Manager; parser tidak menebak kejadian yang dimaksud.
+    if (
+        pertama == "apa"
+        and len(items) == 2
+        and _lemma(items[1]) == "akibat"
+        and _pos(items[1]) == "nomina"
+    ):
+        return _hasil(
+            "cocok", "TANYA-AKIBAT-ELIPTIS",
+            [_unsur("K", items)],
+            jenis="pertanyaan_akibat_eliptis",
+        )
+
     # Pertanyaan akibat mengikat klausa penyebab yang disebutkan
     # secara eksplisit: "apa akibat (dari) aku sakit?".
     if (
