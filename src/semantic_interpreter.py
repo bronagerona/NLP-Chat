@@ -148,6 +148,9 @@ def _keterangan(item, kamus_records=None):
         return []
     if any(lemma in _KATA_WAKTU for lemma in lemmas):
         jenis = "waktu"
+    elif "perlahan" in lemmas or "perlahan-lahan" in lemmas:
+        # Kedua lema ini secara eksplisit menyatakan cara/kecepatan tindakan.
+        jenis = "cara"
     elif any(lemma in {"mengapa", "kenapa"} for lemma in lemmas):
         jenis = "alasan"
     elif "bagaimana" in lemmas:
