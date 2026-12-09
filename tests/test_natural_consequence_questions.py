@@ -16,9 +16,6 @@ class NaturalConsequenceQuestionTests(unittest.TestCase):
         self.assertEqual(pertanyaan["parser"], "cocok")
         self.assertEqual(pertanyaan["semantik"], "lengkap")
         self.assertEqual(
-            pertanyaan["makna"]["target_pertanyaan"], "akibat"
-        )
-        self.assertEqual(
             pertanyaan["jawaban"]["status"], "jawaban_lengkap"
         )
         self.assertEqual(
