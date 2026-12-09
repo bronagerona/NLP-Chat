@@ -98,22 +98,19 @@ class ChatbotPipelineTests(unittest.TestCase):
         self.assertGreaterEqual(len(bot.konteks["fakta"]), 1)
 
     def test_answer_tool_memilih_tindakan_percakapan_dari_makna_kamus(self):
-        from unittest.mock import patch
-        bot = Chatbot()
-        with patch("src.answer_tool.random.choice", side_effect=lambda items: items[0]):
-            hasil = bot.kirim("Aku makan nasi.", addressee_id="joni")
+        hasil = Chatbot().kirim("Aku makan nasi.", addressee_id="joni")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
         self.assertEqual(hasil["rencana_respons"]["arah"], "menanyakan_penilaian_rasa")
         self.assertEqual(hasil["respons"], "Enak tidak?")
 
-    def test_answer_tool_dapat_memilih_tindakan_preferensi_tanpa_template_dialog(self):
-        from unittest.mock import patch
-        bot = Chatbot()
-        with patch("src.answer_tool.random.choice", side_effect=lambda items: items[-1]):
-            hasil = bot.kirim("Aku makan nasi.", addressee_id="joni")
-        self.assertEqual(hasil["rencana_respons"]["arah"], "menanyakan_preferensi_objek")
-        self.assertEqual(hasil["respons"], "Kamu suka nasi?")
+    def test_answer_tool_memilih_tindakan_secara_deterministik_tanpa_template_dialog(self):
+        pertama = Chatbot().kirim("Aku makan nasi.", addressee_id="joni")
+        kedua = Chatbot().kirim("Aku makan nasi.", addressee_id="joni")
+        self.assertEqual(pertama["rencana_respons"]["arah"], "menanyakan_penilaian_rasa")
+        self.assertEqual(kedua["rencana_respons"]["arah"], pertama["rencana_respons"]["arah"])
+        self.assertEqual(pertama["respons"], "Enak tidak?")
+        self.assertEqual(kedua["respons"], pertama["respons"])
 
     def test_persona_runtime_joni_dibawa_ke_snapshot_dan_rencana(self):
         bot = Chatbot()
