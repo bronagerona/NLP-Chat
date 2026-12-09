@@ -799,6 +799,35 @@ def _parse_pertanyaan_depan(items):
             jenis="pertanyaan_penerima",
         )
 
+    # Pertanyaan akibat mengikat klausa penyebab yang disebutkan
+    # secara eksplisit: "apa akibat (dari) aku sakit?".
+    if (
+        pertama == "apa"
+        and len(items) >= 4
+        and _lemma(items[1]) == "akibat"
+        and _pos(items[1]) == "nomina"
+    ):
+        awal_klausa = 2
+        if (
+            len(items) > 2
+            and _lemma(items[2]) == "dari"
+            and _pos(items[2]) == "preposisi"
+        ):
+            awal_klausa = 3
+        hasil_klausa = parse(items[awal_klausa:])
+        if hasil_klausa["status"] != "cocok" or hasil_klausa.get("pola") != "S-P":
+            return _hasil(
+                "sebagian",
+                unsur=[_unsur("K", items[:awal_klausa]), *hasil_klausa.get("unsur", [])],
+                alasan="Pertanyaan akibat harus menyebut klausa penyebab S-P yang lengkap.",
+                jenis="pertanyaan_akibat",
+            )
+        return _hasil(
+            "cocok", "TANYA-AKIBAT-S-P",
+            [_unsur("K", items[:awal_klausa]), *hasil_klausa["unsur"]],
+            jenis="pertanyaan_akibat",
+        )
+
     if pertama == "bila":
         awal_klausa = 1
         label_k = items[:1]
