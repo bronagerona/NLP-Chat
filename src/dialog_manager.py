@@ -443,6 +443,67 @@ def kelola_dialog(
         and isinstance(fakta["provenance"].get("turn"), int)
         and fakta["provenance"]["turn"] >= nomor - _BATAS_RIWAYAT + 1
     ]
+
+    # "Apa akibatnya?" hanya boleh mengacu pada satu fakta ber-relasi
+    # akibat dari giliran tepat sebelumnya. Tidak melompat ke topik lama.
+    if (
+        isinstance(makna, dict)
+        and makna.get("jenis") == "pertanyaan"
+        and makna.get("target_pertanyaan") == "akibat"
+        and makna.get("eliptis") is True
+    ):
+        kandidat_akibat = []
+        for fakta in fakta_lama:
+            provenance = fakta.get("provenance") if isinstance(fakta, Mapping) else None
+            proposition = fakta.get("proposition") if isinstance(fakta, Mapping) else None
+            if (
+                not isinstance(provenance, Mapping)
+                or provenance.get("turn") != nomor - 1
+                or not isinstance(proposition, Mapping)
+            ):
+                continue
+            predikat_fakta = proposition.get("predicate")
+            subjek_fakta = proposition.get("subject")
+            adjuncts = proposition.get("adjuncts", [])
+            punya_akibat = (
+                isinstance(adjuncts, list)
+                and any(
+                    isinstance(adjunct, Mapping)
+                    and adjunct.get("relation") == "akibat"
+                    and isinstance(adjunct.get("value"), Mapping)
+                    for adjunct in adjuncts
+                )
+            )
+            if (
+                punya_akibat
+                and isinstance(predikat_fakta, Mapping)
+                and predikat_fakta.get("lemma")
+                and isinstance(subjek_fakta, Mapping)
+            ):
+                kandidat_akibat.append(fakta)
+
+        if len(kandidat_akibat) == 1:
+            fakta_acuan = kandidat_akibat[0]
+            proposition = fakta_acuan["proposition"]
+            makna["pelaku"] = deepcopy(proposition.get("subject"))
+            makna["predikat"] = deepcopy(proposition.get("predicate"))
+            makna["objek"] = deepcopy(proposition.get("object"))
+            makna["pelengkap"] = deepcopy(proposition.get("complement"))
+            makna["fact_id_acuan"] = fakta_acuan.get("fact_id")
+            makna["resolusi_akibat"] = {
+                "status": "terikat_konteks",
+                "fact_id": fakta_acuan.get("fact_id"),
+                "dari_giliran": nomor - 1,
+            }
+        else:
+            makna["resolusi_akibat"] = {
+                "status": "ambigu" if kandidat_akibat else "tidak_ditemukan",
+                "candidate_fact_ids": [
+                    fakta.get("fact_id") for fakta in kandidat_akibat
+                ],
+                "dari_giliran": nomor - 1,
+            }
+
     fakta_aktif.extend(fakta_baru)
     baru["fakta"] = fakta_aktif
 
