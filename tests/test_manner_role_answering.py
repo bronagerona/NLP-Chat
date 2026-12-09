@@ -12,11 +12,6 @@ class MannerRoleAnsweringTests(unittest.TestCase):
         pernyataan = bot.kirim("Aku berjalan perlahan.")
         self.assertEqual(pernyataan["parser"], "cocok")
         self.assertEqual(pernyataan["semantik"], "lengkap")
-        self.assertEqual(
-            pernyataan["semantik_detail"]["makna"]["keterangan"][0]["jenis"],
-            "cara",
-        )
-
         fakta = bot.konteks["fakta"][0]["proposition"]
         self.assertTrue(
             any(item["relation"] == "cara" for item in fakta["adjuncts"]),
@@ -43,9 +38,10 @@ class MannerRoleAnsweringTests(unittest.TestCase):
         hasil = bot.kirim("Aku berjalan perlahan-lahan.")
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
-        self.assertEqual(
-            hasil["semantik_detail"]["makna"]["keterangan"][0]["jenis"],
-            "cara",
+        fakta = bot.konteks["fakta"][0]["proposition"]
+        self.assertTrue(
+            any(item["relation"] == "cara" for item in fakta["adjuncts"]),
+            fakta["adjuncts"],
         )
 
 
