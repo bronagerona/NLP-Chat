@@ -39,36 +39,77 @@ def _predikat(peran, suara=None):
     return [str(item) for item in bentuk if str(item).strip()] if isinstance(bentuk, list) else []
 
 
-def _frame_tunggal(frame, variasi=0):
-    """Bangun klausa sederhana; frame kompleks diserahkan ke fallback lama."""
-    if not isinstance(frame, Mapping):
-        return None
-    if frame.get("jenis") not in {"pernyataan", "perintah"}:
-        return None
-    if frame.get("hubungan") or frame.get("jenis") == "hubungan_antarklausa":
-        return None
 
+def _klausa(frame, variasi=0, kapital_pelaku=True, subjek_tersirat=False):
+    if not isinstance(frame, Mapping) or frame.get("jenis") not in {"pernyataan", "perintah"}:
+        return None
     predikat = _predikat(frame.get("predikat"), frame.get("suara"))
     if not predikat:
         return None
-    pelaku = _kapital(_kata(frame.get("pelaku")), True)
+    if frame.get("jenis") == "perintah":
+        predikat = _kapital(predikat, False)
+    pelaku = [] if subjek_tersirat else _kapital(_kata(frame.get("pelaku")), kapital_pelaku)
     objek = _kapital(_kata(frame.get("objek")), False)
     pelengkap = _kata(frame.get("pelengkap"))
     keterangan = []
     for unsur in frame.get("keterangan", []):
-        keterangan.extend(_kapital(_kata(unsur), False))
+        keterangan.extend(_kata(unsur))
     analisis = frame.get("predikat")
     negasi = analisis.get("negasi", []) if isinstance(analisis, Mapping) else []
     negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
-
-    if frame.get("jenis") == "perintah":
-        predikat = _kapital(predikat, False)
     inti = pelaku + negasi + predikat + (pelengkap + objek if pelengkap else objek)
     if not inti:
         return None
     if variasi == 1 and keterangan:
-        return " ".join(_kapital(keterangan, True)) + ", " + " ".join(inti) + "."
-    return " ".join(inti + keterangan) + "."
+        return " ".join(_kapital(keterangan, True)) + ", " + " ".join(inti)
+    return " ".join(inti + keterangan)
+
+
+def _hubungan_antarklausa(frame, variasi=0):
+    hubungan = frame.get("hubungan")
+    if not isinstance(hubungan, list) or len(hubungan) != 2:
+        return None
+    awal, akhir = hubungan
+    if not isinstance(awal, Mapping) or not isinstance(akhir, Mapping):
+        return None
+    konjungsi = awal.get("konjungsi")
+    relasi = {
+        "dan": "penambahan", "atau": "pilihan", "tetapi": "pertentangan",
+        "karena": "sebab", "jika": "syarat", "kalau": "syarat",
+        "lalu": "urutan_waktu", "kemudian": "urutan_waktu",
+        "daripada": "perbandingan", "jadi": "akibat",
+    }
+    if not isinstance(konjungsi, str) or konjungsi not in relasi:
+        return None
+    if awal.get("hubungan") != relasi[konjungsi]:
+        return None
+    if akhir.get("hubungan") != "utama" or akhir.get("konjungsi") is not None:
+        return None
+    bersyarat = konjungsi in {"jika", "kalau"}
+    klausa_awal = _klausa(awal.get("makna"), variasi, not bersyarat)
+    klausa_akhir = _klausa(
+        akhir.get("makna"), variasi, False,
+        bool(akhir.get("subjek_tersirat")),
+    )
+    if not klausa_awal or not klausa_akhir:
+        return None
+    if bersyarat:
+        return konjungsi.capitalize() + " " + klausa_awal + ", " + klausa_akhir + "."
+    if konjungsi == "daripada":
+        return "Daripada " + klausa_awal + ", " + klausa_akhir + "."
+    if konjungsi == "jadi":
+        return klausa_awal + ", jadi " + klausa_akhir + "."
+    return klausa_awal + " " + konjungsi + " " + klausa_akhir + "."
+
+
+def _frame_tunggal(frame, variasi=0):
+    """Bangun klausa sederhana; frame kompleks diserahkan ke fallback lama."""
+    if not isinstance(frame, Mapping):
+        return None
+    if frame.get("jenis") == "hubungan_antarklausa":
+        return _hubungan_antarklausa(frame, variasi)
+    klausa = _klausa(frame, variasi)
+    return klausa + "." if klausa else None
 
 
 def _jawaban_fakta(proposition):

@@ -98,6 +98,57 @@ class ResponseGeneratorTests(unittest.TestCase):
         }
         self.assertIsNone(realisasikan_response_plan(plan))
 
+
+    def test_menyusun_hubungan_antarklausa_dari_relasi_semantik(self):
+        plan = {
+            "status": "siap_direalisasikan",
+            "content_type": "frame_semantik",
+            "content": {
+                "jenis": "hubungan_antarklausa",
+                "hubungan": [
+                    {
+                        "hubungan": "penambahan", "konjungsi": "dan",
+                        "makna": {
+                            "jenis": "pernyataan",
+                            "pelaku": {"kata": ["aku"]},
+                            "predikat": {"kata": ["makan"]},
+                            "objek": {"kata": ["nasi"]},
+                            "keterangan": [],
+                        },
+                    },
+                    {
+                        "hubungan": "utama", "konjungsi": None,
+                        "subjek_tersirat": True,
+                        "makna": {
+                            "jenis": "pernyataan",
+                            "predikat": {"kata": ["minum"]},
+                            "objek": {"kata": ["air"]},
+                            "keterangan": [],
+                        },
+                    },
+                ],
+            },
+        }
+        self.assertEqual(realisasikan_response_plan(plan), "Aku makan nasi dan minum air.")
+
+    def test_hubungan_antarklausa_dengan_relasi_tidak_cocok_ditolak(self):
+        plan = {
+            "status": "siap_direalisasikan",
+            "content_type": "frame_semantik",
+            "content": {
+                "jenis": "hubungan_antarklausa",
+                "hubungan": [
+                    {"hubungan": "sebab", "konjungsi": "dan", "makna": {
+                        "jenis": "pernyataan", "predikat": {"kata": ["makan"]},
+                    }},
+                    {"hubungan": "utama", "konjungsi": None, "makna": {
+                        "jenis": "pernyataan", "predikat": {"kata": ["minum"]},
+                    }},
+                ],
+            },
+        }
+        self.assertIsNone(realisasikan_response_plan(plan))
+
     def test_rencana_kosong_tidak_menghasilkan_kalimat(self):
         self.assertIsNone(realisasikan_response_plan({
             "status": "tidak_ada_rencana",
