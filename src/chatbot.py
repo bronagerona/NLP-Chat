@@ -2,10 +2,6 @@
 
 import re
 from copy import deepcopy
-from pathlib import Path
-
-from src.dialog_retriever import DialogRetriever
-
 from main import muat_record_kamus
 from main import proyeksi_kamus
 from src.answer_tool import hasilkan_respons
@@ -20,7 +16,6 @@ from src.persona import (
     fakta_nama_joni,
 )
 from src.semantic_interpreter import interpretasi_semantik
-from src.neural_generator import LocalNeuralGenerator
 
 
 def _pecah_kalimat(teks):
@@ -32,7 +27,7 @@ def _pecah_kalimat(teks):
 class Chatbot:
     """Satu sesi chatbot; antarmuka terminal berada di modul terpisah."""
 
-    def __init__(self, kamus=None, speaker_id="pengguna", neural_endpoint=None, persistent_memory=None):
+    def __init__(self, kamus=None, speaker_id="pengguna"):
         if not isinstance(speaker_id, str) or not speaker_id.strip():
             raise ValueError("Identitas pembicara harus berupa string non-kosong.")
         self.record_kamus = muat_record_kamus()
@@ -40,16 +35,6 @@ class Chatbot:
         self.speaker_id = speaker_id
         self.persona = deepcopy(PERSONA_JONI)
         self.konteks = konteks_baru()
-        self.neural_generator = LocalNeuralGenerator(endpoint=neural_endpoint)
-        self.persistent_memory = deepcopy(persistent_memory) if isinstance(persistent_memory, dict) else {}
-        memory_path = Path(__file__).resolve().parents[1] / "data" / "pengetahuan_dialog.json"
-        try:
-            self.dialog_retriever = (
-                DialogRetriever(memory_path) if memory_path.is_file() else None
-            )
-        except (OSError, ValueError, KeyError, TypeError):
-            # Chat tetap dapat berjalan jika memori belum tersedia atau rusak.
-            self.dialog_retriever = None
 
     def kirim(
         self, teks, variasi_realisasi=0, speaker_id=None, addressee_id=None,
@@ -194,36 +179,11 @@ class Chatbot:
             snapshot_jawaban, hasil_intent, hasil_semantik, hasil_dialog,
             variasi_realisasi=variasi_realisasi,
         )
-        konteks_neural = {
-            "persona": deepcopy(self.persona),
-            "intent": hasil_intent.get("intent"),
-            "semantic_interpretation": snapshot_jawaban["semantic_interpretation"],
-            "available_facts": hasil_dialog.get("fakta_tersedia", []),
-            "answer_tool": hasil_respons.get("jawaban"),
-            "response_plan": hasil_respons.get("response_plan"),
-            "dialog_history": self.konteks.get("riwayat", []),
-            "persistent_memory": deepcopy(self.persistent_memory),
-            "learned_dialog_context": (
-                self.dialog_retriever.context_for(teks)
-                if self.dialog_retriever is not None else {}
-            ),
-        }
-        respons_neural = self.neural_generator.generate(
-            teks,
-            konteks_neural,
-            fallback_response=hasil_respons.get("respons"),
-        )
-        if respons_neural is not None:
-            hasil_respons["respons"] = respons_neural
-            hasil_respons["status"] = "dihasilkan"
-            hasil_respons["generator"] = "neural"
-        else:
-            hasil_respons["generator"] = "answer_tool"
+        hasil_respons["generator"] = "answer_tool"
         # Pertanyaan lanjutan dari Answer Tool menjadi konteks pragmatis
         # untuk satu balasan berikutnya. Konteks lama dikonsumsi satu kali.
         if pertanyaan_tertunda == "tujuan":
             self.konteks["pertanyaan_tertunda"] = None
-        respons_teks = hasil_respons.get("respons")
         if (
             hasil_respons.get("fungsi_ujaran") == "pertanyaan"
             and hasil_respons.get("response_plan", {}).get("content_type")
@@ -251,4 +211,3 @@ class Chatbot:
 
     def reset(self):
         self.konteks = reset_konteks(self.konteks)
-        self.neural_generator.reset()
