@@ -1,4 +1,4 @@
-"""Audit terarah untuk kalimat kompleks dan ketepatan frame semantik.
+"""Audit regresi kalimat kompleks dan ketepatan frame semantik.
 
 Kasus positif memeriksa pola yang memang sudah dinyatakan didukung.
 Kasus batas memastikan parser tidak menganggap rangkaian di luar cakupan
