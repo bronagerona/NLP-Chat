@@ -54,6 +54,9 @@ def _klausa(frame, variasi=0, kapital_pelaku=True, subjek_tersirat=False):
     keterangan = []
     for unsur in frame.get("keterangan", []):
         keterangan.extend(_kata(unsur))
+    # Keterangan yang berasal dari awal kalimat dipindahkan ke belakang
+    # predikat; huruf awalnya harus dinormalkan menjadi huruf kecil.
+    keterangan = _kapital(keterangan, False)
     analisis = frame.get("predikat")
     negasi = analisis.get("negasi", []) if isinstance(analisis, Mapping) else []
     negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
