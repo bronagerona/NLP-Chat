@@ -119,6 +119,9 @@ def _fact_terms(proposition, key):
 
 
 def _matches(frame, fact):
+    fact_id_acuan = frame.get("fact_id_acuan")
+    if fact_id_acuan and fact.get("fact_id") != fact_id_acuan:
+        return False
     proposition = _fact_proposition(fact)
     if proposition is None:
         return False
@@ -304,6 +307,29 @@ def bentuk_jawaban(snapshot):
         }
 
     target = frame.get("target_pertanyaan")
+    if target == "akibat" and frame.get("eliptis") is True:
+        resolusi = frame.get("resolusi_akibat")
+        status_resolusi = (
+            resolusi.get("status") if isinstance(resolusi, Mapping) else None
+        )
+        if status_resolusi != "terikat_konteks":
+            status_jawaban = (
+                "perlu_klarifikasi"
+                if status_resolusi == "ambigu"
+                else "informasi_tidak_tersedia"
+            )
+            return {
+                "status": status_jawaban,
+                "proposition": None,
+                "evidence": [],
+                "unknown_slots": ["akibat"],
+                "reason": (
+                    "Ada lebih dari satu kejadian penyebab pada giliran sebelumnya."
+                    if status_resolusi == "ambigu"
+                    else "Tidak ada kejadian penyebab ber-akibat pada giliran sebelumnya."
+                ),
+                "realization_status": "belum_dilakukan",
+            }
     relation = _TARGET_RELATION.get(target)
     predicate = _predicate_terms(frame.get("predikat"))
     pelaku = frame.get("pelaku")

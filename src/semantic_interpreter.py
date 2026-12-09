@@ -186,12 +186,19 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
             "alasan": hasil_parser.get("alasan"),
         }
 
-    if hasil_parser.get("jenis_kalimat") == "pertanyaan_alasan_eliptis":
+    if hasil_parser.get("jenis_kalimat") in {
+        "pertanyaan_alasan_eliptis", "pertanyaan_akibat_eliptis"
+    }:
+        target = (
+            "akibat"
+            if hasil_parser.get("jenis_kalimat") == "pertanyaan_akibat_eliptis"
+            else "alasan"
+        )
         return {
             "status": "lengkap",
-            "jenis_kalimat": "pertanyaan_alasan_eliptis",
+            "jenis_kalimat": hasil_parser.get("jenis_kalimat"),
             "makna": {
-                "jenis": "pertanyaan", "target_pertanyaan": "alasan",
+                "jenis": "pertanyaan", "target_pertanyaan": target,
                 "eliptis": True, "pelaku": None, "predikat": None,
                 "objek": None, "pelengkap": None, "keterangan": [],
             },
