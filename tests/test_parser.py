@@ -1031,7 +1031,8 @@ class ParserTests(unittest.TestCase):
         hasil = self.analisis("Aku tidur karena aku sakit.")
         self.assertEqual(hasil["status"], "cocok")
         self.assertEqual(hasil["jenis_kalimat"], "majemuk_bertingkat")
-        self.assertEqual(hasil["klausa"][0]["hubungan"], "sebab")
+        self.assertEqual(hasil["klausa"][0]["hubungan"], "utama")
+        self.assertEqual(hasil["klausa"][1]["hubungan"], "sebab")
 
     def test_majemuk_bertingkat_syarat_jika(self):
         hasil = self.analisis("Jika kamu datang, aku pergi.")
