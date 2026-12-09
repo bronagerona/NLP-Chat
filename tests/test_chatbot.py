@@ -1373,3 +1373,26 @@ class ConversationRegressionTests(unittest.TestCase):
         self.assertEqual(lanjut["intent"], "fragmen_tujuan")
         self.assertEqual(lanjut["status"], "dihasilkan")
         self.assertEqual(lanjut["respons"], "Mandi.")
+
+
+class NonNeuralRuntimeBoundaryTests(unittest.TestCase):
+    def test_chatbot_tidak_mengimpor_model_neural_atau_retriever_dialog(self):
+        sumber = Path("src/chatbot.py").read_text(encoding="utf-8")
+        pohon = ast.parse(sumber, filename="src/chatbot.py")
+        modul = set()
+        for node in ast.walk(pohon):
+            if isinstance(node, ast.Import):
+                modul.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                modul.add(node.module)
+        self.assertFalse(any("neural" in nama.casefold() for nama in modul))
+        self.assertFalse(any("gemma" in nama.casefold() for nama in modul))
+        self.assertNotIn("src.dialog_retriever", modul)
+        self.assertNotIn("LocalNeuralGenerator", sumber)
+        self.assertNotIn("DialogRetriever", sumber)
+
+    def test_chatbot_tidak_menerima_konfigurasi_endpoint_model(self):
+        import inspect
+        parameter = inspect.signature(Chatbot.__init__).parameters
+        self.assertNotIn("neural_endpoint", parameter)
+        self.assertNotIn("persistent_memory", parameter)
