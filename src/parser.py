@@ -1136,12 +1136,19 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
     # Verba modal memerlukan pelengkap; verba "suka" juga dapat
     # mengambil pelengkap verbal, misalnya "suka menyendiri".
     # Pelengkap dipisahkan dari predikat agar tidak keliru dibaca sebagai objek.
+    # Metadata valensi bentuk turunan lebih spesifik daripada perilaku
+    # lemma dasar. Misalnya "menginginkan" dan "memerlukan" transitif,
+    # bukan modal yang meminta Pel seperti "ingin" dan "perlu".
+    valensi_eksplisit = predikat.get("valensi") in {"transitif", "intransitif"}
     perlu_pelengkap_verbal = (
-        _lemma(predikat) in _VERBA_MODAL_DENGAN_PELENGKAP
-        or (
-            _lemma(predikat) == "suka"
-            and indeks < len(items)
-            and _pos(items[indeks]) == "verba"
+        not valensi_eksplisit
+        and (
+            _lemma(predikat) in _VERBA_MODAL_DENGAN_PELENGKAP
+            or (
+                _lemma(predikat) == "suka"
+                and indeks < len(items)
+                and _pos(items[indeks]) == "verba"
+            )
         )
     )
     if perlu_pelengkap_verbal:
@@ -1246,7 +1253,7 @@ def parse(hasil_morfologi, allow_verbal_fragment=False):
             )
 
     # Pola S-P-Pel dibatasi pada verba jadi sesuai spesifikasi.
-    if _lemma(predikat) == "jadi":
+    if _lemma(predikat) == "jadi" and not _verba_transitif(predikat):
         pelengkap = _frasa_nominal(items, indeks)
         if pelengkap is not None:
             akhir, bagian = pelengkap
@@ -1299,8 +1306,22 @@ def _analisis_kamus_langsung(teks, kamus):
     # Pisahkan preposisi yang keliru ditulis menempel pada nomina,
     # hanya jika kedua bagiannya memang terdaftar di kamus.
     tokens_terurai = []
-    for token in tokens_asli:
+    for posisi, token in enumerate(tokens_asli):
         normal = normalisasi([token])[0]
+
+        # Pertahankan potongan awal bentuk berhubung jika gabungan tiga
+        # tokennya terdaftar utuh sebagai turunan. Ini mencegah awalan
+        # "ke-" pada bentuk seperti "kebarat-baratan" dibaca sebagai
+        # preposisi yang menempel.
+        bentuk_hubung_terdaftar = (
+            posisi + 2 < len(tokens_asli)
+            and tokens_asli[posisi + 1] == "-"
+            and f"{normal}-{normalisasi([tokens_asli[posisi + 2]])[0]}" in turunan
+        )
+        if bentuk_hubung_terdaftar:
+            tokens_terurai.append(token)
+            continue
+
         if normal not in kamus and normal not in turunan:
             for preposisi in ("dari", "di", "ke"):
                 sisa = normal[len(preposisi):] if normal.startswith(preposisi) else ""
