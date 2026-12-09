@@ -2,7 +2,6 @@
 
 from collections.abc import Mapping
 from copy import deepcopy
-import random
 
 from src.response_plan import buat_response_plan
 from src.response_generator import realisasikan_response_plan
@@ -1356,8 +1355,9 @@ def _pilih_rencana_respons(kandidat):
         return None
     nilai_terbaik = min(item[0] for item in urutan)
     setara = [item[2] for item in urutan if item[0] == nilai_terbaik]
-    # Acak hanya kandidat yang setara pada tujuan, kontribusi, dan bukti.
-    return deepcopy(random.choice(setara))
+    # Tie-break stabil: urutan kandidat yang dibentuk Answer Tool menjadi
+    # urutan prioritas terakhir. Hasil identik untuk input yang identik.
+    return deepcopy(setara[0])
 
 
 def _buat_kandidat_respons(
