@@ -4,7 +4,7 @@ from src.chatbot import Chatbot
 
 
 class MultiEntityRelationIntegrationTests(unittest.TestCase):
-    def test_transfer_menyimpan_pemberi_objek_dan_frasa_penerima(self):
+    def test_transfer_menyimpan_pemberi_dan_objek(self):
         bot = Chatbot()
         hasil = bot.kirim("Ibu memberikan buku.")
 
