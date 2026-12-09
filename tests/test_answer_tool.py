@@ -489,6 +489,26 @@ class TestAnswerTool(unittest.TestCase):
         terpilih = _pilih_rencana_respons(kandidat)
         self.assertEqual(terpilih["arah"], "jawab_dengan_fakta")
 
+    def test_kandidat_setara_dipilih_secara_deterministik(self):
+        from src.answer_tool import _pilih_rencana_respons
+        kandidat = [
+            {
+                "arah": "kandidat_pertama",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "menanggapi_pernyataan",
+            },
+            {
+                "arah": "kandidat_kedua",
+                "tujuan_percakapan": "menanggapi_pernyataan",
+                "peran_kandidat": "menanggapi_pernyataan",
+            },
+        ]
+        pertama = _pilih_rencana_respons(kandidat)
+        kedua = _pilih_rencana_respons(kandidat)
+        self.assertEqual(pertama["arah"], "kandidat_pertama")
+        self.assertEqual(pertama, kedua)
+
+
     def test_kandidat_klarifikasi_dipilih_jika_fakta_tidak_tersedia(self):
         from src.answer_tool import hasilkan_respons
         snapshot = self.snapshot(facts=[])
