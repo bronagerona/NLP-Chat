@@ -345,8 +345,8 @@ def kelola_dialog(
         if (
             isinstance(hubungan, list)
             and len(hubungan) == 2
-            and hubungan[0].get("hubungan") == "utama"
-            and hubungan[1].get("hubungan") == "sebab"
+            and hubungan[0].get("hubungan") == "sebab"
+            and hubungan[1].get("hubungan") == "utama"
             and all(
                 isinstance(klausa, Mapping)
                 and isinstance(klausa.get("makna"), Mapping)
