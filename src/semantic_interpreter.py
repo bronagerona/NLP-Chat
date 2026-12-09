@@ -363,7 +363,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_subjek", "pertanyaan_objek",
         "pertanyaan_waktu", "pertanyaan_ya_tidak", "pertanyaan_alasan",
         "pertanyaan_cara", "pertanyaan_lokasi", "pertanyaan_tujuan",
-        "pertanyaan_asal", "pertanyaan_penerima", "pertanyaan_jumlah", "pertanyaan_predikat",
+        "pertanyaan_asal", "pertanyaan_penerima", "pertanyaan_jumlah", "pertanyaan_akibat", "pertanyaan_predikat",
         "pertanyaan_pelengkap", "pertanyaan_predikat_setelah",
         "pertanyaan_predikat_sebelum",
     }
@@ -373,6 +373,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_waktu": "waktu",
         "pertanyaan_ya_tidak": "konfirmasi",
         "pertanyaan_alasan": "alasan",
+        "pertanyaan_akibat": "akibat",
         "pertanyaan_cara": "cara",
         "pertanyaan_lokasi": "lokasi",
         "pertanyaan_tujuan": "tujuan",
