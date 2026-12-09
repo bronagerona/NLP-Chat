@@ -131,6 +131,11 @@ def _jawaban_fakta(proposition):
             "Aku " + " ".join(_kapital(nama, True))
             + ", " + " ".join(_kapital(peran, True)) + "."
         )
+    if proposition.get("relasi") == "alasan" and isinstance(nilai, Mapping):
+        klausa = _frame_tunggal(nilai)
+        if klausa:
+            return "Karena " + klausa[:1].lower() + klausa[1:]
+        return None
     kata = _kata(nilai)
     if not kata:
         return None

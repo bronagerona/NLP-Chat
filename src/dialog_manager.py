@@ -344,6 +344,47 @@ def kelola_dialog(
         # tidak boleh diubah menjadi fakta yang seolah-olah semuanya terjadi.
         if (
             isinstance(hubungan, list)
+            and len(hubungan) == 2
+            and hubungan[0].get("hubungan") == "sebab"
+            and hubungan[1].get("hubungan") == "utama"
+            and all(
+                isinstance(klausa, Mapping)
+                and isinstance(klausa.get("makna"), Mapping)
+                for klausa in hubungan
+            )
+        ):
+            # Ikat pronomina deiktis pada klausa utama ke identitas peserta
+            # sebelum fakta disimpan. Tanpa participant_id, Answer Tool tidak
+            # dapat mencocokkan "aku" pada pertanyaan dengan fakta pembicara.
+            makna_utama = hubungan[0]["makna"]
+            for nama_peran in ("pelaku", "objek", "pelengkap"):
+                peran = makna_utama.get(nama_peran)
+                if not isinstance(peran, dict):
+                    continue
+                lemmas = peran.get("lemma", [])
+                if lemmas in (["aku"], ["saya"]) and speaker_id is not None:
+                    peran["participant_id"] = speaker_id
+                    peran["status_rujukan"] = "terselesaikan_dari_identitas"
+                elif (
+                    lemmas in (["kamu"], ["anda"], ["engkau"], ["kau"])
+                    and addressee_id is not None
+                ):
+                    peran["participant_id"] = addressee_id
+                    peran["status_rujukan"] = "terselesaikan_dari_identitas"
+
+            # Klausa sebab disimpan sebagai nilai relasi pada fakta kejadian
+            # utama, bukan sebagai fakta mandiri.
+            fakta = _fakta_dari_pernyataan(
+                makna_utama, "lengkap", teks, nomor, speaker_id
+            )
+            if fakta is not None:
+                fakta["proposition"]["adjuncts"].append({
+                    "relation": "alasan",
+                    "value": deepcopy(hubungan[1]["makna"]),
+                })
+                fakta_baru.append(fakta)
+        elif (
+            isinstance(hubungan, list)
             and len(hubungan) >= 2
             and hubungan[0].get("hubungan") == "urutan_waktu"
             and hubungan[1].get("hubungan") == "utama"
