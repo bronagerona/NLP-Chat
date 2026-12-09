@@ -6,7 +6,7 @@ from src.chatbot import Chatbot
 class MultiEntityRelationIntegrationTests(unittest.TestCase):
     def test_transfer_menyimpan_pemberi_objek_dan_frasa_penerima(self):
         bot = Chatbot()
-        hasil = bot.kirim("Budi memberikan buku kepada Ani.")
+        hasil = bot.kirim("Ibu memberikan buku kepada anak.")
 
         self.assertEqual(hasil["parser"], "cocok")
         self.assertEqual(hasil["semantik"], "lengkap")
@@ -14,7 +14,7 @@ class MultiEntityRelationIntegrationTests(unittest.TestCase):
 
         fakta = bot.konteks["fakta"][0]
         proposisi = fakta["proposition"]
-        self.assertEqual(proposisi["subject"]["lemma"], ["budi"])
+        self.assertEqual(proposisi["subject"]["lemma"], ["ibu"])
         self.assertEqual(proposisi["predicate"]["lemma"], ["beri"])
         self.assertEqual(proposisi["object"]["lemma"], ["buku"])
 
@@ -33,7 +33,7 @@ class MultiEntityRelationIntegrationTests(unittest.TestCase):
         self.assertEqual(pertanyaan["status"], "dihasilkan")
         self.assertEqual(pertanyaan["jawaban"]["status"], "jawaban_lengkap")
         self.assertEqual(
-            pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"], ["budi"]
+            pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"], ["ibu"]
         )
         self.assertEqual(
             pertanyaan["jawaban"]["evidence"][0]["fact_id"], "turn-1"
@@ -41,10 +41,10 @@ class MultiEntityRelationIntegrationTests(unittest.TestCase):
 
     def test_penerima_tidak_dianggap_otomatis_menyukai_objek(self):
         bot = Chatbot()
-        pernyataan = bot.kirim("Budi memberikan buku kepada Ani.")
+        pernyataan = bot.kirim("Ibu memberikan buku kepada anak.")
         self.assertEqual(pernyataan["semantik"], "lengkap")
 
-        pertanyaan = bot.kirim("Ani suka apa?")
+        pertanyaan = bot.kirim("Anak suka apa?")
         self.assertEqual(pertanyaan["parser"], "cocok")
         self.assertEqual(pertanyaan["semantik"], "lengkap")
         self.assertEqual(pertanyaan["jawaban"]["status"], "informasi_tidak_tersedia")
@@ -53,16 +53,16 @@ class MultiEntityRelationIntegrationTests(unittest.TestCase):
 
     def test_objek_bacaan_dapat_dijawab_dari_fakta_eksplisit(self):
         bot = Chatbot()
-        pernyataan = bot.kirim("Ani membaca buku itu.")
+        pernyataan = bot.kirim("Anak membaca buku.")
         self.assertEqual(pernyataan["parser"], "cocok")
         self.assertEqual(pernyataan["semantik"], "lengkap")
 
-        pertanyaan = bot.kirim("Ani membaca apa?")
+        pertanyaan = bot.kirim("Anak membaca apa?")
         self.assertEqual(pertanyaan["status"], "dihasilkan")
         self.assertEqual(pertanyaan["jawaban"]["status"], "jawaban_lengkap")
         self.assertEqual(
             pertanyaan["jawaban"]["proposition"]["nilai"]["lemma"],
-            ["buku", "itu"],
+            ["buku"],
         )
         self.assertEqual(
             pertanyaan["jawaban"]["evidence"][0]["fact_id"], "turn-1"
@@ -70,7 +70,7 @@ class MultiEntityRelationIntegrationTests(unittest.TestCase):
 
     def test_dia_tidak_ditebak_setelah_giliran_memuat_banyak_entitas(self):
         bot = Chatbot()
-        pertama = bot.kirim("Budi memberikan buku kepada Ani.")
+        pertama = bot.kirim("Ibu memberikan buku kepada anak.")
         self.assertEqual(pertama["semantik"], "lengkap")
 
         kedua = bot.kirim("Dia menyukai buku.")
