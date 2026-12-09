@@ -51,6 +51,7 @@ def _klausa(frame, variasi=0, kapital_pelaku=True, subjek_tersirat=False):
     pelaku = [] if subjek_tersirat else _kapital(_kata(frame.get("pelaku")), kapital_pelaku)
     objek = _kapital(_kata(frame.get("objek")), False)
     pelengkap = _kata(frame.get("pelengkap"))
+    penerima = _kapital(_kata(frame.get("penerima")), False)
     keterangan = []
     for unsur in frame.get("keterangan", []):
         keterangan.extend(_kata(unsur))
@@ -61,6 +62,8 @@ def _klausa(frame, variasi=0, kapital_pelaku=True, subjek_tersirat=False):
     negasi = analisis.get("negasi", []) if isinstance(analisis, Mapping) else []
     negasi = [str(item) for item in negasi] if isinstance(negasi, list) else []
     inti = pelaku + negasi + predikat + (pelengkap + objek if pelengkap else objek)
+    if penerima:
+        inti += ["kepada"] + penerima
     if not inti:
         return None
     if variasi == 1 and keterangan:
@@ -131,7 +134,8 @@ def _jawaban_fakta(proposition):
     kata = _kata(nilai)
     if not kata:
         return None
-    return " ".join(_kapital(kata, True)) + "."
+    awalan = "Kepada " if proposition.get("relasi") == "penerima" else ""
+    return awalan + " ".join(_kapital(kata, True)) + "."
 
 
 def _pertanyaan_tujuan(content):
