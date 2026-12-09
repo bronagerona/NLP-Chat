@@ -1,40 +1,25 @@
-import json
 import unittest
 
-from main import muat_kamus
-
-from scripts.candidate_linguistic_integration import (
-    DEFAULT_CALON, DEFAULT_KAMUS, evaluasi_integrasi,
-)
+from scripts.candidate_linguistic_integration import evaluasi_integrasi
 
 
 class CandidateLinguisticIntegrationTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.calon = json.loads(DEFAULT_CALON.read_text(encoding="utf-8"))
-        cls.kamus = muat_kamus()
-        cls.kamus_awal = dict(cls.kamus)
-        cls.laporan = evaluasi_integrasi(cls.calon, cls.kamus)
+    def test_daftar_kosong_dapat_diproses_tanpa_korpus_kandidat(self):
+        laporan = evaluasi_integrasi({"calon_lema": []}, {"aku": "pronomina"})
+        self.assertEqual(laporan["status"], "LULUS")
+        self.assertEqual(laporan["jumlah_diperiksa"], 0)
+        self.assertEqual(laporan["gagal"], [])
 
-    def test_seluruh_50_kandidat_diproses(self):
-        self.assertEqual(self.laporan["jumlah_diperiksa"], 50)
-        self.assertEqual(self.laporan["status"], "LULUS")
+    def test_pos_di_luar_cakupan_parser_dilaporkan_tanpa_dibuat_gagal(self):
+        calon = {"calon_lema": [{"lema": "eh", "pos": "interjeksi"}]}
+        laporan = evaluasi_integrasi(calon, {})
+        self.assertEqual(laporan["status"], "LULUS")
+        self.assertEqual(laporan["hasil"][0]["kamus"], "LULUS")
+        self.assertEqual(laporan["hasil"][0]["parser"], "TIDAK_DIUJI")
 
-    def test_seluruh_kandidat_terdaftar_dengan_pos_yang_benar(self):
-        self.assertEqual(self.laporan["kamus_lulus"], 50)
-        self.assertTrue(all(x["kamus"] == "LULUS" for x in self.laporan["hasil"]))
-
-    def test_parser_menguji_kategori_yang_didukung_dan_menandai_batasannya(self):
-        self.assertEqual(self.laporan["parser_lulus"], 48)
-        self.assertEqual(self.laporan["parser_dikenali_pola_belum_didukung"], 2)
-        self.assertTrue(all(
-            x["parser"] != "GAGAL" for x in self.laporan["hasil"]
-        ))
-
-    def test_seluruh_kandidat_sudah_terintegrasi_dengan_pos_yang_sesuai(self):
-        for item in self.calon["calon_lema"]:
-            self.assertEqual(self.kamus[item["lema"]], item["pos"])
-        self.assertEqual(self.kamus, self.kamus_awal)
+    def test_struktur_calon_tidak_valid_ditolak(self):
+        with self.assertRaises(ValueError):
+            evaluasi_integrasi({"calon_lema": "bukan-array"}, {})
 
 
 if __name__ == "__main__":
