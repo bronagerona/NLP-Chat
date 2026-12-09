@@ -777,6 +777,28 @@ def _parse_pertanyaan_depan(items):
     if _pos(items[0]) != "tanya":
         pertama = None
 
+    if (
+        len(items) >= 4
+        and pertama is None
+        and _lemma(items[0]) == "kepada"
+        and _pos(items[0]) == "preposisi"
+        and _lemma(items[1]) == "siapa"
+        and _pos(items[1]) == "tanya"
+    ):
+        hasil_klausa = parse(items[2:])
+        if hasil_klausa["status"] != "cocok" or hasil_klausa.get("pola") not in {"S-P", "S-P-O"}:
+            return _hasil(
+                "sebagian",
+                unsur=[_unsur("K", items[:2]), *hasil_klausa.get("unsur", [])],
+                alasan="Pertanyaan penerima harus diikuti klausa S-P atau S-P-O yang lengkap.",
+                jenis="pertanyaan_penerima",
+            )
+        return _hasil(
+            "cocok", "K-S-P" if hasil_klausa.get("pola") == "S-P" else "K-S-P-O",
+            [_unsur("K", items[:2]), *hasil_klausa["unsur"]],
+            jenis="pertanyaan_penerima",
+        )
+
     if pertama == "bila":
         awal_klausa = 1
         label_k = items[:1]

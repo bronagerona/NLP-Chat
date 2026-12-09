@@ -124,10 +124,25 @@ def _analisis_predikat(item, kamus_records=None):
     }
 
 
+def _penerima(item, kamus_records=None):
+    """Ambil pihak yang ditandai preposisi kepada sebagai peran penerima."""
+    lemmas = _lemmas(item)
+    if not lemmas or lemmas[0] != "kepada" or len(lemmas) < 2:
+        return None
+    bagian = {
+        "lemma": lemmas[1:],
+        "kata": list(item.get("kata", []))[1:],
+        "pos": list(item.get("pos", []))[1:],
+    }
+    return _peran(bagian, kamus_records)
+
+
 def _keterangan(item, kamus_records=None):
     if item is None:
         return []
     lemmas = _lemmas(item)
+    if lemmas and lemmas[0] == "kepada":
+        return []
     pos = _pos(item)
     if not lemmas:
         return []
@@ -345,7 +360,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_subjek", "pertanyaan_objek",
         "pertanyaan_waktu", "pertanyaan_ya_tidak", "pertanyaan_alasan",
         "pertanyaan_cara", "pertanyaan_lokasi", "pertanyaan_tujuan",
-        "pertanyaan_asal", "pertanyaan_jumlah", "pertanyaan_predikat",
+        "pertanyaan_asal", "pertanyaan_penerima", "pertanyaan_jumlah", "pertanyaan_predikat",
         "pertanyaan_pelengkap", "pertanyaan_predikat_setelah",
         "pertanyaan_predikat_sebelum",
     }
@@ -359,6 +374,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "pertanyaan_lokasi": "lokasi",
         "pertanyaan_tujuan": "tujuan",
         "pertanyaan_asal": "asal",
+        "pertanyaan_penerima": "penerima",
         "pertanyaan_jumlah": "jumlah",
         "pertanyaan_predikat": "predikat",
         "pertanyaan_pelengkap": "pelengkap",
@@ -378,6 +394,7 @@ def interpretasi_semantik(hasil_parser, kamus_records=None):
         "predikat": analisis_p,
         "objek": _peran(objek, kamus_records),
         "pelengkap": _peran(pelengkap, kamus_records),
+        "penerima": _penerima(keterangan, kamus_records),
         "keterangan": _keterangan(keterangan, kamus_records),
     }
     if analisis_modal is not None:

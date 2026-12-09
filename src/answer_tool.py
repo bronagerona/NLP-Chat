@@ -11,6 +11,7 @@ _TARGET_RELATION = {
     "pelaku": "subjek",
     "objek": "objek",
     "pelengkap": "pelengkap",
+    "penerima": "penerima",
     "lokasi": "lokasi",
     "tempat": "lokasi",
     "waktu": "waktu",
@@ -85,6 +86,7 @@ def _fact_value(proposition, relation):
         "subjek": "subject",
         "objek": "object",
         "pelengkap": "complement",
+        "penerima": "recipient",
     }.get(relation)
     if direct_key and proposition.get(direct_key) is not None:
         return proposition.get(direct_key)
@@ -998,7 +1000,7 @@ def _frame_dari_proposisi_fakta(proposition):
     adjuncts = proposition.get("adjuncts")
     if not isinstance(adjuncts, list):
         return None
-    for nama in ("object", "complement"):
+    for nama in ("object", "complement", "recipient"):
         nilai_peran = proposition.get(nama)
         if nilai_peran is not None and not isinstance(nilai_peran, Mapping):
             return None
@@ -1016,6 +1018,7 @@ def _frame_dari_proposisi_fakta(proposition):
         "predikat": deepcopy(dict(predikat)),
         "objek": deepcopy(proposition.get("object", proposition.get("objek"))),
         "pelengkap": deepcopy(proposition.get("complement", proposition.get("pelengkap"))),
+        "penerima": deepcopy(proposition.get("recipient", proposition.get("penerima"))),
         "keterangan": keterangan,
         "suara": proposition.get("voice", proposition.get("suara")),
     }
@@ -1026,7 +1029,7 @@ def _topik_frame(frame):
     if not isinstance(frame, Mapping):
         return set()
     topik = set(_predicate_terms(frame.get("predikat")))
-    for nama in ("objek", "pelengkap"):
+    for nama in ("objek", "pelengkap", "penerima"):
         topik.update(_terms(frame.get(nama)))
     keterangan = frame.get("keterangan", [])
     if isinstance(keterangan, list):

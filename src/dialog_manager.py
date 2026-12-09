@@ -84,7 +84,7 @@ def _fakta_dari_pernyataan(
         return None
     if predikat.get("polaritas") != "positif" or predikat.get("negasi"):
         return None
-    for nama in ("pelaku", "objek", "pelengkap"):
+    for nama in ("pelaku", "objek", "pelengkap", "penerima"):
         peran = makna.get(nama)
         if isinstance(peran, Mapping) and peran.get("jenis") == "rujukan_pronominal":
             lemmas = peran.get("lemma", [])
@@ -119,6 +119,7 @@ def _fakta_dari_pernyataan(
             "predicate": deepcopy(dict(predikat)),
             "object": deepcopy(makna.get("objek")),
             "complement": deepcopy(makna.get("pelengkap")),
+            "recipient": deepcopy(makna.get("penerima")),
             "adjuncts": adjuncts,
         },
         "provenance": {
@@ -221,7 +222,7 @@ def kelola_dialog(
         }
     )
     if isinstance(makna, dict):
-        for nama in ("pelaku", "objek", "pelengkap"):
+        for nama in ("pelaku", "objek", "pelengkap", "penerima"):
             peran = makna.get(nama)
             if not isinstance(peran, dict):
                 continue
