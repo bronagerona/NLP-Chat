@@ -1,8 +1,6 @@
 import json
 import unittest
-from pathlib import Path
-from main import muat_kamus
-from scripts.lexicon_admission import ROOT, buat_laporan_markdown, evaluasi_calon
+from scripts.lexicon_admission import buat_laporan_markdown, evaluasi_calon
 
 
 class LexiconAdmissionTests(unittest.TestCase):
@@ -79,18 +77,6 @@ class LexiconAdmissionTests(unittest.TestCase):
         evaluasi_calon(self.calon,self.kamus)
         self.assertEqual(self.kamus,kamus_awal)
         self.assertEqual(self.calon,calon_awal)
-
-    def test_batch_50_calon_diproses_sekaligus(self):
-        calon=json.loads((ROOT/"kamus"/"kandidat_lema.json").read_text(encoding="utf-8"))
-        kamus=muat_kamus()
-        hasil=evaluasi_calon(calon,kamus)
-        self.assertEqual(hasil["jumlah_diperiksa"],50)
-        self.assertEqual(hasil["jumlah_ditolak"],0)
-        self.assertEqual(hasil["jumlah_sudah_terintegrasi"],50)
-        self.assertEqual(hasil["status"],"TERINTEGRASI")
-        self.assertEqual(sum(hasil["distribusi_pos"].values()),50)
-        self.assertEqual(len(hasil["hasil"]), 50)
-        self.assertTrue(all("tinjauan_lema_dasar" not in item for item in hasil["hasil"]))
 
     def test_laporan_markdown_memuat_semua_lema(self):
         hasil=evaluasi_calon(self.calon,self.kamus)

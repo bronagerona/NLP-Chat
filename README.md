@@ -1,85 +1,73 @@
 # NLP-Chat
 
-**NLP-Chat adalah mesin pemahaman dan percakapan Bahasa Indonesia yang dikembangkan untuk menjadi kecerdasan percakapan karakter dalam game simulasi kehidupan.** Proyek ini bukan ditujukan sebagai chatbot umum.
+**NLP-Chat adalah mesin pemahaman bahasa dan percakapan Bahasa Indonesia berbasis NLP deterministik.** Proyek ini dikembangkan untuk menjadi kecerdasan percakapan karakter dalam game simulasi kehidupan.
 
-Tujuan akhirnya adalah mendukung karakter virtual—misalnya suami dan istri—yang menjalani aktivitas secara mandiri, berinteraksi, dan membangun percakapan berdasarkan situasi serta konteks dunia simulasi. Pemain berperan sebagai pengamat kehidupan karakter.
+NLP-Chat bukan model bahasa besar dan tidak menggunakan LLM, Gemma, GRU, jaringan saraf, model student, atau bank jawaban dialog. Sistem membentuk respons dari hasil analisis bahasa, makna, fakta, dan konteks yang tersedia.
 
-## Arah dan tujuan proyek
+## Arah proyek
 
-NLP-Chat dikembangkan dengan pendekatan **rule-based** dan komponen linguistik yang eksplisit. Sistem dirancang agar proses pemahaman bahasa dan keputusan percakapannya dapat ditelusuri, diuji, dan diperbaiki.
+NLP-Chat berfokus pada:
 
-Fokus pengembangannya meliputi:
+- Memahami bahasa Indonesia sehari-hari.
+- Menganalisis kata, morfologi, struktur kalimat, dan makna.
+- Menjaga konteks percakapan antar-giliran.
+- Menentukan jawaban berdasarkan fakta dan bukti yang tersedia.
+- Menyusun respons secara komposisional, bukan mengambil kalimat dari template atau korpus dialog.
+- Menyediakan pengujian yang dapat ditelusuri dan direproduksi.
 
-- Memahami percakapan Bahasa Indonesia sehari-hari melalui pipeline NLP.
-- Mengolah struktur kalimat, makna leksikal, dan konteks percakapan.
-- Mendukung dialog multi-giliran yang relevan dengan situasi karakter.
-- Menjadi mesin percakapan yang nantinya dapat diintegrasikan dengan game simulasi kehidupan berbasis HTML.
-- Menyediakan jejak pengujian dan log percakapan sebagai bahan evaluasi serta perbaikan sistem.
+## Arsitektur runtime
 
-## Prinsip desain
+Alur utama:
 
-- **Bukan chatbot serbaguna:** kemampuan sistem diarahkan pada kebutuhan interaksi karakter di dalam simulasi.
-- **Tanpa dialog template:** ucapan karakter harus dihasilkan secara dinamis melalui NLP-Chat. Game boleh mengelola kondisi, tujuan, aktivitas, dan peristiwa dunia, tetapi tidak boleh memasok dialog siap pakai, skrip percakapan, atau bank kalimat.
-- **Kamus eksplisit:** kamus memiliki 550 lemma dan 12 kategori POS. Setiap lemma memiliki tepat satu POS dan satu makna utama.
-- **Pemisahan tanggung jawab:** game mengelola dunia simulasi dan aktivitas karakter; NLP-Chat menangani pemahaman serta pembentukan percakapan.
-- **Dapat dievaluasi:** percakapan, hasil analisis, dan kegagalan perlu dapat ditinjau untuk membentuk pengujian regresi.
+`Input → Tokenisasi dan Normalisasi → Analisis Leksikal/Morfologi → Parser → Semantic Interpreter → Dialog Context → Answer Tool → Response Generator`
 
-## Tahapan pengembangan
+Komponen utama:
 
-1. Menyelesaikan dan memperkuat fondasi pipeline NLP-Chat.
-2. Menguji percakapan secara interaktif melalui Termux setelah pemeriksaan otomatis di GitHub Actions lulus.
-3. Mengevaluasi kesinambungan dialog, konteks, dan kemampuan percakapan berdasarkan skenario kehidupan sehari-hari.
-4. Mengintegrasikan NLP-Chat dengan game simulasi kehidupan suami-istri berbasis HTML.
-5. Menggunakan log dialog dan peristiwa simulasi sebagai bahan evaluasi berkelanjutan.
+- `data/kamus.json`: sumber pengetahuan leksikal dan morfologi.
+- `src/parser.py`: analisis struktur kalimat.
+- `src/semantic_interpreter.py`: pemetaan struktur menjadi representasi makna.
+- `src/dialog_manager.py`: pengelolaan konteks, referen, fakta, dan riwayat giliran; bukan pemilih template.
+- `src/answer_tool.py`: penalaran dan pemilihan tindakan respons berdasarkan bukti.
+- `src/response_plan.py`: kontrak semantik untuk rencana respons.
+- `src/response_generator.py`: realisasi bahasa dari struktur semantik.
 
-Integrasi game merupakan tujuan pengembangan berikutnya; README ini tidak menyatakan bahwa game atau integrasi tersebut sudah selesai.
+Katalog relasi pada `data/dialog/pengetahuan_relasi_dialog.json` hanya mendeskripsikan jenis hubungan antargiliran dan kebijakan abstraknya. Katalog ini bukan korpus percakapan, bukan kamus jawaban, dan tidak menyimpan kalimat respons.
 
-## Mesin neural lokal (opsional)
+## Batas arsitektur
 
-Joni dapat memakai model GGUF lokal melalui `llama-server` sebagai pembangkit bahasa, sementara parser, interpretasi semantik, Dialog Manager, dan Answer Tool tetap berjalan di NLP-Chat. Adapter memakai pustaka standar Python dan API kompatibel OpenAI; tidak memerlukan SentencePiece, paket Python tambahan, atau kompilasi.
+- Tidak ada LLM, Gemma, GRU, jaringan saraf, atau model student.
+- Tidak ada generator neural atau retriever contoh dialog.
+- Tidak ada dialog template, bank kalimat jawaban, maupun pencarian jawaban dari korpus percakapan.
+- Tidak ada ketergantungan atau integrasi runtime dengan proyek pembelajaran dialog lain.
+- Contoh percakapan di direktori pengujian adalah fixture evaluasi, bukan sumber jawaban runtime.
 
-Jalankan `llama-server` di satu sesi Termux, lalu jalankan antarmuka Joni di sesi lain:
+## Pengembangan dan pengujian
 
-```bash
-JONI_NEURAL_ENDPOINT=http://127.0.0.1:8080/v1/chat/completions python -m src.chat_interface
-```
-
-Jika endpoint tidak diatur atau server gagal diakses, NLP-Chat otomatis memakai Answer Tool yang sudah ada. Perintah `reset` menghapus konteks dialog dan riwayat model untuk sesi tersebut. Model lokal tidak diunduh atau disimpan oleh proyek.
-
-
-### Percakapan langsung dengan Gemma dan pembelajaran Joni
-
-Untuk ngobrol langsung dengan Gemma tanpa melewati parser, Dialog Manager, dan
-Answer Tool setiap giliran, jalankan:
+Jalankan pengujian dari root repositori:
 
 ```bash
-JONI_NEURAL_ENDPOINT=http://127.0.0.1:8080/v1/chat/completions python -m src.gemma_direct_chat
+python -m unittest discover -s tests -v
+python scripts/validate_kamus.py
+python scripts/evaluate_answer_tool.py
 ```
 
-Sesi percakapan berjalan di Joni dengan generator Gemma lokal. Ketik
-`belajar` setelah percakapan selesai untuk menyimpan pengalaman dialog lengkap
-(user dan assistant) ke `conversation_examples`, sekaligus mengekstrak fakta
-eksplisit dari pesan pengguna melalui Parser dan Semantic Interpreter. Data
-tersimpan di `~/.nlp-chat/conversation_memory.json`, dibatasi hingga 90 MiB.
-Contoh dialog dideduplikasi berdasarkan isi percakapan. Perintah `reset`
-menghapus konteks sesi berjalan, bukan pengalaman yang sudah dipelajari.
+Untuk mencoba antarmuka terminal:
 
-Setiap perintah `belajar` memproses paling banyak sepuluh pesan dari sesi
-tersebut. Selain menyimpan arsip dialog dan fakta semantik, Joni memperbarui
-student language model mini berbasis neural network yang ditulis dengan
-pustaka standar Python. Bobot dan kosakata disimpan di
-`~/.nlp-chat/student_model.json`, sehingga batch berikutnya melanjutkan
-checkpoint sebelumnya. Proses ini berjalan lokal menggunakan CPU dan tidak
-memanggil Gemma saat pelatihan.
+```bash
+python -m src.chat_interface
+```
 
-Student saat ini masih prototipe prediksi token berikutnya, bukan model
-percakapan matang. Ia belum dipakai sebagai pembangkit jawaban utama Joni;
-kemampuan generasinya perlu dievaluasi dan ditingkatkan sebelum menggantikan
-Gemma. Gemma masih menjadi generator jawaban saat endpoint aktif.
+NLP-Chat dikembangkan secara bertahap. Hasil pengujian harus dipakai untuk menemukan batas kemampuan dan memperbaiki komponen linguistik; kelulusan tes tidak berarti sistem sudah memahami semua bentuk percakapan.
 
-## Dokumen proyek
+## Dokumen
 
-- [Checklist Pembelajaran NLP-Chat](docs/CHECKLIST_PEMBELAJARAN_NLP_CHAT.md) — peta kemampuan percakapan, status pengujian, dan pengendali agar pengujian tidak berulang.
-- [Checklist Pembelajaran Dialog](docs/CHECKLIST_PEMBELAJARAN_DIALOG.md) — tahapan pengembangan, integrasi, evaluasi, dan pengukuran pemanfaatan bank dialog Joni.
-- [Hasil Uji Percakapan](docs/HASIL_UJI_PERCAKAPAN.md) — transkrip aktual, evaluasi, akar masalah, perbaikan, regression test, dan bukti CI.
-- `docs/CHECKLIST_V2.md` dan `docs/REKAP_PENGUJIAN_V2.md` — arsip historis, bukan panduan kerja aktif.
+- [Audit alur respons](docs/AUDIT_ALUR_RESPONS.md)
+- [Audit Answer Tool](docs/AUDIT_ANSWER_TOOL_TAHAP_A.md)
+- [Audit cakupan pipeline](docs/AUDIT_CAKUPAN_PIPELINE.md)
+- [Panduan uji Termux](docs/PANDUAN_UJI_TERMUX_V2.md)
+- [Grammar Rules](docs/GRAMMAR_RULES.md)
+- [Parser](docs/PARSER.md)
+- [Semantic Interpreter](docs/SEMANTIC_INTERPRETER.md)
+- [Response Generator](docs/RESPONSE_GENERATOR.md)
+
+Dokumen evaluasi dan checklist versi lama dapat memuat riwayat eksperimen yang sudah tidak menjadi bagian dari runtime aktif. Jika isinya bertentangan dengan batas arsitektur di README ini, batas arsitektur dan kode runtime saat ini yang menjadi acuan.
