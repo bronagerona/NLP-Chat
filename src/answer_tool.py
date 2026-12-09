@@ -119,6 +119,9 @@ def _fact_terms(proposition, key):
 
 
 def _matches(frame, fact):
+    fact_id_acuan = frame.get("fact_id_acuan")
+    if fact_id_acuan and fact.get("fact_id") != fact_id_acuan:
+        return False
     proposition = _fact_proposition(fact)
     if proposition is None:
         return False
