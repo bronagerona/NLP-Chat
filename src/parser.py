@@ -464,7 +464,7 @@ def _parse_majemuk(items, tanda_akhir):
         "klausa": [
             {
                 "konjungsi": kata_hubung,
-                "hubungan": "utama" if hubungan == "sebab" else hubungan,
+                "hubungan": hubungan,
                 "pola": hasil_kiri["pola"],
                 "jenis_kalimat": hasil_kiri.get("jenis_kalimat", "deklaratif"),
                 "suara": hasil_kiri.get("suara", "aktif"),
@@ -472,7 +472,7 @@ def _parse_majemuk(items, tanda_akhir):
             },
             {
                 "konjungsi": None,
-                "hubungan": "sebab" if hubungan == "sebab" else "utama",
+                "hubungan": "utama",
                 "pola": hasil_kanan["pola"],
                 "jenis_kalimat": hasil_kanan.get("jenis_kalimat", "deklaratif"),
                 "suara": hasil_kanan.get("suara", "aktif"),
