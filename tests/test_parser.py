@@ -1380,5 +1380,14 @@ class ParserTests(unittest.TestCase):
 
 
 
+    def test_kepada_dikenali_sebagai_preposisi_utuh(self):
+        hasil = self.analisis("Ibu memberikan buku kepada anak.")
+        self.assertEqual(hasil["status"], "cocok")
+        self.assertEqual(hasil["pola"], "S-P-O-K")
+        unsur = {bagian["fungsi"]: bagian for bagian in hasil["unsur"]}
+        self.assertEqual(unsur["K"]["lemma"][0], "kepada")
+        self.assertEqual(unsur["K"]["pos"][0], "preposisi")
+
+
 if __name__ == "__main__":
     unittest.main()
