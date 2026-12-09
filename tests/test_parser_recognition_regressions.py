@@ -27,7 +27,7 @@ class ParserRecognitionRegressionTests(unittest.TestCase):
             "Aku memerlukan buku.",
             "Aku membolehkan anak.",
             "Aku mengharuskan aturan.",
-            "Aku menjadikan patung.",
+            "Aku menjadikan buku.",
         )
         for teks in kalimat:
             with self.subTest(teks=teks):
