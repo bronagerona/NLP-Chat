@@ -134,8 +134,9 @@ def _jawaban_fakta(proposition):
     kata = _kata(nilai)
     if not kata:
         return None
-    awalan = "Kepada " if proposition.get("relasi") == "penerima" else ""
-    return awalan + " ".join(_kapital(kata, True)) + "."
+    if proposition.get("relasi") == "penerima":
+        return "Kepada " + " ".join(_kapital(kata, False)) + "."
+    return " ".join(_kapital(kata, True)) + "."
 
 
 def _pertanyaan_tujuan(content):
