@@ -345,7 +345,7 @@ def kelola_dialog(
         if (
             isinstance(hubungan, list)
             and len(hubungan) == 2
-            and hubungan[0].get("hubungan") == "sebab"
+            and hubungan[0].get("hubungan") in {"sebab", "akibat"}
             and hubungan[1].get("hubungan") == "utama"
             and all(
                 isinstance(klausa, Mapping)
@@ -372,14 +372,18 @@ def kelola_dialog(
                     peran["participant_id"] = addressee_id
                     peran["status_rujukan"] = "terselesaikan_dari_identitas"
 
-            # Klausa sebab disimpan sebagai nilai relasi pada fakta kejadian
-            # utama, bukan sebagai fakta mandiri.
+            # Relasi ditautkan ke klausa pertama: "karena" menyimpan
+            # alasan bagi kejadian utama, sedangkan "jadi" menyimpan akibat
+            # dari klausa sebab. Arah relasi tidak dibalik.
             fakta = _fakta_dari_pernyataan(
                 makna_utama, "lengkap", teks, nomor, speaker_id
             )
             if fakta is not None:
                 fakta["proposition"]["adjuncts"].append({
-                    "relation": "alasan",
+                    "relation": (
+                        "alasan" if hubungan[0].get("hubungan") == "sebab"
+                        else "akibat"
+                    ),
                     "value": deepcopy(hubungan[1]["makna"]),
                 })
                 fakta_baru.append(fakta)

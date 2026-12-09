@@ -18,6 +18,7 @@ _TARGET_RELATION = {
     "tujuan": "tujuan",
     "asal": "asal",
     "alasan": "alasan",
+    "akibat": "akibat",
     "cara": "cara",
     "jumlah": "jumlah",
     "predikat": "predikat",
