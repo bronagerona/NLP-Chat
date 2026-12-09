@@ -345,8 +345,8 @@ def kelola_dialog(
         if (
             isinstance(hubungan, list)
             and len(hubungan) == 2
-            and hubungan[0].get("hubungan") == "sebab"
-            and hubungan[1].get("hubungan") == "utama"
+            and hubungan[0].get("hubungan") == "utama"
+            and hubungan[1].get("hubungan") == "sebab"
             and all(
                 isinstance(klausa, Mapping)
                 and isinstance(klausa.get("makna"), Mapping)
@@ -357,12 +357,12 @@ def kelola_dialog(
             # utama. Ia bukan kejadian terpisah dan tidak boleh menjadi fakta
             # mandiri yang kehilangan hubungan sebab-akibatnya.
             fakta = _fakta_dari_pernyataan(
-                hubungan[1]["makna"], "lengkap", teks, nomor, speaker_id
+                hubungan[0]["makna"], "lengkap", teks, nomor, speaker_id
             )
             if fakta is not None:
                 fakta["proposition"]["adjuncts"].append({
                     "relation": "alasan",
-                    "value": deepcopy(hubungan[0]["makna"]),
+                    "value": deepcopy(hubungan[1]["makna"]),
                 })
                 fakta_baru.append(fakta)
         elif (
