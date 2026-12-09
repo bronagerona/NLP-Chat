@@ -18,12 +18,12 @@ class MultiEntityRelationIntegrationTests(unittest.TestCase):
         self.assertEqual(proposisi["predicate"]["lemma"], ["beri"])
         self.assertEqual(proposisi["object"]["lemma"], ["buku"])
 
-        # Frasa "kepada Ani" tetap tersimpan, tetapi saat ini belum menjadi
+        # Frasa "kepada anak" tetap tersimpan, tetapi saat ini belum menjadi
         # slot penerima tersendiri dalam kontrak fakta.
         adjunct = proposisi["adjuncts"]
         self.assertTrue(
             any(
-                item.get("value", {}).get("lemma") == ["kepada", "ani"]
+                item.get("value", {}).get("lemma") == ["kepada", "anak"]
                 for item in adjunct
             ),
             adjunct,
@@ -78,7 +78,7 @@ class MultiEntityRelationIntegrationTests(unittest.TestCase):
         self.assertEqual(kedua["semantik"], "lengkap")
 
         # Dua entitas eksplisit pada giliran sebelumnya tidak memberi dasar
-        # untuk memilih Budi atau Ani sebagai anteseden "Dia".
+        # untuk memilih Ibu atau anak sebagai anteseden "Dia".
         self.assertFalse(
             any(
                 fakta["proposition"]["predicate"]["lemma"] == ["suka"]
